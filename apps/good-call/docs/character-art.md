@@ -5,7 +5,9 @@ characters in the polished 3D style of modern animated films, with a full set of
 wave, cheer, think, laugh and blink. This page is the brief: the style, the cast, how to paint
 each one, and how to bring the pictures into the app.
 
-The exact prompts for every character and pose are in [character-prompts.md](character-prompts.md).
+The quickest way to paint them is automatically, with `tools/characters/paint.mjs` (below). The
+exact prompts for every character and pose, for painting by hand, are in
+[character-prompts.md](character-prompts.md).
 
 ## How it works in the app
 
@@ -53,7 +55,50 @@ Avoid:
 - Photorealism (it turns uncanny), heavy make-up, sexualised poses, weapons, alcohol or cigarettes.
 - Busy backgrounds, floors or shadows: keep the background plain so the character cuts out cleanly.
 
-## Painting a character
+## Painting them automatically (the quick way)
+
+`tools/characters/paint.mjs` paints every character with Google's Gemini image model, using the
+same prompts as the prompt sheet, saves each picture in the right place, and brings them into the
+app. It picks the best image model your key can use (Nano Banana Pro first).
+
+1. Get an API key from [Google AI Studio](https://aistudio.google.com/) ("Get API key"). Google
+   charges per picture beyond any free allowance, so check your plan first: the whole cast is
+   about 150 pictures, the first 8 characters 48.
+2. In a terminal, from `apps/good-call`, set the key for this terminal only. It is read from
+   there, sent only to Google, and never printed or saved:
+
+   ```bash
+   export GEMINI_API_KEY=your-key
+   ```
+
+3. See what it would paint, without painting anything:
+
+   ```bash
+   node tools/characters/paint.mjs --dry --start
+   ```
+
+4. Paint the 8 characters open from the start. It asks before it begins:
+
+   ```bash
+   node tools/characters/paint.mjs --start
+   ```
+
+5. Look over every picture in `tools/characters/raw/review.html` against the checks below. Paint
+   any that are not right again, one pose or a whole character:
+
+   ```bash
+   node tools/characters/paint.mjs --redo amara:wave
+   ```
+
+6. When you are happy, paint everyone else: `node tools/characters/paint.mjs` paints only what is
+   missing. `--scenes` and `--unlocks` paint just those groups, and `--only amara,kai` or
+   `--poses idle` narrow it further.
+
+A run can be stopped and started again: pictures already painted are kept. If Google is busy, it
+waits and tries again. `--models` lists the image models your key can use, and `GC_IMAGE_MODEL`
+picks one by name. All pictures from Gemini carry Google's invisible SynthID watermark.
+
+## Painting a character by hand
 
 Any image tool that can paint from a prompt **and edit from a reference picture** will do. Google
 AI Studio's image model works well, and so do the image tools in ChatGPT and others. Check that
@@ -88,7 +133,7 @@ the terms of the tool you use let you use the pictures in Good Call.
 
 ## Bringing them into the app
 
-From `apps/good-call`:
+`paint.mjs` does this for you. For pictures painted by hand, from `apps/good-call`:
 
 ```bash
 node tools/characters/process.mjs

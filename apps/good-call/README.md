@@ -214,8 +214,8 @@ site lists every key (`src/data/storage.ts` in the repository root); keep it in 
   hair; lashes) are open to every character, with no gender labels. Finishing a course unlocks the
   item named in `courses`. The name appears on each card ("Playing as Sam") and in the question.
 - **The painted cast** (`src/lib/cast.ts`) is 29 original characters in a polished 3D animated-film
-  style, painted with an image tool from the brief and prompts in `docs/character-art.md` and
-  `docs/character-prompts.md`, then cut out and framed by `tools/characters/process.mjs` into
+  style, painted with Google's Gemini image model by `tools/characters/paint.mjs` (or by hand) from the
+  brief and prompts in `docs/character-art.md` and `docs/character-prompts.md`, then cut out and framed by `tools/characters/process.mjs` into
   `public/characters/` (listed in `src/data/cast-art.json`). Visitors can choose one instead of
   making their own: eight from the start, and one more for each course finished, who wears that
   course's item. The scenes draw their other people, adults, teenagers and children, from the cast.
@@ -250,7 +250,7 @@ src/lib/option-order.ts  the fixed shuffle each scenario shows its answers in
 src/lib/scenes.ts        the illustrated scenes; scene-map.ts says which scene each scenario uses
 src/lib/narration.ts     what Listen says; speech.ts (pronunciation), voice-clips.ts (the recorded clips)
 tools/voice/             records the read-aloud clips (run locally, never in CI)
-tools/characters/        cuts out and frames the painted characters, and writes their prompts
+tools/characters/        paints the cast with Gemini (paint.mjs), cuts out and frames them, writes their prompts
 src/lib/cast.ts          the painted cast: who they are, who unlocks them, which poses exist
 src/pages/               home (shelves), explore (search), profile and the character builder, a course's
                          book page, its reader, one scenario, about (the brand page)
