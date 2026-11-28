@@ -166,9 +166,9 @@ export function wrapPieces(o: { key: string; habit: Habit }) {
 
 // ---------------------------------------------------------------- the end of a course
 
-export function donePieces(o: { course: string; unlock?: string }) {
+export function donePieces(o: { course: string }) {
   return {
-    complete: [`Course complete! ${sentence(o.course)}`, "Here's how you did.", ...(o.unlock ? [`You've unlocked: ${sentence(o.unlock)}`] : [])],
+    complete: [`Course complete! ${sentence(o.course)}`, "Here's how you did."],
     progress: [`Your progress: ${sentence(o.course)}`, 'Some questions are still waiting for you. Pick up where you left off whenever you like.'],
   };
 }

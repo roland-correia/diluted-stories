@@ -6,26 +6,16 @@
 // - Drawn in the browser by src/scripts/scene.ts from a short description in the
 //   page (data-scene="cafe", data-cast="1", data-seed="consent/hug-hello"), so the
 //   pages stay small and the visitor's own character can be put in.
-// - The other people are made from the seed, so the same scenario always shows the
-//   same faces, and different scenarios show different ones.
+// - The other people come from the painted cast (src/lib/cast.ts), picked by the seed,
+//   so the same scenario always shows the same faces. They appear once enough of the cast
+//   is painted; until then, the visitor's character is on their own.
 // - Decorative: everything a scene shows is also said in the text.
 //
 // Every scene is drawn in a 360 x 200 box, with the floor at y = 195.
 
 import { characterSvg } from '../scripts/avatar';
-import { castOfAge } from './cast';
-import {
-  bottomColours,
-  bottoms,
-  defaultCharacter,
-  facialHair,
-  hairColours,
-  hairStyles,
-  outfits,
-  skins,
-  tops,
-  type Character,
-} from './game';
+import { castOfAge, type CastId } from './cast';
+import { defaultCharacter } from './game';
 
 export const settings = [
   'cafe', 'bar', 'party', 'club', 'street', 'busstop', 'train', 'bedroom', 'living', 'kitchen',
@@ -70,45 +60,14 @@ function random(seed: string) {
 
 const oneOf = <T>(rand: () => number, list: readonly T[]): T => list[Math.floor(rand() * list.length)];
 
-/**
- * Someone else in the scene, made from the seed. A child or teenager (`young`) is
- * never grey-haired or bearded.
- */
-export function personFrom(seed: string, young = false): Character {
-  const rand = random(seed);
-  const outfit = oneOf(rand, outfits);
-  const person: Character = {
-    ...defaultCharacter,
-    name: '',
-    skin: Math.floor(rand() * skins.length),
-    hair: oneOf(rand, hairStyles),
-    hairColour: Math.floor(rand() * hairColours.length),
-    top: Math.floor(rand() * tops.length),
-    outfit,
-    bottom: oneOf(rand, bottoms),
-    bottomColour: Math.floor(rand() * bottomColours.length),
-    facial: rand() < 0.25 ? oneOf(rand, facialHair) : 'none',
-    lashes: rand() < 0.5,
-    wearing: [],
-    // Drawn last, so adding it kept everyone else's looks exactly as they were.
-    face: oneOf(rand, [0, 1, 2] as const),
-  };
-  if (young) {
-    person.facial = 'none';
-    // Grey hair (the last colour) becomes the hair colour next to it.
-    if (person.hairColour === hairColours.length - 1) person.hairColour = person.skin % 3;
-  }
-  return person;
-}
-
 // ---------------------------------------------------------------- people
 
 const FLOOR = 195;
 
 /** A full-length character standing with their feet on the floor, centred on x. */
-function figure(character: Character, x: number, height: number, extra = '', head = 1): string {
+function figure(cast: CastId | string, x: number, height: number, extra = ''): string {
   const width = (height * 120) / 222;
-  const drawn = characterSvg(character, { head, poses: ['idle', 'blink'] });
+  const drawn = characterSvg({ cast }, { poses: ['idle', 'blink'] });
   const inner = drawn.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
   // Keep the drawing's own classes (a painted character is "char char-art").
   const classes = /^<svg[^>]*\sclass="([^"]*)"/.exec(drawn)?.[1] ?? 'char';
@@ -120,7 +79,7 @@ function figure(character: Character, x: number, height: number, extra = '', hea
 /** A baby, wrapped in a blanket. */
 function baby(x: number, y: number, seed: string): string {
   const rand = random(`${seed}:baby`);
-  const skin = oneOf(rand, skins);
+  const skin = oneOf(rand, ['#f6d3b3', '#e8b48a', '#c98e5f', '#a26a42', '#7a4b2a', '#4e2f1a']);
   const wrap = oneOf(rand, ['#f4c7c3', '#c7dcf4', '#f6e3a6', '#cfe8d6']);
   return `<g class="baby" transform="translate(${x} ${y})">
     <ellipse cx="0" cy="10" rx="20" ry="13" fill="${wrap}"/>
@@ -136,36 +95,33 @@ function baby(x: number, y: number, seed: string): string {
 const ENOUGH: Record<'grown' | 'teen' | 'child', number> = { grown: 4, teen: 2, child: 2 };
 
 /**
- * Someone from the painted cast (src/lib/cast.ts) of the right age, picked by the seed,
- * once enough of them are painted; until then, the drawn person. `not` lists who is
- * already in the scene (the visitor's own character, and anyone else), so no one meets
- * their double.
+ * Someone from the painted cast of the right age, picked by the seed, once enough of them
+ * are painted; until then, no one. `not` lists who is already in the scene (the visitor's
+ * own character, and anyone else), so no one meets their double.
  */
-function painted(person: Character, seed: string, group: keyof typeof ENOUGH, not: (string | undefined)[]): Character {
+function someone(seed: string, group: keyof typeof ENOUGH, not: (string | undefined)[]): CastId | undefined {
   const all = group === 'grown' ? castOfAge('adult', 'older') : castOfAge(group);
-  if (all.length < ENOUGH[group]) return person;
+  if (all.length < ENOUGH[group]) return undefined;
   const pool = all.filter((id) => !not.includes(id));
-  return pool.length ? { ...person, cast: pool[hash(`${seed}:cast`) % pool.length] } : person;
+  return pool.length ? pool[hash(`${seed}:cast`) % pool.length] : undefined;
 }
 
-/** Where the visitor stands, and who is with them. `me` is the visitor's painted character, if any. */
+/** Where the visitor stands, and who is with them. `mine` is the visitor's own character. */
 function castOf(cast: Cast, seed: string, layout: { me: number; others: number[] }, mine?: string): { me: string; others: string } {
-  const me = `<g data-scene-me="">${figure(defaultCharacter, layout.me, 150, 'is-me')}</g>`;
+  const me = `<g data-scene-me="">${figure(defaultCharacter.cast, layout.me, 150, 'is-me')}</g>`;
   const [a, b] = layout.others;
-  const grownUp = (n: number, not?: string) => painted(personFrom(`${seed}:${n}`), `${seed}:${n}`, 'grown', [mine, not]);
+  const at = (who: CastId | undefined, x: number, height: number) => (who ? figure(who, x, height) : '');
   switch (cast) {
     case '1':
-      return { me, others: figure(grownUp(1), a, 146) };
+      return { me, others: at(someone(`${seed}:1`, 'grown', [mine]), a, 146) };
     case '2': {
-      const first = grownUp(1);
-      return { me, others: figure(first, a, 146) + figure(grownUp(2, first.cast), b, 140) };
+      const first = someone(`${seed}:1`, 'grown', [mine]);
+      return { me, others: at(first, a, 146) + at(someone(`${seed}:2`, 'grown', [mine, first]), b, 140) };
     }
     case 'teen':
-      return { me, others: figure(painted(personFrom(`${seed}:1`, true), `${seed}:1`, 'teen', [mine]), a, 128) };
+      return { me, others: at(someone(`${seed}:1`, 'teen', [mine]), a, 128) };
     case 'child':
-      return { me, others: figure(painted(personFrom(`${seed}:1`, true), `${seed}:1`, 'child', [mine]), a, 100, '', 1.12) };
-    case 'baby':
-      return { me, others: '' };
+      return { me, others: at(someone(`${seed}:1`, 'child', [mine]), a, 100) };
     default:
       return { me, others: '' };
   }

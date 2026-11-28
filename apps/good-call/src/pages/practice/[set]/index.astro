@@ -4,7 +4,7 @@
 //   intro -> its lesson as tap-through cards, if it has one -> key words ->
 //   its questions -> what you learned -> wrap-up,
 // and after the last module comes a summary with the results, the points earned
-// and the item unlocked.
+// and the character unlocked.
 // Short steps, active choices and feedback straight away are deliberate: see
 // docs/learning-science.md.
 //
@@ -24,7 +24,8 @@ import StepWords from '../../../components/StepWords.astro';
 import StepRecap from '../../../components/StepRecap.astro';
 import { getLiveSets, slugOf, type Scenario, type Section } from '../../../lib/scenarios';
 import { sets, type SetId } from '../../../lib/site';
-import { courses, accessories } from '../../../lib/courses';
+import { courses } from '../../../lib/courses';
+import { cast, castUnlockedBy, hasArt } from '../../../lib/cast';
 import { moduleOf, cuesFor } from '../../../lib/modules';
 import { sceneForTopic } from '../../../lib/scene-map';
 import { href } from '../../../lib/paths';
@@ -45,6 +46,9 @@ export async function getStaticPaths() {
 const { id, scenarios, nextId } = Astro.props as { id: SetId; scenarios: Scenario[]; nextId?: SetId };
 const set = sets[id] as Extract<(typeof sets)[SetId], { live: true }>;
 const course = courses[id];
+// The character finishing this course unlocks, once their art is here.
+const unlocked = castUnlockedBy(id);
+const joins = unlocked && hasArt(unlocked) ? unlocked : undefined;
 const isWork = set.group === 'work';
 const topics: Section[] = topicsOf(id, scenarios);
 // What Listen says on each step, as ids of the clips made in advance (src/lib/voice-clips.ts).
@@ -180,7 +184,7 @@ const keyOfQuestion = (entry: Scenario) => slugOf(entry);
           <p class="done-score" data-done-score></p>
           <div class="done-reward" data-done-reward>
             <span data-reward-points>0 points earned</span>
-            {course.unlock && <span data-reward-item hidden>Unlocked: {accessories[course.unlock].name}</span>}
+            {joins && <span data-reward-item hidden>Unlocked: {cast[joins].name}, to play as</span>}
           </div>
 
           <button type="button" class="btn block" data-resume hidden>Pick up where you left off</button>

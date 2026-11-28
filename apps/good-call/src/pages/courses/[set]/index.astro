@@ -1,6 +1,6 @@
 ---
 // A course's book page: the cover, progress, what the course covers, its modules
-// with an illustration each, the character item it unlocks, and the charities
+// with an illustration each, the character it unlocks, and the charities
 // connected to it. The button at the bottom opens the reader on the first
 // unanswered question. src/scripts/book.ts fills in everything that depends on
 // this visitor.
@@ -11,7 +11,7 @@ import Footer from '../../../components/Footer.astro';
 import Scene from '../../../components/Scene.astro';
 import { getLiveSets, sectionsOf, type Scenario, type Section } from '../../../lib/scenarios';
 import { sets, type SetId } from '../../../lib/site';
-import { courses, categories, accessories } from '../../../lib/courses';
+import { courses, categories } from '../../../lib/courses';
 import { sceneForTopic } from '../../../lib/scene-map';
 import { href } from '../../../lib/paths';
 import { cast, castUnlockedBy, hasArt } from '../../../lib/cast';
@@ -93,20 +93,13 @@ const isWork = set.group === 'work';
     </section>
 
     {
-      course.unlock && (
+      joinsName && (
         <section class="card" aria-labelledby="unlock-title">
           <h2 id="unlock-title">Finish it to unlock</h2>
           <div style="display:flex;gap:1rem;align-items:center">
-            <span
-              class="avatar-slot"
-              style="width:4.5rem;height:4.5rem;flex:none"
-              data-unlock-preview={course.unlock}
-              data-unlock-cast={joinsName ? joins : undefined}
-              aria-hidden="true"
-            />
+            <span class="avatar-slot" style="width:4.5rem;height:4.5rem;flex:none" data-unlock-cast={joins} aria-hidden="true" />
             <p>
-              <b>{accessories[course.unlock].name}</b> for your character{joinsName && <>, and <b>{joinsName}</b> to play as</>},
-              plus 50 bonus points.{' '}
+              <b>{joinsName}</b> to play as, plus 50 bonus points.{' '}
               <span data-unlock-state>Answer every question to earn them.</span>
             </p>
           </div>

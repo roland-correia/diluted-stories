@@ -1,6 +1,6 @@
 // Everything that makes each set look and feel like a book: its cover, the line on
-// its book page, its Explore category, the charities it links to, and the
-// character item it unlocks when finished. Sets themselves are in src/lib/site.ts.
+// its book page, its Explore category and the charities it links to. The character a
+// course unlocks is in src/lib/cast.ts. Sets themselves are in src/lib/site.ts.
 import type { SetId } from './site';
 
 // Explore groups courses into categories, shown as tiles at the top of the Explore tab.
@@ -62,8 +62,6 @@ export interface Course {
   category: CategoryId;
   /** Charities connected to the course, shown on its book page. */
   charities: Charity[];
-  /** The character item unlocked by finishing every question in the course. */
-  unlock?: AccessoryId;
 }
 
 // Charities, each checked to load on its own site (November 2026).
@@ -226,105 +224,90 @@ export const courses: Record<SetId, Course> = {
     tagline: 'Know where the line is, and hold your own',
     category: 'sex',
     charities: [charity.survivorsTrust, charity.brook, charity.rapeCrisis],
-    unlock: 'heart',
   },
   'respect-first': {
     cover: { lines: ['Respect', 'first'], from: '#1f4e5f', to: '#071a20', accent: '#9fe0d0', motif: 'heartcheck' },
     tagline: 'Swap guessing for asking, and impulse for choice',
     category: 'sex',
     charities: [charity.whiteRibbon, charity.respect, charity.lucyFaithfull],
-    unlock: 'badge',
   },
   online: {
     cover: { lines: ['Online', 'life'], sub: 'Dating, apps & more', from: '#5a2f8c', to: '#170a26', accent: '#f2b8e0', motif: 'phone' },
     tagline: 'Swipe, snap and scroll on your own terms',
     category: 'sex',
     charities: [charity.swgfl, charity.suzyLamplugh, charity.iwf],
-    unlock: 'shades',
   },
   racism: {
     cover: { lines: ['Race &', 'equality'], from: '#8a5a19', to: '#241606', accent: '#f6cf7c', motif: 'circles' },
     tagline: 'See it, name it, and stand with people',
     category: 'equality',
     charities: [charity.redCard, charity.stopHate, charity.runnymede],
-    unlock: 'scarf',
   },
   'parent-newborn': {
     cover: { lines: ['The early', 'weeks'], sub: '0 to 3 months', from: '#2f4f7a', to: '#0d1626', accent: '#c4dbf7', motif: 'moon' },
     tagline: 'Keep them safe through the steepest weeks',
     category: 'early',
     charities: [charity.lullaby, charity.pandas, charity.homeStart],
-    unlock: 'stars',
   },
   'parent-baby': {
     cover: { lines: ['Infancy'], sub: '3 to 12 months', from: '#2c6e73', to: '#0b2426', accent: '#aee9e2', motif: 'rattle' },
     tagline: 'Small habits that prevent big accidents',
     category: 'early',
     charities: [charity.lullaby, charity.capt, charity.homeStart],
-    unlock: 'earrings',
   },
   'parent-toddler': {
     cover: { lines: ['The toddler', 'years'], sub: '1 to 3 years', from: '#b5542a', to: '#341508', accent: '#ffd0b0', motif: 'blocks' },
     tagline: "Stay calm when they can't",
     category: 'early',
     charities: [charity.capt, charity.homeStart, charity.familyLives],
-    unlock: 'beanie',
   },
   'parent-preschool': {
     cover: { lines: ['Pre-school', 'years'], sub: '3 to 5 years', from: '#5b7f2a', to: '#18240a', accent: '#dcf0ad', motif: 'kite' },
     tagline: 'Answer the questions they ask out loud',
     category: 'early',
     charities: [charity.nspcc, charity.familyLives, charity.homeStart],
-    unlock: 'headband',
   },
   'parent-school': {
     cover: { lines: ['The primary', 'years'], sub: '5 to 11 years', from: '#2e5e8c', to: '#0b1b2c', accent: '#b3d3f2', motif: 'pencil' },
     tagline: 'Be the person they tell',
     category: 'growing',
     charities: [charity.nspcc, charity.kidscape, charity.youngMinds],
-    unlock: 'cap',
   },
   'parent-teen': {
     cover: { lines: ['Adoles-', 'cence'], sub: '11 to 18 years', from: '#4b2c7a', to: '#150b26', accent: '#d6c2f6', motif: 'headphones' },
     tagline: 'Stay close while they grow up',
     category: 'growing',
     charities: [charity.youngMinds, charity.theMix, charity.brook],
-    unlock: 'headphones',
   },
   'parent-adoption': {
     cover: { lines: ['Adoption', '& kinship'], sub: 'Any age', from: '#8c3b4a', to: '#260e13', accent: '#f8c0ca', motif: 'house' },
     tagline: 'Honesty, patience and belonging',
     category: 'family',
     charities: [charity.adoptionUk, charity.kinship, charity.fostering],
-    unlock: 'flower',
   },
   'parent-you': {
     cover: { lines: ['Parental', 'wellbeing'], sub: 'Any age', from: '#3d6b55', to: '#0f1f17', accent: '#c6e8d4', motif: 'teacup' },
     tagline: 'Look after the person looking after them',
     category: 'family',
     charities: [charity.familyLives, charity.gingerbread, charity.mind],
-    unlock: 'freckles',
   },
   interview: {
     cover: { lines: ['Interview', 'skills'], from: '#004225', to: '#050602', accent: '#e2c068', motif: 'bubbles' },
     tagline: "Know what they're really asking",
     category: 'careers',
     charities: [charity.kingsTrust, charity.autism, charity.adhd],
-    unlock: 'glasses',
   },
   administrator: {
     cover: { lines: ['Office', '& admin'], from: '#005c4c', to: '#021b17', accent: '#a7e6d7', motif: 'calendar' },
     tagline: 'The unwritten rules of office life',
     category: 'careers',
     charities: [charity.kingsTrust, charity.shaw, charity.mind],
-    unlock: 'bowtie',
   },
   'customer-service': {
     cover: { lines: ['Customer', 'service'], from: '#2f6690', to: '#0b1e2e', accent: '#a9d0ee', motif: 'headset' },
     tagline: 'Stay calm, stay honest, solve it',
     category: 'careers',
     charities: [charity.kingsTrust, charity.shaw, charity.mind],
-    unlock: 'headset',
   },
   'care-support': {
     cover: { lines: ['Health &', 'social care'], from: '#6b4a8c', to: '#1d1228', accent: '#e0cdf3', motif: 'care' },
@@ -340,25 +323,3 @@ export const courses: Record<SetId, Course> = {
   },
 };
 
-// Character items. Each is unlocked by finishing a course (see `unlock` above).
-// One item can be worn in each slot. They are drawn in src/scripts/avatar.ts.
-export const accessories = {
-  heart: { name: 'Heart pin', slot: 'detail' },
-  scarf: { name: 'Scarf', slot: 'neck' },
-  stars: { name: 'Star clips', slot: 'detail' },
-  earrings: { name: 'Hoop earrings', slot: 'detail' },
-  beanie: { name: 'Beanie', slot: 'head' },
-  headband: { name: 'Headband', slot: 'head' },
-  cap: { name: 'Cap', slot: 'head' },
-  headphones: { name: 'Headphones', slot: 'head' },
-  flower: { name: 'Flower', slot: 'detail' },
-  freckles: { name: 'Freckles', slot: 'face' },
-  glasses: { name: 'Glasses', slot: 'face' },
-  bowtie: { name: 'Bow tie', slot: 'neck' },
-  headset: { name: 'Headset', slot: 'head' },
-  badge: { name: 'Respect badge', slot: 'detail' },
-  shades: { name: 'Sunglasses', slot: 'face' },
-} as const;
-
-export type AccessoryId = keyof typeof accessories;
-export type Slot = (typeof accessories)[AccessoryId]['slot'];

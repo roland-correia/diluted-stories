@@ -1,27 +1,27 @@
 # The painted cast: art brief
 
-Good Call's characters are moving from drawings made in code to **painted characters**: original
-characters in the polished 3D style of modern animated films, with a full set of poses so they can
-wave, cheer, think, laugh and blink. This page is the brief: the style, the cast, how to paint
-each one, and how to bring the pictures into the app.
+Good Call's characters are **painted characters**: original characters in the polished 3D style
+of modern animated films, with a set of poses so they can wave, cheer, think, laugh and blink.
+This page is the brief: the style, the cast, how to paint each one, and how to bring the
+pictures into the app. Amara is the first, and everyone's character to begin with.
 
-To make them move naturally, each character can also have short motion clips:
-see [character-motion.md](character-motion.md). The scenes they stand in are briefed in
-[view-art.md](view-art.md).
-
-The quickest way to paint them is automatically, with `tools/characters/paint.mjs` (below). The
-exact prompts for every character and pose, for painting by hand, are in
-[character-prompts.md](character-prompts.md).
+The exact prompts for every character and pose are in [character-prompts.md](character-prompts.md).
+They can be painted by hand, or automatically with `tools/characters/paint.mjs` (below).
 
 ## How it works in the app
 
 - The cast is listed in `src/lib/cast.ts`: 29 original characters. Visitors can choose 23 of them
   (8 from the start, and one more for each course they finish, wearing that course's item). The
   other 6, teenagers and children, appear only in the scenes.
-- A character appears in the app once their **idle** picture is processed. Until then, everything
-  works as before with the drawn characters. Nothing breaks if only some are done.
+- A character appears in the app once their **idle** picture is processed. Nothing breaks if only
+  some are done: the scenes add other people once there are enough of an age to vary.
 - The other poses are optional and can be added later. A move without a painted pose plays with
-  the idle picture instead: the whole figure hops, sways or turns.
+  the idle picture instead.
+- **The showroom.** Left alone, the Profile stage glides in to each detail of the character
+  (face, hair, top, trousers, shoes), with a caption. Each character's close-ups are listed as
+  `showcase` in `src/lib/cast.ts`: where to look, in the figure's units (120 wide, 222 tall, feet
+  at y 214), how close, and what to call it. Measure them on the processed idle picture. Paint at
+  2000 pixels tall or more so the close-ups stay sharp.
 
 | Pose | What it is | Where it shows |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Aim for the appeal of a big-studio animated film, in a look that is our own.
 - **Rich materials.** Soft skin with natural texture and a little translucency, finely detailed
   hair, fabrics with visible weave and stitching.
 - **Warm, soft light.** A key light from the upper left, a gentle rim light, no harsh shadows.
-  Every character is lit the same way, so they belong together and sit well on the photo views.
+  Every character is lit the same way, so they belong together.
 - **Everyday clothes,** true to who each person is, with one colour that makes them easy to spot.
 - **Diverse and specific.** Skin tones, hair textures, ages, bodies and backgrounds as written in
   each prompt. Do not lighten skin or smooth hair textures; repaint if the tool drifts.

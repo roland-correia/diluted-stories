@@ -1,4 +1,5 @@
-// Everything this domain saves in a visitor's browser (localStorage), shown on the
+// Everything this domain saves in a visitor's browser (localStorage, and sessionStorage
+// where marked), shown on the
 // Cookies policy page and removed by its "Clear what this site has saved" button.
 //
 // KEEP THIS IN STEP WITH THE CODE. If a site or app starts saving something new
@@ -6,9 +7,9 @@
 // below. Setting a cookie or adding analytics also means asking for permission
 // first, so it needs a consent banner as well as a line here.
 //
-// Keys come from: src/scripts/settings.ts, apps/good-call/src/scripts/{settings,progress,store}.ts,
+// Keys come from: src/scripts/settings.ts, apps/good-call/src/scripts/{settings,progress,store,deck}.ts,
 // apps/5-minute-mandarin/src/scripts/{settings,progress}.ts and apps/5-minute-mandarin/src/app/store.ts.
-export const STORAGE_UPDATED = '27 November 2026';
+export const STORAGE_UPDATED = '28 November 2026';
 
 export const storage = [
   {
@@ -28,8 +29,14 @@ export const storage = [
   },
   {
     key: 'gc-profile',
-    what: 'Your character (its name, look, the items it wears and the view it stands in), the courses you saved, the course you read last, the habits you planned at the end of modules and how they went, and which achievements you have already been shown.',
+    what: 'Your character (its name, who you play and its background colour), the courses you saved, the course you read last, the habits you planned at the end of modules and how they went, and which achievements and new characters you have already been shown.',
     where: 'Good Call',
+  },
+  {
+    key: 'gc-skips',
+    what: 'How many times you have used "Skip for now" in this visit, so it stops being offered after three. Kept only until you close the tab.',
+    where: 'Good Call',
+    session: true,
   },
   {
     key: 'gc-stats',
