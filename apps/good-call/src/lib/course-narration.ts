@@ -7,7 +7,6 @@
 import { sectionsOf, slugOf, type Scenario, type Section } from './scenarios';
 import { sets, type SetId } from './site';
 import { moduleOf } from './modules';
-import { courses, accessories } from './courses';
 import { donePieces, introPieces, learnPieces, recapPieces, wordsPieces, wrapPieces } from './narration';
 import { takeawaysFor } from './takeaways';
 
@@ -51,6 +50,5 @@ export function courseNarration(id: SetId, scenarios: Scenario[]) {
     });
     if (module) steps.set(`wrap-${topic.id}`, { wrap: wrapPieces({ key: `wrap-${topic.id}`, habit: module.habit }) });
   });
-  const unlock = courses[id].unlock;
-  return { steps, done: donePieces({ course: sets[id].name, unlock: unlock ? accessories[unlock].name : undefined }) };
+  return { steps, done: donePieces({ course: sets[id].name }) };
 }

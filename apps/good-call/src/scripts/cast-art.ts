@@ -1,6 +1,5 @@
-// Draws a member of the painted cast (src/lib/cast.ts) in the same frame as the drawn
-// character (characterSvg in ./avatar.ts): 120 x 222, feet on the ground at y 214. So the
-// stage, the scenes and the reactions work the same for both.
+// Draws a member of the painted cast (src/lib/cast.ts): 120 x 222 units, feet on the
+// ground at y 214, the frame the stage and the scenes place characters in.
 //
 // Each pose is an image cut out and framed by tools/characters, 180 x 222 in these
 // units (900 x 1110 pixels) with the character centred at x 60, so a waving arm has

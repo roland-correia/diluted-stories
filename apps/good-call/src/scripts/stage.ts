@@ -1,123 +1,75 @@
-// Brings the full-length character to life on a "stage" ([data-stage]). Hovering over
-// it makes it livelier, and a tap or click (or Enter, as the stage is a button) makes it
-// do a move. There are three kinds of character:
+// Brings the character to life on a "stage" ([data-stage]): a member of the painted cast
+// (src/lib/cast.ts), standing on its spot, breathing and blinking.
 //
-// - Drawn (src/scripts/avatar.ts): breathes and blinks, wanders a few steps left and
-//   right, and now and then waves, jumps, dances, cheers, twirls, laughs or shows a heart.
-// - Painted, with motion clips (src/scripts/motion.ts): stays on its spot and moves like
-//   film, idling, waving, cheering, laughing, thinking, turning and stepping about.
-// - Painted, with still poses only: stays on its spot, breathes and blinks, and fades
-//   gently into a wave, a cheer, a laugh or a thinking pose and back.
+// - A tap or click (or Enter, as the stage is a button) makes them do a move: a wave, a
+//   cheer, a laugh, a thinking pose or a heart. They never walk about.
+// - Left alone for a few seconds, the stage becomes a showroom: the camera glides in to
+//   one detail after another (face, hair, top, trousers, shoes), drifting slowly on each,
+//   with a caption naming it, then pulls back to the whole figure and starts again. A tap
+//   brings the camera straight back and the move plays.
 //
-// On a painted view (src/lib/views.ts) the character stands on the scene's ground, at
-// the scene's scale, lit to match.
-//
-// People who ask their device for reduced motion get a still character: no walking and
-// no moves, and the breathing and blinking are switched off in the CSS.
+// People who ask their device for reduced motion get a still character: no moves and no
+// showroom, and the breathing and blinking are switched off in the CSS.
 
-import { characterSvg } from './avatar';
-import { mountMotion, type MotionPlayer } from './motion';
+import { castOf, characterSvg } from './avatar';
 import type { Character } from '../lib/game';
-import { hasArt, motionOf } from '../lib/cast';
-import { isView, paintedView, viewHtml, type ViewId } from '../lib/views';
+import { cast, type CastMember, type Shot } from '../lib/cast';
 
-const DRAWN_MOVES = ['wave', 'jump', 'dance', 'cheer', 'heart', 'twirl', 'laugh', 'wave', 'jump'] as const;
-const STILL_MOVES = ['wave', 'cheer', 'laugh', 'think', 'heart', 'wave'] as const;
-type Move = (typeof DRAWN_MOVES)[number] | (typeof STILL_MOVES)[number];
-const MOVE_TIME: Record<Move, number> = { wave: 1600, jump: 900, dance: 2000, cheer: 1300, heart: 1500, twirl: 1000, laugh: 1400, think: 1900 };
+const MOVES = ['wave', 'cheer', 'laugh', 'think', 'heart', 'wave', 'cheer'] as const;
+type Move = (typeof MOVES)[number];
+const MOVE_TIME: Record<Move, number> = { wave: 1600, cheer: 1300, laugh: 1400, think: 1900, heart: 1500 };
 
-// What a painted character with clips does when tapped, and on its own now and then.
-const TAP_CLIPS = ['wave', 'cheer', 'laugh'];
-const IDLE_CLIPS = ['think', 'turn', 'walk', 'wave', 'think', 'walk'];
+const QUIET = 4500; // how long without a tap before the showroom starts
+const TRAVEL = 1700; // the camera's glide from one shot to the next
+const HOLD = 2900; // the slow drift on each detail
+const WIDE = 3200; // the pause on the whole figure before going round again
+const RETURN = 650; // back to the whole figure after a tap
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const pick = <T>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)];
 
 export interface Stage {
-  /** Redraw the character after its look changes. */
+  /** Show the character again after a new choice. */
   draw: (character: Character) => void;
   /** Make the character do a move straight away. */
   emote: (name?: Move) => void;
-  /** Change the place the character stands in (src/lib/views.ts). */
-  setView: (view: ViewId) => void;
 }
 
-export function mountStage(stage: HTMLElement, character: Character, view: unknown = 'studio'): Stage {
-  const backdrop = document.createElement('div');
-  backdrop.className = 'stage-view';
+export function mountStage(stage: HTMLElement, character: Character): Stage {
+  // The rig is what the camera moves: the character, standing in the middle.
+  const rig = document.createElement('div');
+  rig.className = 'rig';
   const walker = document.createElement('div');
   walker.className = 'walker';
-  stage.replaceChildren(backdrop, walker);
+  rig.append(walker);
+  const caption = document.createElement('p');
+  caption.className = 'shot-caption';
+  caption.setAttribute('aria-hidden', 'true');
+  stage.replaceChildren(rig, caption);
 
-  let scene: ReturnType<typeof paintedView>;
-
-  function setView(next: ViewId) {
-    backdrop.innerHTML = viewHtml(next);
-    stage.dataset.view = next;
-    // On a painted view, the character stands on its ground.
-    scene = paintedView(next);
-    stage.toggleAttribute('data-grounded', Boolean(scene));
-    stage.style.setProperty('--light', scene?.light ?? 'none');
-    ground();
-  }
-
-  /**
-   * Puts the feet on the painted scene's ground, at the scene's scale. The picture covers
-   * the stage, anchored at the bottom, so it is drawn at least as tall as the stage and
-   * as tall as its width needs.
-   */
-  function ground() {
-    if (!scene) return;
-    const shown = Math.max(stage.clientHeight, stage.clientWidth / scene.aspect);
-    const feet = (1 - scene.ground) * shown; // from the bottom of the stage
-    const tall = (scene.figure * shown * 222) / 206; // the figure is 206 of the drawing's 222 units
-    stage.style.setProperty('--walker-w', `${((tall * 120) / 222).toFixed(1)}px`);
-    stage.style.setProperty('--walker-bottom', `${(feet - (tall * 8) / 222).toFixed(1)}px`);
-  }
-  new ResizeObserver(ground).observe(stage);
-
-  let x = 0;
+  let shots: Shot[] = [];
   let busy = false;
-  let timer = 0;
-  let painted = false;
-  let player: MotionPlayer | null = null;
+  let showing = false;
+  let quiet = 0;
+  let step = 0;
+  let visible = true;
 
   const svg = () => walker.querySelector<SVGSVGElement>('svg.char');
 
   function draw(next: Character) {
-    player?.destroy();
-    player = null;
-    painted = hasArt(next.cast);
-    stage.toggleAttribute('data-painted', painted);
-    // A painted character stays on its spot.
-    x = 0;
-    walker.style.transitionDuration = '0s';
-    walker.style.setProperty('--x', '0px');
-    walker.style.setProperty('--dir', '1');
     walker.innerHTML = characterSvg(next);
-    if (painted && hasArt(next.cast) && !reducedMotion.matches) {
-      const clips = motionOf(next.cast);
-      if (clips.length) {
-        const mounted = mountMotion(
-          walker,
-          next.cast,
-          clips,
-          () => svg()?.classList.add('motion-on'),
-          () => {
-            svg()?.classList.remove('motion-on');
-            player = null;
-          },
-        );
-        player = mounted;
-      }
+    shots = (cast[castOf(next)] as CastMember).showcase ?? [];
+    if (showing) {
+      stopShowcase(0);
+      wait();
     }
   }
 
-  /** A move made of the drawing's own parts, or the painted still poses. */
-  function pose(name: Move) {
+  // ---------------------------------------------------------------- moves
+
+  function emote(name: Move = MOVES[Math.floor(Math.random() * MOVES.length)]) {
     const figure = svg();
-    if (!figure || reducedMotion.matches) return;
-    figure.classList.remove('is-walking', ...Object.keys(MOVE_TIME).map((e) => `emote-${e}`));
+    if (!figure || busy || reducedMotion.matches) return;
+    figure.classList.remove(...Object.keys(MOVE_TIME).map((m) => `emote-${m}`));
     void figure.getBoundingClientRect(); // restart the animation if the same move repeats
     figure.classList.add(`emote-${name}`);
     busy = true;
@@ -127,66 +79,108 @@ export function mountStage(stage: HTMLElement, character: Character, view: unkno
     }, MOVE_TIME[name]);
   }
 
-  function emote(name?: Move) {
-    if (reducedMotion.matches) return;
-    if (player?.busy()) return;
-    if (player) {
-      // Moves the clips do not have fall back to a wave.
-      const clip = name && player.has(name) ? name : pick(TAP_CLIPS.filter((c) => player!.has(c)).concat('wave'));
-      if (player.play(clip)) return;
+  // ---------------------------------------------------------------- the showroom
+
+  /** Points the camera at a shot (or the whole figure), gliding there over `ms`. */
+  function camera(shot: Shot | null, ms: number, drift = 0) {
+    rig.style.transition = `transform ${ms}ms ${drift ? 'cubic-bezier(0.3, 0, 0.7, 1)' : 'cubic-bezier(0.45, 0.05, 0.25, 1)'}`;
+    if (!shot) {
+      rig.style.transform = 'none';
+      return;
     }
-    if (busy) return;
-    if (painted) pose(name && (STILL_MOVES as readonly string[]).includes(name) ? name : pick(STILL_MOVES));
-    else pose(name ?? pick(DRAWN_MOVES));
+    // Where the shot's spot is on the rig, and the move that brings it to the middle of
+    // the stage, closer by `zoom` (and a touch closer, and a touch across, while drifting).
+    const zoom = shot.zoom * (1 + 0.06 * drift);
+    const x = walker.offsetLeft + (shot.x / 120) * walker.offsetWidth;
+    const y = walker.offsetTop + (shot.y / 222) * walker.offsetHeight;
+    const across = drift * stage.clientWidth * 0.015 * (step % 2 ? 1 : -1);
+    const tx = stage.clientWidth / 2 - zoom * x + across;
+    const ty = stage.clientHeight * 0.47 - zoom * y;
+    rig.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${zoom.toFixed(3)})`;
   }
 
-  function walk() {
-    const figure = svg();
-    if (!figure) return;
-    // Room to roam: the stage's width, less the character's own width and a margin.
-    const room = Math.max(0, (stage.clientWidth - walker.clientWidth) / 2 - 12);
-    if (room < 20) return emote();
-    const target = Math.round((Math.random() * 2 - 1) * room);
-    const distance = Math.abs(target - x);
-    if (distance < 24) return emote();
-    const seconds = distance / 55;
-    walker.style.setProperty('--dir', target < x ? '-1' : '1');
-    walker.style.transitionDuration = `${seconds}s`;
-    walker.style.setProperty('--x', `${target}px`);
-    figure.classList.add('is-walking');
-    busy = true;
-    x = target;
-    window.setTimeout(() => {
-      svg()?.classList.remove('is-walking');
-      busy = false;
-    }, seconds * 1000);
+  let timer = 0;
+  const after = (ms: number, then: () => void) => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(then, ms);
+  };
+
+  function say(shot: Shot | null) {
+    caption.classList.remove('on');
+    if (!shot) return;
+    caption.innerHTML = `<span>${shot.label}</span>${shot.detail}`;
+    void caption.offsetWidth;
+    caption.classList.add('on');
   }
 
   function next() {
-    window.clearTimeout(timer);
-    const lively = stage.classList.contains('excited');
-    const wait = painted ? 5200 + Math.random() * 4800 : lively ? 1600 + Math.random() * 1200 : 3200 + Math.random() * 2800;
-    timer = window.setTimeout(next, wait);
-    if (busy || reducedMotion.matches || document.hidden) return;
-    if (player) {
-      if (!player.busy()) player.play(pick(IDLE_CLIPS.filter((c) => player!.has(c)).concat('wave')));
-    } else if (painted) {
-      // Still poses: an occasional, gentle move. Mostly it just breathes and blinks.
-      if (Math.random() < 0.5) emote();
-    } else if (Math.random() < 0.45) walk();
-    else emote();
+    if (!showing) return;
+    if (step >= shots.length) {
+      // Back to the whole figure for a moment, then round again.
+      step = 0;
+      say(null);
+      camera(null, TRAVEL);
+      after(TRAVEL + WIDE, next);
+      return;
+    }
+    const shot = shots[step];
+    say(null);
+    camera(shot, TRAVEL);
+    after(TRAVEL, () => {
+      say(shot);
+      camera(shot, HOLD, 1);
+      after(HOLD, () => {
+        step += 1;
+        next();
+      });
+    });
   }
 
-  stage.addEventListener('pointerenter', () => {
-    stage.classList.add('excited');
-    if (!busy) emote(painted ? 'wave' : undefined);
+  function startShowcase() {
+    if (showing || !shots.length || reducedMotion.matches || !visible || document.hidden) return;
+    showing = true;
+    step = 0;
+    stage.classList.add('showcase');
+    next();
+  }
+
+  function stopShowcase(ms = RETURN) {
+    window.clearTimeout(timer);
+    showing = false;
+    say(null);
+    stage.classList.remove('showcase');
+    camera(null, ms);
+  }
+
+  /** Starts the showroom after a quiet moment. */
+  function wait() {
+    window.clearTimeout(quiet);
+    quiet = window.setTimeout(startShowcase, QUIET);
+  }
+
+  // ---------------------------------------------------------------- taps
+
+  stage.addEventListener('click', () => {
+    if (showing) {
+      stopShowcase();
+      window.setTimeout(() => emote(), RETURN * 0.6);
+    } else emote();
+    wait();
   });
-  stage.addEventListener('pointerleave', () => stage.classList.remove('excited'));
-  stage.addEventListener('click', () => emote());
 
-  setView(isView(view) ? view : 'studio');
+  // Rest when nobody can see it.
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (!visible && showing) stopShowcase(0);
+    if (visible) wait();
+  }).observe(stage);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && showing) stopShowcase(0);
+    if (!document.hidden) wait();
+  });
+
   draw(character);
-  timer = window.setTimeout(next, 1400);
+  wait();
 
-  return { draw, emote, setView };
+  return { draw, emote };
 }

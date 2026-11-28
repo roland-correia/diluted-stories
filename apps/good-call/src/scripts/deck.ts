@@ -5,7 +5,8 @@
 // - One big button at the bottom always says what happens next: "Let's go",
 //   "Next", "Try it" (into the questions), "Make the call", "Continue",
 //   "Next module", "My results". Labels stay short, so they fit a 320px screen.
-//   Back is beside it, and "Skip for now" sits under each question.
+//   Back is beside it, and "Skip for now" sits under each question (at most three
+//   skips a visit).
 // - Move also by swiping left and right on a touch screen, or with the arrow keys.
 // - The reader opens where the visitor left off: the next unanswered question, or
 //   the intro of the next module they have not started.
@@ -27,6 +28,28 @@ import { readStats, updateProfile } from './store';
 import { POINTS, DAILY_GOAL, dayKey } from '../lib/game';
 import { drawScenes } from './scene';
 import { addToCalendar, nextMoments } from './ics';
+
+// "Skip for now" is offered for at most three skips in a visit (this browser tab's
+// session), so questions are answered rather than passed over. After the third, it no
+// longer shows until the next visit.
+const MAX_SKIPS = 3;
+const SKIPS_KEY = 'gc-skips';
+function skipsUsed(): number {
+  try {
+    return Number(sessionStorage.getItem(SKIPS_KEY)) || 0;
+  } catch {
+    return skipsThisPage;
+  }
+}
+let skipsThisPage = 0;
+function countSkip() {
+  skipsThisPage = skipsUsed() + 1;
+  try {
+    sessionStorage.setItem(SKIPS_KEY, String(skipsThisPage));
+  } catch {
+    // Private browsing can block storage: the count then lasts for this page.
+  }
+}
 
 /** Sent on `document` each time a different step is shown, so the Listen button can stop. */
 export const SLIDE_EVENT = 'gc:slide';
@@ -211,7 +234,7 @@ function setUpDeck(deck: HTMLElement) {
     next.classList.toggle('nudge', answered);
 
     const skip = current.querySelector<HTMLButtonElement>('[data-skip]');
-    if (skip) skip.hidden = answered;
+    if (skip) skip.hidden = answered || skipsUsed() >= MAX_SKIPS;
   }
 
   // ---------------------------------------------------------------- the summary
@@ -242,7 +265,7 @@ function setUpDeck(deck: HTMLElement) {
     summary.querySelector('[data-next-module]')?.classList.toggle('ghost', !complete);
     summary.querySelector<HTMLElement>('[data-done-kicker]')!.textContent = complete ? 'Course complete' : 'Your progress';
 
-    // Points earned in this course, and the item it unlocks once finished.
+    // Points earned in this course, and the character it unlocks once finished.
     const points = answers.reduce((sum, answer) => sum + (answer ? POINTS[answer.call] : 0), 0) + (complete ? POINTS.courseComplete : 0);
     summary.querySelector<HTMLElement>('[data-reward-points]')!.textContent = `${points} ${points === 1 ? 'point' : 'points'} earned`;
     const item = summary.querySelector<HTMLElement>('[data-reward-item]');
@@ -365,7 +388,10 @@ function setUpDeck(deck: HTMLElement) {
   // "Skip for now" under a question, and turning a flip card back over by tapping its back.
   stage.addEventListener('click', (event) => {
     const target = event.target as HTMLElement;
-    if (target.closest('[data-skip]')) goNext();
+    if (target.closest('[data-skip]')) {
+      countSkip();
+      goNext();
+    }
     const back = target.closest('.flip[open] > p');
     if (back) {
       const flip = back.parentElement as HTMLDetailsElement;

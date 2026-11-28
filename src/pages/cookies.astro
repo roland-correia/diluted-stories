@@ -99,7 +99,7 @@ const linkedSites = [...socials.map((social) => social.name), 'WhatsApp'].join('
       let failed = false;
       for (const item of storage) {
         try {
-          localStorage.removeItem(item.key);
+          ('session' in item && item.session ? sessionStorage : localStorage).removeItem(item.key);
         } catch {
           failed = true;
         }

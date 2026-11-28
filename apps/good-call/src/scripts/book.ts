@@ -4,7 +4,6 @@
 import { PROGRESS_EVENT, readProgress } from './progress';
 import { courseStates, PROFILE_EVENT, readProfile, updateProfile } from './store';
 import { avatarSvg } from './avatar';
-import { accessories, type AccessoryId } from '../lib/courses';
 
 const page = document.querySelector<HTMLElement>('[data-book-page]');
 
@@ -57,19 +56,12 @@ if (page) {
     save.setAttribute('aria-pressed', String(saved));
     save.setAttribute('aria-label', saved ? 'Saved to your profile. Remove it' : 'Save this course to your profile');
 
-    // The item this course unlocks, shown on the visitor's own character.
-    const unlock = page!.querySelector<HTMLElement>('[data-unlock-preview]');
+    // The character this course unlocks, on the visitor's own background.
+    const unlock = page!.querySelector<HTMLElement>('[data-unlock-cast]');
     if (unlock) {
-      const item = unlock.dataset.unlockPreview as AccessoryId;
-      const character = { ...profile.character };
-      // Wear it in the preview, in place of anything else in the same place.
-      const slot = accessories[item].slot;
-      character.wearing = [...character.wearing.filter((worn) => worn in accessories && accessories[worn].slot !== slot), item];
-      // A visitor playing a painted character sees the one this course brings instead.
-      const joins = unlock.dataset.unlockCast;
-      unlock.innerHTML = avatarSvg(character.cast && joins ? { ...character, cast: joins } : character, 72);
+      unlock.innerHTML = avatarSvg({ ...profile.character, cast: unlock.dataset.unlockCast }, 72);
       page!.querySelector<HTMLElement>('[data-unlock-state]')!.textContent = state.complete
-        ? 'Unlocked. Wear it from your profile.'
+        ? 'Unlocked. Choose them from your profile.'
         : `${plural(state.total - state.answered, 'question')} to go.`;
     }
 

@@ -16,7 +16,7 @@ import {
   readProfile,
   readStats,
   unlockedAchievements,
-  unlockedItems,
+  unlockedCast,
   writeProfile,
   writeStats,
 } from './store';
@@ -25,7 +25,7 @@ import { achievements, dayKey } from '../lib/game';
 
 /** Send this on `document` to announce anything newly earned straight away. */
 export const CELEBRATE_EVENT = 'gc:celebrate';
-import { accessories } from '../lib/courses';
+import { cast, hasArt, type CastId, type CastMember } from '../lib/cast';
 
 // ---------------------------------------------------------------- time spent
 
@@ -107,10 +107,11 @@ function celebrate() {
     if (a) toast(`Achievement unlocked: ${a.name}`, a.praise);
     fresh.push(id);
   }
-  for (const item of unlockedItems(courseStates())) {
-    const key = `item:${item}`;
-    if (seen.has(key)) continue;
-    toast(`New for your character: ${accessories[item].name}`, 'Try it on in your profile.');
+  // A character unlocked by a course (not those open from the start), once their art is here.
+  for (const id of unlockedCast(courseStates())) {
+    const key = `cast:${id}`;
+    if (seen.has(key) || !(cast[id as CastId] as CastMember).unlock || !hasArt(id)) continue;
+    toast(`New character: ${cast[id as CastId].name}`, 'Choose them in your profile.');
     fresh.push(key);
   }
 

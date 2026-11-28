@@ -62,13 +62,13 @@ Each set (a course) is split into modules, listed in `categories` in `src/lib/si
 shown. Every course has two pages:
 
 - **The book page**, `/courses/<set>/`: the cover, progress, what it covers, a card per module with
-  its scene, the character item it unlocks, the charities connected to it, and a Start (or
+  its scene, the character it unlocks, the charities connected to it, and a Start (or
   Continue) button.
 - **The reader**, `/practice/<set>/`: short steps, one screen at a time (`src/scripts/deck.ts`).
   Each module runs: an intro with one idea, its lesson as cards to tap through (if it has one), its
   key words, its questions, what you learned (three lessons from its questions), then a wrap-up with
   how the module went and one habit to plan. After the last module, a
-  summary shows the results, the points earned and the item unlocked. One big button at the bottom
+  summary shows the results, the points earned and the character unlocked. One big button at the bottom
   always says what happens next ("Let's go", "Next", "Try it", "Make the call", "Continue", "Next
   module", "My results"), with Back beside it and Listen (read aloud by the browser). Swiping and the
   arrow keys work too. The bar at the top has one segment per module, the current one wider. It
@@ -88,7 +88,7 @@ scene (see below).
    `live: true`. The group decides which shelf of the home page it sits on: `everyday`,
    `parenting` or `work`. Sets marked `live: false` show as "Coming soon".
 2. Add it to `courses` in `src/lib/courses.ts`: its cover (title lines, colours and picture), the line
-   on its book page, its Explore category, its charities and the character item it unlocks.
+   on its book page, its Explore category and its charities. The character it unlocks is in `src/lib/cast.ts`.
 3. Add its name to the `set` list in `src/content.config.ts`.
 4. Create `src/content/scenarios/<set>/` and add scenarios to it.
 5. Give each module a lesson or a brief, and a default scene (see below).
@@ -201,40 +201,22 @@ site lists every key (`src/data/storage.ts` in the repository root); keep it in 
 - **Points are collected, not spent, for now.** Turning them into real donations to each course's
   charities is planned but not released, and the pages say so. Before it is switched on, it needs an
   agreement with each charity (in the UK, the commercial participator rules apply).
-- **The character** is drawn as SVG (`src/scripts/avatar.ts`) in a friendly, animated-film style of
-  our own: a big head on a small, chunky body, large eyes with two catchlights, thick brows, a button
-  nose, rosy cheeks, full hair with a sheen and soft light from the top left. It is a portrait in small
-  places and full length on the Profile tab, in the builder and in scenes, and the eye colour follows
-  the hair and skin chosen. `src/scripts/stage.ts` makes it breathe (a little squash and stretch),
-  blink, glance around, walk about and do moves: wave, jump, dance, cheer, twirl, laugh and a heart,
-  with a grin, happy squinting eyes and bouncing hair for the happy ones. In scenes it cheers or nods
-  at each call, and the other people gesture as if talking; their face shapes vary, and children are
-  drawn with bigger heads and never grey or bearded. Clothes and features (eight hairstyles,
-  including braids and spiky; T-shirt, hoodie, shirt or dress; trousers, shorts or skirt; facial
-  hair; lashes) are open to every character, with no gender labels. Finishing a course unlocks the
-  item named in `courses`. The name appears on each card ("Playing as Sam") and in the question.
-- **The painted cast** (`src/lib/cast.ts`) is 29 original characters in a polished 3D animated-film
-  style, painted with Google's Gemini image model by `tools/characters/paint.mjs` (or by hand) from the
-  brief and prompts in `docs/character-art.md` and `docs/character-prompts.md`, then cut out and framed by `tools/characters/process.mjs` into
-  `public/characters/` (listed in `src/data/cast-art.json`). Visitors can choose one instead of
-  making their own: eight from the start, and one more for each course finished, who wears that
-  course's item. The scenes draw their other people, adults, teenagers and children, from the cast.
-  Each pose (idle, blink, wave, cheer, think, laugh) is a layered image, and the moves show the
-  right one (`src/scripts/cast-art.ts`). A character appears only once their art is added; until
-  then the drawn characters are used. For natural movement, a character can also have motion
-  clips (idle, wave, cheer, laugh, think, turn, walk; `docs/character-motion.md`), each starting
-  and ending on the idle picture: `src/scripts/motion.ts` plays them on a canvas, putting back
-  their transparency as it goes, and fades between them seamlessly. Painted characters stay on
-  their spot rather than gliding about.
-- **Painted views** (`docs/view-art.md`, `tools/views/process.mjs`) replace a view's photograph
-  with a scene in the cast's own style. The character stands on its ground, at its scale, with
-  a soft shadow and matching light (`ground`, `figure` and `light` in `src/data/view-art.json`).
-- **Views** (`src/lib/views.ts`) are the places the character stands on the Profile tab and in the
-  builder: the studio, and photographs of London, New York, Shanghai, Mumbai, the Cotswolds, the
-  seaside and the lakes, from Unsplash under the Unsplash License (credited on the About page and in
-  `public/views/CREDITS.txt`). Each is framed so its landmark sits beside the character, softly
-  graded, and drifts slowly like a camera move. "Change view" on the Profile tab moves to the next
-  one and remembers it on this device (`view` in `gc-profile`).
+- **The character** is a member of **the painted cast** (`src/lib/cast.ts`): original characters in
+  a polished 3D animated-film style, painted from the brief and prompts in `docs/character-art.md`
+  and `docs/character-prompts.md` (by hand, or with Gemini by `tools/characters/paint.mjs`), then
+  cut out and framed by `tools/characters/process.mjs` into `public/characters/` (listed in
+  `src/data/cast-art.json`). Amara is everyone's character to begin with; the rest of the cast
+  appears as their art is added, some open from the start and one unlocked by each course. The
+  scenes draw their other people from the cast once enough are painted. Visitors choose who they
+  play, a name and a background colour; the name appears on each card ("Playing as Sam") and in
+  the question.
+- **On the stage** (`src/scripts/stage.ts`) the character stands on its spot, breathing and
+  blinking. A tap plays a move: each pose (idle, blink, wave, cheer, think, laugh) is a layered
+  image, and the moves fade into the right one with a small, soft body movement
+  (`src/scripts/cast-art.ts`). Left alone, the stage becomes a showroom, like a car customiser's
+  showcase: the camera glides in to each detail in the character's `showcase` list (face, hair,
+  top, trousers, shoes), drifting slowly with a caption, then pulls back and starts again. A tap
+  brings it straight back. In scenes, the character cheers a good call and nods at the others.
 - **Ads are not used.** Unlocking outfits or earning points by watching ads was considered and left
   out for now: it needs an ad network account, a cookie consent banner and changes to the privacy
   notice, which currently promises no tracking.
@@ -247,18 +229,16 @@ site lists every key (`src/data/storage.ts` in the repository root); keep it in 
 src/content.config.ts    the rules every scenario must follow (the schema)
 src/content/scenarios/   the scenarios, one YAML file each, in a folder per set
 src/lib/site.ts          the sets, their categories (topics) and the three verdicts
-src/lib/courses.ts       each course as a book: cover, Explore category, charities and unlockable item
-src/lib/game.ts          character options, points, achievements, streak and time rules
+src/lib/courses.ts       each course as a book: cover, Explore category and charities
+src/lib/game.ts          the character, points, achievements, streak and time rules
 src/lib/modules.ts       each module's idea and habit, and the moments a habit can be tied to
 src/lib/lessons.ts       lessons: cards to tap through before a module's questions
 src/lib/takeaways.ts     each module's key words, and what you learned from its questions
-src/lib/views.ts         the places the character can stand on the Profile tab
 src/lib/option-order.ts  the fixed shuffle each scenario shows its answers in
 src/lib/scenes.ts        the illustrated scenes; scene-map.ts says which scene each scenario uses
 src/lib/narration.ts     what Listen says; speech.ts (pronunciation), voice-clips.ts (the recorded clips)
 tools/voice/             records the read-aloud clips (run locally, never in CI)
-tools/characters/        paints the cast with Gemini (paint.mjs), cuts out and frames them and their motion clips
-tools/views/             brings painted views into the app, with where the character stands
+tools/characters/        paints the cast with Gemini (paint.mjs), cuts out and frames them, writes their prompts
 src/lib/cast.ts          the painted cast: who they are, who unlocks them, which poses exist
 src/pages/               home (shelves), explore (search), profile and the character builder, a course's
                          book page, its reader, one scenario, about (the brand page)

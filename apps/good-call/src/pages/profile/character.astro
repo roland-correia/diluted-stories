@@ -1,70 +1,24 @@
 ---
-// The character builder. Visitors name their character and choose how they look;
-// finishing a course unlocks an item to wear, and some achievements unlock a
-// background. The character is saved in this browser only (src/scripts/character.ts)
-// and appears on the Profile tab and on every scenario card.
+// The character page. Visitors name their character, choose who they play from the
+// painted cast (src/lib/cast.ts), and pick a background colour; finishing a course
+// brings a new character to choose, and some achievements unlock a background. The
+// character is saved in this browser only (src/scripts/character.ts) and appears on the
+// Profile tab and in every scenario.
 import Base from '../../layouts/Base.astro';
 import InfoTip from '../../components/InfoTip.astro';
-import { accessories, courses, type AccessoryId, type Slot } from '../../lib/courses';
-import {
-  achievements,
-  backgrounds,
-  bonusBackgrounds,
-  bottomColours,
-  bottoms,
-  facialHair,
-  hairColours,
-  hairStyles,
-  outfits,
-  skins,
-  tops,
-} from '../../lib/game';
+import { achievements, backgrounds, bonusBackgrounds } from '../../lib/game';
 import { sets, type SetId } from '../../lib/site';
 import { href } from '../../lib/paths';
 import { cast, choosable } from '../../lib/cast';
 import { poseUrl } from '../../scripts/cast-art';
 
-const skinNames = ['Very light', 'Light', 'Medium', 'Tan', 'Brown', 'Deep'];
-const hairColourNames = ['Black', 'Dark brown', 'Light brown', 'Blonde', 'Red', 'Grey'];
-const hairStyleNames: Record<(typeof hairStyles)[number], string> = {
-  short: 'Short',
-  long: 'Long',
-  curly: 'Curly',
-  buzz: 'Buzz cut',
-  bun: 'Bun',
-  waves: 'Waves',
-  braids: 'Braids',
-  spiky: 'Spiky',
-};
-const topNames = ['Alpine green', 'Calm blue', 'Berry', 'Mustard', 'Violet', 'Charcoal'];
 const backgroundNames = ['Mint', 'Sky', 'Peach', 'Lavender', 'Sand', 'Mist'];
-const outfitNames: Record<(typeof outfits)[number], string> = { tee: 'T-shirt', hoodie: 'Hoodie', shirt: 'Shirt', dress: 'Dress' };
-const bottomNames: Record<(typeof bottoms)[number], string> = { trousers: 'Trousers', shorts: 'Shorts', skirt: 'Skirt' };
-const bottomColourNames = ['Navy', 'Olive', 'Brown', 'Black', 'Grey', 'Berry'];
-const facialNames: Record<(typeof facialHair)[number], string> = {
-  none: 'None',
-  stubble: 'Stubble',
-  moustache: 'Moustache',
-  beard: 'Beard',
-};
-
-const slots: { slot: Slot; name: string }[] = [
-  { slot: 'head', name: 'On your head' },
-  { slot: 'face', name: 'On your face' },
-  { slot: 'neck', name: 'Around your neck' },
-  { slot: 'detail', name: 'Finishing touch' },
-];
-// Which course unlocks each item.
-const unlockedBy = Object.fromEntries(
-  (Object.keys(courses) as SetId[]).filter((id) => courses[id].unlock).map((id) => [courses[id].unlock!, id]),
-) as Record<AccessoryId, SetId>;
-const itemsIn = (slot: Slot) => (Object.keys(accessories) as AccessoryId[]).filter((id) => accessories[id].slot === slot);
 const achievementName = (id: string) => achievements.find((a) => a.id === id)?.name ?? id;
 ---
 
 <Base
   title="Your character"
-  description="Name and style your Good Call character, and wear the items you unlock by finishing courses."
+  description="Name your Good Call character, choose who you play, and pick their background."
   path="/profile/character/"
   tab="profile"
 >
@@ -72,8 +26,7 @@ const achievementName = (id: string) => achievements.find((a) => a.id === id)?.n
     <h1>Your character</h1>
     <InfoTip id="info-character" label="About your character" title="Your character">
       <p>Your character plays the main part in every scenario, and appears on your profile.</p>
-      <p>Any character can wear anything. Finish a course to unlock something new to wear.</p>
-      {choosable.length > 0 && <p>Or choose one of the painted characters. Finishing a course brings a new one to choose.</p>}
+      <p>Finishing a course brings a new character to choose, as they join the cast.</p>
     </InfoTip>
   </div>
 
@@ -85,178 +38,29 @@ const achievementName = (id: string) => achievements.find((a) => a.id === id)?.n
       <input type="text" name="name" maxlength="20" autocomplete="nickname" placeholder="What should we call you?" />
     </label>
 
-    {
-      choosable.length > 0 && (
-        <fieldset class="cast-pick">
-          <legend>Choose your character</legend>
-          <div class="cast-grid">
-            <label class="cast-option">
-              <input type="radio" name="cast" value="" checked />
-              <span class="cast-face cast-own" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
-              </span>
-              <span class="cast-name">Make your own</span>
-            </label>
-            {choosable.map((id) => {
-              const unlock = (cast[id] as { unlock?: SetId }).unlock;
-              return (
-                <label class="cast-option">
-                  <input type="radio" name="cast" value={id} data-cast-course={unlock} disabled={Boolean(unlock)} />
-                  <span class="cast-face">
-                    <img src={poseUrl(id, 'portrait')} alt="" width="160" height="160" loading="lazy" decoding="async" />
-                  </span>
-                  <span class="cast-name">
-                    {cast[id].name}
-                    {unlock && <small data-lock-note>Finish {sets[unlock].name.split(':')[0]}</small>}
-                  </span>
-                </label>
-              );
-            })}
-          </div>
-          <p class="fine" data-cast-note hidden>
-            Painted characters come dressed as they are. To wear the items you unlock, make your own.
-          </p>
-        </fieldset>
-      )
-    }
-
-    <div class="own" data-own>
-    <fieldset>
-      <legend>Skin tone</legend>
-      <div class="swatches">
+    <fieldset class="cast-pick">
+      <legend>Choose your character</legend>
+      <div class="cast-grid">
         {
-          skins.map((colour, i) => (
-            <label class="swatch">
-              <input type="radio" name="skin" value={i} />
-              <span style={`--sw: ${colour}`}>
-                <span class="visually-hidden">{skinNames[i]}</span>
-              </span>
-            </label>
-          ))
+          choosable.map((id) => {
+            const unlock = (cast[id] as { unlock?: SetId }).unlock;
+            return (
+              <label class="cast-option">
+                <input type="radio" name="cast" value={id} data-cast-course={unlock} disabled={Boolean(unlock)} />
+                <span class="cast-face">
+                  <img src={poseUrl(id, 'portrait')} alt="" width="160" height="160" loading="lazy" decoding="async" />
+                </span>
+                <span class="cast-name">
+                  {cast[id].name}
+                  {unlock && <small data-lock-note>Finish {sets[unlock].name.split(':')[0]}</small>}
+                </span>
+              </label>
+            );
+          })
         }
       </div>
+      <p class="fine">More characters are on their way. Finishing a course will bring a new one to choose.</p>
     </fieldset>
-
-    <fieldset>
-      <legend>Hairstyle</legend>
-      <div class="options">
-        {
-          hairStyles.map((style) => (
-            <label class="option">
-              <input type="radio" name="hair" value={style} />
-              <span>{hairStyleNames[style]}</span>
-            </label>
-          ))
-        }
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Hair colour</legend>
-      <div class="swatches">
-        {
-          hairColours.map((colour, i) => (
-            <label class="swatch">
-              <input type="radio" name="hairColour" value={i} />
-              <span style={`--sw: ${colour}`}>
-                <span class="visually-hidden">{hairColourNames[i]}</span>
-              </span>
-            </label>
-          ))
-        }
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Facial hair</legend>
-      <div class="options">
-        {
-          facialHair.map((option) => (
-            <label class="option">
-              <input type="radio" name="facial" value={option} />
-              <span>{facialNames[option]}</span>
-            </label>
-          ))
-        }
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Eyes</legend>
-      <div class="options">
-        <label class="option">
-          <input type="radio" name="lashes" value="no" />
-          <span>Plain</span>
-        </label>
-        <label class="option">
-          <input type="radio" name="lashes" value="yes" />
-          <span>Lashes</span>
-        </label>
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Clothes</legend>
-      <div class="options">
-        {
-          outfits.map((outfit) => (
-            <label class="option">
-              <input type="radio" name="outfit" value={outfit} />
-              <span>{outfitNames[outfit]}</span>
-            </label>
-          ))
-        }
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Top colour</legend>
-      <div class="swatches">
-        {
-          tops.map((colour, i) => (
-            <label class="swatch">
-              <input type="radio" name="top" value={i} />
-              <span style={`--sw: ${colour}`}>
-                <span class="visually-hidden">{topNames[i]}</span>
-              </span>
-            </label>
-          ))
-        }
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Bottoms</legend>
-      <div class="options">
-        {
-          bottoms.map((bottom) => (
-            <label class="option">
-              <input type="radio" name="bottom" value={bottom} />
-              <span>{bottomNames[bottom]}</span>
-            </label>
-          ))
-        }
-      </div>
-      <p class="fine">A dress is worn without these.</p>
-    </fieldset>
-
-    <fieldset>
-      <legend>Bottoms colour</legend>
-      <div class="swatches">
-        {
-          bottomColours.map((colour, i) => (
-            <label class="swatch">
-              <input type="radio" name="bottomColour" value={i} />
-              <span style={`--sw: ${colour}`}>
-                <span class="visually-hidden">{bottomColourNames[i]}</span>
-              </span>
-            </label>
-          ))
-        }
-      </div>
-    </fieldset>
-
-    </div>
 
     <fieldset>
       <legend>Background</legend>
@@ -287,29 +91,6 @@ const achievementName = (id: string) => achievements.find((a) => a.id === id)?.n
       </div>
       <p class="fine">Two more backgrounds unlock with the Deep learner and Week strong achievements.</p>
     </fieldset>
-
-    {
-      slots.map(({ slot, name }) => (
-        <fieldset data-own>
-          <legend>{name}</legend>
-          <div class="options">
-            <label class="option">
-              <input type="radio" name={`slot-${slot}`} value="" checked />
-              <span>Nothing</span>
-            </label>
-            {itemsIn(slot).map((item) => (
-              <label class="option">
-                <input type="radio" name={`slot-${slot}`} value={item} data-needs-course={unlockedBy[item]} disabled />
-                <span>
-                  {accessories[item].name}
-                  <small data-lock-note>Finish {sets[unlockedBy[item]].name.split(':')[0]}</small>
-                </span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      ))
-    }
 
     <button class="btn block" type="submit">Save my character</button>
     <a class="btn ghost block" href={href('/profile/')}>Cancel</a>

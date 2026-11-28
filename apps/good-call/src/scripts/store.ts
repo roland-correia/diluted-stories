@@ -17,7 +17,6 @@ import {
   type Character,
   type Facts,
 } from '../lib/game';
-import type { AccessoryId } from '../lib/courses';
 import { cast, type CastId, type CastMember } from '../lib/cast';
 
 const PROFILE_KEY = 'gc-profile';
@@ -38,8 +37,6 @@ export interface Profile {
   lastCourse?: string;
   /** Habits planned at the end of modules (src/scripts/habits.ts), newest last. */
   plans: Plan[];
-  /** Where the character stands on the Profile tab and in the builder (src/lib/views.ts). */
-  view?: string;
 }
 
 /** A habit the visitor planned to try: "When [cue], I'll try [name]." */
@@ -68,7 +65,7 @@ export interface Stats {
 }
 
 const emptyProfile = (): Profile => ({
-  character: { ...defaultCharacter, wearing: [] },
+  character: { ...defaultCharacter },
   customised: false,
   saved: [],
   seen: [],
@@ -98,7 +95,15 @@ function write(key: string, value: object) {
 
 export const readProfile = (): Profile => {
   const profile = read(PROFILE_KEY, emptyProfile);
-  profile.character = { ...defaultCharacter, ...profile.character };
+  // Only what a character is now: who they play, their name and background. Older saves
+  // (a drawn character's skin, hair and clothes) become the default character, keeping
+  // their name and background.
+  const saved: Partial<Character> = profile.character ?? {};
+  profile.character = {
+    name: typeof saved.name === 'string' ? saved.name : '',
+    cast: typeof saved.cast === 'string' ? saved.cast : defaultCharacter.cast,
+    background: saved.background ?? defaultCharacter.background,
+  };
   return profile;
 };
 export const writeProfile = (profile: Profile) => write(PROFILE_KEY, profile);
@@ -120,7 +125,6 @@ export interface CatalogueCourse {
   name: string;
   path: string;
   ids: string[];
-  unlock?: AccessoryId;
   charities: string[];
 }
 
@@ -200,13 +204,6 @@ export function facts(): Facts {
 
 export function unlockedAchievements(f = facts()): Set<string> {
   return new Set(achievements.filter((a) => a.test(f)).map((a) => a.id));
-}
-
-/** Character items unlocked by finished courses. */
-export function unlockedItems(states = courseStates()): Set<AccessoryId> {
-  const items = new Set<AccessoryId>();
-  for (const state of states) if (state.complete && state.course.unlock) items.add(state.course.unlock);
-  return items;
 }
 
 /** Counts `count` new answers towards today: a learning day, and the daily goal. */

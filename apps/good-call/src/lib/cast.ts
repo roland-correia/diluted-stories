@@ -1,16 +1,12 @@
 // The cast: original, hand-briefed characters in a polished 3D animated-film style,
 // painted as images (docs/character-art.md has the brief and the exact prompts) and
-// cut out and framed by tools/characters. They are used wherever art for them exists:
+// cut out and framed by tools/characters. A character is used once their art exists:
 //
-// - Visitors can choose one as their character, instead of making their own. Eight are
-//   open from the start; each course unlocks one more, who wears that course's item.
-// - The others in the scenes are drawn from the cast too: adults, teenagers and children.
-//
-// Until a character's art is added, it is not offered, and the drawn characters
-// (src/scripts/avatar.ts) are used as before.
+// - Visitors play one of them. Amara is everyone's character to begin with; the others
+//   open from the start or are unlocked by finishing a course, as their art arrives.
+// - The other people in the scenes come from the cast too: adults, teenagers and children.
 
 import art from '../data/cast-art.json';
-import motion from '../data/cast-motion.json';
 import type { SetId } from './site';
 
 export const poses = ['idle', 'blink', 'wave', 'cheer', 'think', 'laugh'] as const;
@@ -29,6 +25,20 @@ export interface CastMember {
   unlock?: SetId;
   /** Only in scenes: not offered as the visitor's own character. */
   extra?: boolean;
+  /**
+   * The close-ups the stage shows while nobody is tapping it, in order, like a showroom:
+   * where each looks (x and y in the figure's units, 120 x 222, feet at y 214), how close,
+   * and what to call it. Measured on the character's idle picture.
+   */
+  showcase?: Shot[];
+}
+
+export interface Shot {
+  label: string;
+  detail: string;
+  x: number;
+  y: number;
+  zoom: number;
 }
 
 export const cast = {
@@ -38,6 +48,13 @@ export const cast = {
     age: 'adult',
     look: 'a Black British woman in her mid-twenties with deep brown skin and big natural coily hair in a high puff, wearing a mustard cardigan over a white T-shirt, high-waisted light-blue jeans and white trainers',
     manner: 'warm and confident, with an easy laugh',
+    showcase: [
+      { label: 'Amara', detail: 'Warm and confident', x: 63, y: 47, zoom: 3 },
+      { label: 'Hair', detail: 'Natural coils in a high puff', x: 60, y: 26, zoom: 2.6 },
+      { label: 'Top', detail: 'Mustard knit cardigan, white tee', x: 60, y: 88, zoom: 2 },
+      { label: 'Jeans', detail: 'High-waisted, light blue', x: 59, y: 150, zoom: 1.7 },
+      { label: 'Shoes', detail: 'Clean white trainers', x: 57, y: 204, zoom: 2.8 },
+    ],
   },
   kai: {
     name: 'Kai',
@@ -248,12 +265,6 @@ export function posesOf(id: CastId): Pose[] {
 }
 
 export const hasArt = (id: unknown): id is CastId => isCastId(id) && posesOf(id).length > 0;
-
-/**
- * The motion clips this character has (written by tools/characters): idle, wave, cheer,
- * laugh, think, turn, walk. Each starts and ends on the idle picture.
- */
-export const motionOf = (id: CastId): string[] => (hasArt(id) ? ((motion as Partial<Record<string, string[]>>)[id] ?? []) : []);
 
 /** Every character with art that visitors can choose, in roster order. */
 export const choosable = (Object.keys(cast) as CastId[]).filter((id) => !(cast[id] as CastMember).extra && hasArt(id));
