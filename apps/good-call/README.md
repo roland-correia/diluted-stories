@@ -50,8 +50,13 @@ Every scenario needs these fields, and the build **fails with a clear message** 
 | `draft` | Whether it is still a draft. |
 
 `call` is the verdict: `best` (Good call), `okay` (Could be better) or `risky` (Not the best call).
-`why` is the feedback, and every option must have one, including the best. Vary which position the
-best answer sits in.
+`why` is the feedback, and every option must have one, including the best.
+
+Write the options in any order: each scenario shows them in its own fixed shuffle
+(`src/lib/option-order.ts`), so the good call is not always in the same place. Saved answers keep each
+option's place in the file, so never reorder or remove the options of a published scenario; edit them
+in place. Keep the good call about as long as the others, and give tempting wrong answers a reason
+("...so it doesn't feel rude"), so that length never gives the answer away.
 
 Each set (a course) is split into modules, listed in `categories` in `src/lib/site.ts`, in the order
 shown. Every course has two pages:
@@ -61,7 +66,8 @@ shown. Every course has two pages:
   Continue) button.
 - **The reader**, `/practice/<set>/`: short steps, one screen at a time (`src/scripts/deck.ts`).
   Each module runs: an intro with one idea, its lesson as cards to tap through (if it has one), its
-  questions, then a wrap-up with how the module went and one habit to plan. After the last module, a
+  key words, its questions, what you learned (three lessons from its questions), then a wrap-up with
+  how the module went and one habit to plan. After the last module, a
   summary shows the results, the points earned and the item unlocked. One big button at the bottom
   always says what happens next ("Let's go", "Next", "Try it", "Make the call", "Continue", "Next
   module", "My results"), with Back beside it and Listen (read aloud by the browser). Swiping and the
@@ -102,6 +108,11 @@ Every module starts with one idea and ends with one habit (`src/lib/modules.ts`)
   table and `points` become cards that open, quoted phrases become speech bubbles, and `ordered`
   items become a self-check with boxes to tick. Respect First and Dating, apps and online life have
   lessons; the other courses have briefs.
+- **Key words and what you learned** (`src/lib/takeaways.ts`) are in every module. Key words come
+  before the questions: four or five terms in plain English, as cards to think about and then turn
+  over. What you learned comes after them: three lessons, each from one of the module's questions
+  (`from` is the scenario's file name), with a link back to it and a mark for how it went. The build
+  fails if a module has none, or if a lesson names a scenario that is not in its module.
 - **Habits** are planned at the end of each module: the visitor picks when ("Next time I'm out", or
   their own words), can add a calendar reminder (an `.ics` file made on the device), and Home asks
   "Did you try it?" from the next day (`src/scripts/habits.ts`). Trying it earns points and the
@@ -111,7 +122,7 @@ Why it works this way, with sources: [docs/learning-science.md](docs/learning-sc
 
 ## Scenes
 
-Every question shows where it happens, drawn as a flat illustration with the visitor's own character
+Every question shows where it happens, drawn as an illustration with the visitor's own character
 in it (`src/lib/scenes.ts`, drawn in the browser by `src/scripts/scene.ts`). There are 20 settings,
 such as `cafe`, `bar`, `party`, `street`, `busstop`, `bedroom`, `office`, `nursery` and `clinic`, and a
 cast: `0` (nobody else), `1`, `2`, `child`, `baby` or `teen`. The other people are made from the
@@ -190,12 +201,22 @@ site lists every key (`src/data/storage.ts` in the repository root); keep it in 
 - **Points are collected, not spent, for now.** Turning them into real donations to each course's
   charities is planned but not released, and the pages say so. Before it is switched on, it needs an
   agreement with each charity (in the UK, the commercial participator rules apply).
-- **The character** is drawn as SVG (`src/scripts/avatar.ts`): head and shoulders in small places,
-  full length on the Profile tab and in the builder, where `src/scripts/stage.ts` makes it breathe,
-  blink, walk about and do moves (wave, jump, dance, cheer, a heart), livelier on hover and on tap.
-  Clothes and features (T-shirt, hoodie, shirt or dress; trousers, shorts or skirt; facial hair;
-  lashes) are open to every character, with no gender labels. Finishing a course unlocks the item
-  named in `courses`. The name appears on each card ("Playing as Sam") and in the question.
+- **The character** is drawn as SVG (`src/scripts/avatar.ts`) in a friendly, animated-film style of
+  our own: a big head on a small, chunky body, large eyes with two catchlights, thick brows, a button
+  nose, rosy cheeks, full hair with a sheen and soft light from the top left. It is a portrait in small
+  places and full length on the Profile tab, in the builder and in scenes, and the eye colour follows
+  the hair and skin chosen. `src/scripts/stage.ts` makes it breathe (a little squash and stretch),
+  blink, glance around, walk about and do moves: wave, jump, dance, cheer, twirl, laugh and a heart,
+  with a grin, happy squinting eyes and bouncing hair for the happy ones. In scenes it cheers or nods
+  at each call, and the other people gesture as if talking; their face shapes vary, and children are
+  drawn with bigger heads and never grey or bearded. Clothes and features (eight hairstyles,
+  including braids and spiky; T-shirt, hoodie, shirt or dress; trousers, shorts or skirt; facial
+  hair; lashes) are open to every character, with no gender labels. Finishing a course unlocks the
+  item named in `courses`. The name appears on each card ("Playing as Sam") and in the question.
+- **Views** (`src/lib/views.ts`) are the places the character stands on the Profile tab and in the
+  builder: the studio, London, New York, Shanghai, Mumbai, the Cotswolds, the seaside and the lakes,
+  each with a little life in it (traffic, boats, clouds, birds, sheep). "Change view" on the Profile
+  tab moves to the next one and remembers it on this device (`view` in `gc-profile`).
 - **Ads are not used.** Unlocking outfits or earning points by watching ads was considered and left
   out for now: it needs an ad network account, a cookie consent banner and changes to the privacy
   notice, which currently promises no tracking.
@@ -212,6 +233,9 @@ src/lib/courses.ts       each course as a book: cover, Explore category, chariti
 src/lib/game.ts          character options, points, achievements, streak and time rules
 src/lib/modules.ts       each module's idea and habit, and the moments a habit can be tied to
 src/lib/lessons.ts       lessons: cards to tap through before a module's questions
+src/lib/takeaways.ts     each module's key words, and what you learned from its questions
+src/lib/views.ts         the places the character can stand on the Profile tab
+src/lib/option-order.ts  the fixed shuffle each scenario shows its answers in
 src/lib/scenes.ts        the illustrated scenes; scene-map.ts says which scene each scenario uses
 src/lib/narration.ts     what Listen says; speech.ts (pronunciation), voice-clips.ts (the recorded clips)
 tools/voice/             records the read-aloud clips (run locally, never in CI)

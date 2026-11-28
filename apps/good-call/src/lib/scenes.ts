@@ -1,4 +1,4 @@
-// Illustrated scenes: a flat drawing of where a scenario happens, with the
+// Illustrated scenes: a drawing of where a scenario happens, with the
 // visitor's own character in it and, often, someone else. They replace stock
 // photos, so every scenario looks like part of the same story.
 //
@@ -69,11 +69,14 @@ function random(seed: string) {
 
 const oneOf = <T>(rand: () => number, list: readonly T[]): T => list[Math.floor(rand() * list.length)];
 
-/** Someone else in the scene, made from the seed. */
-export function personFrom(seed: string): Character {
+/**
+ * Someone else in the scene, made from the seed. A child or teenager (`young`) is
+ * never grey-haired or bearded.
+ */
+export function personFrom(seed: string, young = false): Character {
   const rand = random(seed);
   const outfit = oneOf(rand, outfits);
-  return {
+  const person: Character = {
     ...defaultCharacter,
     name: '',
     skin: Math.floor(rand() * skins.length),
@@ -86,7 +89,15 @@ export function personFrom(seed: string): Character {
     facial: rand() < 0.25 ? oneOf(rand, facialHair) : 'none',
     lashes: rand() < 0.5,
     wearing: [],
+    // Drawn last, so adding it kept everyone else's looks exactly as they were.
+    face: oneOf(rand, [0, 1, 2] as const),
   };
+  if (young) {
+    person.facial = 'none';
+    // Grey hair (the last colour) becomes the hair colour next to it.
+    if (person.hairColour === hairColours.length - 1) person.hairColour = person.skin % 3;
+  }
+  return person;
 }
 
 // ---------------------------------------------------------------- people
@@ -94,9 +105,9 @@ export function personFrom(seed: string): Character {
 const FLOOR = 195;
 
 /** A full-length character standing with their feet on the floor, centred on x. */
-function figure(character: Character, x: number, height: number, extra = ''): string {
+function figure(character: Character, x: number, height: number, extra = '', head = 1): string {
   const width = (height * 120) / 222;
-  const inner = characterSvg(character).replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+  const inner = characterSvg(character, { head }).replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
   // The drawing's feet are at y 214 of 222.
   const top = FLOOR - (height * 214) / 222;
   return `<svg class="char ${extra}" x="${(x - width / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${width.toFixed(1)}" height="${height.toFixed(1)}" viewBox="0 0 120 222" overflow="visible">${inner}</svg>`;
@@ -118,7 +129,7 @@ function baby(x: number, y: number, seed: string): string {
 
 /** Where the visitor stands, and who is with them. */
 function castOf(cast: Cast, seed: string, layout: { me: number; others: number[] }): { me: string; others: string } {
-  const me = `<g data-scene-me>${figure(defaultCharacter, layout.me, 150, 'is-me')}</g>`;
+  const me = `<g data-scene-me="">${figure(defaultCharacter, layout.me, 150, 'is-me')}</g>`;
   const [a, b] = layout.others;
   switch (cast) {
     case '1':
@@ -126,9 +137,9 @@ function castOf(cast: Cast, seed: string, layout: { me: number; others: number[]
     case '2':
       return { me, others: figure(personFrom(`${seed}:1`), a, 146) + figure(personFrom(`${seed}:2`), b, 140) };
     case 'teen':
-      return { me, others: figure(personFrom(`${seed}:1`), a, 128) };
+      return { me, others: figure(personFrom(`${seed}:1`, true), a, 128) };
     case 'child':
-      return { me, others: figure(personFrom(`${seed}:1`), a, 96) };
+      return { me, others: figure(personFrom(`${seed}:1`, true), a, 100, '', 1.12) };
     case 'baby':
       return { me, others: '' };
     default:
@@ -523,6 +534,26 @@ const draw: Record<Setting, (seed: string) => Drawn> = {
   }),
 };
 
+// ---------------------------------------------------------------- light and depth
+
+// Each scene needs its own gradient ids, so several can share a page.
+let lit = 0;
+
+/**
+ * One layer of light over the whole scene, so every setting has the same depth:
+ * soft light falling from the top left, the floor darkening towards the front, and a
+ * gentle vignette (stronger at night).
+ */
+function lighting(night: boolean): string {
+  const id = `sl${(lit += 1).toString(36)}`;
+  return `<defs>
+    <linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8e8" stop-opacity="${night ? 0.05 : 0.2}"/><stop offset="0.55" stop-color="#fff8e8" stop-opacity="0"/></linearGradient>
+    <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0.8" stop-color="#1b1410" stop-opacity="0"/><stop offset="1" stop-color="#1b1410" stop-opacity="${night ? 0.25 : 0.12}"/></linearGradient>
+    <radialGradient id="${id}c" cx="0.5" cy="0.42" r="0.78"><stop offset="0.55" stop-color="#120c14" stop-opacity="0"/><stop offset="1" stop-color="#120c14" stop-opacity="${night ? 0.38 : 0.16}"/></radialGradient>
+  </defs>
+  <g class="scene-light" pointer-events="none"><rect width="360" height="200" fill="url(#${id}a)"/><rect width="360" height="200" fill="url(#${id}b)"/><rect width="360" height="200" fill="url(#${id}c)"/></g>`;
+}
+
 // ---------------------------------------------------------------- the whole scene
 
 /** The scene as an SVG string. `seed` keeps the people the same on every visit. */
@@ -537,7 +568,7 @@ export function sceneSvg(spec: SceneSpec, seed: string): string {
         ? baby(84, 146, seed)
         : `<ellipse cx="${scene.me + 66}" cy="188" rx="34" ry="7" fill="#f4c7c3" opacity="0.8"/>` + baby(scene.me + 70, 172, seed);
   }
-  return `<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMax slice" class="scene-art${scene.night ? ' night' : ''}" aria-hidden="true" focusable="false">${scene.back}${people.others}${people.me}${babyAt}${scene.front ?? ''}</svg>`;
+  return `<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMax slice" class="scene-art${scene.night ? ' night' : ''}" aria-hidden="true" focusable="false">${scene.back}${people.others}${people.me}${babyAt}${scene.front ?? ''}${lighting(scene.night ?? false)}</svg>`;
 }
 
 export const isSetting = (value: string): value is Setting => (settings as readonly string[]).includes(value);

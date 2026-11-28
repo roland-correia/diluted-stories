@@ -1,0 +1,39 @@
+set: administrator
+category: people
+order: 4
+title: That was my idea
+topic: Credit for your work
+draft: false
+
+situation: |
+  You spent a week building a new tracker that saves the team hours. In the team meeting, your colleague Simon presents it and says, "I've put together a tracker." Your manager praises him. You helped him use it yesterday.
+
+question: What is the best call for you?
+
+options:
+  - text: Say nothing now, but tell everyone in the office afterwards what he did.
+    call: risky
+    why: >-
+      It may feel fair, but gossip makes you look unprofessional and does not reach your manager properly. It
+      can also start a feud you then have to work inside.
+
+  - text: Say calmly, "Glad it helps. I built it, so I can show anyone how it works."
+    call: best
+    why: >-
+      You have put the facts on record without accusing him, and offered something useful. It is hard to argue
+      with. You can still talk to Simon privately afterwards if you need to.
+
+  - text: Email your manager straight after the meeting, saying Simon lied about who built it.
+    call: okay
+    why: >-
+      Your manager should know who did the work, so telling them is fair. But "lied" turns it into an
+      accusation, and Simon may have misspoken. Stick to the facts: what you built and when.
+
+  - text: Let it go. Making a fuss would look petty.
+    call: okay
+    why: >-
+      Keeping the peace has value, and one meeting is not everything. But if your work is never credited, it
+      affects how you are seen and what you are given. Saying it calmly is not petty.
+
+principle: >-
+  Make sure your work is known, calmly and factually. You can correct the record without accusing anyone.

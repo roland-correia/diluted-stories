@@ -1,0 +1,40 @@
+set: parent-toddler
+category: growing
+order: 4
+title: The toothbrush battle
+topic: Teeth
+draft: false
+
+situation: |
+  Your daughter, Ellie, is two and a half. Every night she clamps her mouth shut when you try to brush her teeth. Some nights you give up, because it ends in tears.
+
+question: What is the best call?
+
+options:
+  - text: Skip it when she fights. Baby teeth fall out anyway.
+    call: risky
+    why: >-
+      Baby teeth matter: they help with eating and speech, and they hold space for adult teeth. Tooth decay is
+      common in young children, and much of it is preventable with brushing.
+
+  - text: Let her brush on her own, so it is not a fight.
+    call: okay
+    why: >-
+      Letting her have a go helps her feel in charge, which is good. But toddlers cannot clean their teeth
+      properly yet. Let her start, then you finish.
+
+  - text: Brush, then rinse her mouth out well with water afterwards.
+    call: okay
+    why: >-
+      Brushing is the important part. But rinsing washes away the fluoride that protects her teeth. The advice
+      is to spit out, not rinse.
+
+  - text: "Keep a calm routine twice a day: she has a go, you finish, with a song."
+    call: best
+    why: >-
+      Brushing twice a day with a smear of fluoride toothpaste is the NHS advice for under-threes. A song, a
+      turn for her and the same time every day turn a battle into a habit.
+
+principle: >-
+  Brush twice a day from the first tooth, with a smear of fluoride toothpaste for under-threes. Let them have
+  a go, then finish for them. Spit, do not rinse.

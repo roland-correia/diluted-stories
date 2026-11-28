@@ -11,7 +11,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Keep things where they are and wait for her to make a move.
+  - text: Keep things where they are, and wait for her to make the next move if she wants.
     call: okay
     why: >-
       You aren't pushing, which matters. But you are still guessing what she wants, and a simple question

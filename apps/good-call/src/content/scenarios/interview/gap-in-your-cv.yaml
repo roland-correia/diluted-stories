@@ -13,13 +13,13 @@ situation: |
 question: Which answer works best?
 
 options:
-  - text: Give a short, true answer and move forward. "I took time out for health and family reasons. That's resolved now, and I'm ready to get back to work."
+  - text: Say, "I took time out for health and family reasons. I'm ready and keen to get back to work."
     call: best
     why: >-
       You have answered honestly without sharing more than you want to. You do not owe medical or family
       details. Ending on being ready turns the answer towards the job, which is where they want to go too.
 
-  - text: Explain everything in detail, including the diagnosis and what treatment you had.
+  - text: Explain everything in detail, including the diagnosis and treatment, so they understand.
     call: okay
     why: >-
       It is honest, and it is your choice to share it. But you are not required to, and a long medical
@@ -31,7 +31,7 @@ options:
       A made-up job invites follow-up questions you cannot answer, and a false statement can cost you the
       job later if it comes out. The true answer, given briefly, is safer and perfectly acceptable.
 
-  - text: Say, "I'd rather not talk about that."
+  - text: Say, "I'd rather not talk about that," and leave it.
     call: okay
     why: >-
       You are within your rights, and some questions do deserve that reply. But with nothing else offered,

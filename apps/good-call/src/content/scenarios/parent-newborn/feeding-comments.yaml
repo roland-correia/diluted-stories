@@ -13,13 +13,13 @@ situation: |
 question: What is the best call for you?
 
 options:
-  - text: Explain every detail of what went wrong, so she understands.
+  - text: Explain every detail of what went wrong, so she really understands.
     call: okay
     why: >-
       You may want her to understand, and that is fair. But you do not owe anyone a defence of how you feed
       your baby. A long justification can leave you feeling as if you did something wrong. You did not.
 
-  - text: Say, calmly, "Isla is fed, growing and happy, and this is what works for us." Then change the subject.
+  - text: Say calmly, "She's fed, growing and happy. This works for us."
     call: best
     why: >-
       It is true, it is enough, and it closes the topic. The decision was made with your midwife, for your
@@ -31,7 +31,7 @@ options:
       Changing a decision that is working, because of one comment, puts other people's opinions ahead of you
       and Isla. If you do want to try again, talk to your health visitor, but do it for yourself.
 
-  - text: Snap back at her and leave the lunch.
+  - text: Snap back at her, and leave the lunch early.
     call: okay
     why: >-
       Your hurt is completely understandable. New parents are tired and raw, and her comment was unkind. But

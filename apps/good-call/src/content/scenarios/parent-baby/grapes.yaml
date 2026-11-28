@@ -11,19 +11,19 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Leave it. Grandad raised three children and knows what he is doing.
+  - text: Leave it. Grandad raised three children and knows exactly what he is doing.
     call: risky
     why: >-
       Advice has changed since he was a parent. Whole grapes are just the right size and shape to block a
       small child's airway. It is not about his experience. It is about how food is cut.
 
-  - text: Swap them for grapes cut into quarters, lengthways, and ask Grandad to stay with her while she eats.
+  - text: Cut them into quarters, lengthways, and ask Grandad to stay with her.
     call: best
     why: >-
       The NHS advises cutting small round foods, like grapes and cherry tomatoes, into quarters, and never
       leaving a baby alone while eating. You can explain it kindly. Most grandparents are glad to know.
 
-  - text: Cut them in half and let her carry on.
+  - text: Cut them in half, and let her carry on eating.
     call: okay
     why: >-
       Halving is better than whole, but quarters lengthways is the guidance, because halves can still be the

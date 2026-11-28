@@ -40,7 +40,7 @@ function setUpDeck(deck: HTMLElement) {
   const slides = Array.from(stage.querySelectorAll<HTMLElement>('[data-slide]'));
   const summary = slides[slides.length - 1];
   const keys = slides.map((slide) => slide.dataset.key!);
-  const kindOf = (slide: HTMLElement) => slide.dataset.kind as 'intro' | 'learn' | 'question' | 'wrap' | 'done';
+  const kindOf = (slide: HTMLElement) => slide.dataset.kind as 'intro' | 'learn' | 'words' | 'question' | 'recap' | 'wrap' | 'done';
   const idOf = (slide: HTMLElement) => slide.querySelector<HTMLElement>('[data-scenario]')?.dataset.id;
   const questionSlides = slides.filter((slide) => kindOf(slide) === 'question');
   const ids = questionSlides.map((slide) => idOf(slide)!);
@@ -147,6 +147,7 @@ function setUpDeck(deck: HTMLElement) {
 
     history.replaceState(null, '', `#step=${encodeURIComponent(keys[index])}`);
     if (current === summary) renderSummary();
+    if (kindOf(current) === 'recap') renderMarks(current);
     update();
     document.dispatchEvent(new CustomEvent(SLIDE_EVENT, { detail: { slide: current } }));
 
@@ -180,7 +181,17 @@ function setUpDeck(deck: HTMLElement) {
       whereTopic.textContent = topicName(current);
       const inTopic = questionSlides.filter((slide) => slide.dataset.topic === current.dataset.topic);
       whereStep.textContent =
-        kind === 'intro' ? 'Intro' : kind === 'learn' ? 'Learn' : kind === 'wrap' ? 'Wrap-up' : `${inTopic.indexOf(current) + 1} of ${inTopic.length}`;
+        kind === 'intro'
+          ? 'Intro'
+          : kind === 'learn'
+            ? 'Learn'
+            : kind === 'words'
+              ? 'Key words'
+              : kind === 'recap'
+                ? 'Recap'
+                : kind === 'wrap'
+                  ? 'Wrap-up'
+                  : `${inTopic.indexOf(current) + 1} of ${inTopic.length}`;
     }
 
     nav.hidden = onSummary;
@@ -190,7 +201,8 @@ function setUpDeck(deck: HTMLElement) {
     const answered = kind === 'question' && Boolean(progress[idOf(current)!]);
     let label: string;
     if (kind === 'intro') label = "Let's go";
-    else if (kind === 'learn') label = following && kindOf(following) === 'learn' ? 'Next' : 'Try it';
+    else if (kind === 'learn' || kind === 'words') label = following && kindOf(following) === 'question' ? 'Try it' : 'Next';
+    else if (kind === 'recap') label = 'Next';
     else if (kind === 'question') label = answered ? 'Continue' : 'Make the call';
     else label = following === summary ? 'My results' : 'Next module';
     nextLabel.textContent = label;
@@ -203,6 +215,17 @@ function setUpDeck(deck: HTMLElement) {
   }
 
   // ---------------------------------------------------------------- the summary
+
+  // A mark for how each listed question went: on the summary, and on each module's
+  // "What you learned" step.
+  function renderMarks(root: HTMLElement) {
+    const progress = readProgress();
+    root.querySelectorAll<HTMLElement>('[data-done-mark], [data-recap-mark]').forEach((mark) => {
+      const answer = progress[mark.dataset.id!];
+      mark.dataset.call = answer ? answer.call : '';
+      mark.textContent = answer ? marks[answer.call] : '';
+    });
+  }
 
   function renderSummary() {
     const progress = readProgress();
@@ -232,11 +255,7 @@ function setUpDeck(deck: HTMLElement) {
       score.textContent = `${answered} of ${ids.length} answered. ${left} ${left === 1 ? 'question is' : 'questions are'} waiting for you.`;
     }
 
-    summary.querySelectorAll<HTMLElement>('[data-done-mark]').forEach((mark) => {
-      const answer = progress[mark.dataset.id!];
-      mark.dataset.call = answer ? answer.call : '';
-      mark.textContent = answer ? marks[answer.call] : '';
-    });
+    renderMarks(summary);
     summary.querySelectorAll<HTMLElement>('[data-done-verdict]').forEach((verdict) => {
       const answer = progress[verdict.dataset.id!];
       verdict.textContent = answer ? `Your call: ${callLabels[answer.call]}` : 'Not answered yet';
@@ -355,8 +374,8 @@ function setUpDeck(deck: HTMLElement) {
     }
   });
 
-  // Summary links jump back to a question.
-  summary.addEventListener('click', (event) => {
+  // Links on the summary and on "What you learned" jump back to a question.
+  stage.addEventListener('click', (event) => {
     const link = (event.target as HTMLElement).closest<HTMLElement>('[data-goto]');
     if (!link) return;
     event.preventDefault();

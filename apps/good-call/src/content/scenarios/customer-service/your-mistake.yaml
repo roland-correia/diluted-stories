@@ -19,11 +19,11 @@ options:
       She is signing because of what you told her. When the first bill arrives she will feel misled, and she
       will be right. That becomes a complaint and a cancelled contract, where it could have been a short apology.
 
-  - text: Tell her before she signs. "I'm sorry, I gave you the wrong price. It's £35, not £25. Let me show you what there is at £25."
+  - text: "Tell her before she signs: \"I'm sorry, I gave you the wrong price. It's £35.\""
     call: best
     why: >-
-      Thirty awkward seconds now, and she makes her decision on true information. Offering an alternative
-      shows you are still trying to help. Customers forgive a mistake that is owned quickly.
+      Thirty awkward seconds now, and she makes her decision on true information. Then show her what there is
+      at £25, so you are still helping. Customers forgive a mistake that is owned quickly.
 
   - text: Give her the contract at £25 and make up the difference with a discount code you are not supposed to use.
     call: risky
@@ -31,7 +31,7 @@ options:
       You are trying to keep your word, which is a good instinct. But using a discount you are not
       authorised to give swaps one problem for a worse one. If honouring the price is right, a manager can approve it.
 
-  - text: Tell her the price has just changed.
+  - text: Tell her the price has just changed since she left.
     call: risky
     why: >-
       It gets you out of the moment by replacing a mistake with a lie. If she checks, or asks a colleague,

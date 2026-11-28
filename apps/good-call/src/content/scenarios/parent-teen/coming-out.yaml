@@ -13,7 +13,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Tell him you love him, thank him for trusting you, and ask how he is feeling and what he needs from you.
+  - text: Tell him you love him, thank him for trusting you, and ask how he is feeling right now.
     call: best
     why: >-
       What he needs to hear first is that nothing has changed in how you love him. You can have your own
@@ -25,7 +25,7 @@ options:
       You may be surprised, but questioning him tells him you do not believe him, after he found the courage
       to tell you. Young people who feel rejected at home are at much greater risk of harm.
 
-  - text: Say, "I always knew," and move on quickly to something else.
+  - text: Say, "I always knew," and move on quickly, so it does not feel like a big deal.
     call: okay
     why: >-
       It is meant to be relaxed, and that is kind. But moving on quickly can make it seem you do not want to

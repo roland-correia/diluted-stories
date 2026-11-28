@@ -19,7 +19,7 @@ options:
       It is a good example with a good result. But every sentence says "we", so the interviewer cannot tell
       what you did. They are hiring you, not the team. Add your own part.
 
-  - text: Describe the stocktake, then say what you did. For example, you suggested splitting the aisles between you and kept the shared count up to date.
+  - text: Describe the stocktake, then your own part, like suggesting how to split the aisles.
     call: best
     why: >-
       Now they can see how you behave in a team: you had an idea, you did your share, you kept others
@@ -31,7 +31,7 @@ options:
       Preferring focused, independent work is completely valid, and many jobs suit it. But as an answer to
       this question it sounds as if you avoid working with people. Give the example, and mention your preference elsewhere.
 
-  - text: Explain that you ended up doing most of the work because the others were slow.
+  - text: Explain that you ended up doing most of the work, because the others were much too slow.
     call: risky
     why: >-
       Even if it is true, it tells them you talk your colleagues down. The question is about working well

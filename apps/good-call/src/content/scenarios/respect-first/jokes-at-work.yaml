@@ -11,18 +11,18 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Don't laugh, and leave the conversation.
+  - text: Don't laugh, and walk away whenever it starts.
     call: okay
     why: >-
       You aren't joining in, which matters. But Marcus may not notice, and the jokes carry on.
 
-  - text: Tell Marcus it's not on. If it carries on, raise it with your manager.
+  - text: Tell Marcus it's not on. If it carries on, raise it with your manager or HR.
     call: best
     why: >-
       Sexual comments about a colleague can be unlawful harassment under the Equality Act 2010, and they make
       work feel unsafe. Saying something early often stops it.
 
-  - text: Laugh along to keep things easy.
+  - text: Laugh along to keep things easy. It's only banter, and she can't hear it.
     call: risky
     why: >-
       Laughing tells Marcus it's fine, and helps make the team a place where Ellie isn't safe or respected.

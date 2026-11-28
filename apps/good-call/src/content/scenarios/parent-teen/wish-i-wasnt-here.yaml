@@ -1,0 +1,40 @@
+set: parent-teen
+category: feelings
+order: 4
+title: What is the point?
+topic: Suicidal thoughts
+draft: false
+
+situation: |
+  Your fifteen-year-old, Josh, has been low for weeks. Tonight, while you are clearing up after dinner, he says quietly, "Sometimes I wish I just wasn't here."
+
+question: What is the best call?
+
+options:
+  - text: Say, "Don't talk like that. You've got so much to live for."
+    call: risky
+    why: >-
+      It comes from love, but it shuts the conversation down. He may hear that his feelings are wrong, and
+      stop telling you. What he needs is for you to stay and listen.
+
+  - text: Stay calm, ask him directly if he is thinking about suicide, and listen.
+    call: best
+    why: >-
+      Asking directly does not put the idea in his head. It shows you can hear the answer. Then get help
+      together: his GP, or Papyrus HOPELINE247 on 0800 068 4141. If he is in danger now, call 999.
+
+  - text: Change the subject gently, and keep a closer eye on him from now on.
+    call: okay
+    why: >-
+      Watching him more closely is right. But he has just taken a risk in telling you. Changing the subject
+      can feel like you did not hear him, or could not cope with it.
+
+  - text: Promise him you will keep it between the two of you.
+    call: risky
+    why: >-
+      He may ask for secrecy, but this is a promise you cannot keep if he is at risk. Tell him you love him
+      too much to keep it secret, and that you will get help together.
+
+principle: >-
+  If a young person talks about not wanting to be here, stay calm, ask directly about suicide, and listen.
+  Then get help together. Papyrus HOPELINE247 is 0800 068 4141. In danger now, call 999.

@@ -23,7 +23,7 @@ options:
       Calm and short. It tells Josh it isn't OK without making a scene, and the woman sees that not every man
       at the table agrees.
 
-  - text: Give the woman an apologetic look.
+  - text: Give the woman an apologetic look as she passes.
     call: okay
     why: >-
       A kind instinct, and it shows her you don't agree. But Josh doesn't hear anything, so he will probably

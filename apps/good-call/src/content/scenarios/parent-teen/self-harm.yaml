@@ -13,7 +13,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Stay as calm as you can. Tell her you have noticed, that you are not angry, and that you want to understand. Then make an appointment with your GP.
+  - text: Stay calm, say you've noticed and want to understand, and see the GP.
     call: best
     why: >-
       Self-harm is usually a way of coping with overwhelming feelings, not attention-seeking. A calm, loving
@@ -25,13 +25,13 @@ options:
       You want her safe, which is right. But a promise made under pressure tends to lead to hiding, not
       stopping, because the feelings behind it are still there. She needs support, not a promise.
 
-  - text: Pretend you did not see, so she does not feel embarrassed.
+  - text: Pretend you did not see, so she does not feel embarrassed or ashamed.
     call: risky
     why: >-
       It is tempting to avoid such a frightening subject. But she may already feel very alone. Saying nothing
       can confirm that it cannot be talked about, at home or anywhere.
 
-  - text: Take away her phone and her bedroom door.
+  - text: Take away her phone and her bedroom door, to keep her safe.
     call: risky
     why: >-
       These feel protective, but they are often experienced as punishment, which increases shame and

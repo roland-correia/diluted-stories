@@ -8,13 +8,13 @@ scene: party:2
 situation: "You're nineteen. At pre-drinks, your mates find out you haven't had sex yet and won't let it go."
 question: "What is the best call?"
 options:
-  - text: "Hook up with someone tonight to shut them up."
+  - text: Hook up with someone tonight, to shut them up and get it over with.
     call: risky
     why: "Sex to prove a point to other people isn't really your choice. It can leave you feeling worse, and it treats the other person as a tool."
-  - text: "Laugh it off: \"When I want to, with someone I want to. Not on your schedule.\""
+  - text: "Laugh it off: \"When I want to, with someone I want to.\""
     call: best
     why: "Confident and true. There is no deadline for sex, and plenty of people your age haven't had it either."
-  - text: "Make something up so they stop."
+  - text: Make something up about a hook-up, so they finally stop going on.
     call: okay
     why: "It ends the teasing, but it suggests there was something to be ashamed of. There wasn't."
 principle: "There's no deadline for sex. The right time is when you want to, with someone who wants to too."

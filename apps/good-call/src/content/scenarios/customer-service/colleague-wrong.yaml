@@ -17,13 +17,13 @@ options:
       The customer is about to pay because of something that is not true. When it comes out, the complaint
       lands on the whole shop. Being newer does not make it less your business.
 
-  - text: Interrupt and say, "No, that's wrong. It's only one year."
+  - text: "Interrupt straight away: \"No, that's wrong. It's only a one-year warranty.\""
     call: okay
     why: >-
       The customer gets the right information, which is the most important thing. But flatly contradicting
       Reece in front of them embarrasses him and makes the shop look disorganised. The same correction can be made gently.
 
-  - text: Step in lightly. "Sorry to jump in. I think that model changed recently. Shall I check the warranty to be sure?" Then check it together.
+  - text: "Step in lightly: \"I think that model changed. Shall I check the warranty for you?\""
     call: best
     why: >-
       The customer gets the truth before paying, and Reece gets a way to correct himself without losing

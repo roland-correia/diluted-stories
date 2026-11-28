@@ -13,13 +13,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Send the flirty message and see how he reacts.
+  - text: Send the flirty message and see how he reacts. If he is not into it, he will just say.
     call: risky
     why: >-
       Liam told you where he stands. A flirty message tests whether he meant it, and leaves him to either
       play along or turn you down a second time. A warm chat between friends is not a change of mind.
 
-  - text: Keep it friendly tonight. If you need to know, ask him plainly another day whether anything has changed.
+  - text: Keep it friendly tonight, and ask him plainly another day if anything has changed for him.
     call: best
     why: >-
       You have respected what he said and left room for an honest update. One open question, such as "Are

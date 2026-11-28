@@ -13,13 +13,13 @@ situation: |
 question: Which answer works best?
 
 options:
-  - text: Say you cannot think of any mistakes.
+  - text: Say you cannot think of any real mistakes.
     call: risky
     why: >-
       Nobody will believe it, and it misses the point. The question is not about the mistake. It is about
       what you did next. Saying you have none suggests you hide them or do not notice them.
 
-  - text: Describe the mistake, what you did to fix it, and what you changed afterwards so it would not happen again.
+  - text: Describe the mistake, how you fixed it, and what you changed afterwards.
     call: best
     why: >-
       That is the whole answer they want: you told the customer and your manager, you put it right, and you

@@ -17,7 +17,7 @@ chat:
 situation: "You're twenty-three and have been seeing Chris for a month. The messages have been flirty all evening, and you're thinking of sending a sexy photo."
 question: "What is the best call?"
 options:
-  - text: "Send it as a surprise."
+  - text: Send it as a surprise. The chat's been flirty all night.
     call: risky
     why: "A sexual picture nobody asked for can feel intrusive, not flattering, and sending an image of genitals without consent can be the crime of cyberflashing."
   - text: "Ask first, and respect the answer."

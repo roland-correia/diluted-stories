@@ -13,21 +13,20 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Tell her she is throwing her future away.
+  - text: Tell her she is throwing her future away, so she thinks again.
     call: risky
     why: >-
       Apprenticeships are a respected route into many careers, and she has clearly thought about it. Dismissing
       her plan can push her away, or make her doubt a good decision.
 
   - text: >-
-      Ask her about it with real curiosity: what draws her to it, what the route looks like and what she
-      wants long term. Share any worries honestly, then support her choice.
+      Ask with real curiosity what draws her to it, share your worries once, then back her choice.
     call: best
     why: >-
       Curious questions help her think it through, and show you take her seriously. Your worries are worth
       sharing once, calmly. In the end, it is her life, and your support will matter more than your plan.
 
-  - text: Agree straight away to keep the peace, but keep hinting about university.
+  - text: Agree straight away to keep the peace, but keep hinting about university now and then.
     call: okay
     why: >-
       Avoiding a row is understandable. But hints over months can feel like disapproval that never ends. Say

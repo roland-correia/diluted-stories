@@ -17,13 +17,13 @@ options:
       Two weeks of hiding homework is often a sign of something else: work that is too hard, worry or trouble
       with friends. Finding out why tells you what will actually help. A consequence can still follow.
 
-  - text: Ground him for a month, straight away.
+  - text: Ground him for a month, straight away, to show it matters.
     call: okay
     why: >-
       A consequence is fair, and lying does need to be addressed. But a big punishment without a conversation
       may miss the reason, and it does not get the homework done. Talk first, then decide.
 
-  - text: Check his bag and his online homework every day from now on.
+  - text: Check his bag and his online homework every day from now on, so it can't happen again.
     call: okay
     why: >-
       Closer checking for a while is reasonable after a broken promise. But on its own it treats the symptom.

@@ -11,7 +11,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Keep chatting as normal. If you'd like to know, ask once in a relaxed moment whether she'd like a coffee some time, and make it easy to say no.
+  - text: Keep it friendly, and if you want to know, ask once if she'd like a coffee.
     call: best
     why: >-
       Asking is the only way to know, and asking once, lightly, in a place she is comfortable, makes it easy
@@ -23,12 +23,12 @@ options:
       Being approached alone in a car park can feel unsafe, however kindly it is meant. Chatting in a shared
       space is friendliness, not an invitation to find her somewhere quieter.
 
-  - text: Say nothing and keep it friendly.
+  - text: Say nothing and keep it friendly, so nothing gets awkward.
     call: okay
     why: >-
       Respectful, and no harm done. You may never know, but nobody is put under pressure.
 
-  - text: Message her late at night saying you can tell she likes you.
+  - text: Message her late at night to say you can tell she likes you, so she can be honest.
     call: risky
     why: >-
       That decides what she feels for her, and a late-night message puts her on the spot. Dan's opinion is

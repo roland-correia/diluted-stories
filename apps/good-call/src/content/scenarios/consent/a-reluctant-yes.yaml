@@ -13,13 +13,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Take it as a yes. She said so.
+  - text: Take it as a yes. She said so, and you did ask.
     call: risky
     why: >-
       "I guess so" and "if you want to" are about what you want, not what she wants. Consent is a choice
       someone actively makes, and this sounds more like going along with it.
 
-  - text: '"You don''t sound sure, and that''s completely fine. We can just stay like this." Then follow her lead.'
+  - text: Say, "You don't sound sure, and that's fine. We can just stay like this."
     call: best
     why: >-
       You noticed the hesitation and made the easy option the one that asks nothing of her. Whatever she says
@@ -31,7 +31,7 @@ options:
       Checking is right. But a quick "are you sure?" can feel like a request to confirm, and a nod can be
       the same reluctant yes again. Offering a clear alternative works better.
 
-  - text: '"We don''t have to. I just thought you liked me."'
+  - text: "\"We don't have to. I just thought you liked me as much as I like you.\""
     call: risky
     why: >-
       That turns her hesitation into a test of her feelings for you. Guilt is pressure, and a yes given to

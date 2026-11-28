@@ -1,0 +1,40 @@
+set: parent-school
+category: feelings
+order: 4
+title: We are separating
+topic: Separation
+draft: false
+
+situation: |
+  You and your partner have decided to separate. Your children are seven and nine. You have not told them yet, and your partner moves out next month.
+
+question: What is the best call?
+
+options:
+  - text: "Tell them together, simply: it is not their fault, and you both love them."
+    call: best
+    why: >-
+      Hearing it from both of you, calmly, shows them you are still working together for them. Children often
+      blame themselves, so say clearly that it is not their fault, and tell them what will stay the same.
+
+  - text: Wait until moving day, so they only have to be sad once.
+    call: risky
+    why: >-
+      Children usually sense that something is wrong. Finding out on the day, with no time to ask questions,
+      is far more frightening. A few weeks lets them get used to it with your help.
+
+  - text: Ask them which of you they want to live with, so they feel included.
+    call: risky
+    why: >-
+      Asking children to choose between parents puts them in an impossible position. The adults should make
+      the arrangements, and children can be asked how they feel about them.
+
+  - text: Tell them yourself, and explain honestly what went wrong between you.
+    call: okay
+    why: >-
+      Honesty matters, but children do not need the details of adult problems, and blame makes them feel they
+      must pick a side. Keep it simple and, if you can, do it together.
+
+principle: >-
+  Tell children about a separation together if you can, simply and calmly. It is not their fault, they are
+  loved, and they never have to choose between you.

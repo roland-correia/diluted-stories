@@ -13,7 +13,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Join in the chant. It is his turn, and those are the rules.
+  - text: Join in the chant. It is his turn, those are the rules, and he can always say no.
     call: risky
     why: >-
       Hari has said no twice. The rules of a game do not outrank that. A room full of people chanting is very

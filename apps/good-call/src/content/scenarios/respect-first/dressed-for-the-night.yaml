@@ -11,13 +11,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Go over and comment on her outfit, since she wants the attention.
+  - text: Go over and comment on her outfit. She clearly wants the attention, after all.
     call: risky
     why: >-
       What someone wears never makes them available. A stranger commenting on her body can feel threatening,
       whatever the words.
 
-  - text: Say nothing, and don't join in.
+  - text: Say nothing and don't join in. It's not your business.
     call: okay
     why: >-
       You haven't added to it, but Kofi's idea goes unchallenged. A few calm words would help more.

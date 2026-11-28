@@ -11,13 +11,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Tell him monsters are not real and he needs to stop being silly.
+  - text: Tell him monsters are not real, and he needs to stop being silly and go to sleep.
     call: okay
     why: >-
       Monsters are not real, and it is fine to say so. But at three, fears feel completely real, and being
       called silly can make him less likely to tell you about worries. Take the feeling seriously.
 
-  - text: Take his fear seriously. "That sounds scary. I'm here and you're safe." Keep a calm bedtime routine, add a night light, and check on him briefly.
+  - text: Say, "That sounds scary. I'm here and you're safe," and add a night light.
     call: best
     why: >-
       Fears of the dark and monsters are very common at this age, as imagination grows. Acknowledging the

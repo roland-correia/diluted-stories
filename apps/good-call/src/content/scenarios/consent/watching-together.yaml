@@ -13,18 +13,17 @@ situation: |
 question: What is the best call for you?
 
 options:
-  - text: Go along with whatever he has chosen, so you do not spoil the mood.
+  - text: Go along with whatever he has chosen, so you do not spoil the mood he is in.
     call: risky
     why: >-
       You would be watching something you expect to dislike, and Tom would think you were enjoying it. That
       teaches him the wrong thing about what you like, and it is not really a joint decision.
 
-  - text: Say what puts you off, and suggest you choose something together that suits you both.
+  - text: Say what puts you off, and suggest choosing something together.
     call: best
     why: >-
-      Now it is a shared decision. Not all porn is made the same way. Some is directed by women and built
-      around both people's enjoyment, and Bellesa is one company known for that. Looking together also tells
-      you a lot about what each of you likes.
+      Now it is a shared decision. Not all porn is made the same way. Some is made by women and built around
+      both people enjoying themselves. Looking together also tells you a lot about what each of you likes.
 
   - text: Say, "No, I hate that stuff," and leave it there.
     call: okay
@@ -32,7 +31,7 @@ options:
       You are entitled to say no, and you never have to watch anything you do not want to. But you said you
       were open to the idea. Telling Tom what puts you off gives him the chance to find something better.
 
-  - text: Watch it, then tell him afterwards that you did not like it.
+  - text: Watch it this time, then tell him afterwards that you did not like it.
     call: okay
     why: >-
       Being honest afterwards is better than saying nothing. But you sat through something you did not

@@ -11,17 +11,18 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Tell her not to be silly, there is nothing to worry about, and to go to sleep.
+  - text: Tell her not to be silly, there is nothing to worry about, and she needs to go to sleep.
     call: risky
     why: >-
       Her worries feel real, even if they are unlikely. Being told not to worry does not stop the worry. It
       just tells her not to share it with you.
 
-  - text: Listen, and take the worries seriously. Set aside some "worry time" earlier in the evening to talk them through, and keep bedtime calm and predictable. Talk to her teacher or GP if it gets worse.
+  - text: Listen, take the worries seriously, and set a "worry time" earlier in the evening.
     call: best
     why: >-
-      Talking worries through before bed, instead of at lights-out, helps many children. Listening without
-      dismissing builds trust. If the anxiety grows or affects her day, school and the GP can help.
+      Talking worries through before bed, instead of at lights-out, helps many children, and a calm,
+      predictable bedtime helps too. Listening without dismissing builds trust. If the anxiety grows or
+      affects her day, her teacher and the GP can help.
 
   - text: Reassure her that nothing bad will ever happen to you or the family.
     call: okay

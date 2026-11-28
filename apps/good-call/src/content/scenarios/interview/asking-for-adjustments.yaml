@@ -13,25 +13,25 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Say nothing, and try to manage on the day.
+  - text: Say nothing, and try to manage on the day like everyone else.
     call: okay
     why: >-
       It is your choice, and nobody has to disclose. But they have invited you to ask, and you already know
       what would help. Without it they will see a weaker version of you than the one who could do the job.
 
-  - text: Reply to the email with a specific request. "It would help me to have the questions in writing during the interview, and a few extra minutes to answer."
+  - text: Reply asking for the questions in writing, and a few extra minutes to answer.
     call: best
     why: >-
       A specific, practical request is easy to say yes to. By law, employers have to make reasonable
       adjustments for disabled applicants. You do not have to give your whole history, only what you need and why it helps.
 
-  - text: Wait until you are in the room, then ask whether you can see the questions.
+  - text: Wait until you are in the room, then ask whether you can see the questions written down.
     call: okay
     why: >-
       Asking late is better than not asking, and a good interviewer will try. But they may not have the
       questions printed, and it puts you both on the spot. Asking ahead gives them time to arrange it.
 
-  - text: Reply with a long email about every difficulty you have ever had at work.
+  - text: Reply with a long email about every difficulty you have ever had at work, to be clear.
     call: risky
     why: >-
       You are not being asked to justify yourself, and this shares far more than they need. It can bury the

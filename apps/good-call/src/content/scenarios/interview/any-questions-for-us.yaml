@@ -19,19 +19,19 @@ options:
       It is polite, and it will not lose you the job. But this is part of the interview, not the end of it.
       Having nothing to ask can look like low interest. Bring two questions written down, so you do not have to think of one.
 
-  - text: Ask one or two questions about the work. "What does a typical day look like?" or "What would you want me to have learned in the first three months?"
+  - text: Ask one or two questions about the work, like "What does a typical day in the job look like?"
     call: best
     why: >-
       Questions like these show you are picturing yourself doing the job, and the answers are useful to you.
       It is fine to read them from your notes. That looks prepared.
 
-  - text: Ask straight away about pay, holiday and how soon you can work from home.
+  - text: Ask straight away about pay, holiday and how soon you can work from home, to be clear.
     call: okay
     why: >-
       These are fair things to want to know, and you should know them before accepting. But asked first,
       they suggest you care about the terms more than the work. Ask about the job first, and the practical points after.
 
-  - text: Ask, "So, did I get it?"
+  - text: Ask, "So, did I get it?" to show you're keen.
     call: risky
     why: >-
       They almost never decide in the room, so it puts them in an awkward spot. Ask instead, "What are the

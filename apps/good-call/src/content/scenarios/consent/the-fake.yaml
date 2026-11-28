@@ -13,7 +13,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Laugh. He is right, it is only a fake.
+  - text: Laugh it off. He is right that it is only a fake, so nobody is actually hurt by it.
     call: risky
     why: >-
       Beth did not agree to it, and anyone who sees it will see her. Fake or not, she is the one who would be
@@ -26,13 +26,13 @@ options:
       consent is a crime, and the law covers images that only appear to show the person. You would be asking
       him to commit it.
 
-  - text: Tell him, "That's not OK. She never agreed to that. Delete it." Make sure he does.
+  - text: Tell him, "That's not OK. She never agreed. Delete it," and make sure he does.
     call: best
     why: >-
       You have said plainly why it is wrong: not because it might be found out, but because Beth did not
       consent. Callum is far more likely to listen to a friend than to anyone else. Deleting it now is the only safe outcome.
 
-  - text: Say nothing to Callum, but warn Beth.
+  - text: Say nothing to Callum, but warn Beth so she can deal with it.
     call: okay
     why: >-
       Beth may well want to know, and that comes from the right place. But the image still exists and Callum

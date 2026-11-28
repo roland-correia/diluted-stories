@@ -1,0 +1,40 @@
+set: racism
+category: family
+order: 4
+title: Because she is brown
+topic: Young children
+draft: false
+
+situation: |
+  Your five-year-old, Oscar, comes home from school and says he does not want to play with a girl in his class "because she's brown." He says it matter-of-factly, while eating his tea.
+
+question: What is the best call?
+
+options:
+  - text: Tell him off sharply, and say that is a horrible, unkind thing to say about anyone.
+    call: okay
+    why: >-
+      It is right to show it is not OK. But a sharp telling-off at five teaches him not to mention skin colour
+      around you, rather than why he was wrong. He needs to understand, not just to be quiet.
+
+  - text: Ask calmly where he heard it, and explain that skin colour is not a reason.
+    call: best
+    why: >-
+      Finding out where he heard it tells you what else he is hearing. A calm, simple explanation, and books
+      and friends that show all kinds of children, teach him more than shock does.
+
+  - text: Leave it. He is only five and does not know what he is saying.
+    call: risky
+    why: >-
+      He may not mean harm, but he has already learned an idea about skin colour, and ideas like this harden
+      if nobody questions them. Five is exactly the age to talk about it.
+
+  - text: Say, "We don't talk about skin colour. Everyone is the same."
+    call: risky
+    why: >-
+      It sounds fair, but children can see skin colour, and silence leaves them to work out what it means on
+      their own. Talking about it openly, and kindly, is what helps.
+
+principle: >-
+  Young children notice skin colour, and they pick up ideas about it early. Talk about it calmly and openly,
+  find out where an idea came from, and show them a world with all kinds of people in it.

@@ -1,0 +1,43 @@
+set: racism
+category: everyday
+order: 4
+title: British tenants preferred
+topic: Housing
+draft: false
+
+situation: |
+  You are helping your friend Chidi look for a flat. He moved here from Nigeria five years ago and has the right to rent. On the phone, a letting agent tells him, "Sorry, the landlord would prefer British tenants."
+
+  Chidi says, "It happens a lot."
+
+question: What is the best call?
+
+options:
+  - text: Tell Chidi to say he is British next time, so it does not happen.
+    call: risky
+    why: >-
+      It asks him to hide who he is to get around someone else's prejudice, and a false answer could cause him
+      problems later. The problem is the landlord's rule, not Chidi.
+
+  - text: Help him write down what was said, and ask if he wants to complain or get advice.
+    call: best
+    why: >-
+      Refusing a tenant because of race, which includes nationality, is unlawful under the Equality Act. A
+      note of the date and words helps if he complains to the agency, or gets advice from Shelter or the
+      Equality Advisory and Support Service. Whether to act is his choice.
+
+  - text: Just look elsewhere. There are plenty of other flats.
+    call: okay
+    why: >-
+      Moving on may be what Chidi wants, and that is his call. But it treats discrimination as normal, and he
+      says it happens a lot. Make sure he knows it is unlawful and that help exists.
+
+  - text: Ring the agent back yourself and tell them they are racist.
+    call: okay
+    why: >-
+      Your anger is fair, and you are right that it is wrong. But it is Chidi's experience, and a row on the
+      phone may not help him. Ask him what he would like you to do first.
+
+principle: >-
+  Refusing someone a home because of their race or nationality is unlawful. Write down what was said, and
+  support the person to decide whether to complain or get advice.

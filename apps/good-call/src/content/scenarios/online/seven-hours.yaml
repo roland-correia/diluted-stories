@@ -8,13 +8,13 @@ scene: bedroom:0
 situation: "Your phone's weekly report says you averaged seven hours of screen time a day. You'd like it to be less."
 question: "What is the best call?"
 options:
-  - text: "Delete every app tonight."
+  - text: Delete every social app tonight, and go cold turkey for a month.
     call: okay
     why: "It can work for a while, but big cuts often bounce back. A smaller, specific change is easier to keep."
-  - text: "Pick one change: a daily limit on your most-used app, or the phone out of the bedroom."
+  - text: Pick one change, like a daily limit on your most-used app.
     call: best
     why: "Small, specific changes are the ones that stick. When one is easy, add the next."
-  - text: "Feel guilty, and carry on."
+  - text: Feel guilty about it, and carry on as you are. It's normal these days.
     call: risky
-    why: "Guilt rarely changes a habit. A plan does."
+    why: Guilt feels like doing something, but it rarely changes a habit. A small, specific plan does.
 principle: "Small, specific changes beat big promises. Start with one app or one room."

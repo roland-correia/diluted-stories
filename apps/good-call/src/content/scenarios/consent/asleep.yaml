@@ -32,7 +32,7 @@ options:
       You are asking, which is the important part. But someone woken suddenly is groggy and may agree
       without really deciding. Let Rowan wake up properly, and take a sleepy "mm" as a maybe, not a yes.
 
-  - text: Go ahead, because Rowan did not mind the last time it happened.
+  - text: Go ahead, because Rowan did not seem to mind the last time it happened.
     call: risky
     why: >-
       Not objecting afterwards is not the same as agreeing beforehand. If this is something Rowan might

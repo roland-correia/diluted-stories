@@ -19,13 +19,13 @@ options:
       Being curious about sex at fourteen is normal, for girls as much as boys. Shame does not stop the
       curiosity. It only teaches Ruby that sex is something she cannot talk to you about, when she most needs to.
 
-  - text: Block the sites and say nothing.
+  - text: Block the sites quietly and say nothing to her.
     call: okay
     why: >-
       Filters reduce what she comes across, and that is worth doing. But she has a phone, and friends with
       phones. On its own a block leaves porn as her main source of information, with nobody to tell her what it gets wrong.
 
-  - text: Pick a calm moment and tell her what you saw, without anger. Say that being curious is normal, and talk about what porn leaves out.
+  - text: Pick a calm moment, tell her what you saw, and talk about what porn leaves out.
     call: best
     why: >-
       She hears that curiosity is not shameful and that porn is a performance: it usually skips consent,

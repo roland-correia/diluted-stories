@@ -13,13 +13,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Practise crawling with him every day until he does it.
+  - text: Practise crawling with him every day until he does it, to help him catch up.
     call: okay
     why: >-
       Floor time and play help all babies develop, so encouraging him is good. But babies reach milestones at
       different ages, and some never crawl at all. Pushing hard can make it stressful for both of you.
 
-  - text: Remember that babies develop at different rates. Give him plenty of floor time, and mention it to your health visitor, who can check his development.
+  - text: Give him plenty of floor time, and mention it to your health visitor.
     call: best
     why: >-
       There is a wide normal range, and many bottom-shufflers walk without ever crawling. Health visitors
@@ -31,7 +31,7 @@ options:
       Comparison can be painful, and it is fine to take a break. But baby groups give him play and give you
       company. Remind yourself that each baby has their own timetable.
 
-  - text: Search online for everything bottom-shuffling could mean.
+  - text: Search online for everything bottom-shuffling could mean, to be prepared.
     call: risky
     why: >-
       Searching tends to bring up the rarest and most frightening explanations first. A health visitor who

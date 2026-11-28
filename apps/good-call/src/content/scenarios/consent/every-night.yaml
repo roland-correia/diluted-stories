@@ -25,13 +25,14 @@ options:
       Wanting to change is the right instinct. But willpower alone, in secret, with no plan for the moments
       you usually watch, tends to end in a slip and then more shame. Changing what is around you works better than a vow.
 
-  - text: Look at the pattern without beating yourself up. Change the setup, such as charging your phone outside the bedroom, and tell someone you trust or your GP if it does not shift.
+  - text: Change the setup, like charging your phone outside the bedroom, and get support if needed.
     call: best
     why: >-
       Habits depend on time, place and mood, so changing those is what works. Shame feeds the cycle, because
-      feeling bad is often what sets it off. If you cannot cut back alone, that is a recognised problem, and help exists.
+      feeling bad is often what sets it off. If you cannot cut back alone, that is a recognised problem, and
+      help exists. Someone you trust, or your GP, is a good place to start.
 
-  - text: Carry on, but feel worse about it each time as a way of making yourself stop.
+  - text: Carry on as you are, but feel worse about it each time, as a way of making yourself stop.
     call: risky
     why: >-
       Guilt feels like doing something, but it is not a plan. For many people, feeling low is exactly what

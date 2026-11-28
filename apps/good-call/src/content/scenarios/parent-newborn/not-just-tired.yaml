@@ -13,7 +13,7 @@ situation: |
 question: What is the best call for you?
 
 options:
-  - text: Agree with Sam, and wait for it to pass.
+  - text: Agree with Sam, and wait for it to pass. Everyone gets the baby blues.
     call: risky
     why: >-
       The baby blues usually pass within two weeks of the birth. Feeling like this for over a month is
@@ -25,7 +25,7 @@ options:
       The NHS says to speak to your GP, midwife or health visitor if low mood goes on past two weeks. They
       hear this every week and will not judge you. Getting help early makes recovery quicker, for you and your baby.
 
-  - text: Try harder to enjoy her. Plan more outings and keep busy.
+  - text: Try harder to enjoy her. Plan more outings, and keep busy so it lifts.
     call: okay
     why: >-
       Getting out can help a little, and there is nothing wrong with trying. But postnatal depression is not

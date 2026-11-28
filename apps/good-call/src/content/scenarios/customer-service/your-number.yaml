@@ -1,0 +1,40 @@
+set: customer-service
+category: pressure
+order: 4
+title: Can I have your number?
+topic: Unwanted attention
+draft: false
+
+situation: |
+  A regular customer, an older man, comes to your till most days. Lately he asks for your number, comments on how you look and waits by the door when your shift ends. You feel uneasy.
+
+question: What is the best call for you?
+
+options:
+  - text: Give him your number to keep him happy. He is a good customer.
+    call: risky
+    why: >-
+      You do not owe a customer your number, your time or a smile. Giving it to make him go away rarely works,
+      and it gives him a way to reach you outside work.
+
+  - text: Say clearly that you keep your number private, and tell your manager.
+    call: best
+    why: >-
+      A clear, polite no is enough. Waiting by the door is a safety issue, and your manager can deal with him,
+      change your shifts or make sure you are not leaving alone. That is their job.
+
+  - text: Avoid serving him, and leave by the back door after your shifts from now on.
+    call: okay
+    why: >-
+      Keeping yourself safe comes first, and it may help for a while. But nobody else knows what is happening,
+      and it is a lot to manage alone. Tell your manager too.
+
+  - text: Give him a made-up number, so he leaves you alone.
+    call: okay
+    why: >-
+      It might end the asking. But when the number does not work, he may come back annoyed, and he is still
+      waiting by the door. A clear no, and your manager knowing, is safer.
+
+principle: >-
+  Customers are not entitled to your number, time or attention outside your job. Say no clearly, and tell your
+  manager, especially if anyone waits for you after work.

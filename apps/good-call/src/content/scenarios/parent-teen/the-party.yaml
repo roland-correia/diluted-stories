@@ -17,13 +17,13 @@ options:
       You are entitled to say no, and sometimes that is the right answer. But a flat no with no conversation
       can lead teenagers to go anyway, without telling you. That is when they are least safe.
 
-  - text: Talk it through. Find out who will be there and whether an adult will be home, agree a time and a pick-up, and promise, "If anything goes wrong, call me and I'll come. No lecture tonight."
+  - text: Find out who's going, agree a pick-up, and promise, "Call me. No lecture tonight."
     call: best
     why: >-
       You are making a decision with real information, and keeping the door open. The promise of a pick-up
       with no immediate telling-off is one of the most protective things a parent can offer a teenager.
 
-  - text: Let her go, and give her some drinks to take so she knows what she is drinking.
+  - text: Let her go, and give her some drinks to take, so at least she knows what she's drinking.
     call: risky
     why: >-
       The Chief Medical Officers advise that an alcohol-free childhood is best. Supplying alcohol can also make

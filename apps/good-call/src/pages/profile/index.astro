@@ -22,7 +22,13 @@ const liveSets = await getLiveSets();
   tab="profile"
 >
   <section class="me" aria-labelledby="me-title">
-    <button type="button" class="stage" data-stage aria-label="Your character. Tap for a move."></button>
+    <div class="stage-wrap">
+      <button type="button" class="stage" data-stage aria-label="Your character. Tap for a move."></button>
+      <button type="button" class="view-btn" data-view-next aria-label="Change view">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11l-3-3M20 17H9l3 3"></path></svg>
+        <span data-view-name>Studio</span>
+      </button>
+    </div>
     <h1 id="me-title" data-profile-name>Your profile</h1>
     <a class="btn ghost" href={href('/profile/character/')} data-character-link>Create your character</a>
   </section>

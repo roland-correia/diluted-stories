@@ -11,7 +11,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Move closer and keep chatting. You're only being friendly.
+  - text: Move closer and keep chatting. You're only being friendly, after all.
     call: risky
     why: >-
       Earphones in and a step away are a clear "no thanks". Following her when she's alone at night will feel

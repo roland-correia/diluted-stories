@@ -19,7 +19,7 @@ options:
       This costs you your evenings and will wear you out, and your manager sees slower work without knowing
       why. The cause is fixable. Extra hours hide the problem. They do not solve it.
 
-  - text: Ask your manager for a specific change. "I work much more accurately somewhere quieter. Could I move desk, or use headphones for focused tasks?"
+  - text: Ask your manager if you could move desk, or use headphones for focused work.
     call: best
     why: >-
       A specific, practical request is easy to agree to. You can explain the reason as much or as little as
@@ -32,7 +32,7 @@ options:
       It may help, and it is a sensible thing to try. But if someone does mind, you are explaining after the
       fact. Asking first turns it into an agreed arrangement, and opens the door to a better desk.
 
-  - text: Start looking for another job in a quieter office.
+  - text: Start quietly looking for another job in a quieter office.
     call: okay
     why: >-
       You are entitled to, and some workplaces really are a poor fit. But you like this job, and you have

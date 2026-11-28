@@ -8,13 +8,13 @@ scene: desk:0
 situation: "Someone in your year posted a video of themselves singing. The comments have turned nasty, and your mates want you to add one."
 question: "What is the best call?"
 options:
-  - text: "Add a joke. Everyone else is."
+  - text: Add a joke. Everyone else is, and they'll probably laugh it off too.
     call: risky
     why: "Each comment feels small, but together they can be crushing. Adding one makes you part of it."
-  - text: "Don't join in. Report the worst comments, and send them a kind message privately."
+  - text: Don't join in. Report the worst comments, and message them kindly.
     call: best
     why: "A pile-on works because people stay quiet or join in. A report and a private message can change how the day feels for them."
-  - text: "Screenshot it into your group chat."
+  - text: Screenshot it into your group chat, to show your mates how bad it's got.
     call: risky
-    why: "It spreads the cruelty further, to people who wouldn't have seen it."
+    why: It spreads the cruelty to people who would never have seen it, and screenshots last long after the post is gone.
 principle: "Don't add to a pile-on. One kind message is worth more than a hundred likes."

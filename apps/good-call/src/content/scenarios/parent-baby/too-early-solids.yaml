@@ -11,19 +11,19 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Try it tonight. You are desperate for sleep.
+  - text: Try it tonight. You are desperate for sleep, and it worked for her with you.
     call: risky
     why: >-
       Your exhaustion is real. But the NHS advises starting solid foods at around 6 months, when babies'
       bodies are ready, and never adding cereal to a bottle, which can be a choking risk. It does not reliably help sleep either.
 
-  - text: Thank your mother, explain that the advice has changed, and wait until Grace is around 6 months and showing signs she is ready. Ask your health visitor about the night waking.
+  - text: Explain kindly that the advice has changed, and wait until around 6 months.
     call: best
     why: >-
-      You have been kind and stuck to current guidance. Signs of readiness include sitting up with support
-      and picking up food. A health visitor can help with the sleep problem, which is a separate issue.
+      You have been kind and stuck to current guidance. Signs of readiness include sitting up with support and
+      picking up food. Your health visitor can help with the night waking, which is a separate issue.
 
-  - text: Start a few spoonfuls of purée now, since she watches you eat.
+  - text: Start a few spoonfuls of purée now, since she watches you eat and seems hungry.
     call: okay
     why: >-
       Watching you eat is not a sign she is ready for food on its own. Starting much earlier than 6 months is

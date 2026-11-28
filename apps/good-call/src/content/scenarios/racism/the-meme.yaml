@@ -19,13 +19,13 @@ options:
       Each emoji tells Kwame that one more person in the chat finds a joke about people like him funny. It
       is already awkward for him. Joining in is not staying neutral.
 
-  - text: Say nothing in the chat.
+  - text: Say nothing in the chat, so you do not make it bigger.
     call: okay
     why: >-
       You have not added to it, which counts for something. But from where Kwame sits, silence and laughter
       look much the same. He is the one being joked about, and nobody has objected.
 
-  - text: Reply in the chat. "Not funny, Jack. That's a racist stereotype." Then message Kwame to check in.
+  - text: Reply, "Not funny, Jack. That's a racist stereotype." Then check in with Kwame.
     call: best
     why: >-
       One short line is enough to change the room, and others often agree once someone has said it. A

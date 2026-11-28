@@ -1,0 +1,40 @@
+set: parent-preschool
+category: safety
+order: 4
+title: A day at the beach
+topic: Sun safety
+draft: false
+
+situation: |
+  It is a hot July day at the beach with your four-year-old, Jack. You put sun cream on him at nine o'clock this morning. It is now one o'clock, and he has been in and out of the sea all day.
+
+question: What is the best call?
+
+options:
+  - text: He is fine. The bottle says it is water resistant, and it should last all day.
+    call: risky
+    why: >-
+      Water resistant does not mean all day. Sun cream rubs and washes off, so it needs putting on again
+      regularly, and always after swimming or towelling.
+
+  - text: Put more sun cream on, add a hat and a T-shirt, and find shade until three.
+    call: best
+    why: >-
+      The NHS advises at least SPF 30 with four or five stars of UVA protection, put on again regularly. The
+      sun is strongest between 11am and 3pm, so shade, a hat and clothing matter most then.
+
+  - text: Keep him in the sea, because the water keeps him cool and protected.
+    call: risky
+    why: >-
+      Water does not block the sun. Being in the sea can make burning more likely, because the water reflects
+      light and washes sun cream off.
+
+  - text: Put more on, but only on his face and shoulders, where he burns most.
+    call: okay
+    why: >-
+      Those are the places that burn first, so it is a good start. But any skin that is out in the sun needs
+      covering, and a hat and shade at midday matter as much as cream.
+
+principle: >-
+  Shade, a hat, clothing and plenty of SPF 30 or higher, put on again often and after swimming. Keep out of
+  the strongest sun between 11am and 3pm.

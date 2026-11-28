@@ -11,7 +11,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Carry on. She's mature for her age, and she started it.
+  - text: Carry on. She's mature for her age, she started it, and it's only flirting.
     call: risky
     why: >-
       At fifteen she can't legally consent to sexual activity, whatever she says or how mature she seems.
@@ -23,7 +23,7 @@ options:
       The age of consent in England and Wales is 16. Being warm but clear protects her, and you, without
       making a scene.
 
-  - text: Swap numbers and keep chatting until she turns sixteen.
+  - text: Swap numbers, and keep chatting quietly until she turns sixteen next year.
     call: risky
     why: >-
       An adult building a private relationship with a fifteen-year-old puts her at risk, and sexual messages

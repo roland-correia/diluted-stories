@@ -19,18 +19,19 @@ options:
       Being drunk yourself doesn't change the question of whether Alex can freely choose. Alcohol also makes
       you much worse at noticing when someone can't, which is exactly when it matters most.
 
-  - text: Say you'd really like to see them again when you're both sober, and make sure they get home or have somewhere safe to sleep.
+  - text: Say you'd love to see them when you're both sober, and help them get home safely tonight.
     call: best
     why: >-
       When you're both drunk, neither of you can judge well whether the other is able to choose. Waiting
       costs nothing, keeps you both safe, and leaves the choice for a day you can both really make it.
 
-  - text: Swap numbers and suggest meeting up another day.
+  - text: Swap numbers and suggest meeting up another day, when you both feel more yourselves.
     call: okay
     why: >-
-      Kind and respectful. Checking that Alex gets home safely as well would make it the best call.
+      Kind and respectful. But Alex is very drunk, so the night is not over until you know they are getting
+      home safely or have somewhere safe to sleep.
 
-  - text: Get another drink and decide later.
+  - text: Get another drink and see how you both feel later.
     call: risky
     why: >-
       Another drink makes clear judgement harder for both of you, not easier.

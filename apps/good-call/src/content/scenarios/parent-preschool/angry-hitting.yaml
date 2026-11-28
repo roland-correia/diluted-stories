@@ -11,7 +11,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Comfort his sister first, then, when he is calmer, say, "You were really angry about your tower. It's OK to be angry. It's not OK to hit." Help him think of what to do next time.
+  - text: Check on his sister first, then tell him, "It's OK to be angry. It's not OK to hit."
     call: best
     why: >-
       You keep everyone safe, check on the child who was hurt and set a clear limit. Naming his feeling helps
@@ -23,13 +23,13 @@ options:
       It teaches him that hitting is what people do when they are angry, including the adults he trusts. It
       is illegal in Scotland and Wales, and it does not teach him what to do with his anger.
 
-  - text: Tell him it was his sister's fault for knocking it down.
+  - text: Tell him it was his sister's fault for knocking it down, so he feels understood.
     call: okay
     why: >-
       His anger is understandable, and his sister does need to learn about other people's things. But
       hitting is still not OK, whatever the reason. Both things need saying.
 
-  - text: Send him to his room until he can say sorry.
+  - text: Send him to his room until he is ready to say sorry.
     call: okay
     why: >-
       Time to calm down can help, and saying sorry matters. But on its own, being sent away can feel like

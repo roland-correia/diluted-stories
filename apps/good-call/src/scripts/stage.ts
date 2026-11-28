@@ -1,6 +1,6 @@
 // Brings the full-length character to life on a "stage" ([data-stage]): it
 // breathes and blinks, wanders a few steps left and right, and now and then
-// waves, jumps, dances, cheers or shows a heart. Hovering over it makes it livelier,
+// waves, jumps, dances, cheers, twirls, laughs or shows a heart. Hovering over it makes it livelier,
 // and a tap or click (or Enter, as the stage is a button) makes it do a move.
 //
 // People who ask their device for reduced motion get a still character: no
@@ -8,10 +8,11 @@
 
 import { characterSvg } from './avatar';
 import type { Character } from '../lib/game';
+import { isView, viewSvg, type ViewId } from '../lib/views';
 
-const EMOTES = ['wave', 'jump', 'dance', 'cheer', 'heart', 'wave', 'jump'] as const;
+const EMOTES = ['wave', 'jump', 'dance', 'cheer', 'heart', 'twirl', 'laugh', 'wave', 'jump'] as const;
 type Emote = (typeof EMOTES)[number];
-const EMOTE_TIME: Record<Emote, number> = { wave: 1600, jump: 900, dance: 2000, cheer: 1300, heart: 1500 };
+const EMOTE_TIME: Record<Emote, number> = { wave: 1600, jump: 900, dance: 2000, cheer: 1300, heart: 1500, twirl: 1000, laugh: 1400 };
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -20,12 +21,21 @@ export interface Stage {
   draw: (character: Character) => void;
   /** Make the character do a move straight away. */
   emote: (name?: Emote) => void;
+  /** Change the place the character stands in (src/lib/views.ts). */
+  setView: (view: ViewId) => void;
 }
 
-export function mountStage(stage: HTMLElement, character: Character): Stage {
+export function mountStage(stage: HTMLElement, character: Character, view: unknown = 'studio'): Stage {
+  const backdrop = document.createElement('div');
+  backdrop.className = 'stage-view';
   const walker = document.createElement('div');
   walker.className = 'walker';
-  stage.replaceChildren(walker);
+  stage.replaceChildren(backdrop, walker);
+
+  function setView(next: ViewId) {
+    backdrop.innerHTML = viewSvg(next);
+    stage.dataset.view = next;
+  }
 
   let x = 0;
   let busy = false;
@@ -89,8 +99,9 @@ export function mountStage(stage: HTMLElement, character: Character): Stage {
   stage.addEventListener('pointerleave', () => stage.classList.remove('excited'));
   stage.addEventListener('click', () => emote());
 
+  setView(isView(view) ? view : 'studio');
   draw(character);
   timer = window.setTimeout(next, 1400);
 
-  return { draw, emote };
+  return { draw, emote, setView };
 }

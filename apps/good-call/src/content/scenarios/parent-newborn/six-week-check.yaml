@@ -1,0 +1,44 @@
+set: parent-newborn
+category: care
+order: 4
+title: She seems fine
+topic: Health checks
+draft: false
+
+situation: |
+  Your daughter, Hope, is six weeks old. A letter has come for her 6 to 8 week check with the GP, which also includes a check-up for you.
+
+  She is feeding well and seems perfectly healthy. The appointment means two buses, and you are exhausted.
+
+question: What is the best call?
+
+options:
+  - text: Cancel it. She is clearly thriving, and you can always call if anything changes.
+    call: risky
+    why: >-
+      The check looks for things you cannot see at home, such as problems with the heart, hips, eyes and, for
+      boys, testicles. Some only show up on examination, and finding them early makes a real difference.
+
+  - text: Go, but only for Hope. Your own check-up is less important.
+    call: okay
+    why: >-
+      Hope's check matters, and you are right to keep it. But your check matters too: it covers your recovery
+      and your mood, and it is a chance to say how you are really coping.
+
+  - text: Keep the appointment, and bring your questions about her and about you.
+    call: best
+    why: >-
+      The check examines things that can only be found by a doctor, and it is also about you. Writing down
+      questions beforehand means nothing gets forgotten. If travel is hard, ask the surgery about the times
+      that suit you best.
+
+  - text: Wait and get her looked at when she has her first jabs.
+    call: okay
+    why: >-
+      The jabs are often around the same time, and some surgeries do both together. But a vaccination
+      appointment is not the full check. Ask the surgery to book both, rather than assuming one covers the
+      other.
+
+principle: >-
+  The 6 to 8 week check finds things you cannot see at home, and it checks on you too. Keep it, take your
+  questions, and say honestly how you are doing.

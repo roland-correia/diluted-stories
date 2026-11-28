@@ -13,13 +13,13 @@ situation: |
 question: What is the best call for you?
 
 options:
-  - text: Keep it to yourself. If anyone found out, they would think you are a terrible parent.
+  - text: Keep it to yourself. If anyone found out, they would think you are a terrible parent to him.
     call: risky
     why: >-
       Many parents do not feel an instant bond, especially after a difficult birth, and it does not make you
       a bad parent. Keeping it secret makes it heavier. It can also hide postnatal depression, which needs support.
 
-  - text: Tell your midwife, health visitor or GP how you feel. Keep doing the everyday things, such as holding him, talking to him and skin-to-skin, and give it time.
+  - text: Tell your midwife, health visitor or GP, and keep up the everyday care, like cuddles and skin-to-skin.
     call: best
     why: >-
       For many parents, love grows over weeks or months through everyday care, not in one moment. Telling a

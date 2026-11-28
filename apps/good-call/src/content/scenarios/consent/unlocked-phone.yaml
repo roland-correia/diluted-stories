@@ -19,7 +19,7 @@ options:
       Privacy is not the same as hiding something. Jess has not agreed to you reading her messages, and
       whatever you find, you got it by going behind her back. That damages trust even if the message is nothing.
 
-  - text: Leave the phone alone and, later, tell Jess you have been feeling insecure.
+  - text: Leave the phone alone and, later, tell Jess you have been feeling a bit insecure.
     call: best
     why: >-
       The phone was never the real problem. The worry is. Saying it out loud gives Jess the chance to
@@ -31,7 +31,7 @@ options:
       You respected her privacy, which is right. But the insecurity is still there, and the next buzz will be
       just as tempting. Worries that are not talked about tend to grow.
 
-  - text: Do not open it, but ask as soon as she comes out, "Who's messaging you?"
+  - text: Do not open it, but ask as soon as she comes out, "Who's messaging you, then?"
     call: okay
     why: >-
       Asking is far better than looking. But as an opening line it sounds like an accusation, and she may

@@ -19,7 +19,7 @@ options:
       Both things are true, and being local is a real advantage: you will be reliable. But on its own the
       answer says nothing about the work. It suggests any job nearby would have done.
 
-  - text: Name something about the work itself that suits you, and something about this employer. Being local can be part of it.
+  - text: Name something about the work that suits you, and something you like about this surgery.
     call: best
     why: >-
       For example: you like being the first person people meet, you stay calm when it is busy, and a
@@ -31,7 +31,7 @@ options:
       Interviewers hear overstatement straight away, and it makes your other answers harder to believe. You
       do not need to pretend it is your dream. You need one or two true reasons that fit the role.
 
-  - text: Say you want to get some experience before moving on to something better.
+  - text: Say you want to get some experience here before moving on to something better paid.
     call: risky
     why: >-
       Ambition is fine, but this tells them you plan to leave and that you see the job as second best.

@@ -13,19 +13,19 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Listen to the whole story, thank her for telling you, and agree together how to tell her teacher. Then keep checking in.
+  - text: Listen to it all, thank her, and agree together how and when to tell her teacher.
     call: best
     why: >-
       Being listened to first matters most. Two weeks of being shut out is bullying, and schools have a duty
       to deal with it. Planning it with her, such as what you will say and when, respects her fear and still gets help.
 
-  - text: Promise not to tell anyone.
+  - text: Promise not to tell anyone, so she keeps trusting you and talking to you.
     call: risky
     why: >-
       Her fear is real, but a promise you cannot keep will hurt her trust later. Bullying rarely stops by
       itself. Tell her you will only share what is needed, with the people who can help.
 
-  - text: Message the other girls' parents tonight.
+  - text: Message the other girls' parents tonight to sort it out.
     call: okay
     why: >-
       Wanting to act quickly is natural. But messages between parents often turn into arguments, and can make

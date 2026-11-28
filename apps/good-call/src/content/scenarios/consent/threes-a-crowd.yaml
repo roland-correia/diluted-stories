@@ -19,7 +19,7 @@ options:
       Mia agreed to be alone with you. She did not agree to Kyle. Going quiet and covering up is her answer.
       With two of you in the room and the door shut, saying no out loud has just become much harder for her.
 
-  - text: Say, "Kyle, out. Now." Then ask Mia if she is OK and what she would like to do.
+  - text: Say, "Kyle, out. Now." Then ask Mia if she is OK and what she would like to do next.
     call: best
     why: >-
       You have dealt with it, so she does not have to. Once he has gone, checking in matters: the mood may
@@ -31,7 +31,7 @@ options:
       It looks like asking, but she now has to refuse two people to their faces, in a closed room. An answer
       given under those conditions tells you very little. The time to ask is when the pressure is gone.
 
-  - text: Say nothing, take Mia's hand and leave the room with her.
+  - text: Say nothing, take Mia's hand and leave the room with her, so she is out of there.
     call: okay
     why: >-
       It gets her out of the situation, which is what matters most. But Kyle has not been told that what he

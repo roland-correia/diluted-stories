@@ -1,0 +1,40 @@
+set: parent-baby
+category: growing
+order: 4
+title: The amber necklace
+topic: Teething
+draft: false
+
+situation: |
+  Your seven-month-old, Leo, is teething. He is grumpy, dribbling and chewing everything. A friend gives you an amber teething necklace. "He wears it all day and night, and it really works," she says.
+
+question: What is the best call?
+
+options:
+  - text: Use it at night only, while you sleep in the same room as him.
+    call: risky
+    why: >-
+      The NHS advises against amber necklaces at any time. They can strangle a baby or break into beads small
+      enough to choke on, and there is no good evidence that they ease teething.
+
+  - text: Put his teething ring in the freezer, so it is extra cold on his gums.
+    call: okay
+    why: >-
+      Something cold to chew is a good idea. But the NHS says to cool teething rings in the fridge, not the
+      freezer, because frozen ones can hurt delicate gums.
+
+  - text: Thank her, but give him a chilled teething ring and something firm to chew.
+    call: best
+    why: >-
+      Chewing on something cool and firm is what helps. If he is very uncomfortable, sugar-free infant
+      paracetamol or ibuprofen can help. Check the age and dose on the pack, or ask a pharmacist.
+
+  - text: Put it on him. Lots of parents use them, so they must be safe.
+    call: risky
+    why: >-
+      Being popular does not make them safe. Necklaces and bracelets on babies are a strangling and choking
+      risk, which is why the NHS and safety charities advise against them.
+
+principle: >-
+  Nothing around a baby's neck, ever. For teething, offer something cool and firm to chew, and ask a
+  pharmacist if pain relief is needed. Teething does not cause a high temperature.

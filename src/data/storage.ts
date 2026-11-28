@@ -28,7 +28,7 @@ export const storage = [
   },
   {
     key: 'gc-profile',
-    what: 'Your character (its name, look and the items it wears), the courses you saved, the course you read last, the habits you planned at the end of modules and how they went, and which achievements you have already been shown.',
+    what: 'Your character (its name, look, the items it wears and the view it stands in), the courses you saved, the course you read last, the habits you planned at the end of modules and how they went, and which achievements you have already been shown.',
     where: 'Good Call',
   },
   {

@@ -11,7 +11,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: 'Step back, say "Sorry, my mistake", and carry on the conversation as normal.'
+  - text: Step back, say "Sorry, my mistake," and carry on chatting as normal, with no fuss.
     call: best
     why: >-
       She has answered, with a turn of her head. A quick, relaxed apology shows the boundary is safe with
@@ -23,7 +23,7 @@ options:
       Yes last week is not yes tonight. Reminding her of it pressures her to explain herself, in front of
       whoever is around.
 
-  - text: Avoid her for the rest of the night so things aren't awkward.
+  - text: Avoid her for the rest of the night so things aren't awkward for either of you.
     call: okay
     why: >-
       It takes the pressure off, but it can feel like a punishment for saying no. Staying friendly is

@@ -13,19 +13,19 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Ask it. You are only being friendly and interested.
+  - text: Ask it. You are only being friendly and interested in her.
     call: risky
     why: >-
       She has answered. "Really from" tells her that Leeds cannot be the true answer because of how she
       looks. She has probably been asked hundreds of times, and each time it says: you are not quite from here.
 
-  - text: Take "Leeds" as the answer and carry on. "Oh nice, whereabouts? I've got family near there."
+  - text: Take "Leeds" as the answer. "Oh nice, whereabouts?"
     call: best
     why: >-
       You have treated her answer the way you would treat anyone's. If her family background matters to her
       and she wants to share it, it will come up, in her words and when she chooses.
 
-  - text: Ask, "What's your heritage?" instead.
+  - text: Ask, "What's your heritage?" instead, which sounds kinder.
     call: okay
     why: >-
       It is more respectful wording, and some people are happy to be asked. But two minutes after meeting,

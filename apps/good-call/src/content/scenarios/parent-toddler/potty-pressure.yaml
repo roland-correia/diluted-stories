@@ -19,13 +19,14 @@ options:
       Pushing a child who is not ready usually leads to more accidents, more upset and a longer process.
       Some children even start holding in their poo, which can cause constipation. Readiness matters more than age.
 
-  - text: Watch for signs he is ready, such as telling you when he has a wet or dirty nappy, or staying dry for a couple of hours. Start then, with nursery.
+  - text: Watch for signs he is ready, then start, working with nursery.
     call: best
     why: >-
-      Most children are ready somewhere between two and three, and some later. Starting when he shows the
-      signs, and doing it the same way as nursery, tends to be quicker and calmer for everyone.
+      Signs include telling you when his nappy is wet or dirty, or staying dry for a couple of hours. Most
+      children are ready between two and three, and some later. Starting then, the same way as nursery, tends
+      to be quicker and calmer for everyone.
 
-  - text: Leave it completely until he asks to use the toilet himself.
+  - text: Leave it completely until he asks to use the toilet himself, however long that takes.
     call: okay
     why: >-
       Waiting for readiness is right, but some children need a gentle nudge once they are ready. Keep a potty

@@ -1,0 +1,40 @@
+set: parent-toddler
+category: values
+order: 3
+title: A new word
+topic: Swearing
+draft: false
+
+situation: |
+  At the shops, your two-and-a-half-year-old, Maisie, drops her biscuit and says, clearly and loudly, a swear word she must have heard at home. A woman nearby turns round.
+
+question: What is the best call?
+
+options:
+  - text: Laugh. It is funny, and she has no idea what it means.
+    call: risky
+    why: >-
+      She probably does not know what it means, but she will notice what makes you laugh. A big reaction, good
+      or bad, is the fastest way to make a word a favourite.
+
+  - text: "Stay calm, and give her another word to say: \"Oh no! Oh, biscuits!\""
+    call: best
+    why: >-
+      A calm, small reaction gives the word nothing to work with, and offering a fun swap gives her something
+      to say instead. Watching what is said at home helps too.
+
+  - text: Tell her firmly that it is a very naughty word and she must never say it.
+    call: okay
+    why: >-
+      You want her to stop, which is fair. But at two, a big telling-off can make the word more exciting, not
+      less. A calm swap works better.
+
+  - text: Say she will have no treats today if she says it again.
+    call: risky
+    why: >-
+      A threat she cannot connect to anything makes the word powerful, and she may test it. Toddlers learn far
+      more from what adults say and do than from punishments.
+
+principle: >-
+  Toddlers copy what they hear. Keep your reaction small, give them a better word to use, and watch what they
+  are hearing.

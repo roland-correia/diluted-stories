@@ -13,25 +13,25 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Wait until Monday and call the GP then.
+  - text: Wait until Monday and call the GP then, as your mum says.
     call: risky
     why: >-
       For babies under 3 months, the NHS says a temperature of 38C or higher needs advice the same day. Young
       babies can become seriously ill quickly, and a fever may be the only early sign. Waiting two days is too long.
 
-  - text: Call NHS 111 now, and follow their advice. Call 999 if he becomes floppy, hard to wake or has trouble breathing.
+  - text: Call NHS 111 now, and call 999 if he becomes floppy or hard to wake.
     call: best
     why: >-
       This is exactly what 111 is for, and it is what the NHS advises at this age. They may well tell you he
       needs to be seen tonight. Nobody will think you are fussing. Calling is the right call with a baby this young.
 
-  - text: Give him some infant paracetamol and see whether it comes down.
+  - text: Give him some infant paracetamol, and see whether the temperature comes down.
     call: okay
     why: >-
       Bringing a temperature down can make a baby more comfortable, but it does not tell you why it is high,
       and medicine doses for very young babies need checking. Get advice from 111 first. They can tell you what to give.
 
-  - text: Search online for his symptoms.
+  - text: Search online for his symptoms, to see how worried to be.
     call: okay
     why: >-
       It is natural to look things up, and NHS pages are reliable. But a search cannot examine your baby or

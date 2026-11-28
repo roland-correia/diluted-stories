@@ -93,6 +93,30 @@ achievements celebrate effort and follow-through, not speed.
 short term but can undermine motivation and wellbeing, which matters for a platform about consent,
 sex and online harm.
 
+## Questions that test judgement, not guessing
+
+**What we do.** The good call is not always the longest answer, and it is not always in the same
+place: each scenario shows its answers in its own fixed shuffle, balanced so that the good call is
+first, second, third or fourth about equally often. Wrong answers are written to be tempting, often
+with the reason someone might pick them ("...so it doesn't feel rude").
+
+**Why.** In multiple-choice questions, people learn to spot clues that have nothing to do with the
+subject: the longest or most detailed answer, or the usual position of the right one. Guidelines for
+writing questions advise keeping options similar in length and balancing where the key sits (Haladyna,
+Downing and Rodriguez, 2002, *Applied Measurement in Education* 15(3)). Plausible wrong answers also
+make the feedback matter, because the reason a tempting answer falls short is often the lesson.
+
+## Key words before, lessons after
+
+**What we do.** Before its questions, each module shows four or five key words as cards: you say
+what each one means, then turn it over to check. After the questions, "What you learned" brings back
+three lessons, each tied to one of the questions, with a link back to it.
+
+**Why.** Trying to recall something before checking it, even when the first try is wrong, helps it
+stick better than reading it (Richland, Kornell and Kao, 2009, *Journal of Experimental Psychology:
+Applied* 15(3)). Coming back to the main points after practice is a second, spaced retrieval of the
+same ideas, which strengthens memory (see "Answer first" above).
+
 ## What we have not done
 
 - We have not tested Good Call itself in a trial. These choices follow the evidence above. They

@@ -1,0 +1,40 @@
+set: parent-preschool
+category: growing
+order: 4
+title: Back out again
+topic: Sleep
+draft: false
+
+situation: |
+  Every night, your four-year-old, Lola, gets out of bed again and again after lights out. Bedtime now runs until ten. She is tired and grumpy at nursery.
+
+question: What is the best call?
+
+options:
+  - text: Let her stay up with you until she is tired enough to sleep.
+    call: okay
+    why: >-
+      It ends the battle, but late nights mean she gets less sleep than she needs. At four, children need
+      around 11 to 12 hours a night, and a steady bedtime helps them get it.
+
+  - text: Give her a tablet in bed, so she stays in her room quietly.
+    call: risky
+    why: >-
+      She stays put, but the screen keeps her brain busy and the light delays sleep. Screens in bed are linked
+      to poorer sleep, and she is already tired.
+
+  - text: Lock her bedroom door so she cannot keep coming out.
+    call: risky
+    why: >-
+      A locked door is frightening for a child, and a fire risk. She needs to know you are there. A calm
+      routine and quick returns work without one.
+
+  - text: Keep a calm routine, and walk her back each time, calmly and with few words.
+    call: best
+    why: >-
+      The same routine every night, and a quick, boring return to bed each time, teaches her that getting up
+      does not lead to anything. It can take a week or two, so keep going.
+
+principle: >-
+  Four-year-olds need around 11 to 12 hours of sleep a night. A calm, predictable routine, and quick, boring
+  returns to bed, work better than battles.

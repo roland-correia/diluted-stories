@@ -19,7 +19,7 @@ options:
       He cannot see you coming, so he gets no chance to choose. Being grabbed from behind in a crowd is a
       shock even when the person turns out to be welcome. A dance floor does not make everyone on it fair game.
 
-  - text: Move round so he can see you, dance nearby, and see whether he turns towards you.
+  - text: Move round so he can see you, dance nearby, and see if he turns towards you or away.
     call: best
     why: >-
       Now he knows you are there and can answer without a word: turning to face you and moving closer is a
@@ -31,7 +31,7 @@ options:
       This makes the touch first and asks second. He has to push you off to say no, which many people will
       not do in a crowd. If he had to pull away, you had already gone too far.
 
-  - text: Ask his friend whether he is single and interested.
+  - text: Ask his friend whether he is single and interested, so you don't misread things.
     call: okay
     why: >-
       Nothing wrong with it, and it avoids overstepping. But his friend cannot answer for him. Sooner or

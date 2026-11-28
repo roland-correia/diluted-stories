@@ -17,19 +17,19 @@ options:
       It works in the moment, and every parent has done it. But it teaches her that a big enough meltdown
       changes a no into a yes, so the next one will be bigger. Try to hold the limit when you can.
 
-  - text: Stay calm, keep her safe, and say, "You really wanted the chocolate. It's a no today." Wait it out, and ignore the stares.
+  - text: Stay calm, keep her safe and say, "You wanted it. It's a no today."
     call: best
     why: >-
       A toddler in a tantrum cannot be reasoned with. Their feelings are bigger than their brain can manage.
       Naming the feeling and keeping the limit, calmly, is what helps them learn. Most people staring have been there.
 
-  - text: Smack her hand to stop it.
+  - text: Smack her hand to stop it before it gets worse.
     call: risky
     why: >-
       Physical punishment is illegal in Scotland and Wales, and research consistently links it to worse
       behaviour, not better. It also teaches her that big feelings are dealt with by hitting.
 
-  - text: Shout at her to stop embarrassing you.
+  - text: Shout at her to stop embarrassing you in front of everyone in the queue.
     call: risky
     why: >-
       Your embarrassment is real, but shouting adds your big feelings to hers. At two, she cannot stop because

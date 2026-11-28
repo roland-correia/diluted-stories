@@ -1,0 +1,40 @@
+set: interview
+category: opening
+order: 4
+title: What do you know about us?
+topic: Preparation
+draft: false
+
+situation: |
+  You are interviewing for an assistant role at a local housing charity. The interviewer asks, "So, what do you know about us?" You looked at their website last night.
+
+question: Which answer works best?
+
+options:
+  - text: Say, "Not much, to be honest. I've applied for quite a few jobs."
+    call: risky
+    why: >-
+      Honest, but it tells them you have not made an effort for this job. Everyone applies for several jobs.
+      They want to know whether you are interested in this one.
+
+  - text: Recite their mission statement from the website, word for word.
+    call: okay
+    why: >-
+      It shows you looked, which is something. But reciting sounds rehearsed and says nothing about you. Put
+      it in your own words, and say why it matters to you.
+
+  - text: Name two things you learned, in your own words, and why they appeal to you.
+    call: best
+    why: >-
+      For example, the people they help, a project you read about and why it matters to you. Two specific
+      things, said naturally, show real interest and link the charity to you.
+
+  - text: Guess confidently about what they do, and hope it is close enough to impress.
+    call: risky
+    why: >-
+      A confident wrong answer is worse than a short true one. If you are unsure of a detail, say what you do
+      know, and ask about the rest. That is still a good answer.
+
+principle: >-
+  Do ten minutes of homework before every interview. Have two specific things to say about the employer, in
+  your own words, and why they matter to you.

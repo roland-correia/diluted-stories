@@ -1,0 +1,42 @@
+set: parent-baby
+category: connection
+order: 4
+title: Is play enough?
+topic: Play and learning
+draft: false
+
+situation: |
+  Your eight-month-old, Ava, loves peekaboo and banging pans. Other parents in your group take their babies to baby signing, sensory and music classes, and one is doing flashcards every day.
+
+  You cannot afford the classes, and you feel she is falling behind.
+
+question: What is the best call for you?
+
+options:
+  - text: Buy flashcards and drill her with them for a few minutes every day.
+    call: risky
+    why: >-
+      Babies this age do not learn from drills, and pressure can make play feel like work. There is no good
+      evidence that flashcards give babies a head start.
+
+  - text: "Keep doing what you do: play, talk, sing and answer her babble."
+    call: best
+    why: >-
+      Peekaboo, chatting, songs and taking turns at babbling are exactly how babies learn. Classes can be fun,
+      and free groups at a library or family hub are good company, but none of it beats you.
+
+  - text: Put on educational videos for babies while you get things done.
+    call: okay
+    why: >-
+      Sometimes you need a few minutes, and that is fine. But babies learn very little from screens. Talking
+      to her while you work, even about the washing up, does far more.
+
+  - text: Sign up for a class you cannot really afford, so she does not miss out.
+    call: okay
+    why: >-
+      Classes can be fun, and the company helps some parents. But she is not missing out without them. Free
+      groups and everyday play give her everything she needs.
+
+principle: >-
+  Babies learn through everyday play and back-and-forth with the people who love them. Classes are optional.
+  Your attention is not.

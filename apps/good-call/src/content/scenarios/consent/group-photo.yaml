@@ -13,13 +13,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Message Priya first. "OK if I post this one? I can crop you out or pick another."
+  - text: Ask Priya first, and offer to crop her out or pick another photo instead.
     call: best
     why: >-
       Asking takes ten seconds. Offering other options makes it easy for Priya to say no without feeling she is
       spoiling it for everyone. A yes only means something when no is easy.
 
-  - text: Post it, but do not tag Priya.
+  - text: Post it, but leave Priya untagged so it will not show on her profile.
     call: risky
     why: >-
       Leaving off the tag does not take Priya out of the photo. Your shared friends will still see her. She told

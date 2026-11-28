@@ -13,7 +13,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Tell him to delete it and forget about it. It is not his problem.
+  - text: Tell him to delete it and forget about it. It is not his problem to solve.
     call: okay
     why: >-
       Deleting it is right, and he should not keep it. But the photo is still spreading, and a girl his age is
@@ -25,11 +25,12 @@ options:
       A sexual image of anyone under 18 is illegal to share, whatever the reason, and forwarding it makes
       another copy. The school does not need to see it. They need to know that it exists and who is passing it on.
 
-  - text: Thank him for telling you. Make sure he does not forward or screenshot it, tell the school's safeguarding lead, then have him delete it.
+  - text: Thank him, make sure he doesn't forward it, and tell the school.
     call: best
     why: >-
-      He did the right thing, and he needs to hear that. Schools have a named person for exactly this. The
-      girl can also use Report Remove, a Childline and Internet Watch Foundation tool that gets nude images of under-18s taken down.
+      He did the right thing, and he needs to hear that. Once the school knows, he should delete it. Schools
+      have a named person for exactly this, and the girl can use Report Remove, a Childline and Internet Watch
+      Foundation tool that gets nude images of under-18s taken down.
 
   - text: Take his phone away for being in a chat like that.
     call: risky

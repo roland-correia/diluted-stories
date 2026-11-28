@@ -19,7 +19,7 @@ options:
       It is common, and that is how it lasts. Anika has just been told that her skin gets worse as it gets
       darker. Children remember these remarks for years, and nobody has told her it is not true.
 
-  - text: Say, in front of Anika, "Her skin is lovely exactly as it is, Auntie. She can play outside as much as she likes."
+  - text: Say, in front of Anika, "Her skin is lovely as it is. She can play outside."
     call: best
     why: >-
       Anika hears, from her parent and straight away, that there is nothing wrong with her skin. It is warm,
@@ -31,7 +31,7 @@ options:
       She needs to hear that, and it will help. But in the moment she saw the remark go unanswered. If you
       can, say something then as well, so that she does not carry it until bedtime.
 
-  - text: Tell Auntie sharply that she is being racist and should be ashamed.
+  - text: Tell Auntie sharply, there and then, that she is being racist and should be ashamed.
     call: okay
     why: >-
       Colourism, treating lighter skin as better, is a form of prejudice, so you are not wrong. But a sharp

@@ -11,11 +11,12 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Keep a close eye on him for the next day. Call NHS 111 if anything worries you, and go to A&E or call 999 if he is hard to wake, vomits or has a fit.
+  - text: Watch him closely for the next day, and know the signs that mean 111 or 999.
     call: best
     why: >-
-      Crying straight away, then settling and feeding normally, is reassuring. Watching him carefully is
-      what the NHS advises for a minor bump. Knowing the warning signs means you will act quickly if anything changes.
+      Crying straight away, then settling and feeding normally, is reassuring. Watching him is what the NHS
+      advises for a minor bump. Go to A&E or call 999 if he is hard to wake, vomits or has a fit, and call 111
+      if anything else worries you.
 
   - text: Rush to A&E straight away, even though he seems fine.
     call: okay
@@ -23,7 +24,7 @@ options:
       Being cautious is never wrong with a baby, and nobody will turn you away. But for a short fall with a
       quick recovery, the advice is to watch at home and know when to go. If you are unsure, 111 can help you decide.
 
-  - text: Let him have a long nap and do not wake him to check on him.
+  - text: Let him have a long nap, and do not wake him to check on him, so he can recover.
     call: risky
     why: >-
       Sleep is fine after a bump, but you need to be able to tell that he is just sleepy and not hard to wake.

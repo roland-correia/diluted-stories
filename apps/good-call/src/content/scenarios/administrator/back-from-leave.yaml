@@ -1,0 +1,40 @@
+set: administrator
+category: priorities
+order: 4
+title: 300 emails
+topic: Catching up
+draft: false
+
+situation: |
+  You are back from a week's holiday. Your inbox has 300 unread emails, and your first meeting is at ten. Your manager has messaged: "Welcome back! Lots to catch up on."
+
+question: What is the best call?
+
+options:
+  - text: Start at the oldest email and read every one in order.
+    call: okay
+    why: >-
+      Thorough, and nothing gets skipped. But you could spend the whole day on old threads that have already
+      been sorted, while something urgent waits at the bottom.
+
+  - text: Scan for urgent emails and your manager's first, then ask what has changed.
+    call: best
+    why: >-
+      Most of the 300 will not need you. Finding the few that do, and a quick catch-up with your manager, gets
+      you up to speed fastest. The rest can be filed or read later.
+
+  - text: Archive everything older than two days. If it was important, they will chase.
+    call: risky
+    why: >-
+      It is tempting, but some things that matter will not be chased until it is too late. A quick scan for
+      the important ones first is safer.
+
+  - text: Stay late all week answering every email, so nobody feels ignored.
+    call: okay
+    why: >-
+      It shows commitment. But many emails will not need an answer any more, and long days after a holiday
+      undo the rest. Sort first, then reply to what matters.
+
+principle: >-
+  After time away, sort before you read: urgent, from your manager, and deadlines first. Ask what has changed.
+  Most of the rest can wait.

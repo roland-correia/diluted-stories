@@ -11,10 +11,10 @@ options:
   - text: "Keep replying. You'll be fine on six hours."
     call: risky
     why: "Each notification wakes your brain a little more, and the six hours usually becomes four. Tiredness hits memory and mood the next day."
-  - text: "Tell the group you're off till morning, turn on Do Not Disturb, and put your phone across the room."
+  - text: Tell the group you're off till morning, and put your phone across the room.
     call: best
     why: "One message stops anyone wondering, and distance makes it easy to sleep. Friends who matter will be there in the morning."
-  - text: "Mute the chat but keep the phone next to your bed."
+  - text: Mute the chat, but keep the phone by your bed in case someone really needs you.
     call: okay
     why: "It helps, but the phone within reach is a pull of its own. Out of reach works far better than willpower."
 principle: "Notifications can wait till morning. Friends who matter will too."

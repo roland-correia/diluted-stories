@@ -79,7 +79,7 @@ if (form) {
   }
 
   // The character stands on its stage and moves about; each change redraws it in place.
-  const stage = mountStage(preview, current());
+  const stage = mountStage(preview, current(), readProfile().view);
   let look = '';
   const draw = () => {
     const character = current();

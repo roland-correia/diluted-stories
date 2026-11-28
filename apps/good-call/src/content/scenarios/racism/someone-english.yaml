@@ -13,13 +13,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Step in and serve her yourself, to keep things calm.
+  - text: Step in and serve her yourself, to keep things calm for everyone in the queue.
     call: risky
     why: >-
       It is the quickest way to end the moment, and it tells Farid that the shop will go along with a
       customer's prejudice. You have made her demand work. He is left standing there, replaced.
 
-  - text: Say calmly, "Farid is the person serving at this counter, and he will be happy to help you." If she refuses, she can choose to leave.
+  - text: Say calmly, "Farid is serving at this counter, and he'll be happy to help you."
     call: best
     why: >-
       You have backed your colleague, in front of him, without a row. She still has a choice. It simply

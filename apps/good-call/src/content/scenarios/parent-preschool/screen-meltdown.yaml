@@ -11,19 +11,19 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Get rid of the tablet completely.
+  - text: Get rid of the tablet completely, for some peace.
     call: okay
     why: >-
       It is your decision, and some families find that simplest. But screens are part of life, and learning
       to stop is a skill he will need. A clear routine may solve the meltdowns without a ban.
 
-  - text: Give him warnings, such as "Ten minutes, then five, then when this episode ends", use a timer, and keep screens off for the hour before bed.
+  - text: Give countdown warnings, use a timer, and no screens the hour before bed.
     call: best
     why: >-
       Sudden stops are hard for young children, because they cannot switch attention quickly. Warnings and a
       timer make the end predictable. Screens off before bed help him wind down and sleep.
 
-  - text: Let him keep it until he falls asleep, to avoid the fight.
+  - text: Let him keep it until he falls asleep, to avoid the nightly fight and the tears.
     call: risky
     why: >-
       It ends the battle but costs him sleep, which young children need a lot of. Screens in bed are linked

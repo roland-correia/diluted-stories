@@ -11,18 +11,18 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Don't reply, and mute the chat.
+  - text: Don't reply, and mute the chat until it moves on to something else.
     call: okay
     why: >-
       You aren't joining in, but it carries on without anyone saying it isn't OK.
 
-  - text: Join in so you fit in.
+  - text: Join in so you fit in. It's only a bit of banter between mates.
     call: risky
     why: >-
       Sharing someone's photo so people can rate her body treats her as an object, and it can do real harm if
       she ever finds out.
 
-  - text: '"Not cool, she didn''t sign up for this." Then change the subject.'
+  - text: "\"Not cool, she didn't sign up for this, mate.\" Then change the subject."
     call: best
     why: >-
       Short and calm. Most men privately disapprove of this kind of thing, so others in the chat probably feel

@@ -1,0 +1,40 @@
+set: parent-toddler
+category: safety
+order: 4
+title: The cord by the cot
+topic: Blind cords
+draft: false
+
+situation: |
+  You have just moved your two-year-old, Isla, into a new bedroom. Her cot is under the window. The blind has a long looped cord that hangs down beside it.
+
+question: What is the best call?
+
+options:
+  - text: Leave it. She has never touched the cord, and you are usually in the room.
+    call: risky
+    why: >-
+      Looped blind cords can strangle a young child in seconds, often without a sound. Children have died this
+      way in the UK. It only takes one time.
+
+  - text: Move the cot away from the window, and fix the cord high out of reach.
+    call: best
+    why: >-
+      Moving the cot means she cannot reach the window or cord from it. A cleat, a cord tidy or a cordless
+      blind keeps the cord out of reach. Safety charities advise both.
+
+  - text: Tuck the cord behind the curtain, where she cannot see it.
+    call: okay
+    why: >-
+      Out of sight helps a little. But toddlers explore, and a cord she can still reach from the cot is still
+      a risk. It needs to be high up or gone.
+
+  - text: Tie a knot in the loop, so it is two cords instead of one.
+    call: risky
+    why: >-
+      Knots can come undone, and the cords are still long and within reach. Fix them high out of reach with a
+      cleat, or replace the blind with a cordless one.
+
+principle: >-
+  Keep blind cords out of reach, and keep cots and beds away from windows. Looped cords can strangle a young
+  child in seconds.

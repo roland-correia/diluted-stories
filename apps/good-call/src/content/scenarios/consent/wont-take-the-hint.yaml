@@ -19,19 +19,19 @@ options:
       It is kindly meant, but it tells Chloe the flirting is welcome, so there will be more of it. You end
       up more uncomfortable, and she ends up more hopeful. Neither of you is better off.
 
-  - text: Reply less and less, and hope she gets the message.
+  - text: Reply less and less, and hope she gets the message without you having to say it.
     call: okay
     why: >-
       Pulling back is a fair way to protect yourself. But hints are easy to miss, and Chloe may just think
       you are busy. If you can say it, saying it works faster and is kinder to you both.
 
-  - text: Tell her plainly. "I value you as a friend. The couple jokes and goodnight texts make me uncomfortable. Can we stop those?"
+  - text: Tell her you value her as a friend, but the couple jokes need to stop.
     call: best
     why: >-
       You have named exactly what needs to change and what you want to keep. You already gave your answer
       once, so repeating it is not harsh. If she is a good friend, she will adjust.
 
-  - text: Mute the chat without saying anything.
+  - text: Mute the chat without saying anything, to get some peace.
     call: okay
     why: >-
       You are entitled to do this, and if she ignores a clear request it is the right next step. As a first

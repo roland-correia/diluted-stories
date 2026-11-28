@@ -23,7 +23,7 @@ options:
       It is the same rule as the bath: young children are never left in or near water without an adult
       within arm's reach and paying attention. Empty the paddling pool when you finish.
 
-  - text: Tell Ava to sit still in the pool until you get back.
+  - text: Tell Ava to sit still in the pool until you get back, and be quick.
     call: risky
     why: >-
       A two-year-old cannot be relied on to follow an instruction like this, and even sitting still she could

@@ -13,7 +13,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Tell your manager straight away, and follow your organisation's process for a data breach.
+  - text: Tell your manager straight away, and follow your organisation's process for reporting a data breach.
     call: best
     why: >-
       This is a personal data breach, and time matters. Under UK data protection law some breaches must be
@@ -26,7 +26,7 @@ options:
       Asking him to delete it is a useful step, and it may well be part of the official process. But it is
       not the whole process, and you cannot be sure he did it. Your organisation still needs to know.
 
-  - text: Try to recall the email and wait to see whether it worked before saying anything.
+  - text: Try to recall the email, and wait to see whether it worked before saying anything to anyone.
     call: risky
     why: >-
       Recalling an email rarely works outside your own organisation, and waiting uses up the time that

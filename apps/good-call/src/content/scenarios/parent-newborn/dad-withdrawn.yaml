@@ -1,0 +1,40 @@
+set: parent-newborn
+category: bonding
+order: 4
+title: He goes quiet
+topic: The other parent's mood
+draft: false
+
+situation: |
+  Your son is two months old. Your partner, Dan, has gone quiet since the birth. He stays late at work, snaps at small things and says he feels "useless". When you ask, he says he is just tired.
+
+question: What is the best call?
+
+options:
+  - text: Leave it. Dads do not get postnatal depression, so he is just tired.
+    call: risky
+    why: >-
+      Fathers and partners can get depression after a baby arrives too. Research suggests up to around one in
+      ten do. Feeling useless, irritable and pulling away are common signs.
+
+  - text: Give him space, and wait for him to come to you when he is ready.
+    call: okay
+    why: >-
+      Space can help, and pushing hard rarely does. But many men find it very hard to start this conversation.
+      A gentle, specific question makes it easier than waiting.
+
+  - text: Ask him gently how he really is, and suggest he talks to his GP.
+    call: best
+    why: >-
+      A calm, specific question, at a quiet moment, shows you have noticed and that it is safe to say.
+      Postnatal depression in partners is common and treatable, and a GP is the place to start.
+
+  - text: Tell him he needs to step up, because you are struggling too.
+    call: risky
+    why: >-
+      Your exhaustion is real, and you need support as well. But if he is depressed, being told to try harder
+      usually deepens the feeling of failing. Talk about how you are both coping.
+
+principle: >-
+  Partners and dads can get depressed after a baby too. If someone pulls away, ask gently how they really are,
+  and point them to their GP. It is common and treatable.

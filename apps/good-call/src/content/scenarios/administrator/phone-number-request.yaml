@@ -19,13 +19,13 @@ options:
       You cannot check who he is, and "urgent" is exactly what someone would say to get past you. Farah's
       number and address are hers. If the caller is not who he says, the harm could be serious.
 
-  - text: Say you cannot give out staff details, take his name and number, and pass the message to Farah straight away.
+  - text: Say you can't give out details, take his number, and get the message to Farah straight away.
     call: best
     why: >-
       Farah's details stay private and the message still gets through. If he really is her brother, she can
       ring him back in minutes. You have been helpful and safe at the same time.
 
-  - text: Tell him Farah is on leave today and to try again next week.
+  - text: Tell him Farah is on leave today, and to try her again when she's back next week.
     call: risky
     why: >-
       You kept the number back, but "on leave" tells a stranger that Farah is away from work and for how long.

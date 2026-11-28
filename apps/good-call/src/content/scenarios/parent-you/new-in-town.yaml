@@ -1,0 +1,40 @@
+set: parent-you
+category: support
+order: 4
+title: New in town
+topic: Loneliness
+draft: false
+
+situation: |
+  You moved to a new town just before your son was born. He is now five months old. Your partner works long hours, you do not know anyone nearby, and some days you speak to nobody but the baby.
+
+question: What is the best call for you?
+
+options:
+  - text: Wait until he starts nursery, when you will meet other parents.
+    call: risky
+    why: >-
+      That could be years away, and loneliness affects your mood and wellbeing now. You deserve company and
+      support today, not later.
+
+  - text: Join online parent forums, and chat there instead.
+    call: okay
+    why: >-
+      Online groups can be a real lifeline, especially at 3am. But they cannot replace a face-to-face chat and
+      a cup of tea. Use them alongside getting out, not instead.
+
+  - text: Try one local baby group or family hub this week, and say yes to a coffee.
+    call: best
+    why: >-
+      Local baby groups, libraries and family hubs are full of parents in the same position. Going once is the
+      hard part. If you feel low most days, talk to your health visitor or GP too.
+
+  - text: Keep busy at home, and tell yourself it is just a phase.
+    call: okay
+    why: >-
+      Routines help, and it may well get easier. But loneliness often grows if nothing changes, and it can
+      turn into low mood. One small step out of the house helps.
+
+principle: >-
+  Loneliness is common for new parents and it affects wellbeing. Take one small step: a local group, a family
+  hub or a coffee. And tell your health visitor if you feel low.

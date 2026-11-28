@@ -17,13 +17,13 @@ options:
       It may be true in the long run, but to her it is real heartbreak, and being told it does not matter can
       make her feel very alone. Teenagers' first loves can hurt as much as any adult's.
 
-  - text: Let her know you are there. Sit with her, listen, and say it makes sense to be this sad. Keep an eye on her over the next few weeks.
+  - text: Sit with her, listen, and tell her it makes sense to be this sad.
     call: best
     why: >-
       Taking her feelings seriously is what helps most. Ordinary comfort, like her favourite food or a walk
       together, helps too. If her low mood lasts, or she talks about harming herself, talk to your GP.
 
-  - text: Leave her alone until she gets over it.
+  - text: Leave her alone until she gets over it in her own time.
     call: okay
     why: >-
       Teenagers do need some space, and that is fine. But completely leaving her can feel like nobody

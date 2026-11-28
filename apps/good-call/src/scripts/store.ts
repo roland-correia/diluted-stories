@@ -37,6 +37,8 @@ export interface Profile {
   lastCourse?: string;
   /** Habits planned at the end of modules (src/scripts/habits.ts), newest last. */
   plans: Plan[];
+  /** Where the character stands on the Profile tab and in the builder (src/lib/views.ts). */
+  view?: string;
 }
 
 /** A habit the visitor planned to try: "When [cue], I'll try [name]." */

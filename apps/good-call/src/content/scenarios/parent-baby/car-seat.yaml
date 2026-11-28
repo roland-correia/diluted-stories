@@ -19,19 +19,19 @@ options:
       In a crash, even at low speed, a baby on a lap is thrown forward with a force no adult can hold. Most
       crashes happen close to home. In the UK, children must use a suitable car seat until they are 12 or 135cm tall.
 
-  - text: Walk to the shop with him in the pram or a sling, or wait until the car seat is back.
+  - text: Walk there with the pram or a sling, or wait for the car seat.
     call: best
     why: >-
       There is always another way to make a two-minute trip. A walk, a wait or a borrowed, properly fitted
       seat is a small inconvenience next to the risk.
 
-  - text: Strap him in with the adult seat belt around both of you.
+  - text: Strap him in with the adult seat belt around both of you, to be safer.
     call: risky
     why: >-
       A seat belt around an adult and a baby together is more dangerous, not less. In a crash the adult's
       weight is pressed into the baby by the belt. Babies need their own seat, fitted for their size.
 
-  - text: Borrow your sister's old car seat from the loft and use it.
+  - text: Borrow your sister's old car seat from the loft, and use that for the trip.
     call: okay
     why: >-
       A borrowed seat can be fine, but only if it fits your car and your baby's size, has all its parts and

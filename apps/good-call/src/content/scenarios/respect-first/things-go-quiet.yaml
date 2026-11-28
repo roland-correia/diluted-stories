@@ -11,19 +11,19 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Keep going, because they haven't said no.
+  - text: Keep going. They haven't said no, and they seemed into it a minute ago.
     call: risky
     why: >-
       Silence and freezing are not consent. Many people freeze when they feel uncomfortable or scared, and
       can't say no out loud.
 
-  - text: 'Stop and ask, "Are you OK? Want to take a break?" Then follow their lead, including stopping completely.'
+  - text: Stop and ask, "Are you OK?" Then follow their lead.
     call: best
     why: >-
       Stopping and asking shows you noticed, and makes it easy for them to tell you how they feel. Their
       answer, whatever it is, decides what happens next.
 
-  - text: Slow down and watch how they respond.
+  - text: Slow down and watch closely for how they respond to that.
     call: okay
     why: >-
       Better than carrying on, but you are still guessing. A simple question is clearer and kinder.

@@ -13,13 +13,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Cancel the finance meeting yourself. The client must matter more.
+  - text: Cancel the finance meeting yourself. The client must matter more, and it saves her time.
     call: risky
     why: >-
       You may be right, but it is Anita's decision, not yours. The budget review might have a deadline you
       do not know about. Deciding for her could create a bigger problem than the clash.
 
-  - text: Send Anita a short message now with the clash, the options and your suggestion, and ask which she would like moved.
+  - text: Message Anita now with the clash, the options and your suggestion.
     call: best
     why: >-
       She can answer in ten seconds between meetings. You have owned the mistake, done the thinking for her,

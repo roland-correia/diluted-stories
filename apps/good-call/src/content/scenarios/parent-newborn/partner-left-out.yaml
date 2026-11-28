@@ -17,7 +17,7 @@ options:
       Babies settle most easily with whoever is most familiar, which is why stepping back makes it harder,
       not easier. She needs time with you to get to know you. So do you.
 
-  - text: Take on regular parts of her care that are yours, such as bath time, nappy changes and skin-to-skin, and talk to your partner about how you are both feeling.
+  - text: Make some of her care yours, like bath time, and talk to your partner.
     call: best
     why: >-
       Routines you own build your bond and give your partner a real break. Telling each other how you feel
@@ -29,7 +29,7 @@ options:
       It often does get easier, especially as babies grow more sociable. But waiting can leave you feeling
       shut out for months, and your partner may not know. Say how you feel, and ask for your own part.
 
-  - text: Insist on switching to bottles so you can do more of the feeds.
+  - text: Insist on switching to bottles, so you can do more of the feeds and bond with her.
     call: okay
     why: >-
       Sharing feeds can be a good choice, and some families do it with expressed milk or formula. But it is a

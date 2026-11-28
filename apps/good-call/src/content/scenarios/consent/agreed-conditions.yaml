@@ -13,7 +13,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Carry on without one and do not mention it. It is probably fine.
+  - text: Carry on without one and do not mention it. Once will not matter, and it is probably fine.
     call: risky
     why: >-
       Sasha agreed to sex with a condom, not to sex without one. Going ahead in a way they have not agreed

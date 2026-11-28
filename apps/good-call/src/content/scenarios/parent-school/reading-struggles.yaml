@@ -19,13 +19,14 @@ options:
       Your commitment is clear, but more of what is already distressing him may make things worse. If he has
       a learning difference, he may need a different approach, not just more practice. Find out first.
 
-  - text: Ask for a meeting with the school's SENCo, the special educational needs coordinator, and share your concerns and the family history.
+  - text: Ask to meet the school's SENCo, and mention the family history.
     call: best
     why: >-
-      Every school has a SENCo whose job is exactly this. Raising it early, with specific worries, is far
-      better than waiting. Support works best when it starts young, and you are entitled to ask.
+      Every school has a SENCo, a special educational needs coordinator, whose job is exactly this. Raising it
+      early, with specific worries, is far better than waiting. Support works best when it starts young, and
+      you are entitled to ask.
 
-  - text: Wait, as the teacher suggested.
+  - text: Wait, as the teacher suggested. She sees him every day, after all.
     call: okay
     why: >-
       The teacher may be right, and many children do catch up. But Leo is already calling himself stupid,

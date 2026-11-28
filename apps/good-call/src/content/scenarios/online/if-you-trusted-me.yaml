@@ -14,7 +14,7 @@ chat:
       text: "if you trusted me you would"
     - from: "them"
       text: "everyone else's girlfriend does 🙄"
-situation: "You're seventeen and have been going out with Leo for three months. He's been asking for a nude for a week."
+situation: You're seventeen and have been going out with Leo, who is also seventeen, for three months. He's been asking for a nude for a week.
 question: "What is the best call?"
 options:
   - text: "Send one, but with your face out of shot."

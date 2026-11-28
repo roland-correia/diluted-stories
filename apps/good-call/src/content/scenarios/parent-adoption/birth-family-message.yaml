@@ -11,13 +11,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Thank Kelsey for showing you, tell her you understand why she wants to know more, and ask her not to reply yet. Then contact your adoption agency or local authority for advice.
+  - text: Thank her for showing you, ask her not to reply yet, and call your agency.
     call: best
     why: >-
       Unplanned contact through social media can be overwhelming and sometimes unsafe. Agencies help families
       with exactly this, and can check who the person is and plan any contact carefully, at Kelsey's pace.
 
-  - text: Block the account and forbid Kelsey from ever being in touch.
+  - text: Block the account, and forbid Kelsey from ever being in touch, to protect her.
     call: risky
     why: >-
       It is natural to want to protect her, but banning contact outright can drive it underground, where you

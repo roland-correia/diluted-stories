@@ -13,7 +13,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Reply, "It was just a joke. You know I'm not racist."
+  - text: Reply, "It was just a joke. You know me, and you know I'm not racist."
     call: risky
     why: >-
       Mei has not called you a racist. She has told you the post hurt. This answer makes the conversation
@@ -25,13 +25,13 @@ options:
       It sounds like an apology and is not one. "If you were offended" puts the problem in her reaction,
       not in what you posted. People hear the difference straight away.
 
-  - text: Reply, "Thank you for telling me. I'm sorry. I didn't think about how it would land, and I've taken it down."
+  - text: Reply, "Thank you for telling me. I'm sorry. I've taken it down."
     call: best
     why: >-
       You have thanked her for a hard message, apologised for the thing itself and fixed it. No excuses, no
       asking her to reassure you. Not meaning harm and causing harm can both be true.
 
-  - text: Delete the post quietly and do not reply to Mei.
+  - text: Delete the post quietly, and do not reply to Mei, to avoid making it bigger.
     call: okay
     why: >-
       Taking it down is right. But Mei took a risk in telling you, and silence leaves her wondering whether

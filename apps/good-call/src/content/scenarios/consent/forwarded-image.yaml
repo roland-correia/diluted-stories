@@ -19,7 +19,7 @@ options:
       Reacting tells Dev the group approves, and makes the next share more likely. You did not post it, but
       you have joined the audience she never agreed to.
 
-  - text: Quietly leave the group chat.
+  - text: Quietly leave the group chat, so you are no longer part of what happens.
     call: okay
     why: >-
       You are no longer part of it, which is something. But the photo is still there and nobody has objected.
@@ -31,11 +31,12 @@ options:
       Now you have shared it too. Sharing someone's intimate image without their consent is a criminal
       offence, and "someone sent it to me first" is not a defence.
 
-  - text: Reply, "Not OK, mate. She sent that to you, not to us. Delete it." Do not save it or pass it on.
+  - text: Reply, "Not OK, mate. She sent that to you, not to us. Delete it."
     call: best
     why: >-
       You have named the problem in one line and said what should happen next. One person objecting is often
       all it takes for others to agree. It also tells Dev, as a friend, that he is putting himself at risk.
+      And do not save it or pass it on yourself.
 
 principle: >-
   Consent is specific. A photo sent to one person is for that person only. It is not consent for anyone else

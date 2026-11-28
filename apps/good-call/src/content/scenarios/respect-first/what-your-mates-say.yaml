@@ -11,25 +11,25 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Push Ella to move faster, so you've got something to tell them.
+  - text: Push Ella to move a bit faster, so you've got something to tell them.
     call: risky
     why: >-
       Pressure cancels consent. Ella's choices have to be hers, not set by your friends' timetable, and a yes
       given to keep you happy is not a free one.
 
-  - text: Tell your mates it's between you and Ella, and keep going at a pace you both choose.
+  - text: Tell your mates it's between you and Ella, and go at your own pace, together.
     call: best
     why: >-
       Short and confident. It protects Ella's privacy, and most of your mates will respect it more than they
       let on.
 
-  - text: Laugh it off and change the subject.
+  - text: Laugh it off and change the subject. It's not their business.
     call: okay
     why: >-
       It keeps the pressure off Ella, which matters. But your mates' idea that there is a deadline goes
       unchallenged.
 
-  - text: Make up a story to shut them up.
+  - text: Make up a story about how far you've gone, to shut them up.
     call: risky
     why: >-
       A made-up story about Ella spreads, and it can follow her around. Her private life is hers to share, or

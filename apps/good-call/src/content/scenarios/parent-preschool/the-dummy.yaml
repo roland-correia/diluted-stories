@@ -1,0 +1,40 @@
+set: parent-preschool
+category: growing
+order: 3
+title: Time for the dummy to go
+topic: Dummies
+draft: false
+
+situation: |
+  Your son, Theo, is four and still has a dummy at night. At his check-up, the dentist says it is time to stop. Theo says the dummy is his "best friend".
+
+question: What is the best call?
+
+options:
+  - text: Throw it away tonight while he sleeps, and say it got lost.
+    call: risky
+    why: >-
+      He may well cope, but a sudden loss with no warning can feel like a betrayal, and he may not trust what
+      you tell him next time. Getting him ready works better.
+
+  - text: Cut the tip off, so it is less nice to suck and he gives up himself.
+    call: risky
+    why: >-
+      A damaged dummy can break, and loose pieces can be a choking risk. Manufacturers warn against cutting
+      them. A planned, positive goodbye is safer.
+
+  - text: Plan it with him, such as leaving it for the "dummy fairy" in return for a toy.
+    call: best
+    why: >-
+      Talking it through and choosing a day gives him some control, and a small reward makes it a big-boy
+      moment. Expect a few unsettled nights, and keep the routine calm.
+
+  - text: Let him keep it until he is ready to give it up by himself.
+    call: okay
+    why: >-
+      Gentle is right, and some children do stop on their own. But using a dummy for years can affect how
+      teeth grow. The dentist has given you a good reason to start now.
+
+principle: >-
+  Prepare children for a change instead of springing it on them. Plan it together, make it positive, and
+  expect a few hard nights.

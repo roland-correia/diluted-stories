@@ -1,0 +1,41 @@
+set: parent-newborn
+category: care
+order: 3
+title: Breast milk has everything
+topic: Vitamins
+draft: false
+
+situation: |
+  You are breastfeeding your two-week-old son, Kit. Your health visitor mentioned vitamin D drops, but your sister says, "Breast milk has everything a baby needs. You don't need to give him anything else."
+
+question: What is the best call?
+
+options:
+  - text: Skip the drops. Breast milk is the perfect food, so he is covered.
+    call: risky
+    why: >-
+      Breast milk is the ideal food, but it does not contain enough vitamin D on its own. That is why the NHS
+      advises a daily vitamin D supplement for breastfed babies from birth.
+
+  - text: Give him daily vitamin D drops made for babies, and ask which ones.
+    call: best
+    why: >-
+      The NHS advises a daily supplement of 8.5 to 10 micrograms of vitamin D for breastfed babies, from
+      birth. Your health visitor or pharmacist can tell you which drops to use, and Healthy Start vitamins are
+      free if you qualify.
+
+  - text: Take extra vitamin D yourself, so it reaches him through your milk.
+    call: okay
+    why: >-
+      Taking vitamin D yourself while breastfeeding is good advice for you. But the guidance is that a
+      breastfed baby has his own drops as well, because not enough passes through milk.
+
+  - text: Give him a few minutes of direct sunshine every day instead, to make his own.
+    call: risky
+    why: >-
+      Babies under six months should be kept out of strong, direct sunlight, because their skin burns very
+      easily. Sunshine is not a safe way to give a young baby vitamin D.
+
+principle: >-
+  Breastfed babies need a daily vitamin D supplement from birth. Ask your health visitor or pharmacist which
+  drops to use. Babies having more than 500ml of formula a day get enough from the formula.

@@ -13,13 +13,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Explain that you are just being efficient, and that the others are being oversensitive.
+  - text: Explain that you are just being efficient, and that the others are being a bit oversensitive.
     call: risky
     why: >-
       You may have a point about efficiency. But defending yourself first tells your manager that feedback
       is hard to give you, so next time they may not bother. That leaves you to find things out the hard way.
 
-  - text: Say, "Thank you for telling me. Could you show me an example, so I can see what to change?"
+  - text: Say, "Thank you for telling me. Could you show me an example, so I can see exactly what to change?"
     call: best
     why: >-
       "Abrupt" is vague, and you cannot fix what you cannot see. Asking for an example turns a feeling into
