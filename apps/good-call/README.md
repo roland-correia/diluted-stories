@@ -221,7 +221,14 @@ site lists every key (`src/data/storage.ts` in the repository root); keep it in 
   course's item. The scenes draw their other people, adults, teenagers and children, from the cast.
   Each pose (idle, blink, wave, cheer, think, laugh) is a layered image, and the moves show the
   right one (`src/scripts/cast-art.ts`). A character appears only once their art is added; until
-  then the drawn characters are used.
+  then the drawn characters are used. For natural movement, a character can also have motion
+  clips (idle, wave, cheer, laugh, think, turn, walk; `docs/character-motion.md`), each starting
+  and ending on the idle picture: `src/scripts/motion.ts` plays them on a canvas, putting back
+  their transparency as it goes, and fades between them seamlessly. Painted characters stay on
+  their spot rather than gliding about.
+- **Painted views** (`docs/view-art.md`, `tools/views/process.mjs`) replace a view's photograph
+  with a scene in the cast's own style. The character stands on its ground, at its scale, with
+  a soft shadow and matching light (`ground`, `figure` and `light` in `src/data/view-art.json`).
 - **Views** (`src/lib/views.ts`) are the places the character stands on the Profile tab and in the
   builder: the studio, and photographs of London, New York, Shanghai, Mumbai, the Cotswolds, the
   seaside and the lakes, from Unsplash under the Unsplash License (credited on the About page and in
@@ -250,7 +257,8 @@ src/lib/option-order.ts  the fixed shuffle each scenario shows its answers in
 src/lib/scenes.ts        the illustrated scenes; scene-map.ts says which scene each scenario uses
 src/lib/narration.ts     what Listen says; speech.ts (pronunciation), voice-clips.ts (the recorded clips)
 tools/voice/             records the read-aloud clips (run locally, never in CI)
-tools/characters/        paints the cast with Gemini (paint.mjs), cuts out and frames them, writes their prompts
+tools/characters/        paints the cast with Gemini (paint.mjs), cuts out and frames them and their motion clips
+tools/views/             brings painted views into the app, with where the character stands
 src/lib/cast.ts          the painted cast: who they are, who unlocks them, which poses exist
 src/pages/               home (shelves), explore (search), profile and the character builder, a course's
                          book page, its reader, one scenario, about (the brand page)

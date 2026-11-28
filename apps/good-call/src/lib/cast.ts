@@ -10,6 +10,7 @@
 // (src/scripts/avatar.ts) are used as before.
 
 import art from '../data/cast-art.json';
+import motion from '../data/cast-motion.json';
 import type { SetId } from './site';
 
 export const poses = ['idle', 'blink', 'wave', 'cheer', 'think', 'laugh'] as const;
@@ -247,6 +248,12 @@ export function posesOf(id: CastId): Pose[] {
 }
 
 export const hasArt = (id: unknown): id is CastId => isCastId(id) && posesOf(id).length > 0;
+
+/**
+ * The motion clips this character has (written by tools/characters): idle, wave, cheer,
+ * laugh, think, turn, walk. Each starts and ends on the idle picture.
+ */
+export const motionOf = (id: CastId): string[] => (hasArt(id) ? ((motion as Partial<Record<string, string[]>>)[id] ?? []) : []);
 
 /** Every character with art that visitors can choose, in roster order. */
 export const choosable = (Object.keys(cast) as CastId[]).filter((id) => !(cast[id] as CastMember).extra && hasArt(id));
