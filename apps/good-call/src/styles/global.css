@@ -579,6 +579,25 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 .option input:disabled + span { opacity: 0.5; cursor: not-allowed; border-style: dashed; }
 .option input:disabled { cursor: not-allowed; }
 
+/* The painted cast, as portraits to choose from. */
+.own { display: flex; flex-direction: column; gap: 1.3rem; }
+.cast-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); gap: 0.6rem; }
+.cast-option { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+.cast-option input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
+.cast-face {
+  display: grid; place-items: center; width: 4.6rem; height: 4.6rem; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 40% 30%, color-mix(in srgb, var(--char-bg, #cfe8df) 70%, #fff), var(--char-bg, #cfe8df));
+  border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--line); transition: transform 0.15s var(--ease);
+}
+.cast-face img { width: 100%; height: 100%; object-fit: cover; }
+.cast-own svg { width: 1.8rem; height: 1.8rem; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.cast-name { display: flex; flex-direction: column; align-items: center; font-size: var(--t-sm); font-weight: 700; text-align: center; line-height: 1.2; }
+.cast-name small { font-weight: 500; color: var(--muted); font-size: var(--t-xs); }
+.cast-option input:checked ~ .cast-face { box-shadow: 0 0 0 3px var(--accent); transform: scale(1.05); }
+.cast-option input:focus-visible ~ .cast-face { outline: 3px solid var(--accent); outline-offset: 3px; }
+.cast-option input:disabled { cursor: not-allowed; }
+.cast-option input:disabled ~ .cast-face { filter: grayscale(1); opacity: 0.45; border-style: dashed; }
+
 /* ==========================================================================
    TOASTS: achievements and new character items
    ========================================================================== */
@@ -1316,7 +1335,6 @@ html.splash-on .splash {
 /* The place the character stands (src/lib/views.ts), behind it on the stage. */
 .stage-view { position: absolute; inset: 0; pointer-events: none; color: var(--ink); }
 .stage-view svg { display: block; width: 100%; height: 100%; }
-.stage-view svg:not(.view-studio) { animation: view-in 0.5s var(--ease) both; }
 @keyframes view-in { from { opacity: 0; transform: scale(1.04); } }
 /* On a busy view, the character gets a soft shadow so it stands out. */
 .stage:not([data-view='studio']) .walker .char { filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.18)); }
@@ -1333,30 +1351,32 @@ html.splash-on .splash {
 .view-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .view-btn svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* The life in each view. */
-.view-art .v-drift { animation: v-drift 40s ease-in-out infinite alternate; }
-.view-art .v-float { animation: v-float 6s ease-in-out infinite alternate; }
-.view-art .v-drive { animation: v-drive 14s linear infinite; }
-.view-art .v-drive-slow { animation: v-drive 36s linear infinite; }
-.view-art .v-spin { transform-box: fill-box; transform-origin: center; animation: spin 60s linear infinite; }
-.view-art .v-clock { transform-box: view-box; animation: spin 20s linear infinite; }
-.view-art .v-wave { animation: v-wave 5s ease-in-out infinite alternate; }
-.view-art .v-twinkle { transform-box: fill-box; transform-origin: center; animation: twinkle 3.2s ease-in-out infinite; }
-.view-art .v-shimmer { animation: glow 2.6s ease-in-out infinite; }
-.view-art .v-bob { transform-box: fill-box; transform-origin: center bottom; animation: v-bob 3.4s ease-in-out infinite; }
-.view-art .v-fly { animation: v-fly 16s ease-in-out infinite alternate; }
-.view-art .v-sway { transform-box: view-box; animation: v-sway 5s ease-in-out infinite alternate; }
-.view-art .v-steam { transform-box: view-box; animation: v-steam 4s ease-out infinite; }
-.view-art .v-graze { transform-box: view-box; animation: v-graze 6s ease-in-out infinite; }
-@keyframes v-drift { to { transform: translateX(-90px); } }
-@keyframes v-float { to { transform: translateY(-6px); } }
-@keyframes v-drive { from { transform: translateX(-120px); } to { transform: translateX(520px); } }
-@keyframes v-wave { to { transform: translateX(-20px); } }
-@keyframes v-bob { 50% { transform: translateY(2px) rotate(3deg); } }
-@keyframes v-fly { to { transform: translate(70px, -12px); } }
-@keyframes v-sway { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
-@keyframes v-steam { 0% { opacity: 0; transform: translateY(4px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-12px); } }
-@keyframes v-graze { 0%, 55%, 100% { transform: none; } 65%, 85% { transform: rotate(5deg) translateY(1px); } }
+/* Photo views: the photo fills the stage, drifting slowly like a camera move, with a soft
+   grade and a darker strip at the bottom so the character stands on the scene. */
+.view-photo { position: absolute; inset: 0; overflow: hidden; background: #2a2a30; animation: view-in 0.6s var(--ease) both; }
+.view-photo img {
+  position: absolute; top: -4%; left: -4%; width: 108%; height: 108%; max-width: none; object-fit: cover; user-select: none;
+  filter: saturate(1.08) contrast(1.03); animation: view-drift 28s ease-in-out infinite alternate;
+}
+.view-photo::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgb(255 236 210 / 0.08), transparent 35%),
+    linear-gradient(to top, rgb(12 10 14 / 0.55), rgb(12 10 14 / 0.18) 22%, transparent 42%),
+    radial-gradient(ellipse at 50% 46%, transparent 55%, rgb(12 10 14 / 0.28));
+}
+.view-photo.night::after {
+  background:
+    linear-gradient(to top, rgb(12 10 24 / 0.5), transparent 40%),
+    radial-gradient(ellipse at 50% 80%, rgb(255 220 180 / 0.16), transparent 45%),
+    radial-gradient(ellipse at 50% 46%, transparent 55%, rgb(8 8 20 / 0.32));
+}
+@keyframes view-drift { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.06) translate(-1.5%, -1%); } }
+/* A soft pool of light where the character stands. */
+.stage:not([data-view='studio']) .stage-view::after {
+  content: ''; position: absolute; left: 50%; bottom: 0.6rem; width: 9rem; height: 1.6rem; margin-left: -4.5rem; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.35), transparent); pointer-events: none;
+}
 .walker {
   position: absolute; left: 50%; bottom: 1.4rem; width: 7.6rem; margin-left: -3.8rem;
   transform: translateX(var(--x, 0px)); transition-property: transform; transition-timing-function: linear;
@@ -1416,6 +1436,27 @@ html.splash-on .splash {
 .char.emote-heart .c-heart { animation: c-heart 1.5s ease; }
 .char.emote-heart .c-head { animation: c-tilt 1.5s ease; }
 
+/* The painted cast (src/scripts/cast-art.ts): poses are layered images, and each move
+   shows its own (.on-*) and hides the idle and blink (.off-*). Where a move has no painted
+   pose, the idle pose stays and the whole figure moves. Rotations use the separate
+   rotate property, so they add to the bobbing and breathing rather than replacing them. */
+.char-art .pose { opacity: 0; transition: opacity 0.12s ease; }
+.char-art .pose-idle { opacity: 1; }
+.char-art.can-blink .pose-blink { animation: art-blink 5.2s step-end infinite; }
+.scene .char-art:nth-of-type(2n) .pose-blink { animation-delay: -2.1s; }
+.char-art.emote-wave .on-wave, .char-art.emote-jump .on-jump, .char-art.emote-dance .on-dance, .char-art.emote-cheer .on-cheer, .char-art.emote-laugh .on-laugh, .char-art.emote-nod .on-nod, .char-art.emote-think .on-think { opacity: 1; }
+.char-art.emote-wave .off-wave, .char-art.emote-jump .off-jump, .char-art.emote-dance .off-dance, .char-art.emote-cheer .off-cheer, .char-art.emote-laugh .off-laugh, .char-art.emote-nod .off-nod, .char-art.emote-think .off-think { opacity: 0; animation: none; }
+.char-art .c-body { transform-box: view-box; transform-origin: 60px 214px; }
+.char-art.emote-wave .c-body { animation: c-breathe 3.2s ease-in-out infinite, art-rock 1.6s ease-in-out; }
+.char-art.emote-nod .c-body { animation: art-nod 1.1s ease; }
+.char-art.is-walking .c-body { animation: c-bob 0.26s ease-in-out infinite alternate, art-waddle 0.52s ease-in-out infinite alternate; }
+.scene .char-art:not(.is-me) .c-body { animation: c-breathe 3.2s ease-in-out infinite, art-listen 9s ease-in-out infinite; }
+.scene .char-art:nth-of-type(2n):not(.is-me) .c-body { animation-delay: -1.3s, -4.5s; }
+@keyframes art-blink { 0% { opacity: 0; } 94% { opacity: 1; } 96.5% { opacity: 0; } }
+@keyframes art-rock { 20% { rotate: -2.4deg; } 45% { rotate: 2deg; } 70% { rotate: -1.4deg; } 100% { rotate: 0deg; } }
+@keyframes art-nod { 30% { transform: translateY(2px) scale(1.01, 0.985); } 60% { transform: translateY(-1px); } }
+@keyframes art-waddle { from { rotate: -2deg; } to { rotate: 2deg; } }
+@keyframes art-listen { 30% { rotate: -1.1deg; } 70% { rotate: 0.9deg; } }
 @keyframes c-breathe { 50% { transform: translateY(-1px) scale(0.994, 1.01); } }
 @keyframes c-hair-bounce { 20% { transform: translateY(1.4px) scaleY(0.97); } 50% { transform: translateY(-1.6px) scaleY(1.03); } 75% { transform: translateY(0.6px); } }
 @keyframes c-twirl { 0% { transform: none; } 25% { transform: scaleX(0.2) translateY(-6px); } 50% { transform: scaleX(-1) translateY(-8px); } 75% { transform: scaleX(0.2) translateY(-6px); } 100% { transform: none; } }

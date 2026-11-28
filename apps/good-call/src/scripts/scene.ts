@@ -19,7 +19,12 @@ function personalise(box: HTMLElement) {
   const me = box.querySelector<SVGGElement>('[data-scene-me] svg');
   if (!me) return;
   const { character } = readProfile();
-  me.innerHTML = inner(characterSvg(character));
+  // A painted character needs only these poses here: standing, blinking, and the reactions.
+  const drawn = characterSvg(character, { poses: ['idle', 'blink', 'cheer', 'think'] });
+  me.innerHTML = inner(drawn);
+  // Keep the drawing's own classes ("char char-art" for a painted character).
+  const classes = /^<svg[^>]*\sclass="([^"]*)"/.exec(drawn)?.[1] ?? 'char';
+  me.setAttribute('class', `${classes} is-me`);
 }
 
 /** Draws one scene box, once. */

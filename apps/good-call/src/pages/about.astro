@@ -7,6 +7,8 @@ import Base from '../layouts/Base.astro';
 import { calls } from '../lib/site';
 import { POINTS } from '../lib/game';
 import { href } from '../lib/paths';
+import { photos } from '../lib/views';
+import art from '../data/cast-art.json';
 
 const values = [
   { term: 'Respect', text: "Every scenario starts from everyone's right to be treated with dignity." },
@@ -123,8 +125,24 @@ const values = [
     </section>
 
     <p class="fine">
-      Illustrations, book covers and characters are drawn for Good Call. The read-aloud voice was recorded with{' '}
+      Illustrations, book covers and characters are drawn for Good Call.
+      {
+        Object.keys(art).length > 0 &&
+          'The painted characters were made for Good Call with an image tool, from our own brief, and are original. '
+      }
+      The read-aloud voice was recorded with{' '}
       <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, an open voice model (Apache 2.0).
+    </p>
+
+    <p class="fine">
+      The views behind your character are photographs from <a href="https://unsplash.com/">Unsplash</a>, used under
+      the <a href="https://unsplash.com/license">Unsplash License</a>, by{' '}
+      {Object.values(photos).map((photo, i, all) => (
+        <>
+          <a href={photo.source}>{photo.by}</a>
+          {i < all.length - 2 ? ', ' : i === all.length - 2 ? ' and ' : '.'}
+        </>
+      ))}
     </p>
 
     <p class="fine">

@@ -213,10 +213,21 @@ site lists every key (`src/data/storage.ts` in the repository root); keep it in 
   including braids and spiky; T-shirt, hoodie, shirt or dress; trousers, shorts or skirt; facial
   hair; lashes) are open to every character, with no gender labels. Finishing a course unlocks the
   item named in `courses`. The name appears on each card ("Playing as Sam") and in the question.
+- **The painted cast** (`src/lib/cast.ts`) is 29 original characters in a polished 3D animated-film
+  style, painted with an image tool from the brief and prompts in `docs/character-art.md` and
+  `docs/character-prompts.md`, then cut out and framed by `tools/characters/process.mjs` into
+  `public/characters/` (listed in `src/data/cast-art.json`). Visitors can choose one instead of
+  making their own: eight from the start, and one more for each course finished, who wears that
+  course's item. The scenes draw their other people, adults, teenagers and children, from the cast.
+  Each pose (idle, blink, wave, cheer, think, laugh) is a layered image, and the moves show the
+  right one (`src/scripts/cast-art.ts`). A character appears only once their art is added; until
+  then the drawn characters are used.
 - **Views** (`src/lib/views.ts`) are the places the character stands on the Profile tab and in the
-  builder: the studio, London, New York, Shanghai, Mumbai, the Cotswolds, the seaside and the lakes,
-  each with a little life in it (traffic, boats, clouds, birds, sheep). "Change view" on the Profile
-  tab moves to the next one and remembers it on this device (`view` in `gc-profile`).
+  builder: the studio, and photographs of London, New York, Shanghai, Mumbai, the Cotswolds, the
+  seaside and the lakes, from Unsplash under the Unsplash License (credited on the About page and in
+  `public/views/CREDITS.txt`). Each is framed so its landmark sits beside the character, softly
+  graded, and drifts slowly like a camera move. "Change view" on the Profile tab moves to the next
+  one and remembers it on this device (`view` in `gc-profile`).
 - **Ads are not used.** Unlocking outfits or earning points by watching ads was considered and left
   out for now: it needs an ad network account, a cookie consent banner and changes to the privacy
   notice, which currently promises no tracking.
@@ -239,6 +250,8 @@ src/lib/option-order.ts  the fixed shuffle each scenario shows its answers in
 src/lib/scenes.ts        the illustrated scenes; scene-map.ts says which scene each scenario uses
 src/lib/narration.ts     what Listen says; speech.ts (pronunciation), voice-clips.ts (the recorded clips)
 tools/voice/             records the read-aloud clips (run locally, never in CI)
+tools/characters/        cuts out and frames the painted characters, and writes their prompts
+src/lib/cast.ts          the painted cast: who they are, who unlocks them, which poses exist
 src/pages/               home (shelves), explore (search), profile and the character builder, a course's
                          book page, its reader, one scenario, about (the brand page)
 src/layouts/Base.astro   the page shell: app bar with streak and points, tab bar, footer, the opening screen,

@@ -13,6 +13,7 @@
 // Every scene is drawn in a 360 x 200 box, with the floor at y = 195.
 
 import { characterSvg } from '../scripts/avatar';
+import { castOfAge, type Age } from './cast';
 import {
   bottomColours,
   bottoms,
@@ -107,10 +108,13 @@ const FLOOR = 195;
 /** A full-length character standing with their feet on the floor, centred on x. */
 function figure(character: Character, x: number, height: number, extra = '', head = 1): string {
   const width = (height * 120) / 222;
-  const inner = characterSvg(character, { head }).replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+  const drawn = characterSvg(character, { head, poses: ['idle', 'blink'] });
+  const inner = drawn.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+  // Keep the drawing's own classes (a painted character is "char char-art").
+  const classes = /^<svg[^>]*\sclass="([^"]*)"/.exec(drawn)?.[1] ?? 'char';
   // The drawing's feet are at y 214 of 222.
   const top = FLOOR - (height * 214) / 222;
-  return `<svg class="char ${extra}" x="${(x - width / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${width.toFixed(1)}" height="${height.toFixed(1)}" viewBox="0 0 120 222" overflow="visible">${inner}</svg>`;
+  return `<svg class="${classes} ${extra}" x="${(x - width / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${width.toFixed(1)}" height="${height.toFixed(1)}" viewBox="0 0 120 222" overflow="visible">${inner}</svg>`;
 }
 
 /** A baby, wrapped in a blanket. */
@@ -127,19 +131,32 @@ function baby(x: number, y: number, seed: string): string {
   </g>`;
 }
 
+/**
+ * Someone from the painted cast (src/lib/cast.ts) of the right age, picked by the seed,
+ * once their art is here; until then, the drawn person. `not` is someone already in the
+ * scene, so two people never share a face.
+ */
+function painted(person: Character, seed: string, ages: Age[], not?: string): Character {
+  const pool = castOfAge(...ages).filter((id) => id !== not);
+  return pool.length ? { ...person, cast: pool[hash(`${seed}:cast`) % pool.length] } : person;
+}
+
 /** Where the visitor stands, and who is with them. */
 function castOf(cast: Cast, seed: string, layout: { me: number; others: number[] }): { me: string; others: string } {
   const me = `<g data-scene-me="">${figure(defaultCharacter, layout.me, 150, 'is-me')}</g>`;
   const [a, b] = layout.others;
+  const grownUp = (n: number, not?: string) => painted(personFrom(`${seed}:${n}`), `${seed}:${n}`, ['adult', 'older'], not);
   switch (cast) {
     case '1':
-      return { me, others: figure(personFrom(`${seed}:1`), a, 146) };
-    case '2':
-      return { me, others: figure(personFrom(`${seed}:1`), a, 146) + figure(personFrom(`${seed}:2`), b, 140) };
+      return { me, others: figure(grownUp(1), a, 146) };
+    case '2': {
+      const first = grownUp(1);
+      return { me, others: figure(first, a, 146) + figure(grownUp(2, first.cast), b, 140) };
+    }
     case 'teen':
-      return { me, others: figure(personFrom(`${seed}:1`, true), a, 128) };
+      return { me, others: figure(painted(personFrom(`${seed}:1`, true), `${seed}:1`, ['teen']), a, 128) };
     case 'child':
-      return { me, others: figure(personFrom(`${seed}:1`, true), a, 100, '', 1.12) };
+      return { me, others: figure(painted(personFrom(`${seed}:1`, true), `${seed}:1`, ['child']), a, 100, '', 1.12) };
     case 'baby':
       return { me, others: '' };
     default:

@@ -65,7 +65,9 @@ if (page) {
       // Wear it in the preview, in place of anything else in the same place.
       const slot = accessories[item].slot;
       character.wearing = [...character.wearing.filter((worn) => worn in accessories && accessories[worn].slot !== slot), item];
-      unlock.innerHTML = avatarSvg(character, 72);
+      // A visitor playing a painted character sees the one this course brings instead.
+      const joins = unlock.dataset.unlockCast;
+      unlock.innerHTML = avatarSvg(character.cast && joins ? { ...character, cast: joins } : character, 72);
       page!.querySelector<HTMLElement>('[data-unlock-state]')!.textContent = state.complete
         ? 'Unlocked. Wear it from your profile.'
         : `${plural(state.total - state.answered, 'question')} to go.`;

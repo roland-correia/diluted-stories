@@ -15,6 +15,8 @@
 // written as text too.
 
 import { accessories, type AccessoryId } from '../lib/courses';
+import { hasArt, type Pose } from '../lib/cast';
+import { castAvatarSvg, castSvg } from './cast-art';
 import {
   backgrounds,
   bonusBackgrounds,
@@ -414,6 +416,7 @@ function neckline(outfit: Character['outfit'], c: Palette): string {
 /** Head and shoulders in a circle. `size` is in CSS pixels; the drawing scales to fit. */
 export function avatarSvg(character: Character, size = 96): string {
   const id = ids();
+  if (hasArt(character.cast)) return castAvatarSvg(character.cast, backgroundColour(character), size, id('clip'));
   const c = palette(character);
   const h = head(character, c, id);
   const outfit = pick(outfits, character.outfit);
@@ -467,7 +470,9 @@ function mirror(svg: string): string {
  * 42, 94 and 78, 94), c-leg-l and c-leg-r (at the hips, 52, 150 and 68, 150), c-heart
  * (a heart that pops up) and c-shadow. `head` draws the head larger, for children.
  */
-export function characterSvg(character: Character, options: { head?: number } = {}): string {
+export function characterSvg(character: Character, options: { head?: number; poses?: readonly Pose[] } = {}): string {
+  // A member of the painted cast, if one is chosen and their art is here.
+  if (hasArt(character.cast)) return castSvg(character.cast, options.poses);
   const id = ids();
   const c = palette(character);
   const h = head(character, c, id);

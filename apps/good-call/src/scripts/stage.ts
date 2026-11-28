@@ -8,7 +8,7 @@
 
 import { characterSvg } from './avatar';
 import type { Character } from '../lib/game';
-import { isView, viewSvg, type ViewId } from '../lib/views';
+import { isView, viewHtml, type ViewId } from '../lib/views';
 
 const EMOTES = ['wave', 'jump', 'dance', 'cheer', 'heart', 'twirl', 'laugh', 'wave', 'jump'] as const;
 type Emote = (typeof EMOTES)[number];
@@ -33,7 +33,7 @@ export function mountStage(stage: HTMLElement, character: Character, view: unkno
   stage.replaceChildren(backdrop, walker);
 
   function setView(next: ViewId) {
-    backdrop.innerHTML = viewSvg(next);
+    backdrop.innerHTML = viewHtml(next);
     stage.dataset.view = next;
   }
 

@@ -52,6 +52,12 @@ export interface Character {
    * all share one face. Leave it out for the visitor's own character.
    */
   face?: 0 | 1 | 2;
+  /**
+   * A member of the painted cast (src/lib/cast.ts) chosen in place of the drawn
+   * character above. Only used while their art exists; the rest is kept, so going
+   * back to "Make your own" finds everything as it was.
+   */
+  cast?: string;
 }
 
 export const defaultCharacter: Character = {
