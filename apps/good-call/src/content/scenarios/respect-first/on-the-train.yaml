@@ -11,18 +11,19 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Leave her to her book. If a conversation starts naturally, talk about what she's reading, not how she looks.
+  - text: Leave her to her book. If you do chat, talk about the book, not her looks.
     call: best
     why: >-
       She's busy, and she can't easily move away on a train. Talking to the person, not about her body, is
       what turns a stranger into a conversation, if she wants one.
 
-  - text: Smile once if your eyes meet, then look away.
+  - text: Smile once if your eyes meet, then go back to your own thing.
     call: okay
     why: >-
-      Friendly and harmless. Looking away after is what keeps it that way.
+      Friendly and harmless, as long as it is just once. Going back to your own thing shows her you aren't
+      expecting anything.
 
-  - text: Tell her she's beautiful and ask which stop she's getting off at.
+  - text: Tell her she's beautiful, and ask which stop she's getting off at so you can chat.
     call: risky
     why: >-
       A comment about her looks from a stranger, plus a question about where she'll be, can feel threatening,

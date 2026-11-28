@@ -13,7 +13,7 @@ situation: |
 question: What is the best call for you?
 
 options:
-  - text: Go along with it. You did say yes earlier.
+  - text: Go along with it. You did say yes earlier, so it's only fair.
     call: risky
     why: >-
       An earlier yes is not a contract. You are allowed to change your mind at any point, for any reason or
@@ -31,7 +31,7 @@ options:
       Clear, and enough. You do not owe a reason or an apology. Someone worth seeing again will accept it. How
       Chris reacts will tell you a lot.
 
-  - text: Make an excuse. Say you suddenly feel ill.
+  - text: Make an excuse. Say you suddenly feel ill, so nobody is upset.
     call: okay
     why: >-
       It gets you out, and if you ever feel unsafe, use whatever gets you out. But you did not need an excuse

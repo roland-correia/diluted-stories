@@ -11,13 +11,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Keep a closer eye on her and deal with each thing as it comes up.
+  - text: Keep a closer eye on her, and deal with each thing as it comes up, one at a time.
     call: okay
     why: >-
       Watching her is essential, but babies move faster than any parent can react, and you cannot watch every
       second. Removing the most serious hazards now means a moment of distraction does not become an accident.
 
-  - text: Get down to her level and look around for what she could reach, pull or climb. Fit stair gates, fix the bookcase to the wall and move chemicals up high.
+  - text: Look from her height, then fit stair gates, fix the bookcase to the wall and move chemicals.
     call: best
     why: >-
       Seeing the room from her height is the quickest way to spot danger before she does. Stair gates,

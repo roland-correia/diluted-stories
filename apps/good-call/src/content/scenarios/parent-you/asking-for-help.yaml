@@ -19,13 +19,13 @@ options:
       Most people who offer help mean it, and are glad to be asked. Saying you are fine when you are not keeps
       you on your own, at a time when support makes a real difference for you and your children.
 
-  - text: Reply with something specific. "Actually, could you take my eldest to the park on Saturday morning so I can sleep?"
+  - text: "Ask for something specific: \"Could you take my eldest out on Saturday morning?\""
     call: best
     why: >-
       A specific request is easy to say yes to, and it gets you what you need. Accepting help is part of
       parenting well, not a sign of failing. Gingerbread also supports single parents.
 
-  - text: Reply, "That's kind, maybe some time."
+  - text: Reply, "That's kind, maybe some time," to keep the offer open for later.
     call: okay
     why: >-
       It keeps the door open, but a vague answer rarely turns into real help. The person offering often does

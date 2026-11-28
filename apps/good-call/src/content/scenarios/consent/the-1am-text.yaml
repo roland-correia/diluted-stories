@@ -31,7 +31,7 @@ options:
       Staying put is right. But flirting back builds on something he may not remember or mean, and makes
       tomorrow more awkward for him. Keep tonight's messages simple and friendly.
 
-  - text: Screenshot it and send it to him in the morning, saying "So you do like me."
+  - text: Screenshot it and send it to him in the morning, saying "So you do like me, then."
     call: risky
     why: >-
       This uses something he said when he was not himself to hold him to it. He may feel embarrassed and

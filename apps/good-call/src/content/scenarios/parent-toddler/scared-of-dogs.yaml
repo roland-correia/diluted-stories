@@ -1,0 +1,40 @@
+set: parent-toddler
+category: feelings
+order: 4
+title: Scared of dogs
+topic: Fears
+draft: false
+
+situation: |
+  Your three-year-old, Amir, screams and climbs up you whenever he sees a dog, even across the park. Your neighbour's friendly Labrador is coming for a visit this afternoon.
+
+question: What is the best call?
+
+options:
+  - text: Hold his hand on the dog's back, so he sees there is nothing to fear.
+    call: risky
+    why: >-
+      Being made to touch what scares him usually makes the fear stronger. It can also make the dog uneasy.
+      Small, chosen steps are how fears shrink.
+
+  - text: Keep the dog at a distance he can cope with, and let him watch from your lap.
+    call: best
+    why: >-
+      He feels safe while he watches the dog being friendly, at his own pace. Over many visits, he can choose
+      to move closer. Teaching him to ask the owner before touching any dog keeps him safe too.
+
+  - text: Cancel the visit, and keep him away from dogs until he grows out of the fear.
+    call: okay
+    why: >-
+      It avoids a meltdown today. But avoiding something completely tends to keep a fear going. Gentle, safe
+      chances to watch a calm dog help more.
+
+  - text: Laugh and tell him not to be a baby, because the dog is friendly.
+    call: risky
+    why: >-
+      He cannot reason his way out of a fear at three, and being laughed at tells him his feelings are silly.
+      He needs you to take it seriously and help him feel safe.
+
+principle: >-
+  Fears shrink through small, safe steps that the child chooses, not by forcing or avoiding. Take the fear
+  seriously, and stay close.

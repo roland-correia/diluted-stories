@@ -23,7 +23,7 @@ options:
       It is not following her, but asking as she is being helped away puts her on the spot, and makes "no"
       harder to say.
 
-  - text: '"Nice to meet you, enjoy your night." Then let her go.'
+  - text: "\"Nice to meet you, enjoy the rest of your night.\" Then let her go."
     call: best
     why: >-
       Short answers, a phone and a friend stepping in are some of the clearest "no for now" signals there are.

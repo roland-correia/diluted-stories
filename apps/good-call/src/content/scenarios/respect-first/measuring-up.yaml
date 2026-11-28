@@ -17,18 +17,18 @@ options:
       More of the same makes the comparison worse. Porn is a performance, picked and edited for the camera,
       not a guide to real bodies or real sex.
 
-  - text: Remember that bodies and stamina in porn are selected and edited. Real bodies vary, and if the worry keeps nagging, talk to someone you trust or a GP.
+  - text: Remember porn is picked and edited, and see a GP if the worry nags at you.
     call: best
     why: >-
       Putting porn back in proportion takes the pressure off. A worry that won't go away is worth talking
       through, and a GP hears this kind of question every day.
 
-  - text: Read honest information from a trusted source, such as the NHS or Brook.
+  - text: Read honest information from a trusted source online, such as the NHS or Brook.
     call: okay
     why: >-
       Good facts help a lot. If the worry is affecting how you feel day to day, talking to someone helps too.
 
-  - text: Buy pills or supplements you've seen advertised online.
+  - text: Buy pills or supplements you've seen advertised online, to give yourself a boost.
     call: risky
     why: >-
       Products sold online can be unsafe and are often not what they claim. A GP is the place to take a real

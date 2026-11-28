@@ -51,7 +51,7 @@ for (const set of readdirSync(practice)) {
     steps++;
     const kind = attr(slide, 'data-kind');
     const key = `${set} ${attr(slide, 'data-key')}`;
-    if (kind === 'intro' || kind === 'learn') useIds(attr(slide, 'data-say'), key);
+    if (kind === 'intro' || kind === 'learn' || kind === 'words' || kind === 'recap') useIds(attr(slide, 'data-say'), key);
     if (kind === 'wrap') for (const name of ['data-say-done', 'data-say-wrap', 'data-say-planned', 'data-say-plan']) useIds(attr(slide, name), `${key} ${name}`);
     if (kind === 'done') for (const name of ['data-say-complete', 'data-say-progress']) useIds(attr(slide, name), `${key} ${name}`);
   }

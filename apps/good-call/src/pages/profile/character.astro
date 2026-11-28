@@ -21,6 +21,8 @@ import {
 } from '../../lib/game';
 import { sets, type SetId } from '../../lib/site';
 import { href } from '../../lib/paths';
+import { cast, choosable } from '../../lib/cast';
+import { poseUrl } from '../../scripts/cast-art';
 
 const skinNames = ['Very light', 'Light', 'Medium', 'Tan', 'Brown', 'Deep'];
 const hairColourNames = ['Black', 'Dark brown', 'Light brown', 'Blonde', 'Red', 'Grey'];
@@ -31,6 +33,8 @@ const hairStyleNames: Record<(typeof hairStyles)[number], string> = {
   buzz: 'Buzz cut',
   bun: 'Bun',
   waves: 'Waves',
+  braids: 'Braids',
+  spiky: 'Spiky',
 };
 const topNames = ['Alpine green', 'Calm blue', 'Berry', 'Mustard', 'Violet', 'Charcoal'];
 const backgroundNames = ['Mint', 'Sky', 'Peach', 'Lavender', 'Sand', 'Mist'];
@@ -69,6 +73,7 @@ const achievementName = (id: string) => achievements.find((a) => a.id === id)?.n
     <InfoTip id="info-character" label="About your character" title="Your character">
       <p>Your character plays the main part in every scenario, and appears on your profile.</p>
       <p>Any character can wear anything. Finish a course to unlock something new to wear.</p>
+      {choosable.length > 0 && <p>Or choose one of the painted characters. Finishing a course brings a new one to choose.</p>}
     </InfoTip>
   </div>
 
@@ -80,6 +85,42 @@ const achievementName = (id: string) => achievements.find((a) => a.id === id)?.n
       <input type="text" name="name" maxlength="20" autocomplete="nickname" placeholder="What should we call you?" />
     </label>
 
+    {
+      choosable.length > 0 && (
+        <fieldset class="cast-pick">
+          <legend>Choose your character</legend>
+          <div class="cast-grid">
+            <label class="cast-option">
+              <input type="radio" name="cast" value="" checked />
+              <span class="cast-face cast-own" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+              </span>
+              <span class="cast-name">Make your own</span>
+            </label>
+            {choosable.map((id) => {
+              const unlock = (cast[id] as { unlock?: SetId }).unlock;
+              return (
+                <label class="cast-option">
+                  <input type="radio" name="cast" value={id} data-cast-course={unlock} disabled={Boolean(unlock)} />
+                  <span class="cast-face">
+                    <img src={poseUrl(id, 'portrait')} alt="" width="160" height="160" loading="lazy" decoding="async" />
+                  </span>
+                  <span class="cast-name">
+                    {cast[id].name}
+                    {unlock && <small data-lock-note>Finish {sets[unlock].name.split(':')[0]}</small>}
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+          <p class="fine" data-cast-note hidden>
+            Painted characters come dressed as they are. To wear the items you unlock, make your own.
+          </p>
+        </fieldset>
+      )
+    }
+
+    <div class="own" data-own>
     <fieldset>
       <legend>Skin tone</legend>
       <div class="swatches">
@@ -215,6 +256,8 @@ const achievementName = (id: string) => achievements.find((a) => a.id === id)?.n
       </div>
     </fieldset>
 
+    </div>
+
     <fieldset>
       <legend>Background</legend>
       <div class="swatches">
@@ -247,7 +290,7 @@ const achievementName = (id: string) => achievements.find((a) => a.id === id)?.n
 
     {
       slots.map(({ slot, name }) => (
-        <fieldset>
+        <fieldset data-own>
           <legend>{name}</legend>
           <div class="options">
             <label class="option">

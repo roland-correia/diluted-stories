@@ -17,19 +17,19 @@ options:
       Many girls start their periods between ten and twelve, and some earlier. Starting without knowing what
       is happening can be frightening. The talk is best before it happens, not after.
 
-  - text: Start talking now, simply and in stages, about what will change and why. Keep pads in the house, and in her school bag.
+  - text: Start talking now, in small stages, and keep pads at home and in her school bag.
     call: best
     why: >-
       Talking early, in small conversations instead of one big one, makes it ordinary. Being prepared, with
       pads and a plan, means her first period is not a crisis. Boys need these talks too, about their own changes and about periods.
 
-  - text: Leave it to the school's lessons.
+  - text: Leave it to the school's lessons, which cover it.
     call: okay
     why: >-
       School lessons help, but they may come later than she needs, and they cannot answer her private
       questions. She needs to know she can talk to you about her body.
 
-  - text: Give her a book and tell her to read it.
+  - text: Give her a good book about it to read in private, so she isn't embarrassed.
     call: okay
     why: >-
       A good book is a great help, and some children prefer to read first. Give it with a conversation, and

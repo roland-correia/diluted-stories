@@ -13,7 +13,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Ask her privately. She can always say no.
+  - text: Ask her privately, away from the team, and make it clear she can always say no.
     call: risky
     why: >-
       Can she? You decide whether she keeps her job. You may know you would never hold a no against her, but
@@ -31,7 +31,7 @@ options:
       This removes the most obvious pressure, and shows you have seen the problem. But you would still be her
       manager, with a say over her workload, pay and references. The power does not end with probation.
 
-  - text: Do not ask while you manage her. If the feeling lasts, check your employer's policy and talk to HR or your own manager first.
+  - text: Do not ask while you manage her. If the feeling lasts, talk to HR first.
     call: best
     why: >-
       You have put her freedom to choose ahead of what you want. Many employers have a way to handle this,

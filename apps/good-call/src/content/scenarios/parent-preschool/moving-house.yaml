@@ -1,0 +1,40 @@
+set: parent-preschool
+category: feelings
+order: 4
+title: Moving day
+topic: Big changes
+draft: false
+
+situation: |
+  You are moving house in three weeks. Your four-year-old, Ruby, keeps asking whether her bed and toys are coming too, and has started wetting herself again in the day.
+
+question: What is the best call?
+
+options:
+  - text: Talk about the move often, visit the new house, and let her pack her own box.
+    call: best
+    why: >-
+      Children worry about what they cannot picture. Seeing the new place, knowing her things are coming and
+      having a job to do all help. Accidents during big changes are common and usually pass.
+
+  - text: Have her stay with Grandma, and move while she is away as a surprise.
+    call: okay
+    why: >-
+      It saves her the chaos of moving day, which can be sensible. But arriving at a new home with no warning
+      can be unsettling. Talk her through it first, whatever you decide.
+
+  - text: Do not mention it until the day before, so she has less time to worry.
+    call: risky
+    why: >-
+      She already knows something is happening. Leaving her guessing tends to make worry worse. Simple, honest
+      information helps her feel safe.
+
+  - text: Tell her off for the accidents, because she knows perfectly well how to use the toilet.
+    call: risky
+    why: >-
+      Going backwards with toilet training is a very common sign of stress at this age. Being told off adds
+      worry, which makes accidents more likely, not less.
+
+principle: >-
+  Big changes go better when children can picture them. Talk about it, show them, give them a job, and expect
+  some wobbles.

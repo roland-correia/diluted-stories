@@ -3,7 +3,8 @@
 // the "Delete all my Good Call data" confirmation.
 
 import { PROGRESS_EVENT } from './progress';
-import { pointsEarned, courseStates, facts, PROFILE_EVENT, readProfile, unlockedAchievements } from './store';
+import { pointsEarned, courseStates, facts, PROFILE_EVENT, readProfile, unlockedAchievements, updateProfile } from './store';
+import { isView, viewNames, views, type ViewId } from '../lib/views';
 import { backgroundColour } from './avatar';
 import { mountStage, type Stage } from './stage';
 import { formatDuration, POINTS } from '../lib/game';
@@ -18,6 +19,25 @@ function set(name: string, text: string) {
 const stageEl = document.querySelector<HTMLElement>('[data-stage]');
 let stage: Stage | undefined;
 let drawnLook = '';
+
+// "Change view": the next place in the list (src/lib/views.ts), saved on this device.
+const viewButton = document.querySelector<HTMLButtonElement>('[data-view-next]');
+function showViewName(view: ViewId) {
+  const label = viewButton?.querySelector<HTMLElement>('[data-view-name]');
+  if (label) label.textContent = viewNames[view];
+  viewButton?.setAttribute('aria-label', `Change view. Now showing: ${viewNames[view]}`);
+}
+viewButton?.addEventListener('click', () => {
+  const current = readProfile().view;
+  const next = views[(views.indexOf(isView(current) ? current : 'studio') + 1) % views.length];
+  updateProfile((profile) => (profile.view = next));
+  stage?.setView(next);
+  showViewName(next);
+});
+{
+  const saved = readProfile().view;
+  showViewName(isView(saved) ? saved : 'studio');
+}
 
 function render() {
   const f = facts();
@@ -34,7 +54,7 @@ function render() {
     const look = JSON.stringify(profile.character);
     stageEl.style.setProperty('--char-bg', backgroundColour(profile.character));
     stageEl.setAttribute('aria-label', `${name || 'Your character'}. Tap for a move.`);
-    if (!stage) stage = mountStage(stageEl, profile.character);
+    if (!stage) stage = mountStage(stageEl, profile.character, profile.view);
     else if (look !== drawnLook) stage.draw(profile.character);
     drawnLook = look;
   }

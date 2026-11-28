@@ -13,19 +13,19 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Send it. The chat is flirty, so it will be a nice surprise.
+  - text: Send it. The chat is flirty, so it will be a nice surprise for Ellis.
     call: risky
     why: >-
       Flirting is not a request for a nude. Ellis could open it on a bus or at work, and cannot unsee it.
       Sending a sexual photo that nobody asked for can also be a criminal offence, often called cyberflashing.
 
-  - text: Send it as a "view once" photo so it is not a big deal.
+  - text: Send it as a "view once" photo, so it is not a big deal for either of you.
     call: risky
     why: >-
       A photo that disappears is still a photo Ellis did not agree to see. The issue is not how long it
       lasts. It is that the choice was taken away.
 
-  - text: Ask first. "Would you want to swap photos, or would you rather keep it to chat?"
+  - text: Ask first. "Would you want to swap photos, or keep it to chat?"
     call: best
     why: >-
       Asking gives Ellis a real choice and an easy way to say no. If the answer is yes, you both know it is

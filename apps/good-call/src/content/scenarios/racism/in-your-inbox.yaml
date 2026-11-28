@@ -19,19 +19,19 @@ options:
       Your anger is completely justified. But replying is what they are hoping for, and it costs you time
       and peace while giving them attention. You do not owe any of them a response.
 
-  - text: Take screenshots, report and block the accounts, and tell someone you trust. Report the threats to the police.
+  - text: Screenshot everything, report and block, tell someone, and report threats to the police.
     call: best
     why: >-
       Screenshots first, because reported comments can vanish. Threats and racist abuse can be crimes, and
       they can be reported to the police or to True Vision. Telling someone matters too. You should not carry this alone.
 
-  - text: Delete the video and stay offline for a while.
+  - text: Delete the video and stay offline for a while, until it all dies down and they move on.
     call: okay
     why: >-
       Protecting yourself is a good enough reason to step back, and nobody could blame you. But it is your
       business and your space. If you can, save the evidence and report first, so that leaving is your choice and not their win.
 
-  - text: Ignore it and tell nobody. It is just words.
+  - text: Ignore it and tell nobody. It is just words from strangers.
     call: risky
     why: >-
       Carrying it alone is heavy, and threats are more than words. Keeping no record and making no report

@@ -13,13 +13,13 @@ situation: |
 question: What is the best call for you?
 
 options:
-  - text: Leave it, and act normally tomorrow so that it is forgotten.
+  - text: Leave it, and act normally tomorrow, so it is quickly forgotten by both of you.
     call: okay
     why: >-
       Moving on is natural. But children remember moments like this, and without a repair she may decide that
       she is the problem. A short apology tonight helps her, and teaches her how to put things right.
 
-  - text: Calm down, then go to her. "I'm sorry I shouted. I was upset about the laptop, but shouting wasn't OK. It was an accident, and I love you."
+  - text: "Calm down, then go to her: \"I'm sorry I shouted. I love you.\""
     call: best
     why: >-
       Every parent loses their temper sometimes. What matters most is the repair. Apologising shows her that

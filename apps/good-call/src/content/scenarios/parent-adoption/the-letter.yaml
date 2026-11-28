@@ -1,0 +1,40 @@
+set: parent-adoption
+category: identity
+order: 4
+title: The yearly letter
+topic: Letterbox contact
+draft: false
+
+situation: |
+  Your adopted son, Noah, is ten. Each year you exchange letters with his birth mother through the adoption agency's letterbox scheme. This year Noah says he does not want to write anything. "What's the point?"
+
+question: What is the best call?
+
+options:
+  - text: Tell him he has to write it, because it is part of the agreement.
+    call: risky
+    why: >-
+      Forcing it can make contact feel like a chore, or a test of loyalty to you. His feelings about his birth
+      family are worth hearing first.
+
+  - text: Write the letter yourself and sign it from him, so nobody is upset.
+    call: risky
+    why: >-
+      It keeps things smooth, but it speaks for him without his say. If he finds out, he may feel his story is
+      being managed behind his back.
+
+  - text: Ask why, listen, and offer choices, like a drawing, a short note or a break.
+    call: best
+    why: >-
+      His reasons might be anger, sadness or simply being ten. Listening comes first. Giving him options keeps
+      his voice in it, and the agency can help you explain any change to his birth mother.
+
+  - text: Stop the letters for good, since he is not interested any more.
+    call: okay
+    why: >-
+      His wishes matter, and contact can change. But a feeling at ten may not last, and stopping for good is a
+      big decision. Talk to the agency before changing the arrangement.
+
+principle: >-
+  Contact with birth family belongs to the child as well as the adults. Listen to their feelings, keep their
+  voice in it, and get advice before changing an arrangement.

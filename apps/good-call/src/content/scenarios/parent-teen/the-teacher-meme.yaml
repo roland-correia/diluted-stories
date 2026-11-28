@@ -1,0 +1,40 @@
+set: parent-teen
+category: values
+order: 4
+title: The meme about Mr Hill
+topic: Online cruelty
+draft: false
+
+situation: |
+  You see your fourteen-year-old, Sophie, laughing at her phone. She shows you a meme she made mocking her teacher's weight. It has been shared in her year group's chat.
+
+question: What is the best call?
+
+options:
+  - text: Laugh along. It is only a joke, and teachers can take it from students.
+    call: risky
+    why: >-
+      Laughing tells her it is fine to mock someone's body, and that adults are fair game. Her teacher may
+      well see it. It is cruel, and it can also get her into serious trouble at school.
+
+  - text: Ask how Mr Hill would feel if he saw it, and help her take it down.
+    call: best
+    why: >-
+      Asking her to imagine his side helps her see it for herself, which lasts longer than a ban. Taking it
+      down quickly limits the harm, and she may decide to apologise.
+
+  - text: Take her phone away for a month, and leave it at that.
+    call: okay
+    why: >-
+      A consequence may be fair. But without a conversation, she learns to hide things from you, not why it
+      was cruel. And the meme is still being shared.
+
+  - text: Report her to the school yourself, so she learns a lesson.
+    call: okay
+    why: >-
+      The school may need to know, especially if it keeps spreading. But going straight over her head skips
+      the part where she understands it and puts it right herself.
+
+principle: >-
+  When teenagers are unkind online, help them see the person on the other side. Take it down quickly, talk
+  about the impact, and let them put it right.

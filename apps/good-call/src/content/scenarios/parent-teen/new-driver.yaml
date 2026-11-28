@@ -11,13 +11,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Let him go. Kyle passed his test, so he is a legal driver.
+  - text: Let him go. Kyle passed his test last week, so he is a legal driver now.
     call: okay
     why: >-
       He is legal, but new drivers are much more likely to crash than experienced ones, and the risk goes up
       with a car full of friends and late at night. It is worth talking about how to make it safer.
 
-  - text: Talk it through with Mason. Offer to drive them there, or pick them up later, and make clear he can always call you for a lift instead of getting in a car he does not feel safe in.
+  - text: Offer to drive them, and say he can always call you for a lift instead, any time.
     call: best
     why: >-
       You are reducing the riskiest part, the late drive home, without banning his social life. The promise

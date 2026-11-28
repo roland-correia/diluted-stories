@@ -13,13 +13,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Stay out of it. They might be a couple, and it is not your business.
+  - text: Stay out of it. They might be a couple, and it is not your business to step in.
     call: risky
     why: >-
       They might be. But she cannot look after herself right now, and nobody else is watching. If you are
       wrong, a check costs one awkward moment. If you are right and do nothing, the cost to her is far higher.
 
-  - text: Go over and speak to her. "Hey, are you OK? Let's find your friends." Then get the host or her friends involved.
+  - text: Go over and ask her, "Are you OK? Let's find your friends." Then go and get the host.
     call: best
     why: >-
       You have interrupted without accusing anyone. If Callum is only helping, he will be glad of a hand. You

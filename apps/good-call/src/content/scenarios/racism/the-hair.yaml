@@ -11,7 +11,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Touch it. It is a compliment.
+  - text: Touch it. It is a compliment, and you are being friendly and interested.
     call: risky
     why: >-
       Touching someone's hair without asking is touching their body without asking. Many Black women have

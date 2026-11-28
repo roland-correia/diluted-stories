@@ -1,0 +1,40 @@
+set: parent-school
+category: feelings
+order: 3
+title: Peanut has died
+topic: Loss
+draft: false
+
+situation: |
+  Your eight-year-old, Mia, finds her hamster, Peanut, dead in his cage before school. She is sobbing. You have ten minutes before you need to leave.
+
+question: What is the best call?
+
+options:
+  - text: Tell her it is only a hamster, and you will get another one.
+    call: risky
+    why: >-
+      To her, Peanut was a friend, and this may be her first experience of death. Brushing it off teaches her
+      that sad feelings should be hidden. A pet's death is a chance to learn that grief is normal.
+
+  - text: Buy an identical hamster today, and tell her Peanut got better overnight.
+    call: risky
+    why: >-
+      It spares her today, but she may find out, and then she learns she cannot trust what you say when things
+      are hard. Honesty, gently, is kinder in the end.
+
+  - text: Hug her, say it is OK to be sad, and plan a goodbye after school.
+    call: best
+    why: >-
+      She gets comfort now, and something to look forward to: a way to say goodbye. A quick message to her
+      teacher means someone at school knows why she might be quiet today.
+
+  - text: Keep her home from school today, so she can be sad.
+    call: okay
+    why: >-
+      A day off can be right for a big loss, and you know her best. But for many children, the normal routine
+      helps. A hug now, a word to her teacher and a goodbye later may work better.
+
+principle: >-
+  A pet's death is often a child's first loss. Be honest, let them be sad, and help them say goodbye. It
+  teaches them that grief is normal and can be shared.

@@ -25,7 +25,7 @@ options:
       You have said out loud that nothing is expected, and made the easy option the one with most space for
       her. If she would like to share, she can say so, and you will both know it was her choice.
 
-  - text: Say the sofa is really uncomfortable, so sharing the bed is the only sensible option.
+  - text: Say the sofa is really uncomfortable, so sharing the bed is the only sensible option for both of you.
     call: risky
     why: >-
       This takes away her choice while sounding practical. She is in your home, late at night, with no way to

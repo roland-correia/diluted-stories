@@ -13,7 +13,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Screenshot the worst ones and share them, to show people how bad it is.
+  - text: Screenshot the worst ones and share them, to show people how bad the abuse really is.
     call: okay
     why: >-
       You mean to expose it, and awareness does matter. But sharing spreads the abuse further, including to
@@ -25,7 +25,7 @@ options:
       Your instinct to push back is right. But replies push those comments up where more people see them,
       and the people writing them are not there to be persuaded. Reporting takes them down. Arguing keeps them up.
 
-  - text: Report the comments to the platform, and leave a message of support for the player.
+  - text: Report the comments to the platform, and leave a message of support for the player under his post.
     call: best
     why: >-
       Reports are how abuse gets removed and accounts get banned. A supportive comment is one more thing he

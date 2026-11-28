@@ -1,0 +1,40 @@
+set: parent-you
+category: repair
+order: 4
+title: You missed the play
+topic: Broken promises
+draft: false
+
+situation: |
+  You promised your six-year-old, Leah, that you would be at her school play. Work ran late, and you missed it. When you get home, she won't look at you. "You promised," she says.
+
+question: What is the best call?
+
+options:
+  - text: Say sorry properly, without excuses, and ask her to tell you all about it.
+    call: best
+    why: >-
+      A real apology, with no "but", shows her that her feelings matter and that adults own their mistakes.
+      Asking about the play turns the evening back to her.
+
+  - text: Buy her a big present to make up for it.
+    call: risky
+    why: >-
+      It may cheer her up today, but it teaches her that hurt can be paid off with things. What she wanted was
+      you. An apology and your attention mean more.
+
+  - text: Explain that work is important and sometimes things can't be helped.
+    call: okay
+    why: >-
+      It is true, and she can learn that plans sometimes change. But leading with the reason sounds like an
+      excuse. Say sorry first, then explain briefly.
+
+  - text: Tell her the other parent should have filmed it for you.
+    call: risky
+    why: >-
+      Passing the blame on teaches her that mistakes are someone else's fault. It also pulls her into adult
+      disagreements. Own it, and say sorry.
+
+principle: >-
+  When you break a promise, say sorry without excuses, listen, and make it right. It teaches children that
+  people who love them own their mistakes.

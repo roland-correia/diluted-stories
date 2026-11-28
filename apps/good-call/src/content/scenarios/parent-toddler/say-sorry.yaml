@@ -1,0 +1,40 @@
+set: parent-toddler
+category: values
+order: 4
+title: Say sorry!
+topic: Saying sorry
+draft: false
+
+situation: |
+  At playgroup, your two-year-old, Kai, pushes another child, Ben, off the slide. Ben cries. Everyone is watching. Kai stands there looking at you.
+
+question: What is the best call?
+
+options:
+  - text: Insist that Kai says sorry right now, before he can play again.
+    call: okay
+    why: >-
+      Wanting him to apologise is right. But at two, a forced "sorry" is just a word he says to get back to
+      playing. Showing him how to care about Ben teaches more.
+
+  - text: Check on Ben with Kai, "Let's see if he's OK," then say sorry yourself.
+    call: best
+    why: >-
+      Kai sees what his push did, and how to put it right. Saying sorry yourself shows him how it is done. At
+      this age, empathy is learned by watching, long before it can be felt on demand.
+
+  - text: Say, "He's only two," to the other parent, and let them both carry on playing.
+    call: risky
+    why: >-
+      He is only two, so this is normal behaviour. But Ben is hurt, and Kai learns nothing about it. A calm,
+      quick response, every time, is how toddlers learn to be gentle.
+
+  - text: Take Kai home straight away, so he learns that pushing ends the fun.
+    call: okay
+    why: >-
+      Leaving can be the right thing if it keeps happening. But for a first push, it skips the most useful
+      part: noticing Ben, and helping put it right.
+
+principle: >-
+  Toddlers learn to care by watching how adults respond. Check on the child who was hurt, together, and show
+  them how to say sorry.

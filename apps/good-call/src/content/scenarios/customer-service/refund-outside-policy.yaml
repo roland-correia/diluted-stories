@@ -25,13 +25,13 @@ options:
       Your sympathy is right. But if you do not have the authority to override the policy, you could be the
       one in trouble, and the next customer with a similar story may get a different answer from a colleague.
 
-  - text: Say you are sorry to hear it, explain the 30-day policy, and ask your supervisor whether an exception or an exchange is possible.
+  - text: Say you're sorry to hear it, and ask your supervisor if an exception is possible.
     call: best
     why: >-
       You have been kind, honest about the rule, and taken it to someone who can decide. Whatever the
       answer, she has been treated as a person and the decision has been made by the right person.
 
-  - text: Tell her that if she had read the receipt, she would have known the policy.
+  - text: Tell her that if she had read the receipt, she would have known the policy was 30 days.
     call: risky
     why: >-
       It may be true, and it helps nobody. She already knows she is late. Pointing it out makes an upset

@@ -11,7 +11,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Teach her the correct names, such as vulva and vagina, in the same matter-of-fact way you would teach elbow or knee.
+  - text: Teach her the correct names, like vulva, as calmly as elbow or knee.
     call: best
     why: >-
       Safeguarding experts recommend correct names, because a child who has the words can tell an adult
@@ -23,13 +23,13 @@ options:
       Many families use nicknames, and they are not harmful in themselves. But if a child ever needs to tell a
       teacher or doctor that someone touched them, a nickname can be misunderstood. Teach the real words too.
 
-  - text: Tell her it is rude to talk about that, and change the subject.
+  - text: Tell her it is rude to talk about that, and change the subject to something else.
     call: risky
     why: >-
       This teaches her that her body is a secret subject. Children who feel they cannot talk about their bodies
       are less likely to tell anyone if something happens that should not.
 
-  - text: Leave it to nursery or school to explain.
+  - text: Leave it to nursery or school to explain when she's older.
     call: okay
     why: >-
       Schools do teach this, and that helps. But she asked you, and it is a chance to set the tone at home:

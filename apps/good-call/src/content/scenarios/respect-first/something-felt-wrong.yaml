@@ -17,13 +17,13 @@ options:
       If anyone in it may be under 18, or not consenting, it is illegal and it records real harm. "Probably"
       is not good enough.
 
-  - text: Stop straight away and report it to the Internet Watch Foundation, which you can do anonymously. If you're worried about your own urges, contact Stop It Now.
+  - text: Stop, and report it to the Internet Watch Foundation, anonymously.
     call: best
     why: >-
-      Reporting helps get it taken down and protects whoever is in it. Stop It Now is confidential and
-      anonymous, and there to help anyone worried about what they are looking at.
+      Reporting helps get it taken down and protects whoever is in it. If you are ever worried about your own
+      urges, Stop It Now offers confidential, anonymous help.
 
-  - text: Close it and stay away from that site.
+  - text: Close it, and stay away from that site from now on so it can't happen again.
     call: okay
     why: >-
       Stopping is right. Reporting it as well could help protect the person in it.

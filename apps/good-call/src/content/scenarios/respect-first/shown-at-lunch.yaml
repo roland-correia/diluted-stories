@@ -11,18 +11,18 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Look away and say nothing.
+  - text: Look away and say nothing, so you're not part of it and don't cause a scene.
     call: okay
     why: >-
       You aren't watching or sharing it. But a few words from you might stop it going round the group.
 
-  - text: Watch it and send it on to a few mates.
+  - text: Watch it and send it on to a few mates as a joke.
     call: risky
     why: >-
       Sharing it spreads the harm. If anyone in it is under 18, or isn't consenting, it is illegal to have or
       share it.
 
-  - text: Say you're not watching it and walk away. If it looks like anyone is under 18 or not consenting, tell a member of staff.
+  - text: Say you're not watching, walk away, and tell staff if anyone looks underage.
     call: best
     why: >-
       Saying no out loud makes it easier for others to do the same. Content involving anyone under 18, or

@@ -11,7 +11,7 @@ situation: |
 question: Which answer works best?
 
 options:
-  - text: Say you just work faster and stay late until everything is finished.
+  - text: Say you just work faster and stay late until everything is finished, whatever it takes.
     call: okay
     why: >-
       Willingness to work hard is good to show. But this is effort, not a method, and it will not always be
@@ -23,7 +23,7 @@ options:
       Nobody can, and they know it. An answer like this skips the real question, and it can sound as if you
       would not tell anyone when you were overloaded, which is what worries a manager most.
 
-  - text: Explain your method. You list the tasks, check which are most urgent and important, and tell your manager early if something will not fit. Then give a short example.
+  - text: Explain how you sort tasks by urgency, and warn your manager early if needed.
     call: best
     why: >-
       This shows a system and good judgement. The key part is "tell my manager early". Employers value

@@ -11,25 +11,24 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Carry on with whatever the site puts in front of you. It is all the same anyway.
+  - text: Carry on with whatever the site puts in front of you. It is all the same anyway, and it is free.
     call: risky
     why: >-
       It is not all the same. Free sites tend to promote whatever gets clicked, which pushes rougher and more
       extreme clips to the top. You have already noticed that it bothers you. That is worth listening to.
 
-  - text: Be choosy. Use studios that name and pay their performers and show them as willing, such as films directed by women, and remember that it is still a performance.
+  - text: Be choosy. Pay for studios that name and pay their performers, and remember it is still only acting.
     call: best
     why: >-
-      Where it comes from matters. Some studios work differently from the free sites. Bellesa, for example,
-      makes films directed by a woman, and says its performers choose their partners and storylines. Paying
-      for porn made this way is a real choice. It is still acting, not a guide.
+      Where it comes from matters. Some studios name their performers, pay them fairly and show them agreeing,
+      which the free sites usually cannot. Paying for porn made this way is a real choice. It is still a
+      performance, not a guide.
 
   - text: Switch to anything labelled "ethical" or "for women" and stop thinking about it.
     call: okay
     why: >-
-      Looking for better sources is the right move. But a label is marketing, not proof. Bellesa itself was
-      criticised in 2017 for showing clips without the performers' consent, apologised and changed how it
-      works. Check what a site actually does.
+      Looking for better sources is the right move. But a label is marketing, not proof. Even sites sold as
+      ethical have been caught showing clips they had no right to show. Check what a site actually does.
 
   - text: Stop watching altogether.
     call: okay

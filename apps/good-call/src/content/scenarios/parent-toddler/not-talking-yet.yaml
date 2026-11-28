@@ -11,19 +11,19 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Wait. Your partner is probably right.
+  - text: Wait. Your partner is probably right, and boys do often talk later.
     call: okay
     why: >-
       Many children do catch up, and there is a wide range. But if you are worried, it is always worth asking,
       because speech and language support works best when it starts early. A check costs nothing.
 
   - text: >-
-      Raise it at his 2-year review with the health visitor, or contact them now. In the meantime, talk to
-      him lots: name things, read together and give him time to answer.
+      Ask your health visitor now, and talk and read with him lots.
     call: best
     why: >-
-      Health visitors check speech and language as part of development reviews, and can refer to speech and
-      language therapy if needed. Everyday chat and reading are the best things you can do at home.
+      Health visitors check speech and language at the 2-year review, and you can contact them any time. They
+      can refer to speech and language therapy if needed. Naming things, reading together and giving him time
+      to answer are the best things you can do at home.
 
   - text: Stop giving him things until he says the word for them.
     call: risky

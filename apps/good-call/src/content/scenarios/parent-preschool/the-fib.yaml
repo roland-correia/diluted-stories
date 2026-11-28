@@ -11,19 +11,19 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Shout, "Don't lie to me!" and send him to his room.
+  - text: Shout, "Don't lie to me!" and send him to his room to think about it.
     call: risky
     why: >-
       Children this age often fib because they are scared of getting into trouble. A big reaction confirms
       that the truth is dangerous, so the next fib becomes more likely, not less.
 
-  - text: Stay calm, and say, "I think you drew on the wall. Walls aren't for drawing. Let's clean it together." Thank him when he does tell the truth.
+  - text: Say calmly, "I think you drew on the wall. Let's clean it together."
     call: best
     why: >-
       You have dealt with the real problem, the wall, without making the truth frightening. Cleaning it up
       together is a natural consequence. Praise for honesty, when it comes, teaches more than punishment for a fib.
 
-  - text: Laugh and let it go. It is funny, and he is only four.
+  - text: Laugh and let it go. It is funny, he is only four, and it's only crayon.
     call: okay
     why: >-
       It can be funny, and a fib at four is a sign of a growing imagination, not a moral failing. But he

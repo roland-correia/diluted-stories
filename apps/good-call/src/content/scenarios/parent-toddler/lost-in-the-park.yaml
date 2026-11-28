@@ -11,11 +11,12 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Shout his name, then immediately tell the nearest staff or security, and search in widening circles from where you last saw him. Call 999 if you cannot find him quickly.
+  - text: Shout his name, alert staff straight away, and search from where you last saw him.
     call: best
     why: >-
       Raising the alarm fast is what matters most. Staff can alert others and watch the exits. Most lost
       children are found within minutes, very close by, and the more people looking, the faster that happens.
+      Call 999 if you cannot find him quickly.
 
   - text: Search on your own first, so you do not cause a fuss.
     call: risky
@@ -29,7 +30,7 @@ options:
       Staying near where you lost him can help, especially if a partner or friend searches. But a two-year-old
       may not find his way back. Shout, alert staff and search close by, all at once if you can.
 
-  - text: Post a photo on social media asking people to look.
+  - text: Post a photo on social media straight away, asking everyone nearby to look.
     call: okay
     why: >-
       It may help later, but in the first minutes, staff on the ground can do far more. Tell them first. Next

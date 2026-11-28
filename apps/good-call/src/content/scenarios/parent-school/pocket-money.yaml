@@ -11,19 +11,19 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Pay her for every job she does, so she learns that money is earned.
+  - text: Pay her for every job she does, so she learns early that money has to be earned.
     call: okay
     why: >-
       Earning money for extra jobs can teach a lot. But if every job is paid, she may refuse to help when she
       does not want the money. Some jobs are simply part of living together.
 
-  - text: Agree a few everyday jobs she does as part of the family, and give a small, regular pocket money amount. Help her save some and decide how to spend the rest.
+  - text: Agree some everyday family jobs, and give a small, regular amount to manage.
     call: best
     why: >-
       She learns both lessons: everyone helps at home, and money needs managing. Making her own choices,
       including mistakes, with small amounts, is how children learn to handle money.
 
-  - text: Give her money whenever she asks.
+  - text: Give her money whenever she asks, within reason.
     call: risky
     why: >-
       It keeps her happy now, but she learns nothing about planning or saving, and money becomes something

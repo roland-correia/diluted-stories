@@ -20,13 +20,13 @@ options:
       weak to support their head, and shaking can cause serious brain damage. The feeling you have is the
       signal to step away, not to try harder.
 
-  - text: Put Noah down safely on his back in his cot, close the door, and take ten minutes to calm down. Then go back to him.
+  - text: Put Noah down safely on his back in his cot, and take ten minutes to calm down.
     call: best
     why: >-
       This is what health visitors advise, and it is always OK. A baby crying in a safe cot for ten minutes
       will come to no harm. A calmer you is safer and better at soothing. If you are worried he is unwell, call NHS 111.
 
-  - text: Wake your partner, or phone someone you trust, and hand over for a while.
+  - text: Wake your partner, or phone someone you trust, and hand him over until you feel calmer.
     call: okay
     why: >-
       Asking for help is a good instinct, and if someone is there to take over, do it. But if nobody is, or

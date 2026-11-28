@@ -13,13 +13,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Just do it in the moment. It is in so many videos that it must be normal.
+  - text: Just do it in the moment. It is in so many videos that it must be normal, and he can say if not.
     call: risky
     why: >-
       Being common on screen does not mean Marcus has agreed to it. He said yes to the kind of sex you
       usually have, not to this. Springing something rough on someone can frighten or hurt them, and it is not consent.
 
-  - text: Bring it up another time, with your clothes on. Say what you saw and ask what he thinks. Take a no as a no.
+  - text: Bring it up another time, with your clothes on. Ask what he thinks, and take a no as a no.
     call: best
     why: >-
       Away from the moment, Marcus can think, ask questions and say no without spoiling anything. If he is

@@ -19,7 +19,12 @@ function personalise(box: HTMLElement) {
   const me = box.querySelector<SVGGElement>('[data-scene-me] svg');
   if (!me) return;
   const { character } = readProfile();
-  me.innerHTML = inner(characterSvg(character));
+  // A painted character needs only these poses here: standing, blinking, and the reactions.
+  const drawn = characterSvg(character, { poses: ['idle', 'blink', 'cheer', 'think'] });
+  me.innerHTML = inner(drawn);
+  // Keep the drawing's own classes ("char char-art" for a painted character).
+  const classes = /^<svg[^>]*\sclass="([^"]*)"/.exec(drawn)?.[1] ?? 'char';
+  me.setAttribute('class', `${classes} is-me`);
 }
 
 /** Draws one scene box, once. */
@@ -27,7 +32,8 @@ export function drawScene(box: HTMLElement) {
   if (box.dataset.drawn) return;
   const [setting, cast = '0'] = (box.dataset.scene ?? '').split(':');
   if (!isSetting(setting) || !isCast(cast)) return;
-  box.innerHTML = sceneSvg({ setting, cast }, box.dataset.seed ?? setting);
+  // Pass the visitor's painted character, so no one else in the scene is them.
+  box.innerHTML = sceneSvg({ setting, cast }, box.dataset.seed ?? setting, readProfile().character.cast);
   box.dataset.drawn = 'true';
   personalise(box);
 }

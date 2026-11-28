@@ -11,6 +11,7 @@ import { slugOf, type Scenario } from '../lib/scenarios';
 import { calls } from '../lib/site';
 import { sceneFor } from '../lib/scene-map';
 import { questionNarration } from '../lib/narration';
+import { optionOrder } from '../lib/option-order';
 import { say } from '../lib/voice-clips';
 
 interface Props {
@@ -56,7 +57,9 @@ const narration = questionNarration(entry);
     <fieldset>
       <legend data-question={scenario.question}>{scenario.question}</legend>
       {
-        scenario.options.map((option, index) => (
+        // Shown in the scenario's own fixed shuffle; each keeps its place in the file
+        // as its value, which is what a saved answer records (src/lib/option-order.ts).
+        optionOrder(entry.id, scenario.options.length).map((index) => [scenario.options[index], index] as const).map(([option, index]) => (
           <div
             class="opt"
             data-option

@@ -19,20 +19,20 @@ options:
       Leo did the right thing by telling you, and this punishes him for it. He did not go looking. What he
       learns is that telling a parent costs him his tablet, so next time he will keep it to himself.
 
-  - text: Say, "No, you're not in trouble. Thank you for telling me." Then explain, simply, that it is made for adults and is not what real relationships are like.
+  - text: Say, "You're not in trouble. Thank you for telling me," then talk about what it was.
     call: best
     why: >-
       Staying calm keeps the door open, and Leo is far from alone. In a survey for the Children's
       Commissioner for England, one in ten of the young people who had seen porn had first seen it by the age
       of nine. He needs to know it was not his fault, that it is acting, and that he can always ask you.
 
-  - text: Tell him not to worry about it, and quietly turn on the parental controls.
+  - text: Tell him not to worry about it, and quietly turn on the parental controls on his tablet.
     call: okay
     why: >-
       Filters are worth having, and reassurance is kind. But controls at home do nothing about another
       child's phone at school. What protects him there is knowing he can talk to you, which takes a conversation.
 
-  - text: Say, "Boys will be boys," and leave it there.
+  - text: Say, "Boys will be boys," and change the subject.
     call: risky
     why: >-
       It brushes off something that clearly upset him, and tells him it is normal and not worth discussing.

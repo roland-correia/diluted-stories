@@ -13,7 +13,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Do all three to be safe, even if it takes most of the week.
+  - text: Do all three to be safe, even if it takes most of the week. Better too much than too little.
     call: okay
     why: >-
       Nobody could say you did too little. But you may spend four days on something she wanted to take an
@@ -25,13 +25,14 @@ options:
       A guess might be right. If it is wrong, you find out on Friday with no time left. One question now
       costs a minute, and guessing could cost the week.
 
-  - text: Send her a short message today. "For the client list, do you want duplicates removed, formatting fixed, contacts checked, or all three? And roughly how long should I spend on it?"
+  - text: Message her today to ask which kind of tidy she means, and how long to spend.
     call: best
     why: >-
-      Offering options makes it quick for her to answer, and asking how long tells you how deep to go. Asking
-      a clear question about an unclear instruction is a sign of competence, not a weakness.
+      Offering options, such as removing duplicates, fixing the formatting or checking contacts, makes it
+      quick for her to answer, and asking how long tells you how deep to go. Asking a clear question about an
+      unclear instruction is a sign of competence, not a weakness.
 
-  - text: Ask a colleague what they think she meant.
+  - text: Ask a colleague what they think she meant by it.
     call: okay
     why: >-
       A colleague may know how she usually works, which is useful. But it is still a guess, now made by two

@@ -16,12 +16,12 @@ options:
     why: >-
       Secrecy keeps habits going, and carrying it alone makes slips feel worse.
 
-  - text: Join an online forum about quitting.
+  - text: Join an online forum about quitting instead, so you can stay completely anonymous.
     call: okay
     why: >-
       Support can help. Choose a well-moderated one, though: some forums are full of shame or extreme advice.
 
-  - text: Tell one person you trust, such as a friend, partner, mentor or counsellor, what you're working on and how they can help.
+  - text: Tell one person you trust what you're working on and how they can help.
     call: best
     why: >-
       Someone who knows can check in, cheer you on and help when it's hard. Most people respect someone

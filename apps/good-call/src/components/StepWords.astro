@@ -1,0 +1,39 @@
+---
+// Key words: a module's important terms (src/lib/takeaways.ts), after its lesson and
+// before its questions. Each is a card: think what it means, then turn it over to
+// check. Trying to recall something before seeing it makes it stick (retrieval
+// practice; docs/learning-science.md). Built from <details>, so it works with a
+// keyboard, a screen reader and without JavaScript; with JavaScript, tapping the
+// back turns a card over again (src/scripts/deck.ts).
+import type { KeyWord } from '../lib/takeaways';
+
+interface Props {
+  name: string;
+  words: KeyWord[];
+}
+
+const { name, words } = Astro.props;
+---
+
+<div class="step-words">
+  <p class="kicker">Key words</p>
+  <h2 tabindex="-1">{name}</h2>
+  <p class="learn-text">Say what each one means, then tap to check.</p>
+  <ul class="word-cards">
+    {
+      words.map((word, i) => (
+        <li style={`--i: ${i}`}>
+          <details class="flip word-card">
+            <summary>
+              <span class="word-term">{word.term}</span>
+            </summary>
+            <p>
+              <small>{word.term}</small>
+              {word.meaning}
+            </p>
+          </details>
+        </li>
+      ))
+    }
+  </ul>
+</div>

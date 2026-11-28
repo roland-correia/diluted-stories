@@ -11,17 +11,18 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Wait up. She is probably just having fun and her phone has died.
+  - text: Wait up. She is probably just having fun with friends, and her phone has died.
     call: okay
     why: >-
       That is the most likely explanation. But an hour and a half late, with no contact, is enough to start
       calmly checking. You do not have to choose between panic and doing nothing.
 
-  - text: Contact the friend's parents and her other friends, check any location sharing you have agreed, and if you still cannot find her and you are worried, call the police on 101, or 999 if you think she is in danger.
+  - text: Ring her friends and their parents, then call the police if you need to.
     call: best
     why: >-
-      Checking with people she was with usually solves it within minutes. If it does not, the police want to
-      be told about missing children. You do not need to wait 24 hours. When she is home, talk calmly about what happened.
+      Checking with people she was with usually solves it within minutes, and so can any location sharing you
+      have agreed. If it does not, call the police on 101, or 999 if you think she is in danger. You do not
+      need to wait 24 hours. When she is home, talk calmly about what happened.
 
   - text: Drive around the area looking for her.
     call: okay

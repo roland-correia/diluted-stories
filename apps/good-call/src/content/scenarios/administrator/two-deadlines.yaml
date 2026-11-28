@@ -19,11 +19,12 @@ options:
       You have chosen for them, using a reason neither of them gave you. Quicker is not the same as more
       important. Helen will find out at 3pm, when it is too late to do anything about it.
 
-  - text: Tell both managers now that you cannot do both by 3pm, say how long each will take, and ask which comes first.
+  - text: Tell both managers now that you can't do both by 3pm, and ask which comes first.
     call: best
     why: >-
-      They know what matters more to the organisation. You do not. Telling them at 11.30am gives them hours to
-      move a deadline or find help. This is not complaining. It is the information they need.
+      They know what matters more to the organisation. You do not. Telling them at 11.30am, with how long each
+      will take, gives them hours to move a deadline or find help. This is not complaining. It is the
+      information they need.
 
   - text: Skip lunch and try to get both done without telling anyone.
     call: okay

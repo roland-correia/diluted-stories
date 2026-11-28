@@ -17,17 +17,18 @@ options:
       Interviewers have heard this one many times, and it reads as dodging the question. They are not
       trying to catch you out. They want to see whether you know yourself and can take feedback.
 
-  - text: Say you do not really have any.
+  - text: Say you can't think of one that would affect your work.
     call: risky
     why: >-
       Everyone has something to work on, and they know it. This answer suggests either that you are not
       being honest or that you have not thought about it. Neither helps you.
 
-  - text: Name a real, manageable weakness, and say what you do about it. For example, you can get absorbed in one task, so you set reminders to check your other work.
+  - text: Name a real weakness you manage, and say what you do about it.
     call: best
     why: >-
-      A real weakness with a real fix shows the thing they are looking for: you notice problems and deal
-      with them. Choose one that is true and that is not the main skill the job needs.
+      For example, you can get absorbed in one task, so you set reminders to check your other work. A real
+      weakness with a real fix shows the thing they are looking for: you notice problems and deal with them.
+      Choose one that is true and that is not the main skill the job needs.
 
   - text: Be completely frank. Say you are often late and find it hard to get on with managers.
     call: risky

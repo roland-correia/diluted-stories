@@ -13,7 +13,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Decide the two of you are just not compatible.
+  - text: Decide the two of you are just not compatible, and start thinking about ending it.
     call: risky
     why: >-
       You are comparing a real person with a product. Porn is cast, lit, edited and acted, with the awkward
@@ -25,7 +25,7 @@ options:
       This asks Erin to perform for you instead of enjoying herself, and tells her she is being measured
       against a screen. That is a reliable way to make someone self-conscious, which makes sex worse for you both.
 
-  - text: Recognise where the expectation came from. Talk with Erin about what each of you actually enjoys, and consider a break from porn.
+  - text: Notice where the expectation came from, and talk with Erin about what you both enjoy.
     call: best
     why: >-
       Naming the source takes away much of its power. Real sex is a conversation between two particular

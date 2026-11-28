@@ -13,7 +13,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Add the vodka. It is only one, and she will have a better night.
+  - text: Add the vodka. It is only one, and she will have a much better night.
     call: risky
     why: >-
       Ffion decided not to drink, and you would be overruling that in secret. Adding alcohol or drugs to

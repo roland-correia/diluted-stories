@@ -17,13 +17,13 @@ options:
       Caution is understandable, but in fact the law does not set an age. It says it is an offence to leave a
       child alone if it puts them at risk, and leaves it to your judgement. Short practice runs can build independence safely.
 
-  - text: Judge her maturity. If she is ready, start with a short, planned time. Agree what she does if someone knocks, how to reach you, and who to call in an emergency.
+  - text: If she is ready, try a short, planned trial, with clear rules for emergencies.
     call: best
     why: >-
       Government guidance says to use your judgement about how mature your child is. The NSPCC advises that
       children under 12 are rarely mature enough to be left for long. A short, planned trial, with clear rules, is a sensible first step.
 
-  - text: Leave her for the whole evening while you go out, since she managed twenty minutes.
+  - text: Leave her for the whole evening while you go out, since she managed twenty minutes fine.
     call: risky
     why: >-
       A short trial is very different from a whole evening. The NSPCC advises against leaving children under

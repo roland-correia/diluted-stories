@@ -23,7 +23,7 @@ options:
       Friendliness is part of her job, and it is not a sign of interest. Enjoying a pleasant chat for what
       it is keeps it pleasant for both of you.
 
-  - text: Leave a kind review naming her great service.
+  - text: Leave a kind review naming her for great service.
     call: okay
     why: >-
       Positive, and it puts no pressure on her. Just check she would be happy to be named: some people

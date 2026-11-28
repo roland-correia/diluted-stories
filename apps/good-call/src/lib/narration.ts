@@ -16,6 +16,7 @@ import type { LessonSection } from './lessons';
 import type { Habit } from './modules';
 import { POINTS } from './game';
 import { sentence } from './speech';
+import { optionOrder } from './option-order';
 
 export const ordinals = ['one', 'two', 'three', 'four', 'five', 'six'];
 
@@ -80,6 +81,22 @@ export function learnPieces(section: LessonSection): string[] {
   return out;
 }
 
+// ---------------------------------------------------------------- key words and lessons
+
+/** Key words (src/components/StepWords.astro): each term, then what it means. */
+export function wordsPieces(o: { name: string; words: { term: string; meaning: string }[] }): string[] {
+  return [
+    `Key words. ${sentence(o.name)}`,
+    'Say what each one means, then tap to check.',
+    ...o.words.map((word) => `${sentence(word.term)} ${word.meaning}`),
+  ];
+}
+
+/** What you learned (src/components/StepRecap.astro): each lesson, with the question it comes from. */
+export function recapPieces(o: { name: string; learned: { title: string; text: string }[] }): string[] {
+  return [`What you learned. ${sentence(o.name)}`, ...o.learned.map((lesson) => `From ${sentence(lesson.title)} ${lesson.text}`)];
+}
+
 // ---------------------------------------------------------------- a question
 
 export interface QuestionNarration {
@@ -117,7 +134,11 @@ export function questionNarration(entry: Scenario): QuestionNarration {
   base.push(...data.situation.trim().split(/\n\s*\n/));
   base.push(data.question);
 
-  const options = data.options.map((option, i) => `Option ${ordinals[i]}: ${option.text}`);
+  // Read in the order they are shown (src/lib/option-order.ts). `chosen` and `other`
+  // stay indexed by each option's place in the file, like saved answers.
+  const order = optionOrder(id, data.options.length);
+  const shownAs = (source: number) => ordinals[order.indexOf(source)];
+  const options = order.map((source) => `Option ${shownAs(source)}: ${data.options[source].text}`);
   options.push(pick(lines.nudge, id));
 
   const best = data.options.find((option) => option.call === 'best')!;
@@ -126,7 +147,7 @@ export function questionNarration(entry: Scenario): QuestionNarration {
     options,
     chosen: data.options.map((option) => [`You chose: ${option.text}`, `${pick(lines[option.call], id)} ${pointsLine(option.call)}`, option.why]),
     good: [`The good call: ${best.text}`, best.why],
-    other: data.options.map((option, i) => [`Option ${ordinals[i]}: ${option.text}`, callNames[option.call], option.why]),
+    other: data.options.map((option, i) => [`Option ${shownAs(i)}: ${option.text}`, callNames[option.call], option.why]),
     takeaway: [`Key takeaway: ${data.principle}`],
   };
 }

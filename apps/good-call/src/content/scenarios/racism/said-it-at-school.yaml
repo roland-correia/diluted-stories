@@ -13,7 +13,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Tell the school he is only seven and did not mean anything by it.
+  - text: Tell the school he is only seven and did not mean anything by it, so they let it go.
     call: risky
     why: >-
       He probably did not understand it. The other boy was still hurt. Brushing it off teaches Alfie that
@@ -25,11 +25,12 @@ options:
       You are taking it seriously, which is right. But a child who does not understand why learns only that
       the word gets him into trouble with you, not why it hurts. Shame makes children hide things. It does not teach them.
 
-  - text: Explain calmly what the word means and why it hurts, find out where he heard it, and help him apologise to the other boy.
+  - text: Explain calmly what the word means and why it hurts, and help him apologise.
     call: best
     why: >-
-      At seven, he needs to understand, not just to be afraid. Knowing where it came from tells you what
-      else he is hearing. An apology he understands will mean something to both boys, and it shows the other family you care.
+      At seven, he needs to understand, not just to be afraid. An apology he understands will mean something
+      to both boys, and it shows the other family you care. Ask where he heard it, too: it tells you what else
+      he is hearing.
 
   - text: Tell him never to say it again, and leave it at that.
     call: okay

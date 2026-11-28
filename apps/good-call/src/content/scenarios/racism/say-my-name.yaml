@@ -19,7 +19,7 @@ options:
       On her first day, with a room laughing, she was never going to object. Renaming someone because their
       name is unfamiliar tells them that fitting in means being less themselves. A polite smile is not agreement.
 
-  - text: Say, "Sorry, could you say it again? I want to get it right." Then use her name, and keep using it.
+  - text: Say, "Sorry, could you say it again? I want to get it right."
     call: best
     why: >-
       Asking again is not rude. It shows you think her name is worth learning. It takes a minute of effort

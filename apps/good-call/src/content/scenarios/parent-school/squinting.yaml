@@ -1,0 +1,40 @@
+set: parent-school
+category: growing
+order: 4
+title: Squinting at the board
+topic: Eyesight
+draft: false
+
+situation: |
+  Your seven-year-old, Kofi, has started sitting very close to the TV, and his teacher says he squints at the board. He had his eyes checked when he started school, and they were fine then.
+
+question: What is the best call?
+
+options:
+  - text: Book an eye test at an opticians. They are free for children under 16.
+    call: best
+    why: >-
+      Sight can change as children grow, so a check at school years ago does not settle it. NHS sight tests
+      are free for under-16s, and glasses, if needed, are free or reduced with an NHS voucher.
+
+  - text: Wait for the school to do another eye check.
+    call: okay
+    why: >-
+      Schools often do a check when children start. After that, they may not, so you could wait a long time. A
+      high-street optician can see him this week, for free.
+
+  - text: Ask his teacher to move him to the front of the class.
+    call: okay
+    why: >-
+      Moving closer may help him see the board for now, and it is a kind thought. But it does not fix the
+      problem. If he needs glasses, the sooner he gets them, the better.
+
+  - text: Tell him to stop sitting so close to the TV, because it hurts his eyes.
+    call: risky
+    why: >-
+      Sitting close to the TV does not damage eyes, but it can be a sign that he cannot see well. Telling him
+      to move back hides the clue. An eye test answers the question.
+
+principle: >-
+  Children rarely say they cannot see well. Squinting and sitting close are clues. NHS eye tests are free for
+  under-16s, so book one.

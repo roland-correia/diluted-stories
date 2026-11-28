@@ -14,6 +14,7 @@ import { sets, type SetId } from '../../../lib/site';
 import { courses, categories, accessories } from '../../../lib/courses';
 import { sceneForTopic } from '../../../lib/scene-map';
 import { href } from '../../../lib/paths';
+import { cast, castUnlockedBy, hasArt } from '../../../lib/cast';
 
 export async function getStaticPaths() {
   const liveSets = await getLiveSets();
@@ -23,6 +24,9 @@ export async function getStaticPaths() {
 const { id, scenarios } = Astro.props as { id: SetId; scenarios: Scenario[] };
 const set = sets[id] as Extract<(typeof sets)[SetId], { live: true }>;
 const course = courses[id];
+// The painted character this course unlocks, once their art is here (src/lib/cast.ts).
+const joins = castUnlockedBy(id);
+const joinsName = joins && hasArt(joins) ? cast[joins].name : undefined;
 const sectioned = sectionsOf(id, scenarios);
 const topics: Section[] = sectioned.length > 0 ? sectioned : [{ id, name: set.name, blurb: set.blurb, scenarios }];
 const minutes = Math.max(5, Math.round((scenarios.length * 1.5) / 5) * 5);
@@ -93,9 +97,16 @@ const isWork = set.group === 'work';
         <section class="card" aria-labelledby="unlock-title">
           <h2 id="unlock-title">Finish it to unlock</h2>
           <div style="display:flex;gap:1rem;align-items:center">
-            <span class="avatar-slot" style="width:4.5rem;height:4.5rem;flex:none" data-unlock-preview={course.unlock} aria-hidden="true" />
+            <span
+              class="avatar-slot"
+              style="width:4.5rem;height:4.5rem;flex:none"
+              data-unlock-preview={course.unlock}
+              data-unlock-cast={joinsName ? joins : undefined}
+              aria-hidden="true"
+            />
             <p>
-              <b>{accessories[course.unlock].name}</b> for your character, plus 50 bonus points.{' '}
+              <b>{accessories[course.unlock].name}</b> for your character{joinsName && <>, and <b>{joinsName}</b> to play as</>},
+              plus 50 bonus points.{' '}
               <span data-unlock-state>Answer every question to earn them.</span>
             </p>
           </div>

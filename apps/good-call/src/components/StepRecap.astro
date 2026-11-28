@@ -1,0 +1,41 @@
+---
+// What you learned: three lessons from a module's most important questions
+// (src/lib/takeaways.ts), after its questions and before its wrap-up. Each names
+// the question it comes from, with a link back to it, and a mark for how that
+// question went (filled in from the visitor's answers by src/scripts/deck.ts).
+import type { Lesson } from '../lib/takeaways';
+import type { Scenario } from '../lib/scenarios';
+import { slugOf } from '../lib/scenarios';
+
+interface Props {
+  name: string;
+  learned: Lesson[];
+  scenarios: Scenario[];
+}
+
+const { name, learned, scenarios } = Astro.props;
+const entryOf = (from: string) => scenarios.find((entry) => slugOf(entry) === from)!;
+---
+
+<div class="step-recap">
+  <p class="kicker">What you learned</p>
+  <h2 tabindex="-1">{name}</h2>
+  <ul class="recap-list">
+    {
+      learned.map((lesson, i) => {
+        const entry = entryOf(lesson.from);
+        return (
+          <li class="recap-item" style={`--i: ${i}`}>
+            <span class="recap-mark" data-recap-mark data-id={entry.id} aria-hidden="true" />
+            <div>
+              <a class="recap-from" href={`#step=${lesson.from}`} data-goto={lesson.from}>
+                From <b>{entry.data.title}</b>
+              </a>
+              <p>{lesson.text}</p>
+            </div>
+          </li>
+        );
+      })
+    }
+  </ul>
+</div>

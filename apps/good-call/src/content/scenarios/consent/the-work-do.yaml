@@ -13,13 +13,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Laugh along. He is a grown man, and he would say something if he minded.
+  - text: Laugh along. He is a grown man, and he would say something if he really minded.
     call: risky
     why: >-
       Aaron is saying something: he keeps moving away and looking for help. Diane is senior to him, so
       speaking up carries a risk for him. Men are often expected to be flattered by unwanted touch, which makes it harder to object.
 
-  - text: Give Aaron a way out. "Aaron, give me a hand at the bar?" Then ask him quietly whether he is OK.
+  - text: Get Aaron away. "Give me a hand at the bar?" Then check quietly that he is OK.
     call: best
     why: >-
       You have got him out of reach without forcing a confrontation he did not choose. Checking in afterwards
@@ -31,7 +31,7 @@ options:
       It would stop the touching, and you are right that it is not acceptable. But it puts Aaron at the
       centre of a scene with a senior manager, which he may not want. Getting him out first leaves the choice with him.
 
-  - text: Do nothing tonight, and tell HR about it on Monday without speaking to Aaron.
+  - text: Do nothing tonight, and tell HR about it on Monday, without speaking to Aaron first.
     call: okay
     why: >-
       Taking it seriously is right, and HR may well need to know. But it leaves Aaron stuck for the rest of

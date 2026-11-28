@@ -13,13 +13,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Keep searching the room. If you cannot find it, watch her for symptoms.
+  - text: Keep searching the room. If you cannot find it, watch her closely for any symptoms.
     call: risky
     why: >-
       A swallowed button battery can burn through a child's food pipe within hours, and there may be no
       symptoms at first. Waiting to see whether she seems unwell is waiting too long.
 
-  - text: Go to A&E straight away, or call 999, and tell them she may have swallowed a button battery. Take the remote with you.
+  - text: Go to A&E now, or call 999, and say she may have swallowed a button battery.
     call: best
     why: >-
       Child safety experts are clear: if you think a child may have swallowed a button battery, go straight to
@@ -31,7 +31,7 @@ options:
       Do not give food or drink, or try to make her sick, unless a doctor tells you to. Doctors may need to act
       quickly, and this can make that harder. Get her to hospital.
 
-  - text: Call your partner to ask what they think.
+  - text: Call your partner first to ask what they think.
     call: okay
     why: >-
       It is natural to want a second opinion. But every minute counts with a button battery, and the answer

@@ -1,0 +1,40 @@
+set: parent-baby
+category: growing
+order: 3
+title: She hates tummy time
+topic: Tummy time
+draft: false
+
+situation: |
+  Your daughter, Zara, is three months old. Every time you put her on her tummy to play, she cries within a minute. Your friend says, "Just skip it. Some babies don't like it."
+
+question: What is the best call?
+
+options:
+  - text: Skip it while she is awake, and let her sleep on her tummy instead to build strength.
+    call: risky
+    why: >-
+      Babies should always sleep on their back, for every sleep, to lower the risk of sudden infant death.
+      Tummy time is only for when she is awake and you are with her.
+
+  - text: Try short bursts, a few times a day, on your chest or face to face with you.
+    call: best
+    why: >-
+      Even a minute or two helps build the neck, back and shoulder strength she needs to roll and crawl. Lying
+      on your chest, or with your face at her level, makes it far more fun.
+
+  - text: Prop her in a bouncer instead, so she still sits up and looks around.
+    call: okay
+    why: >-
+      A bouncer is fine for short spells. But it does not build the same strength as time on her tummy, and
+      long spells propped up can add to a flat patch on the back of the head.
+
+  - text: Leave her on her tummy until she stops crying and gets used to it.
+    call: risky
+    why: >-
+      Long, upset sessions teach her to dread it. Short, playful turns that stop before she is distressed work
+      much better, and she will build up the time as she gets stronger.
+
+principle: >-
+  Back to sleep, tummy to play. Short, frequent tummy time while awake and watched builds strength. Make it
+  playful, and stop before tears.

@@ -1,0 +1,40 @@
+set: consent
+category: touch
+order: 5
+title: Bad news
+topic: Comfort and touch
+draft: false
+
+situation: |
+  Your friend Jas has just found out she did not get the job she really wanted. She is sitting on the stairs at a party, crying. You sit down next to her and want to comfort her.
+
+question: What is the best call?
+
+options:
+  - text: Pull her into a big hug and hold on until she stops crying.
+    call: risky
+    why: >-
+      It comes from care, but some people do not want to be held when they are upset, and a long hug she did
+      not choose can feel trapping. Comfort works best when she gets to say how.
+
+  - text: Sit close, and ask, "Would a hug help, or shall I just sit with you?"
+    call: best
+    why: >-
+      She gets comfort either way, and she chooses which kind. One quick question takes nothing away from the
+      moment, and it means whatever happens next is what she wants.
+
+  - text: Keep your distance and stay quiet, so you do not intrude.
+    call: okay
+    why: >-
+      Respecting her space is good. But she may want comfort, and silence at a distance can feel like nobody
+      cares. Asking gently lets her tell you.
+
+  - text: Rub her back while you tell her she will definitely get the next one.
+    call: okay
+    why: >-
+      Kind, and many people would welcome it. But you are still deciding for her how she is comforted. A quick
+      question first makes sure the touch is welcome.
+
+principle: >-
+  Comfort is touch too, and people want different kinds. When someone is upset, sit close and ask how you can
+  help, then follow their lead.

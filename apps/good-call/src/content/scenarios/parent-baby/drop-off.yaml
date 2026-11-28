@@ -13,13 +13,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Wait until he is distracted, then slip out without saying goodbye.
+  - text: Wait until he is distracted, then slip out without saying goodbye, so he does not see.
     call: risky
     why: >-
       It feels kinder, but it teaches him that you can vanish without warning. That usually makes the next
       drop-off harder, because he will hold on tighter to stop you disappearing.
 
-  - text: Give him a cuddle, say a short, warm goodbye such as "Bye, see you after lunch", and leave, trusting his key worker to comfort him.
+  - text: Give him a cuddle, say a short, warm goodbye, and leave him with his key worker.
     call: best
     why: >-
       A short, predictable goodbye is the most settling for babies. Most stop crying soon after the parent

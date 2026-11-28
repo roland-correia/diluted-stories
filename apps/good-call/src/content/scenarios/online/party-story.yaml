@@ -8,13 +8,13 @@ scene: party:2
 situation: "You're at a house party and it's a great night. You film a quick video of everyone dancing and are about to post it to your public story, location tag and all."
 question: "What is the best call?"
 options:
-  - text: "Post it now, location and all."
+  - text: Post it now, location and all. It's a great night and everyone looks good.
     call: risky
     why: "It tells everyone, including strangers, exactly where you are and that you're out. And not everyone in the video chose to be in it."
-  - text: "Wait until you've left, post it to close friends, and keep in only people who are happy to be there."
+  - text: Post it later, to close friends, once everyone in it says it's OK.
     call: best
     why: "You still share the night, without broadcasting where you are, and everyone in it got a say."
-  - text: "Post it, but take the location tag off."
+  - text: Post it, but take the location tag off so nobody knows where you are.
     call: okay
     why: "Better, but the people dancing didn't agree to be on your story, and the room may still give away where you are."
 principle: "Post after you've left, to people you know, with only the people who are happy to be in it."

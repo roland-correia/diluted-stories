@@ -11,13 +11,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Carry on. It is important to sort it out now.
+  - text: Carry on. It is important to sort it out now, while you are both here.
     call: risky
     why: >-
       It may feel urgent, but children who see adults shouting at each other often feel frightened, or
       believe it is their fault. The argument can wait. Their sense of safety cannot.
 
-  - text: Stop. Say calmly, "We're having a disagreement, and we'll sort it out. It's nothing to do with you." Then finish it later, out of earshot.
+  - text: Stop, and tell them calmly, "We'll sort it out. It's not about you."
     call: best
     why: >-
       You have reassured them, taken the heat out of the moment and kept the issue for later. It is fine for
@@ -29,7 +29,7 @@ options:
       Children should never be asked to take sides between the adults who care for them. It puts them in an
       impossible position and makes them responsible for adult problems.
 
-  - text: Pretend nothing happened, and never mention it.
+  - text: Pretend nothing happened, and never mention it, so they forget about it.
     call: okay
     why: >-
       Ending the argument is good. But they saw it, and silence can leave them worrying. A brief, calm word

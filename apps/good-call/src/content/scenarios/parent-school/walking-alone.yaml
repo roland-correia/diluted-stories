@@ -11,13 +11,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Say no. It is too dangerous.
+  - text: Say no. The busy road makes it too dangerous until he is much older.
     call: okay
     why: >-
       You know your child and your area, and it is your decision. But independence builds confidence, and
       children who practise it gradually learn to manage risk. There may be a way to start safely.
 
-  - text: Walk the route together several times first. Let him lead while you follow, practise the busy crossing, and agree what to do if anything goes wrong. Then try it with his friend.
+  - text: Walk the route together first, letting him lead, then let him try it with his friend.
     call: best
     why: >-
       Practice is what turns a route into a safe habit. Letting him lead shows you whether he is ready. A

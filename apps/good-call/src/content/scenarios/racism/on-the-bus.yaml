@@ -13,13 +13,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Stand up and shout back at him.
+  - text: Stand up and shout at him to leave her alone.
     call: okay
     why: >-
       Your instinct to defend her is right. But facing down an angry, possibly drunk man can make things
       worse, for her as well as you. There are ways to help that do not involve him at all.
 
-  - text: Go and sit next to her and talk to her. "Hi, are you OK? Mind if I sit here?" Ignore him. Tell the driver if it carries on.
+  - text: Sit next to her and talk to her. "Hi, are you OK?" Tell the driver if he carries on shouting.
     call: best
     why: >-
       You have put the attention on her, not him, which takes away what he wants. She is no longer alone,
@@ -31,7 +31,7 @@ options:
       A recording can be useful evidence, so filming has value. But she is still alone while you film, and
       posting it puts her face online on one of her worst days. Offer the video to her or to the police. Let her decide.
 
-  - text: Look at your phone like everyone else. It is not safe to get involved.
+  - text: Look at your phone like everyone else. It is not safe to get involved with a drunk man.
     call: risky
     why: >-
       Your safety matters, and nobody should be a hero at any cost. But there are safe options: sitting

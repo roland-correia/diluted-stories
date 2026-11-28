@@ -19,13 +19,13 @@ options:
       Whatever is done with your login is recorded as done by you. Sharing a password almost always breaks IT
       policy, and "he is senior" will not be an excuse. Marcus being in a hurry does not make it your risk to take.
 
-  - text: Say you cannot share your password, and offer to send the invoice yourself now, before lunch.
+  - text: Say you cannot share your password, and offer to send the invoice yourself now.
     call: best
     why: >-
       You have said no to the method and yes to the problem. Marcus gets his invoice sent on time, the record
       shows who really did it, and lunch is ten minutes late. Refusing and helping is stronger than refusing alone.
 
-  - text: Say you need to think about it, and keep out of his way until after one o'clock.
+  - text: Say you need to think about it, and keep out of his way until after one o'clock to avoid it.
     call: risky
     why: >-
       Avoiding the conversation feels easier than saying no, but Marcus is left without an answer and misses

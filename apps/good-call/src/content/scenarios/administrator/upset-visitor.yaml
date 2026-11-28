@@ -25,13 +25,13 @@ options:
       It may be true, but she did not ask whose fault it was. To her, you are the organisation. Defending
       yourself leaves her problem exactly where it was.
 
-  - text: Let her finish, say you are sorry she was not told, then tell her what you can do now, such as finding the next appointment.
+  - text: Let her finish, say you're sorry she wasn't told, then offer her the next appointment.
     call: best
     why: >-
       Being heard is what brings most people down. Saying sorry that she was not told is not admitting you did
       it. It is recognising what happened to her. Then you move to the thing she actually needs.
 
-  - text: Go and fetch your manager straight away.
+  - text: Go and fetch your manager straight away to deal with her.
     call: okay
     why: >-
       If you ever feel unsafe, getting help is the right call. Here she is upset, not threatening. Leaving her

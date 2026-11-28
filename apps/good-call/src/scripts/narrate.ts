@@ -26,7 +26,7 @@ function join(...parts: (string | undefined)[]): string[][] | undefined {
 
 export function clipsFor(root: HTMLElement): string[][] | undefined {
   const kind = root.dataset.kind;
-  if (kind === 'intro' || kind === 'learn') return join(root.dataset.say);
+  if (kind === 'intro' || kind === 'learn' || kind === 'words' || kind === 'recap') return join(root.dataset.say);
   if (kind === 'wrap') {
     const complete = text(root.querySelector('[data-wrap-kicker]')) === 'Module complete';
     const planned = !root.querySelector<HTMLElement>('[data-planned]')?.hidden;
@@ -148,6 +148,25 @@ function question(root: HTMLElement): string[] {
   return out;
 }
 
+function words(slide: HTMLElement): string[] {
+  const out = [`Key words. ${sentence(text(slide.querySelector('h2')))}`, 'Say what each one means, then tap to check.'];
+  for (const card of all(slide, '.word-card')) {
+    const term = text(card.querySelector('.word-term'));
+    const back = card.querySelector('p')!.cloneNode(true) as HTMLElement;
+    back.querySelector('small')?.remove();
+    out.push(`${sentence(term)} ${text(back)}`);
+  }
+  return out;
+}
+
+function recap(slide: HTMLElement): string[] {
+  const out = [`What you learned. ${sentence(text(slide.querySelector('h2')))}`];
+  for (const item of all(slide, '.recap-item')) {
+    out.push(`From ${sentence(text(item.querySelector('.recap-from b')))} ${text(item.querySelector('p'))}`);
+  }
+  return out;
+}
+
 function wrap(slide: HTMLElement): string[] {
   const key = slide.dataset.key ?? '';
   const complete = text(slide.querySelector('[data-wrap-kicker]')) === 'Module complete';
@@ -171,6 +190,8 @@ export function textFor(root: HTMLElement): string[] {
   let out: string[];
   if (kind === 'intro') out = intro(root);
   else if (kind === 'learn') out = learn(root);
+  else if (kind === 'words') out = words(root);
+  else if (kind === 'recap') out = recap(root);
   else if (kind === 'wrap') out = wrap(root);
   else if (kind === 'done') out = summary(root);
   else {

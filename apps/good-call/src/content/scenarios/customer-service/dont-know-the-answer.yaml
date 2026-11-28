@@ -25,7 +25,7 @@ options:
       It is honest, and the alarm company may indeed know. But it leaves him to start again somewhere else.
       Check first whether someone on your side knows, so that he only has to ask once.
 
-  - text: Say, "I don't want to guess on that. Let me check with our technical team." Then find out, or arrange a call back with a time.
+  - text: Say, "I don't want to guess. Let me check with our technical team."
     call: best
     why: >-
       Customers trust "let me find out" far more than a vague yes. Giving a time for the call back, and

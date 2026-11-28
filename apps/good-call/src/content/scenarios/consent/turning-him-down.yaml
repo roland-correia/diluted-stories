@@ -25,7 +25,7 @@ options:
       This puts his feelings ahead of your own answer, and it only delays the no. He will be more hurt by a
       late cancellation than by an honest reply today. You are allowed to not want to.
 
-  - text: Reply, "Thanks for asking. I don't feel that way, but I've enjoyed chatting in class."
+  - text: Reply, "Thanks for asking, but I don't feel that way."
     call: best
     why: >-
       Clear and kind. You do not owe a reason, and you have not left a door half open. A decent person will

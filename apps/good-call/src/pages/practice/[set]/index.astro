@@ -1,7 +1,8 @@
 ---
 // The reader: a course as a run of short steps, one screen at a time.
 // Each module (a topic of the course) goes:
-//   intro -> its lesson as tap-through cards, if it has one -> its questions -> wrap-up,
+//   intro -> its lesson as tap-through cards, if it has one -> key words ->
+//   its questions -> what you learned -> wrap-up,
 // and after the last module comes a summary with the results, the points earned
 // and the item unlocked.
 // Short steps, active choices and feedback straight away are deliberate: see
@@ -19,6 +20,8 @@ import QuizCard from '../../../components/QuizCard.astro';
 import StepIntro from '../../../components/StepIntro.astro';
 import StepLearn from '../../../components/StepLearn.astro';
 import StepWrap from '../../../components/StepWrap.astro';
+import StepWords from '../../../components/StepWords.astro';
+import StepRecap from '../../../components/StepRecap.astro';
 import { getLiveSets, slugOf, type Scenario, type Section } from '../../../lib/scenarios';
 import { sets, type SetId } from '../../../lib/site';
 import { courses, accessories } from '../../../lib/courses';
@@ -27,6 +30,7 @@ import { sceneForTopic } from '../../../lib/scene-map';
 import { href } from '../../../lib/paths';
 import { courseNarration, topicsOf } from '../../../lib/course-narration';
 import { say } from '../../../lib/voice-clips';
+import { takeawaysFor } from '../../../lib/takeaways';
 
 export async function getStaticPaths() {
   const liveSets = await getLiveSets();
@@ -54,7 +58,9 @@ const sensitive = set.group !== 'work';
 type Step =
   | { kind: 'intro'; key: string; topic: Section; first: boolean }
   | { kind: 'learn'; key: string; topic: Section; index: number }
+  | { kind: 'words'; key: string; topic: Section }
   | { kind: 'question'; key: string; topic: Section; entry: Scenario }
+  | { kind: 'recap'; key: string; topic: Section }
   | { kind: 'wrap'; key: string; topic: Section };
 
 const steps: Step[] = topics.flatMap((topic, t) => {
@@ -62,7 +68,9 @@ const steps: Step[] = topics.flatMap((topic, t) => {
   return [
     { kind: 'intro', key: `intro-${topic.id}`, topic, first: t === 0 } as Step,
     ...(module?.sections ?? []).map((_, index) => ({ kind: 'learn', key: `learn-${topic.id}-${index + 1}`, topic, index }) as Step),
+    { kind: 'words', key: `words-${topic.id}`, topic } as Step,
     ...topic.scenarios.map((entry) => ({ kind: 'question', key: slugOf(entry), topic, entry }) as Step),
+    { kind: 'recap', key: `recap-${topic.id}`, topic } as Step,
     ...(module ? [{ kind: 'wrap', key: `wrap-${topic.id}`, topic } as Step] : []),
   ];
 });
@@ -134,6 +142,10 @@ const keyOfQuestion = (entry: Scenario) => slugOf(entry);
                   />
                 )}
                 {step.kind === 'learn' && module && <StepLearn section={module.sections[step.index]} />}
+                {step.kind === 'words' && <StepWords name={step.topic.name} words={takeawaysFor(id, step.topic.id, step.topic.scenarios.map(slugOf)).words} />}
+                {step.kind === 'recap' && (
+                  <StepRecap name={step.topic.name} learned={takeawaysFor(id, step.topic.id, step.topic.scenarios.map(slugOf)).learned} scenarios={step.topic.scenarios} />
+                )}
                 {step.kind === 'question' && <QuizCard entry={step.entry} label={step.entry.data.topic} />}
                 {step.kind === 'wrap' && module && (
                   <StepWrap

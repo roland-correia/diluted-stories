@@ -17,13 +17,13 @@ options:
       On a finance system, a wrong guess can order the wrong thing or pay the wrong supplier, and undoing it
       takes other people's time. Trying things out is fine on a spreadsheet. It is not fine with real money.
 
-  - text: Tell your manager now. "I wasn't shown the finance system in my induction. Could someone take me through the first one?"
+  - text: Tell your manager you weren't trained on it, and ask to be shown how to do the first one.
     call: best
     why: >-
       Nobody expects a new starter to know a system they were never shown. Saying so early is ordinary, and
       it gets the orders done properly today. It also flags a gap in the induction that will help the next person.
 
-  - text: Quietly ask the colleague next to you to do them for you.
+  - text: Quietly ask the colleague next to you to do them for you, so nobody needs to know.
     call: okay
     why: >-
       The orders get done, and asking a colleague is reasonable. But you still cannot do it yourself, and

@@ -12,8 +12,7 @@ question: What is the best call?
 
 options:
   - text: >-
-      Collect him, stay calm in the shop, and talk properly once you are home: what happened, why, and how he
-      will put it right, such as apologising and paying for anything damaged.
+      Stay calm in the shop, then at home ask him why, and help him put it right.
     call: best
     why: >-
       Calm in public, serious at home. Understanding why, such as dares, pressure from friends or wanting to
@@ -31,7 +30,7 @@ options:
       Defending him without knowing the facts teaches him that you will cover for him. Teenagers learn from
       facing the consequences of their choices, with your support.
 
-  - text: Ban him from seeing those friends ever again.
+  - text: Ban him from seeing those friends ever again, since they led him into it.
     call: okay
     why: >-
       Peer pressure may well have played a part, and it is fair to talk about who he spends time with. But a

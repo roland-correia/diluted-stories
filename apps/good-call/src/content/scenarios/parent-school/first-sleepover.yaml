@@ -17,19 +17,19 @@ options:
       He probably will be. But you have not met the adults who will be looking after him overnight, and a
       first sleepover goes better with a little preparation. A short conversation first is sensible.
 
-  - text: Speak to the other parents first, to check who will be there and the plan. Talk Jacob through what it will be like, and agree that he can call you to come and get him at any time, with no fuss.
+  - text: Talk to the other parents first, and agree he can call to come home any time.
     call: best
     why: >-
       You know he is with trusted adults, and he knows what to expect. Being able to come home, without
       shame, means he can try it knowing he is not trapped. Many children do come home early the first time.
 
-  - text: Say no until he is older.
+  - text: Say no until he is older and more ready.
     call: okay
     why: >-
       It is your decision, and some families wait. But sleepovers are an important milestone for building
       confidence and friendships. A well-prepared first one is a good step when he is keen.
 
-  - text: Tell him he has to stay all night, even if he is upset, so he learns.
+  - text: Tell him he has to stay all night, even if he is upset, so he learns to cope.
     call: risky
     why: >-
       Being made to stay when frightened can turn a milestone into a bad memory, and make him less keen next

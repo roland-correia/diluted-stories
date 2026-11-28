@@ -8,7 +8,7 @@ import type { AccessoryId } from './courses';
 
 export const skins = ['#f6d3b3', '#e8b48a', '#c98e5f', '#a26a42', '#7a4b2a', '#4e2f1a'] as const;
 export const hairColours = ['#1f1611', '#4a2c17', '#8a5a2b', '#c9a15b', '#b5452b', '#9aa1a8'] as const;
-export const hairStyles = ['short', 'long', 'curly', 'buzz', 'bun', 'waves'] as const;
+export const hairStyles = ['short', 'long', 'curly', 'buzz', 'bun', 'waves', 'braids', 'spiky'] as const;
 export const tops = ['#005c4c', '#2f6690', '#9b2f52', '#b07a1f', '#5a3d8c', '#3d4a44'] as const;
 export const backgrounds = ['#cfe8df', '#cddcf0', '#f3d9c6', '#e5d8f2', '#f0e6c4', '#d7dcd9'] as const;
 
@@ -46,6 +46,18 @@ export interface Character {
   bottomColour: number;
   facial: FacialHair;
   lashes: boolean;
+  /**
+   * The shape of the face: 0 oval, 1 rounder, 2 squarer jaw. Not a choice in the
+   * builder: it varies the other people in scenes (src/lib/scenes.ts), so they do not
+   * all share one face. Leave it out for the visitor's own character.
+   */
+  face?: 0 | 1 | 2;
+  /**
+   * A member of the painted cast (src/lib/cast.ts) chosen in place of the drawn
+   * character above. Only used while their art exists; the rest is kept, so going
+   * back to "Make your own" finds everything as it was.
+   */
+  cast?: string;
 }
 
 export const defaultCharacter: Character = {

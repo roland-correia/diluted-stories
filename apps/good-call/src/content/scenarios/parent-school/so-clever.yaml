@@ -17,7 +17,7 @@ options:
       Praise is good, and he should know you are proud. But praising only his cleverness can make him think
       being clever is fixed, so finding something hard feels like proof he is not. That may be why he gives up.
 
-  - text: Praise his effort and approach. "You kept going on the tricky ones, and you checked your answers. That really paid off."
+  - text: "Praise his effort: \"You kept going on the tricky ones, and it really paid off.\""
     call: best
     why: >-
       Praising what he did, such as effort, strategies and not giving up, tells him that improving is in his
@@ -29,7 +29,7 @@ options:
       Children need warmth and encouragement. Withholding praise can leave them feeling unnoticed. The answer
       is to change what you praise, not to stop.
 
-  - text: Give him a reward every time he gets full marks.
+  - text: Give him a reward every time he gets full marks, so he keeps aiming high.
     call: okay
     why: >-
       Rewards can motivate, and celebrating is fine. But rewarding only perfect results may make him afraid of

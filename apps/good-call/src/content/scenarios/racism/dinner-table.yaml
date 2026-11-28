@@ -13,13 +13,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Say nothing. He is from a different generation, and it would spoil the meal.
+  - text: Say nothing. He is from a different generation, and a row would spoil the meal for everyone.
     call: risky
     why: >-
       His age explains where the view came from. It does not make it harmless, and your niece is learning
       right now what the adults in her family will let pass. The meal is already spoiled for anyone the remark was about.
 
-  - text: Say calmly, "I don't agree with that, and I'd rather we didn't talk about people that way." Then change the subject.
+  - text: Say calmly, "I don't agree, and I'd rather we didn't talk about people that way."
     call: best
     why: >-
       You have not tried to win a debate, which rarely works at a dinner table. You have simply put on

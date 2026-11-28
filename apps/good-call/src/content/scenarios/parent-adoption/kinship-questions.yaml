@@ -13,19 +13,19 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Tell him his mum chose drugs over him.
+  - text: Tell him his mum chose drugs over him. It's the truth, and he deserves honesty.
     call: risky
     why: >-
       Your anger is understandable. But Jack may hear that he was not worth staying for, or that he will turn
       out like her. Children need to love their parents, even ones who cannot care for them.
 
-  - text: Say, simply and gently, "Mummy has an illness that makes it hard for her to look after you right now. It isn't your fault. I'm looking after you, and I always will."
+  - text: Say gently, "Mummy is ill. It isn't your fault, and I'll always look after you."
     call: best
     why: >-
       It is honest, at a level he can understand, and it tells him the two most important things: it is not
       his fault, and he is safe with you. You can share more as he grows. Charities such as Kinship support grandparents in this position.
 
-  - text: Tell him his mum is working far away.
+  - text: Tell him his mum is working far away, for now.
     call: risky
     why: >-
       It protects him now but leaves him confused when she does not come back, and he may stop trusting you

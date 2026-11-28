@@ -1,0 +1,40 @@
+set: parent-preschool
+category: values
+order: 4
+title: The sparkly shoes
+topic: Being yourself
+draft: false
+
+situation: |
+  Your four-year-old son, Freddie, wants to wear his sister's sparkly pink shoes to nursery. Grandad says, "Boys don't wear shoes like that. The other kids will laugh at him."
+
+question: What is the best call?
+
+options:
+  - text: Agree with Grandad, and tell Freddie those are girls' shoes.
+    call: risky
+    why: >-
+      It teaches him that some things are off limits because he is a boy, and that liking them is something to
+      hide. Children pick up these rules fast, and they narrow what they let themselves enjoy.
+
+  - text: Let him wear them, and tell him, "Shoes are for everyone."
+    call: best
+    why: >-
+      It is a small thing to him and a big lesson: liking something is not about being a boy or a girl. If
+      someone does tease him, he knows you are on his side, and you can talk about it.
+
+  - text: Let him wear them at home, but not to nursery, to protect him.
+    call: okay
+    why: >-
+      Wanting to protect him is kind. But it tells him there is something to be embarrassed about. If you are
+      worried, have a word with nursery staff instead.
+
+  - text: Tease him a bit, so he gets used to what other children might say.
+    call: risky
+    why: >-
+      Being teased by a parent hurts more than by anyone else, and it shows him that teasing is fine. Children
+      cope with other people's comments best when they feel backed at home.
+
+principle: >-
+  Clothes, colours and toys are for everyone. Children feel braver about being themselves when the adults at
+  home are on their side.

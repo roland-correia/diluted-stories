@@ -11,13 +11,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Thank Jayden for telling you, stay calm, look at the messages with him, block the account, and report it to the game and to CEOP.
+  - text: Thank him, look at the messages together, block the account and report it to CEOP.
     call: best
     why: >-
       Gifts, flattery, requests for photos and secrecy are classic signs of grooming. Reporting to CEOP, the
       police's child protection service, means trained advisors can act. Praising Jayden for telling you keeps him telling you.
 
-  - text: Take away his console for good.
+  - text: Take away his console for good, to be safe.
     call: risky
     why: >-
       It removes the risk today, but Jayden learns that telling you means losing his game. Next time he may

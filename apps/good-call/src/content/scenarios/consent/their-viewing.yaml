@@ -13,7 +13,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Go through the rest of her history to see how much she watches.
+  - text: Go through the rest of her history, to see how much she really watches.
     call: risky
     why: >-
       You came across one tab by accident. Searching her history is a choice, and it breaks her privacy.
@@ -25,7 +25,7 @@ options:
       You are entitled to your feelings, and to limits of your own. But an ultimatum, given while you are
       still hurt and before you have heard her side, usually produces secrecy instead of change. Talk first.
 
-  - text: Tell her what you saw and how it made you feel, and ask how she sees it. Work out together what you are both comfortable with.
+  - text: Tell her what you saw and how it felt, and ask how she sees it.
     call: best
     why: >-
       Couples differ on this, and there is no single right rule. What matters is that it is talked about and

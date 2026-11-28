@@ -19,7 +19,7 @@ options:
       Megan has answered. Asking her to explain or to try anyway treats her no as an opening offer. It also
       makes her less likely to be honest with the next person, because being honest got her an argument.
 
-  - text: Reply, "No worries, thanks for being straight with me." Then give it a bit of space.
+  - text: Reply, "No worries, thanks for being straight with me."
     call: best
     why: >-
       It stings, and you can still be gracious. You have made it safe for her to be honest, and kept the
@@ -31,7 +31,7 @@ options:
       This is hurt talking, and it punishes her for a kind, clear answer. It is the reply most people regret
       by the morning, and the one most likely to end the friendship.
 
-  - text: Do not reply at all.
+  - text: Do not reply at all, and give yourself time to get over it.
     call: okay
     why: >-
       You have not pushed, which is the main thing, and it is fine to need time. But she said something hard

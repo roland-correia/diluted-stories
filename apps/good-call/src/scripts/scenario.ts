@@ -35,6 +35,10 @@ function setUp(root: HTMLElement) {
 
   const whyOf = (option: HTMLElement) => option.querySelector<HTMLElement>('[data-why]')!;
   const inputOf = (option: HTMLElement) => option.querySelector<HTMLInputElement>('input')!;
+  // Answers are shown shuffled (src/lib/option-order.ts). A saved answer records the
+  // option's place in the file, which is its input's value, not its place on screen.
+  const sourceOf = (option: HTMLElement) => Number(inputOf(option).value);
+  const optionAt = (choice: number) => options.find((option) => sourceOf(option) === choice);
 
   options.forEach((option) => (whyOf(option).hidden = true));
   after.hidden = true;
@@ -58,7 +62,7 @@ function setUp(root: HTMLElement) {
   // its reason and the good call's reason are shown, and the rest are one tap away.
   // `choice` is -1 when an older saved answer did not record which option it was.
   function lock(choice: number, call: Call | undefined, fresh: boolean) {
-    const chosen = options[choice];
+    const chosen = optionAt(choice);
 
     for (const option of options) {
       const input = inputOf(option);
@@ -87,20 +91,21 @@ function setUp(root: HTMLElement) {
     // A locked form has no button to submit it, but Enter in a field still could.
     if (root.classList.contains('locked')) return;
 
-    const choice = options.findIndex((option) => inputOf(option).checked);
-    hint.hidden = choice > -1;
-    if (choice === -1) {
+    const picked = options.find((option) => inputOf(option).checked);
+    hint.hidden = Boolean(picked);
+    if (!picked) {
       if (!hint.hidden) hint.animate?.([{ transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'none' }], 240);
       return;
     }
 
-    const call = options[choice].dataset.call as Call;
+    const call = picked.dataset.call as Call;
+    const choice = sourceOf(picked);
     recordAnswer(id, { call, choice });
     lock(choice, call, true);
     root.dispatchEvent(new CustomEvent(CALL_EVENT, { bubbles: true, detail: { call } }));
 
     // Move to the reason so it is read next, by eye or by screen reader.
-    const why = whyOf(options[choice]);
+    const why = whyOf(picked);
     why.focus({ preventScroll: true });
     why.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });

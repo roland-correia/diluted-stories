@@ -1,0 +1,40 @@
+set: consent
+category: pressure
+order: 20
+title: Your personal trainer
+topic: Power and money
+draft: false
+
+situation: |
+  You have paid for ten sessions with a personal trainer, Marc, who is a few years older than you. In your fourth session he says, "We should grab a drink after this. I'll give you a discount on the rest if you're nice to me." He laughs, but he is watching for your answer.
+
+question: What is the best call for you?
+
+options:
+  - text: Say yes to one drink, so the rest of your sessions are not awkward or tense.
+    call: risky
+    why: >-
+      You would be agreeing because saying no feels costly, which is exactly the pressure he created. Tying a
+      discount to you "being nice" is not a joke when he controls something you have paid for.
+
+  - text: Laugh it off and change the subject, hoping he drops it.
+    call: okay
+    why: >-
+      It gets you through the moment, and that is understandable. But he may take a laugh as a maybe, and you
+      still have six sessions with him. A clear no protects you better.
+
+  - text: Say no clearly, and ask the gym for another trainer if it carries on.
+    call: best
+    why: >-
+      You do not owe him a drink, a reason or a laugh. Linking money to your answer is pressure, and the gym
+      needs to know if it happens again. You can finish your sessions with someone else.
+
+  - text: Stop going, and write off the money you have already paid.
+    call: okay
+    why: >-
+      Protecting yourself comes first, and leaving is your right. But you should not lose money because of his
+      behaviour. Tell the gym, and ask for another trainer or a refund.
+
+principle: >-
+  When someone holds power over something you need, such as money, a job or a service, a "joke" about a date
+  is pressure. Say no clearly, and tell someone who can step in.

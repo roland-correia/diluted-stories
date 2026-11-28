@@ -1,0 +1,41 @@
+set: administrator
+category: asking
+order: 4
+title: The new nursery times
+topic: Flexible working
+draft: false
+
+situation: |
+  Your son's nursery has changed its opening hours. From next month it opens at 8.30, and you are due at your desk at 8.30. You would need to start at 9 and finish half an hour later.
+
+question: What is the best call for you?
+
+options:
+  - text: Start coming in at 9 and stay later, and hope nobody notices the change.
+    call: risky
+    why: >-
+      Even if the hours add up, changing them without agreement can look like lateness, and it could become a
+      disciplinary matter. Your manager can only plan around a change they know about.
+
+  - text: Make a written flexible working request, saying what you need and when.
+    call: best
+    why: >-
+      In Great Britain you can ask for flexible working from your first day in a job. Your employer has to
+      consider it properly and give you an answer within two months, so ask early. Explaining how your work
+      will still get done helps.
+
+  - text: Ask a colleague to cover your first half hour, without telling your manager.
+    call: okay
+    why: >-
+      A helpful colleague is good to have. But it is an informal fix that can fall apart, and your manager
+      still does not know. A proper agreement protects you both.
+
+  - text: Resign, because the job no longer fits around nursery.
+    call: risky
+    why: >-
+      You may not need to. A half-hour change is a common, reasonable request, and many are agreed. Ask first,
+      and decide once you have an answer.
+
+principle: >-
+  If your working hours need to change, ask formally and early. Flexible working requests are a legal right
+  from day one, and employers must consider them properly.

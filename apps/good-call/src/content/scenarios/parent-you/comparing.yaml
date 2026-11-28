@@ -13,17 +13,18 @@ situation: |
 question: What is the best call for you?
 
 options:
-  - text: Try to match what you see, starting tomorrow.
+  - text: Try to match what you see, starting tomorrow, so your children don't miss out.
     call: risky
     why: >-
       Those posts are chosen moments, often after many attempts. Trying to match them sets you a standard
       nobody actually lives by, and adds pressure at a time when you need less of it.
 
-  - text: Remind yourself that you are seeing other people's best moments, not their whole day. Put the phone down, and think of one thing that went well today.
+  - text: Remember these are best moments, not whole days, and put the phone down.
     call: best
     why: >-
       Comparison with edited highlights distorts how well you are doing. A fed, loved child and a parent who
-      keeps trying is what good enough parenting looks like. Muting accounts that make you feel worse is fine.
+      keeps trying is what good enough parenting looks like. Thinking of one thing that went well today helps,
+      and muting accounts that make you feel worse is fine.
 
   - text: Post your own perfect photos so you feel better.
     call: okay
@@ -31,7 +32,7 @@ options:
       There is nothing wrong with sharing happy moments. But posting to keep up rarely helps, and it adds to
       the pressure on other parents. Share if you want to, not to compete.
 
-  - text: Decide you are a bad parent.
+  - text: Decide you are a bad parent, and that everyone can see it.
     call: risky
     why: >-
       Toast for dinner and one shout do not make a bad parent. Every parent has days like this, including the

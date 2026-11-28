@@ -19,19 +19,19 @@ options:
       They would be followed because of how they look, not because of anything they did. Young Black people
       notice this at once, because it happens to them all the time. It is discrimination, and it is poor service.
 
-  - text: Ask Dean, "What did they do?" Then treat them as you would any customer. "Hi, let me know if you need a size."
+  - text: Ask Dean, "What did they do?" Then serve them like any other customer.
     call: best
     why: >-
       The question makes Dean look at his own reason, and he may find he does not have one. Greeting them as
       normal is good service for anyone. Friendly attention is also what actually deters theft.
 
-  - text: Ignore Dean, and ignore the boys.
+  - text: Ignore Dean, and leave the boys to browse.
     call: okay
     why: >-
       You have not acted on his suspicion, which is good. But Dean's assumption stands, and he will act on
       it next time. The boys also get no welcome at all, which is its own kind of message.
 
-  - text: Tell Dean loudly, in front of them, that he is being racist.
+  - text: Tell Dean loudly, in front of them, that he is being racist and should stop.
     call: okay
     why: >-
       You have named it correctly. But saying it in front of the customers turns two boys buying jackets

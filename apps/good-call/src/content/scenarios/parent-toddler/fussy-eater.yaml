@@ -1,0 +1,40 @@
+set: parent-toddler
+category: growing
+order: 3
+title: Not the green bits
+topic: Fussy eating
+draft: false
+
+situation: |
+  Your two-year-old, Jonah, refuses anything green. He pushes vegetables off his plate and asks for pasta. Your mum says, "No pudding until he finishes his broccoli. That's how we did it."
+
+question: What is the best call?
+
+options:
+  - text: No pudding until he finishes his vegetables, every meal.
+    call: risky
+    why: >-
+      Using pudding as a reward teaches him that vegetables are the boring part and pudding is the prize. It
+      tends to make children like vegetables less, not more.
+
+  - text: Keep putting a little on his plate, eat it yourself, and do not push.
+    call: best
+    why: >-
+      Children often need to try a new food 10 to 15 times before they accept it. Seeing you eat it, with no
+      fuss either way, is what helps. Praise any tasting, and let him stop when he is full.
+
+  - text: Hide vegetables in sauces, so he eats them without knowing.
+    call: okay
+    why: >-
+      Blended vegetables in sauces are a fine way to add some goodness. But on their own, he never learns to
+      accept vegetables he can see. Keep offering them on the plate too.
+
+  - text: Give up and make him pasta at every meal, so at least he eats something.
+    call: risky
+    why: >-
+      It ends the battle, but he loses the chances to try new things, and his diet gets narrower. Offer one
+      food he likes alongside the family meal, and keep offering the rest.
+
+principle: >-
+  Fussy eating is normal in toddlers. Keep offering, eat it yourself, and take the pressure off. It can take
+  10 to 15 tries before a new food is accepted.

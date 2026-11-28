@@ -13,13 +13,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Watch it. It is already out there, so it makes no difference.
+  - text: Watch it. It is already out there, so one more view makes no difference.
     call: risky
     why: >-
       It makes a difference to her. Every view is another person seeing something she never agreed to share.
       Videos like this stay up because people click on them. Sharing intimate images without consent is a crime.
 
-  - text: Close it, do not share it, and report it to the site or app it is hosted on. Tell the chat it is not OK.
+  - text: Close it, report it to the site, and tell the chat it is not OK.
     call: best
     why: >-
       You have stopped being part of the audience and done the one thing that can get it taken down. Saying
@@ -31,7 +31,7 @@ options:
       You have not watched it or passed it on, and that counts. But the video is still up and the chat still
       thinks it is fine. A report takes a minute and is usually anonymous.
 
-  - text: Forward it to a friend to ask whether they think it is real.
+  - text: Forward it to a friend to ask whether they think it is real or staged.
     call: risky
     why: >-
       Whatever your reason, you have now shared it, and it has reached someone new. If she did not consent

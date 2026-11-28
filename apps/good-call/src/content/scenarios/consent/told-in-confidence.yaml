@@ -13,7 +13,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Tell Mo. He is a good friend and he only wants to help.
+  - text: Tell Mo. He is a good friend to Kai, and he only wants to help.
     call: risky
     why: >-
       Mo's good intentions do not make it your news to share. Kai chose who to tell, and chose you. Once it is
@@ -25,13 +25,13 @@ options:
       A hint is still a leak. Mo now knows there is a secret, knows what kind, and is likely to guess or ask
       around. Kai did not agree to any of that.
 
-  - text: Say "That's one to ask Kai about. I'm sure they'd appreciate you checking in."
+  - text: Say, "Best to ask Kai. I'm sure they'd like you checking in."
     call: best
     why: >-
       You have not lied and you have not shared. You have pointed Mo towards the one person who can decide
       what to tell him, and Kai gets a friend checking in.
 
-  - text: Say "No idea, they seem fine to me."
+  - text: Say, "No idea, they seem fine to me," to keep Kai's news private.
     call: okay
     why: >-
       Kai's information stays private, which is the main thing. But it shuts Mo down, so Kai may miss out on

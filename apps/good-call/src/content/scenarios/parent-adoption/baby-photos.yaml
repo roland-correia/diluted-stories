@@ -1,0 +1,40 @@
+set: parent-adoption
+category: belonging
+order: 4
+title: Bring in a baby photo
+topic: School projects
+draft: false
+
+situation: |
+  Your adopted daughter, Ama, is seven. Her class is doing a project called "All about me", and everyone has to bring in a baby photo and draw a family tree. You do not have any photos of her before she was two. She has gone very quiet about it.
+
+question: What is the best call?
+
+options:
+  - text: Talk to her teacher, and suggest a version that works for every family.
+    call: best
+    why: >-
+      Teachers often do not realise how hard these projects can be for adopted, fostered or kinship children.
+      A quiet word lets them adapt it for the whole class, and Ama can choose what she shares.
+
+  - text: Tell her to use a photo of herself at two, and draw your family tree.
+    call: okay
+    why: >-
+      It is a practical answer, and she may be happy with it. But she has gone quiet for a reason. Ask her how
+      she feels first, and let her decide what to share.
+
+  - text: Keep her home on the day of the project, so she does not have to face it.
+    call: risky
+    why: >-
+      It avoids the moment, but it marks her out and leaves the project unchanged for next time. Working with
+      the school protects her far better.
+
+  - text: Offer to come in and explain her adoption story to the class.
+    call: risky
+    why: >-
+      Her story belongs to her, and she should decide who hears it and when. Telling her class takes that
+      choice away, and it cannot be undone.
+
+principle: >-
+  School projects about baby photos and family trees can be painful for adopted children. Talk to the teacher,
+  and let the child decide what to share.

@@ -13,13 +13,13 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Start talking straight away and hope you find an answer as you go.
+  - text: Start talking straight away, and hope you find an answer as you go, to avoid a silence.
     call: risky
     why: >-
       Rushing to fill the silence usually produces a long answer to a question they did not ask. A pause
       feels enormous to you and is barely noticed by them. Buying a moment is better than guessing.
 
-  - text: Say, "Could you repeat the question, please? I'd like to take it one part at a time."
+  - text: Say, "Sorry, could you repeat the question, please? I'd like to take it one part at a time."
     call: best
     why: >-
       This is completely normal and interviewers expect it. It gives you the question again and a few

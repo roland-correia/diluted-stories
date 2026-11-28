@@ -19,13 +19,13 @@ options:
       This is not about trust. Children mostly come across porn by accident or because another child shows
       them, not because they went looking. A phone with no controls and no conversation leaves her to deal with that alone.
 
-  - text: Turn on every control you can find and say nothing about why.
+  - text: Turn on every control you can find, and say nothing about why so she isn't worried.
     call: okay
     why: >-
       The controls are worth setting up, and they will block a lot. But no filter catches everything, and
       none works on a friend's phone. If she does see something, she will not know that she can tell you.
 
-  - text: Set up the parental controls, and tell her plainly that if she ever sees something upsetting or confusing, she will not be in trouble for telling you.
+  - text: Set up the controls, and promise she won't be in trouble for telling you anything she sees.
     call: best
     why: >-
       Controls reduce what gets through. The conversation covers what they miss. Saying in advance that she

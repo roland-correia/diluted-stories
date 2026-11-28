@@ -19,13 +19,13 @@ options:
       She cannot stand up on her own, so she is in no state to choose. If Connor goes ahead, he may seriously
       harm her and commit a serious crime. You are one of the few people who can stop that tonight.
 
-  - text: Tell him straight. "Mate, she's wasted. Not tonight. Let's get her home safe and you can get her number."
+  - text: Tell him straight. "Mate, she's wasted. Not tonight. Let's make sure she gets home safe."
     call: best
     why: >-
       You have said the thing he needs to hear, and given him a way to do the right thing without losing
       face. Friends listen to friends. This is looking out for her and for him.
 
-  - text: Say nothing to Connor, but tell the door staff you are worried about her.
+  - text: Say nothing to Connor, but quietly tell the door staff you are worried about her.
     call: okay
     why: >-
       Getting someone involved is good, and it is the right move if Connor will not listen. But you have more

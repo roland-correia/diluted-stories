@@ -20,8 +20,7 @@ options:
       noticed too. Comfort him on the day, and speak to your mother soon after.
 
   - text: >-
-      Comfort Femi quietly on the day. Then talk to your mother privately: all three of your children are her
-      grandchildren, and need to be treated the same.
+      Comfort Femi on the day, then talk to your mother privately about fairness.
     call: best
     why: >-
       Femi gets reassurance when he needs it, and your mother hears clearly, away from the children, what you
@@ -33,7 +32,7 @@ options:
       Your instinct to defend Femi is right. But a public row can put him at the centre of something painful
       and embarrassing. A private conversation is more likely to change things.
 
-  - text: Take some of the other children's presents and give them to Femi.
+  - text: Take some of the other children's presents and give them to Femi, to even things up.
     call: risky
     why: >-
       It is meant to be fair, but it upsets the other children and makes the difference even more obvious to

@@ -18,6 +18,7 @@ import {
   type Facts,
 } from '../lib/game';
 import type { AccessoryId } from '../lib/courses';
+import { cast, type CastId, type CastMember } from '../lib/cast';
 
 const PROFILE_KEY = 'gc-profile';
 const STATS_KEY = 'gc-stats';
@@ -37,6 +38,8 @@ export interface Profile {
   lastCourse?: string;
   /** Habits planned at the end of modules (src/scripts/habits.ts), newest last. */
   plans: Plan[];
+  /** Where the character stands on the Profile tab and in the builder (src/lib/views.ts). */
+  view?: string;
 }
 
 /** A habit the visitor planned to try: "When [cue], I'll try [name]." */
@@ -213,4 +216,14 @@ export function markAnsweredToday(count = 1) {
   if (!stats.answeredDays.includes(today)) stats.answeredDays.push(today);
   stats.counts[today] = (stats.counts[today] ?? 0) + count;
   writeStats(stats);
+}
+
+/** The painted characters (src/lib/cast.ts) unlocked by finished courses. */
+export function unlockedCast(states = courseStates()): Set<string> {
+  const done = new Set<string>();
+  for (const state of states) if (state.complete) done.add(state.course.id);
+  return new Set((Object.keys(cast) as CastId[]).filter((id) => {
+    const unlock = (cast[id] as CastMember).unlock;
+    return !unlock || done.has(unlock);
+  }));
 }

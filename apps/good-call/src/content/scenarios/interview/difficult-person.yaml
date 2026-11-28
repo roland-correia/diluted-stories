@@ -13,13 +13,13 @@ situation: |
 question: Which answer works best?
 
 options:
-  - text: Tell the story of the customer. What they were upset about, how you stayed calm and listened, what you did, and how it ended.
+  - text: "Tell the customer story: what upset them, how you stayed calm, what you did, and how it ended."
     call: best
     why: >-
       A specific story with an ending is what this question is for. They want to hear that you listen,
       stay polite under pressure and look for a fix. It does not need to have ended perfectly.
 
-  - text: Describe your old colleague, and everything that was wrong with them.
+  - text: Describe your old colleague, and everything that was wrong with them, to be honest.
     call: risky
     why: >-
       However fair the complaints, the interviewer only hears you criticising someone who is not there to

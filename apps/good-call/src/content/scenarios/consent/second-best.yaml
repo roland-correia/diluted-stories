@@ -13,13 +13,13 @@ situation: |
 question: What is the best call for you?
 
 options:
-  - text: Decide it must be your fault, and try harder to look and act like what Sam watches.
+  - text: Decide it must be your fault, and try harder to look and act like the people Sam watches.
     call: risky
     why: >-
       This is not about how you measure up. Nobody can compete with endless novelty on a screen, and you
       should not have to try. Changing yourself leaves the real issue, the distance between you, untouched.
 
-  - text: Tell Sam how it feels, without blaming. "I miss being close to you, and I feel pushed aside." Ask what is going on for them.
+  - text: Tell Sam, without blame, "I miss being close to you," and ask gently what is going on for them.
     call: best
     why: >-
       Starting with how you feel is hard to argue with and easy to hear. There may be stress, low mood or a

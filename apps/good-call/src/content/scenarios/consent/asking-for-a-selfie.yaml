@@ -13,7 +13,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Reply, "Go on, just one. I won't show anyone."
+  - text: Reply, "Go on, just one. I won't show anyone, I promise."
     call: risky
     why: >-
       "Maybe another time" is a polite no for tonight. Asking again makes her repeat it less politely or
@@ -31,7 +31,7 @@ options:
       You asked, she answered, and you took it lightly. That is all it needed. If she wants to send one
       another day, she will, and she will know it was her own idea.
 
-  - text: Reply "OK" and stop messaging for the night.
+  - text: Reply "OK" and stop messaging for the rest of the night.
     call: okay
     why: >-
       You did not push, which is right. But going cold straight after a no can feel like a punishment, and

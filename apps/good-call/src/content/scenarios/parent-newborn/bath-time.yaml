@@ -11,7 +11,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Leave Theo in the bath for a few seconds while you dash to the door.
+  - text: Leave Theo in the bath for a few seconds while you dash to the door. It's very shallow.
     call: risky
     why: >-
       Babies can drown in a very small amount of water, quickly and silently. The NHS is clear that a baby

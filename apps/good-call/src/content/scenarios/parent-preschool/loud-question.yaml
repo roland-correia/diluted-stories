@@ -19,19 +19,19 @@ options:
       She asked because she is curious, not to be unkind. Shushing teaches her that disability is something
       shameful that must not be mentioned. The man has probably heard that message many times.
 
-  - text: Answer simply and kindly. "His legs work differently, so he uses a wheelchair to get around. Lots of people do." If he joins in, follow his lead.
+  - text: Answer simply. "His legs work differently, so he uses a wheelchair."
     call: best
     why: >-
       A plain, matter-of-fact answer treats difference as ordinary, which is what you want her to learn. It
       also treats him as a person in the conversation. Many disabled people would much rather that than an awkward silence.
 
-  - text: Pretend you did not hear her and look out of the window.
+  - text: Pretend you did not hear her, and look out of the window until she forgets.
     call: okay
     why: >-
       Avoiding embarrassment is understandable. But she will ask again, possibly louder, and silence also
       teaches that this is not something people talk about. A short, calm answer works better.
 
-  - text: Apologise to the man for her.
+  - text: Apologise to the man for her, quietly.
     call: okay
     why: >-
       You mean well, and a smile can help. But apologising can suggest that his being there is the problem.

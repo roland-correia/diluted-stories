@@ -11,10 +11,10 @@ options:
   - text: "Pay it. It's from the director, and it's urgent."
     call: risky
     why: "Urgency, secrecy and new bank details are the three signs of payment fraud. Criminals often copy a senior person's name."
-  - text: "Don't pay. Check with the director by phone or in person, using a number you already have, and tell IT or finance."
+  - text: Don't pay. Check with the director on a number you already have, then tell IT.
     call: best
-    why: "Checking through a different route is the standard defence against this fraud. A real director will be glad you checked."
-  - text: "Reply to the email and ask if it's genuine."
+    why: Checking through a different route is the standard defence against this fraud, and IT or finance will want to know. A real director will be glad you checked.
+  - text: Reply to the email and ask if it's really from them before paying.
     call: okay
     why: "If the email is fake, the reply goes straight to the criminal, who will say yes. Check another way."
   - text: "Forward it to the whole office as a warning."
