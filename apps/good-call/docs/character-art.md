@@ -5,6 +5,10 @@ characters in the polished 3D style of modern animated films, with a full set of
 wave, cheer, think, laugh and blink. This page is the brief: the style, the cast, how to paint
 each one, and how to bring the pictures into the app.
 
+To make them move naturally, each character can also have short motion clips:
+see [character-motion.md](character-motion.md). The scenes they stand in are briefed in
+[view-art.md](view-art.md).
+
 The quickest way to paint them is automatically, with `tools/characters/paint.mjs` (below). The
 exact prompts for every character and pose, for painting by hand, are in
 [character-prompts.md](character-prompts.md).

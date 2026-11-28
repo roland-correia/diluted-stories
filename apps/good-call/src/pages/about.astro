@@ -7,7 +7,7 @@ import Base from '../layouts/Base.astro';
 import { calls } from '../lib/site';
 import { POINTS } from '../lib/game';
 import { href } from '../lib/paths';
-import { photos } from '../lib/views';
+import { photoCredits } from '../lib/views';
 import art from '../data/cast-art.json';
 
 const values = [
@@ -134,16 +134,18 @@ const values = [
       <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, an open voice model (Apache 2.0).
     </p>
 
+    {photoCredits().length > 0 && (
     <p class="fine">
-      The views behind your character are photographs from <a href="https://unsplash.com/">Unsplash</a>, used under
+      Some views behind your character are photographs from <a href="https://unsplash.com/">Unsplash</a>, used under
       the <a href="https://unsplash.com/license">Unsplash License</a>, by{' '}
-      {Object.values(photos).map((photo, i, all) => (
+      {photoCredits().map((photo, i, all) => (
         <>
           <a href={photo.source}>{photo.by}</a>
           {i < all.length - 2 ? ', ' : i === all.length - 2 ? ' and ' : '.'}
         </>
       ))}
     </p>
+    )}
 
     <p class="fine">
       Please read the <a href={href('/disclaimer/')}>disclaimer</a> and the{' '}

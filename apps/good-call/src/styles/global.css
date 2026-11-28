@@ -1384,6 +1384,31 @@ html.splash-on .splash {
 /* Painted characters stand taller than the drawn ones: a little smaller keeps their head
    clear of the "Change view" button. */
 .walker:has(.char-art) { width: 6.6rem; margin-left: -3.3rem; }
+
+/* A painted character's motion clips play on a canvas (src/scripts/motion.ts) 240 units
+   wide, centred on the 120-unit figure, fading in over the still once the idle clip runs. */
+.walker .motion { position: absolute; left: -50%; top: 0; width: 200%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.35s ease; }
+.walker:has(.motion-on) .motion { opacity: 1; }
+.char-art.motion-on .pose { opacity: 0 !important; animation: none !important; transition: none; }
+.motion-shelf { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.motion-shelf video { width: 1px; height: 1px; }
+
+/* A painted character stays on its spot, with a soft shadow where its feet meet the
+   ground, in place of the drawn character's shadow. */
+.stage[data-painted] .walker::before {
+  content: ''; position: absolute; left: 14%; right: 14%; bottom: calc(100% * 8 / 222 - 0.3rem); height: 0.6rem; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.42), rgb(0 0 0 / 0.16) 60%, transparent); pointer-events: none;
+}
+.stage[data-painted] .char-art .c-shadow, .stage[data-painted] .stage-view::after { display: none; }
+.stage[data-painted] .walker .char { filter: none; }
+
+/* On a painted view (src/lib/views.ts) the character stands on the scene's ground, at
+   the scene's scale (worked out in src/scripts/stage.ts), lit to match. */
+.stage[data-grounded][data-painted] .walker {
+  width: var(--walker-w); margin-left: calc(var(--walker-w) / -2); bottom: var(--walker-bottom); filter: var(--light, none);
+}
+.view-photo.painted img { top: 0; left: 0; width: 100%; height: 100%; object-position: 50% 100%; animation: none; filter: none; }
+.view-photo.painted::after { background: radial-gradient(ellipse at 50% 40%, transparent 62%, rgb(0 0 0 / 0.16)); }
 .walker .char { display: block; width: 100%; height: auto; overflow: visible; transform: scaleX(var(--dir, 1)); }
 
 .char .c-body { transform-box: view-box; transform-origin: 60px 214px; animation: c-breathe 3.2s ease-in-out infinite; }
@@ -1443,7 +1468,7 @@ html.splash-on .splash {
    shows its own (.on-*) and hides the idle and blink (.off-*). Where a move has no painted
    pose, the idle pose stays and the whole figure moves. Rotations use the separate
    rotate property, so they add to the bobbing and breathing rather than replacing them. */
-.char-art .pose { opacity: 0; transition: opacity 0.12s ease; }
+.char-art .pose { opacity: 0; transition: opacity 0.28s ease; }
 .char-art .pose-idle { opacity: 1; }
 .char-art.can-blink .pose-blink { animation: art-blink 5.2s step-end infinite; }
 .scene .char-art:nth-of-type(2n) .pose-blink { animation-delay: -2.1s; }
@@ -1455,6 +1480,14 @@ html.splash-on .splash {
 .char-art.is-walking .c-body { animation: c-bob 0.26s ease-in-out infinite alternate, art-waddle 0.52s ease-in-out infinite alternate; }
 .scene .char-art:not(.is-me) .c-body { animation: c-breathe 3.2s ease-in-out infinite, art-listen 9s ease-in-out infinite; }
 .scene .char-art:nth-of-type(2n):not(.is-me) .c-body { animation-delay: -1.3s, -4.5s; }
+/* Painted still poses: soft, small body moves under the fade, never a jump or a spin. */
+.char-art.emote-cheer .c-body { animation: art-lift 1.3s cubic-bezier(0.3, 0.6, 0.3, 1); }
+.char-art.emote-laugh .c-body { animation: art-chuckle 1.4s ease-in-out; }
+.char-art.emote-think .c-body { animation: art-ponder 1.9s ease-in-out; }
+.char-art.emote-heart .c-body { animation: c-breathe 3.2s ease-in-out infinite; }
+@keyframes art-lift { 30% { transform: translateY(-3px) scale(0.995, 1.01); } 65% { transform: translateY(-1px); } }
+@keyframes art-chuckle { 15%, 45%, 75% { transform: translateY(-1.2px); } 30%, 60% { transform: translateY(0.4px); } }
+@keyframes art-ponder { 25%, 80% { rotate: -1.4deg; } }
 @keyframes art-blink { 0% { opacity: 0; } 94% { opacity: 1; } 96.5% { opacity: 0; } }
 @keyframes art-rock { 20% { rotate: -2.4deg; } 45% { rotate: 2deg; } 70% { rotate: -1.4deg; } 100% { rotate: 0deg; } }
 @keyframes art-nod { 30% { transform: translateY(2px) scale(1.01, 0.985); } 60% { transform: translateY(-1px); } }

@@ -21,7 +21,7 @@
 // (dx and dy are in output pixels.)
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -43,28 +43,44 @@ const CENTRE = 90 * UNIT; // x 60 in the app's units, with 30 units of room eith
 const PORTRAIT = 320;
 
 const POSES = ['idle', 'blink', 'wave', 'cheer', 'think', 'laugh'];
+
+// Motion clips (tools/characters/raw/<id>/motion/<clip>.mp4): each starts and ends on
+// the idle picture, so the app can join them seamlessly. They are framed like the stills,
+// on a wider canvas (240 x 222 units, 2.5 pixels each) so a step to the side has room.
+const CLIPS = ['idle', 'wave', 'cheer', 'laugh', 'think', 'turn', 'walk'];
+const FPS = 24;
+const MU = 2.5;
+const MW = 240 * MU; // 600
+const MH = 222 * MU; // 555
+const M_FEET = 214 * MU;
+const M_CENTRE = 120 * MU; // x 60 in the app's units, with 60 units of room either side
+const MOTION_MANIFEST = process.env.GC_MOTION_MANIFEST ?? join(app, 'src/data/cast-motion.json');
 const castIds = [...readFileSync(join(app, 'src/lib/cast.ts'), 'utf8').matchAll(/^  ([a-z]+): \{$/gm)].map((m) => m[1]);
 const adjust = existsSync(join(here, 'adjust.json')) ? JSON.parse(readFileSync(join(here, 'adjust.json'), 'utf8')) : {};
 
 // ---------------------------------------------------------------- cutting out
 
-let liftBinary;
-function lift(file) {
+/** Builds one of the Swift helpers (lift, frames, encode) on first use. Returns its path, or null. */
+function helper(name) {
   if (process.platform !== 'darwin') return null;
   mkdirSync(CACHE, { recursive: true });
-  if (!liftBinary) {
-    liftBinary = join(CACHE, 'lift');
-    const source = join(here, 'lift.swift');
-    if (!existsSync(liftBinary) || statSync(liftBinary).mtimeMs < statSync(source).mtimeMs) {
-      try {
-        execFileSync('swiftc', ['-O', source, '-o', liftBinary], { stdio: 'pipe' });
-      } catch (error) {
-        console.warn(`  could not build the cut-out helper (${String(error.stderr ?? error.message).trim()}); keying instead`);
-        liftBinary = undefined;
-        return null;
-      }
+  const binary = join(CACHE, name);
+  const source = join(here, `${name}.swift`);
+  if (!existsSync(binary) || statSync(binary).mtimeMs < statSync(source).mtimeMs) {
+    try {
+      execFileSync('swiftc', ['-O', source, '-o', binary], { stdio: 'pipe' });
+    } catch (error) {
+      console.warn(`  could not build the ${name} helper (${String(error.stderr ?? error.message).trim().split('\n')[0]})`);
+      return null;
     }
   }
+  return binary;
+}
+
+let liftBinary;
+function lift(file) {
+  if (liftBinary === undefined) liftBinary = helper('lift');
+  if (!liftBinary) return null;
   const out = join(CACHE, `${file.replace(/[^a-z0-9]+/gi, '_')}.png`);
   if (existsSync(out) && statSync(out).mtimeMs > statSync(file).mtimeMs) return out;
   try {
@@ -199,6 +215,7 @@ async function frame(cut, m, scale, nudge = {}) {
 // ---------------------------------------------------------------- the run
 
 const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : {};
+const motionManifest = existsSync(MOTION_MANIFEST) ? JSON.parse(readFileSync(MOTION_MANIFEST, 'utf8')) : {};
 const asked = process.argv.slice(2);
 const folders = existsSync(RAW) ? readdirSync(RAW).filter((name) => statSync(join(RAW, name)).isDirectory()) : [];
 const todo = asked.length ? asked : folders;
@@ -215,7 +232,7 @@ for (const id of todo) {
   const fileFor = (pose) => files.find((f) => new RegExp(`^${pose}\\.(png|jpe?g|webp)$`, 'i').test(f));
   for (const f of files) {
     const pose = f.replace(/\.[^.]+$/, '').toLowerCase();
-    if (!POSES.includes(pose) && !f.startsWith('.')) console.warn(`${id}: ${f} is not a pose (${POSES.join(', ')}); skipped`);
+    if (!POSES.includes(pose) && !f.startsWith('.') && f !== 'motion') console.warn(`${id}: ${f} is not a pose (${POSES.join(', ')}); skipped`);
   }
   if (!fileFor('idle')) {
     console.error(`${id}: no idle pose; every character needs one first`);
@@ -289,6 +306,124 @@ for (const id of todo) {
     }
   }
   manifest[id] = made;
+
+  // Motion clips, framed to match the idle picture.
+  const motionDir = join(dir, 'motion');
+  if (existsSync(motionDir)) {
+    const done = new Set(motionManifest[id] ?? []);
+    for (const f of readdirSync(motionDir).filter((name) => /\.(mp4|mov|m4v)$/i.test(name))) {
+      const clip = f.replace(/\.[^.]+$/, '').toLowerCase();
+      if (!CLIPS.includes(clip)) {
+        console.warn(`  motion/${f} is not a clip (${CLIPS.join(', ')}); skipped`);
+        continue;
+      }
+      if (await processClip(id, join(motionDir, f), clip, bodyHeight)) done.add(clip);
+      else problems++;
+    }
+    motionManifest[id] = [...done];
+  }
+}
+
+/**
+ * One motion clip: every frame cut out, placed with the framing of its first frame (which
+ * is the idle picture), and saved as an MP4 whose top half is the picture and whose
+ * bottom half is its transparency, for src/scripts/motion.ts to put back together.
+ */
+async function processClip(id, file, clip, bodyHeight) {
+  const framesTool = helper('frames');
+  const encodeTool = helper('encode');
+  if (!framesTool || !encodeTool) {
+    console.warn(`  ${clip}: motion clips need a Mac with Xcode's command line tools; skipped`);
+    return false;
+  }
+  const work = join(CACHE, 'motion', `${id}-${clip}`);
+  const cut = join(work, 'cut');
+  const stacked = join(work, 'stacked');
+  rmSync(work, { recursive: true, force: true });
+  mkdirSync(stacked, { recursive: true });
+  try {
+    execFileSync(framesTool, [file, cut, String(FPS)], { stdio: 'pipe' });
+  } catch (error) {
+    console.warn(`  ${clip}: could not read the video (${String(error.stderr ?? error.message).trim()})`);
+    return false;
+  }
+  const names = readdirSync(cut).filter((name) => name.endsWith('.png')).sort();
+  const read = async (name) => {
+    const { data, info } = await sharp(join(cut, name)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    return { data, width: info.width, height: info.height };
+  };
+
+  // The first frame sets the framing for the whole clip, so the moves themselves (a hop,
+  // a step) still move.
+  const first = await read(names[0]);
+  let m;
+  try {
+    m = measure(first);
+  } catch {
+    console.warn(`  ${clip}: no character found in the first frame; skipped`);
+    return false;
+  }
+  const nudge = adjust[id]?.motion?.[clip] ?? {};
+  const s = ((bodyHeight * MU) / UNIT / (m.feet - m.head)) * (nudge.scale ?? 1);
+  const left = Math.round(M_CENTRE - m.middle * s + (nudge.dx ?? 0));
+  const top = Math.round(M_FEET - m.feet * s + (nudge.dy ?? 0));
+  const width = Math.round(first.width * s);
+  const height = Math.round(first.height * s);
+  const x0 = Math.max(0, -left);
+  const y0 = Math.max(0, -top);
+  const x1 = Math.min(width, MW - left);
+  const y1 = Math.min(height, MH - top);
+
+  let firstAlpha;
+  let lastAlpha;
+  for (const [index, name] of names.entries()) {
+    const frame = index === 0 ? first : await read(name);
+    const resized = await sharp(frame.data, { raw: { width: frame.width, height: frame.height, channels: 4 } })
+      .resize(width, height, { kernel: 'lanczos3' })
+      .extract({ left: x0, top: y0, width: x1 - x0, height: y1 - y0 })
+      .png()
+      .toBuffer();
+    const placed = await sharp({ create: { width: MW, height: MH, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+      .composite([{ input: resized, left: left + x0, top: top + y0 }])
+      .raw()
+      .toBuffer();
+    // Top half: the colours, already multiplied by their transparency (so edges blend
+    // cleanly). Bottom half: the transparency itself, as grey.
+    const out = Buffer.alloc(MW * MH * 2 * 3);
+    for (let i = 0, p = 0; i < placed.length; i += 4, p += 3) {
+      const a = placed[i + 3];
+      out[p] = (placed[i] * a) / 255;
+      out[p + 1] = (placed[i + 1] * a) / 255;
+      out[p + 2] = (placed[i + 2] * a) / 255;
+      const q = MW * MH * 3 + p;
+      out[q] = out[q + 1] = out[q + 2] = a;
+    }
+    if (index === 0) firstAlpha = placed;
+    lastAlpha = placed;
+    await sharp(out, { raw: { width: MW, height: MH * 2, channels: 3 } }).png({ compressionLevel: 1 }).toFile(join(stacked, name));
+  }
+
+  // Every clip should end where it starts, or joining it back to idle would jump.
+  let both = 0;
+  let either = 0;
+  for (let i = 3; i < firstAlpha.length; i += 4) {
+    const a = firstAlpha[i] > 128;
+    const b = lastAlpha[i] > 128;
+    if (a && b) both++;
+    if (a || b) either++;
+  }
+  const overlap = either ? both / either : 0;
+  if (overlap < 0.9) console.warn(`  ${clip}: the last frame is not back in the starting pose (${Math.round(overlap * 100)}% overlap), so it will jump at the end. Set the last frame to the idle picture.`);
+
+  const out = join(OUT, id, `${clip}.mp4`);
+  try {
+    execFileSync(encodeTool, [stacked, out, String(FPS), '1400000'], { stdio: 'pipe' });
+  } catch (error) {
+    console.warn(`  ${clip}: could not encode (${String(error.stderr ?? error.message).trim()})`);
+    return false;
+  }
+  console.log(`  ${clip.padEnd(6)} clip, ${names.length} frames (${(names.length / FPS).toFixed(1)} s), ${(statSync(out).size / 1024).toFixed(0)} KB`);
+  return true;
 }
 
 /** The middle of the head, across: the balance point of the top fifth of the figure. */
@@ -314,6 +449,13 @@ for (const id of castIds) {
   if (list.includes('idle')) ordered[id] = POSES.filter((pose) => list.includes(pose));
 }
 writeFileSync(MANIFEST, `${JSON.stringify(ordered, null, 2)}\n`);
+// The motion clips, for characters with art, in the order above.
+const motion = {};
+for (const id of Object.keys(ordered)) {
+  const list = (motionManifest[id] ?? []).filter((clip) => existsSync(join(OUT, id, `${clip}.mp4`)));
+  if (list.length) motion[id] = CLIPS.filter((clip) => list.includes(clip));
+}
+writeFileSync(MOTION_MANIFEST, `${JSON.stringify(motion, null, 2)}\n`);
 const count = Object.keys(ordered).length;
 console.log(`\n${count} character${count === 1 ? '' : 's'} with art, listed in ${MANIFEST.replace(`${app}/`, '')}`);
 if (problems) process.exitCode = 1;
