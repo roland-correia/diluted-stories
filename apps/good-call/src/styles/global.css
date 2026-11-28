@@ -1381,6 +1381,9 @@ html.splash-on .splash {
   position: absolute; left: 50%; bottom: 1.4rem; width: 7.6rem; margin-left: -3.8rem;
   transform: translateX(var(--x, 0px)); transition-property: transform; transition-timing-function: linear;
 }
+/* Painted characters stand taller than the drawn ones: a little smaller keeps their head
+   clear of the "Change view" button. */
+.walker:has(.char-art) { width: 6.6rem; margin-left: -3.3rem; }
 .walker .char { display: block; width: 100%; height: auto; overflow: visible; transform: scaleX(var(--dir, 1)); }
 
 .char .c-body { transform-box: view-box; transform-origin: 60px 214px; animation: c-breathe 3.2s ease-in-out infinite; }

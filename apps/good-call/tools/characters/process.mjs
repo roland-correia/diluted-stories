@@ -240,7 +240,24 @@ for (const id of todo) {
     const cut = pose === 'idle' ? idleCut : await cutOut(join(dir, file));
     // A blink painted as an edit of the idle picture keeps the idle outline exactly, so
     // nothing but the eyes changes when it blinks.
-    if (pose === 'blink' && cut.width === idleCut.width && cut.height === idleCut.height) {
+    // (Only if it really lines up with idle: a blink painted afresh would make the figure jump.)
+    if (pose === 'blink') {
+      let both = 0;
+      let either = 0;
+      const same = cut.width === idleCut.width && cut.height === idleCut.height;
+      if (same) {
+        for (let i = 3; i < cut.data.length; i += 4) {
+          const a = cut.data[i] > 128;
+          const b = idleCut.data[i] > 128;
+          if (a && b) both++;
+          if (a || b) either++;
+        }
+      }
+      const overlap = either ? both / either : 0;
+      if (overlap < 0.97) {
+        console.warn(`  the blink does not line up with idle (${Math.round(overlap * 100)}% overlap), so it would make the figure jump: skipped. Paint it as an edit of the idle picture.`);
+        continue;
+      }
       for (let i = 3; i < cut.data.length; i += 4) cut.data[i] = idleCut.data[i];
     }
     const m = pose === 'idle' ? idle : measure(cut);
@@ -258,10 +275,10 @@ for (const id of todo) {
       const p = adjust[id]?.portrait ?? {};
       const framedPixels = await (await frame(cut, m, scale, adjust[id]?.idle)).png().toBuffer();
       const figure = FEET - TOP;
-      const size = Math.round((figure * 0.42) / (p.zoom ?? 1));
+      const size = Math.round((figure * 0.3) / (p.zoom ?? 1));
       const headMiddle = await headCentre(framedPixels);
       const left = Math.round(Math.min(W - size, Math.max(0, headMiddle - size / 2 + (p.dx ?? 0))));
-      const top = Math.round(Math.max(0, TOP - figure * 0.04 + (p.dy ?? 0)));
+      const top = Math.round(Math.max(0, TOP - figure * 0.02 + (p.dy ?? 0)));
       const portrait = join(OUT, id, 'portrait.webp');
       await sharp(framedPixels)
         .extract({ left, top, width: size, height: Math.min(size, H - top) })
@@ -297,5 +314,6 @@ for (const id of castIds) {
   if (list.includes('idle')) ordered[id] = POSES.filter((pose) => list.includes(pose));
 }
 writeFileSync(MANIFEST, `${JSON.stringify(ordered, null, 2)}\n`);
-console.log(`\n${Object.keys(ordered).length} characters with art, listed in ${MANIFEST.replace(`${app}/`, '')}`);
+const count = Object.keys(ordered).length;
+console.log(`\n${count} character${count === 1 ? '' : 's'} with art, listed in ${MANIFEST.replace(`${app}/`, '')}`);
 if (problems) process.exitCode = 1;

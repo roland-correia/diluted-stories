@@ -32,7 +32,8 @@ export function drawScene(box: HTMLElement) {
   if (box.dataset.drawn) return;
   const [setting, cast = '0'] = (box.dataset.scene ?? '').split(':');
   if (!isSetting(setting) || !isCast(cast)) return;
-  box.innerHTML = sceneSvg({ setting, cast }, box.dataset.seed ?? setting);
+  // Pass the visitor's painted character, so no one else in the scene is them.
+  box.innerHTML = sceneSvg({ setting, cast }, box.dataset.seed ?? setting, readProfile().character.cast);
   box.dataset.drawn = 'true';
   personalise(box);
 }

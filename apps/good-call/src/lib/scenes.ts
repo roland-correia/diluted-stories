@@ -13,7 +13,7 @@
 // Every scene is drawn in a 360 x 200 box, with the floor at y = 195.
 
 import { characterSvg } from '../scripts/avatar';
-import { castOfAge, type Age } from './cast';
+import { castOfAge } from './cast';
 import {
   bottomColours,
   bottoms,
@@ -131,21 +131,28 @@ function baby(x: number, y: number, seed: string): string {
   </g>`;
 }
 
+// How many painted people of an age there must be before the scenes use them, so the
+// same face does not turn up in every scene while the cast is still being painted.
+const ENOUGH: Record<'grown' | 'teen' | 'child', number> = { grown: 4, teen: 2, child: 2 };
+
 /**
  * Someone from the painted cast (src/lib/cast.ts) of the right age, picked by the seed,
- * once their art is here; until then, the drawn person. `not` is someone already in the
- * scene, so two people never share a face.
+ * once enough of them are painted; until then, the drawn person. `not` lists who is
+ * already in the scene (the visitor's own character, and anyone else), so no one meets
+ * their double.
  */
-function painted(person: Character, seed: string, ages: Age[], not?: string): Character {
-  const pool = castOfAge(...ages).filter((id) => id !== not);
+function painted(person: Character, seed: string, group: keyof typeof ENOUGH, not: (string | undefined)[]): Character {
+  const all = group === 'grown' ? castOfAge('adult', 'older') : castOfAge(group);
+  if (all.length < ENOUGH[group]) return person;
+  const pool = all.filter((id) => !not.includes(id));
   return pool.length ? { ...person, cast: pool[hash(`${seed}:cast`) % pool.length] } : person;
 }
 
-/** Where the visitor stands, and who is with them. */
-function castOf(cast: Cast, seed: string, layout: { me: number; others: number[] }): { me: string; others: string } {
+/** Where the visitor stands, and who is with them. `me` is the visitor's painted character, if any. */
+function castOf(cast: Cast, seed: string, layout: { me: number; others: number[] }, mine?: string): { me: string; others: string } {
   const me = `<g data-scene-me="">${figure(defaultCharacter, layout.me, 150, 'is-me')}</g>`;
   const [a, b] = layout.others;
-  const grownUp = (n: number, not?: string) => painted(personFrom(`${seed}:${n}`), `${seed}:${n}`, ['adult', 'older'], not);
+  const grownUp = (n: number, not?: string) => painted(personFrom(`${seed}:${n}`), `${seed}:${n}`, 'grown', [mine, not]);
   switch (cast) {
     case '1':
       return { me, others: figure(grownUp(1), a, 146) };
@@ -154,9 +161,9 @@ function castOf(cast: Cast, seed: string, layout: { me: number; others: number[]
       return { me, others: figure(first, a, 146) + figure(grownUp(2, first.cast), b, 140) };
     }
     case 'teen':
-      return { me, others: figure(painted(personFrom(`${seed}:1`, true), `${seed}:1`, ['teen']), a, 128) };
+      return { me, others: figure(painted(personFrom(`${seed}:1`, true), `${seed}:1`, 'teen', [mine]), a, 128) };
     case 'child':
-      return { me, others: figure(painted(personFrom(`${seed}:1`, true), `${seed}:1`, ['child']), a, 100, '', 1.12) };
+      return { me, others: figure(painted(personFrom(`${seed}:1`, true), `${seed}:1`, 'child', [mine]), a, 100, '', 1.12) };
     case 'baby':
       return { me, others: '' };
     default:
@@ -574,9 +581,9 @@ function lighting(night: boolean): string {
 // ---------------------------------------------------------------- the whole scene
 
 /** The scene as an SVG string. `seed` keeps the people the same on every visit. */
-export function sceneSvg(spec: SceneSpec, seed: string): string {
+export function sceneSvg(spec: SceneSpec, seed: string, mine?: string): string {
   const scene = draw[spec.setting](seed);
-  const people = castOf(spec.cast, seed, scene);
+  const people = castOf(spec.cast, seed, scene, mine);
   // A baby lies in the cot in the nursery; anywhere else, on a play mat beside the visitor.
   let babyAt = '';
   if (spec.cast === 'baby') {

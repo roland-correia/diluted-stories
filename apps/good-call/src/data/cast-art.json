@@ -1,1 +1,10 @@
-{}
+{
+  "amara": [
+    "idle",
+    "blink",
+    "wave",
+    "cheer",
+    "think",
+    "laugh"
+  ]
+}
