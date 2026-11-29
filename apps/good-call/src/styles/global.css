@@ -378,8 +378,12 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 .mod-bar li.complete i { background: var(--gold); }
 
 .hello { display: flex; align-items: center; gap: 0.9rem; }
-.hello .avatar-slot { width: 3.4rem; height: 3.4rem; flex: none; }
+.hello .avatar-slot {
+  width: 5.75rem; height: 5.75rem; flex: none;
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px color-mix(in srgb, var(--line) 80%, transparent), 0 10px 22px -10px rgb(0 0 0 / 0.35);
+}
 .hello h1 { font-size: var(--t-xl); }
+@media (max-width: 22rem) { .hello .avatar-slot { width: 4.75rem; height: 4.75rem; } .hello h1 { font-size: var(--t-lg); } }
 
 /* ==========================================================================
    EXPLORE
@@ -562,9 +566,17 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 }
 .swatch input:checked + span { box-shadow: 0 0 0 3px var(--accent); }
 .swatch input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
-/* Locked: faded, with a dashed ring, until the achievement that unlocks it is earned. */
+/* Locked: faded, with a small padlock, until the achievement that unlocks it is earned. */
 .swatch input:disabled { cursor: not-allowed; }
-.swatch input:disabled + span { opacity: 0.4; box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--muted); border-style: dashed; }
+.swatch input:disabled + span { opacity: 0.55; }
+.swatch input:disabled + span::after {
+  content: ''; width: 1rem; height: 1rem; background: #fff;
+  -webkit-mask: var(--lock) center / contain no-repeat; mask: var(--lock) center / contain no-repeat;
+  --lock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z'/%3E%3C/svg%3E");
+}
+/* The short notes under a choice, a little apart from it. */
+.builder fieldset .fine { margin-top: 0.75rem; }
+.cast-name { margin-top: 0.15rem; }
 
 /* The painted cast, as portraits to choose from. */
 .cast-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); gap: 0.6rem; }
@@ -1297,7 +1309,7 @@ html.splash-on .splash {
    poses layered as images in a figure 120 x 222 units, feet on the ground at y 214.
    ========================================================================== */
 .stage {
-  position: relative; display: block; width: 100%; height: 17.5rem; padding: 0; border: 0; border-radius: 28px;
+  position: relative; display: block; width: 100%; height: 19rem; padding: 0; border: 0; border-radius: 28px;
   background: var(--surface); cursor: pointer; overflow: hidden; -webkit-tap-highlight-color: transparent;
 }
 .stage:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
@@ -1312,7 +1324,7 @@ html.splash-on .splash {
     radial-gradient(closest-side, color-mix(in srgb, var(--char-bg, #cfe8df) 38%, transparent), transparent) 50% 62% / 16rem 16rem no-repeat,
     linear-gradient(to bottom, transparent 82%, color-mix(in srgb, var(--line) 60%, transparent) 82.5%, transparent 84%);
 }
-.walker { position: absolute; left: 50%; bottom: 1.4rem; width: 6.6rem; margin-left: -3.3rem; }
+.walker { position: absolute; left: 50%; bottom: 1.2rem; width: 8.2rem; margin-left: -4.1rem; }
 .walker .char { display: block; width: 100%; height: auto; overflow: visible; }
 /* A soft shadow where the feet meet the ground. */
 .walker::before {
