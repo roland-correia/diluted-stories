@@ -1235,37 +1235,98 @@ main { animation: page-in 0.35s ease both; }
 .longform .ticks { gap: 0.8rem; }
 .longform a { text-underline-offset: 4px; }
 
-/* Values: each word in the brand colour, its meaning underneath, like a glossary. */
-.values { display: flex; flex-direction: column; gap: 1.1rem; }
-.values div { display: flex; flex-direction: column; gap: 0.2rem; padding-left: 1rem; border-left: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); }
-.values dt { font-weight: 700; color: var(--accent); }
-.values dd { margin: 0; }
-
-/* The three verdicts, each with its own mark and colour. */
-.verdicts { display: flex; flex-direction: column; gap: 0.8rem; list-style: none; padding: 0; }
-.verdicts li { display: flex; gap: 0.8rem; align-items: flex-start; }
+/* The verdict marks: each verdict with its own mark and colour. */
 .verdict-mark { flex: none; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; margin-top: 0.1rem; border-radius: 50%; font-weight: 800; font-size: var(--t-sm); }
 .verdict-mark[data-call='best'] { background: var(--best-bg); color: var(--best-ink); }
 .verdict-mark[data-call='okay'] { background: var(--okay-bg); color: var(--okay-ink); }
 .verdict-mark[data-call='risky'] { background: var(--risky-bg); color: var(--risky-ink); }
 
-/* The first letter of the page, set large across the opening lines, like the first
-   page of a book. Light, in the brand green, to match "Good" in the wordmark. */
-.drop-cap::first-letter {
-  float: left; font-size: 4em; line-height: 0.78; font-weight: 300; color: var(--accent);
-  margin: 0.04em 0.1em 0 -0.03em;
+/* ==========================================================================
+   ABOUT (src/pages/about.astro): made of the app's own pieces, cards with icon
+   chips, the verdict colours and the Profile tab's stat tiles.
+   ========================================================================== */
+.about-hero {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; overflow: hidden;
+  padding: 0 1.25rem 1.4rem; border-radius: 28px; border: 1px solid var(--line); text-align: center;
+  background:
+    radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent) 50% 5.5rem / 17rem 17rem no-repeat,
+    linear-gradient(to bottom, var(--accent-soft), var(--surface) 62%);
 }
-@supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
-  .drop-cap::first-letter {
-    float: none; font-size: inherit; line-height: inherit; margin: 0 0.12em 0 0;
-    -webkit-initial-letter: 3; initial-letter: 3;
-  }
+.about-hero-art { width: 11.5rem; height: 13rem; margin-bottom: -0.6rem; }
+.about-hero-art svg {
+  display: block; width: 100%; height: 100%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent); mask-image: linear-gradient(to bottom, #000 72%, transparent);
+}
+.about-hero-art image { transform-box: view-box; transform-origin: 60px 214px; animation: c-breathe 3.6s ease-in-out infinite; }
+.about-hero-text { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+.about-hero h1 { font-size: var(--t-2xl); }
+.about-hero-text > p:not(.kicker) { color: var(--muted); max-width: 30rem; }
+.about-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; width: 100%; margin-top: 0.3rem; }
+.about-actions .btn { flex: 1 1 auto; white-space: nowrap; padding-left: 1rem; padding-right: 1rem; }
+@media (min-width: 40rem) {
+  .about-hero { flex-direction: row; align-items: flex-end; text-align: left; padding: 1.5rem 1.6rem 0; gap: 1.2rem; background-position: 82% 3rem, 0 0; }
+  .about-hero-text { align-items: flex-start; padding-bottom: 1.6rem; order: -1; }
+  .about-hero-art { flex: none; width: 13rem; height: 16rem; margin: 0; }
+  .about-actions { justify-content: flex-start; }
 }
 
-/* Donate: a quiet invitation, not a banner. */
-.donate { display: flex; flex-direction: column; gap: 1rem; }
-.donate .btn[aria-disabled='true'] { opacity: 0.6; cursor: default; filter: none; }
+/* An icon in a soft round chip, as on the Profile tab. */
+.about-icon {
+  flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent);
+}
+.about-icon svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.about-icon.gold { background: var(--gold-soft); color: var(--gold); }
+.about-lead { color: var(--muted); margin-top: -0.25rem; }
 
+/* Cards with an icon beside the words. */
+.about-cards { display: flex; flex-direction: column; gap: 0.7rem; list-style: none; padding: 0; }
+.about-card { display: flex; gap: 0.9rem; align-items: flex-start; padding: 1rem 1.05rem; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); }
+
+/* Values: one card, a row for each, divided by hairlines. */
+.about-list { list-style: none; padding: 0.2rem 1.05rem; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); }
+.about-list li { display: flex; gap: 0.9rem; align-items: flex-start; padding: 0.85rem 0; }
+.about-list li + li { border-top: 1px solid var(--line); }
+
+/* How it works: one journey, the icons joined by a thin line down the card. */
+.about-steps { position: relative; list-style: none; padding: 1.05rem; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 1.1rem; }
+.about-steps li { position: relative; display: flex; gap: 0.9rem; align-items: flex-start; }
+.about-steps li:not(:last-child)::after {
+  content: ''; position: absolute; left: calc(1.3rem - 1px); top: 2.8rem; bottom: -1rem; width: 2px; border-radius: 2px;
+  background: color-mix(in srgb, var(--accent) 30%, var(--line));
+}
+:is(.about-cards, .about-steps, .about-list, .about-verdicts) h3 { font-size: var(--t-md); line-height: 1.3; }
+:is(.about-cards, .about-steps, .about-list, .about-verdicts) p { color: var(--muted); font-size: var(--t-sm); line-height: 1.55; margin-top: 0.2rem; }
+
+/* The three verdicts, each in its own colour. */
+.about-verdicts { display: flex; flex-direction: column; gap: 0.6rem; list-style: none; padding: 0; }
+.about-verdicts li { display: flex; gap: 0.85rem; align-items: flex-start; padding: 0.95rem 1.05rem; border-radius: 18px; border: 1px solid; }
+.about-verdicts li[data-call='best'] { background: var(--best-bg); border-color: var(--best-line); }
+.about-verdicts li[data-call='okay'] { background: var(--okay-bg); border-color: var(--okay-line); }
+.about-verdicts li[data-call='risky'] { background: var(--risky-bg); border-color: var(--risky-line); }
+.about-verdicts li[data-call='best'] :is(h3, p) { color: var(--best-ink); }
+.about-verdicts li[data-call='okay'] :is(h3, p) { color: var(--okay-ink); }
+.about-verdicts li[data-call='risky'] :is(h3, p) { color: var(--risky-ink); }
+.about-verdicts .verdict-mark { width: 2.2rem; height: 2.2rem; background: var(--surface); font-size: var(--t-base); }
+.about-quote {
+  margin-top: 0.2rem; padding: 0.2rem 0 0.2rem 1rem; border-left: 3px solid var(--accent);
+  font-weight: 700; font-size: var(--t-md); line-height: 1.4;
+}
+
+/* Points: the Profile tab's tiles, and a note in the gold of points. */
+.about-points .stat b { font-size: var(--t-lg); }
+.about-note { display: flex; flex-direction: column; gap: 0.6rem; padding: 0.95rem 1.05rem; border-radius: 18px; background: var(--gold-soft); border-left: 3px solid var(--gold); color: var(--ink); font-size: var(--t-sm); line-height: 1.55; }
+
+/* Supporting Good Call: a quiet card, not a banner. */
+.about-support {
+  display: flex; flex-direction: column; align-items: center; gap: 0.8rem; padding: 1.4rem 1.2rem; text-align: center;
+  border-radius: 24px; border: 1px solid color-mix(in srgb, var(--gold) 35%, var(--line));
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--gold-soft) 70%, var(--surface)), var(--surface));
+}
+.about-support p:not(.fine) { color: var(--muted); text-align: left; }
+.about-support .btn[aria-disabled='true'] { opacity: 0.6; cursor: default; filter: none; }
+.about-small { display: flex; flex-direction: column; gap: 0.6rem; color: var(--muted); font-size: var(--t-xs); line-height: 1.6; }
+.about-small a { color: inherit; text-underline-offset: 3px; }
 
 /* ==========================================================================
    OPENING SCREEN (src/components/Splash.astro, src/scripts/splash.ts)
