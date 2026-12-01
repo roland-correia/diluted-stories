@@ -1,20 +1,71 @@
 ---
-// About: the brand page, opened by the floating Good Call mark at the end of the
-// tab bar. It reads like the opening pages of a book: no cards, a large initial
-// letter, and chapters marked by a short rule. The disclaimer and
-// the privacy notice each have a page of their own.
+// About: the brand page, opened by the floating Good Call mark at the end of the tab bar.
+// Built from the same pieces as the rest of the app (cards, icon chips, the verdict colours
+// and the stat tiles of the Profile tab), so it feels like part of it: a welcome with the
+// cast's first character, what Good Call stands for, how it works, how answers are judged,
+// points, and supporting Good Call. The disclaimer and the privacy notice have pages of
+// their own.
 import Base from '../layouts/Base.astro';
 import { calls } from '../lib/site';
-import { POINTS } from '../lib/game';
+import { DEFAULT_CAST, POINTS } from '../lib/game';
+import { posesOf, type CastId } from '../lib/cast';
 import { href } from '../lib/paths';
+import { poseUrl } from '../scripts/cast-art';
+
+// Line icons, drawn like the Profile tab's (24 x 24, round strokes).
+const icon = {
+  heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  speech: '<path d="M5 5.5C5 4.7 5.7 4 6.5 4h11c.8 0 1.5.7 1.5 1.5v8c0 .8-.7 1.5-1.5 1.5H10l-5 4z"/><path d="M9 9.5h6"/>',
+  calm: '<path d="M4 10c2.7-3 5.3-3 8 0s5.3 3 8 0"/><path d="M4 15c2.7-3 5.3-3 8 0s5.3 3 8 0"/>',
+  lock: '<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+  care: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M6.4 6.4l3.3 3.3M17.6 6.4l-3.3 3.3M6.4 17.6l3.3-3.3M17.6 17.6l-3.3-3.3"/>',
+  shield: '<path d="M12 3.5l7 2.8v5.2c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6.3z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+  briefcase: '<rect x="4" y="7.5" width="16" height="11.5" rx="2"/><path d="M9 7.5V6c0-.8.7-1.5 1.5-1.5h3c.8 0 1.5.7 1.5 1.5v1.5M4 12.5h16"/>',
+  book: '<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/>',
+  screen: '<rect x="6.5" y="3" width="11" height="18" rx="2.5"/><path d="M10.5 17.5h3"/>',
+  tick: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.4 2.4 4.6-5"/>',
+  habit: '<rect x="4.5" y="5.5" width="15" height="14" rx="2"/><path d="M4.5 10h15M9 3.5v4M15 3.5v4M9.5 14.8l1.8 1.8 3.4-3.4"/>',
+  listen: '<path d="M4.5 10v4h3.5l4.5 3.8V6.2L8 10z"/><path d="M16 9.2a4 4 0 0 1 0 5.6M18.6 6.6a7.6 7.6 0 0 1 0 10.8"/>',
+  person: '<circle cx="12" cy="8" r="3.6"/><path d="M5.2 20c.9-3.7 3.6-5.6 6.8-5.6s5.9 1.9 6.8 5.6"/>',
+  coin: '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.2c0-1.2 1.1-2 2.5-2s2.5.8 2.5 1.9c0 2.6-5 1.5-5 4 0 1.1 1.1 1.9 2.5 1.9s2.5-.8 2.5-2"/>',
+};
 
 const values = [
-  { term: 'Respect', text: "Every scenario starts from everyone's right to be treated with dignity." },
-  { term: 'Honesty', text: 'Real situations, plainly told, without shaming anyone for not knowing yet.' },
-  { term: 'Calm', text: 'No timers, no leaderboards and no pressure. Learning sticks when you feel safe.' },
-  { term: 'Privacy', text: 'No tracking, and nothing shared about you unless you join through your school, college or NGO.' },
-  { term: 'Care', text: 'Support is always one tap away, and every course points to charities doing the real work.' },
+  { icon: icon.heart, term: 'Respect', text: "Every scenario starts from everyone's right to be treated with dignity." },
+  { icon: icon.speech, term: 'Honesty', text: 'Real situations, plainly told, without shaming anyone for not knowing yet.' },
+  { icon: icon.calm, term: 'Calm', text: 'No timers, no leaderboards and no pressure. Learning sticks when you feel safe.' },
+  { icon: icon.lock, term: 'Privacy', text: 'No tracking, and nothing shared about you unless you join through your school, college or NGO.' },
+  { icon: icon.care, term: 'Care', text: 'Support is always one tap away, and every course points to charities doing the real work.' },
 ];
+
+const steps = [
+  { icon: icon.book, title: 'Every course is a book', text: 'Short modules: an intro, a few cards to tap through, the key words, then the questions, and what you learned.' },
+  { icon: icon.screen, title: 'One screen at a time', text: 'A break is offered after every five questions. Five a day is plenty.' },
+  { icon: icon.tick, title: 'Answer first, then the reason', text: 'No timer. Your first answer is the one that counts, and every answer comes with its reason.' },
+  { icon: icon.habit, title: 'One habit to try', text: 'Each module ends with a habit. Plan when, add a reminder if you like, and we ask how it went next time.' },
+  { icon: icon.listen, title: 'Listen as well as read', text: "Tap Listen and a friendly voice reads every step to you, or choose your device's own voice under Aa." },
+  { icon: icon.person, title: 'Your character', text: 'Your character plays the main part in every scene. Tap them for a move. Finishing a course brings a new character to choose.' },
+  { icon: icon.shield, title: 'No account needed', text: 'Your progress is saved on this device, and nowhere else.' },
+];
+
+const verdictText = {
+  best: 'The choice that respects everyone involved and solves the problem.',
+  okay: 'It avoids the worst outcome but leaves something undone.',
+  risky: 'It is likely to hurt someone, or you.',
+} as const;
+
+const points = [
+  { value: POINTS.best, label: 'for a good call' },
+  { value: POINTS.okay, label: 'for one that could be better' },
+  { value: POINTS.risky, label: 'for trying' },
+  { value: POINTS.followThrough, label: 'each time you try a habit you planned' },
+  { value: POINTS.courseComplete, label: 'for finishing a course', wide: true },
+];
+
+// The welcome: the first of the cast, waving hello (or standing, if that pose is not painted).
+const host = DEFAULT_CAST as CastId;
+const hostPose = posesOf(host).includes('wave') ? 'wave' : 'idle';
+const svg = (paths: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
 ---
 
 <Base
@@ -23,84 +74,127 @@ const values = [
   path="/about/"
   tab="about"
 >
-  <!-- The logo is already in the bar above, so the page opens like the first page of a
-       book. The heading is kept for screen readers. -->
-  <h1 class="visually-hidden">About Good Call</h1>
-
-  <div class="longform">
-    <div class="prose">
-      <p class="drop-cap">
-        Good Call is practice for judgement. Each scenario is a moment where the right thing to do is not obvious, or
-        is obvious and still hard. You choose, and then you see the reasoning.
-      </p>
-      <p>
-        It starts with consent, because that is where a bad call does the most harm, and because it is for everyone.
-        Anyone can misjudge a situation. Anyone can have their own boundary ignored.
-      </p>
-      <p>
-        The work scenarios are for people preparing for job applications and training, especially anyone who does not
-        get the extra time or support to prepare. That includes many neurodivergent applicants. Timed tests reward
-        people who already know the unwritten rules. Good Call writes the rules down.
-      </p>
+  <section class="about-hero" aria-labelledby="about-title">
+    <div class="about-hero-art" aria-hidden="true">
+      {
+        posesOf(host).length > 0 && (
+          <svg viewBox="12 2 96 118" preserveAspectRatio="xMidYMin slice">
+            <image href={poseUrl(host, hostPose)} x="-30" y="0" width="180" height="222" />
+          </svg>
+        )
+      }
     </div>
-
-    <section class="page-section" aria-labelledby="values-title">
-      <h2 id="values-title">What we stand for</h2>
-      <dl class="values">
-        {
-          values.map((value) => (
-            <div>
-              <dt>{value.term}</dt>
-              <dd>{value.text}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </section>
-
-    <section class="page-section" id="how" aria-labelledby="how-title">
-      <h2 id="how-title">How it works</h2>
-      <ul class="ticks">
-        <li>Every course is a book, in short modules: an intro, a few cards to tap through, its key words, then the questions, and what you learned from them.</li>
-        <li>One screen at a time, with a break offered after every five questions. Five a day is plenty.</li>
-        <li>No timer. Your first answer is the one that counts, and every answer comes with its reason.</li>
-        <li>Each module ends with one habit to try. Plan when, add a reminder if you like, and we ask how it went next time.</li>
-        <li>Tap Listen and a friendly voice reads every step to you, or choose your device's own voice under Aa.</li>
-        <li>Your character plays the main part in every scene. Tap them for a move. Finishing a course brings a new character to choose, as the cast grows.</li>
-        <li>No account needed. Your progress is saved on this device.</li>
-      </ul>
-    </section>
-
-    <section class="page-section" aria-labelledby="judged-title">
-      <h2 id="judged-title">How answers are judged</h2>
-      <p>Real situations are rarely just right or wrong, so there are three verdicts.</p>
-      <ul class="verdicts">
-        {
-          (['best', 'okay', 'risky'] as const).map((call) => (
-            <li>
-              <span class="verdict-mark" data-call={call} aria-hidden="true">{calls[call].mark}</span>
-              <span>
-                <b>{calls[call].label}.</b>{' '}
-                {call === 'best'
-                  ? 'The choice that respects everyone involved and solves the problem.'
-                  : call === 'okay'
-                    ? 'It avoids the worst outcome but leaves something undone.'
-                    : 'It is likely to hurt someone, or you.'}
-              </span>
-            </li>
-          ))
-        }
-      </ul>
-      <p>Every answer has its reason. The reason is the point, not the score.</p>
-    </section>
-
-    <section class="page-section" id="points" aria-labelledby="points-title">
-      <h2 id="points-title">About points</h2>
+    <div class="about-hero-text">
+      <p class="kicker">About Good Call</p>
+      <h1 id="about-title">Practice for the moments that matter</h1>
       <p>
-        You collect points as you learn: {POINTS.best} for a good call, {POINTS.okay} for one that could be better,{' '}
-        {POINTS.risky} for trying, {POINTS.courseComplete} for finishing a course, and {POINTS.followThrough} each time you
-        try a habit you planned.
+        Each scenario is a moment where the right thing to do is not obvious, or is obvious and still hard. You
+        choose, and then you see the reasoning.
       </p>
+      <div class="about-actions">
+        <a class="btn" href={href('/explore/')}>Find a course</a>
+        <a class="btn ghost" href="#how">How it works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="group" aria-labelledby="why-title">
+    <h2 id="why-title">Who it is for</h2>
+    <ul class="about-cards">
+      <li class="about-card">
+        <span class="about-icon" set:html={svg(icon.heart)} />
+        <div>
+          <h3>It starts with consent</h3>
+          <p>
+            That is where a bad call does the most harm, and it is for everyone. Anyone can misjudge a situation. Anyone
+            can have their own boundary ignored.
+          </p>
+        </div>
+      </li>
+      <li class="about-card">
+        <span class="about-icon" set:html={svg(icon.briefcase)} />
+        <div>
+          <h3>And it gets you ready for work</h3>
+          <p>
+            For anyone preparing for job applications and training without extra time or support, including many
+            neurodivergent applicants. Timed tests reward people who already know the unwritten rules. Good Call
+            writes the rules down.
+          </p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="group" aria-labelledby="values-title">
+    <h2 id="values-title">What we stand for</h2>
+    <ul class="about-list">
+      {
+        values.map((value) => (
+          <li>
+            <span class="about-icon" set:html={svg(value.icon)} />
+            <div>
+              <h3>{value.term}</h3>
+              <p>{value.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="group" id="how" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <ul class="about-steps">
+      {
+        steps.map((step) => (
+          <li>
+            <span class="about-icon" set:html={svg(step.icon)} />
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="group" aria-labelledby="judged-title">
+    <h2 id="judged-title">How answers are judged</h2>
+    <p class="about-lead">Real situations are rarely just right or wrong, so there are three verdicts.</p>
+    <ul class="about-verdicts">
+      {
+        (['best', 'okay', 'risky'] as const).map((call) => (
+          <li data-call={call}>
+            <span class="verdict-mark" data-call={call} aria-hidden="true">
+              {calls[call].mark}
+            </span>
+            <div>
+              <h3>{calls[call].label}</h3>
+              <p>{verdictText[call]}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="about-quote">Every answer has its reason. The reason is the point, not the score.</p>
+  </section>
+
+  <section class="group" id="points" aria-labelledby="points-title">
+    <h2 id="points-title">About points</h2>
+    <p class="about-lead">You collect points as you learn.</p>
+    <ul class="stats about-points">
+      {
+        points.map((item) => (
+          <li class:list={['stat', 'points', { wide: item.wide }]}>
+            <Fragment set:html={svg(icon.coin).replace('<svg ', '<svg class="stat-icon" ')} />
+            <b>{item.value} points</b>
+            <small>{item.label}</small>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="about-note">
       <p>
         We are working on turning the points you collect into real donations to charities connected to each course.
         That is not released yet, so for now points simply add up. Points cannot be bought or sold.
@@ -109,29 +203,30 @@ const values = [
         Each course links to charities working on what it teaches. They are not partners of Good Call and do not
         endorse it.
       </p>
-    </section>
+    </div>
+  </section>
 
-    <section class="page-section donate" id="donate" aria-labelledby="donate-title">
-      <h2 id="donate-title">Support Good Call</h2>
-      <p>
-        Good Call is free, with no account and no tracking, so that anyone can practise the moments that matter. If you
-        would like to help us write more courses and reach more schools, colleges and NGOs, you will soon be able to
-        donate to Good Call directly.
-      </p>
-      <button type="button" class="btn gold block" aria-disabled="true" aria-describedby="donate-note">Donate to Good Call</button>
-      <p class="fine" id="donate-note">Donations are opening soon.</p>
-    </section>
-
-    <p class="fine">
-      Illustrations and book covers are drawn for Good Call. The characters were made for Good Call with an image tool,
-      from our own brief, and are original.
-      The read-aloud voice was recorded with{' '}
-      <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, an open voice model (Apache 2.0).
+  <section class="about-support" id="donate" aria-labelledby="donate-title">
+    <span class="about-icon gold" set:html={svg(icon.heart)} />
+    <h2 id="donate-title">Support Good Call</h2>
+    <p>
+      Good Call is free, with no account and no tracking, so that anyone can practise the moments that matter. If you
+      would like to help us write more courses and reach more schools, colleges and NGOs, you will soon be able to
+      donate to Good Call directly.
     </p>
+    <button type="button" class="btn gold block" aria-disabled="true" aria-describedby="donate-note">Donate to Good Call</button>
+    <p class="fine" id="donate-note">Donations are opening soon.</p>
+  </section>
 
-    <p class="fine">
+  <footer class="about-small">
+    <p>
       Please read the <a href={href('/disclaimer/')}>disclaimer</a> and the{' '}
       <a href={href('/privacy/')}>privacy notice</a> before you use Good Call.
     </p>
-  </div>
+    <p>
+      Illustrations and book covers are drawn for Good Call. The characters were made for Good Call with an image tool,
+      from our own brief, and are original. The read-aloud voice was recorded with{' '}
+      <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, an open voice model (Apache 2.0).
+    </p>
+  </footer>
 </Base>
