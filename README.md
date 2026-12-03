@@ -79,13 +79,15 @@ Actions-based deploys ignore). `dilutedstories.com` needs these DNS records at t
 
 ## Products and projects under development
 
-Good Call, 5 Minute Mandarin and the ALG Contractors website redesign live in `apps/`. Each is its own
-Astro project, with its own `README.md`, `package.json` and commands (run them from that app's folder).
+Good Call, 5 Minute Mandarin, the ALG Contractors website redesign and the Café O’Porto website
+concept live in `apps/`. Each is its own Astro project, with its own `README.md`, `package.json` and
+commands (run them from that app's folder).
 The deploy builds each one into `dist/projects/<app name>/`, so they are served at:
 
 - `dilutedstories.com/projects/good-call/`
 - `dilutedstories.com/projects/5-minute-mandarin/`
 - `dilutedstories.com/projects/alg-contractors/`
+- `dilutedstories.com/projects/cafe-oporto/`
 
 The home page cards for them come from `src/data/products.ts`. While a project is in development its
 card is plain text (not a link); add `live: true` to its entry there to make the card link to it.

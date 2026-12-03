@@ -1,0 +1,32 @@
+---
+// The drawings are cut from the café's own menu poster.
+import { Image } from 'astro:assets';
+import pair from '../assets/art/pair.jpg';
+import breakfast from '../assets/art/breakfast.jpg';
+import toastie from '../assets/art/toastie.jpg';
+import { deals } from '../data/menu';
+
+const drawings = { pair, breakfast, lunch: toastie };
+---
+
+<div class="deals">
+  {
+    deals.map((deal) => (
+      <article class="deal" data-from={deal.from} data-to={deal.to}>
+        <Image class="drawing" src={drawings[deal.id]} alt="" widths={[260, 480]} sizes="16rem" />
+        <p class="when">{deal.when}</p>
+        <h3>{deal.name}</h3>
+        <p class="now">Being served now</p>
+        <ul>
+          {deal.items.map((item) => (
+            <li>
+              <span>{item.name}</span>
+              <b>{item.price}</b>
+            </li>
+          ))}
+        </ul>
+        <p class="small">{deal.note}</p>
+      </article>
+    ))
+  }
+</div>

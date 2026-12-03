@@ -1,0 +1,20 @@
+---
+import { week, clock } from '../data/site';
+// Monday first, as people read it. data-day keeps the number scripts need (0 = Sunday).
+const order = [1, 2, 3, 4, 5, 6, 0];
+---
+
+<table class="hours">
+  <tbody>
+    {
+      order.map((n) => (
+        <tr data-day={n}>
+          <th scope="row">{week[n].day}</th>
+          <td>
+            {clock(week[n].open)} to {clock(week[n].close)}
+          </td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

@@ -1,0 +1,13 @@
+---
+// Shown on every page while the site is a concept, so no visitor can mistake it
+// for the café's official website. Turned off with `concept: false` in src/data/site.ts.
+import { site } from '../data/site';
+---
+
+{
+  site.concept && (
+    <p class="concept">
+      Website concept by Diluted Stories. Official website: <a href={site.officialUrl}>{site.officialLabel}</a>
+    </p>
+  )
+}

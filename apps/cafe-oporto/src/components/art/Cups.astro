@@ -1,0 +1,64 @@
+---
+// A short guide to the coffees, drawn as cut-through cups. Proportions are the usual
+// ones, given as a guide. CONFIRM they match how the café makes each drink.
+type Fill = 'coffee' | 'milk' | 'foam' | 'water' | 'choc';
+const colours: Record<Fill, string> = { coffee: '#5a3017', milk: '#e6c9a0', foam: '#fbf1dd', water: '#9a6a45', choc: '#38190c' };
+const names: Record<Fill, string> = { coffee: 'Espresso', milk: 'Steamed milk', foam: 'Milk foam', water: 'Hot water', choc: 'Chocolate' };
+
+const shapes = {
+  small: { body: 'M28 58H72L68 98Q66 106 58 106H42Q34 106 32 98Z', handle: 'M71 68q15-2 13 11q-2 11-16 11', top: 58 },
+  cup: { body: 'M17 44H79L73 94Q71 106 58 106H38Q25 106 23 94Z', handle: 'M78 55q18-2 15 14q-3 15-20 14', top: 44 },
+  glass: { body: 'M28 16H72L64 106H36Z', handle: '', top: 16 },
+};
+
+const drinks: { name: string; shape: keyof typeof shapes; fills: [Fill, number][]; text: string }[] = [
+  { name: 'Ristretto', shape: 'small', fills: [['coffee', 0.42]], text: 'A short, strong shot.' },
+  { name: 'Macchiato', shape: 'small', fills: [['coffee', 0.62], ['foam', 0.2]], text: 'Espresso marked with a little foam.' },
+  { name: 'Flat white', shape: 'cup', fills: [['coffee', 0.32], ['milk', 0.52], ['foam', 0.08]], text: 'Strong, with silky milk.' },
+  { name: 'Galão', shape: 'glass', fills: [['coffee', 0.24], ['milk', 0.58], ['foam', 0.12]], text: 'Portugal’s tall, milky coffee.' },
+  { name: 'Nous nous', shape: 'glass', fills: [['coffee', 0.42], ['milk', 0.42], ['foam', 0.06]], text: 'Moroccan “half and half”: coffee and milk.' },
+  { name: 'Mocha', shape: 'cup', fills: [['choc', 0.2], ['coffee', 0.24], ['milk', 0.34], ['foam', 0.14]], text: 'Coffee and chocolate with milk.' },
+  { name: 'Americano', shape: 'cup', fills: [['coffee', 0.26], ['water', 0.62]], text: 'Espresso lengthened with water.' },
+];
+
+const rects = (d: (typeof drinks)[number]) => {
+  const top = shapes[d.shape].top;
+  const height = 106 - top;
+  let y = 106;
+  return d.fills.map(([fill, share]) => {
+    const h = share * height;
+    y -= h;
+    return { fill, y, h: h + 0.5 };
+  });
+};
+---
+
+<div class="cups">
+  <ul class="legend">
+    {(Object.keys(names) as Fill[]).map((f) => <li><i style={`background:${colours[f]}`} />{names[f]}</li>)}
+  </ul>
+  <ul class="cup-list">
+    {
+      drinks.map((d, i) => (
+        <li>
+          <svg viewBox="0 0 100 118" aria-hidden="true">
+            <clipPath id={`cup-${i}`}><path d={shapes[d.shape].body} /></clipPath>
+            <path d={shapes[d.shape].body} fill="#fffdf8" />
+            <g clip-path={`url(#cup-${i})`}>
+              {rects(d).map((r) => <rect x="0" y={r.y} width="100" height={r.h} fill={colours[r.fill]} />)}
+            </g>
+            <g fill="none" stroke="#14234b" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round">
+              <path d={shapes[d.shape].body} />
+              {shapes[d.shape].handle && <path d={shapes[d.shape].handle} />}
+              <path d={d.shape === 'glass' ? 'M26 112H74' : 'M12 108Q50 122 88 108'} />
+            </g>
+          </svg>
+          <h3>{d.name}</h3>
+          <p>{d.text}</p>
+          <p class="sr">Made of: {d.fills.map(([f]) => names[f].toLowerCase()).join(', ')}.</p>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="small">Drawn as a general guide. Ask at the counter if you like yours a particular way.</p>
+</div>

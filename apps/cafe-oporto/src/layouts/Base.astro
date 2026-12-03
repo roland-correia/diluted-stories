@@ -1,0 +1,94 @@
+---
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/fraunces';
+import '@fontsource/caveat/latin-600.css';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import ConceptBar from '../components/ConceptBar.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ActionBar from '../components/ActionBar.astro';
+import share from '../assets/photos/natas-tray.jpg';
+import { site, week } from '../data/site';
+import { href, absolute } from '../lib/paths';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** The page's own path, e.g. '/menu/', used for the canonical URL and the current menu item. */
+  path: string;
+}
+
+const { title, description = site.description, path } = Astro.props;
+const pageTitle = path === '/' ? `${site.name} | Family-run café on Golborne Road, Notting Hill` : `${title} | ${site.name}`;
+const canonical = absolute(path);
+const shareImage = await getImage({ src: share, width: 1200, height: 630, format: 'jpg', fit: 'cover' });
+
+const time = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+
+// Search engines read this. Only added once the site is the real one.
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'CafeOrCoffeeShop',
+  name: site.name,
+  description: site.description,
+  url: absolute('/'),
+  image: new URL(shareImage.src, Astro.site).toString(),
+  telephone: site.phone.tel.replace('tel:', ''),
+  email: site.email,
+  servesCuisine: ['Portuguese', 'Coffee', 'Breakfast'],
+  hasMenu: absolute('/menu/'),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.line,
+    addressLocality: site.address.city,
+    postalCode: site.address.postcode,
+    addressCountry: 'GB',
+  },
+  openingHoursSpecification: week.map((d) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: d.day,
+    opens: time(d.open),
+    closes: time(d.close),
+  })),
+  sameAs: [site.links.instagram, site.links.facebook],
+};
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {site.concept && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#14234b" />
+    <link rel="icon" type="image/png" sizes="48x48" href={href('/brand/favicon-48.png')} />
+    <link rel="apple-touch-icon" href={href('/brand/apple-touch-icon.png')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.concept ? `${site.name} (website concept)` : site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(shareImage.src, Astro.site).toString()} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {!site.concept && <script type="application/ld+json" set:html={JSON.stringify(business)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <ConceptBar />
+    <Header path={path} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <ActionBar />
+    <script>
+      import '../scripts/live';
+    </script>
+  </body>
+</html>

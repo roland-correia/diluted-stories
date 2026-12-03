@@ -1,0 +1,157 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Deals from '../components/Deals.astro';
+import Visit from '../components/Visit.astro';
+import Icon from '../components/Icon.astro';
+import Nata from '../components/art/Nata.astro';
+import counter from '../assets/photos/counter.jpg';
+import natas from '../assets/photos/natas-tray.jpg';
+import seating from '../assets/photos/seating.jpg';
+import sign from '../assets/photos/no-wifi-sign.jpg';
+import cakes from '../assets/photos/cakes-counter.jpg';
+import tarts from '../assets/photos/tart-tray.jpg';
+import coffee from '../assets/photos/coffee-nata.jpg';
+import doughnut from '../assets/photos/doughnut.jpg';
+import mural from '../assets/photos/tile-mural.jpg';
+import { site } from '../data/site';
+import { href } from '../lib/paths';
+
+const gallery = [
+  { src: cakes, alt: 'Doughnuts, cakes and pastries in the glass counter above baskets of fruit' },
+  { src: coffee, alt: 'A custard tart on a blue-rimmed plate beside a milky coffee on a wooden table' },
+  { src: tarts, alt: 'Fruit tarts, nut tarts and chocolate éclairs on white trays' },
+  { src: mural, alt: 'A cup of coffee held up in front of the painted tile panel of a Porto boat' },
+  { src: doughnut, alt: 'A chocolate-topped doughnut on a white plate' },
+];
+
+const plates = [
+  { name: 'Galão', from: 'Portugal', price: 'from £3.30', text: 'Milky coffee, the way it’s drunk back home.' },
+  { name: 'The Portuguese toastie', from: 'Portugal', price: '£7.80', text: 'Tuna mayo, red onion and melted cheddar, good in a Portuguese roll.' },
+  { name: 'Msemen', from: 'Morocco', price: 'from £3.40', text: 'Layered Moroccan pancake, served warm with butter, honey or Nutella.' },
+  { name: 'Nous nous', from: 'Morocco', price: 'from £3.00', text: 'Half coffee, half milk, in the Moroccan way.' },
+  { name: 'Feta and spinach börek', from: 'Turkey', price: '£3.20', text: 'Flaky filo pastry, an easy one to take away.' },
+  { name: 'English breakfast', from: 'London', price: '£9.20', text: 'Eggs, sausage, bacon, hash brown, beans, tomato and toast.' },
+];
+---
+
+<Base title="Home" path="/">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Family-run café · Golborne Road, Notting Hill</p>
+        <h1>Coffee, custard tarts and a seat on Golborne Road.</h1>
+        <p class="lead">
+          A small café inspired by the flavours of Portugal. Come in for your morning coffee, grab something to take away,
+          or sit down and stay a while.
+        </p>
+        <p class="status" data-status hidden></p>
+        <div class="buttons">
+          <a class="btn navy" href={href('/menu/')}><Icon name="cup" /> See the menu</a>
+          <a class="btn line" href={site.links.directions}><Icon name="pin" /> Get directions</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <Image src={counter} alt="Inside the café: a long glass counter of pastries and fruit, with the menu on the wall behind" widths={[480, 760, 1100]} sizes="(min-width: 62rem) 34rem, 100vw" loading="eager" fetchpriority="high" />
+        <figcaption class="chalk">Pop in, the counter’s full ↑</figcaption>
+      </figure>
+    </div>
+  </section>
+  <div class="tiles" aria-hidden="true"></div>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="kicker">Good value, every day</p>
+      <h2>Today at the counter</h2>
+      <Deals />
+      <p class="more"><a href={href('/menu/')}>See the full menu <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <section class="band paper">
+    <div class="wrap split">
+      <figure class="framed">
+        <Image src={natas} alt="Rows of pastéis de nata with browned tops on wooden boards in the counter" widths={[480, 760, 1100]} sizes="(min-width: 54rem) 34rem, 100vw" />
+      </figure>
+      <div>
+        <p class="kicker">Our favourite</p>
+        <h2>Pastel de nata</h2>
+        <p>The little Portuguese custard tart that people come back for. Until 4pm, any coffee with a selected pastry is <b>£5.20</b>.</p>
+        <Nata />
+        <ol class="key">
+          <li><b>Scorched top.</b> A very hot oven catches the custard in dark spots.</li>
+          <li><b>Custard.</b> Rich with egg yolk, set but still soft.</li>
+          <li><b>Pastry.</b> Many thin layers, crisp at the edge.</li>
+          <li><b>To finish.</b> Plenty of people add a shake of cinnamon.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="kicker">From the kitchen</p>
+      <h2>Portugal at heart, with neighbours at the table</h2>
+      <p class="intro">Golborne Road has long mixed Portuguese and Moroccan London, and so does our menu.</p>
+      <ul class="plates">
+        {
+          plates.map((p) => (
+            <li>
+              <p class="from">{p.from}</p>
+              <h3>{p.name}</h3>
+              <p>{p.text}</p>
+              <p class="price">{p.price}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="room">
+    <figure>
+      <Image src={seating} alt="The seating area, with white wall tiles and a large painted tile panel of a boat on a river under an iron bridge" widths={[640, 1000, 1200]} sizes="100vw" />
+      <figcaption class="wrap">
+        <h2>Pull up a chair under the boat</h2>
+        <p>The tile panel at the back shows a <i>rabelo</i>, the flat-bottomed boat that carried port wine down the River Douro to Porto. One sails across our logo too.</p>
+        <a class="btn gold" href={href('/our-cafe/')}>About the café</a>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="band paper">
+    <div class="wrap">
+      <p class="kicker">From the counter</p>
+      <h2>Come hungry</h2>
+      <ul class="gallery">
+        {gallery.map((g) => <li><Image src={g.src} alt={g.alt} widths={[360, 560, 800]} sizes="(min-width: 54rem) 24rem, 50vw" /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split reverse">
+      <figure class="framed tall">
+        <Image src={sign} alt="A chalkboard on a pavement table reading: We don’t have WiFi. Talk to each other. Pretend it’s 1995. Beside it, custard tarts and two coffees" widths={[420, 640, 900]} sizes="(min-width: 54rem) 26rem, 100vw" />
+      </figure>
+      <div>
+        <p class="kicker">At our tables</p>
+        <p class="chalk big">“We don’t have WiFi. Talk to each other. Pretend it’s 1995.”</p>
+        <p>We like a place where people look up. Bring a friend, or a newspaper.</p>
+        <ul class="proof">
+          <li>
+            <blockquote><p>“we prefer Oporto’s crisp layers of pastry”</p></blockquote>
+            <p class="small"><a href={site.links.timeout}>Time Out London</a>, 2013</p>
+          </li>
+          <li>
+            <p class="score">{site.hygiene.rating}<span>/5</span></p>
+            <p class="small"><a href={site.links.hygiene}>Food hygiene rating</a>, inspected {site.hygiene.inspected}</p>
+          </li>
+        </ul>
+        <p>Been in lately? <a href={site.links.review}>Leave us a Google review</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <Visit />
+</Base>

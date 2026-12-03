@@ -29,4 +29,10 @@ export const products: Product[] = [
     blurb: 'A website redesign concept for a family-run London design, build and roofing firm.',
     path: '/projects/alg-contractors/',
   },
+  {
+    id: 'cafe-oporto',
+    name: 'Café O’Porto',
+    blurb: 'A website concept for a small family-run Portuguese café on Golborne Road, Notting Hill.',
+    path: '/projects/cafe-oporto/',
+  },
 ];

@@ -1,0 +1,89 @@
+# Café O’Porto: website concept
+
+A concept website for Café O’Porto, 62A Golborne Road, London W10 5PS, made by Diluted Stories.
+It is served at <https://dilutedstories.com/projects/cafe-oporto/> and marked as a concept on every
+page. The café's current official site is <https://www.xn--cafoporto-d4a.com/home> (caféoporto.com).
+
+## Commands
+
+Run these from this folder:
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+```bash
+npm run check && npm run build
+```
+
+## Where to change things
+
+| To change | Edit |
+| --- | --- |
+| Address, phone, email, social links, opening hours | `src/data/site.ts` |
+| Anything on the menu, including prices and deals | `src/data/menu.ts` |
+| Page wording | `src/pages/` |
+| Colours, type and layout | `src/styles/global.css` |
+| Photos | `src/assets/photos/` |
+| Drawings made for this site (custard tart, coffee cups, jacket potato, street map) | `src/components/art/` |
+| Drawings from their menu poster | `src/assets/art/` |
+
+## What's on the site
+
+- **Home:** the counter, today's deals (the one being served is highlighted), the pastel de nata,
+  dishes from the menu, the seating area and tile panel, photos, the pavement sign, and how to visit.
+- **Menu:** the full menu as real text, searchable and readable on a phone, in place of one picture.
+  Includes a coffee guide, a jacket potato builder and a print button.
+- **Our café:** their story, the boat on the wall and a few words from the menu.
+- **Visit:** hours, a sketch map, directions, phone, email, socials and common questions.
+
+The "open now" line and highlighted deal use London time and the hours in `site.ts`. They do not
+know about bank holidays.
+
+## Where the facts and pictures came from
+
+- Words, hours, contact details and menu: caféoporto.com, December 2026.
+- Logo and nine photos: downloaded from caféoporto.com. Two further photos (the counter and the
+  seating area) and the menu poster were supplied directly for this project.
+- The drawings on the deals and menu (breakfast, toastie, cups, teapot, fruit) are cut from that
+  poster, in `src/assets/art/`.
+- Food hygiene rating of 5, inspected 17 March 2025: the Food Standards Agency's ratings service.
+- "we prefer Oporto's crisp layers of pastry": Time Out London's listing, dated 2013.
+
+## Compared with other local cafés
+
+Looked at in December 2026: the websites of Santa Nata, Lowry & Baker, Golborne Deli and Flying Horse
+Coffee. Santa Nata leads with its story and ordering; Lowry & Baker with a short menu and hours;
+Golborne Deli and Flying Horse Coffee with online shops. This site keeps to what a small café needs:
+menu, hours, how to get there and what it is like inside. No online ordering or table booking.
+
+## Left out on purpose
+
+The current home page shows three five-star quotes ("Emma R.", "James L.", "Sophie T.") and a 4.7
+Google score. They are not repeated here: we could not trace them, and publishing reviews that are not
+real is unlawful in the UK. Add genuine ones, with permission, if the owners can show their source.
+
+## To confirm with the owners before launch
+
+1. They are happy for the logo, photos and poster drawings to be used, and the two staff in the
+   counter photo agree.
+2. Every price, the deal times, and whether the Turkish sandwich and jacket potato deals include a
+   medium coffee or a soft drink (the poster says both). The jacket potato deal at £7.50 is also the
+   price of a potato with one filling and four toppings.
+3. The allergen list. Their poster leaves out fish and soya although the menu has tuna, salmon and
+   soya milk; those two were added here. They should check all 14 allergens listed in UK law.
+4. The coffee drawings and descriptions match how they make each drink.
+5. The "no WiFi" sign still reflects the café.
+6. Opening hours, including bank holidays.
+
+## Going live on their own domain
+
+1. In `astro.config.mjs`, set `site` to their domain and remove `base`.
+2. In `src/data/site.ts`, set `concept: false` (removes the concept bar, allows search engines and
+   adds the business details search engines read).
+3. Redirect the old addresses: `/home` to `/`, `/about-cafe-oporto` to `/our-cafe/`,
+   `/contact-us` to `/visit/`. `/menu` stays as it is.

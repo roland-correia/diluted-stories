@@ -1,0 +1,77 @@
+---
+// A sketch of the streets around the café, drawn for this site. Not to scale.
+import { site } from '../../data/site';
+---
+
+<figure class="map">
+  <svg viewBox="0 0 560 500" role="img" aria-label={`Sketch map showing ${site.name} on Golborne Road, between Portobello Road and the railway bridge, with Trellick Tower beyond and Westbourne Park station to the east`}>
+    <rect width="560" height="500" fill="#f3ead8" />
+    <path d="M318 -10C396 40 452 62 570 168" fill="none" stroke="#a9cbe0" stroke-width="26" />
+    <text class="water" transform="translate(362 19) rotate(22)">Grand Union Canal</text>
+    <path d="M330 520Q420 400 580 330" fill="none" stroke="#e2b9a0" stroke-width="34" />
+    <text class="road" transform="translate(458 413) rotate(-35)">Westway</text>
+
+    <g stroke="#fffdf8" stroke-linecap="round" fill="none">
+      <path d="M66 70L130 520" stroke-width="18" />
+      <path d="M20 210L330 482" stroke-width="22" />
+      <path d="M240 288L366 412" stroke-width="14" />
+      <path d="M284 240L570 376" stroke-width="14" />
+      <path d="M404 112L322 56" stroke-width="13" />
+      <path d="M186 342L106 268" stroke-width="9" />
+      <path d="M236 292L166 226" stroke-width="9" />
+    </g>
+    <g fill="none">
+      <path d="M-10 62L570 330" stroke="#b9ad95" stroke-width="30" />
+      <path d="M-10 55L570 323M-10 69L570 337" stroke="#6f6652" stroke-width="2.500" />
+      <path d="M-10 55L570 323M-10 69L570 337" stroke="#6f6652" stroke-width="7" stroke-dasharray="1.500 11" />
+    </g>
+    <path d="M136 400L438 74" stroke="#14234b" stroke-width="34" stroke-linecap="round" />
+    <path d="M136 400L438 74" stroke="#fffdf8" stroke-width="27" stroke-linecap="round" />
+
+    <text class="main" transform="translate(338 182) rotate(-47)">GOLBORNE ROAD</text>
+    <text class="road" transform="translate(222 390) rotate(41)">Portobello Road</text>
+    <text class="road" transform="translate(98 350) rotate(82)">Ladbroke Grove</text>
+    <text class="road" transform="translate(268 320) rotate(45)">Wornington Rd</text>
+    <text class="road" transform="translate(408 304) rotate(25.500)">St Ervan’s Rd</text>
+    <text class="rail" transform="translate(30 70) rotate(25)">Railway</text>
+
+    <g transform="translate(500 138)">
+      <path d="M-13 44V-42H5V44Z" fill="#14234b" />
+      <path d="M9 44V-30H15V44ZM5 -18H9V-14H5ZM5 2H9V6H5ZM5 22H9V26H5ZM7 -52H17V-30H7Z" fill="#14234b" />
+      <path d="M-10 -34H2M-10 -24H2M-10 -14H2M-10 -4H2M-10 6H2M-10 16H2M-10 26H2M-10 36H2" stroke="#c9a06a" stroke-width="2" />
+      <text class="road tower" y="62">Trellick Tower</text>
+    </g>
+
+    <g transform="translate(446 456)">
+      <rect x="-104" y="-17" width="200" height="34" rx="17" fill="#14234b" />
+      <text class="station" y="5">Westbourne Park →</text>
+    </g>
+
+    <g class="pin" transform="translate(212 318)">
+      <path d="M0 0C-26-26-30-38-30-52a30 30 0 1 1 60 0C30-38 26-26 0 0Z" fill="#a8452a" stroke="#fffdf8" stroke-width="3" />
+      <path d="M-13-62h24v9a12 12 0 0 1-24 0Zm24 3h4a5 5 0 0 1 0 10h-5" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" />
+    </g>
+    <g transform="translate(112 168)">
+      <rect x="-92" y="-30" width="184" height="52" rx="10" fill="#fffdf8" stroke="#14234b" stroke-width="2" />
+      <text class="label" y="-8">{site.name}</text>
+      <text class="sub" y="12">{site.address.line}</text>
+      <path d="M62 22L86 72" stroke="#14234b" stroke-width="2" stroke-dasharray="4 4" />
+    </g>
+  </svg>
+  <figcaption>Sketch map, not to scale.</figcaption>
+</figure>
+
+<style>
+  .map { margin: 0; }
+  .map svg { display: block; width: 100%; height: auto; border-radius: 18px; border: 2px solid var(--navy); }
+  figcaption { margin-top: 0.5rem; font-size: 0.82rem; color: var(--muted); }
+  text { font-family: var(--body); fill: #4c4536; }
+  .road { font-size: 14px; font-weight: 600; paint-order: stroke; stroke: #fffdf8; stroke-width: 4px; stroke-linejoin: round; }
+  .tower { text-anchor: middle; stroke: #f3ead8; }
+  .rail { font-size: 13px; font-weight: 700; fill: #3f382a; paint-order: stroke; stroke: #f3ead8; stroke-width: 5px; stroke-linejoin: round; }
+  .water { font-size: 13px; font-weight: 600; fill: #2c5a7a; }
+  .main { font-size: 15px; font-weight: 800; letter-spacing: 0.09em; fill: #14234b; text-anchor: middle; dominant-baseline: middle; }
+  .station { font-size: 14px; font-weight: 700; fill: #fff; text-anchor: middle; }
+  .label { font-size: 17px; font-weight: 800; fill: #14234b; text-anchor: middle; }
+  .sub { font-size: 13px; fill: #4c4536; text-anchor: middle; }
+</style>
