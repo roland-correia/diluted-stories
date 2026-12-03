@@ -1,0 +1,25 @@
+---
+// Small line drawings in the brand colours.
+interface Props {
+  name: 'talk' | 'plan' | 'build' | 'finish' | 'size' | 'access' | 'condition' | 'materials' | 'approvals' | 'living';
+}
+const { name } = Astro.props;
+---
+
+<svg class="sketch" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="44" cy="44" r="17" fill="#f25743" stroke="none" opacity="0.2" />
+  {name === 'talk' && <path d="M8 10h38a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H26L14 48V38H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4zM17 24h.5M27 24h.5M37 24h.5" />}
+  {name === 'plan' && <path d="M8 10h48v40H8zM8 22h20v28M28 34h14M42 22v28M16 10v6M24 10v4M32 10v6M40 10v4M48 10v6" />}
+  {name === 'build' && <path d="M6 56h52M6 44h52M6 32h26M6 32v24M20 44v12M32 32v12M46 44v12M58 44v12M34 20l14-14 10 10-14 14zM36 28L26 38" />}
+  {name === 'finish' && <path d="M10 8h36v14H10zM46 15h8v16H30v8M26 39h8v18h-8z" />}
+  {name === 'size' && <path d="M6 40L40 6l18 18-34 34zM16 30l6 6M24 22l4 4M32 14l6 6M32 38l4 4M40 30l6 6" />}
+  {name === 'access' && <path d="M14 58V6M50 58V6M14 14h36M14 28h36M14 42h36M14 14l36 14M14 28l36 14M6 58h52" />}
+  {name === 'condition' && <path d="M28 8a19 19 0 1 1-.1 0zM41 41l17 17M18 30l8-8 3 10 9-8" />}
+  {name === 'materials' && <path d="M6 22l26-12 26 12-26 12zM6 33l26 12 26-12M6 44l26 12 26-12" />}
+  {name === 'approvals' && <path d="M12 6h30l10 10v42H12zM42 6v10h10M21 26h22M21 35h14M22 47l6 6 14-14" />}
+  {name === 'living' && <path d="M6 30L32 8l26 22M12 26v30h40V26M26 56V40h12v16M20 34h.5M44 34h.5" />}
+</svg>
+
+<style>
+  .sketch { width: 3.5rem; height: 3.5rem; flex: none; }
+</style>

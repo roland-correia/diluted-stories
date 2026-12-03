@@ -1,0 +1,112 @@
+---
+// An exploded view of a roof, drawn from the layer list in src/data/services.ts.
+// Layer 1 is the top. `mini` draws the small version used on the roofing cards.
+import type { Layer } from '../../data/services';
+
+interface Props {
+  layers: readonly Layer[];
+  mini?: boolean;
+  label?: string;
+}
+const { layers, mini = false, label } = Astro.props;
+
+const W = 340; // width of a slab
+const D = 130; // depth of its top face as drawn
+const T = 15; // thickness
+const gap = mini ? (layers.length > 6 ? 17 : 26) : layers.length > 6 ? 46 : 58;
+const left = 14;
+const height = D + T + gap * (layers.length - 1) + 24;
+const width = mini ? W + 28 : W + 86;
+
+const look: Record<string, { top: string; side: string; front: string; line?: string }> = {
+  deck: { top: '#d9b58a', side: '#a9825a', front: '#c09a70', line: '#b48d63' },
+  vcl: { top: '#9db7cc', side: '#6d8aa3', front: '#83a0b8' },
+  insulation: { top: '#f4d78b', side: '#caa955', front: '#e3c16c', line: '#d8b45a' },
+  membrane: { top: '#41414f', side: '#22222c', front: '#31313e', line: '#6a6a7c' },
+  underlay: { top: '#6b6770', side: '#46434c', front: '#58545d' },
+  cap: { top: '#55525c', side: '#2f2d36', front: '#43404a', line: '#bdb8c4' },
+  felt: { top: '#4a4650', side: '#2c2a32', front: '#3b3842', line: '#8b8692' },
+  chippings: { top: '#b9b2a8', side: '#847d73', front: '#9f988e', line: '#efe9df' },
+  metal: { top: '#aab4bf', side: '#6f7b88', front: '#8a96a3', line: '#e6ecf2' },
+  breather: { top: '#e7e4df', side: '#b4b0a9', front: '#cdc9c2', line: '#a6a29b' },
+  plants: { top: '#7fa35c', side: '#4f6d38', front: '#648548', line: '#b9d58f' },
+  soil: { top: '#8a6a50', side: '#5c4433', front: '#735640', line: '#c0a184' },
+  fleece: { top: '#f4f1ea', side: '#c9c4b9', front: '#dedacf' },
+  drain: { top: '#5f8f9e', side: '#3b636f', front: '#4d7986', line: '#bfe0e8' },
+  root: { top: '#4f6a55', side: '#31453a', front: '#415a47' },
+};
+
+const slabs = layers.map((layer, i) => {
+  const y = 12 + gap * i;
+  const A = [left, y + D / 2];
+  const B = [left + W / 2, y];
+  const C = [left + W, y + D / 2];
+  const E = [left + W / 2, y + D];
+  // A point on the top face: u runs towards the back corner, v towards the front.
+  const at = (u: number, v: number) => [A[0] + (u + v) * (W / 2), A[1] + (v - u) * (D / 2)];
+  const pts = (...p: number[][]) => p.map((q) => q.map((n) => n.toFixed(1)).join(',')).join(' ');
+  const c = look[layer.kind] ?? look.deck;
+
+  const lines: number[][][] = [];
+  const dots: { p: number[]; r: number }[] = [];
+  let seed = i * 97 + 13;
+  const rand = () => ((seed = (seed * 48271) % 2147483647) / 2147483647);
+  if (['deck', 'metal', 'felt', 'membrane'].includes(layer.kind)) {
+    const n = layer.kind === 'membrane' ? 3 : layer.kind === 'felt' ? 5 : 7;
+    for (let k = 1; k < n; k++) lines.push([at(0, k / n), at(1, k / n)]);
+  }
+  if (layer.kind === 'insulation') for (let k = 1; k < 4; k++) lines.push([at(k / 4, 0), at(k / 4, 1)]);
+  if (layer.kind === 'breather') for (let k = 1; k < 10; k++) lines.push([at(0, k / 10), at(1, k / 10)]);
+  if (['chippings', 'cap', 'soil', 'plants', 'drain'].includes(layer.kind)) {
+    if (layer.kind === 'drain') {
+      for (let u = 1; u < 8; u++) for (let v = 1; v < 8; v++) dots.push({ p: at(u / 8, v / 8), r: 3 });
+    } else {
+      const n = layer.kind === 'cap' ? 90 : 70;
+      for (let k = 0; k < n; k++) dots.push({ p: at(0.04 + rand() * 0.92, 0.04 + rand() * 0.92), r: layer.kind === 'cap' ? 1.2 : 1.6 + rand() * 2.2 });
+    }
+  }
+  const tufts = layer.kind === 'plants' ? Array.from({ length: 34 }, () => at(0.08 + rand() * 0.84, 0.08 + rand() * 0.84)) : [];
+
+  return {
+    n: i + 1,
+    kind: layer.kind,
+    c,
+    top: pts(A, B, C, E),
+    sideL: pts(A, E, [E[0], E[1] + T], [A[0], A[1] + T]),
+    sideR: pts(E, C, [C[0], C[1] + T], [E[0], E[1] + T]),
+    lines,
+    dots,
+    tufts,
+    marker: [C[0] + 50, C[1] + T / 2],
+    edge: [C[0] + 4, C[1] + T / 2],
+  };
+});
+---
+
+<svg class="layers" viewBox={`0 0 ${width} ${height}`} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  {[...slabs].reverse().map((s) => (
+    <g class={`slab s${s.n}`}>
+      <polygon points={s.sideL} fill={s.c.front} />
+      <polygon points={s.sideR} fill={s.c.side} />
+      <polygon points={s.top} fill={s.c.top} stroke="rgb(255 255 255 / 0.35)" stroke-width="1" />
+      {s.lines.map(([p, q]) => (
+        <line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={s.c.line} stroke-width={s.kind === 'metal' ? 4 : 1.6} stroke-dasharray={s.kind === 'breather' ? '5 5' : undefined} />
+      ))}
+      {s.dots.map((d) => <circle cx={d.p[0].toFixed(1)} cy={d.p[1].toFixed(1)} r={d.r.toFixed(1)} fill={s.c.line} opacity="0.8" />)}
+      {s.tufts.map((t) => (
+        <path d={`M${t[0].toFixed(1)} ${t[1].toFixed(1)}q-2-8-7-10M${t[0].toFixed(1)} ${t[1].toFixed(1)}q0-10 1-13M${t[0].toFixed(1)} ${t[1].toFixed(1)}q3-8 8-9`} fill="none" stroke="#33501f" stroke-width="2" stroke-linecap="round" />
+      ))}
+    </g>
+  ))}
+  {!mini && slabs.map((s) => (
+    <g class={`mark m${s.n}`}>
+      <line x1={s.edge[0]} y1={s.edge[1]} x2={s.marker[0] - 16} y2={s.marker[1]} stroke="#bd3522" stroke-width="1.5" stroke-dasharray="3 3" />
+      <circle cx={s.marker[0]} cy={s.marker[1]} r="16" fill="#bd3522" />
+      <text x={s.marker[0]} y={s.marker[1]} text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="16" font-weight="800">{s.n}</text>
+    </g>
+  ))}
+</svg>
+
+<style>
+  .layers { display: block; width: 100%; height: auto; }
+</style>

@@ -1,0 +1,119 @@
+---
+// "Plan your project": what shapes the cost, which approvals may apply, and a
+// short planner that writes a brief the visitor can send. No prices are quoted.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHead from '../components/PageHead.astro';
+import Process from '../components/Process.astro';
+import Faq from '../components/Faq.astro';
+import Sketch from '../components/art/Sketch.astro';
+import { factors, approvals } from '../data/planning';
+import { site } from '../data/site';
+
+const kinds = ['House', 'Flat', 'Commercial building'];
+const works = ['Roofing', 'Refurbishment', 'Renovation', 'Design and new building work'];
+const extras = [
+  { id: 'structure', label: 'Walls or structure will change' },
+  { id: 'outside', label: 'The outside will look different' },
+  { id: 'shared', label: 'There is a wall shared with a neighbour' },
+  { id: 'listed', label: 'Listed building or conservation area' },
+];
+---
+
+<Base title="Plan your project" description="What shapes the cost of building and roofing work in London, which approvals may apply, and a short planner to prepare your enquiry." path="/planning/">
+  <PageHead kicker="Planning" title="Plan your project" intro="What shapes the cost, which approvals may apply, and what to have ready before we visit." />
+
+  <section class="section" aria-labelledby="cost-title">
+    <div class="wrap">
+      <p class="kicker">Budget</p>
+      <h2 id="cost-title">What shapes the cost</h2>
+      <p class="intro">Every building is different, so a price follows a proper look. These are the things that move it.</p>
+      <ul class="factors">
+        {factors.map((f) => (
+          <li class="panel">
+            <Sketch name={f.icon} />
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tint" aria-labelledby="planner-title" id="planner">
+    <div class="wrap">
+      <p class="kicker">Project planner</p>
+      <h2 id="planner-title">Prepare your brief in a minute</h2>
+      <p class="intro">Tick what applies. We list what is worth getting ready, and write the message for you.</p>
+      <noscript><p class="panel">The planner needs JavaScript. You can call {site.phone.display} or email {site.email}.</p></noscript>
+      <form id="planner-form" class="planner" hidden data-whatsapp={site.whatsapp.number} data-email={site.email}>
+        <div class="panel planner-ask">
+          <fieldset>
+            <legend>The building</legend>
+            <div class="choices">
+              {kinds.map((k, i) => <label class="choice"><input type="radio" name="kind" value={k} checked={i === 0} /><span>{k}</span></label>)}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>The work</legend>
+            <div class="choices">
+              {works.map((w) => <label class="choice"><input type="checkbox" name="work" value={w} /><span>{w}</span></label>)}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Anything else true?</legend>
+            <div class="choices">
+              {extras.map((e) => <label class="choice"><input type="checkbox" name="extra" value={e.id} data-label={e.label} /><span>{e.label}</span></label>)}
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="p-postcode">Postcode <span>(optional)</span></label>
+            <input id="p-postcode" name="postcode" autocomplete="postal-code" />
+          </div>
+        </div>
+        <div class="panel planner-result">
+          <h3>Worth getting ready</h3>
+          <ul class="ticks" id="planner-list" aria-live="polite"></ul>
+          <div class="buttons">
+            <button class="btn coral" type="submit" value="whatsapp"><Icon name="whatsapp" />Send on WhatsApp</button>
+            <button class="btn outline" type="submit" value="email"><Icon name="mail" />Send by email</button>
+          </div>
+          <p class="note">This opens WhatsApp or your email app with your brief written. Nothing is stored on this website.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="approval-title">
+    <div class="wrap">
+      <p class="kicker">Approvals</p>
+      <h2 id="approval-title">What you may need before work starts</h2>
+      <p class="intro">General guidance for England. Check the official source, or your local council, for your property.</p>
+      <ul class="approvals">
+        {approvals.map((a) => (
+          <li class="panel">
+            <h3>{a.title}</h3>
+            <p>{a.when}</p>
+            <a class="link" href={a.link}>{a.source}<Icon name="arrow" /></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Process />
+
+  <section class="section tint" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="kicker">Good to know</p>
+        <h2 id="faq-title">Questions people ask</h2>
+      </div>
+      <Faq />
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/planner.ts';
+  </script>
+</Base>

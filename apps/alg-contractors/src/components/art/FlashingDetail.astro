@@ -1,0 +1,54 @@
+---
+// Side view of a chimney on a pitched roof, showing where leadwork goes.
+const slope = (x: number) => 395 - (x - 30) * 0.5; // top surface of the roof
+const pts = (p: number[][]) => p.map((q) => q.join(',')).join(' ');
+const courses = [26, 52, 78, 104];
+const chimney = { l: 190, r: 330, top: 80 };
+const steps = [0, 1, 2, 3].map((i) => {
+  const x1 = chimney.l + i * 35;
+  const x2 = x1 + 35;
+  const y = slope(x1) - 30;
+  return pts([[x1, slope(x1)], [x1, y], [x2, y], [x2, slope(x2)]]);
+});
+const marks = [
+  { n: 1, at: [262, 258], to: [410, 330] },
+  { n: 2, at: [178, 322], to: [96, 268] },
+  { n: 3, at: [342, 236], to: [428, 190] },
+  { n: 4, at: [222, 280], to: [110, 170] },
+  { n: 5, at: [110, 385], to: [140, 440] },
+];
+---
+
+<svg class="detail-art" viewBox="0 0 480 470" role="img" aria-label="Side view of a chimney on a sloping roof with stepped flashing, front apron and back gutter marked">
+  <polygon points={pts([[30, slope(30)], [450, slope(450)], [450, slope(450) + 130], [30, slope(30) + 60]])} fill="#41414f" />
+  {courses.map((c) => <line x1="30" y1={slope(30) + c * 0.55} x2="450" y2={slope(450) + c} stroke="#6a6a7c" stroke-width="1.5" />)}
+  <line x1="30" y1={slope(30)} x2="450" y2={slope(450)} stroke="#22222c" stroke-width="7" stroke-linecap="round" />
+
+  <polygon points={pts([[chimney.l, chimney.top], [chimney.r, chimney.top], [chimney.r, slope(chimney.r)], [chimney.l, slope(chimney.l)]])} fill="#b8644c" />
+  <g stroke="#e9cabd" stroke-width="1.5" opacity="0.85">
+    {[100, 118, 136, 154, 172, 190, 208, 226].map((y) => <line x1={chimney.l} y1={y} x2={chimney.r} y2={y} />)}
+    {[100, 118, 136, 154, 172, 190, 208].flatMap((y, row) => [0, 1, 2, 3].map((k) => <line x1={chimney.l + 20 + k * 35 + (row % 2) * 16} y1={y} x2={chimney.l + 20 + k * 35 + (row % 2) * 16} y2={y + 18} />))}
+  </g>
+  <rect x={chimney.l - 10} y={chimney.top - 14} width={chimney.r - chimney.l + 20} height="14" rx="2" fill="#8f8a92" />
+  <path d="M215 66V34h28v32M277 66V34h28v32" fill="#c9765c" />
+  <path d="M210 34h38M272 34h38" stroke="#8f4733" stroke-width="7" />
+
+  <g fill="#aab4bf" stroke="#4f5a66" stroke-width="2" stroke-linejoin="round">
+    {steps.map((s) => <polygon points={s} />)}
+    <polygon points={pts([[chimney.l - 34, slope(chimney.l - 34) - 3], [chimney.l, slope(chimney.l) - 28], [chimney.l + 12, slope(chimney.l) - 28], [chimney.l + 12, slope(chimney.l + 12) + 4], [chimney.l - 34, slope(chimney.l - 34) + 8]])} />
+    <polygon points={pts([[chimney.r - 8, slope(chimney.r) - 34], [chimney.r + 4, slope(chimney.r) - 34], [chimney.r + 46, slope(chimney.r + 46) - 4], [chimney.r + 46, slope(chimney.r + 46) + 6], [chimney.r - 8, slope(chimney.r - 8) + 4]])} />
+  </g>
+
+  {marks.map((m) => (
+    <g>
+      <line x1={m.at[0]} y1={m.at[1]} x2={m.to[0]} y2={m.to[1]} stroke="#bd3522" stroke-width="1.8" />
+      <circle cx={m.at[0]} cy={m.at[1]} r="4" fill="#bd3522" />
+      <circle cx={m.to[0]} cy={m.to[1]} r="17" fill="#bd3522" />
+      <text x={m.to[0]} y={m.to[1]} text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="17" font-weight="800">{m.n}</text>
+    </g>
+  ))}
+</svg>
+
+<style>
+  .detail-art { display: block; width: 100%; height: auto; }
+</style>

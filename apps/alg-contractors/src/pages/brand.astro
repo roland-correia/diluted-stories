@@ -1,12 +1,10 @@
 ---
-// The logo presentation for ALG: their current logo, three new directions shown
-// in real-world uses, and the files to download. Delete this page (and the two
-// unused folders in public/brand/) once a logo has been chosen and the site launches.
+// The new logo, shown in real-world uses, with the files to download.
+// A presentation page for ALG: delete it before the site launches.
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import oldLogo from '../assets/logo-white.png';
-import { logos } from '../data/logos';
 import { logoFile } from '../lib/logo';
 import { site } from '../data/site';
 import { href } from '../lib/paths';
@@ -25,124 +23,122 @@ const downloads = [
   { label: 'Stacked, one colour black', file: 'logo-stacked-black' },
   { label: 'Stacked, one colour white', file: 'logo-stacked-white' },
 ] as const;
+
+const stacked = logoFile('logo-stacked-colour');
+const stackedDark = logoFile('logo-stacked-reversed');
+const wide = logoFile('logo-horizontal-colour');
+const black = logoFile('logo-stacked-black');
+const icon = logoFile('icon');
 ---
 
-<Base title="Logo options" description="Logo redesign options for ALG Contractors." path="/brand/">
-  <PageHead kicker="Logo redesign" title="Three directions for ALG" intro="Each one keeps your coral and navy. A is our recommendation and is the one on the demo site." />
+<Base title="New logo" description="The new ALG Contractors logo." path="/brand/">
+  <PageHead kicker="Our identity" title="The new ALG logo" intro="The A is a gable roof with a window, so the first letter is also a house." />
 
   <section class="section now" aria-labelledby="now-title">
     <div class="wrap now-grid">
       <div>
-        <p class="kicker">Where we start</p>
-        <h2 id="now-title">Your current logo</h2>
+        <p class="kicker">Where we started</p>
+        <h2 id="now-title">The previous logo</h2>
         <ul class="ticks">
-          <li>The hexagon and the letters ALG are familiar, and worth respecting</li>
-          <li>Its thin double lines fade away at small sizes, such as a browser tab or phone icon</li>
-          <li>The version on your site is white only, so it needs a coloured box behind it</li>
-          <li>It does not say “Contractors” or hint at building or roofing</li>
+          <li>Thin double lines that faded away at small sizes, such as a browser tab or phone icon</li>
+          <li>A white-only version that needed a coloured box behind it</li>
+          <li>No mention of “Contractors”, and no hint of building or roofing</li>
         </ul>
       </div>
-      <div class="old"><Image src={oldLogo} alt="The current ALG logo: white double-lined hexagon around the letters ALG on a coral square" width={260} /></div>
+      <div class="old"><Image src={oldLogo} alt="The previous ALG logo: white double-lined hexagon around the letters ALG on a coral square" width={260} /></div>
     </div>
   </section>
 
-  {
-    logos.map((logo) => {
-      const stacked = logoFile(logo.id, 'logo-stacked-colour');
-      const stackedDark = logoFile(logo.id, 'logo-stacked-reversed');
-      const wide = logoFile(logo.id, 'logo-horizontal-colour');
-      const black = logoFile(logo.id, 'logo-stacked-black');
-      const icon = logoFile(logo.id, 'icon');
-      return (
-        <section class="section option" id={logo.id} aria-labelledby={`${logo.id}-title`}>
-          <div class="wrap">
-            <div class="option-head">
-              <div>
-                <p class="kicker">Option {logo.letter}{logo.recommended ? ' · Recommended' : ''}</p>
-                <h2 id={`${logo.id}-title`}>{logo.title}</h2>
-                <p class="intro">{logo.idea}</p>
-              </div>
-              <ul class="ticks">{logo.why.map((w) => <li>{w}</li>)}</ul>
+  <section class="section option" aria-labelledby="new-title">
+    <div class="wrap">
+      <div class="option-head">
+        <div>
+          <p class="kicker">The new mark</p>
+          <h2 id="new-title">Roofline</h2>
+          <p class="intro">It keeps your coral and navy, and draws the roof into the name.</p>
+        </div>
+        <ul class="ticks">
+          <li>Says building and roofing at a glance</li>
+          <li>The A alone works as your app and profile icon</li>
+          <li>Stays clear on a van, a site board or a tiny browser tab</li>
+        </ul>
+      </div>
+
+      <div class="swatches">
+        <figure class="tile light"><img {...stacked} alt="ALG Contractors logo, stacked, in colour" /><figcaption>Main logo</figcaption></figure>
+        <figure class="tile ink"><img {...stackedDark} alt="ALG Contractors logo on navy" /><figcaption>On navy</figcaption></figure>
+        <figure class="tile light mono"><img {...black} alt="ALG Contractors logo in black only" /><figcaption>One colour</figcaption></figure>
+        <figure class="tile light wide"><img {...wide} alt="ALG Contractors logo, horizontal" /><figcaption>Horizontal, for headers and vehicles</figcaption></figure>
+      </div>
+
+      <h3 class="uses-title">In use (mock-ups)</h3>
+      <div class="mocks">
+        <figure class="mock">
+          <div class="stage cards-stage">
+            <div class="bizcard back"><img {...stackedDark} alt="" /></div>
+            <div class="bizcard front">
+              <img {...wide} alt="" />
+              <p><b>{site.founder}</b>Founder</p>
+              <p>{site.phone.display}<br />{site.email}</p>
             </div>
-
-            <div class="swatches">
-              <figure class="tile light"><img {...stacked} alt={`${logo.title} logo, stacked, in colour`} /><figcaption>Main logo</figcaption></figure>
-              <figure class="tile ink"><img {...stackedDark} alt={`${logo.title} logo on navy`} /><figcaption>On navy</figcaption></figure>
-              <figure class="tile light mono"><img {...black} alt={`${logo.title} logo in black only`} /><figcaption>One colour</figcaption></figure>
-              <figure class="tile light wide"><img {...wide} alt={`${logo.title} logo, horizontal`} /><figcaption>Horizontal, for headers and vehicles</figcaption></figure>
-            </div>
-
-            <h3 class="uses-title">In use (mock-ups)</h3>
-            <div class="mocks">
-              <figure class="mock">
-                <div class="stage cards-stage">
-                  <div class="bizcard back"><img {...stackedDark} alt="" /></div>
-                  <div class="bizcard front">
-                    <img {...wide} alt="" />
-                    <p><b>{site.founder}</b>Founder</p>
-                    <p>{site.phone.display}<br />{site.email}</p>
-                  </div>
-                </div>
-                <figcaption>Business card</figcaption>
-              </figure>
-
-              <figure class="mock">
-                <div class="stage">
-                  <div class="van">
-                    <div class="van-body">
-                      <img {...wide} alt="" />
-                      <span>{site.phone.display}</span>
-                    </div>
-                    <div class="van-cab"><i></i></div>
-                    <b class="wheel one"></b><b class="wheel two"></b>
-                  </div>
-                </div>
-                <figcaption>Van side</figcaption>
-              </figure>
-
-              <figure class="mock">
-                <div class="stage">
-                  <div class="board">
-                    <img {...stackedDark} alt="" />
-                    <p>Working here<br /><b>{site.phone.display}</b></p>
-                  </div>
-                  <div class="posts"><i></i><i></i></div>
-                </div>
-                <figcaption>Site board</figcaption>
-              </figure>
-
-              <figure class="mock">
-                <div class="stage icons">
-                  <img class="avatar" {...icon} alt="" />
-                  <div class="phone-icon"><img {...icon} alt="" /><span>ALG</span></div>
-                  <div class="tab"><img {...icon} alt="" /><span>ALG Contractors</span></div>
-                </div>
-                <figcaption>WhatsApp photo, phone icon and browser tab</figcaption>
-              </figure>
-            </div>
-
-            <details class="downloads">
-              <summary>Download option {logo.letter} files</summary>
-              <ul>
-                {downloads.map((d) => (
-                  <li>
-                    <span>{d.label}</span>
-                    <a href={href(`/brand/${logo.id}/${d.file}.svg`)} download>SVG</a>
-                    <a href={href(`/brand/${logo.id}/png/${d.file}.png`)} download>PNG</a>
-                  </li>
-                ))}
-                <li>
-                  <span>Icon</span>
-                  <a href={href(`/brand/${logo.id}/icon.svg`)} download>SVG</a>
-                  <a href={href(`/brand/${logo.id}/png/icon-1024.png`)} download>PNG</a>
-                </li>
-              </ul>
-            </details>
           </div>
-        </section>
-      );
-    })
-  }
+          <figcaption>Business card</figcaption>
+        </figure>
+
+        <figure class="mock">
+          <div class="stage">
+            <div class="van">
+              <div class="van-body">
+                <img {...wide} alt="" />
+                <span>{site.phone.display}</span>
+              </div>
+              <div class="van-cab"><i></i></div>
+              <b class="wheel one"></b><b class="wheel two"></b>
+            </div>
+          </div>
+          <figcaption>Van side</figcaption>
+        </figure>
+
+        <figure class="mock">
+          <div class="stage">
+            <div class="board">
+              <img {...stackedDark} alt="" />
+              <p>Working here<br /><b>{site.phone.display}</b></p>
+            </div>
+            <div class="posts"><i></i><i></i></div>
+          </div>
+          <figcaption>Site board</figcaption>
+        </figure>
+
+        <figure class="mock">
+          <div class="stage icons">
+            <img class="avatar" {...icon} alt="" />
+            <div class="phone-icon"><img {...icon} alt="" /><span>ALG</span></div>
+            <div class="tab"><img {...icon} alt="" /><span>ALG Contractors</span></div>
+          </div>
+          <figcaption>WhatsApp photo, phone icon and browser tab</figcaption>
+        </figure>
+      </div>
+
+      <details class="downloads">
+        <summary>Download the logo files</summary>
+        <ul>
+          {downloads.map((d) => (
+            <li>
+              <span>{d.label}</span>
+              <a href={href(`/brand/${d.file}.svg`)} download>SVG</a>
+              <a href={href(`/brand/png/${d.file}.png`)} download>PNG</a>
+            </li>
+          ))}
+          <li>
+            <span>Icon</span>
+            <a href={href('/brand/icon.svg')} download>SVG</a>
+            <a href={href('/brand/png/icon-1024.png')} download>PNG</a>
+          </li>
+        </ul>
+      </details>
+    </div>
+  </section>
 
   <section class="section tint colours" aria-labelledby="colour-title">
     <div class="wrap">
@@ -158,18 +154,6 @@ const downloads = [
           </li>
         ))}
       </ul>
-    </div>
-  </section>
-
-  <section class="section next" aria-labelledby="next-title">
-    <div class="wrap">
-      <h2 id="next-title">What we need from you</h2>
-      <ol class="ticks">
-        <li>Which direction: A, B or C?</li>
-        <li>Should it read “Contractors” or something longer, such as “Contractors &amp; Roofers”?</li>
-        <li>Where will it be used first: website, van, workwear, site boards?</li>
-      </ol>
-      <p class="intro">Before printing, a trade mark search is worth doing. The files here are vector artwork a printer can use at any size.</p>
     </div>
   </section>
 </Base>
@@ -244,5 +228,4 @@ const downloads = [
   .palette b { display: block; }
   .palette span { font-size: 0.9rem; color: var(--muted); }
   .palette p { font-size: 0.92rem; margin-top: 0.35rem; }
-  .next ol { margin: 1.5rem 0; }
 </style>

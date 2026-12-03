@@ -5,6 +5,8 @@ import Icon from '../../components/Icon.astro';
 import PageHead from '../../components/PageHead.astro';
 import Cta from '../../components/Cta.astro';
 import Emergency from '../../components/Emergency.astro';
+import RoofCards from '../../components/RoofCards.astro';
+import Process from '../../components/Process.astro';
 import { building, roofing } from '../../data/services';
 import { photos } from '../../data/photos';
 import { href } from '../../lib/paths';
@@ -13,7 +15,7 @@ import { href } from '../../lib/paths';
 <Base title="Services" description="Interior and exterior design, build, refurbishment and renovation, plus six roofing systems, across London." path="/services/">
   <PageHead kicker="Services" title="What we do" intro="Interior and exterior construction, design and renovation, and roofing, for homes and commercial buildings." />
 
-  <section class="section" aria-labelledby="build-title">
+  <section class="section" id="interiors" aria-labelledby="build-title">
     <div class="wrap split reverse">
       <div class="split-text">
         <h2 id="build-title">Interiors and exteriors</h2>
@@ -42,20 +44,37 @@ import { href } from '../../lib/paths';
         </div>
         <a class="btn outline-light" href={href('/contact/?service=Roof%20inspection')}>Book a roof inspection<Icon name="arrow" /></a>
       </div>
-      <ul class="cards">
-        {roofing.map((r) => (
-          <li>
-            <a class="card" href={href(`/services/${r.slug}/`)}>
-              <h3>{r.name}</h3>
-              <p>{r.summary}</p>
-              <span class="go"><Icon name="arrow" /></span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <RoofCards />
     </div>
   </section>
 
+  <section class="section" id="compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <p class="kicker">Roofing guide</p>
+      <h2 id="compare-title">Compare the six systems</h2>
+      <p class="intro">A general guide to help you ask the right questions. The right choice depends on your building.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of roofing systems">
+        <table class="compare">
+          <thead>
+            <tr><th scope="col">System</th><th scope="col">Typical roof</th><th scope="col">Weight</th><th scope="col">Surface</th><th scope="col">Upkeep</th></tr>
+          </thead>
+          <tbody>
+            {roofing.map((r) => (
+              <tr>
+                <th scope="row"><a href={href(`/services/${r.slug}/`)}>{r.name}</a></th>
+                <td data-label="Typical roof">{r.guide.pitch}</td>
+                <td data-label="Weight">{r.guide.weight}</td>
+                <td data-label="Surface">{r.guide.surface}</td>
+                <td data-label="Upkeep">{r.guide.upkeep}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <Process />
   <Emergency />
   <Cta />
 </Base>
