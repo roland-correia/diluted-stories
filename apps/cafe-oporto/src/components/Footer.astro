@@ -1,34 +1,58 @@
 ---
+// The one place on a page for the address, opening hours and social links. The
+// Visit page gives them all in full above, so its footer leaves them out.
 import Icon from './Icon.astro';
 import Hours from './Hours.astro';
 import { nav, site } from '../data/site';
 import { href } from '../lib/paths';
+
+interface Props {
+  short?: boolean;
+}
+const { short = false } = Astro.props;
 ---
 
 <footer class="foot">
   <div class="tiles" aria-hidden="true"></div>
-  <div class="wrap foot-grid">
+  <div class:list={['wrap', 'foot-grid', { short }]}>
     <div>
       <p class="foot-name">{site.name}</p>
-      <p>A family-run café on Golborne Road, inspired by the flavours and traditions of Portugal.</p>
-      <ul class="social">
-        <li><a href={site.links.instagram}><Icon name="instagram" /> Instagram</a></li>
-        <li><a href={site.links.facebook}><Icon name="facebook" /> Facebook</a></li>
-      </ul>
+      <p>Obrigado, and see you soon.</p>
+      {
+        !short && (
+          <ul class="social">
+            <li><a href={site.links.instagram}><Icon name="instagram" /> Instagram</a></li>
+            <li><a href={site.links.facebook}><Icon name="facebook" /> Facebook</a></li>
+          </ul>
+        )
+      }
     </div>
-    <div>
-      <h2>Find us</h2>
-      <address>{site.address.line}<br />{site.address.area}<br />{site.address.city} {site.address.postcode}</address>
-      <ul class="plain">
-        <li><a href={site.links.directions}>Get directions</a></li>
-        <li><a href={site.phone.tel}>{site.phone.display}</a></li>
-        <li><a class="email" href={`mailto:${site.email}`}>{site.email}</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Opening hours</h2>
-      <Hours />
-    </div>
+    {
+      !short && (
+        <>
+          <div>
+            <h2>Find us</h2>
+            <address>
+              {site.address.line}
+              <br />
+              {site.address.area}
+              <br />
+              {site.address.city} {site.address.postcode}
+            </address>
+            <ul>
+              <li><a href={site.links.directions}>Get directions</a></li>
+              <li><a href={site.phone.tel}>{site.phone.display}</a></li>
+              <li><a class="email" href={`mailto:${site.email}`}>{site.email}</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Opening hours</h2>
+            <p class="status" data-status hidden></p>
+            <Hours grouped />
+          </div>
+        </>
+      )
+    }
   </div>
   <div class="wrap foot-end">
     <ul>{nav.map((item) => <li><a href={href(item.path)}>{item.label}</a></li>)}</ul>

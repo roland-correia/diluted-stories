@@ -2,23 +2,14 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import Visit from '../components/Visit.astro';
+import Icon from '../components/Icon.astro';
 import Douro from '../components/art/ink/Douro.astro';
 import room from '../assets/photos/dining-room.jpg';
 import { href } from '../lib/paths';
-
-const words = [
-  { word: 'Pastel de nata', text: 'Portugal’s custard tart. More than one: pastéis de nata.' },
-  { word: 'Galão', text: 'A tall, milky coffee, usually served in a glass.' },
-  { word: 'Nous nous', text: '“Half half” in Moroccan Arabic: equal parts coffee and milk.' },
-  { word: 'Msemen', text: 'A square, layered Moroccan pancake, cooked on a griddle.' },
-  { word: 'Börek', text: 'Thin pastry wrapped round a filling, loved in Turkey and beyond.' },
-  { word: 'Rabelo', text: 'The Douro river boat in our logo and on our wall.' },
-];
 ---
 
 <Base title="Our café" path="/our-cafe/" description="A family-run café on Golborne Road in Notting Hill, inspired by the flavours and traditions of Portugal.">
-  <PageHead kicker="Our café" title="Family-run, on Golborne Road" intro="A welcoming café in the heart of Notting Hill, inspired by the flavours and traditions of Portugal." />
+  <PageHead kicker="Our café" title="Family-run, with Portugal at heart" intro="Good coffee, honest food and a warm welcome: this is what we’re about." />
 
   <section class="band">
     <div class="wrap split">
@@ -27,6 +18,7 @@ const words = [
         <p>We focus on good coffee, freshly prepared food and a counter of pastries, including our popular pastel de nata. Everything is made with care, using fresh ingredients and simple, honest recipes.</p>
         <p>We want it to be a relaxed spot where neighbours and visitors can enjoy great coffee, good food and a friendly atmosphere, whether that’s a quick takeaway or a moment to unwind.</p>
         <p>We’re always looking to improve what we offer, while staying true to our roots.</p>
+        <p class="more"><a href={href('/menu/')}>See what’s on the menu <Icon name="arrow" /></a></p>
       </div>
       <figure class="framed">
         <Image src={room} alt="The café on a bright day: bentwood chairs and small round tables by the front windows, beside the glass counter" widths={[480, 760, 1100]} sizes="(min-width: 54rem) 34rem, 100vw" />
@@ -34,30 +26,14 @@ const words = [
     </div>
   </section>
 
-  <section class="band paper" id="douro">
+  <section class="band sail" id="douro">
     <div class="wrap">
       <h2>The boat on the wall</h2>
       <div class="pair">
         <p>Our painted tiles show a <i>rabelo</i> on the River Douro. These boats once carried barrels of port wine from the vineyards down to the city of Porto, and one sails across our logo too.</p>
         <p>Painted tiles, or <i>azulejos</i>, are part of everyday life in Portugal: on churches, stations, shop fronts and café walls.</p>
       </div>
-      <figure class="journey">
-        <Douro />
-        <figcaption><span>Douro vineyards</span><span aria-hidden="true">down river →</span><span>Porto</span></figcaption>
-      </figure>
+      <Douro />
     </div>
   </section>
-
-  <section class="band">
-    <div class="wrap">
-      <p class="kicker">A few words from our menu</p>
-      <h2>What’s what</h2>
-      <ul class="words">
-        {words.map((w) => <li><h3>{w.word}</h3><p>{w.text}</p></li>)}
-      </ul>
-      <p><a href={href('/menu/#coffee')}>See the coffees drawn side by side</a></p>
-    </div>
-  </section>
-
-  <Visit heading="Drop in" />
 </Base>

@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Deals from '../components/Deals.astro';
 import Cups from '../components/art/Cups.astro';
+import Note from '../components/Note.astro';
 import Potato from '../components/art/Potato.astro';
 import Galao from '../components/art/ink/Galao.astro';
 import Teapot from '../components/art/ink/Teapot.astro';
@@ -22,7 +23,7 @@ const sizes = ['small', 'medium', 'large'] as const;
 
 <Base title="Menu" path="/menu/" description="The Café O’Porto menu: coffee, tea, fresh juices, smoothies, breakfast, toasties and jacket potatoes, with prices.">
   <p class="print-only"><b>{site.name}</b> · {site.address.line}, {site.address.postcode} · {site.phone.display}</p>
-  <PageHead kicker="Menu" title="Made fresh, kept simple" intro="Breakfast is served from 8am to 12 noon and lunch from 12 noon to 4pm.">
+  <PageHead kicker="Menu" title="Made fresh, kept simple" intro="Good coffee, a full counter and food made to order.">
     <button class="btn line print" type="button" onclick="window.print()" hidden data-print>Print this menu</button>
   </PageHead>
 
@@ -30,10 +31,9 @@ const sizes = ['small', 'medium', 'large'] as const;
     <ul class="wrap">{jumps.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
   </nav>
 
-  <section class="band" id="deals">
+  <section class="band sage" id="deals">
     <div class="wrap">
       <h2>Deals</h2>
-      <p class="intro">Available until 4pm.</p>
       <Deals />
     </div>
   </section>
@@ -42,7 +42,7 @@ const sizes = ['small', 'medium', 'large'] as const;
     <div class="wrap">
       <div class="titled">
         <h2>Coffee</h2>
-        <div class="drawing"><Galao /></div>
+        <div class="drawing on-tile"><Galao /></div>
       </div>
       <div class="cols">
         <table class="sizes">
@@ -64,21 +64,21 @@ const sizes = ['small', 'medium', 'large'] as const;
     </div>
   </section>
 
-  <section class="band" id="drinks">
+  <section class="band sail" id="drinks">
     <div class="wrap trio">
       <div class="card">
-        <div class="drawing"><Teapot /></div>
+        <div class="drawing on-tile"><Teapot /></div>
         <h2>Tea <span class="price">{teas.price}</span></h2>
         <ul class="chips">{teas.list.map((t) => <li>{t}</li>)}</ul>
       </div>
       <div class="card">
-        <div class="drawing"><Juice /></div>
+        <div class="drawing on-tile"><Juice /></div>
         <h2>Fresh juices</h2>
         <p>Made to order with 100% fruit and vegetables.</p>
         <ul class="lines">{juices.map((j) => <li><span><b>{j.name}</b><small>{j.sizes}</small></span></li>)}</ul>
       </div>
       <div class="card">
-        <div class="drawing"><Smoothie /></div>
+        <div class="drawing on-tile"><Smoothie /></div>
         <h2>Smoothies <span class="price">{smoothies.price}</span></h2>
         <p>{smoothies.size}. Choose one, two or three fruits.</p>
         <ul class="chips">{smoothies.fruit.map((f) => <li>{f}</li>)}</ul>
@@ -92,7 +92,7 @@ const sizes = ['small', 'medium', 'large'] as const;
       <ul class="lines two">{kitchen.map((d) => <li><span><b>{d.name}</b><small>{d.detail}</small></span><span class="price">{d.price}</span></li>)}</ul>
       <figure class="wide">
         <Image src={tarts} alt="Custard tarts with fruit on a wooden board in the counter" widths={[640, 1000, 1400]} sizes="(min-width: 72rem) 68rem, 100vw" />
-        <figcaption class="small">Pastries are in the counter: come and choose.</figcaption>
+        <figcaption><Note to="up">Pastries are in the counter: come and choose</Note></figcaption>
       </figure>
     </div>
   </section>

@@ -2,11 +2,11 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Deals from '../components/Deals.astro';
-import Visit from '../components/Visit.astro';
 import Icon from '../components/Icon.astro';
+import Note from '../components/Note.astro';
 import NataDiagram from '../components/art/NataDiagram.astro';
 import LivingMural from '../components/LivingMural.astro';
-import Tables from '../components/art/ink/Tables.astro';
+import Sign from '../components/art/ink/Sign.astro';
 import counter from '../assets/photos/counter.jpg';
 import cakes from '../assets/photos/cakes-counter.jpg';
 import tarts from '../assets/photos/tart-tray.jpg';
@@ -25,12 +25,10 @@ const gallery = [
 ];
 
 const plates = [
-  { name: 'Galão', from: 'Portugal', price: 'from £3.30', text: 'Milky coffee, the way it’s drunk back home.' },
-  { name: 'The Portuguese toastie', from: 'Portugal', price: '£7.80', text: 'Tuna mayo, red onion and melted cheddar, good in a Portuguese roll.' },
-  { name: 'Msemen', from: 'Morocco', price: 'from £3.40', text: 'Layered Moroccan pancake, served warm with butter, honey or Nutella.' },
-  { name: 'Nous nous', from: 'Morocco', price: 'from £3.00', text: 'Half coffee, half milk, in the Moroccan way.' },
-  { name: 'Feta and spinach börek', from: 'Turkey', price: '£3.20', text: 'Flaky filo pastry, an easy one to take away.' },
-  { name: 'English breakfast', from: 'London', price: '£9.20', text: 'Eggs, sausage, bacon, hash brown, beans, tomato and toast.' },
+  { name: 'Galão', from: 'Portugal', text: 'Milky coffee, the way it’s drunk back home.' },
+  { name: 'The Portuguese toastie', from: 'Portugal', text: 'Tuna mayo, red onion and melted cheddar, good in a Portuguese roll.' },
+  { name: 'Msemen', from: 'Morocco', text: 'Layered Moroccan pancake, served warm with butter, honey or Nutella.' },
+  { name: 'Feta and spinach börek', from: 'Turkey', text: 'Flaky filo pastry, an easy one to take away.' },
 ];
 ---
 
@@ -38,27 +36,23 @@ const plates = [
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="kicker">Family-run café · Golborne Road, Notting Hill</p>
-        <h1>Coffee, custard tarts and a seat on Golborne Road.</h1>
-        <p class="lead">
-          A small café inspired by the flavours of Portugal. Come in for your morning coffee, grab something to take away,
-          or sit down and stay a while.
-        </p>
-        <p class="status" data-status hidden></p>
+        <p class="kicker">Your family-run neighbourhood café</p>
+        <h1>Coffee, custard tarts and a little taste of Portugal.</h1>
+        <p class="lead">Come in for your morning coffee, grab something to take away, or sit down and stay a while.</p>
         <div class="buttons">
-          <a class="btn navy" href={href('/menu/')}><Icon name="cup" /> See the menu</a>
-          <a class="btn line" href={site.links.directions}><Icon name="pin" /> Get directions</a>
+          <a class="btn solid" href={href('/menu/')}><Icon name="cup" /> See the menu</a>
+          <a class="btn line" href={href('/our-cafe/')}>Our story</a>
         </div>
       </div>
       <figure class="hero-photo">
-        <Image src={counter} alt="Inside the café: a long glass counter of pastries and fruit, with the menu on the wall behind" widths={[480, 760, 1100]} sizes="(min-width: 62rem) 34rem, 100vw" loading="eager" fetchpriority="high" />
-        <figcaption class="small">Pop in: the counter’s full.</figcaption>
+        <Image src={counter} alt="Inside the café: a long glass counter of pastries and fruit, with the menu on the wall behind" widths={[480, 760, 1100]} sizes="(min-width: 62rem) 36rem, 100vw" loading="eager" fetchpriority="high" />
+        <figcaption><Note to="up" class="end">Pop in, the counter’s full</Note></figcaption>
       </figure>
     </div>
   </section>
   <div class="tiles" aria-hidden="true"></div>
 
-  <section class="band">
+  <section class="band sage">
     <div class="wrap">
       <p class="kicker">Good value, every day</p>
       <h2>Today at the counter</h2>
@@ -67,7 +61,7 @@ const plates = [
     </div>
   </section>
 
-  <section class="band paper" id="nata">
+  <section class="band sail" id="nata">
     <div class="wrap split">
       <div>
         <p class="kicker">Our favourite</p>
@@ -86,7 +80,6 @@ const plates = [
           bakery in Belém in 1837. It’s still there, and only its tarts are called <i>pastéis de Belém</i>. Everywhere else
           they are <i>pastéis de nata</i>.
         </p>
-        <p>Here, until 4pm, any coffee with a selected pastry is <b>£5.20</b>.</p>
       </div>
       <NataDiagram />
     </div>
@@ -95,16 +88,15 @@ const plates = [
   <section class="band">
     <div class="wrap">
       <p class="kicker">From the kitchen</p>
-      <h2>Portugal at heart, with neighbours at the table</h2>
-      <p class="intro">Golborne Road has long mixed Portuguese and Moroccan London, and so does our menu.</p>
+      <h2>Portugal meets the neighbourhood</h2>
+      <p class="intro">Our neighbourhood has long mixed Portuguese and Moroccan London, and so does our menu.</p>
       <ul class="plates">
         {
           plates.map((p) => (
-            <li>
+            <li class={p.from.toLowerCase()}>
               <p class="from">{p.from}</p>
               <h3>{p.name}</h3>
               <p>{p.text}</p>
-              <p class="price">{p.price}</p>
             </li>
           ))
         }
@@ -117,8 +109,8 @@ const plates = [
       <LivingMural />
       <figcaption class="wrap">
         <h2>Pull up a chair under the boat</h2>
-        <p>The tile panel at the back shows a <i>rabelo</i>, the flat-bottomed boat that carried port wine down the River Douro to Porto. One sails across our logo too.</p>
-        <a class="btn gold" href={href('/our-cafe/')}>About the café</a>
+        <p>Our tile panel keeps a little of Porto on the wall: the river, the iron bridge and the houses stacked up the hillside.</p>
+        <a class="btn sail" href={href('/our-cafe/#douro')}>The story of the boat</a>
       </figcaption>
     </figure>
   </section>
@@ -133,16 +125,13 @@ const plates = [
     </div>
   </section>
 
-  <section class="band tables" id="tables">
+  <section class="band plaster" id="tables">
     <div class="wrap split">
-      <Tables />
+      <Sign />
       <div>
         <p class="kicker">At our tables</p>
-        <h2>We don’t have WiFi</h2>
-        <p>
-          Our pavement sign says the rest: “Talk to each other. Pretend it’s 1995.” We like a place where people look up, so
-          bring a friend, or a newspaper.
-        </p>
+        <h2>Good company, slow coffee</h2>
+        <p>Bring a friend, a neighbour or the paper. We like a café where people look up and say hello.</p>
         <dl class="facts">
           <div>
             <dt><a href={site.links.timeout}>Time Out London</a>, 2013</dt>
@@ -152,14 +141,8 @@ const plates = [
             <dt><a href={site.links.hygiene}>Food hygiene rating</a></dt>
             <dd>{site.hygiene.rating} out of 5, inspected {site.hygiene.inspected}</dd>
           </div>
-          <div>
-            <dt><a href={site.links.review}>Leave us a Google review</a></dt>
-            <dd>If you’ve been in lately, we’d like to hear how it was.</dd>
-          </div>
         </dl>
       </div>
     </div>
   </section>
-
-  <Visit />
 </Base>

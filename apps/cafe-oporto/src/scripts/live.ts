@@ -13,8 +13,8 @@ function update() {
     el.hidden = false;
   });
 
-  document.querySelectorAll<HTMLElement>('[data-day]').forEach((row) => {
-    row.classList.toggle('today', Number(row.dataset.day) === now.day);
+  document.querySelectorAll<HTMLElement>('[data-days]').forEach((row) => {
+    row.classList.toggle('today', row.dataset.days!.split(' ').includes(String(now.day)));
   });
 
   document.querySelectorAll<HTMLElement>('[data-from]').forEach((deal) => {

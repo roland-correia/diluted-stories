@@ -1,39 +1,43 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import Visit from '../components/Visit.astro';
 import Icon from '../components/Icon.astro';
+import Hours from '../components/Hours.astro';
+import StreetMap from '../components/art/StreetMap.astro';
 import { site } from '../data/site';
-import { href } from '../lib/paths';
-
-const questions = [
-  { q: 'When is breakfast?', a: 'From 8am to 12 noon. The café itself opens at 7:30am from Monday to Saturday, and 8am on Sunday.' },
-  { q: 'When is lunch, and when do the deals end?', a: 'Lunch is from 12 noon to 4pm, and the deals run until 4pm.' },
-  { q: 'Can I take away?', a: 'Yes. Stop for a quick takeaway or sit in, whichever suits your day.' },
-  { q: 'Do you have milk alternatives?', a: 'Oat, soya, coconut and almond, for 70p.' },
-  { q: 'I have an allergy. What should I do?', a: 'Please tell us before you order and ask for details. There is a short allergen note at the end of the menu.' },
-];
 ---
 
 <Base title="Visit" path="/visit/" description="Visit Café O’Porto at 62A Golborne Road, London W10 5PS. Opening hours, directions, phone and email.">
-  <PageHead kicker="Visit" title="See you on Golborne Road" intro="No fuss: just come in. If you need to ask something first, give us a ring." />
-  <Visit heading="Opening hours and directions" />
+  <PageHead kicker="Visit" title="Come and say olá" intro="No fuss: just come in. We’re a short walk from Portobello Road and Westbourne Park." />
 
-  <section class="band paper">
-    <div class="wrap contact">
-      <a class="card" href={site.phone.tel}><Icon name="phone" /><h2>Call</h2><p>{site.phone.display}</p></a>
-      <a class="card" href={`mailto:${site.email}`}><Icon name="mail" /><h2>Email</h2><p class="email">{site.email}</p></a>
-      <a class="card" href={site.links.instagram}><Icon name="instagram" /><h2>Instagram</h2><p>@cafe_oporto</p></a>
-      <a class="card" href={site.links.facebook}><Icon name="facebook" /><h2>Facebook</h2><p>Café O’Porto</p></a>
+  <section class="band sail">
+    <div class="wrap visit-grid">
+      <div>
+        <h2 class="sr">Address and opening hours</h2>
+        <address>{site.address.line}<br />{site.address.area}, {site.address.city} {site.address.postcode}</address>
+        <p class="status" data-status hidden></p>
+        <Hours />
+        <div class="buttons">
+          <a class="btn solid" href={site.links.directions}><Icon name="pin" /> Get directions</a>
+        </div>
+      </div>
+      <StreetMap />
     </div>
   </section>
 
   <section class="band">
-    <div class="wrap narrow">
-      <h2>Good to know</h2>
-      <div class="faq">{questions.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
-      <p>You can also find us on <a href={site.links.tripadvisor}>Tripadvisor</a>, or <a href={site.links.review}>leave a Google review</a>.</p>
-      <p><a href={href('/menu/')}>Read the menu</a></p>
+    <div class="wrap">
+      <h2>Say hello</h2>
+      <div class="contact">
+        <a class="card" href={site.phone.tel}><Icon name="phone" /><h3>Call</h3><p>{site.phone.display}</p></a>
+        <a class="card" href={`mailto:${site.email}`}><Icon name="mail" /><h3>Email</h3><p class="email">{site.email}</p></a>
+        <a class="card" href={site.links.instagram}><Icon name="instagram" /><h3>Instagram</h3><p>@cafe_oporto</p></a>
+        <a class="card" href={site.links.facebook}><Icon name="facebook" /><h3>Facebook</h3><p>Café O’Porto</p></a>
+      </div>
+      <div class="after-cards">
+        <p>Takeaway or sit in, you’re welcome either way. If you have an allergy, please tell us before you order.</p>
+        <p>You can also find us on <a href={site.links.tripadvisor}>Tripadvisor</a>, or <a href={site.links.review}>leave us a Google review</a>.</p>
+      </div>
     </div>
   </section>
 </Base>
