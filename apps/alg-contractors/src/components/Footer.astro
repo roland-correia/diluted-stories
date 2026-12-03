@@ -1,17 +1,17 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../assets/logo-white.png';
+import { logoFile } from '../lib/logo';
 import { nav, site, waLink, mapLink } from '../data/site';
 import { roofing } from '../data/services';
 import { href } from '../lib/paths';
 
 const year = new Date().getFullYear();
+const logo = logoFile(site.logo, 'logo-stacked-reversed');
 ---
 
 <footer class="foot">
   <div class="wrap foot-grid">
     <div class="foot-brand">
-      <Image src={logo} alt={site.legalName} width={120} densities={[1, 2]} />
+      <img src={logo.src} width={logo.width} height={logo.height} alt={site.legalName} loading="lazy" />
       <p>{site.description}</p>
     </div>
     <div>

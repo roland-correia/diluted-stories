@@ -1,3 +1,5 @@
+import type { LogoName } from './logos';
+
 // Every business fact on the site lives here. All of it was taken from
 // alg-contractors.co.uk. Items marked CONFIRM are contradictory or unproven on
 // that site and need ALG's answer before this goes live.
@@ -7,6 +9,11 @@ export const site = {
   // not to index it, so it can never be mistaken for ALG's official website.
   // Set to false only once ALG has approved the site and it is on their domain.
   concept: true,
+
+  // Which logo the site uses: 'roofline' (recommended), 'hexagon' or 'frame'.
+  // All three are in public/brand/ and compared on /brand/. Change this one word
+  // once ALG has chosen.
+  logo: 'roofline' as LogoName,
 
   name: 'ALG Contractors',
   legalName: 'ALG Contractors Ltd',

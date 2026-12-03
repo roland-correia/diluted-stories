@@ -74,9 +74,8 @@ h3 { font-size: 1.25rem; font-weight: 800; }
 
 .top { background: var(--ink); color: var(--white); }
 .top-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 1.5rem; }
-.brand { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 4.5rem; text-decoration: none; }
-.brand img { width: 5.25rem; }
-.brand-name { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; }
+.brand { display: inline-flex; align-items: center; min-height: 4.5rem; text-decoration: none; }
+.brand img { width: auto; height: 2.5rem; max-width: min(17rem, 72vw); object-fit: contain; object-position: left; }
 .menu { order: 3; width: 100%; display: flex; flex-wrap: wrap; gap: 0 1.5rem; border-top: 1px solid rgb(255 255 255 / 0.12); }
 .menu a { display: inline-flex; align-items: center; min-height: 3rem; font-weight: 700; text-decoration: none; border-bottom: 3px solid transparent; }
 .menu a:hover { border-bottom-color: rgb(255 255 255 / 0.4); }
@@ -242,7 +241,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offs
 .foot { background: #15151f; color: var(--white); padding-top: clamp(3rem, 6vw, 4.5rem); }
 .foot-grid { display: grid; gap: 2.25rem; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); padding-bottom: 2.5rem; }
 .foot-brand { display: grid; gap: 1rem; align-content: start; }
-.foot-brand img { width: 7.5rem; }
+.foot-brand img { width: auto; height: auto; max-width: 10.5rem; margin-left: -0.5rem; }
 .foot-brand p, .foot .plain, .foot-base { color: rgb(255 255 255 / 0.72); }
 .foot-title { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--coral-light); margin-bottom: 0.5rem; }
 .foot li a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; overflow-wrap: anywhere; line-height: 1.4; }

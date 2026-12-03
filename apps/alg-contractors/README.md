@@ -25,15 +25,32 @@ npm run build   # builds into dist/
 | Page wording | `src/pages/` |
 | Colours, type, layout | `src/styles/global.css` |
 | Menu | `src/data/site.ts` (`nav`) |
+| Which logo the site uses | `logo` in `src/data/site.ts`: `roofline`, `hexagon` or `frame` |
+| Logo option wording | `src/data/logos.ts` |
 
-Pages: Home, Services (and one page per roofing system), Work, About, Contact, 404.
+Pages: Home, Services (and one page per roofing system), Work, About, Contact, 404, and Logo options
+(`/brand/`, the client presentation of the redesigned logo).
 
 The contact form sends nothing itself and stores nothing: it opens WhatsApp or the visitor's email app
 with the message filled in. The site sets no cookies and loads nothing from other companies.
 
+## Logo options
+
+Three directions, with the recommended one (A, Roofline) currently applied to the demo:
+
+| Option | Folder in `public/brand/` |
+| --- | --- |
+| A: Roofline | `roofline/` |
+| B: Hexagon, rebuilt | `hexagon/` |
+| C: Open doorway | `frame/` |
+
+Each folder holds stacked and horizontal logos (colour, reversed, black, white) as SVG, icons, and PNG
+copies. The lettering is converted to shapes, so no font is needed. Colours: coral `#f25743`, deep coral
+`#bd3522`, navy `#1e1e2a`.
+
 ## Where the content came from
 
-All business facts, the three project photos and the logo come from the current ALG website
+All business facts, the three project photos and the old logo (`src/assets/logo-white.png`) come from the current ALG website
 (captured December 2026). Its testimonials, team list, project counts, awards and a Florence office are
 unfinished theme demo content and were **not** carried over.
 
@@ -50,11 +67,15 @@ unfinished theme demo content and were **not** carried over.
    for the redesign; their own service pages hold only filler text.
 8. **Photos**: confirm they show ALG's own work, and send more (especially roofing, before and after).
 9. **Real testimonials**, if they have them.
+10. **Logo**: which option, the exact wording under it, and a trade mark search before anything is printed.
 
 ## Going live on their domain
 
 1. In `astro.config.mjs` set `site: 'https://alg-contractors.co.uk'` and remove `base`.
 2. In `src/data/site.ts` set `concept: false` (removes the notice, allows search indexing and adds
    business details for search engines).
-3. Redirect old addresses that matter (`/about-us/`, `/our-services/`, `/contact-02/`, `/booking-form/`,
+3. Set `logo` to the chosen option, then delete `src/pages/brand.astro`, `src/data/logos.ts`,
+   `src/assets/logo-white.png`, the unused folders in `public/brand/` and the "Logo options" link in
+   `src/components/ConceptBar.astro` (and move the `LogoName` type into `src/data/site.ts`).
+4. Redirect old addresses that matter (`/about-us/`, `/our-services/`, `/contact-02/`, `/booking-form/`,
    `/services/<name>/`).

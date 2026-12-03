@@ -29,6 +29,7 @@ const business = {
   name: site.legalName,
   description: site.description,
   url: canonical,
+  logo: absolute(`/brand/${site.logo}/png/icon-1024.png`),
   telephone: '+447575767566',
   email: site.email,
   areaServed: 'London',
@@ -53,8 +54,9 @@ const business = {
     <link rel="canonical" href={canonical} />
     {site.concept && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#1e1e2a" />
-    <link rel="icon" type="image/png" href={href('/favicon.png')} />
-    <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
+    <link rel="icon" type="image/svg+xml" href={href(`/brand/${site.logo}/icon.svg`)} />
+    <link rel="icon" type="image/png" sizes="48x48" href={href(`/brand/${site.logo}/favicon-48.png`)} />
+    <link rel="apple-touch-icon" href={href(`/brand/${site.logo}/apple-touch-icon.png`)} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.concept ? `${site.name} (redesign concept)` : site.name} />
     <meta property="og:title" content={pageTitle} />

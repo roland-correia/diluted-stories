@@ -1,0 +1,248 @@
+---
+// The logo presentation for ALG: their current logo, three new directions shown
+// in real-world uses, and the files to download. Delete this page (and the two
+// unused folders in public/brand/) once a logo has been chosen and the site launches.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import oldLogo from '../assets/logo-white.png';
+import { logos } from '../data/logos';
+import { logoFile } from '../lib/logo';
+import { site } from '../data/site';
+import { href } from '../lib/paths';
+
+const colours = [
+  { name: 'ALG coral', hex: '#F25743', use: 'The accent, on navy and in large shapes' },
+  { name: 'Deep coral', hex: '#BD3522', use: 'Buttons and text on light backgrounds' },
+  { name: 'Navy ink', hex: '#1E1E2A', use: 'Backgrounds and body text' },
+  { name: 'Warm white', hex: '#FBF9F7', use: 'Page background' },
+];
+const downloads = [
+  { label: 'Stacked, colour', file: 'logo-stacked-colour' },
+  { label: 'Stacked, for dark backgrounds', file: 'logo-stacked-reversed' },
+  { label: 'Horizontal, colour', file: 'logo-horizontal-colour' },
+  { label: 'Horizontal, for dark backgrounds', file: 'logo-horizontal-reversed' },
+  { label: 'Stacked, one colour black', file: 'logo-stacked-black' },
+  { label: 'Stacked, one colour white', file: 'logo-stacked-white' },
+] as const;
+---
+
+<Base title="Logo options" description="Logo redesign options for ALG Contractors." path="/brand/">
+  <PageHead kicker="Logo redesign" title="Three directions for ALG" intro="Each one keeps your coral and navy. A is our recommendation and is the one on the demo site." />
+
+  <section class="section now" aria-labelledby="now-title">
+    <div class="wrap now-grid">
+      <div>
+        <p class="kicker">Where we start</p>
+        <h2 id="now-title">Your current logo</h2>
+        <ul class="ticks">
+          <li>The hexagon and the letters ALG are familiar, and worth respecting</li>
+          <li>Its thin double lines fade away at small sizes, such as a browser tab or phone icon</li>
+          <li>The version on your site is white only, so it needs a coloured box behind it</li>
+          <li>It does not say “Contractors” or hint at building or roofing</li>
+        </ul>
+      </div>
+      <div class="old"><Image src={oldLogo} alt="The current ALG logo: white double-lined hexagon around the letters ALG on a coral square" width={260} /></div>
+    </div>
+  </section>
+
+  {
+    logos.map((logo) => {
+      const stacked = logoFile(logo.id, 'logo-stacked-colour');
+      const stackedDark = logoFile(logo.id, 'logo-stacked-reversed');
+      const wide = logoFile(logo.id, 'logo-horizontal-colour');
+      const black = logoFile(logo.id, 'logo-stacked-black');
+      const icon = logoFile(logo.id, 'icon');
+      return (
+        <section class="section option" id={logo.id} aria-labelledby={`${logo.id}-title`}>
+          <div class="wrap">
+            <div class="option-head">
+              <div>
+                <p class="kicker">Option {logo.letter}{logo.recommended ? ' · Recommended' : ''}</p>
+                <h2 id={`${logo.id}-title`}>{logo.title}</h2>
+                <p class="intro">{logo.idea}</p>
+              </div>
+              <ul class="ticks">{logo.why.map((w) => <li>{w}</li>)}</ul>
+            </div>
+
+            <div class="swatches">
+              <figure class="tile light"><img {...stacked} alt={`${logo.title} logo, stacked, in colour`} /><figcaption>Main logo</figcaption></figure>
+              <figure class="tile ink"><img {...stackedDark} alt={`${logo.title} logo on navy`} /><figcaption>On navy</figcaption></figure>
+              <figure class="tile light mono"><img {...black} alt={`${logo.title} logo in black only`} /><figcaption>One colour</figcaption></figure>
+              <figure class="tile light wide"><img {...wide} alt={`${logo.title} logo, horizontal`} /><figcaption>Horizontal, for headers and vehicles</figcaption></figure>
+            </div>
+
+            <h3 class="uses-title">In use (mock-ups)</h3>
+            <div class="mocks">
+              <figure class="mock">
+                <div class="stage cards-stage">
+                  <div class="bizcard back"><img {...stackedDark} alt="" /></div>
+                  <div class="bizcard front">
+                    <img {...wide} alt="" />
+                    <p><b>{site.founder}</b>Founder</p>
+                    <p>{site.phone.display}<br />{site.email}</p>
+                  </div>
+                </div>
+                <figcaption>Business card</figcaption>
+              </figure>
+
+              <figure class="mock">
+                <div class="stage">
+                  <div class="van">
+                    <div class="van-body">
+                      <img {...wide} alt="" />
+                      <span>{site.phone.display}</span>
+                    </div>
+                    <div class="van-cab"><i></i></div>
+                    <b class="wheel one"></b><b class="wheel two"></b>
+                  </div>
+                </div>
+                <figcaption>Van side</figcaption>
+              </figure>
+
+              <figure class="mock">
+                <div class="stage">
+                  <div class="board">
+                    <img {...stackedDark} alt="" />
+                    <p>Working here<br /><b>{site.phone.display}</b></p>
+                  </div>
+                  <div class="posts"><i></i><i></i></div>
+                </div>
+                <figcaption>Site board</figcaption>
+              </figure>
+
+              <figure class="mock">
+                <div class="stage icons">
+                  <img class="avatar" {...icon} alt="" />
+                  <div class="phone-icon"><img {...icon} alt="" /><span>ALG</span></div>
+                  <div class="tab"><img {...icon} alt="" /><span>ALG Contractors</span></div>
+                </div>
+                <figcaption>WhatsApp photo, phone icon and browser tab</figcaption>
+              </figure>
+            </div>
+
+            <details class="downloads">
+              <summary>Download option {logo.letter} files</summary>
+              <ul>
+                {downloads.map((d) => (
+                  <li>
+                    <span>{d.label}</span>
+                    <a href={href(`/brand/${logo.id}/${d.file}.svg`)} download>SVG</a>
+                    <a href={href(`/brand/${logo.id}/png/${d.file}.png`)} download>PNG</a>
+                  </li>
+                ))}
+                <li>
+                  <span>Icon</span>
+                  <a href={href(`/brand/${logo.id}/icon.svg`)} download>SVG</a>
+                  <a href={href(`/brand/${logo.id}/png/icon-1024.png`)} download>PNG</a>
+                </li>
+              </ul>
+            </details>
+          </div>
+        </section>
+      );
+    })
+  }
+
+  <section class="section tint colours" aria-labelledby="colour-title">
+    <div class="wrap">
+      <p class="kicker">Colour</p>
+      <h2 id="colour-title">Your colours, made to work harder</h2>
+      <ul class="palette">
+        {colours.map((c) => (
+          <li>
+            <i style={`background:${c.hex}`}></i>
+            <b>{c.name}</b>
+            <span>{c.hex}</span>
+            <p>{c.use}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section next" aria-labelledby="next-title">
+    <div class="wrap">
+      <h2 id="next-title">What we need from you</h2>
+      <ol class="ticks">
+        <li>Which direction: A, B or C?</li>
+        <li>Should it read “Contractors” or something longer, such as “Contractors &amp; Roofers”?</li>
+        <li>Where will it be used first: website, van, workwear, site boards?</li>
+      </ol>
+      <p class="intro">Before printing, a trade mark search is worth doing. The files here are vector artwork a printer can use at any size.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .now-grid { display: grid; gap: 2rem; align-items: center; }
+  .now h2, .option h2 { margin-bottom: 1rem; }
+  .old { display: grid; place-items: center; padding: 2.5rem 1.5rem; border-radius: var(--radius-lg); background: #e0534a; }
+  @media (min-width: 52rem) { .now-grid { grid-template-columns: 1.3fr 1fr; gap: 4rem; } }
+
+  .option { border-top: 1px solid var(--line); }
+  .option-head { display: grid; gap: 1.5rem; margin-bottom: 2rem; }
+  @media (min-width: 52rem) { .option-head { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; } }
+
+  .swatches { display: grid; gap: 1rem; }
+  @media (min-width: 48rem) { .swatches { grid-template-columns: repeat(3, 1fr); } .swatches .wide { grid-column: 1 / -1; } }
+  .tile { display: grid; grid-template-rows: 1fr auto; place-items: center; gap: 1rem; min-height: 17rem; padding: 2rem 1.5rem 1rem; border-radius: var(--radius); border: 1px solid var(--line); }
+  .tile.light { background: var(--white); }
+  .tile.ink { background: var(--ink); border-color: var(--ink); color: var(--white); }
+  .tile img { width: auto; height: auto; max-width: 100%; max-height: 11rem; align-self: center; }
+  .tile.wide { min-height: 12rem; }
+  .tile.wide img { width: min(32rem, 100%); }
+  .tile figcaption { font-size: 0.85rem; font-weight: 700; opacity: 0.75; }
+
+  .uses-title { margin: 2.5rem 0 1rem; }
+  .mocks { display: grid; gap: 1.25rem; }
+  @media (min-width: 48rem) { .mocks { grid-template-columns: 1fr 1fr; } }
+  .mock figcaption { padding-top: 0.5rem; font-weight: 700; }
+  .stage { container-type: inline-size; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius); background: linear-gradient(160deg, #e9e3da, #d6cec2); }
+
+  .cards-stage { display: block; }
+  .bizcard { position: absolute; width: 62cqw; aspect-ratio: 85 / 55; border-radius: 1.2cqw; box-shadow: 0 3cqw 6cqw -3cqw rgb(30 30 42 / 0.55); }
+  .bizcard.back { left: 7cqw; top: 6cqw; transform: rotate(-6deg); background: var(--ink); display: grid; place-items: center; }
+  .bizcard.back img { width: 46%; height: auto; max-height: 76%; object-fit: contain; }
+  .bizcard.front { right: 6cqw; bottom: 5cqw; transform: rotate(3deg); background: var(--white); display: flex; flex-direction: column; justify-content: space-between; padding: 4.5cqw; font-size: 2.5cqw; line-height: 1.45; }
+  .bizcard.front img { width: 70%; height: auto; max-height: 9cqw; object-fit: contain; object-position: left; }
+  .bizcard.front b { display: block; font-size: 3cqw; }
+
+  .van { position: relative; width: 86cqw; height: 40cqw; display: flex; align-items: flex-end; padding-bottom: 5cqw; }
+  .van-body { width: 62cqw; height: 34cqw; background: var(--white); border-radius: 3cqw 1cqw 1cqw 1cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqw; border-bottom: 2.4cqw solid var(--coral-deep); }
+  .van-body img { width: 50cqw; height: auto; max-height: 15cqw; object-fit: contain; }
+  .van-body span { font-weight: 900; font-size: 4.6cqw; letter-spacing: -0.01em; }
+  .van-cab { width: 24cqw; height: 27cqw; background: var(--white); border-radius: 0 9cqw 2cqw 0; border-left: 0.4cqw solid #d9d4cc; border-bottom: 2.4cqw solid var(--coral-deep); position: relative; }
+  .van-cab i { position: absolute; left: 3cqw; top: 3cqw; width: 14cqw; height: 10cqw; background: #4a4a5c; border-radius: 1cqw 6cqw 1cqw 1cqw; }
+  .wheel { position: absolute; bottom: 0; width: 11cqw; height: 11cqw; border-radius: 50%; background: #22222c; border: 3cqw solid #22222c; box-shadow: inset 0 0 0 3cqw #b9b4ac; }
+  .wheel.one { left: 9cqw; }
+  .wheel.two { right: 7cqw; }
+
+  .board { width: 62cqw; padding: 5cqw 5cqw 4cqw; background: var(--ink); color: var(--white); border-radius: 1.5cqw; display: flex; flex-direction: column; align-items: center; gap: 3cqw; text-align: center; border-top: 2.4cqw solid var(--coral); }
+  .board img { width: 34cqw; height: auto; max-height: 24cqw; object-fit: contain; }
+  .board p { font-size: 3.4cqw; line-height: 1.35; }
+  .board b { font-size: 5cqw; }
+  .posts { display: flex; gap: 38cqw; }
+  .posts i { width: 2.4cqw; height: 9cqw; background: #6d665d; }
+
+  .icons { flex-direction: row; gap: 4cqw; }
+  .avatar { width: 22cqw; height: 22cqw; border-radius: 50%; box-shadow: 0 2cqw 5cqw -2cqw rgb(30 30 42 / 0.5); }
+  .phone-icon { display: grid; justify-items: center; gap: 1.5cqw; font-size: 3cqw; font-weight: 700; }
+  .phone-icon img { width: 16cqw; height: 16cqw; }
+  .tab { display: flex; align-items: center; gap: 1.4cqw; padding: 2cqw 2.5cqw; background: var(--white); border-radius: 1.6cqw 1.6cqw 0 0; font-size: 2.6cqw; font-weight: 700; white-space: nowrap; }
+  .tab img { width: 16px; height: 16px; }
+
+  .downloads { margin-top: 1.5rem; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 1.25rem; }
+  .downloads summary { min-height: 3.25rem; display: flex; align-items: center; font-weight: 800; cursor: pointer; }
+  .downloads li { display: flex; align-items: center; gap: 0.5rem; border-top: 1px solid var(--line); }
+  .downloads span { flex: 1; padding-block: 0.5rem; }
+  .downloads a { display: grid; place-items: center; min-width: 3.5rem; min-height: 2.75rem; font-weight: 800; color: var(--coral-deep); }
+
+  .palette { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); margin-top: 2rem; }
+  .palette li { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; }
+  .palette i { display: block; height: 6rem; border-radius: 0.75rem; border: 1px solid var(--line); margin-bottom: 0.75rem; }
+  .palette b { display: block; }
+  .palette span { font-size: 0.9rem; color: var(--muted); }
+  .palette p { font-size: 0.92rem; margin-top: 0.35rem; }
+  .next ol { margin: 1.5rem 0; }
+</style>
