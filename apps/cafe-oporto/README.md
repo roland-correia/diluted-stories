@@ -30,7 +30,8 @@ npm run check && npm run build
 | Colours, type and layout | `src/styles/global.css` |
 | Photos | `src/assets/photos/` |
 | Logo (vector, traced from their boat artwork and poster lettering) | `public/brand/` |
-| Painted drawings (dishes, drinks, chalk sign, boat on the Douro) | `src/components/art/ink/` |
+| Painted drawings (dishes, drinks, boat on the Douro) | `src/components/art/ink/` |
+| The chalk sign | `src/assets/sign/`, `src/components/art/ink/Sign.astro` |
 | The clickable pastel de nata and its wording | `src/components/art/NataDiagram.astro` |
 | Coffee cups, jacket potato and street map drawings | `src/components/art/` |
 | The painted texture used on drawings | `src/components/PaintDefs.astro` |
@@ -44,8 +45,8 @@ npm run check && npm run build
   with the navy of the logo. They are set at the top of `src/styles/global.css`.
 - Drawings are painted in those colours with a brown line, on a patch of glazed tiles with a wooden
   edge. The only movement is gentle: steam, the boat and the river. Nothing draws itself in.
-- Handwriting (Caveat) is only for notes with arrows and for the chalk sign. Everything else is
-  Fraunces and Figtree.
+- Handwriting (Caveat) is only for notes with arrows and the map. Everything else is Fraunces and
+  Figtree. The words on the chalk sign are the café's own lettering, not a font.
 - Each page gives the address and opening hours once. They are in the footer, except on the Visit
   page, which gives them in full and has a short footer.
 
@@ -53,7 +54,7 @@ npm run check && npm run build
 
 - **Home:** the counter, today's deals with a painting each (the one being served is marked), a
   pastel de nata taken apart into five parts you can choose, with a short history, dishes from the
-  menu, the tile panel brought to life, counter photos and the café's chalk sign.
+  menu, the tile panel brought to life and the café's chalk sign.
 - **Menu:** the full menu as real text, searchable and readable on a phone, in place of one picture.
   Includes a coffee guide, a jacket potato builder and a print button.
 - **Our café:** their story and a painting of a rabelo sailing from the vineyards to Porto.
@@ -67,8 +68,11 @@ know about bank holidays.
 - Words, hours, contact details and menu: caféoporto.com, December 2026.
 - Logo and photos: downloaded from caféoporto.com. The counter photo, the photo of the tile panel
   and the menu poster were supplied directly for this project.
-- All the dish, drink, sign, map and river drawings were painted for this site as SVG. The chalk sign
-  follows the café's own pavement sign, and the tile border is redrawn from their panel.
+- All the dish, drink, map and river drawings were painted for this site as SVG, and the tile border
+  is redrawn from their panel.
+- The chalk sign's lettering, laurel and cup are traced from the photo of the café's pavement sign on
+  caféoporto.com, with the perspective straightened. A sliver at the top of the "W" and two faint
+  spots by the cup were filled in. The wooden stand is drawn.
 - The moving panel is the supplied photo. `backdrop.jpg` is that photo with the boat and one gull
   painted out, and `mask.png` marks the boat (red), river (green) and gull (blue). The panel is signed
   "Da Corte".
@@ -111,7 +115,7 @@ real is unlawful in the UK. Add genuine ones, with permission, if the owners can
 ## Going live on their own domain
 
 1. In `astro.config.mjs`, set `site` to their domain and remove `base`.
-2. In `src/data/site.ts`, set `concept: false` (removes the concept bar, allows search engines and
-   adds the business details search engines read).
+2. In `src/data/site.ts`, set `concept: false` (removes the concept bar and the "Demo by Diluted
+   Stories" footer line, allows search engines and adds the business details search engines read).
 3. Redirect the old addresses: `/home` to `/`, `/about-cafe-oporto` to `/our-cafe/`,
    `/contact-us` to `/visit/`. `/menu` stays as it is.

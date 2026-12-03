@@ -56,6 +56,12 @@ const { short = false } = Astro.props;
   </div>
   <div class="wrap foot-end">
     <ul>{nav.map((item) => <li><a href={href(item.path)}>{item.label}</a></li>)}</ul>
-    <p>{site.concept ? 'Concept website, not yet the official one.' : `© ${new Date().getFullYear()} ${site.name}`}</p>
+    {
+      site.concept ? (
+        <p>Demo by <a href="https://dilutedstories.com/">Diluted Stories</a></p>
+      ) : (
+        <p>© {new Date().getFullYear()} {site.name}</p>
+      )
+    }
   </div>
 </footer>

@@ -1,82 +1,31 @@
 ---
-// The café's pavement sign, painted after the real one: a chalk board in a wooden
-// stand on a metal table. The words are theirs.
-const swirls: [number, number, number][] = [
-  [70, 408, 22], [108, 424, 24], [152, 436, 23], [206, 442, 25], [262, 444, 24], [318, 440, 25],
-  [372, 430, 23], [418, 414, 21], [96, 392, 18], [388, 394, 19], [135, 405, 20], [345, 410, 22],
-];
-const leaves: [number, number, number][] = [
-  [132, 262, 18], [130, 277, 4], [133, 292, -12], [140, 305, -30], [151, 316, -48], [165, 323, -66], [181, 326, -82],
-];
+// The café's pavement sign. The lettering, laurel and cup are traced from the
+// chalk on the real one, so the handwriting is theirs; the wooden stand is drawn.
+// The chalk steam sits in its own layer so that it can sway.
+import art from '../../../assets/sign/sign.svg?url';
+import steam from '../../../assets/sign/steam.json';
 ---
 
-<svg class="art sign" viewBox="0 0 480 486" role="img" aria-label="The café’s chalk sign on a pavement table, reading: We don’t have WiFi. Talk to each other. Pretend it’s 1995.">
-  <g filter="url(#paint)">
-    <ellipse class="shade" cx="246" cy="446" rx="232" ry="38" />
-    <path class="stem" d="M222 456h36l4 22h-44Z" />
-    <path class="rim" d="M8 408C8 446 112 470 240 470S472 446 472 408V418C472 458 368 482 240 482S8 458 8 418Z" />
-    <ellipse class="metal" cx="240" cy="408" rx="232" ry="62" />
-    {swirls.map(([x, y, r]) => <path class="swirl" d={`M${x - r} ${y}a${r} ${r * 0.34} 0 1 1 ${r * 1.7} ${r * 0.2}`} />)}
-    <ellipse class="shade" cx="244" cy="398" rx="180" ry="18" />
-
-    <path class="board" d="M112 22L376 14L380 372L106 372Z" />
-    <path class="mahogany" d="M84 214Q84 202 96 202Q108 202 108 214L112 372H86Z" />
-    <path class="mahogany" d="M376 214Q376 202 388 202Q400 202 400 214L398 372H374Z" />
-    <path class="lite ns" d="M90 216h5l4 152h-6ZM382 216h5v152h-6Z" />
-    <path class="mahogany" d="M66 372Q66 362 78 362H406Q418 362 418 372V386Q418 398 404 398H80Q66 398 66 386Z" />
-    <path class="lite ns" d="M76 368H408V373H76Z" />
-
-    <g transform="translate(46 404)">
-      <ellipse class="white" cx="26" cy="30" rx="40" ry="12" />
-      <path class="white" d="M45 8C62 6 63 24 44 25L44 20C54 19 54 11 45 13Z" />
-      <path class="white" d="M4 6C4 22 13 33 26 33S48 22 48 6Z" />
-      <path class="blue ns" d="M6 13C15 18 37 18 46 13L45 19C36 23 16 23 7 19Z" />
-      <ellipse class="white" cx="26" cy="6" rx="22" ry="7" />
-      <ellipse class="crema t" cx="26" cy="7" rx="17" ry="4.500" />
-    </g>
-    <g transform="translate(396 348)">
-      <ellipse class="white" cx="28" cy="94" rx="34" ry="9" />
-      <path class="foam" d="M8 8L16 90Q28 96 40 90L48 8Z" />
-      <path class="milk ns" d="M10 24Q28 32 46 24L39 86H17Z" />
-      <path class="coffee ns" d="M13.500 58Q28 64 42.500 58L40 90Q28 96 16 90Z" />
-      <path d="M8 8L16 90Q28 96 40 90L48 8" />
-      <ellipse class="foam" cx="28" cy="8" rx="20" ry="6" />
-      <path class="lite ns" d="M13 15L19 86L23 87L19 16Z" />
-    </g>
-  </g>
-
-  <g class="chalk" aria-hidden="true">
-    <text class="big" x="243" y="82">We don’t have</text>
-    <text class="wifi" x="243" y="140">WiFi</text>
-    <path class="green" d="M130 124H184M130 124l-12-11M130 124l-12 11M143 124l-12-11M143 124l-12 11M156 124l-12-11M156 124l-12 11" />
-    <path class="green" d="M303 124C320 122 338 126 356 124M344 114L358 124L343 134" />
-    <text x="243" y="192">Talk to each other.</text>
-    <text x="243" y="232">Pretend it’s</text>
-    <text class="big" x="262" y="276">1995.</text>
-    <path class="green" d="M128 250C126 296 150 326 196 327" />
-    {leaves.map(([x, y, a]) => (
-      <g transform={`translate(${x} ${y}) rotate(${a})`}>
-        <path class="leaflet" d="M0 0q-4-10-15-12q1 12 15 12ZM0 0q10-5 20-1q-9 10-20 1Z" />
-      </g>
-    ))}
-    <path class="white-line" d="M280 308H336C336 332 326 344 308 344S280 332 280 308ZM336 313C352 312 352 330 332 331M266 348C286 357 330 357 350 348" />
-    <path class="white-line steamy" d="M296 300c-7-8 7-13 0-22M310 298c-7-9 7-15 0-25M324 300c-7-8 7-13 0-22" />
-  </g>
-</svg>
+<div class="sign">
+  <img src={art} width="835" height="1000" loading="lazy" alt="The café’s chalk sign, lettered by hand: We don’t have WiFi. Talk to each other. Pretend it’s 1995." />
+  <svg viewBox="-235 -16 1670 2000" aria-hidden="true" focusable="false">
+    {steam.map((strand) => <g class="strand" set:html={strand} />)}
+  </svg>
+</div>
 
 <style>
-  .sign { max-width: 29rem; margin-inline: auto; }
-  .sign .metal { fill: #bcb7ad; }
-  .sign .rim { fill: #918b80; }
-  .sign .stem { fill: #7d786e; }
-  .sign .swirl { fill: none; stroke: #e9e6de; stroke-width: 2.4; opacity: 0.4; }
-  .sign .board { fill: #2b2829; }
-  .sign .mahogany { fill: #a4502c; }
-  .chalk text { fill: #f7f3ea; stroke: none; font: 600 37px var(--hand); text-anchor: middle; }
-  .chalk text.big { font-size: 46px; }
-  .chalk text.wifi { fill: #a6dd72; font-size: 60px; letter-spacing: 0.02em; }
-  .chalk .green { fill: none; stroke: #a6dd72; stroke-width: 3.2; }
-  .chalk .leaflet { fill: #a6dd72; stroke: none; }
-  .chalk .white-line { fill: none; stroke: #f7f3ea; stroke-width: 2.6; }
-  .chalk .steamy { opacity: 0.75; }
+  .sign { position: relative; width: min(100%, 26rem); margin-inline: auto; }
+  .sign img { display: block; width: 100%; height: auto; }
+  .sign svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .strand { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 4.6s ease-in-out infinite alternate; }
+  .strand:nth-child(2) { animation-delay: -1.2s; }
+  .strand:nth-child(3) { animation-delay: -2.7s; }
+  .strand:nth-child(4) { animation-delay: -3.6s; }
+  @keyframes sway {
+    from { transform: skewX(-3deg) scaleY(0.98); opacity: 0.75; }
+    to { transform: skewX(3deg) scaleY(1.03); opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .strand { animation: none; }
+  }
 </style>
