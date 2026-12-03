@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-white.png';
+import { nav, site, waLink, mapLink } from '../data/site';
+import { roofing } from '../data/services';
+import { href } from '../lib/paths';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <Image src={logo} alt={site.legalName} width={120} densities={[1, 2]} />
+      <p>{site.description}</p>
+    </div>
+    <div>
+      <h2 class="foot-title">Explore</h2>
+      <ul>
+        <li><a href={href('/')}>Home</a></li>
+        {nav.map((item) => <li><a href={href(item.path)}>{item.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="foot-title">Roofing</h2>
+      <ul>
+        {roofing.map((r) => <li><a href={href(`/services/${r.slug}/`)}>{r.name}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="foot-title">Contact</h2>
+      <ul>
+        <li><a href={site.phone.tel}>{site.phone.display}</a></li>
+        <li><a href={waLink(site.whatsapp.number)}>WhatsApp</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={mapLink}><span>{site.address.line}, {site.address.city} <span class="nowrap">{site.address.postcode}</span></span></a></li>
+        {site.hours.map((h) => <li class="plain">{h.days}: {h.time}</li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <p>© {year} {site.legalName}</p>
+    {site.concept && <p>Redesign concept by <a href="https://dilutedstories.com/">Diluted Stories</a></p>}
+  </div>
+</footer>

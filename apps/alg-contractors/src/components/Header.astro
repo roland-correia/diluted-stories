@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-white.png';
+import Icon from './Icon.astro';
+import { nav, site } from '../data/site';
+import { href } from '../lib/paths';
+
+interface Props {
+  path: string;
+}
+const { path } = Astro.props;
+---
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href={href('/')} aria-label={`${site.name} home`}>
+      <Image src={logo} alt="" width={92} densities={[1, 2, 3]} loading="eager" />
+      <span class="brand-name">Contractors</span>
+    </a>
+    <nav class="menu" aria-label="Main">
+      {
+        nav.map((item) => (
+          <a href={href(item.path)} aria-current={path.startsWith(item.path) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+    <a class="btn coral top-call" href={site.phone.tel}>
+      <Icon name="phone" />
+      <span>{site.phone.display}</span>
+    </a>
+  </div>
+</header>

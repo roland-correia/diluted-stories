@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import { site, waLink } from '../data/site';
+---
+
+<aside class="emergency" aria-labelledby="emergency-title">
+  <div class="wrap emergency-in">
+    <div>
+      <h2 id="emergency-title">Roof emergency?</h2>
+      <p>Message the emergency line on WhatsApp with your address and a photo of the problem.</p>
+    </div>
+    <a class="btn coral" href={waLink(site.emergency.number, 'Roofing emergency. My address is: ')}>
+      <Icon name="whatsapp" />Emergency: {site.emergency.display}
+    </a>
+  </div>
+</aside>

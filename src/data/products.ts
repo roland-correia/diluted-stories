@@ -1,4 +1,4 @@
-// Our own products, shown on the home page under "Under development".
+// Our own products and projects, shown on the home page under "Under development".
 // Each one is its own Astro project in apps/, built into /projects/<id>/ on this
 // site (see .github/workflows/deploy.yml).
 //
@@ -22,5 +22,11 @@ export const products: Product[] = [
     blurb:
       'A platform for Mandarin tutors and students, plus free five-minute lessons for beginners.',
     path: '/projects/5-minute-mandarin/',
+  },
+  {
+    id: 'alg-contractors',
+    name: 'ALG Contractors',
+    blurb: 'A website redesign concept for a family-run London design, build and roofing firm.',
+    path: '/projects/alg-contractors/',
   },
 ];

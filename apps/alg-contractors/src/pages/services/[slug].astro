@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import PageHead from '../../components/PageHead.astro';
+import Cta from '../../components/Cta.astro';
+import Emergency from '../../components/Emergency.astro';
+import { roofing } from '../../data/services';
+import { href } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return roofing.map((r) => ({ params: { slug: r.slug }, props: { service: r } }));
+}
+
+const { service } = Astro.props;
+const others = roofing.filter((r) => r.slug !== service.slug);
+const enquire = href(`/contact/?service=${encodeURIComponent(service.name)}`);
+---
+
+<Base title={service.name} description={`${service.name} in London and the surrounding areas. ${service.summary}`} path={`/services/${service.slug}/`}>
+  <PageHead kicker="Roofing" title={service.name} intro={service.summary}>
+    <div class="buttons">
+      <a class="btn coral" href={enquire}>Ask about this<Icon name="arrow" /></a>
+      <a class="btn outline-light" href={href('/services/')}>All services</a>
+    </div>
+  </PageHead>
+
+  <section class="section">
+    <div class="wrap detail">
+      <div>
+        <h2>What it is</h2>
+        <p class="intro">{service.what}</p>
+      </div>
+      <div class="panel">
+        <h3>Often used on</h3>
+        <ul class="ticks">{service.suits.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <div class="panel">
+        <h3>Worth discussing at your inspection</h3>
+        <ul class="ticks">{service.ask.map((s) => <li>{s}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" aria-labelledby="other-title">
+    <div class="wrap">
+      <h2 id="other-title">Other roofing systems</h2>
+      <ul class="chips">
+        {others.map((r) => <li><a href={href(`/services/${r.slug}/`)}>{r.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Emergency />
+  <Cta heading="Not sure which roof you need?" text="Book an inspection and talk it through." />
+</Base>

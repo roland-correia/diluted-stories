@@ -33,7 +33,7 @@ Stop it with `Ctrl+C`. `npm run dev` also shows **draft** blog posts.
 | The three services and the "how we work" steps | `src/data/services.ts` |
 | The team | `src/data/team.ts` |
 | What the site saves in browsers (Cookies policy page) | `src/data/storage.ts` |
-| The "Under development" products on the home page | `src/data/products.ts` |
+| The "Under development" projects on the home page | `src/data/products.ts` |
 | Wording on the home, contact and other pages | the file in `src/pages/` |
 | Colours, type and layout | `src/styles/global.css` |
 
@@ -77,14 +77,21 @@ Actions-based deploys ignore). `dilutedstories.com` needs these DNS records at t
 - Four `A` records on the apex (`@`): `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
 - A `CNAME` record for `www` pointing to `roland-correia.github.io`
 
-## Products under development
+## Products and projects under development
 
-Good Call and 5 Minute Mandarin live in `apps/`. Each is its own Astro project, with its own
-`README.md`, `package.json` and commands (run them from that app's folder). The deploy builds each
-one into `dist/projects/<app name>/`, so they are served at `dilutedstories.com/projects/good-call/`
-and `dilutedstories.com/projects/5-minute-mandarin/`. The home page cards for them come from
-`src/data/products.ts`. While a product is in development its card is plain text (not a link); add
-`live: true` to its entry there to make the card link to it.
+Good Call, 5 Minute Mandarin and the ALG Contractors website redesign live in `apps/`. Each is its own
+Astro project, with its own `README.md`, `package.json` and commands (run them from that app's folder).
+The deploy builds each one into `dist/projects/<app name>/`, so they are served at:
+
+- `dilutedstories.com/projects/good-call/`
+- `dilutedstories.com/projects/5-minute-mandarin/`
+- `dilutedstories.com/projects/alg-contractors/`
+
+The home page cards for them come from `src/data/products.ts`. While a project is in development its
+card is plain text (not a link); add `live: true` to its entry there to make the card link to it.
+
+To add another one: create `apps/<name>/`, add its name to the loop in `.github/workflows/deploy.yml`,
+and add a card to `src/data/products.ts`.
 
 ## Other files
 

@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHead from '../components/PageHead.astro';
+import Emergency from '../components/Emergency.astro';
+import { roofing } from '../data/services';
+import { site, waLink, mapLink } from '../data/site';
+
+const options = ['Design and build', 'Refurbishment', 'Renovation', 'Roof inspection', ...roofing.map((r) => r.name), 'Something else'];
+---
+
+<Base title="Contact" description="Call, WhatsApp or email ALG Contractors, or send the details of your project." path="/contact/">
+  <PageHead kicker="Contact" title="Request a visit" intro="Call, message or send the details of your project." />
+
+  <section class="section">
+    <div class="wrap contact">
+      <div class="contact-side">
+        <ul class="contact-list">
+          <li><a href={site.phone.tel}><Icon name="phone" /><span><small>Call</small>{site.phone.display}</span></a></li>
+          <li><a href={waLink(site.whatsapp.number)}><Icon name="whatsapp" /><span><small>WhatsApp</small>{site.whatsapp.display}</span></a></li>
+          <li><a href={`mailto:${site.email}`}><Icon name="mail" /><span><small>Email</small>{site.email}</span></a></li>
+          <li><a href={mapLink}><Icon name="pin" /><span><small>Address</small>{site.address.line}, {site.address.city} {site.address.postcode}</span></a></li>
+        </ul>
+        <div class="panel">
+          <h2 class="small-title"><Icon name="clock" />Opening hours</h2>
+          <dl class="hours">
+            {site.hours.map((h) => (
+              <div>
+                <dt>{h.days}</dt>
+                <dd>{h.time}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+
+      <div class="panel form-panel">
+        <h2>Tell us about the job</h2>
+        <noscript><p>Please call, WhatsApp or email us using the details on this page.</p></noscript>
+        <form id="enquiry" hidden data-whatsapp={site.whatsapp.number} data-email={site.email}>
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" autocomplete="name" required />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-phone">Phone <span>(optional)</span></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" />
+            </div>
+            <div class="field">
+              <label for="f-postcode">Postcode <span>(optional)</span></label>
+              <input id="f-postcode" name="postcode" autocomplete="postal-code" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-service">What do you need?</label>
+            <select id="f-service" name="service" required>
+              <option value="">Choose one</option>
+              {options.map((o) => <option value={o}>{o}</option>)}
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-details">Details <span>(optional)</span></label>
+            <textarea id="f-details" name="details" rows="4"></textarea>
+          </div>
+          <div class="buttons">
+            <button class="btn coral" type="submit" value="whatsapp"><Icon name="whatsapp" />Send on WhatsApp</button>
+            <button class="btn outline" type="submit" value="email"><Icon name="mail" />Send by email</button>
+          </div>
+          <p class="note">This opens WhatsApp or your email app with your message ready to send. Nothing is stored on this website.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <Emergency />
+
+  <script>
+    import '../scripts/enquiry.ts';
+  </script>
+</Base>

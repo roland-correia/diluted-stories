@@ -35,12 +35,12 @@ jobs:
       - run: npm run check
       - run: npm run build
 
-      # Each folder in apps/ is its own Astro project (our products under
-      # development). Each is built the same way and served from
+      # Each folder in apps/ is its own Astro project (our products and projects
+      # under development). Each is built the same way and served from
       # dilutedstories.com/projects/<its name>/.
       - name: Install, type-check and build each app
         run: |
-          for app in good-call 5-minute-mandarin; do
+          for app in good-call 5-minute-mandarin alg-contractors; do
             echo "::group::$app"
             npm --prefix "apps/$app" ci
             npm --prefix "apps/$app" run check

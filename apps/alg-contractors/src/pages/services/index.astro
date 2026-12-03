@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import PageHead from '../../components/PageHead.astro';
+import Cta from '../../components/Cta.astro';
+import Emergency from '../../components/Emergency.astro';
+import { building, roofing } from '../../data/services';
+import { photos } from '../../data/photos';
+import { href } from '../../lib/paths';
+---
+
+<Base title="Services" description="Interior and exterior design, build, refurbishment and renovation, plus six roofing systems, across London." path="/services/">
+  <PageHead kicker="Services" title="What we do" intro="Interior and exterior construction, design and renovation, and roofing, for homes and commercial buildings." />
+
+  <section class="section" aria-labelledby="build-title">
+    <div class="wrap split reverse">
+      <div class="split-text">
+        <h2 id="build-title">Interiors and exteriors</h2>
+        <dl class="rows">
+          {building.map((b) => (
+            <div>
+              <dt>{b.title}</dt>
+              <dd>{b.text}</dd>
+            </div>
+          ))}
+        </dl>
+        <a class="btn coral" href={href('/contact/')}>Request a visit<Icon name="arrow" /></a>
+      </div>
+      <figure class="split-photo">
+        <Image src={photos.livingLight.src} alt={photos.livingLight.alt} widths={[480, 800, 1200]} sizes="(min-width: 60rem) 36rem, 100vw" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section dark" aria-labelledby="roof-title">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="kicker">Roofing</p>
+          <h2 id="roof-title">Roofing systems</h2>
+        </div>
+        <a class="btn outline-light" href={href('/contact/?service=Roof%20inspection')}>Book a roof inspection<Icon name="arrow" /></a>
+      </div>
+      <ul class="cards">
+        {roofing.map((r) => (
+          <li>
+            <a class="card" href={href(`/services/${r.slug}/`)}>
+              <h3>{r.name}</h3>
+              <p>{r.summary}</p>
+              <span class="go"><Icon name="arrow" /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Emergency />
+  <Cta />
+</Base>

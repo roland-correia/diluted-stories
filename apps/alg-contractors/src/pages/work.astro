@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Cta from '../components/Cta.astro';
+import { photos } from '../data/photos';
+
+const work = [photos.livingDark, photos.kitchen, photos.livingLight];
+---
+
+<Base title="Our work" description="Interior projects by ALG Contractors: living spaces, panelling, ceilings and kitchens." path="/work/">
+  <PageHead kicker="Our work" title="Finished spaces" intro="A look at interiors: ceilings and lighting, wall panelling, and kitchens." />
+
+  <section class="section">
+    <div class="wrap work-list">
+      {work.map((p, i) => (
+        <figure class="work">
+          <Image src={p.src} alt={p.alt} widths={[640, 960, 1280, 1600]} sizes="(min-width: 76rem) 72rem, 100vw" loading={i === 0 ? 'eager' : 'lazy'} />
+          <figcaption>
+            <h2>{p.title}</h2>
+            <p>{p.detail}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <Cta heading="Have a space like this in mind?" />
+</Base>
