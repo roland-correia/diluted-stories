@@ -16,8 +16,7 @@ export const site = {
   area: 'London and the surrounding areas',
   founder: 'Mr Zaher Sayed',
 
-  // CONFIRM: their site says "more than four decades of experience" and also
-  // "serving the greater London area since 2004".
+  // Confirmed December 2026: use four decades (their old site also said "since 2004").
   experience: 'More than four decades of construction experience',
 
   phone: { display: '07575 767566', tel: 'tel:+447575767566' },
@@ -29,17 +28,15 @@ export const site = {
   // Their footer also gives a flat number; it is left off here on purpose.
   address: { line: '5 Golborne Road', city: 'London', postcode: 'W10 5PZ' },
 
-  // CONFIRM: their site gives three different sets of hours. These are from the
-  // contact page, the most detailed of the three.
-  hours: [
-    { days: 'Monday to Friday', time: '9:00am to 7:30pm' },
-    { days: 'Saturday', time: '10:00am to 4:00pm' },
-  ],
+  // Working hours confirmed December 2026: 8am to 7pm.
+  // CONFIRM the days: Monday to Saturday follows the header of their old site.
+  hours: [{ days: 'Monday to Saturday', time: '8:00am to 7:00pm' }],
 } as const;
 
 export const nav = [
   { label: 'Services', path: '/services/' },
   { label: 'Work', path: '/work/' },
+  { label: 'Planning', path: '/planning/' },
   { label: 'About', path: '/about/' },
   { label: 'Contact', path: '/contact/' },
 ] as const;

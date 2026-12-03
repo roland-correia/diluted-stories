@@ -1,0 +1,117 @@
+---
+// A cut-through of a London house showing where ALG's work happens. The numbers
+// match the list beside it; pointing at a list item highlights its number.
+const marks = [
+  { n: 1, x: 262, y: 150 },
+  { n: 2, x: 505, y: 112 },
+  { n: 3, x: 640, y: 306 },
+  { n: 4, x: 252, y: 298 },
+  { n: 5, x: 612, y: 412 },
+  { n: 6, x: 770, y: 452 },
+];
+---
+
+<svg class="house" viewBox="0 0 800 560" role="img" aria-label="Cut-through of a house with a pitched roof, chimney, bedrooms, living room and a kitchen extension with a green roof, numbered one to six">
+  <rect width="800" height="560" rx="24" fill="#f0ebe5" />
+  <g stroke="#dcd3c7" stroke-width="1">
+    {Array.from({ length: 19 }, (_, i) => <line x1={40 * (i + 1)} y1="0" x2={40 * (i + 1)} y2="560" />)}
+    {Array.from({ length: 13 }, (_, i) => <line x1="0" y1={40 * (i + 1)} x2="800" y2={40 * (i + 1)} />)}
+  </g>
+
+  <!-- ground -->
+  <rect x="0" y="500" width="800" height="60" fill="#d8cdbd" />
+  <path d="M0 500H800" stroke="#1e1e2a" stroke-width="4" />
+
+  <!-- chimney -->
+  <g>
+    <rect x="444" y="86" width="46" height="130" fill="#b8644c" stroke="#1e1e2a" stroke-width="4" />
+    <path d="M446 104h42M446 122h42M446 140h42M446 158h42M467 86v18M456 104v18M478 122v18M456 140v18" stroke="#e9cabd" stroke-width="2" />
+    <rect x="452" y="64" width="12" height="22" fill="#c9765c" stroke="#1e1e2a" stroke-width="3" />
+    <rect x="470" y="64" width="12" height="22" fill="#c9765c" stroke="#1e1e2a" stroke-width="3" />
+    <path d="M443 175l13 0 0 10 12 0 0 10 12 0 0 10 12 0" fill="none" stroke="#aab4bf" stroke-width="7" />
+  </g>
+
+  <!-- house shell -->
+  <path d="M180 500V232H520V500Z" fill="#fffdfa" />
+  <path d="M180 232L350 96L520 232Z" fill="#fbf2e8" />
+  <!-- roof, cut through -->
+  <path d="M152 254L350 94L548 254" fill="none" stroke="#f25743" stroke-width="22" stroke-linejoin="miter" />
+  <path d="M168 258L350 111L532 258" fill="none" stroke="#f4d78b" stroke-width="7" />
+  <!-- loft room -->
+  <rect x="318" y="150" width="64" height="44" fill="#cfe3ee" stroke="#1e1e2a" stroke-width="4" />
+  <path d="M350 150v44M318 172h64" stroke="#1e1e2a" stroke-width="2.5" />
+  <path d="M232 226h62v-8h-62zM240 226v6M286 226v6" fill="#8a6a50" stroke="#8a6a50" stroke-width="3" />
+  <rect x="404" y="204" width="34" height="28" fill="#d9b58a" stroke="#1e1e2a" stroke-width="2.5" />
+
+  <!-- floors and walls -->
+  <path d="M180 232H520M180 366H520" stroke="#1e1e2a" stroke-width="10" />
+  <path d="M180 232V500M520 232V376M520 466V500" stroke="#1e1e2a" stroke-width="12" />
+  <path d="M370 232V366" stroke="#1e1e2a" stroke-width="6" />
+
+  <!-- bedroom -->
+  <g>
+    <rect x="186" y="237" width="181" height="124" fill="#fdeae6" />
+    <rect x="206" y="320" width="112" height="24" rx="5" fill="#f25743" />
+    <rect x="206" y="306" width="30" height="16" rx="6" fill="#fff" stroke="#1e1e2a" stroke-width="2" />
+    <path d="M200 290v71M318 320v41M206 344v17" stroke="#1e1e2a" stroke-width="6" />
+    <rect x="270" y="258" width="58" height="34" fill="#fff" stroke="#1e1e2a" stroke-width="3" />
+    <path d="M274 286l16-16 12 11 10-8 12 13" fill="none" stroke="#bd3522" stroke-width="2.5" />
+  </g>
+  <!-- bathroom -->
+  <g>
+    <rect x="373" y="237" width="141" height="124" fill="#e6f0f5" />
+    <path d="M373 270h141M373 304h141M373 338h141M406 237v124M440 237v124M474 237v124" stroke="#cddde6" stroke-width="2" />
+    <path d="M398 322h96v10c0 14-8 22-22 22h-52c-14 0-22-8-22-22z" fill="#fff" stroke="#1e1e2a" stroke-width="3.5" />
+    <path d="M488 322v-46h-16v8" fill="none" stroke="#1e1e2a" stroke-width="3.5" />
+    <path d="M416 354v7M476 354v7" stroke="#1e1e2a" stroke-width="4" />
+  </g>
+  <!-- living room -->
+  <g>
+    <rect x="186" y="371" width="328" height="127" fill="#fbf7f1" />
+    <rect x="205" y="391" width="74" height="64" fill="none" stroke="#d9cfc0" stroke-width="3" />
+    <rect x="289" y="391" width="74" height="64" fill="none" stroke="#d9cfc0" stroke-width="3" />
+    <path d="M208 498v-40a10 10 0 0 1 20 0v8h104v-8a10 10 0 0 1 20 0v40z" fill="#3b3b4d" />
+    <rect x="228" y="462" width="104" height="18" rx="6" fill="#51516a" />
+    <path d="M386 498V420" stroke="#1e1e2a" stroke-width="3.5" />
+    <path d="M368 424l8-26h20l8 26z" fill="#f25743" />
+    <!-- stairs -->
+    <path d="M420 498h16v-18h16v-18h16v-18h16v-18h16v-18h14v-30" fill="none" stroke="#8a6a50" stroke-width="6" />
+  </g>
+
+  <!-- extension with a flat green roof -->
+  <g>
+    <rect x="526" y="378" width="196" height="120" fill="#fffdfa" />
+    <rect x="522" y="352" width="212" height="14" fill="#41414f" />
+    <rect x="522" y="366" width="212" height="12" fill="#f4d78b" />
+    <path d="M522 380H734" stroke="#1e1e2a" stroke-width="6" />
+    <rect x="522" y="340" width="212" height="12" fill="#8a6a50" />
+    {[536, 556, 576, 598, 682, 702, 720].map((x) => <path d={`M${x} 340q-3-10-10-13M${x} 340q0-13 1-17M${x} 340q4-10 11-11`} fill="none" stroke="#5c8a3c" stroke-width="3" stroke-linecap="round" />)}
+    <path d="M618 340l8-20h36l8 20z" fill="#cfe3ee" stroke="#1e1e2a" stroke-width="3.5" />
+    <path d="M728 352V500" stroke="#1e1e2a" stroke-width="12" />
+    <path d="M722 392V498" stroke="#cfe3ee" stroke-width="5" />
+    <!-- kitchen -->
+    <rect x="540" y="450" width="128" height="48" fill="#d9b58a" stroke="#1e1e2a" stroke-width="3" />
+    <path d="M534 448h140" stroke="#1e1e2a" stroke-width="7" />
+    <path d="M572 452v46M604 452v46M636 452v46" stroke="#a9825a" stroke-width="2.5" />
+    <path d="M572 383v26M636 383v26" stroke="#1e1e2a" stroke-width="2" />
+    <path d="M560 422a12 13 0 0 1 24 0zM624 422a12 13 0 0 1 24 0z" fill="#f25743" />
+    <path d="M692 498v-34M682 464h22" stroke="#1e1e2a" stroke-width="4" />
+  </g>
+
+  <!-- planning drawing pinned to the ground -->
+  <g transform="rotate(-6 92 452)">
+    <rect x="50" y="414" width="96" height="74" rx="4" fill="#2f5f8a" />
+    <path d="M66 474v-28l30-22 30 22v28zM84 474v-18h22v18M60 480h74" fill="none" stroke="#dbeaf6" stroke-width="2.5" />
+  </g>
+
+  {marks.map((m) => (
+    <g class={`mark m${m.n}`}>
+      <circle cx={m.x} cy={m.y} r="21" fill="#1e1e2a" stroke="#fff" stroke-width="3" />
+      <text x={m.x} y={m.y} text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="21" font-weight="800">{m.n}</text>
+    </g>
+  ))}
+</svg>
+
+<style>
+  .house { display: block; width: 100%; height: auto; border-radius: 1.25rem; }
+</style>

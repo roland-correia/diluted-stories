@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import RoofLayers from './art/RoofLayers.astro';
+import FlashingDetail from './art/FlashingDetail.astro';
+import { roofing } from '../data/services';
+import { href } from '../lib/paths';
+---
+
+<ul class="cards">
+  {roofing.map((r) => (
+    <li>
+      <a class="card" href={href(`/services/${r.slug}/`)}>
+        <div class="card-art" aria-hidden="true">
+          {'layers' in r ? <RoofLayers layers={r.layers} mini /> : <div class="card-flash"><FlashingDetail /></div>}
+        </div>
+        <h3>{r.name}</h3>
+        <p>{r.summary}</p>
+        <span class="go"><Icon name="arrow" /></span>
+      </a>
+    </li>
+  ))}
+</ul>

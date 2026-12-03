@@ -2,11 +2,15 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import Cta from '../components/Cta.astro';
+import HouseGuide from '../components/HouseGuide.astro';
+import RoofCards from '../components/RoofCards.astro';
+import Process from '../components/Process.astro';
+import Faq from '../components/Faq.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import AreaMap from '../components/art/AreaMap.astro';
 import Emergency from '../components/Emergency.astro';
-import { building, roofing, process } from '../data/services';
 import { photos } from '../data/photos';
-import { site, waLink } from '../data/site';
+import { site, waLink, mapLink } from '../data/site';
 import { href } from '../lib/paths';
 
 const facts = [
@@ -42,27 +46,7 @@ const facts = [
     </ul>
   </section>
 
-  <section class="section" aria-labelledby="build-title">
-    <div class="wrap split">
-      <div class="split-text">
-        <p class="kicker">Interiors and exteriors</p>
-        <h2 id="build-title">One team from planning to completion</h2>
-        <p class="intro">We take on builds, refurbishments and renovations for residential and commercial clients.</p>
-        <dl class="rows">
-          {building.map((b) => (
-            <div>
-              <dt>{b.title}</dt>
-              <dd>{b.text}</dd>
-            </div>
-          ))}
-        </dl>
-        <a class="link" href={href('/services/')}>All services<Icon name="arrow" /></a>
-      </div>
-      <figure class="split-photo">
-        <Image src={photos.kitchen.src} alt={photos.kitchen.alt} widths={[480, 800, 1200]} sizes="(min-width: 60rem) 36rem, 100vw" />
-      </figure>
-    </div>
-  </section>
+  <HouseGuide />
 
   <section class="section dark" aria-labelledby="roof-title">
     <div class="wrap">
@@ -73,36 +57,13 @@ const facts = [
         </div>
         <a class="btn outline-light" href={href('/contact/?service=Roof%20inspection')}>Book a roof inspection<Icon name="arrow" /></a>
       </div>
-      <ul class="cards">
-        {roofing.map((r) => (
-          <li>
-            <a class="card" href={href(`/services/${r.slug}/`)}>
-              <h3>{r.name}</h3>
-              <p>{r.summary}</p>
-              <span class="go"><Icon name="arrow" /></span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <RoofCards />
     </div>
   </section>
 
   <Emergency />
 
-  <section class="section" aria-labelledby="how-title">
-    <div class="wrap">
-      <p class="kicker">How a project runs</p>
-      <h2 id="how-title">Clear from the first call</h2>
-      <ol class="steps">
-        {process.map((p) => (
-          <li>
-            <h3>{p.title}</h3>
-            <p>{p.text}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
+  <Process />
 
   <section class="section tint" aria-labelledby="work-title">
     <div class="wrap">
@@ -124,19 +85,46 @@ const facts = [
     </div>
   </section>
 
-  <section class="section" aria-labelledby="founder-title">
-    <div class="wrap founder">
-      <div>
-        <p class="kicker">Who you will deal with</p>
-        <h2 id="founder-title">Talk to the founder</h2>
-        <p class="intro">ALG Contractors is led by its founder, {site.founder}. Call or email to talk through your project.</p>
+  <section class="section dark" aria-labelledby="area-title">
+    <div class="wrap area-grid">
+      <div class="split-text">
+        <p class="kicker">Where we work</p>
+        <h2 id="area-title">London and the surrounding areas</h2>
+        <p class="soft">We are based at {site.address.line}, <span class="nowrap">{site.address.postcode}</span>. Send us your postcode and we will confirm we can reach you.</p>
+        <p class="soft"><b>{site.hours[0].days}</b><br />{site.hours[0].time}</p>
+        <a class="btn outline-light" href={mapLink}><Icon name="pin" />Find us on the map</a>
       </div>
-      <ul class="contact-list">
-        <li><a href={site.phone.tel}><Icon name="phone" /><span>{site.phone.display}</span></a></li>
-        <li><a href={`mailto:${site.email}`}><Icon name="mail" /><span>{site.email}</span></a></li>
-      </ul>
+      <figure>
+        <AreaMap />
+        <figcaption class="soft small">Stylised map, not to scale.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <Cta />
+  <section class="section tint" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="kicker">Good to know</p>
+        <h2 id="faq-title">Questions people ask</h2>
+        <a class="link" href={href('/planning/')}>Plan your project<Icon name="arrow" /></a>
+      </div>
+      <Faq />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="founder-title">
+    <div class="wrap contact">
+      <div class="split-text">
+        <p class="kicker">Who you will deal with</p>
+        <h2 id="founder-title">Talk to the founder</h2>
+        <p class="intro">ALG Contractors is led by its founder, {site.founder}. Call, email or send the form to talk through your project.</p>
+        <ul class="contact-list">
+          <li><a href={site.phone.tel}><Icon name="phone" /><span>{site.phone.display}</span></a></li>
+          <li><a href={waLink(site.whatsapp.number)}><Icon name="whatsapp" /><span>WhatsApp us</span></a></li>
+          <li><a href={`mailto:${site.email}`}><Icon name="mail" /><span>{site.email}</span></a></li>
+        </ul>
+      </div>
+      <EnquiryForm heading="Request a visit" />
+    </div>
+  </section>
 </Base>

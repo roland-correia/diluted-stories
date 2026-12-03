@@ -4,6 +4,8 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PageHead from '../components/PageHead.astro';
 import Cta from '../components/Cta.astro';
+import Process from '../components/Process.astro';
+import AreaMap from '../components/art/AreaMap.astro';
 import { photos } from '../data/photos';
 import { site } from '../data/site';
 ---
@@ -29,5 +31,21 @@ import { site } from '../data/site';
     </div>
   </section>
 
+  <section class="section dark" aria-labelledby="area-title">
+    <div class="wrap area-grid">
+      <div class="split-text">
+        <p class="kicker">Where we work</p>
+        <h2 id="area-title">Based in West London</h2>
+        <p class="soft">{site.address.line}, <span class="nowrap">{site.address.postcode}</span>. Serving London and the surrounding areas.</p>
+        <p class="soft"><b>{site.hours[0].days}</b><br />{site.hours[0].time}</p>
+      </div>
+      <figure>
+        <AreaMap />
+        <figcaption class="soft small">Stylised map, not to scale.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <Process />
   <Cta />
 </Base>

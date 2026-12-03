@@ -1,0 +1,21 @@
+---
+import Sketch from './art/Sketch.astro';
+import { process } from '../data/services';
+---
+
+<section class="section" aria-labelledby="how-title">
+  <div class="wrap">
+    <p class="kicker">How a project runs</p>
+    <h2 id="how-title">Clear from the first call</h2>
+    <ol class="steps">
+      {process.map((p, i) => (
+        <li>
+          <span class="step-art"><Sketch name={p.icon} /></span>
+          <p class="step-n">Step {i + 1}</p>
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

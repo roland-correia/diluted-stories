@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../assets/logo-white.png';
+import { logoFile } from '../lib/logo';
 import Icon from './Icon.astro';
 import { nav, site } from '../data/site';
 import { href } from '../lib/paths';
@@ -9,13 +8,13 @@ interface Props {
   path: string;
 }
 const { path } = Astro.props;
+const logo = logoFile('logo-horizontal-reversed');
 ---
 
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href={href('/')} aria-label={`${site.name} home`}>
-      <Image src={logo} alt="" width={92} densities={[1, 2, 3]} loading="eager" />
-      <span class="brand-name">Contractors</span>
+      <img src={logo.src} width={logo.width} height={logo.height} alt="" />
     </a>
     <nav class="menu" aria-label="Main">
       {

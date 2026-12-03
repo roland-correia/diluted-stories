@@ -4,8 +4,18 @@ import Icon from '../../components/Icon.astro';
 import PageHead from '../../components/PageHead.astro';
 import Cta from '../../components/Cta.astro';
 import Emergency from '../../components/Emergency.astro';
+import RoofLayers from '../../components/art/RoofLayers.astro';
+import FlashingDetail from '../../components/art/FlashingDetail.astro';
 import { roofing } from '../../data/services';
 import { href } from '../../lib/paths';
+
+const chimney = [
+  { name: 'Stepped flashing', text: 'Leadwork that climbs the side of the chimney in steps.' },
+  { name: 'Front apron', text: 'Covers the joint on the lower side and laps onto the roof.' },
+  { name: 'Back gutter', text: 'Carries water around the upper side of the chimney.' },
+  { name: 'Pointed joint', text: 'Where the metal is tucked into the brickwork and sealed.' },
+  { name: 'Roof covering', text: 'Slates, tiles or sheets that the metalwork protects.' },
+];
 
 export function getStaticPaths() {
   return roofing.map((r) => ({ params: { slug: r.slug }, props: { service: r } }));
@@ -37,6 +47,30 @@ const enquire = href(`/contact/?service=${encodeURIComponent(service.name)}`);
       <div class="panel">
         <h3>Worth discussing at your inspection</h3>
         <ul class="ticks">{service.ask.map((s) => <li>{s}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section build-up" aria-labelledby="diagram-title">
+    <div class="wrap diagram">
+      <div class="diagram-art">
+        {'layers' in service
+          ? <RoofLayers layers={service.layers} label={`Exploded diagram of a ${service.name.toLowerCase()} build-up, numbered from the top layer down`} />
+          : <FlashingDetail />}
+      </div>
+      <div>
+        <p class="kicker">{'layers' in service ? 'Inside the roof' : 'Where metalwork goes'}</p>
+        <h2 id="diagram-title">{'layers' in service ? 'Layer by layer' : 'Sealing a chimney'}</h2>
+        <ol class="key">
+          {('layers' in service ? service.layers : chimney).map((part, i) => (
+            <li><span class="num" aria-hidden="true">{i + 1}</span><span><b>{part.name}</b>{part.text}</span></li>
+          ))}
+        </ol>
+        <p class="note">
+          {'layers' in service
+            ? 'A typical warm-roof arrangement, simplified. The layers and materials for your roof are decided after inspection.'
+            : 'A simplified example. Details and metals are chosen for each building.'}
+        </p>
       </div>
     </div>
   </section>

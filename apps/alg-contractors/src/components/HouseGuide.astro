@@ -1,0 +1,35 @@
+---
+// The cut-through house with its numbered list. Used on the home page.
+import HouseCutaway from './art/HouseCutaway.astro';
+import { href } from '../lib/paths';
+
+const parts = [
+  { n: 1, title: 'Roofing', text: 'Pitched and flat roof coverings, in six systems.', path: '/services/' },
+  { n: 2, title: 'Metalwork and flashings', text: 'The details that seal chimneys, bays and junctions.', path: '/services/specialty-metal/' },
+  { n: 3, title: 'Flat and green roofs', text: 'Extensions and dormers, planted if you like.', path: '/services/vegetative-roofing/' },
+  { n: 4, title: 'Refurbishment', text: 'Bringing tired rooms up to date.', path: '/services/#interiors' },
+  { n: 5, title: 'Renovation', text: 'Reworking homes and commercial spaces from planning to completion.', path: '/services/#interiors' },
+  { n: 6, title: 'Design and build', text: 'Planning, design and new construction, inside and out.', path: '/planning/' },
+];
+---
+
+<section class="section tint" aria-labelledby="house-title">
+  <div class="wrap">
+    <p class="kicker">Inside and out</p>
+    <h2 id="house-title">One contractor, from the roof down</h2>
+    <p class="intro">We take on builds, refurbishments and renovations for residential and commercial clients.</p>
+    <div class="house-grid">
+      <HouseCutaway />
+      <ol class="parts">
+        {parts.map((p) => (
+          <li>
+            <a href={href(p.path)} data-n={p.n}>
+              <span class="num" aria-hidden="true">{p.n}</span>
+              <span><b>{p.title}</b>{p.text}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

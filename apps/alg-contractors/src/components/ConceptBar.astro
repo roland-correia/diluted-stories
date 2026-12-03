@@ -2,13 +2,14 @@
 // Shown on every page while the site is a concept, so no visitor can mistake it
 // for ALG's official website. Turned off with `concept: false` in src/data/site.ts.
 import { site } from '../data/site';
+import { href } from '../lib/paths';
 ---
 
 {
   site.concept && (
     <p class="concept">
       Redesign concept by Diluted Stories. Official website:{' '}
-      <a href={site.officialUrl}>alg-contractors.co.uk</a>
+      <a href={site.officialUrl}>alg-contractors.co.uk</a> · <a href={href('/brand/')}>New logo</a>
     </p>
   )
 }

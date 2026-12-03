@@ -1,4 +1,6 @@
 ---
+import Terrace from './art/Terrace.astro';
+
 interface Props {
   kicker: string;
   title: string;
@@ -8,10 +10,13 @@ const { kicker, title, intro } = Astro.props;
 ---
 
 <section class="page-head">
-  <div class="wrap">
-    <p class="kicker">{kicker}</p>
-    <h1>{title}</h1>
-    <p class="lead">{intro}</p>
-    <slot />
+  <div class="wrap page-head-in">
+    <div>
+      <p class="kicker">{kicker}</p>
+      <h1>{title}</h1>
+      <p class="lead">{intro}</p>
+      <slot />
+    </div>
+    <div class="page-art"><Terrace /></div>
   </div>
 </section>
