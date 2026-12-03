@@ -18,8 +18,8 @@ function spots(seed: number, count: number, cx = 200, cy = 128, rx = 92, ry = 28
 ---
 
 <svg class="spud" viewBox="0 0 400 260" role="img" aria-label="Drawing of your jacket potato">
-  <ellipse cx="200" cy="180" rx="188" ry="66" fill="#fffdf8" stroke="#2c4f9e" stroke-width="3" />
-  <ellipse cx="200" cy="180" rx="168" ry="55" fill="none" stroke="#2c4f9e" stroke-width="1.500" opacity=".5" />
+  <ellipse cx="200" cy="180" rx="188" ry="66" fill="#fffdf8" stroke="#1f4aa8" stroke-width="3" />
+  <ellipse cx="200" cy="180" rx="168" ry="55" fill="none" stroke="#1f4aa8" stroke-width="1.500" opacity=".5" />
 
   <g data-show="Mixed salad">
     {spots(7, 9, 200, 204, 150, 8).map((p, i) => <path transform={`translate(${p.x} ${p.y}) rotate(${p.r})`} d="M-16 0Q0-14 16 0Q0 14-16 0Z" fill={['#6ea54a', '#9cc36a', '#c9453a'][i % 3]} />)}

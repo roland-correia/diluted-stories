@@ -1,0 +1,16 @@
+---
+// A menu-poster heading: condensed capitals between two sprigs.
+import Sprig from './Sprig.astro';
+
+interface Props {
+  level?: 'h1' | 'h2' | 'h3';
+  left?: boolean;
+}
+const { level: Tag = 'h2' } = Astro.props;
+---
+
+<div class="head">
+  <Sprig flip />
+  <Tag><slot /></Tag>
+  <Sprig />
+</div>

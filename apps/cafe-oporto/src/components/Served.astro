@@ -1,0 +1,13 @@
+---
+// The strip of serving times from the menu poster.
+import Icon from './Icon.astro';
+const times = [
+  { icon: 'cloche', what: 'Breakfast served', when: '8am to 12 noon' },
+  { icon: 'clock', what: 'Lunch served', when: '12 noon to 4pm' },
+  { icon: 'glass', what: 'Deals available', when: 'Until 4pm' },
+] as const;
+---
+
+<ul class="served notched blue">
+  {times.map((t) => <li><Icon name={t.icon} /><b>{t.what}</b><span>{t.when}</span></li>)}
+</ul>

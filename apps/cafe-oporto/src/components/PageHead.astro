@@ -1,4 +1,7 @@
 ---
+import Corners from './Corners.astro';
+import Heading from './Heading.astro';
+
 interface Props {
   kicker: string;
   title: string;
@@ -9,10 +12,13 @@ const { kicker, title, intro } = Astro.props;
 
 <div class="page-head">
   <div class="wrap">
-    <p class="kicker">{kicker}</p>
-    <h1>{title}</h1>
-    {intro && <p class="lead">{intro}</p>}
-    <slot />
+    <div class="poster centred">
+      <Corners />
+      <p class="kicker">{kicker}</p>
+      <Heading level="h1">{title}</Heading>
+      {intro && <p class="lead">{intro}</p>}
+      <slot />
+    </div>
   </div>
 </div>
 <div class="tiles" aria-hidden="true"></div>

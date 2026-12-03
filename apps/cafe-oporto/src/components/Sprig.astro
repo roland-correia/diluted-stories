@@ -1,0 +1,20 @@
+---
+// A small leaf sprig, after the ones on the café's menu poster. The tip points away from the words.
+import { leaf } from '../lib/leaf';
+
+interface Props {
+  flip?: boolean;
+}
+const { flip = false } = Astro.props;
+const leaves = [
+  leaf([29, 11], [39, 5], 3.4),
+  leaf([10, 17], [13, 6], 3.2),
+  leaf([21, 15], [23, 4], 3.2),
+  leaf([15, 17], [27, 22], 3.2),
+  leaf([25, 13], [37, 15], 3),
+];
+---
+
+<svg class:list={['sprig', { flip }]} viewBox="0 0 40 24" width="34" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d={`M2 18C13 18 22 16 29 11${leaves.join('')}`}></path>
+</svg>

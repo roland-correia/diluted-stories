@@ -1,7 +1,8 @@
 ---
 import '@fontsource-variable/figtree';
 import '@fontsource-variable/fraunces';
-import '@fontsource/caveat/latin-600.css';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/oswald';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import ConceptBar from '../components/ConceptBar.astro';
@@ -64,7 +65,7 @@ const business = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {site.concept && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="theme-color" content="#14234b" />
+    <meta name="theme-color" content="#02266f" />
     <link rel="icon" type="image/png" sizes="48x48" href={href('/brand/favicon-48.png')} />
     <link rel="apple-touch-icon" href={href('/brand/apple-touch-icon.png')} />
     <meta property="og:type" content="website" />

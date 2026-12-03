@@ -24,7 +24,7 @@ const questions = [
   <section class="band paper">
     <div class="wrap contact">
       <a class="card" href={site.phone.tel}><Icon name="phone" /><h2>Call</h2><p>{site.phone.display}</p></a>
-      <a class="card" href={`mailto:${site.email}`}><Icon name="mail" /><h2>Email</h2><p>{site.email}</p></a>
+      <a class="card" href={`mailto:${site.email}`}><Icon name="mail" /><h2>Email</h2><p>{site.email.split('@')[0]}<wbr />@{site.email.split('@')[1]}</p></a>
       <a class="card" href={site.links.instagram}><Icon name="instagram" /><h2>Instagram</h2><p>@cafe_oporto</p></a>
       <a class="card" href={site.links.facebook}><Icon name="facebook" /><h2>Facebook</h2><p>Café O’Porto</p></a>
     </div>

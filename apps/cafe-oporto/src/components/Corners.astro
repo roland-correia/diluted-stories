@@ -1,0 +1,27 @@
+---
+// The flowering corner pieces of the menu poster, redrawn for the web. One corner is
+// drawn as half a shape and mirrored on its diagonal; the other three are turns of it.
+import { leaf } from '../lib/leaf';
+
+const half = [
+  'M33 31C44 18 52 8 70 8H120', // the stem that runs into the frame
+  'M32 32C40 28 46 25 55 23',
+  leaf([55, 23], [72, 15], 4.6),
+  leaf([57, 26], [78, 29], 4.6),
+  leaf([48, 27], [57, 38], 3.8),
+  'M33 33C42 35 52 38 57 47C61 55 52 61 48 55C45 50 51 46 55 50',
+  'M32 32C22 29 9 25 9 16C9 8 19 7 21 15L24 22M21 15C20 12 18 15 16 16', // half of the bud
+].join('');
+const corners = ['tl', 'tr', 'br', 'bl'];
+---
+
+{
+  corners.map((c) => (
+    <svg class={`corner ${c}`} viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d={half} />
+      <path d={half} transform="matrix(0 1 1 0 0 0)" />
+      <circle cx="50" cy="42" r="1.8" fill="currentColor" />
+      <circle cx="42" cy="50" r="1.8" fill="currentColor" />
+    </svg>
+  ))
+}

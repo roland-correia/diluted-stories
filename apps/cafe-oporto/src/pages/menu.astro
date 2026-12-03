@@ -1,8 +1,15 @@
 ---
+// Laid out like the café's printed menu poster: the offers across the top, then coffee,
+// food and toasties in three columns, then potatoes, juices and tea.
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
+import Corners from '../components/Corners.astro';
+import Heading from '../components/Heading.astro';
+import Tagline from '../components/Tagline.astro';
 import Deals from '../components/Deals.astro';
+import Served from '../components/Served.astro';
+import WeCare from '../components/WeCare.astro';
+import Icon from '../components/Icon.astro';
 import Cups from '../components/art/Cups.astro';
 import Potato from '../components/art/Potato.astro';
 import tarts from '../assets/photos/tarts-counter.jpg';
@@ -11,123 +18,103 @@ import teapot from '../assets/art/teapot.jpg';
 import juice from '../assets/art/juice.jpg';
 import smoothie from '../assets/art/smoothie.jpg';
 import { site } from '../data/site';
-import { allergens, breads, coffee, coffeeExtras, extras, juices, kitchen, potato, shortCoffee, smoothies, teas, toasties } from '../data/menu';
+import { href } from '../lib/paths';
+import { allergens, breads, coffee, coffeeExtras, extras, juices, kitchen, potato, smoothies, teas, toasties } from '../data/menu';
 
 const jumps = [
-  ['deals', 'Deals'], ['coffee', 'Coffee'], ['drinks', 'Tea and juice'], ['kitchen', 'Kitchen'],
-  ['toasties', 'Toasties'], ['potatoes', 'Jacket potatoes'], ['allergens', 'Allergens'],
+  ['deals', 'Offers'], ['coffee', 'Coffee'], ['kitchen', 'Our food'], ['toasties', 'Toasties'],
+  ['potatoes', 'Jacket potatoes'], ['drinks', 'Juices and tea'], ['allergens', 'Allergens'],
 ];
-const sizes = ['small', 'medium', 'large'] as const;
+const money = (n: number) => `£${n.toFixed(2)}`;
 ---
 
 <Base title="Menu" path="/menu/" description="The Café O’Porto menu: coffee, tea, fresh juices, smoothies, breakfast, toasties and jacket potatoes, with prices.">
   <p class="print-only"><b>{site.name}</b> · {site.address.line}, {site.address.postcode} · {site.phone.display}</p>
-  <PageHead kicker="Menu" title="Made fresh, kept simple" intro="Breakfast is served from 8am to 12 noon and lunch from 12 noon to 4pm.">
-    <button class="btn line print" type="button" onclick="window.print()" hidden data-print>Print this menu</button>
-  </PageHead>
+  <div class="page-head">
+    <div class="wrap">
+      <div class="poster centred">
+        <Corners />
+        <h1 class="title"><img src={href('/brand/wordmark.svg')} width="672" height="143" alt={`${site.name} menu`} /></h1>
+        <Tagline />
+        <button class="btn line print" type="button" onclick="window.print()" hidden data-print>Print this menu</button>
+      </div>
+    </div>
+  </div>
+  <div class="tiles" aria-hidden="true"></div>
 
   <nav class="jumps" aria-label="Menu sections">
     <ul class="wrap">{jumps.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
   </nav>
 
-  <section class="band" id="deals">
+  <section class="band offers" id="deals">
     <div class="wrap">
-      <h2>Deals</h2>
-      <p class="intro">Available until 4pm.</p>
+      <h2 class="sr">Offers</h2>
       <Deals />
     </div>
   </section>
 
-  <section class="band paper" id="coffee">
-    <div class="wrap">
-      <div class="titled">
-        <h2>Coffee</h2>
-        <Image class="drawing" src={latte} alt="" widths={[200, 400]} sizes="11rem" />
-      </div>
-      <div class="cols">
-        <table class="sizes">
-          <thead>
-            <tr><th scope="col">Cup</th><th scope="col">Small</th><th scope="col">Medium</th><th scope="col">Large</th></tr>
-          </thead>
-          <tbody>
-            {coffee.map((c) => <tr><th scope="row">{c.name}</th>{sizes.map((s) => <td>{c[s] ?? <span aria-label="not sold">–</span>}</td>)}</tr>)}
-          </tbody>
-        </table>
-        <div>
-          <ul class="lines">{shortCoffee.map((c) => <li><span><b>{c.name}</b>{c.detail && <small>{c.detail}</small>}</span><span class="price">{c.price}</span></li>)}</ul>
-          <h3>Add to your cup</h3>
-          <ul class="lines">{coffeeExtras.map((c) => <li><span><b>{c.name}</b>{c.detail && <small>{c.detail}</small>}</span><span class="price">{c.price}</span></li>)}</ul>
-        </div>
-      </div>
-      <h3 class="sub screen-only">Which one’s for you?</h3>
-      <Cups />
-    </div>
-  </section>
+  <div class="wrap columns">
+    <section class="column" id="coffee">
+      <Heading>Coffee</Heading>
+      <ul class="menu-list">
+        {coffee.map((c) => (
+          <li>
+            <h3>{c.name}</h3>
+            <p class="cups-priced">{c.prices.map(([size, price]) => <span>{size} <b>{price}</b></span>)}</p>
+          </li>
+        ))}
+      </ul>
+      <Image class="drawing under" src={latte} alt="" widths={[220, 400]} sizes="13rem" />
+    </section>
 
-  <section class="band" id="drinks">
-    <div class="wrap trio">
-      <div class="card">
-        <Image class="drawing" src={teapot} alt="" widths={[220, 400]} sizes="11rem" />
-        <h2>Tea <span class="price">{teas.price}</span></h2>
-        <ul class="chips">{teas.list.map((t) => <li>{t}</li>)}</ul>
-      </div>
-      <div class="card">
-        <Image class="drawing" src={juice} alt="" widths={[200, 280]} sizes="11rem" />
-        <h2>Fresh juices</h2>
-        <p>Made to order with 100% fruit and vegetables.</p>
-        <ul class="lines">{juices.map((j) => <li><span><b>{j.name}</b><small>{j.sizes}</small></span></li>)}</ul>
-      </div>
-      <div class="card">
-        <Image class="drawing" src={smoothie} alt="" widths={[160, 250]} sizes="7rem" />
-        <h2>Smoothies <span class="price">{smoothies.price}</span></h2>
-        <p>{smoothies.size}. Choose one, two or three fruits.</p>
-        <ul class="chips">{smoothies.fruit.map((f) => <li>{f}</li>)}</ul>
-      </div>
-    </div>
-  </section>
+    <section class="column" id="kitchen">
+      <Heading>Our food</Heading>
+      <ul class="menu-list">
+        {kitchen.map((d) => (
+          <li>
+            <div class="row"><h3>{d.name}{d.side && <small> ({d.side})</small>}</h3><i aria-hidden="true" /><b>{d.price}</b></div>
+            <p>{d.detail}</p>
+          </li>
+        ))}
+      </ul>
+      <Served />
+    </section>
 
-  <section class="band paper" id="kitchen">
-    <div class="wrap">
-      <h2>From the kitchen</h2>
-      <ul class="lines two">{kitchen.map((d) => <li><span><b>{d.name}</b><small>{d.detail}</small></span><span class="price">{d.price}</span></li>)}</ul>
-      <figure class="wide">
-        <Image src={tarts} alt="Custard tarts with fruit on a wooden board in the counter" widths={[640, 1000, 1400]} sizes="(min-width: 72rem) 68rem, 100vw" />
-        <figcaption class="small">Pastries are in the counter: come and choose.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="band" id="toasties">
-    <div class="wrap">
-      <h2>Toasties</h2>
-      <p class="intro">Each can be made in your choice of {breads.toLowerCase().replace('portuguese', 'Portuguese')}.</p>
-      <ul class="lines two">{toasties.map((d) => <li><span><b>{d.name}</b><small>{d.detail}</small></span><span class="price">{d.price}</span></li>)}</ul>
-      <h3 class="sub">Extras</h3>
-      <ul class="chips priced">{extras.map(([name, price]) => <li>{name} <b>{price}</b></li>)}</ul>
-    </div>
-  </section>
+    <section class="column" id="toasties">
+      <Heading>Toasties</Heading>
+      <p class="column-note">All of our toasties can be made with {breads.replace('portuguese', 'Portuguese')}.</p>
+      <ul class="menu-list">
+        {toasties.map((d) => (
+          <li>
+            <div class="row"><h3>{d.name}</h3><i aria-hidden="true" /><b>{d.price}</b></div>
+            <p>{d.detail}</p>
+          </li>
+        ))}
+      </ul>
+      <h3 class="rule-title">Extras</h3>
+      <ul class="dotted">{extras.map(([name, price]) => <li>{name} <b>{price}</b></li>)}</ul>
+    </section>
+  </div>
 
   <section class="band paper" id="potatoes">
     <div class="wrap">
-      <h2>Jacket potatoes</h2>
-      <p class="intro">Extra-large, seasoned with salt and pepper. A base, one or two fillings, then up to four toppings.</p>
-      <div class="cols">
-        <table class="sizes spuds">
-          <thead>
-            <tr><th scope="col">Toppings</th><th scope="col">1 filling</th><th scope="col">2 fillings</th></tr>
-          </thead>
-          <tbody>
-            {potato.prices[0].map((p, i) => <tr><th scope="row">{i + 1}</th><td>£{p.toFixed(2)}</td><td>£{potato.prices[1][i].toFixed(2)}</td></tr>)}
-          </tbody>
-        </table>
+      <Heading>Jacket potatoes</Heading>
+      <p class="intro centred">All of our extra-large jacket potatoes are seasoned with salt and pepper. Choose a base, then either one or two fillings, finished with your choice of toppings.</p>
+      <div class="spud-board notched blue">
+        {potato.prices.map((row, f) => (
+          <div>
+            <h3>{f + 1} {f ? 'fillings' : 'filling'}</h3>
+            <ul class="leaders">{row.map((p, i) => <li><span>{i + 1} {i ? 'toppings' : 'topping'}</span><i aria-hidden="true" /><b>{money(p)}</b></li>)}</ul>
+          </div>
+        ))}
         <dl class="choices">
-          <dt>Bases</dt><dd>{potato.bases.join(', ')}</dd>
-          <dt>Fillings</dt><dd>{potato.fillings.join(', ')}</dd>
-          <dt>Toppings</dt><dd>{potato.toppings.join(', ')}</dd>
+          <dt>Base</dt><dd>{potato.bases.join(' • ')}</dd>
+          <dt>Fillings</dt><dd>{potato.fillings.join(' • ')}</dd>
+          <dt>Toppings</dt><dd>{potato.toppings.join(' • ')}</dd>
         </dl>
       </div>
 
-      <form id="potato" class="builder" hidden onsubmit="return false">
+      <form id="potato" class="builder notched" hidden onsubmit="return false">
         <div class="builder-view">
           <h3>Build yours</h3>
           <Potato />
@@ -153,11 +140,59 @@ const sizes = ['small', 'medium', 'large'] as const;
     </div>
   </section>
 
+  <section class="band" id="drinks">
+    <div class="wrap trio">
+      <div class="panel notched blue">
+        <Heading>Fresh juices</Heading>
+        <p>{juices.intro}</p>
+        <ul class="menu-list">{juices.list.map((j) => <li><h3>{j.name}</h3><p class="cups-priced">{j.sizes}</p></li>)}</ul>
+        <Image class="drawing under" src={juice} alt="" widths={[200, 280]} sizes="11rem" />
+      </div>
+      <div class="panel notched blue">
+        <Heading>Smoothies</Heading>
+        <p>{smoothies.size}. Choose a mixture of one, two or three fruits.</p>
+        <p class="big-price">{smoothies.price}</p>
+        <ul class="dotted">{smoothies.fruit.map((f) => <li>{f}</li>)}</ul>
+        <Image class="drawing under" src={smoothie} alt="" widths={[160, 250]} sizes="7rem" />
+      </div>
+      <div class="panel notched blue">
+        <Heading>Tea</Heading>
+        <p>All teas</p>
+        <p class="big-price">{teas.price}</p>
+        <ul class="dotted">{teas.list.map((t) => <li>{t}</li>)}</ul>
+        <Image class="drawing under" src={teapot} alt="" widths={[220, 400]} sizes="13rem" />
+      </div>
+    </div>
+  </section>
+
+  <section class="band paper screen-only">
+    <div class="wrap">
+      <Heading>Which one’s for you?</Heading>
+      <Cups />
+      <figure class="wide">
+        <Image src={tarts} alt="Custard tarts with fruit on a wooden board in the counter" widths={[640, 1000, 1400]} sizes="(min-width: 72rem) 68rem, 100vw" />
+        <figcaption class="small">Pastries are in the counter: come and choose.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="band" id="allergens">
-    <div class="wrap narrow">
-      <h2>Allergens</h2>
-      <p>{allergens.theirs} {allergens.also}</p>
-      <p><b>{allergens.ask}</b></p>
+    <div class="wrap">
+      <div class="foot-strip notched">
+        <div>
+          <h2>Allergen information</h2>
+          <p>{allergens.theirs} {allergens.also}</p>
+          <p><b>{allergens.ask}</b></p>
+        </div>
+        <div>
+          <h2>Extras for your cup</h2>
+          <ul class="leaders">
+            {coffeeExtras.map((c) => <li><span>{c.name}{c.detail && <small>{c.detail}</small>}</span><i aria-hidden="true" /><b>{c.price}</b></li>)}
+          </ul>
+        </div>
+        <WeCare />
+      </div>
+      <p class="more screen-only"><a href={href('/visit/')}>Hours and directions <Icon name="arrow" /></a></p>
     </div>
   </section>
 </Base>

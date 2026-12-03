@@ -33,25 +33,36 @@ npm run check && npm run build
 | Drawings made for this site (custard tart, coffee cups, jacket potato, street map) | `src/components/art/` |
 | Drawings from their menu poster | `src/assets/art/` |
 
+## The look
+
+The design follows the café's own printed menu poster: navy on cream with copper, the script name,
+condensed headings between leaf sprigs, notched frames, dotted price leaders, the navy ribbon and the
+flowering corners. The corners and sprigs are redrawn as vectors (`src/components/Corners.astro`,
+`Sprig.astro`). The notched frames are in `src/styles/global.css`.
+
 ## What's on the site
 
-- **Home:** the counter, today's deals (the one being served is highlighted), the pastel de nata,
-  dishes from the menu, the seating area and tile panel, photos, the pavement sign, and how to visit.
-- **Menu:** the full menu as real text, searchable and readable on a phone, in place of one picture.
-  Includes a coffee guide, a jacket potato builder and a print button.
-- **Our café:** their story, the boat on the wall and a few words from the menu.
+- **Home:** the name and counter in a poster frame, the three offers (the one being served is
+  highlighted), serving times, coffee, pastries and cakes, the pastel de nata, dishes from the menu, the
+  seating area, a photo gallery, the pavement sign and how to visit.
+- **Menu:** the printed menu as real text in the same layout and order, searchable and readable on a
+  phone. Includes a jacket potato builder, a coffee guide and a print button (two pages).
+- **Our café:** their story, the tile mural, a few words from the menu and the dining room.
 - **Visit:** hours, a sketch map, directions, phone, email, socials and common questions.
 
-The "open now" line and highlighted deal use London time and the hours in `site.ts`. They do not
+The "open now" line and highlighted offer use London time and the hours in `site.ts`. They do not
 know about bank holidays.
 
 ## Where the facts and pictures came from
 
-- Words, hours, contact details and menu: caféoporto.com, December 2026.
-- Logo and nine photos: downloaded from caféoporto.com. Two further photos (the counter and the
-  seating area) and the menu poster were supplied directly for this project.
-- The drawings on the deals and menu (breakfast, toastie, cups, teapot, fruit) are cut from that
-  poster, in `src/assets/art/`.
+- Words, hours, contact details and menu: caféoporto.com, December 2026. Headline phrases on the home
+  page ("More than just a café", "A local café you can rely on", the three counter cards) are from
+  graphics on that site.
+- Photos: eighteen downloaded from caféoporto.com. Two further photos (the counter and the seating
+  area) and the menu poster were supplied directly for this project.
+- Logo: traced from the café's boat artwork; the name is traced from the title on the menu poster,
+  with an accent added to "Café". Files are in `public/brand/`.
+- The food and drink drawings are cut from that poster, in `src/assets/art/`.
 - Food hygiene rating of 5, inspected 17 March 2025: the Food Standards Agency's ratings service.
 - "we prefer Oporto's crisp layers of pastry": Time Out London's listing, dated 2013.
 
@@ -70,8 +81,10 @@ real is unlawful in the UK. Add genuine ones, with permission, if the owners can
 
 ## To confirm with the owners before launch
 
-1. They are happy for the logo, photos and poster drawings to be used, and the two staff in the
-   counter photo agree.
+1. They are happy for the redrawn logo, photos and poster drawings to be used, and the people who can
+   be recognised in the counter photos agree.
+   Also which phone number is right: the contact page says 020 8968 8839 (used here), the header
+   picture on the current site says 020 8968 2420.
 2. Every price, the deal times, and whether the Turkish sandwich and jacket potato deals include a
    medium coffee or a soft drink (the poster says both). The jacket potato deal at £7.50 is also the
    price of a potato with one filling and four toppings.

@@ -11,8 +11,8 @@ const flutes = Array.from({ length: 17 }, (_, i) => 118 + i * 17.8);
 
 <figure class="nata">
   <svg viewBox="0 0 520 380" role="img" aria-label="Drawing of a pastel de nata with its parts numbered">
-    <ellipse cx="260" cy="296" rx="238" ry="70" fill="#fffdf8" stroke="#2c4f9e" stroke-width="3" />
-    <ellipse cx="260" cy="296" rx="222" ry="62" fill="none" stroke="#2c4f9e" stroke-width="9" stroke-dasharray="3 11" opacity=".55" />
+    <ellipse cx="260" cy="296" rx="238" ry="70" fill="#fffdf8" stroke="#1f4aa8" stroke-width="3" />
+    <ellipse cx="260" cy="296" rx="222" ry="62" fill="none" stroke="#1f4aa8" stroke-width="9" stroke-dasharray="3 11" opacity=".55" />
     <path d="M112 214 L146 306 Q260 346 374 306 L408 214 Z" fill="#ffffff" stroke="#c9bfa9" stroke-width="2" />
     {flutes.map((x) => <path d={`M${x} 244 L${260 + (x - 260) * 0.8} 322`} stroke="#d8cfba" stroke-width="2" />)}
     <path d="M114 192 L140 276 Q260 318 380 276 L406 192 Z" fill="#cf8a3c" />

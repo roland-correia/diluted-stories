@@ -1,7 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Corners from '../components/Corners.astro';
+import Heading from '../components/Heading.astro';
+import Tagline from '../components/Tagline.astro';
 import Deals from '../components/Deals.astro';
+import Served from '../components/Served.astro';
+import WeCare from '../components/WeCare.astro';
 import Visit from '../components/Visit.astro';
 import Icon from '../components/Icon.astro';
 import Nata from '../components/art/Nata.astro';
@@ -9,20 +14,59 @@ import counter from '../assets/photos/counter.jpg';
 import natas from '../assets/photos/natas-tray.jpg';
 import seating from '../assets/photos/seating.jpg';
 import sign from '../assets/photos/no-wifi-sign.jpg';
-import cakes from '../assets/photos/cakes-counter.jpg';
-import tarts from '../assets/photos/tart-tray.jpg';
 import coffee from '../assets/photos/coffee-nata.jpg';
+import muffins from '../assets/photos/muffins-natas.jpg';
+import berliners from '../assets/photos/berliners-cakes.jpg';
+import cakes from '../assets/photos/cakes-counter.jpg';
+import strawberry from '../assets/photos/strawberry-tarts.jpg';
+import almond from '../assets/photos/almond-tarts.jpg';
+import swirls from '../assets/photos/swirls.jpg';
+import filled from '../assets/photos/filled-doughnuts.jpg';
+import fruit from '../assets/photos/fruit-counter.jpg';
+import tray from '../assets/photos/tart-tray.jpg';
 import doughnut from '../assets/photos/doughnut.jpg';
 import mural from '../assets/photos/tile-mural.jpg';
 import { site } from '../data/site';
 import { href } from '../lib/paths';
 
+// Wording in `quick`, `counterCards`, `more` and `rely` comes from the graphics on the café's current site.
+const quick = [
+  { icon: 'cup', label: 'Specialty coffee' },
+  { icon: 'croissant', label: 'Fresh pastries' },
+  { icon: 'sandwich', label: 'Breakfast & lunch' },
+  { icon: 'heart', label: 'Made with care' },
+] as const;
+
+const counterCards = [
+  { icon: 'cup', title: 'Coffee in Notting Hill', text: 'Freshly brewed coffee made with quality beans, served all day.', src: coffee, alt: 'A custard tart on a blue-rimmed plate beside a milky coffee' },
+  { icon: 'croissant', title: 'Fresh pastries', text: 'A selection of freshly baked pastries, perfect for breakfast or a quick bite.', src: muffins, alt: 'Muffins and custard tarts on boards in the glass counter' },
+  { icon: 'cake', title: 'Cakes & desserts', text: 'Delicious cakes and sweet treats to enjoy in or take away.', src: berliners, alt: 'Filled doughnuts and slices of cake in the counter' },
+] as const;
+
+const more = [
+  { icon: 'cup', title: 'Made with care', text: 'Quality ingredients, carefully prepared every day.' },
+  { icon: 'people', title: 'Welcoming atmosphere', text: 'A warm, friendly space for everyone.' },
+  { icon: 'heart', title: 'Local & proud', text: 'Proud to be part of the Notting Hill community.' },
+] as const;
+
+const rely = [
+  { icon: 'people', text: 'Family-run and community focused' },
+  { icon: 'star', text: 'Consistent quality and friendly service' },
+  { icon: 'pin', text: 'Great location in Notting Hill' },
+  { icon: 'cup', text: 'Perfect for takeaway or a relaxed sit-in' },
+] as const;
+
+// The first picture is shown large; nine fill the grid exactly.
 const gallery = [
   { src: cakes, alt: 'Doughnuts, cakes and pastries in the glass counter above baskets of fruit' },
-  { src: coffee, alt: 'A custard tart on a blue-rimmed plate beside a milky coffee on a wooden table' },
-  { src: tarts, alt: 'Fruit tarts, nut tarts and chocolate éclairs on white trays' },
-  { src: mural, alt: 'A cup of coffee held up in front of the painted tile panel of a Porto boat' },
+  { src: strawberry, alt: 'A strawberry tart in a paper case beside lattice tarts on a wooden board' },
+  { src: almond, alt: 'Small almond tarts topped with cherries, with sugar-dusted pastries behind' },
+  { src: swirls, alt: 'Iced cinnamon swirls and ring pastries with different toppings' },
+  { src: filled, alt: 'Ring pastries with jam, chocolate and sugar toppings' },
+  { src: fruit, alt: 'Muffins and swirls in the counter above baskets of apples and oranges' },
+  { src: tray, alt: 'Fruit tarts, nut tarts and chocolate éclairs on white trays' },
   { src: doughnut, alt: 'A chocolate-topped doughnut on a white plate' },
+  { src: mural, alt: 'A cup of coffee held up in front of the painted tile panel of a Porto boat' },
 ];
 
 const plates = [
@@ -30,45 +74,70 @@ const plates = [
   { name: 'The Portuguese toastie', from: 'Portugal', price: '£7.80', text: 'Tuna mayo, red onion and melted cheddar, good in a Portuguese roll.' },
   { name: 'Msemen', from: 'Morocco', price: 'from £3.40', text: 'Layered Moroccan pancake, served warm with butter, honey or Nutella.' },
   { name: 'Nous nous', from: 'Morocco', price: 'from £3.00', text: 'Half coffee, half milk, in the Moroccan way.' },
-  { name: 'Feta and spinach börek', from: 'Turkey', price: '£3.20', text: 'Flaky filo pastry, an easy one to take away.' },
+  { name: 'Feta and spinach börek', from: 'Turkey', price: '£3.20', text: 'Light filo pastry, an easy one to take away.' },
   { name: 'English breakfast', from: 'London', price: '£9.20', text: 'Eggs, sausage, bacon, hash brown, beans, tomato and toast.' },
 ];
 ---
 
 <Base title="Home" path="/">
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="kicker">Family-run café · Golborne Road, Notting Hill</p>
-        <h1>Coffee, custard tarts and a seat on Golborne Road.</h1>
-        <p class="lead">
-          A small café inspired by the flavours of Portugal. Come in for your morning coffee, grab something to take away,
-          or sit down and stay a while.
-        </p>
-        <p class="status" data-status hidden></p>
-        <div class="buttons">
-          <a class="btn navy" href={href('/menu/')}><Icon name="cup" /> See the menu</a>
-          <a class="btn line" href={site.links.directions}><Icon name="pin" /> Get directions</a>
+    <div class="wrap">
+      <div class="poster">
+        <Corners />
+        <div class="hero-grid">
+          <div class="hero-words">
+            <h1 class="title">
+              <img src={href('/brand/wordmark.svg')} width="672" height="143" alt={site.name} />
+              <span class="sr">, family-run café on Golborne Road, Notting Hill</span>
+            </h1>
+            <Tagline />
+            <p class="kicker">Family-run café in Notting Hill, London</p>
+            <p class="lead">Fresh pastries, quality coffee, delicious food and a relaxed local atmosphere.</p>
+            <p class="status" data-status hidden></p>
+            <div class="buttons">
+              <a class="btn navy" href={href('/menu/')}><Icon name="cup" /> See the menu</a>
+              <a class="btn line" href={site.links.directions}><Icon name="pin" /> Get directions</a>
+            </div>
+          </div>
+          <figure class="hero-photo">
+            <Image src={counter} alt="Inside the café: a long glass counter of pastries and fruit, with the menu on the wall behind" widths={[480, 760, 1100]} sizes="(min-width: 62rem) 30rem, 100vw" loading="eager" fetchpriority="high" />
+            <span class="badge"><img src={href('/brand/boat.svg')} width="681" height="930" alt="Our logo: a boat under a blue sail marked Porto, carrying barrels" /></span>
+          </figure>
         </div>
       </div>
-      <figure class="hero-photo">
-        <Image src={counter} alt="Inside the café: a long glass counter of pastries and fruit, with the menu on the wall behind" widths={[480, 760, 1100]} sizes="(min-width: 62rem) 34rem, 100vw" loading="eager" fetchpriority="high" />
-        <figcaption class="chalk">Pop in, the counter’s full ↑</figcaption>
-      </figure>
     </div>
   </section>
-  <div class="tiles" aria-hidden="true"></div>
 
-  <section class="band">
+  <ul class="quick">
+    {quick.map((q) => <li><Icon name={q.icon} /><span>{q.label}</span></li>)}
+  </ul>
+
+  <section class="band offers">
     <div class="wrap">
-      <p class="kicker">Good value, every day</p>
-      <h2>Today at the counter</h2>
+      <Heading>Our offers</Heading>
       <Deals />
-      <p class="more"><a href={href('/menu/')}>See the full menu <Icon name="arrow" /></a></p>
+      <Served />
+      <p class="more centred"><a href={href('/menu/')}>See the full menu <Icon name="arrow" /></a></p>
     </div>
   </section>
 
   <section class="band paper">
+    <div class="wrap">
+      <Heading>At the counter</Heading>
+      <ul class="trio-cards">
+        {counterCards.map((c) => (
+          <li class="notched">
+            <Image src={c.src} alt={c.alt} widths={[360, 560, 800]} sizes="(min-width: 54rem) 21rem, 100vw" />
+            <span class="medal"><Icon name={c.icon} /></span>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
     <div class="wrap split">
       <figure class="framed">
         <Image src={natas} alt="Rows of pastéis de nata with browned tops on wooden boards in the counter" widths={[480, 760, 1100]} sizes="(min-width: 54rem) 34rem, 100vw" />
@@ -88,22 +157,31 @@ const plates = [
     </div>
   </section>
 
+  <section class="band golden">
+    <div class="wrap more-grid">
+      <div>
+        <h2>More than just a café</h2>
+        <p>A place to relax, connect and enjoy the little moments that matter.</p>
+      </div>
+      <ul>
+        {more.map((m) => <li><span class="medal light"><Icon name={m.icon} /></span><h3>{m.title}</h3><p>{m.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
   <section class="band">
     <div class="wrap">
-      <p class="kicker">From the kitchen</p>
-      <h2>Portugal at heart, with neighbours at the table</h2>
-      <p class="intro">Golborne Road has long mixed Portuguese and Moroccan London, and so does our menu.</p>
+      <Heading>Portugal at heart</Heading>
+      <p class="intro centred">With neighbours at the table: Golborne Road has long mixed Portuguese and Moroccan London, and so does our menu.</p>
       <ul class="plates">
-        {
-          plates.map((p) => (
-            <li>
-              <p class="from">{p.from}</p>
-              <h3>{p.name}</h3>
-              <p>{p.text}</p>
-              <p class="price">{p.price}</p>
-            </li>
-          ))
-        }
+        {plates.map((p) => (
+          <li class="notched">
+            <p class="from">{p.from}</p>
+            <h3>{p.name}</h3>
+            <p>{p.text}</p>
+            <p class="price">{p.price}</p>
+          </li>
+        ))}
       </ul>
     </div>
   </section>
@@ -121,8 +199,7 @@ const plates = [
 
   <section class="band paper">
     <div class="wrap">
-      <p class="kicker">From the counter</p>
-      <h2>Come hungry</h2>
+      <Heading>Come hungry</Heading>
       <ul class="gallery">
         {gallery.map((g) => <li><Image src={g.src} alt={g.alt} widths={[360, 560, 800]} sizes="(min-width: 54rem) 24rem, 50vw" /></li>)}
       </ul>
@@ -136,7 +213,7 @@ const plates = [
       </figure>
       <div>
         <p class="kicker">At our tables</p>
-        <p class="chalk big">“We don’t have WiFi. Talk to each other. Pretend it’s 1995.”</p>
+        <p class="script big">“We don’t have WiFi. Talk to each other. Pretend it’s 1995.”</p>
         <p>We like a place where people look up. Bring a friend, or a newspaper.</p>
         <ul class="proof">
           <li>
@@ -150,6 +227,21 @@ const plates = [
         </ul>
         <p>Been in lately? <a href={site.links.review}>Leave us a Google review</a>.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="rely">
+    <div class="wrap">
+      <h2>A local café you can rely on</h2>
+      <ul>
+        {rely.map((r) => <li><Icon name={r.icon} /><p>{r.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band paper">
+    <div class="wrap narrow">
+      <WeCare />
     </div>
   </section>
 

@@ -9,7 +9,10 @@ import { href } from '../lib/paths';
   <div class="tiles" aria-hidden="true"></div>
   <div class="wrap foot-grid">
     <div>
-      <p class="foot-name">{site.name}</p>
+      <p class="foot-logo">
+        <img src={href('/brand/boat-cream.svg')} width="59" height="80" alt="" loading="lazy" />
+        <img src={href('/brand/wordmark-cream.svg')} width="190" height="41" alt={site.name} loading="lazy" />
+      </p>
       <p>A family-run café on Golborne Road, inspired by the flavours and traditions of Portugal.</p>
       <ul class="social">
         <li><a href={site.links.instagram}><Icon name="instagram" /> Instagram</a></li>

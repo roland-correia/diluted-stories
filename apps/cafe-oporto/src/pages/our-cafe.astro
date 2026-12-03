@@ -2,10 +2,11 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import WeCare from '../components/WeCare.astro';
 import Visit from '../components/Visit.astro';
 import interior from '../assets/photos/interior.jpg';
-import seating from '../assets/photos/seating.jpg';
-import mural from '../assets/photos/tile-mural.jpg';
+import dining from '../assets/photos/dining-room.jpg';
+import boat from '../assets/photos/tile-boat.jpg';
 import { href } from '../lib/paths';
 
 const words = [
@@ -36,9 +37,9 @@ const words = [
   </section>
 
   <section class="band paper">
-    <div class="wrap split reverse">
-      <figure class="framed tall">
-        <Image src={mural} alt="A coffee held up before the painted tiles of a boat on the Douro" widths={[420, 640, 900]} sizes="(min-width: 54rem) 26rem, 100vw" />
+    <div class="wrap split">
+      <figure class="framed">
+        <Image src={boat} alt="Our tile panel: a long red and black river boat loaded with barrels, with the houses of Porto on the banks behind" widths={[480, 760, 1100]} sizes="(min-width: 54rem) 34rem, 100vw" />
       </figure>
       <div>
         <h2>The boat on the wall</h2>
@@ -49,19 +50,25 @@ const words = [
   </section>
 
   <section class="band">
-    <div class="wrap">
+    <div class="wrap centred">
       <p class="kicker">A few words from our menu</p>
       <h2>What’s what</h2>
       <ul class="words">
-        {words.map((w) => <li><h3>{w.word}</h3><p>{w.text}</p></li>)}
+        {words.map((w) => <li class="notched blue"><h3>{w.word}</h3><p>{w.text}</p></li>)}
       </ul>
       <p><a href={href('/menu/#coffee')}>See the coffees drawn side by side</a></p>
     </div>
   </section>
 
   <figure class="room slim">
-    <Image src={seating} alt="Tables and chairs beside tiled walls and a marble ledge with a vase of flowers" widths={[640, 1000, 1200]} sizes="100vw" />
+    <Image src={dining} alt="The sunny dining room: black bentwood chairs and small round tables by the front window, beside the glass counter" widths={[640, 1000, 1200]} sizes="100vw" />
   </figure>
+
+  <section class="band paper">
+    <div class="wrap narrow">
+      <WeCare />
+    </div>
+  </section>
 
   <Visit heading="Drop in" />
 </Base>
