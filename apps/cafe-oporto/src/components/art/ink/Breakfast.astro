@@ -1,0 +1,54 @@
+---
+// The English breakfast on the café's menu: eggs, sausages, bacon, hash brown,
+// beans, tomato and toast. Seen from above, in one colour of ink.
+const beans: [number, number, number][] = [
+  [128, 140, 20], [140, 136, -30], [152, 141, 10], [164, 135, 45], [134, 150, -10], [147, 152, 35],
+  [160, 149, -25], [172, 144, 5], [140, 163, 15], [153, 164, -40], [166, 160, 30], [177, 154, -15],
+  [121, 150, 55], [127, 161, -35], [176, 132, 15], [150, 128, -5],
+];
+const crumbs: [number, number][] = [[130, 34], [141, 42], [119, 43], [134, 49], [151, 36], [147, 50], [123, 33], [112, 36], [157, 45]];
+---
+
+<svg class="sketch" viewBox="0 0 320 200" aria-hidden="true">
+  <circle class="f" cx="128" cy="100" r="97" />
+  <circle class="t" cx="128" cy="100" r="84" />
+
+  <path class="f" d="M105 36C112 24 134 22 150 27C163 31 169 42 161 50C150 61 124 60 112 55C101 50 100 44 105 36Z" />
+  {crumbs.map(([x, y], i) => <path class="t" d={`M${x} ${y}l${i % 2 ? 5 : -4} ${i % 3 ? 3 : -2}`} />)}
+
+  <path class="f" d="M60 72C58 54 78 44 96 54C108 58 120 56 128 68C140 74 144 94 132 104C124 116 102 108 92 112C76 120 58 106 62 92C64 84 61 80 60 72Z" />
+  <circle class="f" cx="84" cy="72" r="13" />
+  <circle class="f" cx="112" cy="90" r="13" />
+  <path class="t" d="M77 69q2-6 8-6M105 87q2-6 8-6" />
+
+  <g transform="rotate(24 176 66)">
+    <rect class="f" x="144" y="57" width="64" height="18" rx="9" />
+    <path class="t" d="M158 60l-5 12M174 60l-5 12M190 60l-5 12" />
+    <path class="h" d="M150 71h50" />
+  </g>
+  <g transform="rotate(30 172 94)">
+    <rect class="f" x="140" y="85" width="64" height="18" rx="9" />
+    <path class="t" d="M154 88l-5 12M170 88l-5 12M186 88l-5 12" />
+    <path class="h" d="M146 99h50" />
+  </g>
+
+  <path class="f" d="M50 108C62 102 66 118 78 120C90 122 96 112 110 122C114 126 116 130 114 134C102 126 94 136 80 134C66 132 62 118 48 124C44 118 45 112 50 108Z" />
+  <path class="t" d="M51 115C62 110 66 125 80 127C92 128 98 119 111 128" />
+  <path class="f" d="M48 132C60 126 66 142 78 144C90 146 96 136 108 146C111 150 112 154 110 158C100 150 92 160 80 158C66 156 62 142 49 147C45 142 45 136 48 132Z" />
+  <path class="t" d="M50 139C61 135 66 149 80 151C91 152 96 144 108 152" />
+
+  {beans.map(([x, y, a]) => <ellipse class="f t" cx={x} cy={y} rx="6.5" ry="4.5" transform={`rotate(${a} ${x} ${y})`} />)}
+
+  <path class="f" d="M194 121C207 120 214 128 213 139C212 150 204 156 194 155C184 156 175 150 175 139C174 128 181 120 194 121Z" />
+  <path class="t" d="M194 133L197 127L199 134L206 132L201 138L206 143L199 142L197 148L193 142L186 144L190 138L186 133L192 135Z" />
+  <path class="t" d="M180 134q1-7 8-9" />
+  <path class="h" d="M205 147l4-4M201 151l5-3M180 146l4 4" />
+
+  <circle class="f" cx="262" cy="140" r="53" />
+  <circle class="t" cx="262" cy="140" r="45" />
+  <path class="f" d="M234 111Q229 110 229 116L231 156Q232 163 237 158L279 119Q283 114 276 113Z" />
+  <path class="t" d="M235 117L236 148L270 118Z" />
+  <path class="f" d="M290 126Q295 122 295 129L294 168Q294 175 287 174L247 171Q240 170 245 165Z" />
+  <path class="t" d="M289 136L288 168L255 165Z" />
+  <path class="h" d="M241 124l6 3M246 136l4 1M255 122l5 2M278 150l5 3M268 159l7 1M280 163l4-2" />
+</svg>

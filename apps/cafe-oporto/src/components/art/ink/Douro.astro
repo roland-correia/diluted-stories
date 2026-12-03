@@ -1,0 +1,120 @@
+---
+// The journey the café's boat stands for: a rabelo carrying barrels from the
+// Douro vineyards down to Porto. Drawn in one colour of ink; the boat sails.
+type Point = [number, number];
+const along = (c: [Point, Point, Point, Point], t: number): Point => {
+  const u = 1 - t;
+  return [0, 1].map((k) => u ** 3 * c[0][k] + 3 * u * u * t * c[1][k] + 3 * u * t * t * c[2][k] + t ** 3 * c[3][k]) as Point;
+};
+
+const terraces: [Point, Point, Point, Point][] = [
+  [[0, 120], [60, 102], [118, 108], [164, 134]],
+  [[0, 150], [70, 134], [132, 142], [198, 168]],
+  [[0, 180], [80, 168], [152, 178], [234, 198]],
+  [[0, 210], [90, 202], [182, 210], [276, 222]],
+];
+const vines = terraces.flatMap((c, row) => Array.from({ length: 7 + row * 3 }, (_, i) => along(c, (i + 0.6) / (7.4 + row * 3))));
+
+// houses of the Ribeira: left, floor, width, height
+const houses: [number, number, number, number][] = [
+  [590, 232, 26, 40], [618, 232, 22, 52], [642, 232, 28, 36], [672, 232, 20, 48],
+  [606, 190, 24, 26], [646, 192, 20, 32], [668, 182, 26, 26], [626, 160, 22, 22],
+  [696, 164, 24, 22], [722, 114, 22, 24], [748, 109, 28, 18], [780, 110, 20, 26],
+  [804, 105, 26, 20], [834, 106, 22, 28], [860, 100, 30, 20],
+];
+
+// the iron lattice of the bridge's arch
+const rise: [Point, Point, Point, Point][] = [[[718, 232], [752, 160], [800, 143], [826, 143]], [[826, 143], [858, 143], [890, 168], [906, 214]]];
+const belly: [Point, Point, Point, Point][] = [[[736, 232], [766, 174], [802, 158], [826, 158]], [[826, 158], [852, 158], [882, 180], [898, 222]]];
+const lattice = `M${rise.flatMap((c, half) => Array.from({ length: 12 }, (_, i) => along(i % 2 ? belly[half] : c, (i + 0.5) / 12))).map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}`;
+---
+
+<svg class="sketch douro" viewBox="0 0 900 320" role="img" aria-label="Drawing of a rabelo boat with a square sail and barrels sailing down the River Douro, from terraced vineyards towards the houses and iron bridge of Porto">
+  <path class="t gulls" d="M356 66q9-9 17 0q8-9 17 0M410 94q7-7 13 0q6-7 13 0M476 52q8-8 15 0q7-8 15 0" />
+
+  <path class="h" d="M236 204C300 166 372 160 446 196C500 220 540 226 592 222" />
+  <path d="M0 94C56 70 122 76 172 112C224 148 270 198 334 232" />
+  {terraces.map((c) => <path class="t" d={`M${c[0]}C${c[1]} ${c[2]} ${c[3]}`} />)}
+  {vines.map(([x, y]) => <path class="t" d={`M${x.toFixed(1)} ${y.toFixed(1)}v-8m-4 2q4-7 8 0`} />)}
+  <path class="f t" d="M44 76V58L66 46L88 58V80Z" />
+  <path class="t" d="M54 77V66h9v13M72 63h8v7h-8Z" />
+
+  <path d="M552 232C590 184 632 146 692 128C760 106 826 112 900 92" />
+  <path class="f t" d="M658 150V66H674V140Z" />
+  <path class="f t" d="M655 66H677L673 56H659ZM661 56V44H671V56M661 44L666 28L671 44" />
+  <path class="t" d="M663 76v10M669 76v10M663 96v8M669 96v8" />
+  {houses.map(([x, floor, w, h], i) => (
+    <g>
+      <path class="f t" d={`M${x} ${floor}V${floor - h}H${x + w}V${floor}Z`} />
+      <path class="f t" d={i % 3 ? `M${x - 3} ${floor - h}L${x + w / 2} ${floor - h - 11}L${x + w + 3} ${floor - h}Z` : `M${x - 2} ${floor - h}V${floor - h - 5}H${x + w + 2}V${floor - h}Z`} />
+      <path class="t" d={`M${x + w * 0.3} ${floor - h + 7}v6M${x + w * 0.7} ${floor - h + 7}v6${h > 30 ? `M${x + w * 0.3} ${floor - h + 20}v6M${x + w * 0.7} ${floor - h + 20}v6` : ''}`} />
+    </g>
+  ))}
+
+  <g class="bridge">
+    <path class="f" d="M712 134H900V143H712Z" />
+    <path d="M718 232C752 160 800 143 826 143C858 143 890 168 906 214" />
+    <path d="M736 232C766 174 802 158 826 158C852 158 882 180 898 222" />
+    <path class="t" d={lattice} />
+    <path class="t" d="M738 143v36M766 143v14M886 143v24M718 143v89M900 143v68" />
+    <path class="f" d="M690 214H900V220H690Z" />
+    <path class="h" d="M758 178v36M792 160v54M826 158v56M860 162v52M888 188v26" />
+  </g>
+
+  <path d="M0 232H316M552 232H900" />
+  <path class="h" d="M316 232H552" />
+  <path class="t flow" d="M0 247H900" stroke-dasharray="34 58" />
+  <path class="h flow slow" d="M0 262H900" stroke-dasharray="18 46" />
+
+  <g class="voyage">
+    <g class="bob">
+      <path class="f" d="M-126 236C-108 262-88 280-62 284H66C94 280 118 262 142 220C114 246 92 258 66 260H-62C-86 258-108 250-126 236Z" />
+      <path class="t" d="M-98 262C-82 270-70 272-60 272H66C86 270 100 262 112 252" />
+      <path class="f" d="M-96 259L-90 224H-60L-54 261" />
+      <path class="t" d="M-93 242H-57M-90 224L-55 259M-60 224L-95 259" />
+      <circle class="f" cx="-76" cy="190" r="6" />
+      <path class="f" d="M-84 224C-84 206-80 198-76 197C-70 198-68 208-66 224Z" />
+      <path d="M-70 207L-98 212M-60 203L-178 290" />
+      <path class="f t" d="M-170 282L-190 300L-180 304L-164 288Z" />
+      {[-40, -14, 48, 74].map((x) => (
+        <g>
+          <path class="f" d={`M${x} 238Q${x + 12} 233 ${x + 24} 238Q${x + 29} 249 ${x + 24} 260H${x}Q${x - 5} 249 ${x} 238Z`} />
+          <path class="t" d={`M${x - 2} 243H${x + 26}M${x - 2} 255H${x + 26}`} />
+        </g>
+      ))}
+      <path d="M16 260V92" />
+      <path class="f" d="M-40 112H74C90 146 92 184 80 214C46 226-2 226-36 214C-22 180-22 146-40 112Z" />
+      <path class="t" d="M-12 112C2 148 2 188-8 220M16 112C30 148 32 188 24 223M46 112C61 146 63 186 55 220" />
+      <path d="M-48 110H82" />
+      <path class="f t" d="M16 92C30 86 38 100 52 93C45 101 45 105 52 108C36 114 28 101 16 107Z" />
+      <path class="h" d="M16 100L-122 238M16 100L138 224" />
+    </g>
+  </g>
+
+  <path class="t flow" d="M0 288H900" stroke-dasharray="46 70" />
+  <path class="h flow slow" d="M0 304H900" stroke-dasharray="24 52" />
+  <path class="t flow" d="M0 316H900" stroke-dasharray="60 90" />
+</svg>
+
+<style>
+  .voyage { transform: translateX(430px); animation: voyage 30s linear infinite; }
+  .bob { animation: bob 3.8s ease-in-out infinite; transform-origin: 0 260px; }
+  .flow { animation: flow 7s linear infinite; }
+  .slow { animation-duration: 11s; }
+  @keyframes voyage {
+    0% { transform: translateX(240px); opacity: 0; }
+    7% { opacity: 1; }
+    93% { opacity: 1; }
+    100% { transform: translateX(640px); opacity: 0; }
+  }
+  @keyframes bob { 50% { transform: translateY(4px) rotate(0.7deg); } }
+  @keyframes flow { to { stroke-dashoffset: -276px; } }
+  @media (max-width: 40rem) {
+    .douro { stroke-width: 3.4; }
+    .douro :global(.t) { stroke-width: 2.3; }
+    .douro :global(.h) { stroke-width: 1.8; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .voyage, .bob, .flow { animation: none; }
+  }
+</style>

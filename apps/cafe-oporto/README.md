@@ -30,16 +30,20 @@ npm run check && npm run build
 | Colours, type and layout | `src/styles/global.css` |
 | Photos | `src/assets/photos/` |
 | Logo (vector, traced from their boat artwork and poster lettering) | `public/brand/` |
-| Drawings made for this site (custard tart, coffee cups, jacket potato, street map) | `src/components/art/` |
-| Drawings from their menu poster | `src/assets/art/` |
+| Single-colour line drawings (dishes, drinks, café table, boat on the Douro) | `src/components/art/ink/` |
+| The clickable pastel de nata and its wording | `src/components/art/NataDiagram.astro` |
+| Coffee cups, jacket potato and street map drawings | `src/components/art/` |
+| The moving tile panel | `src/components/LivingMural.astro`, `src/scripts/mural.ts`, `src/assets/mural/` |
 
 ## What's on the site
 
-- **Home:** the counter, today's deals (the one being served is highlighted), the pastel de nata,
-  dishes from the menu, the seating area and tile panel, photos, the pavement sign, and how to visit.
+- **Home:** the counter, today's deals with a drawing each (the one being served is highlighted), a
+  pastel de nata taken apart into five parts you can choose, with a short history, dishes from the
+  menu, the tile panel brought to life, counter photos, the no WiFi note, and how to visit.
 - **Menu:** the full menu as real text, searchable and readable on a phone, in place of one picture.
   Includes a coffee guide, a jacket potato builder and a print button.
-- **Our café:** their story, the boat on the wall and a few words from the menu.
+- **Our café:** their story, a drawing of a rabelo sailing from the vineyards to Porto and a few words
+  from the menu.
 - **Visit:** hours, a sketch map, directions, phone, email, socials and common questions.
 
 The "open now" line and highlighted deal use London time and the hours in `site.ts`. They do not
@@ -48,10 +52,17 @@ know about bank holidays.
 ## Where the facts and pictures came from
 
 - Words, hours, contact details and menu: caféoporto.com, December 2026.
-- Logo and nine photos: downloaded from caféoporto.com. Two further photos (the counter and the
-  seating area) and the menu poster were supplied directly for this project.
-- The drawings on the deals and menu (breakfast, toastie, cups, teapot, fruit) are cut from that
-  poster, in `src/assets/art/`.
+- Logo and photos: downloaded from caféoporto.com. The counter photo, the photo of the tile panel
+  and the menu poster were supplied directly for this project.
+- All the dish, drink, table and river drawings were drawn for this site as SVG.
+- The moving panel is the supplied photo. `backdrop.jpg` is that photo with the boat and one gull
+  painted out, and `mask.png` marks the boat (red), river (green) and gull (blue). The panel is signed
+  "Da Corte".
+- Pastel de nata history: the widely told account (Jerónimos Monastery, Belém; recipe passed to a
+  nearby sugar refinery after 1834; Fábrica de Pastéis de Belém opened 1837), as given by
+  [Wikipedia](https://en.wikipedia.org/wiki/Pastel_de_nata) and the
+  [Irish Times](https://www.irishtimes.com/life-and-style/food-and-drink/who-invented-the-portuguese-custard-tart-1.3561637).
+  The egg-white starching explanation is tradition, and the page words it that way.
 - Food hygiene rating of 5, inspected 17 March 2025: the Food Standards Agency's ratings service.
 - "we prefer Oporto's crisp layers of pastry": Time Out London's listing, dated 2013.
 
@@ -70,14 +81,16 @@ real is unlawful in the UK. Add genuine ones, with permission, if the owners can
 
 ## To confirm with the owners before launch
 
-1. They are happy for the logo, photos and poster drawings to be used, and the two staff in the
-   counter photo agree.
+1. They are happy for the logo and photos to be used, and the two staff in the counter photo agree.
+   Whoever took the photo of the tile panel, and ideally the artist who signed it, are happy for it to
+   be shown moving.
 2. Every price, the deal times, and whether the Turkish sandwich and jacket potato deals include a
    medium coffee or a soft drink (the poster says both). The jacket potato deal at £7.50 is also the
    price of a potato with one filling and four toppings.
 3. The allergen list. Their poster leaves out fish and soya although the menu has tuna, salmon and
    soya milk; those two were added here. They should check all 14 allergens listed in UK law.
-4. The coffee drawings and descriptions match how they make each drink.
+4. The coffee and pastel de nata drawings and descriptions match what they serve. The page does not
+   claim the tarts are baked on the premises.
 5. The "no WiFi" sign still reflects the café.
 6. Opening hours, including bank holidays.
 

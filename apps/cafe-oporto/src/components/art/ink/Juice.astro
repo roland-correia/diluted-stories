@@ -1,0 +1,27 @@
+---
+// A glass of fresh juice with an orange beside it.
+---
+
+<svg class="sketch" viewBox="0 0 220 160" aria-hidden="true">
+  <path d="M104 70L132 12L158 8" />
+  <path class="f" d="M58 44L70 146Q94 156 118 146L130 44Z" />
+  <ellipse class="f" cx="94" cy="44" rx="36" ry="9" />
+  <path class="t" d="M62 70C76 78 112 78 126 70" />
+  <path class="t" d="M104 72L90 136M104 72L109 62" />
+  <circle class="t bubble" cx="78" cy="128" r="3" />
+  <circle class="t bubble b2" cx="104" cy="136" r="2.4" />
+  <circle class="t bubble b3" cx="90" cy="112" r="2" />
+  <path class="h" d="M70 82l5 50M77 84l3 30" />
+
+  <circle class="f" cx="166" cy="112" r="36" />
+  <circle class="t" cx="166" cy="112" r="31" />
+  {Array.from({ length: 8 }, (_, i) => (
+    <g transform={`rotate(${i * 45} 166 112)`}>
+      <path class="t" d="M168 108L175.500 88Q179 85 183 89Q187 92 188 96Q188 100 184 101Z" transform="rotate(-6 166 112)" />
+    </g>
+  ))}
+  <circle class="t" cx="166" cy="112" r="2.500" />
+  <path class="f" d="M16 146C20 122 56 122 60 146Z" />
+  <path class="t" d="M23 142C28 130 48 130 53 142M38 132v12M29 136l9 8M47 136l-9 8" />
+  <path d="M12 150H208" />
+</svg>

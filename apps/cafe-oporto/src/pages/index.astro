@@ -4,24 +4,23 @@ import Base from '../layouts/Base.astro';
 import Deals from '../components/Deals.astro';
 import Visit from '../components/Visit.astro';
 import Icon from '../components/Icon.astro';
-import Nata from '../components/art/Nata.astro';
+import NataDiagram from '../components/art/NataDiagram.astro';
+import LivingMural from '../components/LivingMural.astro';
+import Tables from '../components/art/ink/Tables.astro';
 import counter from '../assets/photos/counter.jpg';
-import natas from '../assets/photos/natas-tray.jpg';
-import seating from '../assets/photos/seating.jpg';
-import sign from '../assets/photos/no-wifi-sign.jpg';
 import cakes from '../assets/photos/cakes-counter.jpg';
 import tarts from '../assets/photos/tart-tray.jpg';
-import coffee from '../assets/photos/coffee-nata.jpg';
+import almond from '../assets/photos/almond-tarts.jpg';
+import swirls from '../assets/photos/swirls.jpg';
 import doughnut from '../assets/photos/doughnut.jpg';
-import mural from '../assets/photos/tile-mural.jpg';
 import { site } from '../data/site';
 import { href } from '../lib/paths';
 
 const gallery = [
   { src: cakes, alt: 'Doughnuts, cakes and pastries in the glass counter above baskets of fruit' },
-  { src: coffee, alt: 'A custard tart on a blue-rimmed plate beside a milky coffee on a wooden table' },
+  { src: almond, alt: 'A tray of almond tarts topped with glacé cherries in the counter' },
   { src: tarts, alt: 'Fruit tarts, nut tarts and chocolate éclairs on white trays' },
-  { src: mural, alt: 'A cup of coffee held up in front of the painted tile panel of a Porto boat' },
+  { src: swirls, alt: 'Cinnamon swirls, iced pastries and filled rings on trays behind the glass' },
   { src: doughnut, alt: 'A chocolate-topped doughnut on a white plate' },
 ];
 
@@ -53,7 +52,7 @@ const plates = [
       </div>
       <figure class="hero-photo">
         <Image src={counter} alt="Inside the café: a long glass counter of pastries and fruit, with the menu on the wall behind" widths={[480, 760, 1100]} sizes="(min-width: 62rem) 34rem, 100vw" loading="eager" fetchpriority="high" />
-        <figcaption class="chalk">Pop in, the counter’s full ↑</figcaption>
+        <figcaption class="small">Pop in: the counter’s full.</figcaption>
       </figure>
     </div>
   </section>
@@ -68,23 +67,28 @@ const plates = [
     </div>
   </section>
 
-  <section class="band paper">
+  <section class="band paper" id="nata">
     <div class="wrap split">
-      <figure class="framed">
-        <Image src={natas} alt="Rows of pastéis de nata with browned tops on wooden boards in the counter" widths={[480, 760, 1100]} sizes="(min-width: 54rem) 34rem, 100vw" />
-      </figure>
       <div>
         <p class="kicker">Our favourite</p>
         <h2>Pastel de nata</h2>
-        <p>The little Portuguese custard tart that people come back for. Until 4pm, any coffee with a selected pastry is <b>£5.20</b>.</p>
-        <Nata />
-        <ol class="key">
-          <li><b>Scorched top.</b> A very hot oven catches the custard in dark spots.</li>
-          <li><b>Custard.</b> Rich with egg yolk, set but still soft.</li>
-          <li><b>Pastry.</b> Many thin layers, crisp at the edge.</li>
-          <li><b>To finish.</b> Plenty of people add a shake of cinnamon.</li>
-        </ol>
+        <p>
+          Portugal’s little custard tart: crisp layers of pastry around a soft custard, blistered on top. <i>Nata</i> means
+          cream.
+        </p>
+        <h3 class="sub">Where it comes from</h3>
+        <p>
+          The story usually told begins with monks at the Jerónimos Monastery in Belém, on the edge of Lisbon. Convents are
+          said to have used egg whites to starch their clothes, which left plenty of yolks for sweet baking.
+        </p>
+        <p>
+          When Portugal’s monasteries closed in 1834, the recipe passed to a sugar refinery nearby, whose owners opened a
+          bakery in Belém in 1837. It’s still there, and only its tarts are called <i>pastéis de Belém</i>. Everywhere else
+          they are <i>pastéis de nata</i>.
+        </p>
+        <p>Here, until 4pm, any coffee with a selected pastry is <b>£5.20</b>.</p>
       </div>
+      <NataDiagram />
     </div>
   </section>
 
@@ -108,9 +112,9 @@ const plates = [
     </div>
   </section>
 
-  <section class="room">
+  <section class="room" id="boat">
     <figure>
-      <Image src={seating} alt="The seating area, with white wall tiles and a large painted tile panel of a boat on a river under an iron bridge" widths={[640, 1000, 1200]} sizes="100vw" />
+      <LivingMural />
       <figcaption class="wrap">
         <h2>Pull up a chair under the boat</h2>
         <p>The tile panel at the back shows a <i>rabelo</i>, the flat-bottomed boat that carried port wine down the River Douro to Porto. One sails across our logo too.</p>
@@ -129,26 +133,30 @@ const plates = [
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap split reverse">
-      <figure class="framed tall">
-        <Image src={sign} alt="A chalkboard on a pavement table reading: We don’t have WiFi. Talk to each other. Pretend it’s 1995. Beside it, custard tarts and two coffees" widths={[420, 640, 900]} sizes="(min-width: 54rem) 26rem, 100vw" />
-      </figure>
+  <section class="band tables" id="tables">
+    <div class="wrap split">
+      <Tables />
       <div>
         <p class="kicker">At our tables</p>
-        <p class="chalk big">“We don’t have WiFi. Talk to each other. Pretend it’s 1995.”</p>
-        <p>We like a place where people look up. Bring a friend, or a newspaper.</p>
-        <ul class="proof">
-          <li>
-            <blockquote><p>“we prefer Oporto’s crisp layers of pastry”</p></blockquote>
-            <p class="small"><a href={site.links.timeout}>Time Out London</a>, 2013</p>
-          </li>
-          <li>
-            <p class="score">{site.hygiene.rating}<span>/5</span></p>
-            <p class="small"><a href={site.links.hygiene}>Food hygiene rating</a>, inspected {site.hygiene.inspected}</p>
-          </li>
-        </ul>
-        <p>Been in lately? <a href={site.links.review}>Leave us a Google review</a>.</p>
+        <h2>We don’t have WiFi</h2>
+        <p>
+          Our pavement sign says the rest: “Talk to each other. Pretend it’s 1995.” We like a place where people look up, so
+          bring a friend, or a newspaper.
+        </p>
+        <dl class="facts">
+          <div>
+            <dt><a href={site.links.timeout}>Time Out London</a>, 2013</dt>
+            <dd>“we prefer Oporto’s crisp layers of pastry”</dd>
+          </div>
+          <div>
+            <dt><a href={site.links.hygiene}>Food hygiene rating</a></dt>
+            <dd>{site.hygiene.rating} out of 5, inspected {site.hygiene.inspected}</dd>
+          </div>
+          <div>
+            <dt><a href={site.links.review}>Leave us a Google review</a></dt>
+            <dd>If you’ve been in lately, we’d like to hear how it was.</dd>
+          </div>
+        </dl>
       </div>
     </div>
   </section>
