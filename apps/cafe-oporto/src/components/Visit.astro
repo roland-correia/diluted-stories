@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import Hours from './Hours.astro';
+import StreetMap from './art/StreetMap.astro';
+import { site } from '../data/site';
+
+interface Props {
+  heading?: string;
+}
+const { heading = 'Come and find us' } = Astro.props;
+---
+
+<section class="band visit">
+  <div class="wrap visit-grid">
+    <div>
+      <p class="kicker">Visit</p>
+      <h2>{heading}</h2>
+      <p>{site.address.line}, {site.address.area}, {site.address.postcode}. A short walk from Portobello Road and Westbourne Park.</p>
+      <p class="status" data-status hidden></p>
+      <Hours />
+      <div class="buttons">
+        <a class="btn navy" href={site.links.directions}><Icon name="pin" /> Get directions</a>
+        <a class="btn line" href={site.phone.tel}><Icon name="phone" /> {site.phone.display}</a>
+      </div>
+    </div>
+    <StreetMap />
+  </div>
+</section>

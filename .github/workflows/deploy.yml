@@ -40,7 +40,7 @@ jobs:
       # dilutedstories.com/projects/<its name>/.
       - name: Install, type-check and build each app
         run: |
-          for app in good-call 5-minute-mandarin alg-contractors; do
+          for app in good-call 5-minute-mandarin alg-contractors cafe-oporto; do
             echo "::group::$app"
             npm --prefix "apps/$app" ci
             npm --prefix "apps/$app" run check

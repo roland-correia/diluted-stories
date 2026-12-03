@@ -1,0 +1,68 @@
+---
+// A pastel de nata, drawn for this site, with its four parts numbered.
+const marks = [
+  { n: 1, x: 214, y: 168 },
+  { n: 2, x: 322, y: 196 },
+  { n: 3, x: 392, y: 200 },
+  { n: 4, x: 262, y: 188 },
+];
+const flutes = Array.from({ length: 17 }, (_, i) => 118 + i * 17.8);
+---
+
+<figure class="nata">
+  <svg viewBox="0 0 520 380" role="img" aria-label="Drawing of a pastel de nata with its parts numbered">
+    <ellipse cx="260" cy="296" rx="238" ry="70" fill="#fffdf8" stroke="#2c4f9e" stroke-width="3" />
+    <ellipse cx="260" cy="296" rx="222" ry="62" fill="none" stroke="#2c4f9e" stroke-width="9" stroke-dasharray="3 11" opacity=".55" />
+    <path d="M112 214 L146 306 Q260 346 374 306 L408 214 Z" fill="#ffffff" stroke="#c9bfa9" stroke-width="2" />
+    {flutes.map((x) => <path d={`M${x} 244 L${260 + (x - 260) * 0.8} 322`} stroke="#d8cfba" stroke-width="2" />)}
+    <path d="M114 192 L140 276 Q260 318 380 276 L406 192 Z" fill="#cf8a3c" />
+    <g fill="none" stroke="#a5641f" stroke-width="3" stroke-linecap="round" opacity=".75">
+      <path d="M126 220 Q260 268 394 220" />
+      <path d="M134 243 Q260 292 386 243" />
+      <path d="M142 264 Q260 308 378 264" />
+    </g>
+    <ellipse cx="260" cy="190" rx="148" ry="66" fill="#e2a24c" />
+    <g fill="none" stroke="#b36f27" stroke-width="3.500" stroke-linecap="round">
+      <ellipse cx="260" cy="190" rx="138" ry="59" stroke-dasharray="70 12 40 9" />
+      <ellipse cx="260" cy="189" rx="127" ry="52" stroke-dasharray="46 10 90 14" stroke="#f1c27a" />
+    </g>
+    <ellipse cx="260" cy="187" rx="113" ry="45" fill="#f6c443" />
+    <ellipse cx="246" cy="180" rx="84" ry="28" fill="#fad466" />
+    <g fill="#b9651d">
+      <path d="M186 168q18-18 40-8q16 8 2 18q-24 14-42 6q-12-6 0-16Z" />
+      <path d="M296 160q24-6 36 6q8 10-12 14q-26 4-32-6q-4-9 8-14Z" />
+      <path d="M232 208q20-8 42 0q12 8-8 14q-30 6-42-2q-8-7 8-12Z" />
+    </g>
+    <g fill="#6e3210">
+      <path d="M196 170q12-9 24-3q7 6-4 10q-15 6-22 2q-5-4 2-9Z" />
+      <path d="M306 164q12-3 18 3q3 6-8 7q-14 1-16-3q-1-5 6-7Z" />
+      <circle cx="338" cy="196" r="6" />
+      <ellipse cx="248" cy="214" rx="11" ry="4" />
+    </g>
+    <g fill="#8a4a22">
+      <circle cx="250" cy="182" r="1.800" /><circle cx="260" cy="176" r="1.400" /><circle cx="274" cy="187" r="1.800" />
+      <circle cx="262" cy="196" r="1.300" /><circle cx="244" cy="194" r="1.500" /><circle cx="282" cy="178" r="1.300" />
+      <circle cx="236" cy="187" r="1.200" /><circle cx="270" cy="170" r="1.100" />
+    </g>
+    <g fill="none" stroke="#c9a06a" stroke-width="3" stroke-linecap="round">
+      <path d="M212 108c-14-20 12-28 0-52" />
+      <path d="M262 100c-14-22 12-30 0-58" />
+      <path d="M312 108c-14-20 12-28 0-52" />
+    </g>
+    {
+      marks.map((m) => (
+        <g class="mark">
+          <circle cx={m.x} cy={m.y} r="15" />
+          <text x={m.x} y={m.y + 5.500}>{m.n}</text>
+        </g>
+      ))
+    }
+  </svg>
+</figure>
+
+<style>
+  .nata { margin: 0; }
+  .nata svg { display: block; width: 100%; height: auto; }
+  .mark circle { fill: var(--navy); stroke: var(--paper); stroke-width: 2.500; }
+  .mark text { fill: #fff; font: 700 16px var(--body); text-anchor: middle; }
+</style>

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { href } from '../lib/paths';
+---
+
+<Base title="Page not found" path="/404/">
+  <PageHead kicker="404" title="This one’s sold out" intro="The page you wanted isn’t here. The counter still is.">
+    <div class="buttons">
+      <a class="btn navy" href={href('/')}>Back to the home page</a>
+      <a class="btn line" href={href('/menu/')}>See the menu</a>
+    </div>
+  </PageHead>
+</Base>

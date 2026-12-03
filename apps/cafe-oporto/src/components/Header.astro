@@ -1,0 +1,21 @@
+---
+import { nav, site } from '../data/site';
+import { href } from '../lib/paths';
+
+interface Props {
+  path: string;
+}
+const { path } = Astro.props;
+---
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href={href('/')} aria-label={`${site.name} home`}>
+      <img src={href('/brand/boat-160.png')} width="52" height="52" alt="" />
+      <span><b>{site.name}</b><small>Golborne Road · W10</small></span>
+    </a>
+    <nav class="menu" aria-label="Main">
+      {nav.map((item) => <a href={href(item.path)} aria-current={path === item.path ? 'page' : undefined}>{item.label}</a>)}
+    </nav>
+  </div>
+</header>
