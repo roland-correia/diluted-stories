@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHead from '../components/PageHead.astro';
+import Cta from '../components/Cta.astro';
+import { photos } from '../data/photos';
+import { site } from '../data/site';
+---
+
+<Base title="About" description="ALG Contractors is a family-owned and operated business serving London and the surrounding areas." path="/about/">
+  <PageHead kicker="About" title="A family business that builds" intro="ALG Contractors is family owned and operated, serving London and the surrounding areas." />
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="split-text">
+        <h2>Interior and exterior contractors</h2>
+        <p class="intro">{site.experience} sits behind the company. Our team works on complete interior and exterior construction, design and renovation.</p>
+        <p class="intro">The work spans the full scope of a project, from initial planning to completion: builds, refurbishments and renovations for both residential and commercial clients, with careful attention to detail. Roofing is part of that work, across six systems.</p>
+        <div class="person">
+          <b>{site.founder}</b>
+          <span>Founder</span>
+          <a class="link" href={site.phone.tel}><Icon name="phone" />{site.phone.display}</a>
+        </div>
+      </div>
+      <figure class="split-photo">
+        <Image src={photos.livingLight.src} alt={photos.livingLight.alt} widths={[480, 800, 1200]} sizes="(min-width: 60rem) 36rem, 100vw" />
+      </figure>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

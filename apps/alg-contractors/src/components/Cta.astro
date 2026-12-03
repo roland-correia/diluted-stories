@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import { site, waLink } from '../data/site';
+import { href } from '../lib/paths';
+
+interface Props {
+  heading?: string;
+  text?: string;
+}
+const { heading = 'Planning a project?', text = 'Tell us about your home or commercial space and what you want to change.' } = Astro.props;
+---
+
+<section class="cta" aria-labelledby="cta-title">
+  <div class="wrap cta-in">
+    <div>
+      <h2 id="cta-title">{heading}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="buttons">
+      <a class="btn light" href={href('/contact/')}>Request a visit<Icon name="arrow" /></a>
+      <a class="btn outline-light" href={site.phone.tel}><Icon name="phone" />{site.phone.display}</a>
+      <a class="btn outline-light" href={waLink(site.whatsapp.number)}><Icon name="whatsapp" />WhatsApp</a>
+    </div>
+  </div>
+</section>

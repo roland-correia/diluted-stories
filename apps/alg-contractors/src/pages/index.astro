@@ -1,0 +1,142 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Cta from '../components/Cta.astro';
+import Emergency from '../components/Emergency.astro';
+import { building, roofing, process } from '../data/services';
+import { photos } from '../data/photos';
+import { site, waLink } from '../data/site';
+import { href } from '../lib/paths';
+
+const facts = [
+  { title: 'Family run', text: 'Owned and operated by a family business' },
+  { title: '40+ years', text: site.experience },
+  { title: 'Homes and business', text: 'Residential and commercial work' },
+  { title: 'London', text: 'Serving London and the surrounding areas' },
+];
+---
+
+<Base title="Home" path="/">
+  <section class="hero" aria-labelledby="hero-title">
+    <Image class="hero-img" src={photos.livingDark.src} alt={photos.livingDark.alt} widths={[640, 960, 1280, 1600]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="wrap hero-in">
+      <p class="kicker">Contractors in London</p>
+      <h1 id="hero-title">Design, build and renovation, inside and out</h1>
+      <p class="lead">A family-run contractor for homes and commercial spaces, from first plan to finished room, and the roof above it.</p>
+      <div class="buttons">
+        <a class="btn coral big" href={href('/contact/')}>Request a visit<Icon name="arrow" /></a>
+        <a class="btn outline-light big" href={waLink(site.whatsapp.number)}><Icon name="whatsapp" />WhatsApp us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="About the company">
+    <ul class="wrap facts-in">
+      {facts.map((f) => (
+        <li>
+          <b>{f.title}</b>
+          <span>{f.text}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="build-title">
+    <div class="wrap split">
+      <div class="split-text">
+        <p class="kicker">Interiors and exteriors</p>
+        <h2 id="build-title">One team from planning to completion</h2>
+        <p class="intro">We take on builds, refurbishments and renovations for residential and commercial clients.</p>
+        <dl class="rows">
+          {building.map((b) => (
+            <div>
+              <dt>{b.title}</dt>
+              <dd>{b.text}</dd>
+            </div>
+          ))}
+        </dl>
+        <a class="link" href={href('/services/')}>All services<Icon name="arrow" /></a>
+      </div>
+      <figure class="split-photo">
+        <Image src={photos.kitchen.src} alt={photos.kitchen.alt} widths={[480, 800, 1200]} sizes="(min-width: 60rem) 36rem, 100vw" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section dark" aria-labelledby="roof-title">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="kicker">Roofing</p>
+          <h2 id="roof-title">Six roofing systems</h2>
+        </div>
+        <a class="btn outline-light" href={href('/contact/?service=Roof%20inspection')}>Book a roof inspection<Icon name="arrow" /></a>
+      </div>
+      <ul class="cards">
+        {roofing.map((r) => (
+          <li>
+            <a class="card" href={href(`/services/${r.slug}/`)}>
+              <h3>{r.name}</h3>
+              <p>{r.summary}</p>
+              <span class="go"><Icon name="arrow" /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Emergency />
+
+  <section class="section" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="kicker">How a project runs</p>
+      <h2 id="how-title">Clear from the first call</h2>
+      <ol class="steps">
+        {process.map((p) => (
+          <li>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section tint" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="kicker">Our work</p>
+          <h2 id="work-title">Finished spaces</h2>
+        </div>
+        <a class="link" href={href('/work/')}>See the work<Icon name="arrow" /></a>
+      </div>
+      <div class="gallery">
+        {[photos.livingLight, photos.livingDark, photos.kitchen].map((p, i) => (
+          <figure class={i === 0 ? 'wide' : ''}>
+            <Image src={p.src} alt={p.alt} widths={[480, 800, 1200, 1600]} sizes={i === 0 ? '(min-width: 48rem) 72rem, 100vw' : '(min-width: 48rem) 36rem, 100vw'} />
+            <figcaption>{p.title}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="founder-title">
+    <div class="wrap founder">
+      <div>
+        <p class="kicker">Who you will deal with</p>
+        <h2 id="founder-title">Talk to the founder</h2>
+        <p class="intro">ALG Contractors is led by its founder, {site.founder}. Call or email to talk through your project.</p>
+      </div>
+      <ul class="contact-list">
+        <li><a href={site.phone.tel}><Icon name="phone" /><span>{site.phone.display}</span></a></li>
+        <li><a href={`mailto:${site.email}`}><Icon name="mail" /><span>{site.email}</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <Cta />
+</Base>
