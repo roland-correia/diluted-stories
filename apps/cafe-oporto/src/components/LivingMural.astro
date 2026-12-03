@@ -1,0 +1,33 @@
+---
+// The café's tile panel, brought to life: the boat rocks, the river moves, the
+// flags stir and one gull hovers. The movement is worked out in the browser from
+// the photo of the real panel (see scripts/mural.ts). Without scripts or WebGL,
+// or with reduced motion, it is simply the photo.
+import painting from '../assets/mural/painting.jpg';
+import backdrop from '../assets/mural/backdrop.jpg';
+import mask from '../assets/mural/mask.png';
+---
+
+<div class="mural" data-mural data-backdrop={backdrop.src} data-mask={mask.src}>
+  <img src={painting.src} width={painting.width} height={painting.height} loading="lazy" alt="The painted tile panel in the café: a long wooden rabelo boat with barrels and a furled sail on the River Douro, below an iron bridge and the hillside houses of Porto" />
+  <button type="button" class="mural-toggle" aria-label="Pause the animation" hidden>
+    <svg class="pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z" /></svg>
+    <svg class="play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg>
+  </button>
+</div>
+
+<script>
+  import '../scripts/mural';
+</script>
+
+<style>
+  .mural { position: relative; width: 100%; max-width: 87.5rem; margin-inline: auto; aspect-ratio: 1400 / 517; min-height: 15rem; overflow: hidden; }
+  .mural img, .mural :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+  .mural :global(canvas) { touch-action: pan-y; }
+  .mural-toggle { position: absolute; right: 0.6rem; bottom: 0.6rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1.5px solid #fff; border-radius: 50%; background: rgb(20 35 75 / 0.82); color: #fff; cursor: pointer; }
+  .mural-toggle svg { fill: currentColor; }
+  .mural-toggle .play, .mural-toggle.paused .pause { display: none; }
+  .mural-toggle.paused .play { display: block; }
+  .mural-toggle:focus-visible { outline-color: var(--custard); }
+  @media print { .mural-toggle { display: none; } }
+</style>

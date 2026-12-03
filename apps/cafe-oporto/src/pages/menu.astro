@@ -5,11 +5,11 @@ import PageHead from '../components/PageHead.astro';
 import Deals from '../components/Deals.astro';
 import Cups from '../components/art/Cups.astro';
 import Potato from '../components/art/Potato.astro';
+import Galao from '../components/art/ink/Galao.astro';
+import Teapot from '../components/art/ink/Teapot.astro';
+import Juice from '../components/art/ink/Juice.astro';
+import Smoothie from '../components/art/ink/Smoothie.astro';
 import tarts from '../assets/photos/tarts-counter.jpg';
-import latte from '../assets/art/latte.jpg';
-import teapot from '../assets/art/teapot.jpg';
-import juice from '../assets/art/juice.jpg';
-import smoothie from '../assets/art/smoothie.jpg';
 import { site } from '../data/site';
 import { allergens, breads, coffee, coffeeExtras, extras, juices, kitchen, potato, shortCoffee, smoothies, teas, toasties } from '../data/menu';
 
@@ -42,7 +42,7 @@ const sizes = ['small', 'medium', 'large'] as const;
     <div class="wrap">
       <div class="titled">
         <h2>Coffee</h2>
-        <Image class="drawing" src={latte} alt="" widths={[200, 400]} sizes="11rem" />
+        <div class="drawing"><Galao /></div>
       </div>
       <div class="cols">
         <table class="sizes">
@@ -67,18 +67,18 @@ const sizes = ['small', 'medium', 'large'] as const;
   <section class="band" id="drinks">
     <div class="wrap trio">
       <div class="card">
-        <Image class="drawing" src={teapot} alt="" widths={[220, 400]} sizes="11rem" />
+        <div class="drawing"><Teapot /></div>
         <h2>Tea <span class="price">{teas.price}</span></h2>
         <ul class="chips">{teas.list.map((t) => <li>{t}</li>)}</ul>
       </div>
       <div class="card">
-        <Image class="drawing" src={juice} alt="" widths={[200, 280]} sizes="11rem" />
+        <div class="drawing"><Juice /></div>
         <h2>Fresh juices</h2>
         <p>Made to order with 100% fruit and vegetables.</p>
         <ul class="lines">{juices.map((j) => <li><span><b>{j.name}</b><small>{j.sizes}</small></span></li>)}</ul>
       </div>
       <div class="card">
-        <Image class="drawing" src={smoothie} alt="" widths={[160, 250]} sizes="7rem" />
+        <div class="drawing"><Smoothie /></div>
         <h2>Smoothies <span class="price">{smoothies.price}</span></h2>
         <p>{smoothies.size}. Choose one, two or three fruits.</p>
         <ul class="chips">{smoothies.fruit.map((f) => <li>{f}</li>)}</ul>

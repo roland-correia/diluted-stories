@@ -1,10 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Visit from '../components/Visit.astro';
 import Icon from '../components/Icon.astro';
-import sign from '../assets/photos/no-wifi-sign.jpg';
 import { site } from '../data/site';
 import { href } from '../lib/paths';
 
@@ -24,23 +22,18 @@ const questions = [
   <section class="band paper">
     <div class="wrap contact">
       <a class="card" href={site.phone.tel}><Icon name="phone" /><h2>Call</h2><p>{site.phone.display}</p></a>
-      <a class="card" href={`mailto:${site.email}`}><Icon name="mail" /><h2>Email</h2><p>{site.email}</p></a>
+      <a class="card" href={`mailto:${site.email}`}><Icon name="mail" /><h2>Email</h2><p class="email">{site.email}</p></a>
       <a class="card" href={site.links.instagram}><Icon name="instagram" /><h2>Instagram</h2><p>@cafe_oporto</p></a>
       <a class="card" href={site.links.facebook}><Icon name="facebook" /><h2>Facebook</h2><p>Café O’Porto</p></a>
     </div>
   </section>
 
   <section class="band">
-    <div class="wrap split">
-      <div>
-        <h2>Good to know</h2>
-        <div class="faq">{questions.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
-        <p>You can also find us on <a href={site.links.tripadvisor}>Tripadvisor</a>, or <a href={site.links.review}>leave a Google review</a>.</p>
-        <p><a href={href('/menu/')}>Read the menu</a></p>
-      </div>
-      <figure class="framed tall">
-        <Image src={sign} alt="Our chalkboard: We don’t have WiFi. Talk to each other. Pretend it’s 1995" widths={[420, 640, 900]} sizes="(min-width: 54rem) 26rem, 100vw" />
-      </figure>
+    <div class="wrap narrow">
+      <h2>Good to know</h2>
+      <div class="faq">{questions.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+      <p>You can also find us on <a href={site.links.tripadvisor}>Tripadvisor</a>, or <a href={site.links.review}>leave a Google review</a>.</p>
+      <p><a href={href('/menu/')}>Read the menu</a></p>
     </div>
   </section>
 </Base>

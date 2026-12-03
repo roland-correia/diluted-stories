@@ -3,9 +3,8 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Visit from '../components/Visit.astro';
-import interior from '../assets/photos/interior.jpg';
-import seating from '../assets/photos/seating.jpg';
-import mural from '../assets/photos/tile-mural.jpg';
+import Douro from '../components/art/ink/Douro.astro';
+import room from '../assets/photos/dining-room.jpg';
 import { href } from '../lib/paths';
 
 const words = [
@@ -30,21 +29,22 @@ const words = [
         <p>We’re always looking to improve what we offer, while staying true to our roots.</p>
       </div>
       <figure class="framed">
-        <Image src={interior} alt="The counter, with pastries behind glass, baskets of oranges and apples, and a tiled floor" widths={[480, 760, 1100]} sizes="(min-width: 54rem) 34rem, 100vw" />
+        <Image src={room} alt="The café on a bright day: bentwood chairs and small round tables by the front windows, beside the glass counter" widths={[480, 760, 1100]} sizes="(min-width: 54rem) 34rem, 100vw" />
       </figure>
     </div>
   </section>
 
-  <section class="band paper">
-    <div class="wrap split reverse">
-      <figure class="framed tall">
-        <Image src={mural} alt="A coffee held up before the painted tiles of a boat on the Douro" widths={[420, 640, 900]} sizes="(min-width: 54rem) 26rem, 100vw" />
-      </figure>
-      <div>
-        <h2>The boat on the wall</h2>
+  <section class="band paper" id="douro">
+    <div class="wrap">
+      <h2>The boat on the wall</h2>
+      <div class="pair">
         <p>Our painted tiles show a <i>rabelo</i> on the River Douro. These boats once carried barrels of port wine from the vineyards down to the city of Porto, and one sails across our logo too.</p>
         <p>Painted tiles, or <i>azulejos</i>, are part of everyday life in Portugal: on churches, stations, shop fronts and café walls.</p>
       </div>
+      <figure class="journey">
+        <Douro />
+        <figcaption><span>Douro vineyards</span><span aria-hidden="true">down river →</span><span>Porto</span></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -58,10 +58,6 @@ const words = [
       <p><a href={href('/menu/#coffee')}>See the coffees drawn side by side</a></p>
     </div>
   </section>
-
-  <figure class="room slim">
-    <Image src={seating} alt="Tables and chairs beside tiled walls and a marble ledge with a vase of flowers" widths={[640, 1000, 1200]} sizes="100vw" />
-  </figure>
 
   <Visit heading="Drop in" />
 </Base>

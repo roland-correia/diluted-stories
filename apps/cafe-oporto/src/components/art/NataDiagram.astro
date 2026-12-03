@@ -1,0 +1,203 @@
+---
+// A pastel de nata taken apart, drawn for this site. Each part can be chosen, in
+// the drawing or with the buttons. Without scripts all five descriptions show.
+const parts = [
+  { id: 'cinnamon', name: 'Cinnamon', mark: [140, 66], text: 'The finishing touch. Many people shake cinnamon over the top, sometimes with icing sugar. Some like it plain.' },
+  { id: 'top', name: 'Scorched top', mark: [46, 134], text: 'A very hot oven blisters the custard into dark, bittersweet spots. They are meant to be there.' },
+  { id: 'custard', name: 'Custard', mark: [46, 220], text: 'Rich with egg yolks and sweetened milk or cream, often scented with lemon peel or cinnamon. Set, but still soft.' },
+  { id: 'pastry', name: 'Flaky pastry', mark: [32, 324], text: 'Many thin, buttery layers that bake crisp and ruffled around the rim.' },
+  { id: 'base', name: 'Spiral base', mark: [46, 442], text: 'The dough is rolled up, cut into rounds and pressed into little tins. Turn a tart over and you can often see the spiral.' },
+] as const;
+
+const point = (a: number, rx: number, ry: number, cy: number) => `${(200 + rx * Math.cos(a)).toFixed(1)} ${(cy + ry * Math.sin(a)).toFixed(1)}`;
+// the ruffled edge of the pastry
+const rim = `M${Array.from({ length: 120 }, (_, i) => {
+  const a = (i / 120) * Math.PI * 2;
+  const wave = 1 + 0.026 * Math.abs(Math.sin(a * 11)) + 0.008 * Math.sin(a * 5);
+  return point(a, 123 * wave, 38 * wave, 305);
+}).join('L')}Z`;
+// the rolled dough, seen on the base
+const spiral = `M${Array.from({ length: 190 }, (_, i) => {
+  const t = i / 189;
+  return point(t * Math.PI * 9, 3 + 85 * t, 1 + 26 * t, 440);
+}).join('L')}`;
+const dust: [number, number, number][] = [
+  [240, 72, 1.8], [230, 78, 1.3], [235, 86, 1.6], [220, 82, 1.1], [224, 93, 1.7], [212, 90, 1.4],
+  [243, 90, 1.1], [214, 102, 1.8], [231, 103, 1.2], [200, 98, 1.2], [204, 111, 1.4], [222, 112, 1.6],
+  [190, 106, 1.6], [236, 114, 1.2], [194, 119, 1.1], [213, 122, 1.3],
+];
+---
+
+<figure class="nd" data-nata>
+  <svg class="sketch" viewBox="0 0 400 484" role="img" aria-label="Exploded drawing of a pastel de nata: cinnamon, scorched top, custard, flaky pastry and spiral base">
+    <path class="h axis" d="M200 150V176M200 262V266M200 396V408" stroke-dasharray="4 6" />
+
+    <g class="part base" data-part="base">
+      <g class="float">
+        <ellipse class="hit" cx="200" cy="445" rx="112" ry="38" />
+        <path class="f" d="M104 440V450C104 467 147 480 200 480S296 467 296 450V440Z" />
+        <ellipse class="f" cx="200" cy="440" rx="96" ry="30" />
+        <path class="t" d={spiral} />
+        <path class="h" d="M120 464l2 7M142 470l2 7M170 473l1 6M232 473l-1 6M260 469l-2 7M282 461l-2 7" />
+      </g>
+    </g>
+
+    <g class="part pastry" data-part="pastry">
+      <g class="float">
+        <path class="f" d="M77 305C80 336 90 362 103 374C120 390 156 397 200 397S280 390 297 374C310 362 320 336 323 305Z" />
+        <path class="f" d={rim} />
+        <path class="t" d="M84 322C100 342 142 354 200 354S300 342 316 322M91 342C108 360 148 372 200 372S292 360 309 342M99 362C116 378 154 387 200 387S284 378 301 362" />
+        <path class="h" d="M108 346l8 13M134 355l6 14M167 360l3 14M200 361v14M233 360l-3 14M266 355l-6 14M292 346l-8 13" />
+        <path class="t" d="M84 305C84 286 136 271 200 271S316 286 316 305S264 339 200 339S84 324 84 305" stroke-dasharray="58 9 34 7" />
+        <ellipse class="f" cx="200" cy="305" rx="102" ry="29" />
+        <path class="t" d="M104 315C114 298 152 290 200 290S286 298 296 315" />
+        <path class="h" d="M115 300l3 9M138 292l2 9M168 288l1 9M232 288l-1 9M262 292l-2 9M285 300l-3 9" />
+      </g>
+    </g>
+
+    <g class="part custard" data-part="custard">
+      <g class="float">
+        <path class="f" d="M101 207V231C101 247 145 260 200 260S299 247 299 231V207Z" />
+        <ellipse class="f" cx="200" cy="207" rx="99" ry="29" />
+        <path class="t" d="M146 205q14-10 40-9M214 220q22-2 36-10M172 213q12 5 28 4" />
+        <path class="h" d="M122 200q10-9 28-13M258 224q14-4 22-11" />
+        <path class="h" d="M112 226v14M124 233v14M290 226v14M278 233v14M137 238v14" />
+      </g>
+    </g>
+
+    <g class="part top" data-part="top">
+      <g class="float">
+        <path class="f side" d="M101 133V141C101 157 145 169 200 169S299 157 299 141V133Z" />
+        <ellipse class="f" cx="200" cy="133" rx="99" ry="29" />
+        <ellipse class="h" cx="200" cy="133" rx="90" ry="24" />
+        <path class="k" d="M141 126c5-8 18-9 24-4c9-1 13 6 5 9c-3 6-14 5-19 3c-8 2-16-3-10-8ZM214 117c7-5 17-2 19 2c9-1 16 7 6 9c-4 4-13 1-16-1c-8 1-15-5-9-10ZM184 141c5-5 15-6 20-2c9-2 14 5 5 7c-6 5-19 4-23 2c-6 0-6-5-2-7ZM250 136c6-4 15-2 15 2c1 5-11 6-14 3c-4-1-4-3-1-5Z" />
+        <path class="k" d="M180 122a3.400 2.200 0 1 0 .1 0ZM240 145a3 2 0 1 0 .1 0ZM132 138a2.600 1.8 0 1 0 .1 0ZM262 122a2.2 1.500 0 1 0 .1 0Z" />
+        <path class="h" d="M130 128l9 6M158 115l13-2M196 128l9 1M226 140l13-3M270 130l9-4M163 150l12 2M120 133l5 5" />
+      </g>
+    </g>
+
+    <g class="part cinnamon" data-part="cinnamon">
+      <g class="float">
+        <ellipse class="hit" cx="232" cy="66" rx="70" ry="52" />
+        <g transform="translate(266 40) rotate(50)">
+          <rect class="f" x="-18" y="-36" width="36" height="52" rx="6" />
+          <rect class="f" x="-20" y="14" width="40" height="9" rx="3" />
+          <path class="f" d="M-17 23C-14 36 14 36 17 23Z" />
+          <path class="k" d="M-6 27a1.500 1.5 0 1 0 .1 0ZM2 29a1.500 1.5 0 1 0 .1 0ZM8 26a1.500 1.5 0 1 0 .1 0Z" />
+          <path class="t" d="M-18-20H18M-18 0H18" />
+          <path class="t" d="M-9-13q9 7 18 0M-9-7q9 7 18 0" />
+        </g>
+        <g class="dust">
+          {dust.map(([x, y, r], i) => <circle class="k" cx={x} cy={y} r={r} style={`animation-delay:${-(i % 7) * 0.31}s`} />)}
+        </g>
+      </g>
+    </g>
+
+    <g class="marks" aria-hidden="true">
+      {parts.map((p, i) => (
+        <g class={`mark ${p.id}`} data-part={p.id}>
+          <circle cx={p.mark[0]} cy={p.mark[1]} r="15" />
+          <text x={p.mark[0]} y={p.mark[1] + 5}>{i + 1}</text>
+        </g>
+      ))}
+    </g>
+  </svg>
+
+  <div class="nd-tabs" hidden>
+    {parts.map((p, i) => <button type="button" data-choose={p.id} aria-pressed="false"><span aria-hidden="true">{i + 1}</span>{p.name}</button>)}
+  </div>
+  <ol class="nd-text" aria-live="polite">
+    {parts.map((p) => <li data-text={p.id}><b>{p.name}.</b> {p.text}</li>)}
+  </ol>
+  <button type="button" class="btn line nd-join" hidden>Put it together</button>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-nata]').forEach((figure) => {
+    const tabs = figure.querySelector<HTMLElement>('.nd-tabs')!;
+    const join = figure.querySelector<HTMLButtonElement>('.nd-join')!;
+
+    const apart = (yes: boolean) => {
+      figure.classList.toggle('together', !yes);
+      join.textContent = yes ? 'Put it together' : 'Take it apart';
+    };
+
+    const choose = (id: string) => {
+      figure.querySelectorAll<SVGElement>('[data-part]').forEach((el) => el.classList.toggle('on', el.dataset.part === id));
+      figure.querySelectorAll<HTMLElement>('[data-text]').forEach((el) => (el.hidden = el.dataset.text !== id));
+      figure.querySelectorAll<HTMLElement>('[data-choose]').forEach((el) => el.setAttribute('aria-pressed', String(el.dataset.choose === id)));
+    };
+
+    figure.querySelectorAll<SVGElement>('[data-part]').forEach((el) =>
+      el.addEventListener('click', () => {
+        // in the assembled tart, a tap first takes it apart again
+        apart(true);
+        choose(el.dataset.part!);
+      }),
+    );
+    figure.querySelectorAll<HTMLButtonElement>('[data-choose]').forEach((button) =>
+      button.addEventListener('click', () => {
+        apart(true);
+        choose(button.dataset.choose!);
+      }),
+    );
+    join.addEventListener('click', () => apart(figure.classList.contains('together')));
+
+    figure.classList.add('live');
+    tabs.hidden = false;
+    join.hidden = false;
+    choose('top');
+  });
+</script>
+
+<style>
+  .nd { margin: 0 auto; width: 100%; max-width: 30rem; text-align: center; }
+  .nd :global(.sketch) { max-width: 25rem; margin-inline: auto; }
+  .part { transition: transform 0.9s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.5s; }
+  .live .part, .live .mark { cursor: pointer; }
+  .hit { fill: transparent; stroke: none; }
+  .float { animation: float 6s ease-in-out infinite; }
+  .custard .float { animation-delay: -1.2s; }
+  .pastry .float { animation-delay: -2.4s; }
+  .base .float { animation-delay: -3.6s; }
+  .cinnamon .float { animation-delay: -4.8s; }
+  @keyframes float { 50% { transform: translateY(-4px); } }
+  .dust circle { animation: dust 2.2s ease-in infinite; }
+  @keyframes dust { 0% { transform: translate(6px, -8px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(-8px, 12px); opacity: 0; } }
+
+  .part.on :global(.f) { fill: #fbeab4; }
+  .part.on :global(.f), .part.on :global(.t) { stroke-width: 2.4; }
+
+  .mark { transition: opacity 0.4s; }
+  .mark circle { fill: var(--paper); stroke: var(--navy); stroke-width: 1.6; }
+  .mark text { fill: var(--navy); stroke: none; font: 700 15px var(--body); text-anchor: middle; }
+  .mark.on circle { fill: var(--navy); }
+  .mark.on text { fill: #fff; }
+
+  /* Assembled: the layers drop into the pastry. */
+  .together .part.top { transform: translateY(172px); }
+  .together .part.custard { transform: translateY(98px); opacity: 0; pointer-events: none; }
+  .together .part.base { transform: translateY(-86px); }
+  .together .part.cinnamon { transform: translateY(170px); }
+  .together :global(.side), .together .axis, .together .mark { opacity: 0; }
+  .together .mark { pointer-events: none; }
+  .together .float { animation: none; }
+  .together .part.on :global(.f) { fill: var(--sheet, var(--paper)); }
+  .together .part.on :global(.f), .together .part.on :global(.t) { stroke-width: 2.2; }
+
+  .nd-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 1.2rem; }
+  .nd-tabs button { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; padding: 0.4rem 0.95rem 0.4rem 0.55rem; border: 1.5px solid var(--navy); border-radius: 99px; background: none; color: var(--navy); font: 600 0.95rem var(--body); cursor: pointer; }
+  .nd-tabs span { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--cream); font-size: 0.8rem; font-weight: 700; }
+  .nd-tabs button[aria-pressed='true'] { background: var(--navy); color: #fff; }
+  .nd-tabs button[aria-pressed='true'] span { background: var(--custard); color: var(--navy); }
+  .nd-text { margin: 1rem 0 0; padding-left: 1.4rem; text-align: left; }
+  .nd-text li { margin-bottom: 0.45rem; }
+  .live .nd-text { list-style: none; padding: 0; min-height: 5.1rem; text-align: center; max-width: 27rem; margin-inline: auto; }
+  .live .nd-text b { color: var(--navy); }
+  .nd-join { margin-top: 0.4rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .float, .dust circle { animation: none; }
+    .part, .mark { transition: none; }
+  }
+</style>
