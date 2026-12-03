@@ -29,6 +29,7 @@ npm run check && npm run build
 | Page wording | `src/pages/` |
 | Colours, type and layout | `src/styles/global.css` |
 | Photos | `src/assets/photos/` |
+| Logo (vector, traced from their boat artwork and poster lettering) | `public/brand/` |
 | Drawings made for this site (custard tart, coffee cups, jacket potato, street map) | `src/components/art/` |
 | Drawings from their menu poster | `src/assets/art/` |
 
