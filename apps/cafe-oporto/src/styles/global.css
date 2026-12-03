@@ -24,7 +24,7 @@
   --radius: 10px;
   --display: 'Fraunces Variable', Georgia, serif;
   --body: 'Figtree Variable', system-ui, sans-serif;
-  /* handwriting, only for the notes with arrows, the chalk sign and the map */
+  /* handwriting, only for the notes with arrows and the map */
   --hand: 'Caveat', cursive;
 }
 

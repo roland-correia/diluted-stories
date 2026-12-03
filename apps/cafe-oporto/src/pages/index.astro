@@ -6,7 +6,6 @@ import Icon from '../components/Icon.astro';
 import Note from '../components/Note.astro';
 import NataDiagram from '../components/art/NataDiagram.astro';
 import LivingMural from '../components/LivingMural.astro';
-import Sign from '../components/art/ink/Sign.astro';
 import counter from '../assets/photos/counter.jpg';
 import { site } from '../data/site';
 import { href } from '../lib/paths';
@@ -104,22 +103,23 @@ const plates = [
 
   <section class="band plaster" id="tables">
     <div class="wrap split">
-      <Sign />
       <div>
         <p class="kicker">At our tables</p>
-        <h2>Good company, slow coffee</h2>
-        <p>Bring a friend, a neighbour or the paper. We like a café where people look up and say hello.</p>
-        <dl class="facts">
-          <div>
-            <dt><a href={site.links.timeout}>Time Out London</a>, 2013</dt>
-            <dd>“we prefer Oporto’s crisp layers of pastry”</dd>
-          </div>
-          <div>
-            <dt><a href={site.links.hygiene}>Food hygiene rating</a></dt>
-            <dd>{site.hygiene.rating} out of 5, inspected {site.hygiene.inspected}</dd>
-          </div>
-        </dl>
+        <h2>Talk to each other. Pretend it’s 1995.</h2>
+        <p>
+          We don’t do WiFi. Bring a friend, a neighbour or the paper: we like a café where people look up and say hello.
+        </p>
       </div>
+      <dl class="facts">
+        <div>
+          <dt><a href={site.links.timeout}>Time Out London</a>, 2013</dt>
+          <dd>“we prefer Oporto’s crisp layers of pastry”</dd>
+        </div>
+        <div>
+          <dt><a href={site.links.hygiene}>Food hygiene rating</a></dt>
+          <dd>{site.hygiene.rating} out of 5, inspected {site.hygiene.inspected}</dd>
+        </div>
+      </dl>
     </div>
   </section>
 </Base>

@@ -30,7 +30,7 @@ npm run check && npm run build
 | Colours, type and layout | `src/styles/global.css` |
 | Photos | `src/assets/photos/` |
 | Logo (vector, traced from their boat artwork and poster lettering) | `public/brand/` |
-| Painted drawings (dishes, drinks, café corner with the chalk sign, boat on the Douro) | `src/components/art/ink/` |
+| Painted drawings (dishes, drinks, boat on the Douro) | `src/components/art/ink/` |
 | The clickable pastel de nata and its wording | `src/components/art/NataDiagram.astro` |
 | Coffee cups, jacket potato and street map drawings | `src/components/art/` |
 | The painted texture used on drawings | `src/components/PaintDefs.astro` |
@@ -44,8 +44,8 @@ npm run check && npm run build
   with the navy of the logo. They are set at the top of `src/styles/global.css`.
 - Drawings are painted in those colours with a brown line, on a patch of glazed tiles with a wooden
   edge. The only movement is gentle: steam, the boat and the river. Nothing draws itself in.
-- Handwriting (Caveat) is only for notes with arrows, the chalk sign and the map. Everything else is
-  Fraunces and Figtree. Each arrow points at the thing its note names.
+- Handwriting (Caveat) is only for notes with arrows and the map. Everything else is Fraunces and
+  Figtree. Each arrow is short and points at the thing its note names.
 - Each page gives the address and opening hours once. They are in the footer, except on the Visit
   page, which gives them in full and has a short footer.
 
@@ -53,7 +53,7 @@ npm run check && npm run build
 
 - **Home:** the counter, today's deals with a painting each (the one being served is marked), a
   pastel de nata taken apart into five parts you can choose, with a short history, dishes from the
-  menu, the tile panel brought to life and a table for two under their chalk sign.
+  menu, the tile panel brought to life and a few words about talking instead of WiFi.
 - **Menu:** the full menu as real text, searchable and readable on a phone, in place of one picture.
   Includes a coffee guide, a jacket potato builder and a print button.
 - **Our café:** their story and a painting of a rabelo sailing from the vineyards to Porto.
@@ -67,9 +67,9 @@ know about bank holidays.
 - Words, hours, contact details and menu: caféoporto.com, December 2026.
 - Logo and photos: downloaded from caféoporto.com. The counter photo, the photo of the tile panel
   and the menu poster were supplied directly for this project.
-- All the dish, drink, café corner, map and river drawings were painted for this site as SVG, and the
-  tile border is redrawn from their panel. The words on the chalk sign are those of the café's own
-  pavement sign; the table, chairs and floor are an illustration, not a record of their furniture.
+- All the dish, drink, map and river drawings were painted for this site as SVG, and the tile border
+  is redrawn from their panel.
+- "Talk to each other. Pretend it's 1995." and having no WiFi are from the café's own pavement sign.
 - The moving panel is the supplied photo. `backdrop.jpg` is that photo with the boat and one gull
   painted out, and `mask.png` marks the boat (red), river (green) and gull (blue). The panel is signed
   "Da Corte".
@@ -106,7 +106,7 @@ real is unlawful in the UK. Add genuine ones, with permission, if the owners can
    soya milk; those two were added here. They should check all 14 allergens listed in UK law.
 4. The coffee and pastel de nata drawings and descriptions match what they serve. The page does not
    claim the tarts are baked on the premises.
-5. The "no WiFi" sign still reflects the café.
+5. They still have no WiFi, as the home page says.
 6. Opening hours, including bank holidays.
 
 ## Going live on their own domain
