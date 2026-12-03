@@ -8,21 +8,8 @@ import NataDiagram from '../components/art/NataDiagram.astro';
 import LivingMural from '../components/LivingMural.astro';
 import Sign from '../components/art/ink/Sign.astro';
 import counter from '../assets/photos/counter.jpg';
-import cakes from '../assets/photos/cakes-counter.jpg';
-import tarts from '../assets/photos/tart-tray.jpg';
-import almond from '../assets/photos/almond-tarts.jpg';
-import swirls from '../assets/photos/swirls.jpg';
-import doughnut from '../assets/photos/doughnut.jpg';
 import { site } from '../data/site';
 import { href } from '../lib/paths';
-
-const gallery = [
-  { src: cakes, alt: 'Doughnuts, cakes and pastries in the glass counter above baskets of fruit' },
-  { src: almond, alt: 'A tray of almond tarts topped with glacé cherries in the counter' },
-  { src: tarts, alt: 'Fruit tarts, nut tarts and chocolate éclairs on white trays' },
-  { src: swirls, alt: 'Cinnamon swirls, iced pastries and filled rings on trays behind the glass' },
-  { src: doughnut, alt: 'A chocolate-topped doughnut on a white plate' },
-];
 
 const plates = [
   { name: 'Galão', from: 'Portugal', text: 'Milky coffee, the way it’s drunk back home.' },
@@ -113,16 +100,6 @@ const plates = [
         <a class="btn sail" href={href('/our-cafe/#douro')}>The story of the boat</a>
       </figcaption>
     </figure>
-  </section>
-
-  <section class="band paper">
-    <div class="wrap">
-      <p class="kicker">From the counter</p>
-      <h2>Come hungry</h2>
-      <ul class="gallery">
-        {gallery.map((g) => <li><Image src={g.src} alt={g.alt} widths={[360, 560, 800]} sizes="(min-width: 54rem) 24rem, 50vw" /></li>)}
-      </ul>
-    </div>
   </section>
 
   <section class="band plaster" id="tables">
