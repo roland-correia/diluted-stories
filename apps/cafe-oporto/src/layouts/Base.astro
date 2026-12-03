@@ -1,12 +1,13 @@
 ---
 import '@fontsource-variable/figtree';
 import '@fontsource-variable/fraunces';
+import '@fontsource/caveat/latin-600.css';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import ConceptBar from '../components/ConceptBar.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import ActionBar from '../components/ActionBar.astro';
+import PaintDefs from '../components/PaintDefs.astro';
 import share from '../assets/photos/cakes-counter.jpg';
 import { site, week } from '../data/site';
 import { href, absolute } from '../lib/paths';
@@ -63,7 +64,7 @@ const business = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {site.concept && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="theme-color" content="#14234b" />
+    <meta name="theme-color" content="#5e241f" />
     <link rel="icon" type="image/png" sizes="48x48" href={href('/brand/favicon-48.png')} />
     <link rel="apple-touch-icon" href={href('/brand/apple-touch-icon.png')} />
     <meta property="og:type" content="website" />
@@ -79,16 +80,15 @@ const business = {
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <PaintDefs />
     <ConceptBar />
     <Header path={path} />
     <main id="main">
       <slot />
     </main>
-    <Footer />
-    <ActionBar />
+    <Footer short={path === '/visit/'} />
     <script>
       import '../scripts/live';
-      import '../scripts/sketch';
     </script>
   </body>
 </html>

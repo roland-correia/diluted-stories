@@ -1,20 +1,25 @@
 ---
+import Steam from '../Steam.astro';
 // A galão: the tall, milky Portuguese coffee, in a glass.
 ---
 
-<svg class="sketch" viewBox="0 0 200 190" aria-hidden="true">
-  <path class="steam" d="M80 42c-9-10 9-16 0-28" />
-  <path class="steam s2" d="M100 38c-9-11 9-18 0-31" />
-  <path class="steam s3" d="M120 42c-9-10 9-16 0-28" />
-  <ellipse class="f" cx="100" cy="166" rx="86" ry="18" />
-  <path d="M20 172C34 182 64 188 100 188S166 182 180 172" />
-  <path d="M142 74C174 70 180 92 168 110C161 121 148 124 136 124" />
-  <path class="t" d="M140 85C160 82 164 95 157 105C152 112 144 113 137 114" />
-  <path class="f" d="M56 58L70 160Q100 172 130 160L144 58Z" />
-  <ellipse class="f" cx="100" cy="58" rx="44" ry="11" />
-  <path class="t" d="M61 66C66 73 82 76 100 76S134 73 139 66" />
-  <path class="t" d="M64 118C74 125 126 125 136 118" />
-  <path class="h" d="M66 126l2 22M74 128l2 24M82 129l1 25M90 130v25M99 130v26M108 130v25M117 129l-1 25M125 128l-2 23M132 126l-2 20" />
-  <path class="t" d="M67 86l7 62" />
-  <path class="t" d="M100 65c-13-1-17-5-11-8q7-2 11 3q4-5 11-3c6 3 2 7-11 8ZM100 65v3" />
+<div class="art-wrap">
+<svg class="art" viewBox="0 0 200 190" aria-hidden="true">
+  <g filter="url(#paint)">
+    <ellipse class="shade" cx="104" cy="174" rx="86" ry="15" />
+    <ellipse class="white" cx="100" cy="166" rx="86" ry="18" />
+    <ellipse class="t in-blue" cx="100" cy="166" rx="74" ry="13" style="stroke-width:3.4" />
+    <path class="white" d="M140 72C174 66 184 90 170 110C162 123 148 127 133 125L134 115C146 117 155 113 160 104C168 90 162 80 141 83Z" />
+    <path class="foam" d="M56 58L70 160Q100 172 130 160L144 58Z" />
+    <path class="milk ns" d="M60 84C74 92 126 92 140 84L131 150H69Z" />
+    <path class="coffee ns" d="M65.500 122C78 129 122 129 134.500 122L130 156Q100 168 70 156Z" />
+    <path class="crema ns" d="M62.500 99C78 106 122 106 137.500 99L135 117C120 124 80 124 65 117Z" opacity="0.55" />
+    <path d="M56 58L70 160Q100 172 130 160L144 58" />
+    <ellipse class="foam" cx="100" cy="58" rx="44" ry="11" />
+    <path class="brown ns" d="M100 65c-15-1-19-6-12-9q8-2 12 3q4-5 12-3c7 3 3 8-12 9Z" />
+    <path class="lite ns" d="M63 68L75 156Q79 158 83 159L73 70Z" />
+    <path class="h" d="M116 130l-1 26M125 126l-3 28" />
+  </g>
 </svg>
+<Steam box="0 0 200 190" wisps={['M80 42c-9-10 9-16 0-28', 'M100 38c-9-11 9-18 0-31', 'M120 42c-9-10 9-16 0-28']} />
+</div>

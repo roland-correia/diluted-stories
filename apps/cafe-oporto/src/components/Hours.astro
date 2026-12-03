@@ -1,17 +1,37 @@
 ---
 import { week, clock } from '../data/site';
-// Monday first, as people read it. data-day keeps the number scripts need (0 = Sunday).
+
+interface Props {
+  /** Put days that keep the same hours on one row. */
+  grouped?: boolean;
+}
+const { grouped = false } = Astro.props;
+
+// Monday first, as people read it. data-days keeps the numbers scripts need (0 = Sunday).
 const order = [1, 2, 3, 4, 5, 6, 0];
+const rows: number[][] = [];
+for (const n of order) {
+  const last = rows.at(-1);
+  if (grouped && last && week[last[0]].open === week[n].open && week[last[0]].close === week[n].close) last.push(n);
+  else rows.push([n]);
+}
+
+const label = (days: number[]) => {
+  const first = week[days[0]].day;
+  const end = week[days.at(-1)!].day;
+  if (days.length === 1) return first;
+  return `${first.slice(0, 3)} ${days.length === 2 ? 'and' : 'to'} ${end.slice(0, 3)}`;
+};
 ---
 
 <table class="hours">
   <tbody>
     {
-      order.map((n) => (
-        <tr data-day={n}>
-          <th scope="row">{week[n].day}</th>
+      rows.map((days) => (
+        <tr data-days={days.join(' ')}>
+          <th scope="row">{label(days)}</th>
           <td>
-            {clock(week[n].open)} to {clock(week[n].close)}
+            {clock(week[days[0]].open)} to {clock(week[days[0]].close)}
           </td>
         </tr>
       ))

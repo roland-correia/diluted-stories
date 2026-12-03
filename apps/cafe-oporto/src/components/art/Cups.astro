@@ -2,7 +2,7 @@
 // A short guide to the coffees, drawn as cut-through cups. Proportions are the usual
 // ones, given as a guide. CONFIRM they match how the café makes each drink.
 type Fill = 'coffee' | 'milk' | 'foam' | 'water' | 'choc';
-const colours: Record<Fill, string> = { coffee: '#5a3017', milk: '#e6c9a0', foam: '#fbf1dd', water: '#9a6a45', choc: '#38190c' };
+const colours: Record<Fill, string> = { coffee: '#6e3d22', milk: '#d9b184', foam: '#f8eed8', water: '#ad7a52', choc: '#43200f' };
 const names: Record<Fill, string> = { coffee: 'Espresso', milk: 'Steamed milk', foam: 'Milk foam', water: 'Hot water', choc: 'Chocolate' };
 
 const shapes = {
@@ -43,14 +43,18 @@ const rects = (d: (typeof drinks)[number]) => {
         <li>
           <svg viewBox="0 0 100 118" aria-hidden="true">
             <clipPath id={`cup-${i}`}><path d={shapes[d.shape].body} /></clipPath>
-            <path d={shapes[d.shape].body} fill="#fffdf8" />
+            <g filter="url(#paint)">
+            {d.shape !== 'glass' && <ellipse cx="48" cy="110" rx="40" ry="6.5" fill="#fcf8ee" stroke="#4c2c20" stroke-width="2" />}
+            <path d={shapes[d.shape].body} fill="#fcf8ee" />
             <g clip-path={`url(#cup-${i})`}>
               {rects(d).map((r) => <rect x="0" y={r.y} width="100" height={r.h} fill={colours[r.fill]} />)}
             </g>
-            <g fill="none" stroke="#14234b" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M30 60L38 98" stroke="#fffcf2" stroke-width="4" stroke-linecap="round" opacity="0.45" />
+            <g fill="none" stroke="#4c2c20" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
               <path d={shapes[d.shape].body} />
               {shapes[d.shape].handle && <path d={shapes[d.shape].handle} />}
-              <path d={d.shape === 'glass' ? 'M26 112H74' : 'M12 108Q50 122 88 108'} />
+              {d.shape === 'glass' && <path d="M26 112H74" />}
+            </g>
             </g>
           </svg>
           <h3>{d.name}</h3>

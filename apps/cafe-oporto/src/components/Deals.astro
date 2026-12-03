@@ -3,6 +3,7 @@
 import CoffeeNata from './art/ink/CoffeeNata.astro';
 import Breakfast from './art/ink/Breakfast.astro';
 import Toastie from './art/ink/Toastie.astro';
+import Note from './Note.astro';
 import { deals } from '../data/menu';
 
 const drawings = { pair: CoffeeNata, breakfast: Breakfast, lunch: Toastie };
@@ -13,21 +14,25 @@ const drawings = { pair: CoffeeNata, breakfast: Breakfast, lunch: Toastie };
     deals.map((deal) => {
       const Drawing = drawings[deal.id];
       return (
-      <article class="deal" data-from={deal.from} data-to={deal.to}>
-        <div class="drawing"><Drawing /></div>
-        <p class="when">{deal.when}</p>
-        <h3>{deal.name}</h3>
-        <p class="now">Being served now</p>
-        <ul>
-          {deal.items.map((item) => (
-            <li>
-              <span>{item.name}</span>
-              <b>{item.price}</b>
-            </li>
-          ))}
-        </ul>
-        <p class="small">{deal.note}</p>
-      </article>
+        <article class="deal" data-from={deal.from} data-to={deal.to}>
+          <div class="drawing on-tile">
+            <Drawing />
+          </div>
+          <div class="words-in">
+            <Note to="up" class="now">Being served now</Note>
+            <p class="when">{deal.when}</p>
+            <h3>{deal.name}</h3>
+            <ul>
+              {deal.items.map((item) => (
+                <li>
+                  <span>{item.name}</span>
+                  <b>{item.price}</b>
+                </li>
+              ))}
+            </ul>
+            <p class="small">{deal.note}</p>
+          </div>
+        </article>
       );
     })
   }

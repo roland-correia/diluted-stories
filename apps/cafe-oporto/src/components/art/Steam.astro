@@ -1,0 +1,17 @@
+---
+// Wisps of steam laid over a drawing. Each wisp is its own picture with the same
+// viewBox, so it can drift without the painting underneath being redrawn.
+interface Props {
+  box: string;
+  wisps: string[];
+}
+const { box, wisps } = Astro.props;
+---
+
+{
+  wisps.map((d, i) => (
+    <svg class={`wisp w${i % 3}`} viewBox={box} aria-hidden="true">
+      <path d={d} />
+    </svg>
+  ))
+}

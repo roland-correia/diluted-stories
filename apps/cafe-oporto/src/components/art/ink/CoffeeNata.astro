@@ -1,33 +1,44 @@
 ---
-// A cup of coffee and a pastel de nata, drawn in one colour of ink for this site.
-const flutes = Array.from({ length: 13 }, (_, i) => i / 12);
+import Steam from '../Steam.astro';
+// A cup of coffee and a pastel de nata, painted for this site.
+const flutes = Array.from({ length: 12 }, (_, i) => (i + 0.5) / 12);
+// the little flowers on the cup's blue band
+const flowers = [78, 96, 114, 132, 150];
 ---
 
-<svg class="sketch" viewBox="0 0 320 200" aria-hidden="true">
-  <path class="steam" d="M96 56c-11-12 11-20 0-34" />
-  <path class="steam s2" d="M117 50c-11-13 11-21 0-37" />
-  <path class="steam s3" d="M138 56c-11-12 11-20 0-34" />
+<div class="art-wrap">
+<svg class="art" viewBox="0 0 320 200" aria-hidden="true">
+  <g filter="url(#paint)">
+    <ellipse class="shade" cx="162" cy="182" rx="150" ry="15" />
 
-  <ellipse class="f" cx="114" cy="158" rx="96" ry="25" />
-  <path d="M22 165C36 181 72 190 114 190S192 181 206 165" />
-  <ellipse class="t" cx="114" cy="155" rx="62" ry="14" />
+    <ellipse class="white" cx="114" cy="158" rx="96" ry="25" />
+    <ellipse class="t in-blue" cx="114" cy="157" rx="84" ry="19.5" style="stroke-width:3.4" />
+    <ellipse class="t" cx="114" cy="155" rx="60" ry="13" />
+    <ellipse class="shade" cx="118" cy="155" rx="44" ry="9" />
 
-  <path d="M165 94C196 86 210 104 197 121C188 133 172 135 158 134" />
-  <path class="t" d="M167 103C184 99 192 107 186 116C181 123 172 125 164 125" />
-  <path class="f" d="M60 82C60 122 74 149 92 156Q114 163 136 156C154 149 168 122 168 82Z" />
-  <ellipse class="f" cx="114" cy="82" rx="54" ry="14" />
-  <path class="t" d="M68 84C72 93 91 96 114 96S156 93 160 84" />
-  <path class="t" d="M114 92c-17-5-15-13-7-12q5 0 7 4q2-4 7-4c8-1 10 7-7 12Z" />
-  <path class="h" d="M68 102C71 120 77 133 85 142M75 105C78 118 82 128 88 135M82 108C84 117 86 123 90 128" />
-  <path class="t" d="M69 112C92 122 136 122 159 112" />
+    <path class="white" d="M164 92C198 82 214 102 199 122C189 136 172 139 155 137L157 127C170 129 182 126 188 117C196 104 188 96 166 102Z" />
+    <path class="white" d="M60 82C60 122 74 149 92 156Q114 163 136 156C154 149 168 122 168 82Z" />
+    <path class="blue ns" d="M62 101C84 112 144 112 166 101C165 111 163 119 160 126C136 138 92 138 68 126C65 119 63 111 62 101Z" />
+    {flowers.map((x) => {
+      const y = 121.5 - ((x - 114) / 52) ** 2 * 8;
+      return <path class="white ns" d={`M${x} ${y - 7}q3 4 0 7q-3-3 0-7ZM${x} ${y + 7}q-3-4 0-7q3 3 0 7ZM${x - 7} ${y}q4-3 7 0q-3 3-7 0ZM${x + 7} ${y}q-4 3-7 0q3-3 7 0Z`} />;
+    })}
+    <path class="shade" d="M146 92C152 118 144 142 128 158C150 153 168 124 167 90Z" />
+    <path class="lite" d="M70 92C70 116 78 136 88 146C84 128 80 110 80 94Z" />
+    <ellipse class="white" cx="114" cy="82" rx="54" ry="14" />
+    <ellipse class="crema t" cx="114" cy="84" rx="46" ry="10" />
+    <path class="foam ns" d="M114 91c-19-5-16-13-8-12q5 0 8 4q3-4 8-4c8-1 11 7-8 12Z" />
 
-  <path class="f" d="M196 140L211 178Q250 194 289 178L304 140Z" />
-  {flutes.map((t) => <path class="t" d={`M${(200 + t * 100).toFixed(1)} ${(143 + Math.sin(t * Math.PI) * 13).toFixed(1)}L${(213 + t * 74).toFixed(1)} ${(178 + Math.sin(t * Math.PI) * 7).toFixed(1)}`} />)}
-  <path class="f" d="M199 136C198 126 205 124 209 121C212 114 222 116 228 112C236 108 244 112 250 110C258 108 264 112 272 112C279 115 288 115 291 121C298 123 302 128 301 136C298 150 276 157 250 157S202 150 199 136Z" />
-  <path class="t" d="M205 138C212 148 230 152 250 152S289 147 296 137M203 131C204 143 228 147 250 147S297 142 298 130" />
-  <ellipse class="f" cx="250" cy="130" rx="38" ry="13" />
-  <path class="t" d="M208 126C214 117 232 112 252 114C270 114 287 119 292 126" />
-  <path class="k" d="M222 127c3-5 10-6 13-3c4 0 6 3 2 5c-2 4-8 3-10 2c-4 1-7-1-5-4ZM256 121c4-3 9-1 10 1c5 0 8 4 3 5c-3 2-7 0-8-1c-4 1-8-2-5-5ZM246 136c2-3 7-4 10-2c5-1 7 3 3 4c-4 3-10 2-12 1c-3 0-3-2-1-3ZM276 133c3-2 7-1 7 1c0 3-6 3-7 1c-2 0-2-1 0-2Z" />
-  <path class="k" d="M239 121a2 1.4 0 1 0 .1 0ZM272 125a1.5 1.1 0 1 0 .1 0ZM232 135a1.8 1.2 0 1 0 .1 0ZM265 138a1.4 1 0 1 0 .1 0ZM281 126a1.3 1 0 1 0 .1 0Z" />
-  <path class="h" d="M218 129l6 4M243 118l9-1M268 139l8-2M284 131l5-3" />
+    <path class="white" d="M194 144L211 180Q250 196 289 180L306 144Z" />
+    {flutes.map((t) => <path class="t h" d={`M${(197 + t * 106).toFixed(1)} ${(147 + Math.sin(t * Math.PI) * 14).toFixed(1)}L${(213 + t * 74).toFixed(1)} ${(180 + Math.sin(t * Math.PI) * 6).toFixed(1)}`} />)}
+    <path class="crust" d="M199 136C198 126 205 124 209 121C212 114 222 116 228 112C236 108 244 112 250 110C258 108 264 112 272 112C279 115 288 115 291 121C298 123 302 128 301 136C298 150 276 157 250 157S202 150 199 136Z" />
+    <path class="t in-brown" d="M205 138C212 148 230 152 250 152S289 147 296 137M203 131C204 143 228 147 250 147S297 142 298 130" />
+    <path class="lite ns" d="M207 128C212 119 226 117 236 115C224 120 214 124 209 133Z" />
+    <ellipse class="custard" cx="250" cy="130" rx="39" ry="13.5" />
+    <path class="char ns" d="M221 127c3-5 11-6 14-3c4 0 6 3 2 5c-2 4-9 3-11 2c-4 1-7-1-5-4ZM256 121c4-3 10-1 11 1c5 0 8 4 3 5c-3 2-8 0-9-1c-4 1-8-2-5-5ZM246 136c2-3 8-4 11-2c5-1 7 3 3 4c-4 3-11 2-13 1c-3 0-3-2-1-3ZM276 133c3-2 8-1 8 1c0 3-7 3-8 1c-2 0-2-1 0-2Z" />
+    <path class="brown ns" d="M238 121a3 2 0 1 0 .1 0ZM273 124a2.4 1.7 0 1 0 .1 0ZM232 136a2.6 1.7 0 1 0 .1 0ZM266 139a2 1.4 0 1 0 .1 0Z" />
+    <path class="lite ns" d="M218 130C222 124 232 120 242 119C232 123 226 127 222 133Z" />
+  </g>
 </svg>
+<Steam box="0 0 320 200" wisps={['M96 56c-11-12 11-20 0-34', 'M117 50c-11-13 11-21 0-37', 'M138 56c-11-12 11-20 0-34']} />
+</div>

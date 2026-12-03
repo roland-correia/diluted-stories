@@ -12,7 +12,7 @@ const { path } = Astro.props;
   <div class="wrap top-in">
     <a class="brand" href={href('/')} aria-label={`${site.name} home`}>
       <img class="boat" src={href('/brand/boat.svg')} width="44" height="60" alt="" />
-      <span><img class="word" src={href('/brand/wordmark.svg')} width="154" height="33" alt="" /><small>Golborne Road · W10</small></span>
+      <img class="word" src={href('/brand/wordmark.svg')} width="193" height="39" alt="" />
     </a>
     <nav class="menu" aria-label="Main">
       {nav.map((item) => <a href={href(item.path)} aria-current={path === item.path ? 'page' : undefined}>{item.label}</a>)}

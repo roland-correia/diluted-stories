@@ -30,23 +30,36 @@ npm run check && npm run build
 | Colours, type and layout | `src/styles/global.css` |
 | Photos | `src/assets/photos/` |
 | Logo (vector, traced from their boat artwork and poster lettering) | `public/brand/` |
-| Single-colour line drawings (dishes, drinks, café table, boat on the Douro) | `src/components/art/ink/` |
+| Painted drawings (dishes, drinks, chalk sign, boat on the Douro) | `src/components/art/ink/` |
 | The clickable pastel de nata and its wording | `src/components/art/NataDiagram.astro` |
 | Coffee cups, jacket potato and street map drawings | `src/components/art/` |
+| The painted texture used on drawings | `src/components/PaintDefs.astro` |
+| Handwritten notes with arrows | `src/components/Note.astro`, `src/lib/arrow.ts` |
+| The tile border between sections | `src/assets/tiles/border.svg` |
 | The moving tile panel | `src/components/LivingMural.astro`, `src/scripts/mural.ts`, `src/assets/mural/` |
+
+## Design rules
+
+- Colours come from the café's own tile panel (wine, terracotta, ochre, sage, sail cream, wood),
+  with the navy of the logo. They are set at the top of `src/styles/global.css`.
+- Drawings are painted in those colours with a brown line, on a patch of glazed tiles with a wooden
+  edge. The only movement is gentle: steam, the boat and the river. Nothing draws itself in.
+- Handwriting (Caveat) is only for notes with arrows and for the chalk sign. Everything else is
+  Fraunces and Figtree.
+- Each page gives the address and opening hours once. They are in the footer, except on the Visit
+  page, which gives them in full and has a short footer.
 
 ## What's on the site
 
-- **Home:** the counter, today's deals with a drawing each (the one being served is highlighted), a
+- **Home:** the counter, today's deals with a painting each (the one being served is marked), a
   pastel de nata taken apart into five parts you can choose, with a short history, dishes from the
-  menu, the tile panel brought to life, counter photos, the no WiFi note, and how to visit.
+  menu, the tile panel brought to life, counter photos and the café's chalk sign.
 - **Menu:** the full menu as real text, searchable and readable on a phone, in place of one picture.
   Includes a coffee guide, a jacket potato builder and a print button.
-- **Our café:** their story, a drawing of a rabelo sailing from the vineyards to Porto and a few words
-  from the menu.
-- **Visit:** hours, a sketch map, directions, phone, email, socials and common questions.
+- **Our café:** their story and a painting of a rabelo sailing from the vineyards to Porto.
+- **Visit:** address, hours, a painted sketch map, directions, phone, email and socials.
 
-The "open now" line and highlighted deal use London time and the hours in `site.ts`. They do not
+The "open now" line and marked deal use London time and the hours in `site.ts`. They do not
 know about bank holidays.
 
 ## Where the facts and pictures came from
@@ -54,7 +67,8 @@ know about bank holidays.
 - Words, hours, contact details and menu: caféoporto.com, December 2026.
 - Logo and photos: downloaded from caféoporto.com. The counter photo, the photo of the tile panel
   and the menu poster were supplied directly for this project.
-- All the dish, drink, table and river drawings were drawn for this site as SVG.
+- All the dish, drink, sign, map and river drawings were painted for this site as SVG. The chalk sign
+  follows the café's own pavement sign, and the tile border is redrawn from their panel.
 - The moving panel is the supplied photo. `backdrop.jpg` is that photo with the boat and one gull
   painted out, and `mask.png` marks the boat (red), river (green) and gull (blue). The panel is signed
   "Da Corte".
