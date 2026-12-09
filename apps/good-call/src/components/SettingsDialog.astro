@@ -57,6 +57,17 @@ import { say } from '../lib/voice-clips';
       </button>
     </fieldset>
 
+    <fieldset>
+      <legend>Breaks</legend>
+      <div class="seg">
+        <label><input type="radio" name="breaks" value="module" checked /><span>Each module</span></label>
+        <label><input type="radio" name="breaks" value="15" /><span>15 min</span></label>
+        <label><input type="radio" name="breaks" value="25" /><span>25 min</span></label>
+        <label><input type="radio" name="breaks" value="off" /><span>Off</span></label>
+      </div>
+      <p class="fine">When to offer a short break. Never in the middle of a question.</p>
+    </fieldset>
+
     <button class="btn block" value="done">Done</button>
   </form>
 </dialog>

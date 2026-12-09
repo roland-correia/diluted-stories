@@ -77,7 +77,7 @@ export const sets = {
     group: 'everyday',
     blurb: 'Group chats, nudes and the law, scams, fakes and AI, for ages 13 and up',
     intro:
-      'Growing up online is written for ages 13 and up. Its six short modules follow one group of friends through a term of group chats, nudes and the law, scams and sextortion, deepfakes and AI apps, strangers and location sharing, and the pressure of the feed. It covers what the law says for under-18s, and where to get help without getting into trouble.',
+      'Growing up online is written for ages 13 and up. Its short modules follow one group of friends through a term of group chats, nudes and the law, scams and sextortion, deepfakes and AI apps, strangers and location sharing, and the pressure of the feed. It covers what the law says for under-18s, and where to get help without getting into trouble.',
     note: 'For ages 13 and over. Covers nude images, online blackmail and grooming, without describing anything in detail. Where the law is mentioned, it is the law in England and Wales. For ages 16 and over, Dating, apps and online life goes further.',
     rules: [
       'A sexual image of anyone under 18 is illegal to make, keep or forward, even of yourself, and even if it was made by AI.',

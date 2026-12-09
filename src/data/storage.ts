@@ -9,7 +9,7 @@
 //
 // Keys come from: src/scripts/settings.ts, apps/good-call/src/scripts/{settings,progress,store,deck}.ts,
 // apps/5-minute-mandarin/src/scripts/{settings,progress}.ts and apps/5-minute-mandarin/src/app/store.ts.
-export const STORAGE_UPDATED = '28 November 2026';
+export const STORAGE_UPDATED = '9 December 2026';
 
 export const storage = [
   {
@@ -19,7 +19,7 @@ export const storage = [
   },
   {
     key: 'gc-settings',
-    what: 'The same reading settings, for Good Call, plus text alignment.',
+    what: 'The same reading settings, for Good Call, plus text alignment, the read-aloud voice and when to offer a break.',
     where: 'Good Call',
   },
   {

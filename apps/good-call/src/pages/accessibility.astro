@@ -1,0 +1,60 @@
+---
+// The accessibility statement, linked from the footer: what Good Call does to be
+// usable by everyone, what we know is not right yet, and how to tell us.
+// Keep it true: update it when a feature changes or a problem is fixed.
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/paths';
+---
+
+<Base
+  title="Accessibility"
+  description="How Good Call works with screen readers, keyboards, larger text and reduced motion, what is not right yet, and how to tell us."
+  path="/accessibility/"
+>
+  <h1>Accessibility</h1>
+
+  <div class="longform">
+    <section class="page-section prose" aria-labelledby="aim-title">
+      <h2 id="aim-title">Our aim</h2>
+      <p>
+        Good Call should work for everyone, including people who use a screen reader, a keyboard, larger text or a
+        small phone. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. Good Call has not
+        yet been independently audited, so we do not claim that it does.
+      </p>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="can-title">
+      <h2 id="can-title">What you can do</h2>
+      <ul class="ticks">
+        <li>Change the text size, spacing, alignment and background, including a dark one, with the Aa button.</li>
+        <li>Have every question, answer and reason read aloud, in a recorded voice or your device's own.</li>
+        <li>Move through a course with the keyboard: Tab, Enter and the arrow keys.</li>
+        <li>Use a screen reader: verdicts are announced, and the illustrations are hidden because the text tells the whole story.</li>
+        <li>Read verdicts by their words and marks, not only their colour.</li>
+        <li>Turn off movement: if your device asks for reduced motion, the animations stop.</li>
+        <li>Take your time: there is no timer. A question waits a few seconds before you can make the call, so you have time to read it.</li>
+        <li>Choose when breaks are offered, or turn them off, in the reading settings.</li>
+        <li>Use it on screens as narrow as 320 pixels.</li>
+      </ul>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="known-title">
+      <h2 id="known-title">What is not right yet</h2>
+      <ul class="ticks">
+        <li>Some new questions do not have a recorded voice yet. Your device's own voice reads them instead.</li>
+        <li>Charity and support links open other websites, which we do not control.</li>
+      </ul>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="tell-title">
+      <h2 id="tell-title">Tell us</h2>
+      <p>
+        If something does not work for you, please <a href="/contact/">contact us</a>. Say which page, what you were
+        trying to do and what you use, such as a screen reader or a larger text size. We will try to fix it, or find
+        another way to give you the content.
+      </p>
+    </section>
+
+    <p class="fine">This statement was last reviewed on 9 December 2026.</p>
+  </div>
+</Base>

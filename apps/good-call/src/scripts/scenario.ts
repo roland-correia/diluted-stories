@@ -2,7 +2,10 @@
 //
 // The first answer is the one that counts, so the result is the visitor's real
 // judgement: once made, a call cannot be changed, on this visit or a later one.
-// There is no timer.
+// There is no timer, but there is a short pause to think: when the choices first
+// come into view, "Make the call" waits a few seconds (THINK_MS) before it works,
+// and a call made very quickly after that (TOO_FAST_MS) gets a gentle "Take a
+// moment" first, with no penalty. A second tap makes the call.
 //
 // After the call:
 // - the reason for their answer opens, headed by the verdict (Good call, Could be
@@ -20,6 +23,9 @@ import { POINTS } from '../lib/game';
 
 const labels: Record<Call, string> = { best: 'Good call', okay: 'Could be better', risky: 'Not the best call' };
 
+const THINK_MS = 3000;
+const TOO_FAST_MS = 2000;
+
 // A course's reader holds every scenario in it, so each one is set up on its own.
 document.querySelectorAll<HTMLElement>('[data-scenario]').forEach(setUp);
 
@@ -32,6 +38,31 @@ function setUp(root: HTMLElement) {
   const hint = root.querySelector<HTMLElement>('[data-hint]')!;
   const after = root.querySelector<HTMLElement>('[data-after]')!;
   const verdict = root.querySelector<HTMLElement>('[data-verdict]')!;
+  const slow = root.querySelector<HTMLElement>('[data-slow]')!;
+  const fieldset = form.querySelector('fieldset')!;
+  const checkLabel = check.textContent!.trim();
+
+  // The pause to think: starts when the choices are first on screen.
+  // `readyAt` is when "Make the call" works; `nudged` is set once "Take a moment" has shown.
+  let readyAt = Infinity;
+  let nudged = false;
+  let thinking: ReturnType<typeof setTimeout> | undefined;
+  function startThinking() {
+    if (readyAt !== Infinity || root.classList.contains('locked')) return;
+    readyAt = Date.now() + THINK_MS;
+    check.setAttribute('aria-disabled', 'true');
+    check.textContent = 'Think it through first';
+    thinking = setTimeout(() => {
+      check.removeAttribute('aria-disabled');
+      check.textContent = checkLabel;
+    }, THINK_MS);
+  }
+  const seen = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      seen.disconnect();
+      startThinking();
+    }
+  }, { threshold: 0.4 });
 
   const whyOf = (option: HTMLElement) => option.querySelector<HTMLElement>('[data-why]')!;
   const inputOf = (option: HTMLElement) => option.querySelector<HTMLInputElement>('input')!;
@@ -80,7 +111,9 @@ function setUp(root: HTMLElement) {
       options.forEach(reveal);
     }
 
-    check.hidden = hint.hidden = true;
+    check.hidden = hint.hidden = slow.hidden = true;
+    clearTimeout(thinking);
+    seen.disconnect();
     after.hidden = false;
     showAll.hidden = options.every((option) => !whyOf(option).hidden);
     showVerdict(chosen, call ?? (chosen?.dataset.call as Call | undefined), fresh);
@@ -94,7 +127,18 @@ function setUp(root: HTMLElement) {
     const picked = options.find((option) => inputOf(option).checked);
     hint.hidden = Boolean(picked);
     if (!picked) {
+      slow.hidden = true;
       if (!hint.hidden) hint.animate?.([{ transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'none' }], 240);
+      return;
+    }
+
+    // Still in the pause to think: nothing happens yet. Just after it: one gentle nudge.
+    const now = Date.now();
+    if (readyAt === Infinity) startThinking();
+    if (now < readyAt) return;
+    if (!nudged && now - readyAt < TOO_FAST_MS) {
+      nudged = true;
+      slow.hidden = false;
       return;
     }
 
@@ -122,4 +166,5 @@ function setUp(root: HTMLElement) {
   // Coming back to a scenario that was already answered shows it as it was left.
   const saved = readProgress()[id];
   if (saved) lock(saved.choice, saved.call, false);
+  else seen.observe(fieldset);
 }

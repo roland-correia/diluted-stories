@@ -1,14 +1,18 @@
 ---
-// The footer on every page: the copyright line, then the Disclaimer, Privacy and
-// Cookies pages, side by side.
+// The footer on every page: the copyright line, then the pages for parents and
+// schools, and the Disclaimer, Privacy, Cookies and Accessibility pages, wrapping
+// onto more lines on a narrow screen.
 import { href } from '../lib/paths';
 ---
 
 <footer class="foot">
   <p>© 2026 Good Call. Built by <a href="https://dilutedstories.com/">Diluted Stories</a></p>
   <ul class="foot-links">
+    <li><a href={href('/parents/')}>Parents</a></li>
+    <li><a href={href('/schools/')}>Schools</a></li>
     <li><a href={href('/disclaimer/')}>Disclaimer</a></li>
     <li><a href={href('/privacy/')}>Privacy</a></li>
     <li><a href="/cookies/">Cookies</a></li>
+    <li><a href={href('/accessibility/')}>Accessibility</a></li>
   </ul>
 </footer>

@@ -461,6 +461,9 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 .topic-card > span { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.7rem 0.8rem 0.8rem; }
 .topic-card b { font-size: var(--t-sm); line-height: 1.3; }
 .topic-card small { color: var(--muted); font-size: var(--t-xs); }
+/* Relationships or sex education, on modules in courses that follow the RSE guidance. */
+.strand { align-self: flex-start; font-style: normal; font-size: var(--t-xs); font-weight: 700; line-height: 1.2; padding: 0.15rem 0.5rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.strand-sex { border-color: var(--okay-line); background: var(--okay-bg); color: var(--okay-ink); }
 .topic-card.done { border-color: var(--best-line); }
 
 .charities { display: flex; flex-direction: column; gap: 0.6rem; }
@@ -828,6 +831,10 @@ html[data-size='lg'] .go-btn svg { display: none; }
 .recap-from b { color: var(--accent); font-weight: 800; }
 .recap-from:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .recap-item p { margin-top: 0.25rem; font-weight: 600; line-height: 1.4; }
+.fact { padding: 0.85rem 0.95rem; border-radius: 16px; border: 2px dashed var(--line); display: flex; flex-direction: column; gap: 0.3rem; }
+.fact-head { font-size: var(--t-xs); font-weight: 800; color: var(--accent); letter-spacing: 0.01em; }
+.fact p { line-height: 1.45; }
+.fact-source { font-size: var(--t-xs); color: var(--muted); overflow-wrap: anywhere; }
 
 /* Phrases to say, as speech bubbles. */
 .bubbles { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
@@ -897,7 +904,7 @@ html[data-size='lg'] .go-btn svg { display: none; }
 }
 .planned:not([hidden]) .planned-line svg { animation: badge-pop 0.5s var(--bounce) both; }
 
-/* ---------------------------------------------------------------- the break after five calls */
+/* ---------------------------------------------------------------- the break between modules */
 dialog.brain-break {
   width: calc(100% - 2rem); max-width: 24rem; padding: 1.5rem 1.25rem 1.25rem; border: 1px solid var(--line); border-radius: 26px;
   background: var(--ground); color: var(--ink); text-align: center;
@@ -1081,6 +1088,8 @@ html[data-bg='dark'] .chat { --theirs: #233029; --theirs-ink: #eef3ec; --head: v
 .why[data-call='risky'] { background: var(--risky-bg); color: var(--risky-ink); border-color: var(--risky-line); }
 
 .hint { font-weight: 700; color: var(--accent); }
+/* The short pause to think before "Make the call" works (src/scripts/scenario.ts). */
+.quiz [data-check][aria-disabled='true'] { opacity: 0.6; cursor: default; filter: none; transform: none; }
 
 /* The verdict heads each reason: a round mark, the label and, on the visitor's own
    answer, the points it earned. A fresh call pops in. */
@@ -1234,6 +1243,12 @@ main { animation: page-in 0.35s ease both; }
 }
 .longform .ticks { gap: 0.8rem; }
 .longform a { text-underline-offset: 4px; }
+/* Parents and schools pages: each course, then its modules. */
+.parent-course { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem; }
+.parent-course h3 { font-size: var(--t-lg); line-height: 1.25; }
+.parent-modules { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.parent-modules li { padding: 0.75rem 0.9rem; border-radius: 14px; border: 2px solid var(--line); display: flex; flex-direction: column; gap: 0.35rem; }
+.parent-module-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
 
 /* The verdict marks: each verdict with its own mark and colour. */
 .verdict-mark { flex: none; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; margin-top: 0.1rem; border-radius: 50%; font-weight: 800; font-size: var(--t-sm); }
