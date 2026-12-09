@@ -1,0 +1,23 @@
+set: respect-first
+category: porn
+order: 7
+title: "Just a bit of pressure"
+topic: "Strangulation"
+draft: false
+scene: bedroom:0
+situation: "You and your girlfriend Leah are both seventeen and have been together for a few months. In a lot of the porn you've seen, men put a hand around a woman's throat during sex, and you've been wondering about trying it."
+question: "What is the best call?"
+options:
+  - text: "Don't do it. What looks routine in porn is dangerous in real life."
+    call: best
+    why: "Pressure on the neck can make someone pass out within seconds and cause brain injury or death, often with no warning signs. In England and Wales, strangling someone is a crime even if it leaves no mark. Porn makes it look routine. It isn't."
+  - text: "Ask her first, and only go ahead if she's happy to try it."
+    call: okay
+    why: "Asking is far better than just doing it, but she may feel she should agree because it's in the videos. And even with a yes, there is no safe way to put pressure on someone's neck."
+  - text: "Try it gently, and stop straight away if she seems uncomfortable."
+    call: risky
+    why: "Someone being strangled may not be able to show they're in trouble before they pass out. Trying it without asking puts her life at risk, and it is a crime."
+  - text: "Look online for tips on how to do it more safely first."
+    call: risky
+    why: "There is no safe way to do it, whatever a video or forum says. Any pressure on the neck is dangerous."
+principle: "Porn makes some dangerous things look normal. Pressure on the neck can kill, and in England and Wales strangling someone is a crime even if it leaves no mark."

@@ -1,0 +1,23 @@
+set: respect-first
+category: people
+order: 7
+title: "\"It's over for guys like me\""
+topic: "Incel forums"
+draft: false
+scene: bedroom:0
+situation: "You're sixteen. You've been spending a lot of time on a forum where guys say looks decide everything, women only want a few men, and guys like you have no chance. Part of it feels true, and you've been feeling worse every week."
+question: "What is the best call?"
+options:
+  - text: "Step back from the forum, and tell someone you trust how you feel."
+    call: best
+    why: "Feeling lonely or rejected is common and painful, and it deserves real support. Forums like this tend to turn hurt into hopelessness and anger at women. A friend, someone in your family or Childline (0800 1111) will help more than another night of \"it's over\" posts."
+  - text: "Keep reading. They're the only ones being honest about how it works."
+    call: risky
+    why: "Spaces like this sell one bleak story: your looks are fixed, women are the problem, and there's no way out. It feels honest because it matches how you feel on a bad day. Real relationships grow from things like kindness, humour and shared interests, which you can build."
+  - text: "Stop reading, but keep how you feel to yourself so nobody thinks you're weak."
+    call: okay
+    why: "Leaving the forum is a good step. But the feelings that took you there are still there, and keeping them in can make them heavier. Talking to someone is how most people get through it."
+  - text: "Post about it there, so people who understand can tell you what to do."
+    call: risky
+    why: "Advice in these spaces usually makes things worse: blaming women, or giving up on yourself. You deserve advice from people who want good things for you, and for the people around you."
+principle: "Incel spaces turn loneliness into hopelessness and blame. You're not doomed, and women are not the problem. Step back, and talk to someone who's on your side."

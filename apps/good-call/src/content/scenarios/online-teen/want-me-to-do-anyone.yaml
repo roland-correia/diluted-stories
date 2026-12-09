@@ -1,0 +1,23 @@
+set: online-teen
+category: ai
+order: 2
+title: "\"Want me to do anyone?\""
+topic: "\"Nudify\" apps"
+draft: false
+scene: school:teen
+situation: "At lunch, a boy in your year shows you an app that turns any photo into a fake nude. \"Want me to do anyone?\" he asks, scrolling through a classmate's photos."
+question: "What is the best call?"
+options:
+  - text: "Tell him it's illegal and seriously harmful, and tell a teacher."
+    call: best
+    why: "A sexual image of anyone under 18 is illegal to make, keep or share, even if it's fake and made by an app. A teacher can stop it before someone gets hurt."
+  - text: "Laugh, and say no thanks."
+    call: okay
+    why: "Saying no is good, but laughing tells him it's a joke. It isn't. A fake nude of a classmate can do lasting harm."
+  - text: "Ask to see one he's already made, so you know what he means."
+    call: risky
+    why: "Looking at a fake nude of a classmate makes you part of the harm, and it could mean viewing an illegal image."
+  - text: "Ignore it. It's not your business."
+    call: risky
+    why: "If he makes one, a classmate could be humiliated for months. Telling a teacher can stop it happening at all."
+principle: "Fake nudes of real people cause real harm, and making one of anyone under 18 is a crime. Say no, and tell a teacher."

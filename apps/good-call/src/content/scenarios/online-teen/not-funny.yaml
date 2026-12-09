@@ -1,0 +1,32 @@
+set: online-teen
+category: chat
+order: 1
+title: "Not funny"
+topic: "Group chats"
+draft: false
+chat:
+  app: group
+  with: "Year 10 😂"
+  messages:
+    - from: "Kofi"
+      text: "😂😂😂 look at Maya"
+    - from: "Ellis"
+      text: "💀💀💀"
+    - from: "Kofi"
+      text: "who wants the full edit"
+situation: "You're fourteen. Someone has added you to a big group chat with most of your year and a few people you don't know. Kofi has posted an edited photo of your friend Maya, made to look like she has a pig's face. People are piling in with laughing emojis."
+question: "What is the best call?"
+options:
+  - text: "Check on Maya privately, and tell a teacher about the chat."
+    call: best
+    why: "Standing with the person targeted matters most, and a teacher can get the photo taken down and deal with who posted it. Note who posted it, but don't send the photo to anyone."
+  - text: "React with a laughing emoji, so you don't stand out."
+    call: risky
+    why: "It feels small, but every reaction tells Maya more people are laughing, and tells Kofi it's working. Bullying in a chat is still bullying."
+  - text: "Reply \"Not funny, delete it\" in the chat, and leave it there."
+    call: okay
+    why: "Saying something is brave, and it can stop a pile-on. But it can also start an argument in the chat, and Maya still needs someone to check on her. Say it, and message her too."
+  - text: "Repost it to your story, asking who made it."
+    call: risky
+    why: "Even with good intentions, reposting puts the photo in front of more people. Maya's face ends up on even more screens."
+principle: "In a group chat, a laughing react is a vote. Don't add to it, check on the person targeted, and tell an adult who can act."

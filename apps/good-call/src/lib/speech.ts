@@ -10,6 +10,7 @@ const sayings: [RegExp, string][] = [
   [/\bIWF\b/g, 'I W F'],
   [/\bNSPCC\b/g, 'N S P C C'],
   [/\bNCA\b/g, 'N C A'],
+  [/\bFGM\b/g, 'F G M'],
   [/\bSTIs\b/g, 'S T Is'],
   [/\bSTI\b/g, 'S T I'],
   [/\bVPNs\b/g, 'V P Ns'],
@@ -40,8 +41,8 @@ const sayings: [RegExp, string][] = [
   [/\s&\s/g, ' and '],
 ];
 
-// Phone numbers are read digit by digit, in their groups: "0808 802 0300", "116 123",
-// "999", "NHS 111".
+// Phone numbers are read digit by digit, in their groups: "0808 802 0300",
+// "020 7008 0151", "116 123", "999", "NHS 111".
 const spell = (digits: string) => digits.split('').join(' ');
 const phone = (match: string) => match.split(/\s+/).map(spell).join(', ');
 
@@ -60,6 +61,7 @@ export function speakable(text: string): string {
     .replace(/\b(\d{1,2})[.:](\d{2}) ?(am|pm)\b/gi, (_, h, m, ap) => `${h}${m === '00' ? '' : ` ${m}`} ${ap.toUpperCase()}`)
     .replace(/\b(\d{1,2}) ?(am|pm)\b/gi, (_, h, ap) => `${h} ${ap.toUpperCase()}`)
     .replace(/\b0\d{3}(?: \d{3,4}){1,2}\b/g, phone)
+    .replace(/\b0\d{2} \d{4} \d{4}\b/g, phone)
     .replace(/\b116 123\b/g, phone)
     .replace(/\b(999|111)\b/g, spell);
   for (const [pattern, replacement] of sayings) out = out.replace(pattern, replacement);

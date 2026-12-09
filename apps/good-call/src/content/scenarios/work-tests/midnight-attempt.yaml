@@ -1,0 +1,20 @@
+set: work-tests
+category: style
+order: 3
+title: "Midnight attempt"
+topic: "Test conditions"
+draft: false
+scene: living:2
+situation: "The questionnaire link runs out in two days. It's midnight, you're tired, and your family are watching TV loudly in the next room. It says it takes about 20 minutes."
+question: "What is the best call?"
+options:
+  - text: "Start it now, then finish the rest tomorrow."
+    call: okay
+    why: "Some tests can't be paused, or time out if you leave them. Check the instructions, and if in doubt, do it all in one go."
+  - text: "Do it now on your phone to get it out of the way."
+    call: risky
+    why: "Rushing while tired and distracted is when people misread statements, and a small screen can make it harder."
+  - text: "Do it tomorrow, rested and somewhere quiet, in one sitting."
+    call: best
+    why: "Tiredness and noise make it harder to read carefully and answer consistently. You still have time, so choose your conditions."
+principle: "Treat an online test like an interview: quiet, rested and in one sitting. Check the deadline and the instructions first."

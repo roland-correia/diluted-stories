@@ -1,0 +1,23 @@
+set: consent
+category: family
+order: 1
+title: "A wedding abroad"
+topic: "Forced marriage"
+draft: true
+scene: school:teen
+situation: "Your friend Amira is seventeen. She tells you her family are taking her abroad in the summer holidays, and she's overheard them planning her wedding. She doesn't want to get married. She's scared, and asks you not to tell anyone."
+question: "What is the best call?"
+options:
+  - text: "Help her get advice from a teacher or the Forced Marriage Unit before she goes."
+    call: best
+    why: "Forced marriage is illegal in the UK, and so is doing anything to make someone under 18 marry, even without force. The Forced Marriage Unit (020 7008 0151) gives confidential advice. Acting before she travels matters most."
+  - text: "Keep her secret, and tell her to talk it through calmly with her parents."
+    call: risky
+    why: "This is too big for either of you to carry alone. Raising it with the family first can put her in more danger, or bring the trip forward. Specialists know how to help safely."
+  - text: "Tell her it's part of her culture, and that she should try to respect it."
+    call: risky
+    why: "Respecting a culture never means accepting force. A marriage someone doesn't freely agree to is forced, whatever the culture or religion."
+  - text: "Look up her rights online with her, then leave the decision to her."
+    call: okay
+    why: "Knowing the law helps. But time may be short, and she needs people who can act. Help her contact the Forced Marriage Unit or a trusted adult."
+principle: "Forced marriage is illegal in the UK, and so is causing anyone under 18 to marry. Get expert help early, before someone is taken abroad."

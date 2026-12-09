@@ -1,0 +1,19 @@
+set: work-tests
+category: tests
+order: 1
+title: "Extra time"
+topic: "Reasonable adjustments"
+draft: false
+situation: "You've been invited to an online verbal reasoning test for a job you really want. You're dyslexic, and reading long passages against the clock is hard for you."
+question: "What is the best call?"
+options:
+  - text: "Do the test as it is, and explain afterwards if you score badly."
+    call: risky
+    why: "After the test, it is much harder to put right. Results are often used to filter candidates before anyone reads an explanation."
+  - text: "Do it as it is, but in the quietest place and time you can find."
+    call: okay
+    why: "Good conditions help everyone. But they don't make up for a timed reading test that puts you at a disadvantage. You're entitled to ask for more."
+  - text: "Ask the employer for a reasonable adjustment, such as extra time."
+    call: best
+    why: "Employers must make reasonable adjustments for disabled candidates, and dyslexia can count. Before the test is the right time to ask: test platforms can usually add extra time or change the format."
+principle: "If a test puts you at a disadvantage because of a disability, ask for an adjustment before you start. It is your right, not a favour."

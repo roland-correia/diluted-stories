@@ -1,0 +1,20 @@
+set: online-teen
+category: exploitation
+order: 1
+title: "Easy money"
+topic: "Money muling"
+draft: true
+scene: street:1
+situation: "You're sixteen. An account on social media is offering £500 to anyone who lets \"a business\" use their bank account for a few days. A boy in the year above says he's done it twice and it's easy money."
+question: "What is the best call?"
+options:
+  - text: "Do it once. It's their money, not yours."
+    call: risky
+    why: "Letting your account be used to move money is a crime, and once you're in, it can be hard to get out. People have been threatened with violence for trying to stop."
+  - text: "Ask the account for more details before you decide."
+    call: okay
+    why: "Being careful is right, but nothing they say can make this legal. Talking to them more puts you on their radar."
+  - text: "Say no, block the account, and tell a trusted adult."
+    call: best
+    why: "This is money muling: criminals move stolen money through your account to hide where it came from. It is a crime, even if you didn't know where the money came from. You can also report it anonymously to Crimestoppers on 0800 555 111."
+principle: "Anyone offering money to use your bank account is looking for a money mule. It's a crime. Say no, and tell an adult you trust."

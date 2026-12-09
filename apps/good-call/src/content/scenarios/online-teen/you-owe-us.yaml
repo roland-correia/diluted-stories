@@ -1,0 +1,20 @@
+set: online-teen
+category: exploitation
+order: 3
+title: "\"You owe us\""
+topic: "Debt bondage"
+draft: true
+scene: street:2
+situation: "A few weeks ago, a group gave you a phone and some cash. Now they say you owe them £400, and the only way to pay it off is to sell for them after school."
+question: "What is the best call?"
+options:
+  - text: "Tell a trusted adult, or call 999 if you're in danger."
+    call: best
+    why: "A made-up debt is a common way of trapping young people into crime. It is exploitation and it is not your fault. Adults, the police and specialist services can protect you, and the sooner someone knows, the more they can do."
+  - text: "Do a few jobs for them until the debt is paid off."
+    call: risky
+    why: "Debts like this tend to grow, not shrink. Each job makes it harder to get out, and puts you at risk of arrest and violence."
+  - text: "Pay them back from your savings to make it end."
+    call: okay
+    why: "It's understandable to want it over, but there is usually more to \"owe\". Get help from an adult instead."
+principle: "A sudden debt for gifts you were given is a trap. You don't have to deal with it alone: tell an adult, or call 999 if you're in danger."

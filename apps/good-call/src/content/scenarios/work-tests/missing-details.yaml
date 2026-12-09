@@ -1,0 +1,19 @@
+set: work-tests
+category: in-tray
+order: 3
+title: "Missing details"
+topic: "Clarifying"
+draft: false
+situation: "A director asks you to arrange travel for a visit \"next week\", but doesn't say which day or which site."
+question: "What is the best call?"
+options:
+  - text: "Ask a quick question with the options, and do other work meanwhile."
+    call: best
+    why: "A short, specific question saves wasted effort. Offering options makes it quick to answer, and you aren't sitting idle while you wait."
+  - text: "Wait until the director gets in touch with you again."
+    call: okay
+    why: "You avoid a mistake, but the task stalls and travel may get more expensive. A quick question keeps it moving."
+  - text: "Guess Monday at the main site, and book it to save time."
+    call: risky
+    why: "A wrong booking wastes money and time. When something important is unclear, ask."
+principle: "When key details are missing, ask a short, specific question with options, and carry on with other work meanwhile."

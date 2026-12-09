@@ -1,0 +1,23 @@
+set: online-teen
+category: nudes
+order: 3
+title: "It's out there"
+topic: "Getting an image removed"
+draft: false
+scene: school:2
+situation: "Months ago you sent a nude to someone you were seeing. You've just found out they've shared it, and people in your year have seen it. Jas and her girlfriend, Ruby, find you crying in the toilets."
+question: "What is the best call?"
+options:
+  - text: "Message everyone in your year asking them to delete it."
+    call: risky
+    why: "You can't check that everyone has deleted it, and messaging everyone can spread it further. Report Remove and a trusted adult can act where you can't."
+  - text: "Let Jas and Ruby take you to a teacher, but don't say what the image is."
+    call: okay
+    why: "Getting a teacher involved is the right step, and friends can make it easier. The teacher will need to know what happened to help, and you won't be in trouble for telling them."
+  - text: "Tell a trusted adult, and use Report Remove to get it taken down."
+    call: best
+    why: "This is not your fault, and you won't be in trouble for asking for help. Report Remove, from Childline and the Internet Watch Foundation, lets under-18s report sexual images of themselves so they can be removed. A trusted adult can help with school and the police."
+  - text: "Delete all your accounts and tell no one."
+    call: risky
+    why: "Wanting to disappear is understandable. But the image stays out there, and you'd be dealing with it alone. Help exists for exactly this."
+principle: "If an image of you is shared, it's not your fault, and you won't be in trouble for asking for help. Tell a trusted adult and use Report Remove."

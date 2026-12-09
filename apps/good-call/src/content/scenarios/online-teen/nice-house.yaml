@@ -1,0 +1,20 @@
+set: online-teen
+category: strangers
+order: 1
+title: "\"Nice house 👀\""
+topic: "Location sharing"
+draft: false
+scene: bedroom:0
+situation: "You've just realised the map in a social app has been showing your exact location, your house, to everyone you've added. Someone you've never met has commented: \"nice house 👀\"."
+question: "What is the best call?"
+options:
+  - text: "Turn on the setting that hides your location, then remove and report them."
+    call: best
+    why: "An exact location tells people where you live, go to school and hang out. Hiding it, or sharing only with a few close friends you know in real life, keeps that private."
+  - text: "Hide your location, but keep them as a friend in case they're harmless."
+    call: okay
+    why: "Hiding your location is the main thing. But you don't know who they are, and the comment was unsettling. You don't owe a stranger a place on your friends list."
+  - text: "Reply asking who they are."
+    call: risky
+    why: "Replying starts a conversation with someone who already knows where you live. Hide your location, block them and tell an adult if it worries you."
+principle: "Share your location only with people you know and trust in real life. If a stranger can see where you live, turn it off."

@@ -1,0 +1,20 @@
+set: online-teen
+category: feeds
+order: 3
+title: "One more video"
+topic: "Sleep and screens"
+draft: false
+scene: bedroom:0
+situation: "It's half past one in the morning and you have a test tomorrow. Every time you try to stop, another video starts by itself."
+question: "What is the best call?"
+options:
+  - text: "Put the phone outside your room, and set a time limit tomorrow."
+    call: best
+    why: "Autoplay and endless feeds are designed so there's never a natural place to stop. Moving the phone away works better than willpower, and sleep makes a real difference to how you do tomorrow."
+  - text: "Turn the brightness down and keep scrolling quietly."
+    call: okay
+    why: "It's a little easier on your eyes, but the feed still won't end. Put the phone out of reach."
+  - text: "Keep going until you're finally tired enough to sleep."
+    call: risky
+    why: "Bright screens and exciting videos keep you awake. You'll probably end up with less sleep, not more."
+principle: "Feeds are built to keep you scrolling. A phone outside your room at night beats willpower."

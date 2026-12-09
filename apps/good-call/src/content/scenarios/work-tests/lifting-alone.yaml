@@ -1,0 +1,19 @@
+set: work-tests
+category: warehouse
+order: 2
+title: "Lifting alone"
+topic: "Looking out for others"
+draft: false
+situation: "A colleague is trying to lift a heavy box onto a high shelf by themselves, to keep up with the pick rate. The lifting equipment is at the other end of the aisle."
+question: "What is the best call?"
+options:
+  - text: "Offer to help or fetch the equipment, and mention the risk."
+    call: best
+    why: "A back injury can keep someone off work for months. Helping is quick, and saying something shows you look out for the team."
+  - text: "Leave them to it. Everyone's under pressure."
+    call: risky
+    why: "Ignoring an obvious risk leaves a colleague in danger. Judgement tests reward looking out for other people."
+  - text: "Report them to the manager for breaking the rules."
+    call: okay
+    why: "Safety matters, but going straight to a report, without helping or speaking to them first, can damage trust. Help first, and raise the pressure of the pick rate if it keeps happening."
+principle: "Look out for colleagues' safety: help first, speak up, and raise problems with targets through the right route."

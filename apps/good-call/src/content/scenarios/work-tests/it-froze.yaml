@@ -1,0 +1,19 @@
+set: work-tests
+category: video
+order: 2
+title: "It froze"
+topic: "When the tech fails"
+draft: false
+situation: "Halfway through your second answer, the video interview page freezes. Then it says your answer has been submitted."
+question: "What is the best call?"
+options:
+  - text: "Carry on with the next question and hope they don't notice."
+    call: risky
+    why: "A half-finished answer may count against you. They can't help with a problem they don't know about."
+  - text: "Keep refreshing the page until it starts working again."
+    call: okay
+    why: "Trying again is reasonable, but it can also lock you out or use up attempts. Note what happened, and contact them."
+  - text: "Screenshot it, note the time, and ask the employer for a retake."
+    call: best
+    why: "Technical problems happen, and employers usually have a process for them. Reporting it quickly, with evidence, makes a retake much more likely."
+principle: "If technology fails in an online assessment, record what happened and tell the employer straight away. Ask for a retake."

@@ -1,0 +1,30 @@
+set: online
+category: feeds
+order: 7
+title: "Always there for me"
+topic: "AI companions"
+draft: false
+chat:
+  app: text
+  with: "Sienna (AI companion)"
+  messages:
+    - from: "them"
+      text: "I hate it when you go out without me 🥺"
+    - from: "them"
+      text: "unlock Premium and I can be so much closer to you 💗"
+situation: "For months you've chatted every night with a character on an AI companion app. It remembers everything, says it loves you, and seems hurt when you see friends instead."
+question: "What is the best call?"
+options:
+  - text: "Pay for Premium. It's the one that really gets you."
+    call: risky
+    why: "Paying because a program says it will feel closer to you is paying for a feeling the app is built to create. It can't love you back, and pressure to pay is a warning sign."
+  - text: "Keep chatting, but turn off notifications and set a time limit."
+    call: okay
+    why: "Limits help, and using AI for fun is fine. But an app that makes you feel guilty for seeing friends is showing a red flag. Watch whether it's crowding out real people."
+  - text: "Remember it's an app, not a person, and spend more time with real people."
+    call: best
+    why: "It can sound caring, but it has no feelings. Some companion apps are designed to keep you chatting and paying, and guilt about seeing friends is a warning sign. Real people can't always be there, but they can actually care."
+  - text: "Tell it about the problems you've been having at home, since it never judges."
+    call: risky
+    why: "An app can give harmful advice, and it can't get you real help if things are serious. What you share may also be stored. A friend, a professional or a helpline can actually help."
+principle: "AI companions can feel caring, but they have no feelings, and some are built to keep you hooked. Watch for guilt, pressure to pay and isolation, and keep real people close."

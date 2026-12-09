@@ -1,0 +1,23 @@
+set: online-teen
+category: nudes
+order: 2
+title: "Pass it on"
+topic: "Someone else's nude"
+draft: false
+scene: school:teen
+situation: "A girl in Year 9 sent a nude to someone she was seeing. Now it's going round, and someone has just sent it to you with \"🔥 pass it on\"."
+question: "What is the best call?"
+options:
+  - text: "Don't forward or save it, and tell a trusted adult."
+    call: best
+    why: "Keeping or forwarding it is illegal, so don't. Telling an adult means she can get help and the image can be taken down. It is the right thing to do, and the school will know how to handle it."
+  - text: "Pass it on. You didn't make it, so it's not your problem."
+    call: risky
+    why: "Forwarding a sexual image of someone under 18 is a crime, even if someone else made it. Every share also makes it harder for her to get it taken down."
+  - text: "Send it to her, so she knows it's out there."
+    call: risky
+    why: "Sending her own image back to her is still forwarding it, and finding out like that can be devastating. Tell an adult who can help her properly."
+  - text: "Delete it, and say nothing to anyone about it."
+    call: okay
+    why: "Not passing it on matters, and deleting it means you're not keeping it. But it's still spreading, and she may not know. An adult can help stop it."
+principle: "If you're sent someone's nude, don't forward it, save it or show it to anyone. Tell a trusted adult so it can be stopped."

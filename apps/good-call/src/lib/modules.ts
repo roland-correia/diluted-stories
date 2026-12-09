@@ -62,6 +62,37 @@ export const briefs: Record<string, Brief> = {
     habit: { name: "Talk, don't test", text: 'If porn is affecting your relationship, raise it at a calm moment. Say how you feel, then ask how they feel.' },
   },
 
+  'consent/family': {
+    idea: 'No one can be forced into marriage, FGM or virginity testing. All are illegal in the UK, and specialist help is there, before anyone is taken abroad.',
+    habit: { name: 'Know where to turn', text: 'Save two numbers: the Forced Marriage Unit, 020 7008 0151, and the NSPCC FGM helpline, 0800 028 3550.' },
+  },
+
+  // ---------------------------------------------------------------- growing up online (13+)
+  'online-teen/chat': {
+    idea: 'A big group chat is a public place. What you post, react to and pass on there is seen by everyone in it.',
+    habit: { name: 'Think before you react', text: 'Before you react to anything about someone in a group chat, ask: would I say this to their face? If not, check on them instead.' },
+  },
+  'online-teen/scams': {
+    idea: 'Scams run on panic: deadlines, threats and offers that are too good to be true. Slow down, and check inside the real app.',
+    habit: { name: 'Turn on two-step', text: 'Turn on two-step verification for one account you use every day.' },
+  },
+  'online-teen/ai': {
+    idea: 'AI can fake faces, voices and feelings. Question what you see, and remember a chatbot cannot care about you.',
+    habit: { name: 'Pause before you share', text: 'Before you share a shocking video or voice note, ask where it came from and whether it could be fake.' },
+  },
+  'online-teen/strangers': {
+    idea: 'Online, anyone can be anyone. Gifts, secrets and pressure to meet are warning signs, however nice someone seems.',
+    habit: { name: 'Check your map', text: "Open your apps' location settings, and make sure only people you know in real life can see where you are." },
+  },
+  'online-teen/feeds': {
+    idea: 'Feeds are designed to keep you watching. You decide who you follow, what you share and when you stop.',
+    habit: { name: 'Phone out at night', text: 'Tonight, charge your phone outside your bedroom.' },
+  },
+  'online-teen/exploitation': {
+    idea: 'Easy money, gifts and favours can be traps. If someone is pulling you into crime, you are the victim, and help is there.',
+    habit: { name: 'Name your adult', text: 'Think of one adult you could tell if someone offered you easy money or asked you to carry something.' },
+  },
+
   // ---------------------------------------------------------------- race and equality
   'racism/online': {
     idea: 'Online, silence lets hate spread. A report, a reply or a kind message to the person targeted all count.',
@@ -214,6 +245,26 @@ export const briefs: Record<string, Brief> = {
   'administrator/asking': {
     idea: 'Asking for training, time or adjustments is part of doing a job well.',
     habit: { name: 'One clear ask', text: 'Write down one thing that would help you work better, and ask for it.' },
+  },
+  'work-tests/style': {
+    idea: 'Work style questionnaires have no right answers, only honest ones. Think of real examples, and answer as you are.',
+    habit: { name: 'Three real examples', text: 'Write down three real times you planned ahead, adapted to a change and helped someone. Use them to answer honestly.' },
+  },
+  'work-tests/warehouse': {
+    idea: 'In warehouse and logistics tests, safety comes first, then accuracy, then speed.',
+    habit: { name: 'Safe, right, quick', text: 'When you answer a judgement question, check your choice in that order: is it safe, is it right, is it quick?' },
+  },
+  'work-tests/public': {
+    idea: "Public service tests look for fairness, accuracy and respect for people's privacy.",
+    habit: { name: 'Fair to everyone', text: 'Before you choose an answer, ask: would this be fair to every member of the public, and could I explain it openly?' },
+  },
+  'work-tests/in-tray': {
+    idea: 'An in-tray tests how you prioritise: read everything, sort it by deadline and impact, and hand on what others should do.',
+    habit: { name: 'Skim, sort, start', text: 'Next time your inbox is busy, skim everything first, sort it by deadline and impact, then start.' },
+  },
+  'work-tests/video': {
+    idea: 'A recorded interview is still a conversation. Check your setup, keep short notes, and speak to the camera.',
+    habit: { name: 'Record a practice answer', text: 'Record yourself answering one interview question on your phone, then watch it back once.' },
   },
   'customer-service/complaints': {
     idea: 'Listen first, never guess, and say what you can do.',

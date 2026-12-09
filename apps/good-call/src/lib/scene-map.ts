@@ -23,6 +23,8 @@ const byCourse: Record<string, string> = {
   administrator: 'office:1',
   'customer-service': 'shop:1',
   online: 'bedroom:0',
+  'online-teen': 'bedroom:0',
+  'work-tests': 'desk:0',
 };
 
 const byTopic: Record<string, string> = {
@@ -56,6 +58,20 @@ const byTopic: Record<string, string> = {
   'online/adult-sites': 'desk:0',
   'online/hooking-up': 'bedroom:1',
   'online/feeds': 'bedroom:0',
+  'consent/family': 'kitchen:teen',
+  'online-teen/chat': 'bedroom:0',
+  'online-teen/nudes': 'bedroom:0',
+  'online-teen/scams': 'desk:0',
+  'online-teen/ai': 'desk:0',
+  'online-teen/strangers': 'park:1',
+  'online-teen/feeds': 'bedroom:0',
+  'online-teen/exploitation': 'street:1',
+  'work-tests/tests': 'desk:0',
+  'work-tests/style': 'desk:0',
+  'work-tests/warehouse': 'shop:2',
+  'work-tests/public': 'office:1',
+  'work-tests/in-tray': 'office:0',
+  'work-tests/video': 'desk:0',
 };
 
 const byScenario: Record<string, string> = {

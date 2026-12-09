@@ -1,0 +1,19 @@
+set: work-tests
+category: tests
+order: 2
+title: "\"The real questions\""
+topic: "Playing fair"
+draft: false
+situation: "On a forum, someone is selling \"the actual questions\" from the test you're about to take, for £15. Several people say it worked for them."
+question: "What is the best call?"
+options:
+  - text: "Buy them. Everyone else seems to be doing it."
+    call: risky
+    why: "It is cheating, and it can cost you the job if it's spotted. Even if it works, you could end up in a role the test was meant to check you were ready for."
+  - text: "Don't buy them, but ask someone which questions came up."
+    call: okay
+    why: "Hearing what the experience was like is fine, but asking for the questions themselves can break the test's confidentiality rules. Ask about the format, not the content."
+  - text: "Don't buy them. Practise with honest material instead."
+    call: best
+    why: "Leaked questions break the test's rules, and candidates usually agree not to share them. If it's noticed, you can lose the job. Tests also change, so the \"real questions\" may not be real."
+principle: "Never use leaked or bought test questions. Practise the format with honest material, and your score will be your own."

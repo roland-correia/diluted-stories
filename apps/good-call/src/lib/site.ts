@@ -72,6 +72,24 @@ export const sets = {
     ],
     live: true,
   },
+  'online-teen': {
+    name: 'Growing up online',
+    group: 'everyday',
+    blurb: 'Group chats, nudes and the law, scams, fakes and AI, for ages 13 and up',
+    intro:
+      'Growing up online is written for ages 13 and up. Its six short modules follow one group of friends through a term of group chats, nudes and the law, scams and sextortion, deepfakes and AI apps, strangers and location sharing, and the pressure of the feed. It covers what the law says for under-18s, and where to get help without getting into trouble.',
+    note: 'For ages 13 and over. Covers nude images, online blackmail and grooming, without describing anything in detail. Where the law is mentioned, it is the law in England and Wales. For ages 16 and over, Dating, apps and online life goes further.',
+    rules: [
+      'A sexual image of anyone under 18 is illegal to make, keep or forward, even of yourself, and even if it was made by AI.',
+      'If an image of you is shared, you will not be in trouble for asking for help. Report Remove can get it taken down.',
+      'Anyone can be a fake: a profile, a video, a voice. Check before you believe it, and think before you share it.',
+      'If someone threatens you, do not pay and do not send more. Stop replying, keep the evidence and tell an adult you trust.',
+      'Secrets, gifts and pressure to meet are warning signs, however nice someone seems.',
+      'Share your location only with people you know and trust in real life.',
+      'Feeds are built to keep you scrolling. You choose who you follow and when you stop.',
+    ],
+    live: true,
+  },
   racism: {
     name: 'Race and equality',
     group: 'everyday',
@@ -272,40 +290,87 @@ export const sets = {
     ],
     live: true,
   },
+  'work-tests': {
+    name: 'Assessment tests',
+    group: 'work',
+    blurb: 'Work style questionnaires, judgement tests, in-trays and video interviews',
+    intro:
+      'Many employers now ask for online tests before an interview. This course explains the common kinds, then practises the ones built on judgement: work style questionnaires, situational judgement tests for warehouse and public service roles, in-tray exercises and recorded video interviews. It shows what each one is looking for, how to ask for adjustments, and why honest answers work best.',
+    note: 'Practice only. Good Call is not linked to or endorsed by any employer or test publisher, and every question here is our own. Employers score their tests in their own way, so use the reasons as a guide, not a mark scheme.',
+    rules: [
+      'Read the instructions and any practice questions first. They tell you how the test works and how it is scored.',
+      'You can ask for reasonable adjustments, such as extra time, before you start. Disabled candidates have a right to them.',
+      'Answer questionnaires honestly, thinking of real examples. Trying to guess the ideal answer usually shows.',
+      'In judgement tests, safety, honesty and the customer or public come first, then the deadline.',
+      'Never use leaked or bought questions. They break the test rules and can cost you the job.',
+      'Do the test somewhere quiet, rested and in one sitting.',
+    ],
+    live: true,
+  },
   'care-support': { name: 'Health and social care', group: 'work', blurb: 'Coming later', live: false },
   'team-leader': { name: 'Leadership and management', group: 'work', blurb: 'Coming later', live: false },
 } as const;
 
 export type SetId = keyof typeof sets;
 
+// Which part of RSHE a module belongs to, for the courses that match the statutory
+// Relationships and Sex Education (RSE) guidance (July 2025, paragraphs 16 to 21).
+// Parents can ask for their child to be withdrawn from sex education, but not from
+// relationships education, so each module in those courses says which it is.
+// Each school decides what counts as sex education in its own policy: these labels
+// are Good Call's suggestion, shown on the course page and the parents' pages.
+export const strands = {
+  relationships: { name: 'Relationships education', short: 'Relationships' },
+  sex: { name: 'Sex education', short: 'Sex education' },
+} as const;
+
+export type Strand = keyof typeof strands;
+
+export interface Category {
+  name: string;
+  blurb: string;
+  /** Only in courses that follow the RSE guidance: see `strands`. */
+  strand?: Strand;
+}
+
 // Categories split a long set into sections on its page, in the order written here.
 // A set with no entry is shown as one list. Every scenario in a set that has
 // categories must name one of them (checked in src/content.config.ts).
-export const categories: Partial<Record<SetId, Record<string, { name: string; blurb: string }>>> = {
+export const categories: Partial<Record<SetId, Record<string, Category>>> = {
   consent: {
-    touch: { name: 'Bodily autonomy', blurb: 'Everyone decides who touches them, and how' },
-    privacy: { name: 'Privacy and digital consent', blurb: 'Images, messages and information belong to the person they are about' },
-    texting: { name: 'Dating and digital communication', blurb: 'Interest, rejection and boundaries in modern dating' },
-    pressure: { name: 'Coercion and power', blurb: 'When saying no is made difficult' },
-    nights: { name: 'Alcohol, nightlife and bystander action', blurb: 'Capacity, intoxication and looking out for others' },
-    intimacy: { name: 'Sexual consent', blurb: 'Agreement that is freely given, specific and ongoing' },
-    yourself: { name: 'Pornography and personal wellbeing', blurb: 'Habits, expectations, ethics and consent on screen' },
-    relationships: { name: 'Pornography in relationships', blurb: 'Communication, trust and shared decisions' },
+    touch: { name: 'Bodily autonomy', blurb: 'Everyone decides who touches them, and how', strand: 'relationships' },
+    privacy: { name: 'Privacy and digital consent', blurb: 'Images, messages and information belong to the person they are about', strand: 'relationships' },
+    texting: { name: 'Dating and digital communication', blurb: 'Interest, rejection and boundaries in modern dating', strand: 'relationships' },
+    pressure: { name: 'Coercion and power', blurb: 'When saying no is made difficult', strand: 'relationships' },
+    nights: { name: 'Alcohol, nightlife and bystander action', blurb: 'Capacity, intoxication and looking out for others', strand: 'relationships' },
+    intimacy: { name: 'Sexual consent', blurb: 'Agreement that is freely given, specific and ongoing', strand: 'sex' },
+    yourself: { name: 'Pornography and personal wellbeing', blurb: 'Habits, expectations, ethics and consent on screen', strand: 'sex' },
+    relationships: { name: 'Pornography in relationships', blurb: 'Communication, trust and shared decisions', strand: 'sex' },
+    family: { name: 'Family pressure', blurb: 'Forced marriage, FGM and honour-based abuse, and where to get help', strand: 'relationships' },
   },
   'respect-first': {
-    signals: { name: "Ask, don't assume", blurb: 'Reading signals honestly, and checking with a simple question' },
-    consent: { name: 'Consent in practice', blurb: 'Choice, freedom and capacity, as the law defines them' },
-    people: { name: 'Seeing people, not bodies', blurb: 'Staring, comments and harassment, and what to do instead' },
-    porn: { name: 'Porn and real life (16+)', blurb: 'What porn shows, and how real sex and consent work' },
-    habit: { name: 'Changing the habit (16+)', blurb: 'Practical steps to cut back, and when to get help' },
+    signals: { name: "Ask, don't assume", blurb: 'Reading signals honestly, and checking with a simple question', strand: 'relationships' },
+    consent: { name: 'Consent in practice', blurb: 'Choice, freedom and capacity, as the law defines them', strand: 'relationships' },
+    people: { name: 'Seeing people, not bodies', blurb: 'Staring, comments and harassment, and what to do instead', strand: 'relationships' },
+    porn: { name: 'Porn and real life (16+)', blurb: 'What porn shows, and how real sex and consent work', strand: 'sex' },
+    habit: { name: 'Changing the habit (16+)', blurb: 'Practical steps to cut back, and when to get help', strand: 'sex' },
   },
   online: {
-    apps: { name: 'Dating apps and meeting up', blurb: 'Profiles, catfishing, first dates and getting home safely' },
-    snap: { name: 'Snapchat, streaks and location', blurb: 'Snap Map, streak pressure, strangers and screenshots' },
-    nudes: { name: 'Nudes, sexting and sextortion', blurb: 'Pressure, the law under 18, threats and getting images removed' },
-    'adult-sites': { name: 'Adult sites and age checks', blurb: 'Age checks, scams, and content that should never exist' },
-    'hooking-up': { name: 'Hooking up and sexual health', blurb: 'Consent, condoms, STI tests and the morning after' },
-    feeds: { name: 'Feeds, influencers and pressure', blurb: 'Comparison, misogyny for clicks, pile-ons and switching off' },
+    apps: { name: 'Dating apps and meeting up', blurb: 'Profiles, catfishing, first dates and getting home safely', strand: 'relationships' },
+    snap: { name: 'Snapchat, streaks and location', blurb: 'Snap Map, streak pressure, strangers and screenshots', strand: 'relationships' },
+    nudes: { name: 'Nudes, sexting and sextortion', blurb: 'Pressure, the law under 18, threats and getting images removed', strand: 'relationships' },
+    'adult-sites': { name: 'Adult sites and age checks', blurb: 'Age checks, scams, and content that should never exist', strand: 'sex' },
+    'hooking-up': { name: 'Hooking up and sexual health', blurb: 'Consent, condoms, STI tests and the morning after', strand: 'sex' },
+    feeds: { name: 'Feeds, influencers and pressure', blurb: 'Comparison, misogyny for clicks, pile-ons and switching off', strand: 'relationships' },
+  },
+  'online-teen': {
+    chat: { name: 'The group chat', blurb: 'Pile-ons, private messages and what belongs in a big group', strand: 'relationships' },
+    nudes: { name: 'Nudes and the law', blurb: 'Being asked, being sent one, and getting an image taken down', strand: 'relationships' },
+    scams: { name: 'Scams and sextortion', blurb: 'Fake messages, stolen accounts and threats', strand: 'relationships' },
+    ai: { name: 'Fakes and AI', blurb: 'Deepfakes, "nudify" apps and AI companions', strand: 'relationships' },
+    strangers: { name: 'Strangers and location', blurb: 'Who can see where you are, and when a new friend is not what they seem', strand: 'relationships' },
+    feeds: { name: 'Feeds and pressure', blurb: 'Misogyny for clicks, comparison and switching off', strand: 'relationships' },
+    exploitation: { name: 'Exploitation', blurb: 'Easy money, favours and debts that are traps', strand: 'relationships' },
   },
   'parent-newborn': {
     safety: { name: 'Health and safety', blurb: 'Safer sleep, illness and everyday risks in the first weeks' },
@@ -357,6 +422,14 @@ export const categories: Partial<Record<SetId, Record<string, { name: string; bl
     opening: { name: 'Opening questions', blurb: 'Motivation, self-awareness and first impressions' },
     examples: { name: 'Competency questions', blurb: 'Evidence from real experience' },
     tricky: { name: 'Challenging moments', blurb: 'Pressure, gaps and adjustments' },
+  },
+  'work-tests': {
+    tests: { name: 'Know the tests', blurb: 'The common kinds, adjustments and playing fair' },
+    style: { name: 'Work style questionnaires', blurb: 'Answering honestly and consistently' },
+    warehouse: { name: 'Judgement tests: warehouse and logistics', blurb: 'Safety, targets and shortcuts' },
+    public: { name: 'Judgement tests: public service', blurb: 'Privacy, accuracy and fairness' },
+    'in-tray': { name: 'In-tray exercises', blurb: 'Sorting an inbox under time pressure' },
+    video: { name: 'Video interviews', blurb: 'Recorded answers, notes and when the tech fails' },
   },
   administrator: {
     trust: { name: 'Confidentiality and integrity', blurb: 'Information, security and honesty' },

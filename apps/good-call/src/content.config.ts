@@ -20,6 +20,7 @@ const scenario = z.object({
     'consent',
     'respect-first',
     'online',
+    'online-teen',
     'racism',
     'parent-newborn',
     'parent-baby',
@@ -32,6 +33,7 @@ const scenario = z.object({
     'interview',
     'administrator',
     'customer-service',
+    'work-tests',
   ]),
   // The section of the set's page it sits under. Only for sets that have categories in src/lib/site.ts.
   category: z.string().optional(),

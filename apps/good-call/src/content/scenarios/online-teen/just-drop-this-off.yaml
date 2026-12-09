@@ -1,0 +1,20 @@
+set: online-teen
+category: exploitation
+order: 2
+title: "\"Just drop this off\""
+topic: "County lines"
+draft: true
+scene: park:1
+situation: "An older lad from the park has been buying you food and new trainers for weeks. Now he asks you to take a package across town on the bus: \"No questions, £100.\""
+question: "What is the best call?"
+options:
+  - text: "Do it just once, since he's been so generous to you."
+    call: risky
+    why: "The gifts were never free. Once you've done one job it can be used against you, and \"debts\" and threats can follow."
+  - text: "Say no, and tell a trusted adult or Childline what's happened."
+    call: best
+    why: "Gifts first, then a favour, is a common way young people are pulled into carrying drugs or money for criminals, known as county lines. Young people exploited like this are victims, and help is available."
+  - text: "Give back the trainers and stay away from the park."
+    call: okay
+    why: "Getting away from him is a good instinct. But he knows where you hang out, and he may not let it go. An adult can help keep you safe."
+principle: "Gifts followed by a favour can be a trap. If someone older asks you to carry a package, say no and tell an adult you trust."

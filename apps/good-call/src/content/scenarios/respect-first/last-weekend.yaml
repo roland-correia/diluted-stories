@@ -6,7 +6,7 @@ topic: Yes once is not yes always
 draft: false
 
 situation: |
-  Last weekend you and Chloe kissed at a party. Tonight you see her again and lean in to kiss her hello. She turns her head away.
+  Last weekend you and Jamie kissed at a party. Tonight you see him again and lean in to kiss him hello. He turns his head away.
 
 question: What is the best call?
 
@@ -14,16 +14,16 @@ options:
   - text: Step back, say "Sorry, my mistake," and carry on chatting as normal, with no fuss.
     call: best
     why: >-
-      She has answered, with a turn of her head. A quick, relaxed apology shows the boundary is safe with
+      He has answered, with a turn of his head. A quick, relaxed apology shows the boundary is safe with
       you, and keeps the evening easy for both of you.
 
   - text: Laugh and say "Come on, we kissed last week!"
     call: risky
     why: >-
-      Yes last week is not yes tonight. Reminding her of it pressures her to explain herself, in front of
+      Yes last week is not yes tonight. Reminding him of it pressures him to explain himself, in front of
       whoever is around.
 
-  - text: Avoid her for the rest of the night so things aren't awkward for either of you.
+  - text: Avoid him for the rest of the night so things aren't awkward for either of you.
     call: okay
     why: >-
       It takes the pressure off, but it can feel like a punishment for saying no. Staying friendly is
