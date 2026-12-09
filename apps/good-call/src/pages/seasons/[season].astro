@@ -1,0 +1,151 @@
+---
+// One season: a map of its episodes (the course's modules, one a week), then the
+// finale once every episode is done: a recap, a short key-word check and a
+// certificate. src/scripts/seasons.ts fills in the dates and progress, which stay
+// on this device. Without JavaScript the map is a list of links into the course.
+import Base from '../../layouts/Base.astro';
+import BookCover from '../../components/BookCover.astro';
+import { href } from '../../lib/paths';
+import { seasons, seededShuffle, DAYS_BETWEEN_EPISODES } from '../../lib/seasons';
+import { getLiveSets, sectionsOf } from '../../lib/scenarios';
+import { sets } from '../../lib/site';
+import { takeawaysFor } from '../../lib/takeaways';
+import { slugOf } from '../../lib/scenarios';
+
+export async function getStaticPaths() {
+  const live = await getLiveSets();
+  return seasons
+    .map((season) => ({ season, scenarios: live.find((set) => set.id === season.set)?.scenarios }))
+    .filter((found) => found.scenarios)
+    .map(({ season, scenarios }) => ({ params: { season: season.id }, props: { season, scenarios: scenarios! } }));
+}
+
+const { season, scenarios } = Astro.props;
+const sections = sectionsOf(season.set, scenarios);
+const reader = href(`/practice/${season.set}/`);
+// Only episodes with questions live: a module still in review is left out.
+const episodes = season.episodes
+  .map((id) => sections.find((section) => section.id === id))
+  .filter((section) => section !== undefined)
+  .map((section) => {
+    const { words, learned } = takeawaysFor(season.set, section.id, section.scenarios.map(slugOf));
+    return { id: section.id, name: section.name, blurb: section.blurb, ids: section.scenarios.map((s) => s.id), words, learned };
+  });
+
+// The finale's recap: the first lesson from each episode.
+const recap = episodes.map((episode) => ({ name: episode.name, text: episode.learned[0].text }));
+
+// The key-word check: one word from each of five episodes, each with its meaning and
+// two meanings from other words in the season, in a fixed shuffle.
+const allWords = episodes.flatMap((episode) => episode.words);
+const check = seededShuffle(episodes, `${season.id}:check`)
+  .slice(0, 5)
+  .map((episode, i) => {
+    const word = episode.words[i % episode.words.length];
+    const others = seededShuffle(
+      allWords.filter((w) => w.term !== word.term && w.meaning !== word.meaning),
+      `${season.id}:${word.term}`,
+    ).slice(0, 2);
+    const choices = seededShuffle([{ text: word.meaning, right: true }, ...others.map((w) => ({ text: w.meaning, right: false }))], `${season.id}:${word.term}:order`);
+    return { term: word.term, choices };
+  });
+---
+
+<Base title={`${season.name}: a season`} description={season.blurb} path={`/seasons/${season.id}/`}>
+  <div class="season" data-season={season.id} data-days={DAYS_BETWEEN_EPISODES}>
+    <a class="fine" href={href('/seasons/')}>All seasons</a>
+    <div class="season-head">
+      <BookCover id={season.set} decorative />
+      <div>
+        <p class="kicker">A season of {sets[season.set].name}</p>
+        <h1>{season.name}</h1>
+        <p class="lead">{season.blurb}</p>
+      </div>
+    </div>
+
+    <p class="notice" data-season-status>One module a week. Each one opens in the course, and takes about ten minutes.</p>
+    <button type="button" class="btn block" data-season-start hidden>Start this week</button>
+
+    <ul class="season-map" aria-label="Episodes">
+      {
+        episodes.map((episode) => (
+          <li class="season-stop" data-episode={episode.id} data-ids={episode.ids.join(',')}>
+            <span class="season-dot" aria-hidden="true" />
+            <div>
+              <a href={`${reader}#step=intro-${episode.id}`} data-episode-link>
+                <b>{episode.name}</b>
+              </a>
+              <small>{episode.blurb}</small>
+              <small class="season-when" data-episode-when />
+              <button type="button" class="textbtn" data-open-early hidden>
+                Open it early
+              </button>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <section class="season-finale" data-finale hidden aria-labelledby="finale-title">
+      <h2 id="finale-title" tabindex="-1">Finale</h2>
+      <p>You've finished every episode. Here's what the season was about.</p>
+      <ul class="recap-list">
+        {
+          recap.map((lesson) => (
+            <li class="recap-item">
+              <div>
+                <span class="recap-from">
+                  From <b>{lesson.name}</b>
+                </span>
+                <p>{lesson.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h3>Key-word check</h3>
+      <p class="fine">Five words from the season. Only you see how it went.</p>
+      <form class="word-check" data-word-check>
+        {
+          check.map((question, q) => (
+            <fieldset>
+              <legend>
+                What does <b>{question.term}</b> mean?
+              </legend>
+              {question.choices.map((choice) => (
+                <label class="opt-line">
+                  <input type="radio" name={`word-${q}`} value={choice.right ? 'right' : 'other'} required />
+                  <span>{choice.text}</span>
+                </label>
+              ))}
+              <p class="fine" data-word-answer hidden>
+                {question.term}: {question.choices.find((c) => c.right)!.text}
+              </p>
+            </fieldset>
+          ))
+        }
+        <button class="btn block">Check my answers</button>
+        <p class="hint" data-word-result role="status" hidden></p>
+      </form>
+
+      <div class="certificate" data-certificate>
+        <p class="kicker">Good Call</p>
+        <p class="certificate-title">Season complete</p>
+        <p class="certificate-name" data-certificate-name>Well done</p>
+        <p>
+          finished <b>{season.name}</b>, a season of {sets[season.set].name}.
+        </p>
+        <p class="fine" data-certificate-date></p>
+        <p class="fine">For you to keep. It is saved on this device only, and is not a qualification.</p>
+      </div>
+      <button type="button" class="btn ghost block" data-print>Print or save it</button>
+    </section>
+
+    <button type="button" class="textbtn" data-season-leave hidden>Stop following this season</button>
+  </div>
+
+  <script>
+    import '../../scripts/seasons.ts';
+  </script>
+</Base>

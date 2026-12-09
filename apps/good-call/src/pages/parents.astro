@@ -84,7 +84,7 @@ const courses = (await getLiveSets())
             <h3 id={`course-${course.id}`}>
               <a href={href(`/courses/${course.id}/`)}>{course.set.name}</a>
             </h3>
-            <p class="fine">{course.set.note}</p>
+            {'note' in course.set && <p class="fine">{course.set.note}</p>}
             <ul class="parent-modules">
               {course.modules.map((module) => (
                 <li>

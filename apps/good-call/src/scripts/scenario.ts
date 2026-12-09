@@ -18,7 +18,7 @@
 // Progressive enhancement: without JavaScript every reason is on the page, so the
 // scenario still reads as a worked example.
 
-import { readProgress, recordAnswer, CALL_EVENT, type Call } from './progress';
+import { readProgress, recordAnswer, CALL_EVENT, THINK_EVENT, type Call } from './progress';
 import { POINTS } from '../lib/game';
 
 const labels: Record<Call, string> = { best: 'Good call', okay: 'Could be better', risky: 'Not the best call' };
@@ -47,15 +47,24 @@ function setUp(root: HTMLElement) {
   let readyAt = Infinity;
   let nudged = false;
   let thinking: ReturnType<typeof setTimeout> | undefined;
+  // The reader's own big button reads `data-thinking` too (src/scripts/deck.ts).
+  function setThinking(on: boolean) {
+    if (on) {
+      root.dataset.thinking = 'true';
+      check.setAttribute('aria-disabled', 'true');
+      check.textContent = 'Take a moment';
+    } else {
+      delete root.dataset.thinking;
+      check.removeAttribute('aria-disabled');
+      check.textContent = checkLabel;
+    }
+    root.dispatchEvent(new CustomEvent(THINK_EVENT, { bubbles: true }));
+  }
   function startThinking() {
     if (readyAt !== Infinity || root.classList.contains('locked')) return;
     readyAt = Date.now() + THINK_MS;
-    check.setAttribute('aria-disabled', 'true');
-    check.textContent = 'Think it through first';
-    thinking = setTimeout(() => {
-      check.removeAttribute('aria-disabled');
-      check.textContent = checkLabel;
-    }, THINK_MS);
+    setThinking(true);
+    thinking = setTimeout(() => setThinking(false), THINK_MS);
   }
   const seen = new IntersectionObserver((entries) => {
     if (entries.some((entry) => entry.isIntersecting)) {
@@ -113,6 +122,8 @@ function setUp(root: HTMLElement) {
 
     check.hidden = hint.hidden = slow.hidden = true;
     clearTimeout(thinking);
+    if (root.dataset.thinking) setThinking(false);
+    delete root.dataset.nudged;
     seen.disconnect();
     after.hidden = false;
     showAll.hidden = options.every((option) => !whyOf(option).hidden);
@@ -139,6 +150,9 @@ function setUp(root: HTMLElement) {
     if (!nudged && now - readyAt < TOO_FAST_MS) {
       nudged = true;
       slow.hidden = false;
+      root.dataset.nudged = 'true';
+      root.dispatchEvent(new CustomEvent(THINK_EVENT, { bubbles: true }));
+      slow.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       return;
     }
 

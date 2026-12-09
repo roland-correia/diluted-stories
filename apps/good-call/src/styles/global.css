@@ -723,6 +723,8 @@ html[data-size='lg'] .go-btn svg { display: none; }
 /* "Make the call" is the moment of decision: it takes the gold of points. */
 .go-btn.calling { background: #e2c068; color: #1c1503; box-shadow: 0 4px 0 #a8862f; }
 .go-btn.calling svg { display: none; }
+/* The question's short pause to think (src/scripts/scenario.ts). */
+.go-btn[aria-disabled='true'] { opacity: 0.65; cursor: default; transform: none; }
 .go-btn.nudge svg { animation: nudge 2.2s ease-in-out infinite; }
 @media (max-width: 359px) {
   .round-btn { width: 3rem; height: 3rem; }
@@ -1123,6 +1125,7 @@ mark.hl {
 @keyframes hl-sweep { from { background-size: 0% 0.42em; } }
 .skip { align-self: center; color: var(--muted); }
 .js-deck .quiz [data-check] { display: none; }
+.js-deck .quiz [data-slow] { scroll-margin-bottom: 7rem; }
 
 .stepper { display: flex; flex-direction: column; gap: 0.6rem; }
 
@@ -1519,3 +1522,47 @@ dialog.confirm::backdrop { background: rgb(5 6 2 / 0.6); }
 dialog.confirm form { display: flex; flex-direction: column; gap: 1rem; padding: 1.4rem 1.25rem; }
 dialog.confirm p { color: var(--muted); }
 .btn.danger { background: var(--risky-ink); border-color: var(--risky-ink); color: var(--risky-bg); }
+
+/* ==========================================================================
+   Seasons: a course one module a week (src/pages/seasons/)
+   ========================================================================== */
+.season-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1rem; }
+.season-card { display: flex; gap: 0.9rem; align-items: flex-start; padding: 0.9rem; border-radius: 18px; border: 2px solid var(--line); color: inherit; text-decoration: none; }
+.season-card:hover { border-color: var(--accent); }
+.season-card .cover, .season-head .cover { flex: none; width: 4.5rem; }
+.season-card > span { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.season-card small { color: var(--muted); font-size: var(--t-xs); font-weight: 700; }
+.season { display: flex; flex-direction: column; gap: 1rem; }
+.season-head { display: flex; gap: 1rem; align-items: flex-start; }
+.season-head h1 { margin: 0.1rem 0 0.35rem; }
+.season-map { list-style: none; padding: 0; display: flex; flex-direction: column; }
+.season-stop { position: relative; display: flex; gap: 0.85rem; padding: 0 0 1.25rem; }
+/* The path between stops. */
+.season-stop:not(:last-child)::before { content: ''; position: absolute; left: 0.69rem; top: 1.6rem; bottom: 0.1rem; width: 3px; border-radius: 3px; background: var(--line); }
+.season-stop.done:not(:last-child)::before { background: var(--best-line); }
+.season-dot { flex: none; width: 1.45rem; height: 1.45rem; margin-top: 0.1rem; border-radius: 50%; border: 3px solid var(--accent); background: var(--ground); }
+.season-stop.done .season-dot { background: var(--best-line); border-color: var(--best-line); }
+.season-stop.locked .season-dot { border-color: var(--line); }
+.season-stop > div { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.season-stop a { color: inherit; text-underline-offset: 4px; }
+.season-stop.locked a b { color: var(--muted); }
+.season-stop small { color: var(--muted); font-size: var(--t-xs); line-height: 1.4; }
+.season-when { font-weight: 700; }
+.season-stop.done .season-when { color: var(--best-ink); }
+.season-stop .textbtn { align-self: flex-start; }
+.season-finale { display: flex; flex-direction: column; gap: 0.85rem; }
+.season-finale h3 { font-size: var(--t-lg); margin-top: 0.75rem; }
+.word-check { display: flex; flex-direction: column; gap: 1rem; }
+.word-check fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+.word-check legend { font-weight: 600; margin-bottom: 0.35rem; }
+.opt-line { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.6rem 0.75rem; border-radius: 12px; border: 2px solid var(--line); cursor: pointer; line-height: 1.4; }
+.opt-line:has(input:checked) { border-color: var(--accent); }
+.opt-line input { margin-top: 0.2rem; flex: none; }
+.certificate { margin-top: 0.75rem; padding: 1.5rem 1.25rem; border-radius: 20px; border: 3px double var(--accent); text-align: center; display: flex; flex-direction: column; gap: 0.45rem; }
+.certificate-title { font-size: var(--t-xl); font-weight: 800; letter-spacing: -0.015em; }
+.certificate-name { font-size: var(--t-lg); font-weight: 700; overflow-wrap: anywhere; }
+@media print {
+  body:has(.season-finale:not([hidden])) * { visibility: hidden; }
+  .certificate, .certificate * { visibility: visible; }
+  .certificate { position: absolute; inset: 2rem 2rem auto; }
+}

@@ -25,7 +25,7 @@
 //
 // Without JavaScript every step is shown in order and this file does nothing.
 
-import { readProgress, clearSet, callLabels, PROGRESS_EVENT, CALL_EVENT, type Call } from './progress';
+import { readProgress, clearSet, callLabels, PROGRESS_EVENT, CALL_EVENT, THINK_EVENT, type Call } from './progress';
 import { readStats, updateProfile } from './store';
 import { POINTS, DAILY_GOAL, dayKey } from '../lib/game';
 import { drawScenes } from './scene';
@@ -224,11 +224,16 @@ function setUpDeck(deck: HTMLElement) {
 
     const following = slides[index + 1];
     const answered = kind === 'question' && Boolean(progress[idOf(current)!]);
+    // The question's short pause to think, before the call can be made (src/scripts/scenario.ts).
+    const thinking = kind === 'question' && !answered && current.querySelector<HTMLElement>('[data-scenario]')?.dataset.thinking === 'true';
+    const nudged = kind === 'question' && !answered && current.querySelector<HTMLElement>('[data-scenario]')?.dataset.nudged === 'true';
+    if (thinking) next.setAttribute('aria-disabled', 'true');
+    else next.removeAttribute('aria-disabled');
     let label: string;
     if (kind === 'intro') label = "Let's go";
     else if (kind === 'learn' || kind === 'words') label = following && kindOf(following) === 'question' ? 'Try it' : 'Next';
     else if (kind === 'recap') label = 'Next';
-    else if (kind === 'question') label = answered ? 'Continue' : 'Make the call';
+    else if (kind === 'question') label = answered ? 'Continue' : thinking ? 'Take a moment' : nudged ? 'Sure? Tap again' : 'Make the call';
     else label = following === summary ? 'My results' : 'Next module';
     nextLabel.textContent = label;
     next.classList.toggle('calling', kind === 'question' && !answered);
@@ -539,6 +544,7 @@ function setUpDeck(deck: HTMLElement) {
 
   // A call changes the big button and the progress bar.
   document.addEventListener(PROGRESS_EVENT, update);
+  document.addEventListener(THINK_EVENT, update);
 
   show(startingIndex(), 0, false);
 }

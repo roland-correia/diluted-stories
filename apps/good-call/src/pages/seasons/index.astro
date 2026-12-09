@@ -1,0 +1,37 @@
+---
+// Every season: a course taken one module a week. Linked from Home.
+import Base from '../../layouts/Base.astro';
+import BookCover from '../../components/BookCover.astro';
+import { href } from '../../lib/paths';
+import { seasons } from '../../lib/seasons';
+import { getLiveSets } from '../../lib/scenarios';
+import { sets } from '../../lib/site';
+
+const live = new Set((await getLiveSets()).map((set) => set.id));
+const available = seasons.filter((season) => live.has(season.set));
+---
+
+<Base title="Seasons" description="Take a course one module a week, over six weeks, with a finale at the end." path="/seasons/">
+  <h1>Seasons</h1>
+  <p class="lead">
+    One module a week, for six weeks, like a series. Each week takes about ten minutes. At the end there is a finale:
+    a recap, a quick check of the key words and a certificate to keep.
+  </p>
+
+  <ul class="season-list">
+    {
+      available.map((season) => (
+        <li>
+          <a class="season-card" href={href(`/seasons/${season.id}/`)}>
+            <BookCover id={season.set} decorative />
+            <span>
+              <b>{season.name}</b>
+              <small>{sets[season.set].name}</small>
+              <span>{season.blurb}</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
