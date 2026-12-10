@@ -35,7 +35,9 @@ const devLogin = !production && process.env.DEV_LOGIN === 'true';
 const app = createApp({ store, content: loadContent(contentFile), tokens: new Tokens(process.env.TOKEN_SECRET), provider, devLogin });
 
 const port = Number(process.env.PORT ?? 8787);
-createServer(listener(app)).listen(port, '127.0.0.1', () => {
+// Local web testing only, for example CORS_ORIGINS=http://localhost:8081 for Expo's web version.
+const allowedOrigins = (process.env.CORS_ORIGINS ?? '').split(',').map((o) => o.trim()).filter(Boolean);
+createServer(listener(app, { allowedOrigins })).listen(port, '127.0.0.1', () => {
   console.log(`Good Call API on http://127.0.0.1:${port} (coach: ${provider.name})`);
   if (devLogin) {
     const s = seed(store);

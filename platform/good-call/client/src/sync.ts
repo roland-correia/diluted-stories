@@ -23,6 +23,7 @@ type Fetch = (url: string, init: { method: string; headers: Record<string, strin
 
 const QUEUE_KEY = 'gc-pending-attempts';
 const TOKEN_KEY = 'gc-token';
+const REFRESH_KEY = 'gc-refresh';
 
 export interface FlushResult {
   sent: number;
@@ -37,41 +38,119 @@ export class SyncClient {
   storage: KeyValue;
   fetch: Fetch;
   newId: () => string;
+  /** Called when the device's sign-in can't be renewed, so the app can show the sign-in screen. */
+  onSignedOut: () => void;
+  refreshing: Promise<boolean> | null = null;
   flushing: Promise<FlushResult> | null = null;
   followUp: Promise<FlushResult> | null = null;
   /** Every change to the queue waits its turn, so two changes never overwrite each other. */
   private queueLock: Promise<unknown> = Promise.resolve();
 
-  constructor(options: { base: string; storage: KeyValue; fetch: Fetch; newId: () => string }) {
+  constructor(options: { base: string; storage: KeyValue; fetch: Fetch; newId: () => string; onSignedOut?: () => void }) {
     this.base = options.base.replace(/\/$/, '');
     this.storage = options.storage;
     this.fetch = options.fetch;
     this.newId = options.newId;
+    this.onSignedOut = options.onSignedOut ?? (() => {});
   }
 
   async token() {
     return this.storage.getItem(TOKEN_KEY);
   }
 
-  async setToken(token: string | null) {
-    if (token) await this.storage.setItem(TOKEN_KEY, token);
-    else await this.storage.removeItem(TOKEN_KEY);
+  /** Saves a sign-in. A trial has no refresh token. */
+  async setSession(token: string, refreshToken?: string) {
+    await this.storage.setItem(TOKEN_KEY, token);
+    if (refreshToken) await this.storage.setItem(REFRESH_KEY, refreshToken);
+    else await this.storage.removeItem(REFRESH_KEY);
   }
 
-  async request(method: string, path: string, body?: unknown) {
+  private async clearSession() {
+    await this.storage.removeItem(TOKEN_KEY);
+    await this.storage.removeItem(REFRESH_KEY);
+  }
+
+  private async send(method: string, path: string, body?: unknown) {
     const token = await this.token();
     const headers: Record<string, string> = { 'content-type': 'application/json' };
     if (token) headers.authorization = `Bearer ${token}`;
     const res = await this.fetch(`${this.base}${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
-    const data = res.status === 204 ? null : await res.json();
+    let data: any = null;
+    if (res.status !== 204) {
+      try {
+        data = await res.json();
+      } catch {
+        data = null;
+      }
+    }
     return { status: res.status, data };
+  }
+
+  /**
+   * Calls the API. If the access token has expired, renews it once with the refresh
+   * token and tries again. If it can't be renewed, the device is signed out.
+   */
+  async request(method: string, path: string, body?: unknown): Promise<{ status: number; data: any }> {
+    const first = await this.send(method, path, body);
+    if (first.status !== 401 || path.startsWith('/v1/auth/')) return first;
+    if (!(await this.renew())) return first;
+    return this.send(method, path, body);
+  }
+
+  /** One renewal at a time, however many requests found the token expired. */
+  private renew(): Promise<boolean> {
+    if (!this.refreshing) {
+      this.refreshing = (async () => {
+        const refreshToken = await this.storage.getItem(REFRESH_KEY);
+        if (!refreshToken) {
+          // A trial that has expired: say so once. Already signed out: nothing to say.
+          if (await this.token()) {
+            await this.clearSession();
+            this.onSignedOut();
+          }
+          return false;
+        }
+        const { status, data } = await this.send('POST', '/v1/auth/refresh', { refreshToken });
+        if (status === 200 && data?.token && data?.refreshToken) {
+          await this.setSession(data.token, data.refreshToken);
+          return true;
+        }
+        if (status === 401 || status === 400) {
+          await this.clearSession();
+          this.onSignedOut();
+        }
+        return false; // Anything else (the server is busy): stay signed in and try later.
+      })().finally(() => (this.refreshing = null));
+    }
+    return this.refreshing;
+  }
+
+  async startTrial() {
+    const { status, data } = await this.request('POST', '/v1/trial/sessions');
+    if (status !== 201) throw new Error(data?.error ?? `status ${status}`);
+    await this.changeQueue(() => ({ list: [], result: undefined }));
+    await this.setSession(data.token);
   }
 
   async joinClass(code: string, displayName: string, ageBand: string) {
     const { status, data } = await this.request('POST', '/v1/auth/class-code', { code, displayName, ageBand });
     if (status !== 201) throw new Error(data?.error ?? `status ${status}`);
-    await this.setToken(data.token);
+    // A new account: anything left from an earlier one is never sent under this one.
+    await this.changeQueue(() => ({ list: [], result: undefined }));
+    await this.setSession(data.token, data.refreshToken);
     return data.userId as string;
+  }
+
+  /**
+   * Signs this device out. Answers not yet sent are sent first if possible; any still
+   * waiting are removed, so they are never sent under someone else's account.
+   */
+  async signOut() {
+    await this.flush().catch(() => undefined);
+    const refreshToken = await this.storage.getItem(REFRESH_KEY);
+    if (refreshToken) await this.send('POST', '/v1/auth/sign-out', { refreshToken }).catch(() => undefined);
+    await this.clearSession();
+    await this.changeQueue(() => ({ list: [], result: undefined }));
   }
 
   async pending(): Promise<PendingAttempt[]> {

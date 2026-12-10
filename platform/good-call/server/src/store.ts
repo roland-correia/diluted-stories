@@ -2,7 +2,7 @@
 // follows db/migrations/0001_schema.sql, so a Postgres store can replace it
 // method for method when the database exists.
 
-import { randomUUID, randomInt } from 'node:crypto';
+import { createHash, randomBytes, randomUUID, randomInt } from 'node:crypto';
 import type { AgeBand, Call, OrgAgeBand } from './content.ts';
 
 export type Role = 'student' | 'teacher' | 'admin';
@@ -108,6 +108,10 @@ export interface AuditEntry {
   at: string;
 }
 
+/** How long a device stays signed in without being used. */
+export const REFRESH_DAYS = 60;
+export const hashToken = (token: string) => createHash('sha256').update(token).digest('base64url');
+
 // Class codes avoid letters and digits that are easy to confuse (0/O, 1/I/L).
 const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 export const newClassCode = () => Array.from({ length: 6 }, () => CODE_ALPHABET[randomInt(CODE_ALPHABET.length)]).join('');
@@ -128,6 +132,8 @@ export class MemoryStore {
   coachReports: { messageId: string; reason: string; createdAt: string }[] = [];
   flags = new Map<string, Flag>();
   audit: AuditEntry[] = [];
+  /** Refresh tokens, by the SHA-256 of the token: the token itself is never kept. */
+  refreshTokens = new Map<string, { userId: string; expiresAt: number }>();
 
   constructor(now: () => Date = () => new Date()) {
     this.now = now;
@@ -179,9 +185,32 @@ export class MemoryStore {
   membershipsOf = (userId: string) => this.memberships.filter((m) => m.userId === userId);
   membership = (userId: string, orgId: string) => this.memberships.find((m) => m.userId === userId && m.orgId === orgId);
 
+  // ------------------------------------------------------------ refresh tokens
+
+  /** A new refresh token for a user. Only its hash is kept. */
+  issueRefreshToken(userId: string): string {
+    const token = randomBytes(32).toString('base64url');
+    this.refreshTokens.set(hashToken(token), { userId, expiresAt: this.now().getTime() + REFRESH_DAYS * 86_400_000 });
+    return token;
+  }
+
+  /** Swaps a refresh token for a new one (each works once). Returns the user, or nothing if it is unknown, used or expired. */
+  rotateRefreshToken(token: string): { userId: string; token: string } | undefined {
+    const key = hashToken(token);
+    const found = this.refreshTokens.get(key);
+    this.refreshTokens.delete(key);
+    if (!found || found.expiresAt <= this.now().getTime() || !this.users.has(found.userId)) return undefined;
+    return { userId: found.userId, token: this.issueRefreshToken(found.userId) };
+  }
+
+  revokeRefreshToken(token: string) {
+    this.refreshTokens.delete(hashToken(token));
+  }
+
   /** Removes a person and everything that belongs to them (account deletion). */
   deleteUser(userId: string) {
     this.users.delete(userId);
+    for (const [key, t] of this.refreshTokens) if (t.userId === userId) this.refreshTokens.delete(key);
     this.memberships = this.memberships.filter((m) => m.userId !== userId);
     this.classMembers = this.classMembers.filter((m) => m.userId !== userId);
     for (const [id, attempt] of this.attempts) if (attempt.userId === userId) this.attempts.delete(id);

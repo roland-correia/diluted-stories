@@ -237,9 +237,9 @@ test('dev login is off unless asked for', async () => {
   assert.equal(refused.status, 404);
 });
 
-test('over HTTP: JSON in and out, bad JSON, unknown routes and wrong methods', async () => {
+test('over HTTP: JSON in and out, bad JSON, unknown routes, wrong methods and allowed origins', async () => {
   const { router } = setup();
-  const server = createServer(listener(router));
+  const server = createServer(listener(router, { allowedOrigins: ['http://localhost:8081'] }));
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   try {
@@ -254,7 +254,49 @@ test('over HTTP: JSON in and out, bad JSON, unknown routes and wrong methods', a
     assert.equal((await fetch(`${base}/v1/trial/sessions`)).status, 405);
     const big = await fetch(`${base}/v1/auth/class-code`, { method: 'POST', body: 'x'.repeat(70_000) });
     assert.equal(big.status, 413);
+
+    const preflight = await fetch(`${base}/v1/me`, { method: 'OPTIONS', headers: { origin: 'http://localhost:8081' } });
+    assert.equal(preflight.status, 204);
+    assert.equal(preflight.headers.get('access-control-allow-origin'), 'http://localhost:8081');
+    const other = await fetch(`${base}/v1/me`, { method: 'OPTIONS', headers: { origin: 'https://elsewhere.example' } });
+    assert.equal(other.status, 403);
+    assert.equal(other.headers.get('access-control-allow-origin'), null);
+    const plain = await fetch(`${base}/v1/trial/sessions`, { method: 'POST', headers: { origin: 'https://elsewhere.example' } });
+    assert.equal(plain.headers.get('access-control-allow-origin'), null, 'no CORS header for other sites');
+    const signOut = await fetch(`${base}/v1/auth/sign-out`, { method: 'POST', body: '{}', headers: { origin: 'http://localhost:8081' } });
+    assert.equal(signOut.status, 204);
+    assert.equal(signOut.headers.get('access-control-allow-origin'), 'http://localhost:8081');
   } finally {
     server.close();
   }
+});
+
+test('refresh tokens: each works once, expire, and go when the account is deleted', async () => {
+  const { call, cls, clock, store } = setup();
+  const joined = (await call('POST', '/v1/auth/class-code', { body: { code: cls.code, displayName: 'Sam K', ageBand: '13to15' } })).body as any;
+  assert.ok(joined.refreshToken);
+  assert.ok(![...store.refreshTokens.keys()].includes(joined.refreshToken), 'only a hash is kept');
+
+  const renewed = await call('POST', '/v1/auth/refresh', { body: { refreshToken: joined.refreshToken } });
+  assert.equal(renewed.status, 200);
+  const next = (renewed.body as any).refreshToken;
+  assert.notEqual(next, joined.refreshToken);
+  assert.equal((await call('POST', '/v1/auth/refresh', { body: { refreshToken: joined.refreshToken } })).status, 401, 'used once');
+  assert.equal((await call('POST', '/v1/auth/refresh', { body: {} })).status, 400);
+  assert.equal((await call('GET', '/v1/me', { token: (renewed.body as any).token })).status, 200);
+
+  // Sign-out revokes it.
+  const third = (await call('POST', '/v1/auth/refresh', { body: { refreshToken: next } })).body as any;
+  assert.equal((await call('POST', '/v1/auth/sign-out', { body: { refreshToken: third.refreshToken } })).status, 204);
+  assert.equal((await call('POST', '/v1/auth/refresh', { body: { refreshToken: third.refreshToken } })).status, 401);
+
+  // Expiry.
+  const again = (await call('POST', '/v1/auth/class-code', { body: { code: cls.code, displayName: 'Ali B', ageBand: '13to15' } })).body as any;
+  clock.advance(61 * 24 * 60);
+  assert.equal((await call('POST', '/v1/auth/refresh', { body: { refreshToken: again.refreshToken } })).status, 401);
+
+  // Account deletion.
+  const last = (await call('POST', '/v1/auth/class-code', { body: { code: cls.code, displayName: 'Jo C', ageBand: '13to15' } })).body as any;
+  await call('DELETE', '/v1/me', { token: last.token });
+  assert.equal((await call('POST', '/v1/auth/refresh', { body: { refreshToken: last.refreshToken } })).status, 401);
 });
