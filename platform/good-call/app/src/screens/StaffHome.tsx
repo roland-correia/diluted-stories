@@ -109,7 +109,7 @@ export function StaffHome({
       ))}
 
       <Heading>New class</Heading>
-      <Field label="Class name" value={newName} onChangeText={setNewName} maxLength={60} placeholder="For example, Year 9 PSHE" />
+      <Field label="Class name" value={newName} onChangeText={setNewName} maxLength={60} placeholder="For example, Year 9 PSHE" onSubmit={() => !busy && create()} />
       <Button label={busy ? 'Making it…' : 'Make the class'} kind="secondary" onPress={create} disabled={busy} />
 
       <Heading>The courses</Heading>

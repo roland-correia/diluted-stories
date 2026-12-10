@@ -111,12 +111,14 @@ export function Body({ children, muted }: { children: ReactNode; muted?: boolean
 }
 
 /**
- * Runs a press once the keyboard is away. The press then sees everything typed (iOS can
- * hand over a text field's last letters only when it loses focus) and anything it shows
- * isn't hidden behind the keyboard. Runs at once when there is no keyboard.
+ * Runs a press once no text box is being typed in. The press then sees everything typed
+ * (iOS can hand over a text box's last letters only when it loses focus) and anything it
+ * shows isn't hidden behind the keyboard. Runs at once when no text box has focus.
+ * Asks which box has focus rather than whether the keyboard shows: in testing the
+ * keyboard was reported hidden while it was up.
  */
 function afterKeyboard(run: () => void) {
-  if (!Keyboard.isVisible()) return run();
+  if (!TextInput.State.currentlyFocusedInput()) return run();
   let done = false;
   const go = () => {
     if (done) return;
@@ -182,8 +184,14 @@ export function Card({ children, onPress, label, selected, tone }: { children: R
   );
 }
 
-export function Field({ label, ...props }: TextInputProps & { label: string }) {
+/**
+ * A labelled text box. Give onSubmit to the last box of a form: Return then
+ * does what the form's button does, once the box's last letters are in.
+ */
+export function Field({ label, onSubmit, ...props }: TextInputProps & { label: string; onSubmit?: () => void }) {
   const t = useTheme();
+  const submit = useRef(onSubmit);
+  submit.current = onSubmit;
   return (
     <View style={styles.field}>
       <Text style={[styles.label, { color: t.ink }]}>{label}</Text>
@@ -191,6 +199,17 @@ export function Field({ label, ...props }: TextInputProps & { label: string }) {
         accessibilityLabel={label}
         placeholderTextColor={t.muted}
         style={[styles.input, { color: t.ink, backgroundColor: t.surface, borderColor: t.line }]}
+        {...(onSubmit
+          ? {
+              returnKeyType: 'go' as const,
+              // Return can arrive before the last letters typed have, so take the text from Return itself
+              // and submit on the next turn, once the form has it.
+              onSubmitEditing: (e: { nativeEvent: { text: string } }) => {
+                if (props.onChangeText && e.nativeEvent.text !== props.value) props.onChangeText(e.nativeEvent.text);
+                setTimeout(() => submit.current?.(), 0);
+              },
+            }
+          : null)}
         {...props}
         // When the field loses focus, take its text as it stands, in case any change didn't arrive.
         onEndEditing={(e) => {

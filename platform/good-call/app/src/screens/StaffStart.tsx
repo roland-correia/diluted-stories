@@ -122,6 +122,7 @@ export function StaffStart({ onBack, onReady }: { onBack: () => void; onReady: (
         // leaves the field showing the password in plain text.
         textContentType="password"
         maxLength={200}
+        onSubmit={() => !busy && go()}
       />
       {path !== 'sign-in' ? <Small>At least 10 characters. A few words together is easy to remember and hard to guess.</Small> : null}
       {path === 'sign-in' ? <Small>Forgotten your password? Ask your school's admin for a reset code.</Small> : null}

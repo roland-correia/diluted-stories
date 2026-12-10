@@ -100,7 +100,7 @@ export function Settings({ profile, onBack, onSignedOut }: { profile: Profile; o
           </Body>
           <Heading>Change your password</Heading>
           <Field label="Current password" value={current} onChangeText={setCurrent} secureTextEntry autoCapitalize="none" autoComplete="current-password" textContentType="password" />
-          <Field label="New password" value={password} onChangeText={setPassword} secureTextEntry autoCapitalize="none" autoComplete="new-password" textContentType="password" />
+          <Field label="New password" value={password} onChangeText={setPassword} secureTextEntry autoCapitalize="none" autoComplete="new-password" textContentType="password" onSubmit={() => !busy && current && password && changePassword()} />
           <Small>At least 10 characters.</Small>
           <Button label="Change my password" kind="secondary" onPress={changePassword} disabled={busy || !current || !password} />
           <Heading>Your account</Heading>

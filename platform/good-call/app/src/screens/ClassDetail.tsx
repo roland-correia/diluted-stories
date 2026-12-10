@@ -106,18 +106,15 @@ export function ClassDetail({ classId, onBack }: { classId: string; onBack: () =
   }
 
   const { class: cls, students } = data;
+  const saveName = () => act(() => send('PATCH', `/v1/classes/${classId}`, { name }), 'Renamed.').then((ok) => ok && setRenaming(false));
 
   return (
     <Screen footer={message ? <Status message={message} onDismiss={() => setMessage('')} /> : undefined}>
       <TextButton label="‹ Classes" onPress={onBack} />
       {renaming ? (
         <>
-          <Field label="Class name" value={name} onChangeText={setName} maxLength={60} />
-          <Button
-            label="Save the name"
-            onPress={() => act(() => send('PATCH', `/v1/classes/${classId}`, { name }), 'Renamed.').then((ok) => ok && setRenaming(false))}
-            disabled={busy || !name.trim()}
-          />
+          <Field label="Class name" value={name} onChangeText={setName} maxLength={60} onSubmit={() => !busy && name.trim() && saveName()} />
+          <Button label="Save the name" onPress={saveName} disabled={busy || !name.trim()} />
           <Button label="Cancel" kind="secondary" onPress={() => setRenaming(false)} />
         </>
       ) : (
