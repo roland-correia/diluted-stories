@@ -89,3 +89,48 @@ test('a damaged queue on the device is treated as empty', async () => {
   assert.deepEqual(await client.pending(), []);
   assert.deepEqual(await client.flush(), { sent: 0, dropped: 0, waiting: 0 });
 });
+
+test('an expired access token is renewed once and the request retried', async () => {
+  const { client, clock, store, userId, storage } = await joined();
+  const firstRefresh = await storage.getItem('gc-refresh');
+  clock.advance(20); // past the 15-minute access token
+  await Promise.all([client.answer('respect-first/one', 1), client.answer('respect-first/two', 0)]);
+  await client.flush();
+  assert.equal(store.firstAnswers(userId).size, 2);
+  const secondRefresh = await storage.getItem('gc-refresh');
+  assert.ok(secondRefresh && secondRefresh !== firstRefresh, 'the refresh token was replaced');
+  assert.equal(store.refreshTokens.size, 1, 'one renewal for both requests, and the old token is gone');
+});
+
+test('a sign-in that cannot be renewed signs the device out; answers wait, then go on sign-out', async () => {
+  const ctx = setup();
+  const net = wire(ctx.router);
+  const storage = new MemoryKeyValue();
+  let signedOut = 0;
+  const client = new SyncClient({ base: 'http://api.test', storage, fetch: net.fetch, newId: randomUUID, onSignedOut: () => (signedOut += 1) });
+  await client.joinClass(ctx.cls.code, 'Sam K', '13to15');
+  ctx.store.refreshTokens.clear(); // as if it expired
+  ctx.clock.advance(20);
+  await client.answer('respect-first/one', 1);
+  const result = await client.flush();
+  assert.equal(result.waiting, 1);
+  assert.equal(signedOut, 1);
+  assert.equal(await client.token(), null);
+
+  // Joining again makes a new account; the old account's answer is not sent under it.
+  const newId = await client.joinClass(ctx.cls.code, 'Sam K', '13to15');
+  assert.deepEqual(await client.pending(), []);
+  assert.equal(ctx.store.firstAnswers(newId).size, 0);
+});
+
+test('signing out sends what it can, then forgets the sign-in and the queue', async () => {
+  const { client, net, store, userId } = await joined();
+  await client.answer('respect-first/one', 1);
+  await client.flush();
+  net.state.online = false;
+  await client.answer('respect-first/two', 0);
+  await client.signOut();
+  assert.equal(await client.token(), null);
+  assert.deepEqual(await client.pending(), []);
+  assert.equal(store.firstAnswers(userId).size, 1);
+});

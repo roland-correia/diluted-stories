@@ -88,10 +88,30 @@ async function readBody(req: IncomingMessage): Promise<any> {
   }
 }
 
-/** Turns a Router into a listener for http.createServer. */
-export function listener(router: Router) {
+/**
+ * Turns a Router into a listener for http.createServer. `allowedOrigins` lists web
+ * pages allowed to call the API from a browser (the phone apps don't need this).
+ */
+export function listener(router: Router, options: { allowedOrigins?: string[] } = {}) {
+  const allowed = new Set(options.allowedOrigins ?? []);
   return async (req: IncomingMessage, res: ServerResponse) => {
     const url = new URL(req.url ?? '/', 'http://localhost');
+    const origin = req.headers.origin;
+    const cors: Record<string, string> =
+      origin && allowed.has(origin)
+        ? {
+            'access-control-allow-origin': origin,
+            'access-control-allow-headers': 'authorization, content-type',
+            'access-control-allow-methods': 'GET, POST, PATCH, DELETE',
+            'access-control-max-age': '600',
+            vary: 'Origin',
+          }
+        : {};
+    if (req.method === 'OPTIONS') {
+      res.writeHead(origin && allowed.has(origin) ? 204 : 403, cors);
+      res.end();
+      return;
+    }
     let result: { status: number; body: unknown };
     try {
       const auth = req.headers.authorization;
@@ -109,10 +129,11 @@ export function listener(router: Router) {
           : { status: 500, body: { error: 'server_error' } };
     }
     res.writeHead(result.status, {
+      ...cors,
       'content-type': 'application/json; charset=utf-8',
       'cache-control': 'no-store',
       'x-content-type-options': 'nosniff',
     });
-    res.end(JSON.stringify(result.body));
+    res.end(result.status === 204 ? undefined : JSON.stringify(result.body));
   };
 }

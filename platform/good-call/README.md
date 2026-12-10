@@ -5,8 +5,9 @@ that follows a pupil between devices, dashboards for teachers and schools, and a
 optional study coach behind a safety gateway.
 
 This is a **local scaffold**. Nothing here is deployed, and no account with any
-service has been made. It runs on Node alone, with no packages to install, so it
-can be tried and tested now and connected to real services later.
+service has been made. The server runs on Node alone, with no packages to install,
+so it can be tried and tested now and connected to real services later. The phone
+app in `app/` is built with Expo.
 
 The website in `apps/good-call` is unchanged and stays the free, no-account version.
 
@@ -41,6 +42,41 @@ It prints a class code and the ids of a made-up admin, teacher and pupil. Join a
 pupil with `POST /v1/auth/class-code`, or sign in as the seeded staff with
 `POST /v1/auth/dev-login` (local only; refused when `NODE_ENV=production`).
 
+### The app
+
+With the API running:
+
+```bash
+cd app && npm ci
+```
+
+```bash
+npx expo start
+```
+
+Press `i` for the iPhone simulator, `a` for an Android emulator or `w` for the web
+version. The app looks for the API at `http://localhost:8787`; set
+`EXPO_PUBLIC_API_URL` to change that. An Android emulator reaches your computer at
+`http://10.0.2.2:8787`, and a real phone needs your computer's address on the same
+network. The web version also needs `CORS_ORIGINS=http://localhost:8081` in `.env`.
+
+What the app does:
+- **Starting:** try it with no account (pick an age band; the first episode of each
+  course opens), or join a class with its code, a first name and initial, and an
+  age band.
+- **Courses:** only what the pupil's age, school and class allow. Episodes not yet
+  released say so.
+- **Episodes:** the same scenarios and fixed answer order as the website. There's
+  a 3-second pause to read every answer before the call can be made, then every
+  answer's call and reason, the takeaway, and at the end the key words and lessons.
+- **Answers:** saved on the device first and sent when there's a connection. A
+  trial's answers are never sent.
+- **Settings:** download my data, sign out, and delete my account (asked twice).
+  Leaving a trial forgets it.
+
+Nothing in the app animates, so there is no motion to reduce. Colours follow the
+website's, in light and dark. The UI shows no numbering.
+
 ## What is here
 
 | Path | What it does |
@@ -52,8 +88,10 @@ pupil with `POST /v1/auth/class-code`, or sign in as the seeded staff with
 | `server/scripts/import-content.ts` | Builds `content/content.json` from the website's own scenarios, key words and lessons, so both teach the same thing. Drafts are left out. |
 | `server/src/coach/` | The study coach's gateway: redaction, a safety check, the course text, the model call, a check on the reply. |
 | `server/src/tokens.ts`, `http.ts` | Signed access tokens and a small router, both on Node's own modules. |
-| `client/src/sync.ts` | The app's link to the API. Answers are saved on the device and sent when there is a connection. |
-| `test/` | 28 tests on Node's own test runner. |
+| `db/migrations/0002_refresh_tokens.sql` | Refresh tokens, kept only as hashes, each usable once. |
+| `client/src/sync.ts` | The app's link to the API. Answers are saved on the device and sent when there is a connection. Expired sign-ins are renewed. |
+| `app/` | The Expo app (iPhone, Android, web). |
+| `test/` | 32 tests on Node's own test runner. |
 
 ## How it keeps people safe
 
@@ -71,6 +109,11 @@ all. A pupil can download or delete their own data (`GET /v1/me/export`,
 
 A teacher can release a course's episodes on dates. Until then, the pupil sees each
 episode's name but can't open it or answer it.
+
+**Signing in.** Access tokens last 15 minutes. A device also gets a refresh token
+that keeps it signed in for up to 60 days of not being used. Each refresh token
+works once and is kept only as a hash. Signing out or deleting the account ends it.
+Answers left on a device from an earlier sign-in are never sent under a new one.
 
 **Answers.** Each answer carries an id made on the device, so a retried send never
 counts twice. The first answer to a scenario is the one that counts. Whether it was
@@ -106,13 +149,13 @@ school's time limit.
 
 Each of these needs an account in your name, so none has been made:
 
-1. **Supabase (UK region).** Apply `db/migrations/0001_schema.sql`, then write a
+1. **Supabase (UK region).** Apply the files in `db/migrations/` in order, then write a
    Postgres store with the same methods as `MemoryStore`. Have the API connect as a
    role without `bypassrls`. For each request it runs
    `select set_config('app.user_id', '<uuid>', true)` inside a transaction.
 2. **Sign-in for staff and adults.** Google and Microsoft for schools, Apple and
    email for the App Store and adults. Supabase Auth can provide these; its user id
-   becomes `users.id`. Add refresh tokens. Access tokens last 15 minutes.
+   becomes `users.id`. Pupils keep the class-code sign-in and refresh tokens.
 3. **Anthropic, for the coach.** `npm install @anthropic-ai/sdk`, put
    `ANTHROPIC_API_KEY` in the server's secret store only, and set
    `COACH_PROVIDER=anthropic`. The model is `claude-opus-5-5`. A refusal, or a reply
@@ -121,6 +164,9 @@ Each of these needs an account in your name, so none has been made:
    episode releases and reminders. Pupils opt in.
 5. **Email to the DSL** when a flag is raised. Say only that there is a new flag,
    and link to it; never include the message.
+6. **App Store and Google Play,** through EAS Build. This needs an Apple Developer
+   account and a Google Play developer account, plus a bundle id, icons and a
+   privacy policy for each store.
 
 ## Before the first school uses it
 
@@ -141,8 +187,8 @@ Each of these needs an account in your name, so none has been made:
 
 ## Build order
 
-1. The Expo app: trial, class-code join, episodes, answers through
-   `client/src/sync.ts`, settings, and data export and deletion.
+1. The Expo app for pupils: done. Next: its own icon and store listings,
+   and screens for teachers.
 2. The Postgres store and real sign-in.
 3. The teacher dashboard and episode releases.
 4. The school admin pages: course visibility, the age band, the DSL, the audit log.
@@ -152,8 +198,8 @@ Each of these needs an account in your name, so none has been made:
 ## Not built yet
 
 Staff invitations and management, exporting or deleting a whole school's data,
-habits, refresh tokens, rate limiting, real-time progress for teachers, and the
-Expo app itself.
+habits, rate limiting, real-time progress for teachers, the coach and teacher
+screens in the app, seasons in the app, push notifications, and the app's own icon.
 
 ## Not tested
 
@@ -161,5 +207,9 @@ Expo app itself.
   to a test database, and its row-level security needs testing, before use.
 - The Anthropic provider has not been called: there is no key, and the SDK isn't
   installed. The gateway around it is tested with a stand-in model.
-- The TypeScript is run by Node and covered by the tests, but not type-checked:
-  `@types/node` isn't installed.
+- The server's TypeScript is run by Node and covered by the tests, but not
+  type-checked: `@types/node` isn't installed. The app is type-checked
+  (`npm run typecheck` in `app/`).
+- The app has been tried in its web version only, at 375 and 320 px, light and
+  dark, with real taps. It hasn't run on the iPhone simulator, an Android
+  emulator or a real phone yet.

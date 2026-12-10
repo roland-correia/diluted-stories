@@ -3,7 +3,7 @@
 // (db/migrations/0001_schema.sql).
 //
 // Not yet built (see README): school and adult sign-in (Google, Microsoft, Apple,
-// email), refresh tokens, staff management, org export and deletion, habits,
+// email), staff management, org export and deletion, habits,
 // push notifications and the real-time progress stream.
 
 import { randomUUID } from 'node:crypto';
@@ -51,6 +51,9 @@ export function createApp(deps: AppDeps): Router {
   const router = new Router();
 
   // ------------------------------------------------------------ who is asking
+
+  /** A short-lived access token and a refresh token, for a new sign-in. */
+  const session = (userId: string) => ({ token: tokens.sign(userId, 'user'), refreshToken: store.issueRefreshToken(userId) });
 
   function userOf(req: Request): User {
     const claims = tokens.verify(req.token);
@@ -122,14 +125,29 @@ export function createApp(deps: AppDeps): Router {
     const user = store.createUser({ displayName, ageBand, authProvider: 'class-code' });
     store.addMember(user.id, cls.orgId, 'student');
     store.joinClass(cls.id, user.id);
-    return { status: 201, body: { token: tokens.sign(user.id, 'user'), userId: user.id } };
+    return { status: 201, body: { ...session(user.id), userId: user.id } };
+  });
+
+  // A new access token for a refresh token. The refresh token is replaced each time,
+  // so a copied one stops working as soon as either copy is used.
+  router.add('POST', '/v1/auth/refresh', (req) => {
+    const given = req.body?.refreshToken;
+    if (typeof given !== 'string' || !given) throw bad('invalid_field', 'refreshToken');
+    const rotated = store.rotateRefreshToken(given);
+    if (!rotated) throw new HttpError(401, 'invalid_refresh_token');
+    return { body: { token: tokens.sign(rotated.userId, 'user'), refreshToken: rotated.token } };
+  });
+
+  router.add('POST', '/v1/auth/sign-out', (req) => {
+    if (typeof req.body?.refreshToken === 'string') store.revokeRefreshToken(req.body.refreshToken);
+    return { status: 204 };
   });
 
   router.add('POST', '/v1/auth/dev-login', (req) => {
     if (!deps.devLogin || process.env.NODE_ENV === 'production') throw notFound();
     const user = store.users.get(String(req.body?.userId));
     if (!user) throw notFound();
-    return { body: { token: tokens.sign(user.id, 'user') } };
+    return { body: session(user.id) };
   });
 
   // ------------------------------------------------------------ me
