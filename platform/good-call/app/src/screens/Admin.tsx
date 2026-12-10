@@ -101,7 +101,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
   const [removing, setRemoving] = useState<string | null>(null);
   const [inviteRole, setInviteRole] = useState<'teacher' | 'admin'>('teacher');
   // A code just made, shown where it was asked for: 'invite', or the person's id for a reset code.
-  const [newCode, setNewCode] = useState<{ for: string; label: string; code: string; until: string } | null>(null);
+  const [newCode, setNewCode] = useState<{ for: string; label: string; code: string; until: string; inviteId?: string } | null>(null);
   const [deleteName, setDeleteName] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
 
@@ -150,9 +150,9 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
 
   async function invite() {
     setNewCode(null);
-    const made: { value?: { code: string; expiresAt: string } } = {};
+    const made: { value?: { id: string; code: string; expiresAt: string } } = {};
     const ok = await act(async () => (made.value = await send('POST', `/v1/orgs/${orgId}/invites`, { role: inviteRole })), '');
-    if (ok && made.value) setNewCode({ for: 'invite', label: `Invitation for a new ${inviteRole === 'admin' ? 'admin' : 'teacher'}`, code: made.value.code, until: made.value.expiresAt });
+    if (ok && made.value) setNewCode({ for: 'invite', label: `Invitation for a new ${inviteRole === 'admin' ? 'admin' : 'teacher'}`, code: made.value.code, until: made.value.expiresAt, inviteId: made.value.id });
   }
 
   async function resetCode(person: StaffMember) {
@@ -290,7 +290,16 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
               {i.role === 'admin' ? 'Admin' : 'Teacher'} invitation, until {when(i.expiresAt)}
             </Small>
           </View>
-          <TextButton label="Cancel it" danger onPress={() => act(() => send('DELETE', `/v1/orgs/${orgId}/invites/${i.id}`), 'Invitation cancelled.')} />
+          <TextButton
+            label="Cancel it"
+            danger
+            onPress={() =>
+              act(() => send('DELETE', `/v1/orgs/${orgId}/invites/${i.id}`), 'Invitation cancelled.').then((ok) => {
+                // A cancelled code no longer works, so stop showing it.
+                if (ok) setNewCode((shown) => (shown?.inviteId === i.id ? null : shown));
+              })
+            }
+          />
         </View>
       ))}
 
