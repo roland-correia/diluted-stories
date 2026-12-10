@@ -26,10 +26,17 @@ export const HELP =
 
 export const TAP_PROMPTS: Record<string, string> = {
   'why-good-call': 'Why was the good call the best answer?',
-  'key-words': "What do this module's key words mean?",
-  recap: 'What were the main lessons in this module?',
+  'key-words': "What do this episode's key words mean?",
+  recap: 'What were the main lessons in this episode?',
+  'what-is-a-good-call': 'What makes a call a good call?',
   'how-to': 'How do I use Good Call?',
 };
+
+/** The questions that fit a session: about its episode if it has one, about Good Call if not. */
+export function promptsFor(session: Pick<CoachSession, 'moduleId'>): Record<string, string> {
+  const ids = session.moduleId ? ['why-good-call', 'key-words', 'recap', 'how-to'] : ['what-is-a-good-call', 'how-to'];
+  return Object.fromEntries(ids.map((id) => [id, TAP_PROMPTS[id]]));
+}
 
 const STRIKES_BEFORE_PAUSE = 3;
 const MODEL_TIMEOUT_MS = 15_000;

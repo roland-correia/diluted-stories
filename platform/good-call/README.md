@@ -27,6 +27,16 @@ npm test
 `npm run typecheck` checks the server's TypeScript (it borrows the app's
 compiler, so run `npm ci` in `app/` first).
 
+`npm run load` acts out a lesson against a real server process. 600 pupils in 20
+classes, all from one address as in a school, join at once. Each one reads the
+courses, sends every answer twice, uses the coach and renews their sign-in twice at
+the same moment, while 40 staff sign in and dashboards are read. It checks that every
+answer was saved exactly once and survives a restart, and that a stop in the middle
+of a burst of answers, as in a deploy, loses none the server had confirmed. It
+prints timings and exits with an error on anything unexpected. `PUPILS`, `CLASSES`,
+`STAFF` and `HISTORY` (earlier answers already in the store) change its size; it has
+passed with 2,000 pupils on top of 200,000 earlier answers.
+
 To run the API on your machine with made-up people:
 
 ```bash
@@ -53,7 +63,16 @@ only). Sign in as them in the app, or join a class as a pupil with the code.
 `NODE_ENV=production`.
 
 The data is kept in `data/store.json` between restarts (`DATA_FILE=none` keeps it
-in memory only). Delete that file to start again from the seed.
+in memory only). Delete that file to start again from the seed. Changes are saved
+in the background, at most about a second after they're made. Stopping the server
+(Ctrl-C, or `SIGTERM` from a host) finishes the requests under way, then saves.
+
+`GET /health` answers 200 while the server is running and saving, and 503 while it
+is stopping or a save has failed, for a host's health checks.
+
+Sign-ins renew with a refresh token. A replaced one keeps working for a minute, so
+two renewals at the same moment, or a reply lost on a poor connection, don't sign a
+pupil out; after that minute it stops.
 
 ### The app
 
@@ -132,12 +151,13 @@ website's, in light and dark. The UI shows no numbering.
 | `db/migrations/0003_staff_accounts.sql` | Staff email sign-in, invitations, password reset codes and the safeguarding lead's confirmation. |
 | `server/src/school.ts` | Staff and school routes: registering a school, email sign-in, invitations, password resets, staff, classes and pupils, and exporting or deleting a whole school. |
 | `server/src/passwords.ts` | Staff passwords, hashed with scrypt from Node's own crypto. |
-| `server/src/ratelimit.ts` | Limits how often one address, email or account can try sign-ins, codes and passwords. In memory, so for one server. |
-| `server/src/persist.ts` | Keeps the local store in one JSON file between restarts. For local use and a pilot, until the Postgres store exists. |
+| `server/src/ratelimit.ts` | Limits wrong tries: class codes, passwords, invitations and reset codes. A school shares one address, so right answers aren't what's limited. In memory, so for one server. |
+| `server/src/persist.ts` | Keeps the local store in one JSON file, saved in the background. For local use and a pilot, until the Postgres store exists. |
+| `server/scripts/load.ts` | The load test (`npm run load`). |
 | `client/src/sync.ts` | The app's link to the API. Answers are saved on the device and sent when there is a connection. Expired sign-ins are renewed. |
 | `app/` | The Expo app (iPhone, Android, web), with its EAS build profiles in `app/eas.json`. |
 | `store/` | The store listing, privacy answers, a draft privacy notice for the app, and what's left before submitting. |
-| `test/` | 49 tests on Node's own test runner, including the SQL migrations and their row-level security, run in PGlite. |
+| `test/` | 58 tests on Node's own test runner, including the SQL migrations and their row-level security, run in PGlite, and 200 pupils at once over real HTTP. |
 
 ## How it keeps people safe
 
@@ -191,7 +211,9 @@ message, the gateway:
 
 Under-13s can only tap a question from a fixed list, so none of their own words are
 sent. Every reply is labelled as AI and can be reported. Sessions end at the
-school's time limit.
+school's time limit. Each pupil gets 20 answers from the model in ten minutes, since
+each costs money; the safety check still runs on every message after that, and in a
+paused session, so a disclosure always gets the help links and a flag.
 
 ## Connecting real services
 
@@ -266,6 +288,10 @@ sign-in. Rate limits are kept in memory, which suits one server only.
   deleting a school. On the iPad, the start screen, the course
   list in both orientations and an episode. It hasn't run on an Android emulator
   or a real phone, or as an EAS build, yet.
+- The load test has run on a Mac only, through a pool of kept-alive connections as
+  from the HTTPS proxy in front of the server in production. A Mac's queue for new
+  connections holds 128, which a bare Node server also overflows. It hasn't run on a
+  Linux host behind a real proxy.
 - The native splash screen and icons have been checked in the generated iOS and
   Android projects (`npx expo prebuild`), not on a device: Expo Go shows its own.
   The splash holds until the app knows which screen to open; from a cold start in

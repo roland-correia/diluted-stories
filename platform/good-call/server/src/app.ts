@@ -12,7 +12,7 @@ import { HttpError, Router, type Request } from './http.ts';
 import type { Tokens } from './tokens.ts';
 import { type MemoryStore, type User, type Membership, newClassCode } from './store.ts';
 import { type AgeBand, type Content, type Course, ageOf, canSeeScenario, moduleOf, orgAgeOf, visibleCourses } from './content.ts';
-import { Gateway, TAP_PROMPTS } from './coach/gateway.ts';
+import { Gateway, promptsFor } from './coach/gateway.ts';
 import type { Provider } from './coach/providers.ts';
 import { RateLimiter } from './ratelimit.ts';
 import { addSchoolRoutes } from './school.ts';
@@ -473,7 +473,16 @@ export function createApp(deps: AppDeps): Router {
   router.add('GET', '/v1/orgs/:id/audit-log', (req) => {
     const user = userOf(req);
     requireRole(user, req.params.id, ['admin']);
-    return { body: { entries: store.audit.filter((e) => e.orgId === req.params.id) } };
+    // The latest 100, newest first, each with who did it as the school knows them now.
+    // Someone who has since left, or a pupil (whose coach session paused), isn't named.
+    const entries = store.audit.filter((e) => e.orgId === req.params.id).slice(-100).reverse();
+    const actor = (id: string) => {
+      const member = store.membership(id, req.params.id);
+      if (!member) return null;
+      if (member.role === 'student') return 'A pupil';
+      return store.users.get(id)?.displayName ?? null;
+    };
+    return { body: { entries: entries.map((e) => ({ ...e, actor: actor(e.actorId) })) } };
   });
 
   // ------------------------------------------------------------ safeguarding: the DSL only
@@ -572,8 +581,9 @@ export function createApp(deps: AppDeps): Router {
     const moduleId = req.body?.moduleId === undefined ? undefined : String(req.body.moduleId);
     if (courseId && moduleId && !catalogueFor(user).find((c) => c.id === courseId)?.modules.some((m) => m.id === moduleId)) throw notFound();
     const token = randomUUID();
-    store.coachSessions.set(token, { token, userId: user.id, style: user.coachStyle, courseId, moduleId, strikes: 0, paused: false, createdAt: store.stamp() });
-    return { status: 201, body: { sessionToken: token, prompts: TAP_PROMPTS } };
+    const session = { token, userId: user.id, style: user.coachStyle, courseId, moduleId, strikes: 0, paused: false, createdAt: store.stamp() };
+    store.coachSessions.set(token, session);
+    return { status: 201, body: { sessionToken: token, prompts: promptsFor(session) } };
   });
 
   router.add('POST', '/v1/coach/sessions/:token/messages', async (req) => {
@@ -592,7 +602,7 @@ export function createApp(deps: AppDeps): Router {
 
     let question: string;
     if (req.body?.promptId !== undefined) {
-      question = TAP_PROMPTS[String(req.body.promptId)] ?? '';
+      question = promptsFor(session)[String(req.body.promptId)] ?? '';
       if (!question) throw bad('invalid_field', 'promptId');
     } else {
       // Under-13s choose from the fixed questions only, so none of their own words are sent.

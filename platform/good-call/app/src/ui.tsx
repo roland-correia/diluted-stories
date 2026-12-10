@@ -178,7 +178,8 @@ export function Card({ children, onPress, label, selected, tone }: { children: R
     styles.card,
     { backgroundColor: tone?.bg ?? t.surface, borderColor: selected ? t.accent : tone?.line ?? t.line, borderWidth: selected ? 2 : 1 },
   ];
-  if (!onPress) return <View style={style}>{children}</View>;
+  // Read out as one item, with its label, when it can't be pressed too.
+  if (!onPress) return <View style={style} accessible={Boolean(label)} accessibilityLabel={label}>{children}</View>;
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={({ pressed }) => [style, pressed && { opacity: 0.85 }]}>
       {children}
@@ -279,10 +280,17 @@ export function Toggle({ label, value, onChange, hint, disabled }: { label: stri
 }
 
 /** A small text button, for going back or a less important action. */
-export function TextButton({ label, onPress, hint, danger }: { label: string; onPress: () => void; hint?: string; danger?: boolean }) {
+export function TextButton({ label, onPress, hint, danger, disabled }: { label: string; onPress: () => void; hint?: string; danger?: boolean; disabled?: boolean }) {
   const t = useTheme();
   return (
-    <Pressable accessibilityRole="button" accessibilityHint={hint} onPress={onPress} hitSlop={8} style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityHint={hint}
+      accessibilityState={{ disabled: Boolean(disabled) }}
+      onPress={disabled ? undefined : onPress}
+      hitSlop={8}
+      style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start', opacity: disabled ? 0.55 : 1 }}
+    >
       <Text style={{ color: danger ? t.risky.ink : t.accent, fontSize: 16, fontWeight: '700' }}>{label}</Text>
     </Pressable>
   );

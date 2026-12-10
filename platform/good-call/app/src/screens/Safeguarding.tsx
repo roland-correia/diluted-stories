@@ -89,6 +89,7 @@ export function Safeguarding({ profile, onBack }: { profile: Profile; onBack: ()
       <Body muted>Act on flags under your school's safeguarding policy, as you would anything else a pupil tells you. Names in the message are removed before it is kept.</Body>
 
       <Heading>New</Heading>
+      {!flags && !error ? <Body muted>Loading…</Body> : null}
       {flags && waiting.length === 0 ? <Body muted>Nothing new.</Body> : null}
       {waiting.map((f) => (
         <Card key={f.id} tone={t.risky}>

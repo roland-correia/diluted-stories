@@ -134,9 +134,9 @@ test('under-13s can only tap the fixed questions', async () => {
   const token = (started.body as any).sessionToken;
   assert.equal((await ask(as, token, { text: 'why is it the good call' })).status, 403);
   assert.equal((await ask(as, token, { promptId: 'made-up' })).status, 400);
-  const res = (await ask(as, token, { promptId: 'why-good-call' })).body as any;
+  const res = (await ask(as, token, { promptId: 'what-is-a-good-call' })).body as any;
   assert.equal(res.status, 'answered');
-  assert.equal(provider.seen[0].question, 'Why was the good call the best answer?');
+  assert.equal(provider.seen[0].question, 'What makes a call a good call?');
 });
 
 test('the gateway fails closed: model errors and bad replies are not shown', async () => {
@@ -213,4 +213,20 @@ test('sessions end at the school limit, belong to one pupil, and replies can be 
   assert.equal(((await ask(as, token, { text: 'what does consent mean?' })).body as any).status, 'paused');
   // A module the pupil cannot see cannot be coached.
   assert.equal((await call('POST', '/v1/coach/sessions', { as, body: { courseId: 'consent', moduleId: 'touch' } })).status, 404);
+});
+
+test('the ready-made questions fit the session: about the episode, or about Good Call', async () => {
+  const { call, ask, pupils } = await coachReady();
+  const as = pupils[0].id;
+  const withEpisode = await call('POST', '/v1/coach/sessions', { as, body: { courseId: 'respect-first', moduleId: 'signals' } });
+  assert.deepEqual(Object.keys((withEpisode.body as any).prompts), ['why-good-call', 'key-words', 'recap', 'how-to']);
+  assert.match((withEpisode.body as any).prompts.recap, /this episode/);
+
+  const general = await call('POST', '/v1/coach/sessions', { as, body: {} });
+  const prompts = (general.body as any).prompts;
+  assert.deepEqual(Object.keys(prompts), ['what-is-a-good-call', 'how-to']);
+  assert.ok(!Object.values(prompts).some((q) => /this (episode|module)/.test(q as string)), 'nothing refers to an episode that isn’t there');
+  const token = (general.body as any).sessionToken;
+  assert.equal((await ask(as, token, { promptId: 'recap' })).status, 400, 'only the questions offered');
+  assert.equal(((await ask(as, token, { promptId: 'what-is-a-good-call' })).body as any).status, 'answered');
 });

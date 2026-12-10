@@ -29,12 +29,19 @@ export function Home({
     setError('');
     try {
       const query = profile.mode === 'trial' ? `?ageBand=${profile.ageBand}` : '';
-      const catalogue = await get<{ courses: CatalogueCourse[] }>(`/v1/catalogue${query}`);
-      setCourses(catalogue.courses);
       if (profile.mode === 'pupil') {
-        setDone((await get<{ episodesDone: string[] }>('/v1/me/progress')).episodesDone);
-        setCoach(Boolean((await get<Me>('/v1/me')).org?.coachEnabled));
+        // Answers saved on this device go first, so the progress below counts them.
         setWaiting((await client.flush()).waiting);
+        const [catalogue, progress, me] = await Promise.all([
+          get<{ courses: CatalogueCourse[] }>('/v1/catalogue'),
+          get<{ episodesDone: string[] }>('/v1/me/progress'),
+          get<Me>('/v1/me'),
+        ]);
+        setDone(progress.episodesDone);
+        setCoach(Boolean(me.org?.coachEnabled));
+        setCourses(catalogue.courses);
+      } else {
+        setCourses((await get<{ courses: CatalogueCourse[] }>(`/v1/catalogue${query}`)).courses);
       }
     } catch (e) {
       setError(e instanceof ApiError && e.code === 'offline' ? "You're offline. Connect to load your courses." : "Couldn't load your courses. Try again.");
@@ -59,6 +66,7 @@ export function Home({
           <Button label="Try again" kind="secondary" onPress={load} />
         </>
       ) : null}
+      {!courses && !error ? <Body muted>Loading the courses…</Body> : null}
       {courses && courses.length === 0 ? <Notice>There's nothing here for your age yet. Ask your teacher what to try.</Notice> : null}
       {courses?.map((course) => (
         <View key={course.id} style={{ gap: 10 }}>

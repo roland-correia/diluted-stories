@@ -106,7 +106,7 @@ export function ClassDetail({ classId, onBack }: { classId: string; onBack: () =
   }
 
   const { class: cls, students } = data;
-  const saveName = () => act(() => send('PATCH', `/v1/classes/${classId}`, { name }), 'Renamed.').then((ok) => ok && setRenaming(false));
+  const saveName = () => act(() => send('PATCH', `/v1/classes/${classId}`, { name: name.trim() }), 'Renamed.').then((ok) => ok && setRenaming(false));
 
   return (
     <Screen footer={message ? <Status message={message} onDismiss={() => setMessage('')} /> : undefined}>
@@ -115,7 +115,7 @@ export function ClassDetail({ classId, onBack }: { classId: string; onBack: () =
         <>
           <Field label="Class name" value={name} onChangeText={setName} maxLength={60} onSubmit={() => !busy && name.trim() && saveName()} />
           <Button label="Save the name" onPress={saveName} disabled={busy || !name.trim()} />
-          <Button label="Cancel" kind="secondary" onPress={() => setRenaming(false)} />
+          <Button label="Cancel" kind="secondary" onPress={() => { setName(cls.name); setRenaming(false); }} />
         </>
       ) : (
         <>
@@ -167,7 +167,7 @@ export function ClassDetail({ classId, onBack }: { classId: string; onBack: () =
               <Button label="Keep them" kind="secondary" onPress={() => setRemoving(null)} />
             </>
           ) : (
-            <TextButton label="Remove from the class" danger onPress={() => setRemoving(p.id)} />
+            <TextButton label="Remove from the class" danger onPress={() => setRemoving(p.id)} disabled={busy} />
           )}
         </Card>
       ))}
@@ -234,11 +234,11 @@ function ResultsView({ results }: { results: Results | null }) {
       {results.perStudent ? (
         <>
           <Small strong>Each pupil (your school has turned this on)</Small>
-          {results.perStudent.map((p) => {
+          {results.perStudent.map((p, i) => {
             const calls = Object.values(p.answers);
             const good = calls.filter((c) => c === 'best').length;
             return (
-              <Small key={p.name}>
+              <Small key={i}>
                 {p.name}: {good} good {good === 1 ? 'call' : 'calls'} out of {calls.length}
               </Small>
             );
@@ -288,7 +288,7 @@ function CourseReleases({
                 {m.sexEducation ? ' · Sex education' : ''}
               </Small>
             </View>
-            {s !== 'Open' ? <TextButton label="Open now" onPress={() => onOpen(m.id)} /> : null}
+            {s !== 'Open' ? <TextButton label="Open now" onPress={() => onOpen(m.id)} disabled={busy} /> : null}
           </View>
         );
       })}

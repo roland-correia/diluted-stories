@@ -200,6 +200,8 @@ test('school settings: admins only, all-or-nothing, and the coach needs a confir
   const log = (await call('GET', `/v1/orgs/${org.id}/audit-log`, { as: admin.id })).body as any;
   assert.ok(log.entries.some((e: any) => e.action === 'settings-changed'));
   assert.ok(log.entries.some((e: any) => e.action === 'dsl-confirmed'));
+  assert.equal(log.entries[0].action, 'staff-changed', 'newest first');
+  assert.equal(log.entries[0].actor, 'Admin A');
   assert.equal((await call('GET', `/v1/orgs/${org.id}/audit-log`, { as: teacher.id })).status, 403);
 
   const dash = (await call('GET', `/v1/dashboards/org?org=${org.id}`, { as: admin.id })).body as any;

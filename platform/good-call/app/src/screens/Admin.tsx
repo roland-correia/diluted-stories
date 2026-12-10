@@ -33,7 +33,7 @@ interface Invite {
 }
 
 interface AuditEntry {
-  actorId: string;
+  actor: string | null;
   action: string;
   at: string;
 }
@@ -61,6 +61,7 @@ const actions: Record<string, string> = {
   'course-visibility': 'changed which courses show',
   'flag-acknowledged': 'acknowledged a safeguarding flag',
   'school-exported': "downloaded the school's data",
+  'coach-paused': 'had the coach paused, after misusing it',
 };
 
 const roles = [
@@ -85,6 +86,7 @@ const limits = [
 ];
 
 const when = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const whenExactly = (iso: string) => new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
 export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; onBack: () => void; onSchoolDeleted: () => void }) {
   const t = useTheme();
@@ -118,7 +120,8 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
       setDash(d);
       setStaff(s.staff);
       setInvites(i.invites);
-      setAudit(a.entries.slice(-25).reverse());
+      // Newest first, from the API.
+      setAudit(a.entries.slice(0, 25));
       setMyId(me.user.id);
     } catch (e) {
       setError(messageFor(e, "Couldn't load the school. Try again."));
@@ -215,7 +218,6 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
     );
   }
 
-  const nameOf = (id: string) => staff.find((s) => s.id === id)?.name ?? 'Someone';
 
   return (
     <Screen footer={message ? <Status message={message} onDismiss={() => setMessage('')} /> : undefined}>
@@ -248,7 +250,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
             {s.email ? <Small>{s.email}</Small> : null}
             {open === s.id ? (
               <Reveal>
-                <Choice label="Role" options={[...roles]} value={s.role} onChange={(role) => role !== s.role && changeStaff(s.id, { role }, `${s.name} is now ${role === 'admin' ? 'an admin' : 'a teacher'}.`)} />
+                <Choice label="Role" options={[...roles]} value={s.role} onChange={(role) => !busy && role !== s.role && changeStaff(s.id, { role }, `${s.name} is now ${role === 'admin' ? 'an admin' : 'a teacher'}.`)} />
                 {s.isDsl ? null : (
                   <Button
                     label={me ? 'Make me the safeguarding lead' : 'Make them the safeguarding lead'}
@@ -293,6 +295,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
           <TextButton
             label="Cancel it"
             danger
+            disabled={busy}
             onPress={() =>
               act(() => send('DELETE', `/v1/orgs/${orgId}/invites/${i.id}`), 'Invitation cancelled.').then((ok) => {
                 // A cancelled code no longer works, so stop showing it.
@@ -314,7 +317,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
       )}
 
       <Heading>Settings</Heading>
-      <Choice label="Who uses Good Call here?" options={[...bands]} value={dash.ageBand} onChange={(ageBand) => settings({ ageBand }, 'Saved.')} />
+      <Choice label="Who uses Good Call here?" options={[...bands]} value={dash.ageBand} onChange={(ageBand) => !busy && ageBand !== dash.ageBand && settings({ ageBand }, 'Saved.')} />
       <Toggle
         label="Show each pupil's answers to their teacher"
         hint="Off: teachers see the class together, once enough have answered."
@@ -334,36 +337,48 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
           label="A coach session lasts up to"
           options={limits}
           value={String(dash.sessionLimitMinutes)}
-          onChange={(v) => settings({ sessionLimitMinutes: Number(v) }, 'Saved.')}
+          onChange={(v) => !busy && Number(v) !== dash.sessionLimitMinutes && settings({ sessionLimitMinutes: Number(v) }, 'Saved.')}
         />
       ) : null}
 
       <Heading>Courses</Heading>
       <Body muted>Switch off a course to hide it from everyone in the school.</Body>
-      {dash.courses.map((c) => {
-        const shown = !dash.hiddenCourses.includes(c.id);
-        // A course for older pupils than the school's setting is never shown, whatever the switch says.
-        const tooOld = c.minAge > schoolAge[dash.ageBand];
-        return (
-          <Toggle
-            key={c.id}
-            label={c.name}
-            hint={tooOld ? `From age ${c.minAge}. Not shown while the school is set to ${bandLabel[dash.ageBand]}.` : `From age ${c.minAge}`}
-            value={shown}
-            disabled={busy}
-            onChange={(v) => {
-              const hidden = v ? dash.hiddenCourses.filter((id) => id !== c.id) : [...dash.hiddenCourses, c.id];
-              act(() => send('PATCH', `/v1/orgs/${orgId}/course-visibility`, { hidden }), v ? `${c.name} is shown.` : `${c.name} is hidden.`);
-            }}
-          />
-        );
-      })}
+      {dash.courses
+        .filter((c) => c.minAge <= schoolAge[dash.ageBand])
+        .map((c) => {
+          const shown = !dash.hiddenCourses.includes(c.id);
+          return (
+            <Toggle
+              key={c.id}
+              label={c.name}
+              hint={`From age ${c.minAge}`}
+              value={shown}
+              disabled={busy}
+              onChange={(v) => {
+                const hidden = v ? dash.hiddenCourses.filter((id) => id !== c.id) : [...dash.hiddenCourses, c.id];
+                act(() => send('PATCH', `/v1/orgs/${orgId}/course-visibility`, { hidden }), v ? `${c.name} is shown.` : `${c.name} is hidden.`);
+              }}
+            />
+          );
+        })}
+      {/* Courses for older people than the school's setting are never shown, whatever a switch would say. */}
+      {dash.courses.some((c) => c.minAge > schoolAge[dash.ageBand]) ? (
+        <Card>
+          <Small strong>Not shown while the school is set to {bandLabel[dash.ageBand]}</Small>
+          <Small>
+            {dash.courses
+              .filter((c) => c.minAge > schoolAge[dash.ageBand])
+              .map((c) => `${c.name} (from ${c.minAge})`)
+              .join(', ')}
+          </Small>
+        </Card>
+      ) : null}
 
       <Heading>Recent activity</Heading>
       {audit.length === 0 ? <Body muted>Nothing yet.</Body> : null}
       {audit.map((e, i) => (
         <Small key={`${e.at}-${i}`}>
-          {when(e.at)}: {nameOf(e.actorId)} {actions[e.action] ?? e.action.replace(/-/g, ' ')}
+          {whenExactly(e.at)}: {e.actor ?? 'Someone who has left'} {actions[e.action] ?? e.action.replace(/-/g, ' ')}
         </Small>
       ))}
 

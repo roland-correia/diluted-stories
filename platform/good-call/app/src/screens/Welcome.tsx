@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Body, Button, Choice, Notice, Screen, TextButton, Title } from '../ui';
-import { client, saveProfile, type AgeBand, type Profile } from '../api';
+import { client, messageFor, saveProfile, type AgeBand, type Profile } from '../api';
 
 const trialBands: { value: AgeBand; label: string }[] = [
   { value: '13to15', label: '13 to 15' },
@@ -22,8 +22,8 @@ export function Welcome({ onJoin, onStaff, onReady }: { onJoin: () => void; onSt
       const profile: Profile = { mode: 'trial', ageBand: band };
       await saveProfile(profile);
       onReady(profile);
-    } catch {
-      setError("Couldn't connect. Check your connection and try again.");
+    } catch (e) {
+      setError(messageFor(e, "Couldn't connect. Check your connection and try again."));
     } finally {
       setBusy(false);
     }
