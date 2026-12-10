@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BackHandler } from 'react-native';
+import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { clearProfile, loadProfile, onSignedOut, type CatalogueCourse, type CatalogueModule, type Profile } from './src/api';
@@ -9,6 +10,10 @@ import { Join } from './src/screens/Join';
 import { Home } from './src/screens/Home';
 import { Episode } from './src/screens/Episode';
 import { Settings } from './src/screens/Settings';
+
+// Keep the splash screen up until the app knows which screen to open, so a
+// "Loading" screen never flashes past. It closes without fading.
+SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 type Route =
   | { name: 'loading' }
@@ -23,10 +28,12 @@ export default function App() {
   const [profile, setProfile] = useState<Profile | null>(null);
 
   useEffect(() => {
-    loadProfile().then((p) => {
-      setProfile(p);
-      setRoute(p ? { name: 'home' } : { name: 'welcome' });
-    });
+    loadProfile()
+      .catch(() => null)
+      .then((p) => {
+        setProfile(p);
+        setRoute(p ? { name: 'home' } : { name: 'welcome' });
+      });
     // If the sign-in can't be renewed, go back to the start.
     onSignedOut(() => {
       clearProfile();
@@ -34,6 +41,10 @@ export default function App() {
       setRoute({ name: 'welcome' });
     });
   }, []);
+
+  useEffect(() => {
+    if (route.name !== 'loading') SplashScreen.hide();
+  }, [route.name]);
 
   // Android's back button steps back a screen rather than closing the app.
   useEffect(() => {

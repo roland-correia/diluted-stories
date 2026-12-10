@@ -17,4 +17,6 @@ sips -s format png "$tmp/icon.jpg" --out icon.png >/dev/null
 render android-foreground android-icon-foreground.png 1024
 render android-monochrome android-icon-monochrome.png 1024
 render favicon favicon.png 48
+# The splash screen shows the rounded icon, which reads on light and dark alike.
+render favicon splash-icon.png 1024
 echo "Icons rebuilt in $(pwd)"
