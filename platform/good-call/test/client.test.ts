@@ -1,0 +1,91 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { MemoryKeyValue, SyncClient } from '../client/src/sync.ts';
+import { setup } from './helpers.ts';
+
+/** A fetch that goes straight to the app, and can be switched off like a lost connection. */
+function wire(router: ReturnType<typeof setup>['router']) {
+  const state = { online: true, failWith: 0, requests: 0 };
+  const fetch = async (url: string, init: { method: string; headers: Record<string, string>; body?: string }) => {
+    if (!state.online) throw new TypeError('Network request failed');
+    state.requests += 1;
+    if (state.failWith) return { status: state.failWith, json: async () => ({ error: 'busy' }) };
+    const u = new URL(url);
+    const auth = init.headers.authorization;
+    const res = await router.handle({
+      method: init.method,
+      path: u.pathname,
+      query: u.searchParams,
+      body: init.body ? JSON.parse(init.body) : undefined,
+      token: auth?.startsWith('Bearer ') ? auth.slice(7) : undefined,
+    });
+    return { status: res.status, json: async () => res.body };
+  };
+  return { state, fetch };
+}
+
+async function joined() {
+  const ctx = setup();
+  const net = wire(ctx.router);
+  const storage = new MemoryKeyValue();
+  const client = new SyncClient({ base: 'http://api.test/', storage, fetch: net.fetch, newId: randomUUID });
+  const userId = await client.joinClass(ctx.cls.code, 'Sam K', '13to15');
+  return { ...ctx, net, storage, client, userId };
+}
+
+test('answers made offline wait on the device, in order, and are sent once back online', async () => {
+  const { client, net, store, userId } = await joined();
+  net.state.online = false;
+  await client.answer('respect-first/one', 0, 3000);
+  await client.answer('respect-first/one', 1, 3000);
+  await client.answer('respect-first/two', 0, 3000);
+  assert.equal((await client.flush()).waiting, 3);
+  assert.equal(store.firstAnswers(userId).size, 0);
+
+  net.state.online = true;
+  const result = await client.flush();
+  assert.deepEqual(result, { sent: 3, dropped: 0, waiting: 0 });
+  const counted = store.firstAnswers(userId);
+  assert.equal(counted.get('respect-first/one')?.optionIndex, 0, 'the first answer, made offline, is the one that counts');
+  assert.equal(counted.size, 2);
+});
+
+test('a send that is retried after the server saved it does not count twice', async () => {
+  const { client, store, userId, storage } = await joined();
+  // Answered, sent and saved, but the device never heard back, so it is still queued.
+  const attempt = { id: randomUUID(), scenarioId: 'respect-first/one', optionIndex: 1, answeredAt: new Date().toISOString() };
+  await storage.setItem('gc-pending-attempts', JSON.stringify([attempt]));
+  await client.flush();
+  await storage.setItem('gc-pending-attempts', JSON.stringify([attempt]));
+  assert.deepEqual(await client.flush(), { sent: 1, dropped: 0, waiting: 0 });
+  assert.equal([...store.attempts.values()].filter((a) => a.userId === userId).length, 1);
+});
+
+test('server trouble keeps answers waiting; a refused answer is dropped', async () => {
+  const { client, net } = await joined();
+  net.state.online = false;
+  await client.answer('consent/four', 0); // not visible to this pupil: 404
+  await client.answer('respect-first/one', 1);
+  net.state.online = true;
+
+  net.state.failWith = 503;
+  assert.deepEqual(await client.flush(), { sent: 0, dropped: 0, waiting: 2 });
+  net.state.failWith = 0;
+  assert.deepEqual(await client.flush(), { sent: 1, dropped: 1, waiting: 0 });
+});
+
+test('answers made during a send are sent straight after it', async () => {
+  const { client, store, userId } = await joined();
+  await Promise.all([client.answer('respect-first/one', 1), client.answer('respect-first/two', 0)]);
+  await client.flush();
+  assert.equal(store.firstAnswers(userId).size, 2);
+  assert.deepEqual(await client.pending(), []);
+});
+
+test('a damaged queue on the device is treated as empty', async () => {
+  const { client, storage } = await joined();
+  await storage.setItem('gc-pending-attempts', '{not json');
+  assert.deepEqual(await client.pending(), []);
+  assert.deepEqual(await client.flush(), { sent: 0, dropped: 0, waiting: 0 });
+});

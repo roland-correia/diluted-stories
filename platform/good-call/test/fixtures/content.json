@@ -1,0 +1,94 @@
+{
+  "version": "fixture1",
+  "courses": [
+    {
+      "id": "respect-first",
+      "name": "Respect First",
+      "group": "everyday",
+      "minAge": 13,
+      "modules": [
+        {
+          "id": "signals",
+          "name": "Reading signals",
+          "blurb": "Noticing what someone really means",
+          "sexEducation": false,
+          "minAge": 13,
+          "scenarios": ["respect-first/one", "respect-first/two"],
+          "words": [{ "term": "Consent", "meaning": "Agreeing by choice, freely, and able to change your mind." }],
+          "learned": [{ "from": "respect-first/one", "text": "A quiet no is still a no." }]
+        },
+        {
+          "id": "porn",
+          "name": "Porn and real life",
+          "blurb": "What porn gets wrong",
+          "sexEducation": true,
+          "minAge": 16,
+          "scenarios": ["respect-first/three"],
+          "words": [{ "term": "Strangulation", "meaning": "Pressure on the neck. An offence even without injury." }],
+          "learned": []
+        }
+      ]
+    },
+    {
+      "id": "consent",
+      "name": "Consent",
+      "group": "everyday",
+      "minAge": 18,
+      "modules": [
+        {
+          "id": "touch",
+          "name": "Touch",
+          "blurb": "Asking first",
+          "sexEducation": true,
+          "minAge": 18,
+          "scenarios": ["consent/four"],
+          "words": [],
+          "learned": []
+        }
+      ]
+    }
+  ],
+  "scenarios": {
+    "respect-first/one": {
+      "id": "respect-first/one", "course": "respect-first", "module": "signals", "title": "One",
+      "situation": "Someone goes quiet.", "question": "What do you do?",
+      "options": [
+        { "index": 0, "text": "Keep going.", "call": "risky", "why": "Quiet is not a yes." },
+        { "index": 1, "text": "Stop and ask.", "call": "best", "why": "Checking in shows respect." },
+        { "index": 2, "text": "Make a joke.", "call": "okay", "why": "It eases things but skips the question." }
+      ],
+      "order": [2, 0, 1], "principle": "Check in when someone goes quiet."
+    },
+    "respect-first/two": {
+      "id": "respect-first/two", "course": "respect-first", "module": "signals", "title": "Two",
+      "situation": "A friend says no.", "question": "What do you do?",
+      "options": [
+        { "index": 0, "text": "Accept it.", "call": "best", "why": "No means no." },
+        { "index": 1, "text": "Ask again later.", "call": "risky", "why": "Asking again is pressure." },
+        { "index": 2, "text": "Ask why.", "call": "okay", "why": "Fine once, not to change their mind." }
+      ],
+      "order": [1, 2, 0], "principle": "Take a no the first time."
+    },
+    "respect-first/three": {
+      "id": "respect-first/three", "course": "respect-first", "module": "porn", "title": "Three",
+      "situation": "A friend says porn is how sex works.", "question": "What do you say?",
+      "options": [
+        { "index": 0, "text": "Agree.", "call": "risky", "why": "Porn is staged." },
+        { "index": 1, "text": "Say it is staged.", "call": "best", "why": "It is made to be watched, not lived." },
+        { "index": 2, "text": "Say nothing.", "call": "okay", "why": "Safe, but leaves the idea alone." }
+      ],
+      "order": [0, 2, 1], "principle": "Porn is not a guide."
+    },
+    "consent/four": {
+      "id": "consent/four", "course": "consent", "module": "touch", "title": "Four",
+      "situation": "Adults only.", "question": "What do you do?",
+      "options": [
+        { "index": 0, "text": "Ask.", "call": "best", "why": "Asking is clear." },
+        { "index": 1, "text": "Assume.", "call": "risky", "why": "Assuming is not consent." },
+        { "index": 2, "text": "Hint.", "call": "okay", "why": "Hints can be missed." }
+      ],
+      "order": [1, 0, 2], "principle": "Ask first."
+    }
+  },
+  "seasons": []
+}

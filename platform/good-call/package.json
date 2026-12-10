@@ -1,0 +1,15 @@
+{
+  "name": "good-call-platform",
+  "private": true,
+  "type": "module",
+  "version": "0.0.1",
+  "description": "Good Call's school platform: API, coach gateway and sync client. Local scaffold, not deployed.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "import-content": "node server/scripts/import-content.ts",
+    "start": "node server/src/main.ts",
+    "test": "node --test test/"
+  }
+}
