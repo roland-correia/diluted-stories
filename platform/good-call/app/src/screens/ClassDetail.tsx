@@ -163,7 +163,7 @@ export function ClassDetail({ classId, onBack }: { classId: string; onBack: () =
           {removing === p.id ? (
             <>
               <Notice role="alert">This deletes {p.name}'s account and answers for good.</Notice>
-              <Button label={`Remove ${p.name}`} onPress={() => act(() => send('DELETE', `/v1/classes/${classId}/students/${p.id}`), `${p.name} was removed.`).then((ok) => ok && setRemoving(null))} disabled={busy} />
+              <Button label={`Remove ${p.name}`} kind="danger" onPress={() => act(() => send('DELETE', `/v1/classes/${classId}/students/${p.id}`), `${p.name} was removed.`).then((ok) => ok && setRemoving(null))} disabled={busy} />
               <Button label="Keep them" kind="secondary" onPress={() => setRemoving(null)} />
             </>
           ) : (
@@ -193,7 +193,7 @@ export function ClassDetail({ classId, onBack }: { classId: string; onBack: () =
       {confirmDelete ? (
         <Reveal>
           <Notice role="alert">This deletes the class and every pupil's account and answers in it, for good.</Notice>
-          <Button label="Delete the class" onPress={() => act(() => send('DELETE', `/v1/classes/${classId}`), '', false).then((ok) => ok && onBack())} disabled={busy} />
+          <Button label="Delete the class" kind="danger" onPress={() => act(() => send('DELETE', `/v1/classes/${classId}`), '', false).then((ok) => ok && onBack())} disabled={busy} />
           <Button label="Keep the class" kind="secondary" onPress={() => setConfirmDelete(false)} />
         </Reveal>
       ) : (

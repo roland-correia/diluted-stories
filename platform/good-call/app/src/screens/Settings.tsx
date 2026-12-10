@@ -71,7 +71,7 @@ export function Settings({ profile, onBack, onSignedOut }: { profile: Profile; o
           ? "This deletes your account for good. Your classes stay with the school, for an admin to manage. It can't be undone."
           : "This deletes your account and your answers for good. It can't be undone."}
       </Notice>
-      <Button label="Delete my account" onPress={deleteAccount} disabled={busy} />
+      <Button label="Delete my account" kind="danger" onPress={deleteAccount} disabled={busy} />
       <Button label="Keep my account" kind="secondary" onPress={() => setConfirmDelete(false)} />
     </Reveal>
   ) : (

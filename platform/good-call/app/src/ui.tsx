@@ -142,12 +142,13 @@ export function Button({
 }: {
   label: string;
   onPress: () => void;
-  kind?: 'primary' | 'secondary';
+  /** `danger` is for the last press before something is deleted for good. */
+  kind?: 'primary' | 'secondary' | 'danger';
   disabled?: boolean;
   hint?: string;
 }) {
   const t = useTheme();
-  const primary = kind === 'primary';
+  const filled = kind === 'primary' ? { bg: t.accent, ink: t.accentInk } : kind === 'danger' ? { bg: t.risky.ink, ink: t.risky.bg } : null;
   // The press may run after the keyboard has gone: by then this is the newest onPress.
   const latest = useRef(onPress);
   latest.current = onPress;
@@ -160,13 +161,13 @@ export function Button({
       style={({ pressed }) => [
         styles.button,
         {
-          backgroundColor: primary ? t.accent : t.surface,
-          borderColor: primary ? t.accent : t.line,
+          backgroundColor: filled ? filled.bg : t.surface,
+          borderColor: filled ? filled.bg : t.line,
           opacity: disabled ? 0.55 : pressed ? 0.85 : 1,
         },
       ]}
     >
-      <Text style={[styles.buttonText, { color: primary ? t.accentInk : t.ink }]}>{label}</Text>
+      <Text style={[styles.buttonText, { color: filled ? filled.ink : t.ink }]}>{label}</Text>
     </Pressable>
   );
 }

@@ -263,7 +263,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
                 {me ? null : removing === s.id ? (
                   <Reveal>
                     <Notice role="alert">This closes {s.name}'s account. Their classes stay, for you to manage.</Notice>
-                    <Button label={`Remove ${s.name}`} disabled={busy} onPress={() => act(() => send('DELETE', `/v1/orgs/${orgId}/staff/${s.id}`), `${s.name} was removed.`)} />
+                    <Button label={`Remove ${s.name}`} kind="danger" disabled={busy} onPress={() => act(() => send('DELETE', `/v1/orgs/${orgId}/staff/${s.id}`), `${s.name} was removed.`)} />
                     <Button label="Keep them" kind="secondary" onPress={() => setRemoving(null)} />
                   </Reveal>
                 ) : (
@@ -375,7 +375,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
             This deletes {dash.org.name}: every class, every pupil's and every member of staff's account, and all their answers, for good. It can't be undone.
           </Notice>
           <Field label={`Type "${dash.org.name}" to confirm`} value={deleteName} onChangeText={setDeleteName} autoCorrect={false} autoCapitalize="none" />
-          <Button label="Delete the school" onPress={deleteSchool} disabled={busy || deleteName.trim() !== dash.org.name} />
+          <Button label="Delete the school" kind="danger" onPress={deleteSchool} disabled={busy || deleteName.trim() !== dash.org.name} />
           <Button label="Keep the school" kind="secondary" onPress={() => { setConfirmDelete(false); setDeleteName(''); }} />
         </Reveal>
       ) : (
