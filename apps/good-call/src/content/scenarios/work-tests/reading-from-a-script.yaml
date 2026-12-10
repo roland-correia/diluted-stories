@@ -1,0 +1,19 @@
+set: work-tests
+category: video
+order: 1
+title: "Reading from a script"
+topic: "Notes, not scripts"
+draft: false
+situation: "Your recorded video interview has five questions, with 30 seconds to prepare and two minutes to answer each. You're thinking of writing full answers and reading them out."
+question: "What is the best call?"
+options:
+  - text: "Keep short notes beside the screen, and use your own words."
+    call: best
+    why: "Notes keep you on track, and speaking naturally shows how you communicate. Reading a script word for word usually sounds flat, and your eyes move away from the camera."
+  - text: "Write full answers and read them out word for word."
+    call: risky
+    why: "It can sound robotic, and if a question is different from what you expected, a script won't help."
+  - text: "Use no notes at all, so it looks more natural."
+    call: okay
+    why: "Speaking naturally is good, but a few key words can stop your mind going blank under time pressure."
+principle: "In a video interview, use short notes, not a script, and talk to the camera as if it were a person."

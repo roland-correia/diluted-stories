@@ -1,0 +1,30 @@
+set: online-teen
+category: chat
+order: 3
+title: "Not yours to share"
+topic: "Private messages"
+draft: false
+chat:
+  app: text
+  with: "Kofi"
+  messages:
+    - from: "them"
+      text: "heard theo and ash broke up 👀"
+    - from: "them"
+      text: "screenshot what he said to u, the chat wants the tea"
+situation: "Theo, one of your closest friends, has been messaging you about a row with his boyfriend, Ash. He asked you not to tell anyone. Now Kofi is asking for the messages."
+question: "What is the best call?"
+options:
+  - text: "Send Kofi a screenshot. Everyone will find out anyway."
+    call: risky
+    why: "Theo told you in private and asked you to keep it to yourself. A screenshot can be forwarded forever, and the person who loses out is your friend."
+  - text: "Tell Kofi it's not yours to share, and leave it there."
+    call: best
+    why: "Private messages belong to the person who sent them. A short, calm no protects Theo without starting a drama. You don't owe anyone the gossip."
+  - text: "Tell Kofi you don't know anything about it."
+    call: okay
+    why: "It keeps Theo's secret, which matters. But it isn't quite true, and if that comes out later it can cause more trouble. \"It's not mine to share\" is honest and works just as well."
+  - text: "Forward Kofi's message to Theo, so he knows people are talking."
+    call: okay
+    why: "Theo might want to know, but forwarding it can turn one nosy message into a bigger row. Say no to Kofi first, then ask Theo kindly whether he'd want to know."
+principle: "Private messages belong to the person who sent them. If someone asks for a screenshot of a friend's chat, it's not yours to share."

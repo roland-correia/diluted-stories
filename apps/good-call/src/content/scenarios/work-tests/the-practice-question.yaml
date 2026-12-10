@@ -1,0 +1,19 @@
+set: work-tests
+category: video
+order: 3
+title: "The practice question"
+topic: "Checking your setup"
+draft: false
+situation: "Before the real questions start, the platform offers one practice question that the employer won't see."
+question: "What is the best call?"
+options:
+  - text: "Use it to check your sound, lighting, framing and timing."
+    call: best
+    why: "The practice question is the moment to catch a dark room, a quiet microphone or answers that run out of time. Fixing them now means your real answers show you at your best."
+  - text: "Skip it to get the interview done more quickly."
+    call: risky
+    why: "If your microphone is muted or your face is in shadow, you'll only find out after the real answers."
+  - text: "Use it to practise an answer, without checking how you look and sound."
+    call: okay
+    why: "Practising is useful, but this is also your only chance to catch sound and lighting problems before they count. Check both."
+principle: "Use the practice question to test your setup and your timing. Small fixes beforehand make a big difference."

@@ -1,0 +1,20 @@
+set: online-teen
+category: feeds
+order: 2
+title: "Not like them"
+topic: "Comparison"
+draft: false
+scene: bedroom:0
+situation: "You've been scrolling through accounts full of perfect skin and bodies. You've started skipping lunch and hating photos of yourself, and a friend has noticed you're not eating."
+question: "What is the best call?"
+options:
+  - text: "Follow more fitness accounts to motivate yourself to change."
+    call: risky
+    why: "More comparison usually makes the feelings stronger, not weaker. Feeds learn what you watch and show you more of it."
+  - text: "Take a break from the app for a week, and see if it helps."
+    call: okay
+    why: "A break can really help. But skipping meals and hating how you look are worth talking about with someone, not just waiting out."
+  - text: "Unfollow accounts that make you feel worse, and talk to someone."
+    call: best
+    why: "Many photos online are filtered, edited or posed, so you're comparing yourself with something unreal. Skipping meals is a sign to get support, from a trusted adult, your GP or a helpline."
+principle: "Feeds are full of edited, posed photos. If they make you feel worse about yourself, unfollow, and tell someone you trust."

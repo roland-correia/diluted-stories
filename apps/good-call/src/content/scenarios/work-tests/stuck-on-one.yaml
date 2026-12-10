@@ -1,0 +1,20 @@
+set: work-tests
+category: tests
+order: 3
+title: "Stuck on one"
+topic: "Pacing"
+draft: false
+scene: desk:0
+situation: "You're halfway through a timed numerical test. You've spent nearly four minutes on one question with a complicated table, and you still don't have the answer."
+question: "What is the best call?"
+options:
+  - text: "Keep going until you crack it. Leaving it would be giving up."
+    call: risky
+    why: "Every minute on one question is time taken from others you might answer quickly. In most tests, each question is worth the same."
+  - text: "Make your best choice, or skip it if the test allows, and move on."
+    call: best
+    why: "Timed tests reward pacing. Check the instructions before you start to see whether you can come back to questions, then don't let one hard item cost you several easier ones."
+  - text: "Rush every question from now on to make up the time."
+    call: okay
+    why: "Moving faster helps, but rushing every question is likely to cost more marks than one hard item. Find a steady pace instead."
+principle: "In a timed test, don't let one hard question eat your time. Read the instructions first, keep a steady pace, and move on when you're stuck."

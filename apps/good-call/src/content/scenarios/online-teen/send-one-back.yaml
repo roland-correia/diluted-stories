@@ -1,0 +1,30 @@
+set: online-teen
+category: nudes
+order: 1
+title: "Send one back?"
+topic: "Being asked for a nude"
+draft: false
+chat:
+  app: snap
+  with: "Leo"
+  messages:
+    - from: "them"
+      text: "ur actually so fit"
+    - from: "them"
+      text: "send me something 😏 I’ll send one back"
+situation: "You're fourteen. Leo, who's in Year 11, has been snapping you for a couple of weeks, and you really like him. Tonight he asks for a nude."
+question: "What is the best call?"
+options:
+  - text: "Send a meme instead, to change the subject without a row."
+    call: okay
+    why: "It gets you out of the moment, which can feel easier. But he may keep asking. Being clear once is often what stops it."
+  - text: "Say no, simply: \"Not happening.\" You don't need a reason."
+    call: best
+    why: "You never owe anyone a photo. A sexual image of anyone under 18 is illegal to make or send, even of yourself, and once it's sent you can't control where it goes. Someone who really likes you will take no for an answer."
+  - text: "Send one with your face hidden, only to him."
+    call: risky
+    why: "Hiding your face doesn't make it legal or safe. Images get screenshotted, saved and shared, and a room, clothes or a tattoo can still show who it is."
+  - text: "Ask him to send one first, so you know he's serious."
+    call: risky
+    why: "That means him sending you an illegal image of someone under 18, and it puts more pressure on you to send one back. Trust isn't proved with photos."
+principle: "You never owe anyone a nude. Under 18, making or sending one is illegal, even of yourself. A clear no is enough."

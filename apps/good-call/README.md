@@ -92,6 +92,11 @@ scene (see below).
 3. Add its name to the `set` list in `src/content.config.ts`.
 4. Create `src/content/scenarios/<set>/` and add scenarios to it.
 5. Give each module a lesson or a brief, and a default scene (see below).
+6. If the course follows the RSE guidance, give each of its categories a `strand` in `site.ts`
+   (`relationships` or `sex`), and a question to talk about at home in `src/lib/talk.ts`. The
+   strand shows on the course page, the parents page and the schools page. Keep safety and the law
+   (consent, image law, strangulation) in `relationships`, so a pupil withdrawn from sex education
+   still learns them.
 
 The parenting courses (`parent-newborn` to `parent-teen`, then `parent-adoption` and `parent-you`)
 are on the home page's "Parenting, age by age" shelf in the order they are written in `site.ts`,
@@ -107,7 +112,8 @@ Every module starts with one idea and ends with one habit (`src/lib/modules.ts`)
   Each section becomes one card, so keep them short. A two-column table becomes flip cards, a wider
   table and `points` become cards that open, quoted phrases become speech bubbles, and `ordered`
   items become a self-check with boxes to tick. Respect First and Dating, apps and online life have
-  lessons; the other courses have briefs.
+  lessons, as do Nudes and the law (Growing up online) and Know the tests (Assessment tests); the rest
+  have briefs.
 - **Key words and what you learned** (`src/lib/takeaways.ts`) are in every module. Key words come
   before the questions: four or five terms in plain English, as cards to think about and then turn
   over. What you learned comes after them: three lessons, each from one of the module's questions
@@ -118,7 +124,18 @@ Every module starts with one idea and ends with one habit (`src/lib/modules.ts`)
   "Did you try it?" from the next day (`src/scripts/habits.ts`). Trying it earns points and the
   Follow-through achievement. Plans are listed on the Profile tab.
 
+- **A fact** (`src/lib/facts.ts`) can follow what you learned: one or two sentences with a source a
+  teacher could check. Only add one you have checked against its source; no fear statistics.
+
 Why it works this way, with sources: [docs/learning-science.md](docs/learning-science.md).
+
+## Seasons
+
+A season (`src/lib/seasons.ts`) takes one course a module a week, over six weeks, with a finale: a
+recap, a five-word key-word check and a certificate kept on the device. Its page
+(`src/pages/seasons/[season].astro`, with `src/scripts/seasons.ts`) shows each episode's date, and
+"Open it early". Every module stays open in the course itself; a season only plans the weeks. A
+module still in review (all its scenarios drafts) is left out of a season automatically.
 
 ## Scenes
 
@@ -175,8 +192,10 @@ before the page paints, so it never flashes. Without JavaScript it never appears
   opens a pop-up using the browser's popover; `src/scripts/info.ts` covers older browsers.
 - Saved courses are on Explore: the bookmark beside the title opens a half-screen sheet
   (`src/scripts/saved.ts`) with one sideways-scrolling shelf.
-- About, Disclaimer and Privacy are separate pages, linked from the footer with Cookies. About's
-  Donate button is a placeholder until a payment link exists.
+- About, Disclaimer, Privacy and Accessibility are separate pages, linked from the footer with
+  Cookies, Parents (`/parents/`: what counts as sex education, withdrawal, how answers are judged,
+  questions for home) and Schools (`/schools/`: what the courses cover against the RSHE guidance,
+  and what they do not). About's Donate button is a placeholder until a payment link exists.
 
 ## Text and spacing
 
@@ -234,6 +253,9 @@ src/lib/game.ts          the character, points, achievements, streak and time ru
 src/lib/modules.ts       each module's idea and habit, and the moments a habit can be tied to
 src/lib/lessons.ts       lessons: cards to tap through before a module's questions
 src/lib/takeaways.ts     each module's key words, and what you learned from its questions
+src/lib/facts.ts         one checked fact, with its source, for some modules
+src/lib/talk.ts          a question to talk about at home, for each RSE module (the parents page)
+src/lib/seasons.ts       seasons: a course one module a week
 src/lib/option-order.ts  the fixed shuffle each scenario shows its answers in
 src/lib/scenes.ts        the illustrated scenes; scene-map.ts says which scene each scenario uses
 src/lib/narration.ts     what Listen says; speech.ts (pronunciation), voice-clips.ts (the recorded clips)
@@ -257,11 +279,14 @@ src/styles/global.css    colours, type and layout, all in one place
 Choices worth knowing about:
 
 - **No timer, but the first answer counts.** Visitors can take as long as they like, then make the
-  call. It cannot be changed, on that visit or a later one, so it is their real first judgement.
+  call. "Make the call" reads "Take a moment" for three seconds after the choices first come into view, and a call made
+  within two seconds after that gets one gentle "Take a moment" first; a second tap makes it. It cannot be changed, on that visit or a later one, so it is their real first judgement.
   They can still compare the reasons for the other answers afterwards.
 - **Three verdicts, not right and wrong.** Each has a label and a mark, so it never depends on colour.
 - **The quiz is progressive enhancement.** Without JavaScript every reason is on the page, so each
   scenario reads as a worked example.
+- **Breaks are offered between modules** by default, or every 15 or 25 minutes, or never (the
+  reading settings). Never in the middle of a question.
 - **Nothing leaves the browser.** Answers, the character, time and reading settings are kept in
   `localStorage`. There is no account, no analytics and no third-party request: scenes are drawn in
   the browser and fonts are served from this site. Calendar reminders are files made on the device.
@@ -272,6 +297,13 @@ Choices worth knowing about:
 - **Links use `href()`** from `src/lib/paths.ts`, so nothing hard-codes the `/projects/good-call` base path.
 
 ## Before this is promoted
+
+**Drafts waiting for specialist review.** These are written from official guidance but stay
+`draft: true` (hidden from the live site) until a specialist charity has reviewed them:
+`consent/a-wedding-abroad`, `consent/a-special-ceremony` and `consent/proof-for-the-family` (forced
+marriage, FGM, virginity testing), and `online-teen/easy-money`, `online-teen/just-drop-this-off` and
+`online-teen/you-owe-us` (money mules, county lines, debt bondage). Their modules, Family pressure
+and Exploitation, appear once any of their scenarios is published.
 
 The scenarios are first versions. The Disclaimer page (`/disclaimer/`) says so. They have not been reviewed by a consent
 educator, a lawyer or a recruiter. The legal points (capacity to consent, sleep, agreed conditions,

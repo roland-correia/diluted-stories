@@ -9,6 +9,9 @@ export const PROGRESS_EVENT = 'gc:progress';
 /** Sent on a scenario's element when a call is made there, with { call } as its detail. */
 export const CALL_EVENT = 'gc:call';
 
+/** Sent on a scenario's element when its pause to think starts or ends (src/scripts/scenario.ts). */
+export const THINK_EVENT = 'gc:think';
+
 export type Call = 'best' | 'okay' | 'risky';
 
 export interface Answer {

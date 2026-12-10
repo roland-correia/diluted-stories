@@ -1,0 +1,140 @@
+---
+// For schools: what the courses cover against the RSHE statutory guidance, which
+// modules are relationships or sex education, what Good Call does not cover, and
+// what is still being reviewed. Linked from the footer and the parents page.
+//
+// Keep the references in step with the guidance: re-check every September, and
+// whenever a law it lists changes.
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/paths';
+import { getLiveSets, sectionsOf } from '../lib/scenarios';
+import { sets, strands } from '../lib/site';
+
+const GUIDANCE =
+  'https://assets.publishing.service.gov.uk/media/6970e7e67e827090d02d42e0/Relationships_education_relationships_and_sex_education__RSE__and_health_education__for_intro_1_September_2026_.pdf';
+
+const courses = (await getLiveSets())
+  .map(({ id, scenarios }) => ({ id, set: sets[id], modules: sectionsOf(id, scenarios).filter((section) => section.strand) }))
+  .filter((course) => course.modules.length > 0);
+
+// What the courses cover, with the secondary content they support.
+const covered: [string, string][] = [
+  ['Consent, pressure, capacity and stepping in as a bystander', 'Being safe 1 to 5'],
+  ['Coercive control and stalking, named as crimes', 'Being safe 9 and 10'],
+  ['Strangulation: an offence whether or not it causes injury', 'Being safe 14'],
+  ['How porn can distort expectations of sex and consent', 'Respectful relationships 11; Online safety 11; Being safe 15'],
+  ['Misogynistic influencers and incel communities, with a way out that does not shame', 'Respectful relationships 12'],
+  ['The law on sexual images of under-18s, including AI-made images, and Report Remove', 'Online safety 5 and 6'],
+  ['Deepfakes: how they are made and spread, and the harm they do', 'Online safety 7'],
+  ['Sextortion, phishing and other scams', 'Online safety 14'],
+  ['AI chatbots and companion apps, and the closeness they imitate', 'Online safety 15'],
+  ['Same-sex couples included in everyday scenarios, not set apart', 'Paragraph 68'],
+];
+---
+
+<Base
+  title="For schools"
+  description="How Good Call's courses map to the RSHE statutory guidance: what is covered, which modules are sex education, and what is not covered."
+  path="/schools/"
+>
+  <h1>For schools</h1>
+
+  <div class="longform">
+    <section class="page-section prose" aria-labelledby="fit-title">
+      <h2 id="fit-title">Where Good Call fits</h2>
+      <p>
+        Good Call is short scenario practice: a situation, a choice, and the reason for every answer. It supports your
+        relationships and sex education (RSE) programme; it is not a full scheme of work. It is written for England,
+        against the Department for Education's statutory guidance in force from 1 September 2026.
+      </p>
+      <ul class="ticks">
+        <li><span><b>Growing up online</b> and <b>Respect First</b>: from age 13 (Respect First's porn modules from 16).</span></li>
+        <li><span><b>Dating, apps and online life</b>: from age 16.</span></li>
+        <li><span><b>Sex, consent and healthy relationships</b>: written for adults. Read it before choosing parts for older pupils.</span></li>
+        <li>Every scenario, answer and reason is public, so parents can see all of it, as paragraphs 56 to 60 of the guidance expect.</li>
+        <li>No accounts, no tracking and no advertising. Answers stay on the pupil's device.</li>
+      </ul>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="covered-title">
+      <h2 id="covered-title">What the courses cover</h2>
+      <p>The secondary content each topic supports, as numbered in the guidance's content boxes.</p>
+      <ul class="parent-modules">
+        {
+          covered.map(([topic, ref]) => (
+            <li>
+              <b>{topic}</b>
+              <small class="fine">{ref}</small>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="strand-title">
+      <h2 id="strand-title">Relationships or sex education</h2>
+      <p>
+        Parents can ask to withdraw a child from sex education, but not from relationships or health education. So
+        each module is marked <b>{strands.relationships.short}</b> or <b>{strands.sex.short}</b>. These are our
+        suggestions; your RSE policy decides. Safety and the law, including consent, image law and strangulation, are
+        marked as relationships education so a withdrawn pupil still learns them.
+      </p>
+      {
+        courses.map((course) => (
+          <section class="parent-course" aria-labelledby={`school-${course.id}`}>
+            <h3 id={`school-${course.id}`}>
+              <a href={href(`/courses/${course.id}/`)}>{course.set.name}</a>
+            </h3>
+            <ul class="parent-modules">
+              {course.modules.map((module) => (
+                <li>
+                  <span class="parent-module-head">
+                    <b>{module.name}</b>
+                    <em class={`strand strand-${module.strand}`}>{strands[module.strand!].short}</em>
+                  </span>
+                  <small class="fine">{module.blurb}</small>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </section>
+
+    <section class="page-section prose" aria-labelledby="not-title">
+      <h2 id="not-title">What Good Call does not cover</h2>
+      <ul class="ticks">
+        <li>
+          Contraception, sexually transmitted infections, PrEP and PEP, and pregnancy choices. These come up only
+          briefly, in the 16+ course, with NHS services to turn to. Teach them in your own sexual health lessons.
+        </li>
+        <li>Health education, such as mental wellbeing, drugs, alcohol and physical health, beyond where it meets a relationships scenario.</li>
+        <li>
+          Most of the law list in paragraph 63: gambling, knives and weapons, extremism and radicalisation, the age of
+          criminal responsibility and Gillick competence. Hate crime is covered in part by the racism course.
+        </li>
+        <li>The law on biological sex and gender reassignment.</li>
+      </ul>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="review-title">
+      <h2 id="review-title">Still being reviewed</h2>
+      <p>
+        Two modules are written but not yet published: <b>Family pressure</b>, in the adult consent course (forced
+        marriage, female genital mutilation and virginity testing; Families 5, Being safe 12 and 13), and
+        <b>Exploitation</b>, in Growing up online (grooming, county lines and money mules; Being safe 11). They follow official guidance, and will be published once a specialist
+        charity has reviewed them.
+      </p>
+      <p>
+        None of Good Call's scenarios have yet been reviewed by a subject specialist. Please read a module before
+        using it with a class, as the guidance asks you to do with any outside resource.
+      </p>
+      <p class="fine">
+        Source: <a href={GUIDANCE} target="_blank" rel="noopener">Department for Education, RSHE statutory guidance (2025)</a>.
+        Checked 9 December 2026.
+      </p>
+    </section>
+
+    <p class="fine">For families, see the <a href={href('/parents/')}>parents and carers page</a>.</p>
+  </div>
+</Base>

@@ -5,6 +5,7 @@
 // - "Did you try it?", asking about a habit planned on an earlier day (src/scripts/habits.ts),
 // - a card leading straight back into the course the visitor was last reading, with
 //   its progress module by module and the next module named (src/scripts/books.ts).
+// Under the shelves, seasons: a course one module a week (src/pages/seasons/).
 import Base from '../layouts/Base.astro';
 import Book from '../components/Book.astro';
 import BookCover from '../components/BookCover.astro';
@@ -94,6 +95,13 @@ const shelves = [
       </section>
     ))
   }
+
+  <a class="season-card" href={href('/seasons/')}>
+    <span>
+      <b>Try a season</b>
+      <span>One module a week for six weeks, with a finale at the end.</span>
+    </span>
+  </a>
 
   <a class="btn ghost block" href={href('/explore/')}>Search every course</a>
 

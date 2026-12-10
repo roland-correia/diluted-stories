@@ -1,0 +1,23 @@
+set: consent
+category: pressure
+order: 10
+title: "Like in the videos"
+topic: "Strangulation"
+draft: false
+scene: bedroom:1
+situation: "You've been seeing Sam for a few months. Things are getting heated when Sam asks, \"Can I put my hand on your neck? Just a bit, like in the videos.\""
+question: "What is the best call?"
+options:
+  - text: "Go along with it, but ask Sam to keep it very light."
+    call: risky
+    why: "There is no safe way to do it. Even light pressure on the neck can make someone pass out within seconds, and injuries inside the neck often don't show at first. Agreeing to keep things going is pressure, not a free choice."
+  - text: "Say no, and tell Sam why: pressure on the neck is dangerous."
+    call: best
+    why: "You can say no to anything, and this no has a serious reason behind it. Pressure on the neck can cause unconsciousness, brain injury or death, often with no warning. In England and Wales, strangling someone is a crime even if it leaves no mark."
+  - text: "Say \"Maybe another time\", so the mood isn't spoiled."
+    call: okay
+    why: "It gets you out of it tonight, but leaves the door open to something you don't want and that is genuinely dangerous. A clear no now is kinder to both of you than a maybe you have to turn down again."
+  - text: "Agree, because Sam asked first, which makes it OK."
+    call: risky
+    why: "Asking is good, and you are still allowed to say no. Being asked doesn't make something safe: pressure on the neck is dangerous whoever agrees to it."
+principle: "You can say no to anything. Pressure on the neck is never safe, and in England and Wales strangling someone is a crime even if it leaves no mark."

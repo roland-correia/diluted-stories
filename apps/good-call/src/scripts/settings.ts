@@ -1,5 +1,5 @@
-// Reading settings: text size, spacing, text alignment, background and the
-// read-aloud voice.
+// Reading settings: text size, spacing, text alignment, background, the
+// read-aloud voice and when to offer a break.
 // Saved in this browser's localStorage. The tiny inline script in Base.astro
 // applies them before first paint; this file wires up the dialog and saves changes.
 
@@ -14,6 +14,7 @@ const allowed = {
   align: ['left', 'justify'],
   bg: ['auto', 'soft', 'cream', 'dark'],
   voice: ['natural', 'device'],
+  breaks: ['module', '15', '25', 'off'],
 } as const;
 
 type SettingName = keyof typeof allowed;

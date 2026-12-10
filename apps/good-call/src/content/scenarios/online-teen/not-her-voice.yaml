@@ -1,0 +1,23 @@
+set: online-teen
+category: ai
+order: 1
+title: "That's not her voice"
+topic: "Deepfakes"
+draft: false
+scene: school:2
+situation: "A voice note is going round your year. It sounds exactly like Maya, saying horrible things about Jas and Ruby. Maya swears she never said it, and someone says there's an app that can copy anyone's voice from a few videos."
+question: "What is the best call?"
+options:
+  - text: "Share it, so people can decide for themselves."
+    call: risky
+    why: "Most people will believe what they hear, and the damage to Maya is done before anyone checks. Sharing a fake spreads the lie."
+  - text: "Don't share it, say it could be fake, and tell a teacher."
+    call: best
+    why: "AI can copy voices and faces, so a recording isn't proof any more. Not sharing it stops it spreading, and a teacher can find out who made it. Maya, Jas and Ruby all need support."
+  - text: "Stay out of it until you know whether it's real."
+    call: okay
+    why: "Not sharing it is good. But staying silent while a friend is targeted leaves her on her own. You can support Maya without knowing everything."
+  - text: "Confront Maya in front of everyone and ask her to apologise."
+    call: risky
+    why: "If it's a fake, you've joined in with whoever made it. Find out first, and talk to her privately."
+principle: "Voices and videos can be faked with AI. Don't share something that could wreck someone's reputation. Question it, support people and report it."

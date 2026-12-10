@@ -1,0 +1,19 @@
+set: work-tests
+category: warehouse
+order: 3
+title: "The shortcut"
+topic: "Targets and honesty"
+draft: false
+situation: "You're behind your pick rate. A colleague shows you a shortcut: skip the barcode scan on each item and scan the box label instead. \"Everyone does it, nobody checks.\""
+question: "What is the best call?"
+options:
+  - text: "Keep scanning properly, and tell your team leader about the rate."
+    call: best
+    why: "Scans exist so customers get the right items. Skipping them causes errors that cost time later. Being honest about the rate lets your manager help, with training or a realistic target."
+  - text: "Use the shortcut, just until you've caught up."
+    call: risky
+    why: "Skipped checks lead to wrong orders, and if they're discovered, it's your name on the scans. Honesty is the safer choice."
+  - text: "Keep scanning properly, and say nothing about the rate."
+    call: okay
+    why: "Doing the job properly is right. But staying quiet means the pressure goes on. A team leader can't help with a problem they don't know about."
+principle: "Don't cut corners on checks to hit a target. Do it properly, and tell your manager if the target is a struggle."

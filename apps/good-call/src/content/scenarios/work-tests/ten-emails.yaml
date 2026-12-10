@@ -1,0 +1,22 @@
+set: work-tests
+category: in-tray
+order: 1
+title: "Ten emails, one hour"
+topic: "Prioritising"
+draft: false
+situation: "In an in-tray exercise, you have one hour and ten emails, including a manager asking for figures by 11am, a customer complaint, a room booking, an IT newsletter and a leaving-drinks invite."
+question: "What should you do first?"
+options:
+  - text: "Skim all ten quickly, then sort them by deadline and impact."
+    call: best
+    why: "In-tray exercises test prioritising. Reading everything first means you don't miss something urgent at the bottom, and you can plan your hour."
+  - text: "Start straight away on the manager's figures, needed by 11am."
+    call: okay
+    why: "It may well be the top priority, but you only know that once you've seen everything. A two-minute skim first is worth it."
+  - text: "Work through them in the order they arrived."
+    call: risky
+    why: "The order things arrive in rarely matches how urgent they are. You could run out of time before reaching the important one."
+  - text: "Clear the easy ones first, like the newsletter and the invite."
+    call: risky
+    why: "Quick wins feel productive, but they use time the urgent work needs."
+principle: "With an in-tray, read everything first, then prioritise by deadline and impact. Urgent and important comes before easy."

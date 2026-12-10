@@ -1,0 +1,20 @@
+set: work-tests
+category: style
+order: 2
+title: "Their values"
+topic: "Preparing"
+draft: false
+scene: desk:0
+situation: "The employer's website lists its values, such as \"Own it\" and \"Customers first\". Your questionnaire is tomorrow."
+question: "What is the best call?"
+options:
+  - text: "Learn the values by heart, and strongly agree with anything that sounds like them."
+    call: risky
+    why: "Extreme answers to everything can look unrealistic, and many questionnaires check for consistency. It also hides the real you."
+  - text: "Don't read them. It's all about personality."
+    call: okay
+    why: "Honesty matters most, but the values tell you what the job involves day to day. Ten minutes of reading helps you decide whether you'd enjoy it, and prepares you for the interview."
+  - text: "Read them, and think of real examples of when you've done each one."
+    call: best
+    why: "Knowing what an employer values helps you understand the questions and gives you examples for the interview. Your answers should still be honest: the aim is to show where you really fit."
+principle: "Read an employer's values to understand the job, not to game the test. Prepare real examples, and answer honestly."

@@ -1,0 +1,30 @@
+set: online-teen
+category: feeds
+order: 1
+title: "Alpha talk"
+topic: "Misogyny online"
+draft: false
+chat:
+  app: text
+  with: "Kofi"
+  messages:
+    - from: "them"
+      text: "this guy is literally right tho 💯"
+    - from: "them"
+      text: "girls only want u if ur rich"
+situation: "Kofi keeps sending you clips from an influencer who says girls are \"property\" and real men control their girlfriends. Kofi used to be a laugh, but he's started talking like this at school."
+question: "What is the best call?"
+options:
+  - text: "Send a laughing emoji back. It's only content, after all."
+    call: risky
+    why: "These videos are made to spread, and a laugh tells Kofi you agree. Misogyny for clicks still shapes how people treat each other."
+  - text: "Mute Kofi and stop replying, so the clips stop reaching you."
+    call: okay
+    why: "Protecting your own feed is fine. But Kofi may be getting pulled further in, and you might be one of the few people he'd listen to."
+  - text: "Tell Kofi the clips are harmful, and talk it through without mocking him."
+    call: best
+    why: "Calm, honest pushback from a friend often works better than a lecture. Content like this makes money from outrage and can push people towards treating others badly. Staying friends keeps the conversation open."
+  - text: "Post one of the clips in the group chat so everyone can laugh at it."
+    call: risky
+    why: "Even to mock it, sharing puts it in front of more people, and videos like this earn from every view."
+principle: "Misogyny sells online because outrage gets clicks. Don't share it, and if a friend is getting pulled in, talk to them."

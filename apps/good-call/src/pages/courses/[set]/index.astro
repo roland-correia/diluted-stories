@@ -10,7 +10,7 @@ import Support from '../../../components/Support.astro';
 import Footer from '../../../components/Footer.astro';
 import Scene from '../../../components/Scene.astro';
 import { getLiveSets, sectionsOf, type Scenario, type Section } from '../../../lib/scenarios';
-import { sets, type SetId } from '../../../lib/site';
+import { sets, strands, type SetId } from '../../../lib/site';
 import { courses, categories } from '../../../lib/courses';
 import { sceneForTopic } from '../../../lib/scene-map';
 import { href } from '../../../lib/paths';
@@ -33,6 +33,9 @@ const minutes = Math.max(5, Math.round((scenarios.length * 1.5) / 5) * 5);
 const reader = href(`/practice/${id}/`);
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const isWork = set.group === 'work';
+// Courses that follow the RSE guidance label each module, so parents and schools can see
+// which parts count as sex education (see /parents/).
+const hasStrands = topics.some((topic) => topic.strand);
 ---
 
 <Base title={set.name} description={`${course.tagline}. ${set.intro}`} path={`/courses/${id}/`} chrome="bare">
@@ -82,6 +85,7 @@ const isWork = set.group === 'work';
                   <Scene spec={sceneForTopic(id, topic.id)} seed={`${id}/${topic.id}`} size="thumb" />
                   <span>
                     <b>{topic.name}</b>
+                    {topic.strand && <em class={`strand strand-${topic.strand}`}>{strands[topic.strand].short}</em>}
                     <small data-topic-status>{plural(topic.scenarios.length, 'question')}</small>
                   </span>
                 </a>
@@ -90,6 +94,14 @@ const isWork = set.group === 'work';
           })
         }
       </ul>
+      {
+        hasStrands && (
+          <p class="fine">
+            Each module is marked as relationships or sex education, as the government's RSE guidance defines them.
+            The school decides; these labels are our suggestion. <a href={href('/parents/')}>For parents and carers</a>
+          </p>
+        )
+      }
     </section>
 
     {

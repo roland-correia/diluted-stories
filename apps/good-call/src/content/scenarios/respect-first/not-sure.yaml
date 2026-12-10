@@ -6,27 +6,27 @@ topic: If unsure, ask
 draft: false
 
 situation: |
-  You and your partner, Grace, are kissing on the sofa. You'd like to go further, but you honestly can't tell whether she wants to.
+  You and your boyfriend, Ollie, are kissing on the sofa. You'd like to go further, but you honestly can't tell whether he wants to.
 
 question: What is the best call?
 
 options:
-  - text: Keep things where they are, and wait for her to make the next move if she wants.
+  - text: Keep things where they are, and wait for him to make the next move if he wants.
     call: okay
     why: >-
-      You aren't pushing, which matters. But you are still guessing what she wants, and a simple question
+      You aren't pushing, which matters. But you are still guessing what he wants, and a simple question
       would settle it.
 
-  - text: 'Stop and ask, "Is this OK? We can just chill." Then go with her answer.'
+  - text: 'Stop and ask, "Is this OK? We can just chill." Then go with his answer.'
     call: best
     why: >-
       If you're not sure, asking is the answer. A confident, caring question isn't a mood-killer, and it
       means you both know where you stand.
 
-  - text: Carry on. She'll say if she wants to stop.
+  - text: Carry on. He'll say if he wants to stop.
     call: risky
     why: >-
-      "She didn't say no" is not consent. The law asks whether a belief in consent was reasonable, and what
+      "He didn't say no" is not consent. The law asks whether a belief in consent was reasonable, and what
       steps were taken to check.
 
 principle: >-

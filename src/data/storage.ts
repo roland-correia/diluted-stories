@@ -7,9 +7,9 @@
 // below. Setting a cookie or adding analytics also means asking for permission
 // first, so it needs a consent banner as well as a line here.
 //
-// Keys come from: src/scripts/settings.ts, apps/good-call/src/scripts/{settings,progress,store,deck}.ts,
+// Keys come from: src/scripts/settings.ts, apps/good-call/src/scripts/{settings,progress,store,deck,seasons}.ts,
 // apps/5-minute-mandarin/src/scripts/{settings,progress}.ts and apps/5-minute-mandarin/src/app/store.ts.
-export const STORAGE_UPDATED = '28 November 2026';
+export const STORAGE_UPDATED = '9 December 2026';
 
 export const storage = [
   {
@@ -19,7 +19,7 @@ export const storage = [
   },
   {
     key: 'gc-settings',
-    what: 'The same reading settings, for Good Call, plus text alignment.',
+    what: 'The same reading settings, for Good Call, plus text alignment, the read-aloud voice and when to offer a break.',
     where: 'Good Call',
   },
   {
@@ -30,6 +30,11 @@ export const storage = [
   {
     key: 'gc-profile',
     what: 'Your character (its name, who you play and its background colour), the courses you saved, the course you read last, the habits you planned at the end of modules and how they went, and which achievements and new characters you have already been shown.',
+    where: 'Good Call',
+  },
+  {
+    key: 'gc-seasons',
+    what: 'The seasons you follow: the day you started each one, any episodes you opened early, and the day you finished it.',
     where: 'Good Call',
   },
   {

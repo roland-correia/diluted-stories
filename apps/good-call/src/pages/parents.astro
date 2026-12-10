@@ -1,0 +1,117 @@
+---
+// For parents and carers: everything is public, how answers are judged, what counts
+// as sex education (so parents know what a withdrawal request would cover), and a
+// question to talk about at home for each module. Linked from the footer and from
+// the course pages that label their modules.
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/paths';
+import { getLiveSets, sectionsOf } from '../lib/scenarios';
+import { sets, strands, calls } from '../lib/site';
+import { talkFor } from '../lib/talk';
+
+// The courses that follow the RSE guidance: those whose modules carry a strand.
+const courses = (await getLiveSets())
+  .map(({ id, scenarios }) => ({ id, set: sets[id], modules: sectionsOf(id, scenarios).filter((section) => section.strand) }))
+  .filter((course) => course.modules.length > 0);
+---
+
+<Base
+  title="For parents and carers"
+  description="What Good Call teaches, which parts count as sex education, how answers are judged, and questions to talk about at home."
+  path="/parents/"
+>
+  <h1>For parents and carers</h1>
+
+  <div class="longform">
+    <section class="page-section prose" aria-labelledby="see-title">
+      <h2 id="see-title">You can see everything</h2>
+      <p>
+        Every scenario, answer, reason and key word on Good Call is public. You do not need an account to read them, and
+        nothing is hidden from parents. Try a module yourself: it is the same as your child sees.
+      </p>
+      <p><a href={href('/explore/')}>Browse every course</a></p>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="judged-title">
+      <h2 id="judged-title">How answers are judged</h2>
+      <p>
+        Real situations are rarely just right or wrong, so there are three verdicts: <b>{calls.best.label}</b>,
+        <b>{calls.okay.label}</b> and <b>{calls.risky.label}</b>. Every answer comes with its reason, whichever is
+        chosen, and the reasons talk about the choice, never the person.
+      </p>
+      <ul class="ticks">
+        <li>The first answer is the one that counts, so it reflects real judgement, not trial and error.</li>
+        <li>There are no leaderboards and no class rankings. Answers stay on the device.</li>
+        <li>Nobody is shamed. Where something has gone wrong, the message is that it is never the victim's fault, and where to get help.</li>
+      </ul>
+      <p><a href={href('/about/')}>More about how Good Call works</a></p>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="withdraw-title">
+      <h2 id="withdraw-title">Relationships, sex education and withdrawal</h2>
+      <p>
+        In England, schools teach relationships and sex education (RSE) and health education, following the
+        Department for Education's statutory guidance. What a parent can and cannot withdraw a child from is set out
+        there:
+      </p>
+      <ul class="ticks">
+        <li>Parents can ask for their child to be withdrawn from some or all of sex education taught as part of RSE.</li>
+        <li>Parents cannot withdraw a child from relationships education or health education, or from science lessons, including puberty and reproduction.</li>
+        <li>In secondary school, the head teacher can refuse a request in exceptional circumstances, for example because of a safeguarding concern.</li>
+        <li>From three terms before they turn 16, a young person can choose to opt back into sex education.</li>
+        <li>Parents can ask to see all the materials a school uses.</li>
+      </ul>
+      <p>
+        Good Call marks each module in these courses as <b>{strands.relationships.name.toLowerCase()}</b> or
+        <b>{strands.sex.name.toLowerCase()}</b>. The labels are our suggestion: the school decides, and its RSE policy
+        says how. Topics about staying safe and the law, such as consent, image law and strangulation, are marked as
+        relationships education so every young person can learn them.
+      </p>
+      <p class="fine">
+        Source: <a href="https://assets.publishing.service.gov.uk/media/6970e7e67e827090d02d42e0/Relationships_education_relationships_and_sex_education__RSE__and_health_education__for_intro_1_September_2026_.pdf" target="_blank" rel="noopener">Department for Education, RSHE statutory guidance (2025), paragraphs 16 to 21 and 56 to 60</a>.
+      </p>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="talk-title">
+      <h2 id="talk-title">Module by module, with something to talk about</h2>
+      <p>
+        One open question for each module, to start a conversation at home. Ask for their view, not a confession, and
+        listen more than you talk.
+      </p>
+      {
+        courses.map((course) => (
+          <section class="parent-course" aria-labelledby={`course-${course.id}`}>
+            <h3 id={`course-${course.id}`}>
+              <a href={href(`/courses/${course.id}/`)}>{course.set.name}</a>
+            </h3>
+            {'note' in course.set && <p class="fine">{course.set.note}</p>}
+            <ul class="parent-modules">
+              {course.modules.map((module) => (
+                <li>
+                  <span class="parent-module-head">
+                    <b>{module.name}</b>
+                    <em class={`strand strand-${module.strand}`}>{strands[module.strand!].short}</em>
+                  </span>
+                  {talkFor(course.id, module.id) && <p>“{talkFor(course.id, module.id)}”</p>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </section>
+
+    <section class="page-section prose" aria-labelledby="help-title">
+      <h2 id="help-title">If you are worried about a child</h2>
+      <p>
+        Talk to the school's designated safeguarding lead. The NSPCC helpline gives advice to adults worried about a
+        child. If a child is in immediate danger, call 999.
+      </p>
+      <p><a href="https://www.nspcc.org.uk/" target="_blank" rel="noopener">NSPCC</a></p>
+    </section>
+
+    <p class="fine">
+      For teachers, what each course covers against the guidance is on the <a href={href('/schools/')}>schools page</a>.
+    </p>
+  </div>
+</Base>

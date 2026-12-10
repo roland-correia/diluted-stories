@@ -461,6 +461,9 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 .topic-card > span { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.7rem 0.8rem 0.8rem; }
 .topic-card b { font-size: var(--t-sm); line-height: 1.3; }
 .topic-card small { color: var(--muted); font-size: var(--t-xs); }
+/* Relationships or sex education, on modules in courses that follow the RSE guidance. */
+.strand { align-self: flex-start; font-style: normal; font-size: var(--t-xs); font-weight: 700; line-height: 1.2; padding: 0.15rem 0.5rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.strand-sex { border-color: var(--okay-line); background: var(--okay-bg); color: var(--okay-ink); }
 .topic-card.done { border-color: var(--best-line); }
 
 .charities { display: flex; flex-direction: column; gap: 0.6rem; }
@@ -720,6 +723,8 @@ html[data-size='lg'] .go-btn svg { display: none; }
 /* "Make the call" is the moment of decision: it takes the gold of points. */
 .go-btn.calling { background: #e2c068; color: #1c1503; box-shadow: 0 4px 0 #a8862f; }
 .go-btn.calling svg { display: none; }
+/* The question's short pause to think (src/scripts/scenario.ts). */
+.go-btn[aria-disabled='true'] { opacity: 0.65; cursor: default; transform: none; }
 .go-btn.nudge svg { animation: nudge 2.2s ease-in-out infinite; }
 @media (max-width: 359px) {
   .round-btn { width: 3rem; height: 3rem; }
@@ -828,6 +833,10 @@ html[data-size='lg'] .go-btn svg { display: none; }
 .recap-from b { color: var(--accent); font-weight: 800; }
 .recap-from:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .recap-item p { margin-top: 0.25rem; font-weight: 600; line-height: 1.4; }
+.fact { padding: 0.85rem 0.95rem; border-radius: 16px; border: 2px dashed var(--line); display: flex; flex-direction: column; gap: 0.3rem; }
+.fact-head { font-size: var(--t-xs); font-weight: 800; color: var(--accent); letter-spacing: 0.01em; }
+.fact p { line-height: 1.45; }
+.fact-source { font-size: var(--t-xs); color: var(--muted); overflow-wrap: anywhere; }
 
 /* Phrases to say, as speech bubbles. */
 .bubbles { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
@@ -897,7 +906,7 @@ html[data-size='lg'] .go-btn svg { display: none; }
 }
 .planned:not([hidden]) .planned-line svg { animation: badge-pop 0.5s var(--bounce) both; }
 
-/* ---------------------------------------------------------------- the break after five calls */
+/* ---------------------------------------------------------------- the break between modules */
 dialog.brain-break {
   width: calc(100% - 2rem); max-width: 24rem; padding: 1.5rem 1.25rem 1.25rem; border: 1px solid var(--line); border-radius: 26px;
   background: var(--ground); color: var(--ink); text-align: center;
@@ -1081,6 +1090,8 @@ html[data-bg='dark'] .chat { --theirs: #233029; --theirs-ink: #eef3ec; --head: v
 .why[data-call='risky'] { background: var(--risky-bg); color: var(--risky-ink); border-color: var(--risky-line); }
 
 .hint { font-weight: 700; color: var(--accent); }
+/* The short pause to think before "Make the call" works (src/scripts/scenario.ts). */
+.quiz [data-check][aria-disabled='true'] { opacity: 0.6; cursor: default; filter: none; transform: none; }
 
 /* The verdict heads each reason: a round mark, the label and, on the visitor's own
    answer, the points it earned. A fresh call pops in. */
@@ -1114,6 +1125,7 @@ mark.hl {
 @keyframes hl-sweep { from { background-size: 0% 0.42em; } }
 .skip { align-self: center; color: var(--muted); }
 .js-deck .quiz [data-check] { display: none; }
+.js-deck .quiz [data-slow] { scroll-margin-bottom: 7rem; }
 
 .stepper { display: flex; flex-direction: column; gap: 0.6rem; }
 
@@ -1234,6 +1246,12 @@ main { animation: page-in 0.35s ease both; }
 }
 .longform .ticks { gap: 0.8rem; }
 .longform a { text-underline-offset: 4px; }
+/* Parents and schools pages: each course, then its modules. */
+.parent-course { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem; }
+.parent-course h3 { font-size: var(--t-lg); line-height: 1.25; }
+.parent-modules { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.parent-modules li { padding: 0.75rem 0.9rem; border-radius: 14px; border: 2px solid var(--line); display: flex; flex-direction: column; gap: 0.35rem; }
+.parent-module-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
 
 /* The verdict marks: each verdict with its own mark and colour. */
 .verdict-mark { flex: none; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; margin-top: 0.1rem; border-radius: 50%; font-weight: 800; font-size: var(--t-sm); }
@@ -1504,3 +1522,48 @@ dialog.confirm::backdrop { background: rgb(5 6 2 / 0.6); }
 dialog.confirm form { display: flex; flex-direction: column; gap: 1rem; padding: 1.4rem 1.25rem; }
 dialog.confirm p { color: var(--muted); }
 .btn.danger { background: var(--risky-ink); border-color: var(--risky-ink); color: var(--risky-bg); }
+
+/* ==========================================================================
+   Seasons: a course one module a week (src/pages/seasons/)
+   ========================================================================== */
+.season-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1rem; }
+.season-card { display: flex; gap: 0.9rem; align-items: flex-start; padding: 0.9rem; border-radius: 18px; border: 2px solid var(--line); color: inherit; text-decoration: none; }
+.season-card:hover { border-color: var(--accent); }
+.season-card .cover, .season-head .cover { flex: none; width: 4.5rem; }
+.season-card > span { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.season-card small { color: var(--muted); font-size: var(--t-xs); font-weight: 700; }
+.season { display: flex; flex-direction: column; gap: 1rem; }
+.season-head { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+.season-head > div { flex: 1 1 14rem; }
+.season-head h1 { margin: 0.1rem 0 0.35rem; }
+.season-map { list-style: none; padding: 0; display: flex; flex-direction: column; }
+.season-stop { position: relative; display: flex; gap: 0.85rem; padding: 0 0 1.25rem; }
+/* The path between stops. */
+.season-stop:not(:last-child)::before { content: ''; position: absolute; left: 0.69rem; top: 1.6rem; bottom: 0.1rem; width: 3px; border-radius: 3px; background: var(--line); }
+.season-stop.done:not(:last-child)::before { background: var(--best-line); }
+.season-dot { flex: none; width: 1.45rem; height: 1.45rem; margin-top: 0.1rem; border-radius: 50%; border: 3px solid var(--accent); background: var(--ground); }
+.season-stop.done .season-dot { background: var(--best-line); border-color: var(--best-line); }
+.season-stop.locked .season-dot { border-color: var(--line); }
+.season-stop > div { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.season-stop a { color: inherit; text-underline-offset: 4px; }
+.season-stop.locked a b { color: var(--muted); }
+.season-stop small { color: var(--muted); font-size: var(--t-xs); line-height: 1.4; }
+.season-when { font-weight: 700; }
+.season-stop.done .season-when { color: var(--best-ink); }
+.season-stop .textbtn { align-self: flex-start; }
+.season-finale { display: flex; flex-direction: column; gap: 0.85rem; }
+.season-finale h3 { font-size: var(--t-lg); margin-top: 0.75rem; }
+.word-check { display: flex; flex-direction: column; gap: 1rem; }
+.word-check fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+.word-check legend { font-weight: 600; margin-bottom: 0.35rem; }
+.opt-line { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.6rem 0.75rem; border-radius: 12px; border: 2px solid var(--line); cursor: pointer; line-height: 1.4; }
+.opt-line:has(input:checked) { border-color: var(--accent); }
+.opt-line input { margin-top: 0.2rem; flex: none; }
+.certificate { margin-top: 0.75rem; padding: 1.5rem 1.25rem; border-radius: 20px; border: 3px double var(--accent); text-align: center; display: flex; flex-direction: column; gap: 0.45rem; }
+.certificate-title { font-size: var(--t-xl); font-weight: 800; letter-spacing: -0.015em; }
+.certificate-name { font-size: var(--t-lg); font-weight: 700; overflow-wrap: anywhere; }
+@media print {
+  body:has(.season-finale:not([hidden])) * { visibility: hidden; }
+  .certificate, .certificate * { visibility: visible; }
+  .certificate { position: absolute; inset: 2rem 2rem auto; }
+}

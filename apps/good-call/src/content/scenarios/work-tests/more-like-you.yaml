@@ -1,0 +1,19 @@
+set: work-tests
+category: style
+order: 1
+title: "Which is more like you?"
+topic: "Honest answers"
+draft: false
+situation: "A work style questionnaire asks which of two statements is more like you: \"I like to plan my work well in advance\" or \"I'm happy to change plans at short notice\". You're more of a planner, but the job advert said \"fast-paced\"."
+question: "What is the best call?"
+options:
+  - text: "Pick the one that sounds more like the job advert."
+    call: risky
+    why: "Guessing the \"ideal\" answer every time tends to look inconsistent, and it can land you in a job that doesn't suit you."
+  - text: "Pick the flexible one, since you can learn to adapt."
+    call: okay
+    why: "You might, and wanting to grow is good. But the question asks what you're like now. Answer honestly, and talk about adapting in the interview."
+  - text: "Pick the one that's truer of you, thinking of real examples."
+    call: best
+    why: "These questionnaires look for how you really work, and often ask about the same thing in different ways. Honest answers come out consistent. If the job isn't a good fit, it's better to find out now."
+principle: "Work style questionnaires have no right answers, only honest ones. Think of real examples, and answer as you are."

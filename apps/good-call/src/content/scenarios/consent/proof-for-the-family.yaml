@@ -1,0 +1,20 @@
+set: consent
+category: family
+order: 3
+title: "Proof for the family"
+topic: "Virginity testing"
+draft: true
+scene: cafe:1
+situation: "Your friend Sara is nineteen and engaged. Her fiancé's family want proof she's a virgin before the wedding, and her mum has booked a private clinic for a \"check\". There's talk of an operation \"to make sure\"."
+question: "What is the best call?"
+options:
+  - text: "Tell her it's probably simplest to go along with it to keep the peace."
+    call: risky
+    why: "Going along with it means a harmful, illegal procedure, and more control over her life. Her body is her own."
+  - text: "Tell her both are illegal in England, and that confidential help is available."
+    call: best
+    why: "Virginity testing and hymenoplasty are illegal in England under the Health and Care Act 2022, and so is offering them or helping with them. Karma Nirvana's helpline (0800 5999 247) supports people facing honour-based abuse."
+  - text: "Offer to go to the clinic with her for support."
+    call: okay
+    why: "Being there for her is kind. But the clinic would be breaking the law, and going with her doesn't protect her. Help her get advice first."
+principle: "Virginity testing and hymenoplasty are illegal in England. Pressure to have them can be honour-based abuse, and confidential help is available."

@@ -22,6 +22,7 @@ import StepLearn from '../../../components/StepLearn.astro';
 import StepWrap from '../../../components/StepWrap.astro';
 import StepWords from '../../../components/StepWords.astro';
 import StepRecap from '../../../components/StepRecap.astro';
+import { factFor } from '../../../lib/facts';
 import { getLiveSets, slugOf, type Scenario, type Section } from '../../../lib/scenarios';
 import { sets, type SetId } from '../../../lib/site';
 import { courses } from '../../../lib/courses';
@@ -148,7 +149,7 @@ const keyOfQuestion = (entry: Scenario) => slugOf(entry);
                 {step.kind === 'learn' && module && <StepLearn section={module.sections[step.index]} />}
                 {step.kind === 'words' && <StepWords name={step.topic.name} words={takeawaysFor(id, step.topic.id, step.topic.scenarios.map(slugOf)).words} />}
                 {step.kind === 'recap' && (
-                  <StepRecap name={step.topic.name} learned={takeawaysFor(id, step.topic.id, step.topic.scenarios.map(slugOf)).learned} scenarios={step.topic.scenarios} />
+                  <StepRecap name={step.topic.name} learned={takeawaysFor(id, step.topic.id, step.topic.scenarios.map(slugOf)).learned} scenarios={step.topic.scenarios} fact={factFor(id, step.topic.id)} />
                 )}
                 {step.kind === 'question' && <QuizCard entry={step.entry} label={step.entry.data.topic} />}
                 {step.kind === 'wrap' && module && (
@@ -257,8 +258,8 @@ const keyOfQuestion = (entry: Scenario) => slugOf(entry);
           <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"></circle><circle class="fill" cx="22" cy="22" r="18" pathLength="100"></circle></svg>
           <b data-break-count>5</b>
         </div>
-        <h2 id="break-title" data-break-title>Five calls made</h2>
-        <p data-break-text>Short bursts with breaks help it stick. Keep going, or come back later.</p>
+        <h2 id="break-title" data-break-title>Time for a break</h2>
+        <p data-break-text>Stand up and stretch for a minute. Then keep going, or come back later.</p>
         <button type="button" class="btn block" data-break-go>Keep going</button>
         <details class="break-plan">
           <summary>Plan my next five minutes</summary>

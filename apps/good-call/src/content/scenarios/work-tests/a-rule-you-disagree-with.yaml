@@ -1,0 +1,19 @@
+set: work-tests
+category: public
+order: 3
+title: "A rule you disagree with"
+topic: "Fairness"
+draft: false
+situation: "A new policy means appointments can only be booked online, not by phone. An older resident at the desk is upset, because she doesn't use the internet. You think the policy is unfair."
+question: "What is the best call?"
+options:
+  - text: "Tell her you agree the policy is ridiculous, so she feels heard."
+    call: risky
+    why: "Venting to the public undermines trust and doesn't solve her problem. Save your view for the proper route."
+  - text: "Help her within the rules, and raise your concern with your manager."
+    call: best
+    why: "Public service means treating people fairly and helping within the rules. Policies often allow for people who can't go online, so ask. Feedback through your manager is how policies improve."
+  - text: "Quietly book her a phone appointment anyway, as a one-off."
+    call: okay
+    why: "You're trying to help, which is good. But going against a policy without asking can cause problems later. Check whether an exception is allowed first."
+principle: "Apply policies fairly, look for the help the rules allow, and raise disagreements through the right channels, not at the desk."

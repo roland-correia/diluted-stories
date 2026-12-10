@@ -1,0 +1,19 @@
+set: work-tests
+category: in-tray
+order: 2
+title: "Hand it on"
+topic: "Delegating"
+draft: false
+situation: "One email asks you to book a meeting room for 20 people next week. Your colleague Dan normally handles bookings and has said he's quiet today. You have three urgent tasks."
+question: "What is the best call?"
+options:
+  - text: "Do it yourself. It'll only take ten minutes."
+    call: risky
+    why: "Ten minutes taken from urgent work can mean missing a deadline. Using the person whose job it is makes sense."
+  - text: "Pass it to Dan with the details, and tell the sender."
+    call: best
+    why: "Handing work to the right person is a skill in-tray exercises reward. Including the details, and letting the sender know, means nothing gets lost."
+  - text: "Forward the email to Dan without adding a note."
+    call: okay
+    why: "He's the right person, but without context he may have to ask questions, and the sender doesn't know who has it."
+principle: "Hand tasks to the right person, with the details they need, and let the person who asked know who has it."

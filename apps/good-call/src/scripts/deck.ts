@@ -16,14 +16,16 @@
 // - The bar at the top has one segment per module, filling as its questions are
 //   answered; the current module's segment is wider. Underneath, the module's name
 //   and where the visitor is in it.
-// - After every five calls in one sitting, a short break is offered: keep going,
-//   plan the next five minutes in the calendar, or stop for now. Short sessions with
-//   breaks suit everyone, and most of all people with ADHD.
+// - A short break is offered between modules (or every 15 or 25 minutes, or never,
+//   as chosen in the reading settings), never in the middle of a question: keep
+//   going, plan the next five minutes in the calendar, or stop for now. Each break
+//   suggests something to do with it, in turn. Short micro-breaks help energy and
+//   mood; there is no one right rhythm, so the reader chooses.
 // - Movement is skipped for people who ask their device for reduced motion.
 //
 // Without JavaScript every step is shown in order and this file does nothing.
 
-import { readProgress, clearSet, callLabels, PROGRESS_EVENT, CALL_EVENT, type Call } from './progress';
+import { readProgress, clearSet, callLabels, PROGRESS_EVENT, CALL_EVENT, THINK_EVENT, type Call } from './progress';
 import { readStats, updateProfile } from './store';
 import { POINTS, DAILY_GOAL, dayKey } from '../lib/game';
 import { drawScenes } from './scene';
@@ -222,11 +224,16 @@ function setUpDeck(deck: HTMLElement) {
 
     const following = slides[index + 1];
     const answered = kind === 'question' && Boolean(progress[idOf(current)!]);
+    // The question's short pause to think, before the call can be made (src/scripts/scenario.ts).
+    const thinking = kind === 'question' && !answered && current.querySelector<HTMLElement>('[data-scenario]')?.dataset.thinking === 'true';
+    const nudged = kind === 'question' && !answered && current.querySelector<HTMLElement>('[data-scenario]')?.dataset.nudged === 'true';
+    if (thinking) next.setAttribute('aria-disabled', 'true');
+    else next.removeAttribute('aria-disabled');
     let label: string;
     if (kind === 'intro') label = "Let's go";
     else if (kind === 'learn' || kind === 'words') label = following && kindOf(following) === 'question' ? 'Try it' : 'Next';
     else if (kind === 'recap') label = 'Next';
-    else if (kind === 'question') label = answered ? 'Continue' : 'Make the call';
+    else if (kind === 'question') label = answered ? 'Continue' : thinking ? 'Take a moment' : nudged ? 'Sure? Tap again' : 'Make the call';
     else label = following === summary ? 'My results' : 'Next module';
     nextLabel.textContent = label;
     next.classList.toggle('calling', kind === 'question' && !answered);
@@ -292,11 +299,34 @@ function setUpDeck(deck: HTMLElement) {
     if (first) show(slides.indexOf(first), -1, true);
   });
 
-  // ---------------------------------------------------------------- a break every five calls
+  // ---------------------------------------------------------------- breaks
 
   const breakDialog = deck.querySelector<HTMLDialogElement>('[data-break]');
+  // From the reading settings: 'module' (the default), '15' or '25' minutes, or 'off'.
+  const breakSetting = () => document.documentElement.dataset.breaks ?? 'module';
   let callsThisSitting = 0;
-  let breakDue = false;
+  let breaksThisSitting = 0;
+  let lastBreak = Date.now();
+
+  // Whether a break is due when leaving the current step. Never in the middle of a
+  // question, and only once something has been answered since the last one.
+  function breakDue(current: HTMLElement): boolean {
+    const setting = breakSetting();
+    if (setting === 'off' || callsThisSitting === 0) return false;
+    if (setting === 'module') {
+      const following = slides[index + 1];
+      return kindOf(current) === 'wrap' && Boolean(following) && kindOf(following) === 'intro';
+    }
+    const minutes = Number(setting);
+    return kindOf(current) !== 'question' || isAnswered(current) ? Date.now() - lastBreak >= minutes * 60_000 : false;
+  }
+
+  const tips = [
+    'Stand up and stretch for a minute.',
+    'Look at something far away for 20 seconds.',
+    'Have a drink of water.',
+    'Step outside, or open a window, for a minute.',
+  ];
 
   function openBreak() {
     if (!breakDialog || typeof breakDialog.showModal !== 'function') return false;
@@ -305,10 +335,15 @@ function setUpDeck(deck: HTMLElement) {
     ring.style.setProperty('--p', String(Math.min(100, (today / DAILY_GOAL) * 100)));
     breakDialog.querySelector<HTMLElement>('[data-break-count]')!.textContent = String(today);
     const reached = today >= DAILY_GOAL;
-    breakDialog.querySelector<HTMLElement>('[data-break-title]')!.textContent = reached && today < DAILY_GOAL + 5 ? 'Daily goal done' : 'Five calls made';
+    breakDialog.querySelector<HTMLElement>('[data-break-title]')!.textContent =
+      reached && today < DAILY_GOAL + 5 ? 'Daily goal done' : breakSetting() === 'module' ? 'Module done' : 'Time for a break';
+    // A different suggestion each break, starting from a different one each day.
+    const tip = tips[(Number(dayKey().replace(/\D/g, '')) + breaksThisSitting) % tips.length];
+    breaksThisSitting += 1;
+    lastBreak = Date.now();
     breakDialog.querySelector<HTMLElement>('[data-break-text]')!.textContent = reached
-      ? `That's ${today} today. Short bursts with breaks help it stick. Keep going, or come back later.`
-      : 'Short bursts with breaks help it stick. Keep going, or come back later.';
+      ? `That's ${today} today. ${tip} Then keep going, or come back later.`
+      : `${tip} Then keep going, or come back later.`;
 
     // Times for the next five minutes, each one a calendar reminder.
     const times = breakDialog.querySelector<HTMLElement>('[data-break-times]')!;
@@ -347,7 +382,6 @@ function setUpDeck(deck: HTMLElement) {
 
   document.addEventListener(CALL_EVENT, (event) => {
     callsThisSitting += 1;
-    if (callsThisSitting % 5 === 0) breakDue = true;
     flyPoints((event as CustomEvent<{ call: Call }>).detail.call);
   });
 
@@ -370,17 +404,14 @@ function setUpDeck(deck: HTMLElement) {
   const goPrev = () => index > 0 && show(index - 1, -1, true);
 
   // The big button: on an unanswered question it makes the call; otherwise it moves on,
-  // stopping first for a break after every fifth call.
+  // stopping first for a break when one is due (see breakDue).
   next.addEventListener('click', () => {
     const current = slides[index];
     if (kindOf(current) === 'question' && !isAnswered(current)) {
       current.querySelector<HTMLFormElement>('[data-quiz]')?.requestSubmit();
       return;
     }
-    if (breakDue) {
-      breakDue = false;
-      if (openBreak()) return;
-    }
+    if (breakDue(current) && openBreak()) return;
     goNext();
   });
   prev.addEventListener('click', goPrev);
@@ -513,6 +544,7 @@ function setUpDeck(deck: HTMLElement) {
 
   // A call changes the big button and the progress bar.
   document.addEventListener(PROGRESS_EVENT, update);
+  document.addEventListener(THINK_EVENT, update);
 
   show(startingIndex(), 0, false);
 }

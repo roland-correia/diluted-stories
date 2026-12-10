@@ -1,0 +1,20 @@
+set: online-teen
+category: scams
+order: 3
+title: "Free coins"
+topic: "Stolen accounts"
+draft: false
+scene: bedroom:0
+situation: "In a game's chat, a player says you can get 10,000 free coins on a website. You just log in with your game account. Kofi says it worked for his cousin."
+question: "What is the best call?"
+options:
+  - text: "Log in, but turn on two-step verification first."
+    call: okay
+    why: "Two-step verification is a great habit, and it stops someone using a stolen password later. But a fake site can still trick you into typing in the code. The safest move is not to log in at all."
+  - text: "Try it. If it's fake, you can change your password."
+    call: risky
+    why: "By then they may have changed your password and email, locked you out and used any saved payment details. Some accounts can't be got back."
+  - text: "Don't log in, and warn Kofi it's a trick to steal accounts."
+    call: best
+    why: "Websites that ask for your game login are usually after your account, and anything linked to it, like a parent's bank card. Real offers come through the game itself."
+principle: "Free coins, skins or prizes for your login are a scam. Only sign in through the real app or game, and turn on two-step verification."

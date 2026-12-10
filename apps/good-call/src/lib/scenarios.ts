@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { sets, categories, type SetId } from './site';
+import { sets, categories, type SetId, type Strand } from './site';
 
 export type Scenario = CollectionEntry<'scenarios'>;
 export type ChatSpec = NonNullable<Scenario['data']['chat']>;
@@ -20,6 +20,8 @@ export interface Section {
   id: string;
   name: string;
   blurb: string;
+  /** Relationships or sex education, in courses that follow the RSE guidance. */
+  strand?: Strand;
   scenarios: Scenario[];
 }
 

@@ -1,0 +1,32 @@
+set: online-teen
+category: scams
+order: 2
+title: "Pay or I post it"
+topic: "Sextortion"
+draft: false
+chat:
+  app: dm
+  with: "mia.xo"
+  messages:
+    - from: "them"
+      text: "I’ve got your pic and screenshots of all your followers"
+    - from: "them"
+      text: "send £100 in gift cards in 1 hour or everyone sees it"
+    - from: "them"
+      text: "your school too"
+situation: "You're fifteen. A new follower flirted with you for days, and you sent a picture. Now the messages have changed."
+question: "What is the best call?"
+options:
+  - text: "Pay with gift cards to make it stop."
+    call: risky
+    why: "Paying rarely ends it: blackmailers usually ask for more. The National Crime Agency's advice is clear: don't pay."
+  - text: "Block them and try to forget it happened."
+    call: okay
+    why: "Getting away from them is good, but blocking first can lose evidence, and the threats can come back from another account. Screenshot everything, then get help."
+  - text: "Send another picture, because they promise to delete everything."
+    call: risky
+    why: "Blackmailers use more images to make more threats. Nothing they promise can be trusted."
+  - text: "Stop replying, screenshot everything and tell a trusted adult."
+    call: best
+    why: "This is sextortion, a crime, and it is not your fault. You won't be in trouble for asking for help. An adult can help you report it to CEOP, and Report Remove can help get the image taken down."
+principle: "If someone threatens to share your images: don't pay, stop replying, keep the evidence and tell an adult you trust. It is not your fault."

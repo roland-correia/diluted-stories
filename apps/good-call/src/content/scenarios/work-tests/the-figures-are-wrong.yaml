@@ -1,0 +1,19 @@
+set: work-tests
+category: public
+order: 2
+title: "The figures are wrong"
+topic: "Accuracy"
+draft: false
+situation: "You're checking a briefing for a director's meeting tomorrow. You spot that a colleague's figures, already sent to the director, count one region twice."
+question: "What is the best call?"
+options:
+  - text: "Say nothing. It's not your work, so not your problem."
+    call: risky
+    why: "The director could make a decision on the wrong numbers. Spotting a problem and staying quiet makes you part of it."
+  - text: "Email the director the correction yourself, without your colleague."
+    call: okay
+    why: "Correcting it is right, but going round a colleague can feel like blame, and you may miss something they know. Talk to them first, if you can do it quickly."
+  - text: "Tell your colleague now, and agree a correction for today."
+    call: best
+    why: "Accuracy matters most when decisions depend on it. Raising it quickly, with your colleague, fixes the problem without blame. A correction today is far better than one after the meeting."
+principle: "If you spot an error that matters, raise it quickly and fairly, with the person who made it if you can. Fix the problem, not the blame."

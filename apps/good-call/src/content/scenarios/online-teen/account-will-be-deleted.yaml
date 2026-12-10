@@ -1,0 +1,27 @@
+set: online-teen
+category: scams
+order: 1
+title: "Your account will be deleted"
+topic: "Phishing"
+draft: false
+chat:
+  app: dm
+  with: "Account Security ✔️"
+  messages:
+    - from: "them"
+      text: "⚠️ Your account has been reported for copyright violation."
+    - from: "them"
+      text: "Verify your login within 24 hours or it will be permanently deleted: secure-verify-login.co"
+situation: "A message lands in your DMs from an account with a tick and an official-looking logo."
+question: "What is the best call?"
+options:
+  - text: "Don't click. Check your account in the app itself, and report it."
+    call: best
+    why: "Scam messages use deadlines and threats so you panic and click. Real warnings show up inside the app itself, not in DMs with links. Reporting it helps protect other people too."
+  - text: "Log in through the link quickly, before the 24 hours run out."
+    call: risky
+    why: "This is how accounts get stolen. The link leads to a fake login page that sends your password to the scammer."
+  - text: "Reply asking them to prove they're really from the app."
+    call: okay
+    why: "Being suspicious is right, but replying tells them your account is active and keeps you talking to a scammer. Check in the app itself, then report and block."
+principle: "Threats, deadlines and links are signs of a scam. Never log in through a link in a message. Check inside the app instead."

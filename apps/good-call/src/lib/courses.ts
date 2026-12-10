@@ -33,7 +33,9 @@ export type Motif =
   | 'care'
   | 'flag'
   | 'heartcheck'
-  | 'phone';
+  | 'phone'
+  | 'groupchat'
+  | 'testsheet';
 
 export interface Cover {
   /** The title as it is set on the cover, one entry per line. */
@@ -211,6 +213,11 @@ const charity = {
     url: 'https://www.iwf.org.uk/',
     why: 'Finds and removes images of child sexual abuse online, and runs Report Remove with Childline.',
   },
+  childline: {
+    name: 'Childline',
+    url: 'https://www.childline.org.uk/',
+    why: 'Free, confidential help for anyone under 19, and Report Remove with the Internet Watch Foundation.',
+  },
   shaw: {
     name: 'Shaw Trust',
     url: 'https://shawtrust.org.uk/',
@@ -236,6 +243,12 @@ export const courses: Record<SetId, Course> = {
     tagline: 'Swipe, snap and scroll on your own terms',
     category: 'sex',
     charities: [charity.swgfl, charity.suzyLamplugh, charity.iwf],
+  },
+  'online-teen': {
+    cover: { lines: ['Growing up', 'online'], sub: 'Ages 13+', from: '#1f6b78', to: '#081d22', accent: '#a5ecf2', motif: 'groupchat' },
+    tagline: 'Group chats, fakes and feeds, on your terms',
+    category: 'sex',
+    charities: [charity.childline, charity.iwf, charity.swgfl],
   },
   racism: {
     cover: { lines: ['Race &', 'equality'], from: '#8a5a19', to: '#241606', accent: '#f6cf7c', motif: 'circles' },
@@ -308,6 +321,12 @@ export const courses: Record<SetId, Course> = {
     tagline: 'Stay calm, stay honest, solve it',
     category: 'careers',
     charities: [charity.kingsTrust, charity.shaw, charity.mind],
+  },
+  'work-tests': {
+    cover: { lines: ['Assessment', 'tests'], from: '#3d4f8c', to: '#0e1326', accent: '#c3cff5', motif: 'testsheet' },
+    tagline: 'Know what each test is looking for',
+    category: 'careers',
+    charities: [charity.kingsTrust, charity.autism, charity.adhd],
   },
   'care-support': {
     cover: { lines: ['Health &', 'social care'], from: '#6b4a8c', to: '#1d1228', accent: '#e0cdf3', motif: 'care' },

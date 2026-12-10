@@ -3,7 +3,9 @@
 // (src/lib/takeaways.ts), after its questions and before its wrap-up. Each names
 // the question it comes from, with a link back to it, and a mark for how that
 // question went (filled in from the visitor's answers by src/scripts/deck.ts).
+// Then, for some modules, one checked fact with its source (src/lib/facts.ts).
 import type { Lesson } from '../lib/takeaways';
+import type { Fact } from '../lib/facts';
 import type { Scenario } from '../lib/scenarios';
 import { slugOf } from '../lib/scenarios';
 
@@ -11,9 +13,10 @@ interface Props {
   name: string;
   learned: Lesson[];
   scenarios: Scenario[];
+  fact?: Fact;
 }
 
-const { name, learned, scenarios } = Astro.props;
+const { name, learned, scenarios, fact } = Astro.props;
 const entryOf = (from: string) => scenarios.find((entry) => slugOf(entry) === from)!;
 ---
 
@@ -38,4 +41,15 @@ const entryOf = (from: string) => scenarios.find((entry) => slugOf(entry) === fr
       })
     }
   </ul>
+  {
+    fact && (
+      <aside class="fact" aria-label="Did you know?">
+        <b class="fact-head">Did you know?</b>
+        <p>{fact.text}</p>
+        <a class="fact-source" href={fact.source.url} rel="noopener" target="_blank">
+          Source: {fact.source.name}
+        </a>
+      </aside>
+    )
+  }
 </div>

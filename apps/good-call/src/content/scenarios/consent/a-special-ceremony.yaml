@@ -1,0 +1,23 @@
+set: consent
+category: family
+order: 2
+title: "A special ceremony"
+topic: "FGM"
+draft: true
+scene: living:child
+situation: "Your little cousin Hani is nine. She tells you excitedly that this summer, on a trip to see family abroad, she'll have \"a special ceremony to become a big girl\", like the older girls did. Her mum says it's tradition, and not to talk about it."
+question: "What is the best call?"
+options:
+  - text: "Ask Hani's mum directly what the ceremony involves, to check."
+    call: okay
+    why: "Wanting to know more is natural, but raising it with the family can lead to the trip being moved or kept secret. Specialists know how to protect her safely."
+  - text: "Tell a teacher or the NSPCC's FGM helpline before the trip."
+    call: best
+    why: "This may be female genital mutilation (FGM), which causes lifelong harm. It is illegal in the UK, and so is taking a girl abroad for it. The NSPCC FGM helpline (0800 028 3550) is free and confidential, and acting before the trip matters most."
+  - text: "Stay out of it, since it's her family's tradition, not yours."
+    call: risky
+    why: "Protecting a child is never disrespecting a culture. FGM is child abuse and a crime in the UK, wherever it is done."
+  - text: "Warn Hani it will hurt, so she can refuse to go along with it."
+    call: risky
+    why: "She is nine, and stopping this can't be up to her. Frightening her without getting help leaves her alone with it. Adults need to act."
+principle: "FGM is child abuse and a crime in the UK, including taking a girl abroad for it. If a girl may be at risk, get help before the trip."

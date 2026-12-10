@@ -1,0 +1,29 @@
+set: online-teen
+category: chat
+order: 2
+title: "Drop your address"
+topic: "Privacy"
+draft: false
+chat:
+  app: group
+  with: "Year 10 😂"
+  messages:
+    - from: "Jas"
+      text: "PARTY at mine on the 14th 🎉"
+    - from: "Jas"
+      text: "everyone drop your address so my mum can send invites x"
+    - from: "Ellis"
+      text: "14 Albert Road 🙌"
+situation: "Jas is having a birthday party and has asked for addresses in the big year group chat. There are 120 people in it, and you don't know at least twenty of them."
+question: "What is the best call?"
+options:
+  - text: "Post your address in the chat. Everyone else is doing it."
+    call: risky
+    why: "Your home address is some of the most personal information you have. Once it's in a chat of 120 people, you can't take it back or control who sees it."
+  - text: "Send your address to Jas privately, not in the chat."
+    call: best
+    why: "A big group chat is closer to a public space than a private one: you can't know who's in it or who will screenshot it. Sending it to Jas alone gets you the invite without telling strangers where you live."
+  - text: "Skip it, and find out about the party some other way."
+    call: okay
+    why: "Keeping your address private is right, but you might miss out, and other people are still sharing theirs. A quick private message solves it for you, and a word to Jas could protect everyone."
+principle: "Big group chats are public spaces. Share personal details, like where you live, only in private and only with people you know."

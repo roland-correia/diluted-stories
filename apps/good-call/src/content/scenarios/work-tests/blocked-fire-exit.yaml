@@ -1,0 +1,19 @@
+set: work-tests
+category: warehouse
+order: 1
+title: "The blocked fire exit"
+topic: "Safety first"
+draft: false
+situation: "You're two weeks into a warehouse job. Pallets have been stacked in front of a fire exit to make room for a delivery. Your team leader says, \"Leave it, we'll shift them after the rush.\""
+question: "What is the best call?"
+options:
+  - text: "Move the pallets yourself without telling anyone."
+    call: okay
+    why: "Clearing the exit is right, but moving heavy pallets alone can injure you, and nobody learns why it happened. Raise it so it's fixed properly."
+  - text: "Leave it. Your team leader knows the job better than you."
+    call: risky
+    why: "Following instructions matters, but not when they put people at risk. Fire exits have to be kept clear."
+  - text: "Point out it's a fire exit, and ask to clear it now."
+    call: best
+    why: "A blocked fire exit could cost lives if there's a fire during the rush. In judgement tests, safety comes before speed. Raising it politely and promptly is what employers want."
+principle: "Safety comes before speed. If something is dangerous, say so, even to a supervisor, and report it if it isn't fixed."

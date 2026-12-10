@@ -1,0 +1,23 @@
+set: online
+category: feeds
+order: 8
+title: "It's not really him"
+topic: "Deepfakes"
+draft: false
+scene: school:2
+situation: "A video is going round of your teacher, Mr Okafor, swearing about his students. It looks real, but someone in your year says they made it with an AI app \"as a joke\". It already has hundreds of views."
+question: "What is the best call?"
+options:
+  - text: "Share it with a laughing emoji, so everyone knows you think it's fake."
+    call: risky
+    why: "Every share puts it in front of more people, and many will believe it, whatever the emoji. It's still spreading a lie about a real person."
+  - text: "Reply in the chat that it's fake, then leave it."
+    call: okay
+    why: "Saying it's fake helps. But the video keeps spreading, and he may not know it exists. Telling the school means it can be dealt with and taken down."
+  - text: "Don't share it, say it's fake when it comes up, and report it to the school."
+    call: best
+    why: "A deepfake can damage someone's job and reputation fast, and people remember the video, not the correction. Not sharing it slows it down, and the school can act. Making or spreading fakes like this can also break the law."
+  - text: "Ignore it. Teachers can look after themselves."
+    call: risky
+    why: "Deepfakes harm real people, whoever they are. Staying quiet lets it spread, and the next fake could be of you or a friend."
+principle: "A deepfake of a real person can do real damage. Don't share it, say it's fake, and report it."

@@ -1,0 +1,19 @@
+set: work-tests
+category: public
+order: 1
+title: "Where does she live?"
+topic: "Personal information"
+draft: false
+situation: "You work on a council front desk. A man says he's the brother of a woman who lives in council housing nearby, and needs her address urgently because there's been a family emergency."
+question: "What is the best call?"
+options:
+  - text: "Give him the address, since it's an emergency."
+    call: risky
+    why: "Anyone can say they're family. People sometimes look for an address because the person is hiding from them, which is why addresses are kept private."
+  - text: "Tell him to come back with some ID first."
+    call: okay
+    why: "Checking identity is a good instinct, but even a family member isn't entitled to her address without her agreement. Offer to pass on a message instead."
+  - text: "Say you can't share it, and offer to pass on a message."
+    call: best
+    why: "Personal information is protected, whoever is asking. You can't check who he is, and sharing an address could put someone in danger. Passing on a message helps if the emergency is real."
+principle: "Never share someone's personal information without their agreement, however urgent the request sounds. Offer to pass on a message instead."

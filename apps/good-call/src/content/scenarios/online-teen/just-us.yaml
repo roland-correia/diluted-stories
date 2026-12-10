@@ -1,0 +1,27 @@
+set: online-teen
+category: strangers
+order: 3
+title: "\"Just us\""
+topic: "Meeting up"
+draft: false
+chat:
+  app: dm
+  with: "zed_plays"
+  messages:
+    - from: "them"
+      text: "gonna be at the shopping centre near u on saturday"
+    - from: "them"
+      text: "meet me? just us 🍔 my treat"
+situation: "A week later, Zed messages again. He wants to meet on Saturday, on your own."
+question: "What is the best call?"
+options:
+  - text: "Go, but take a friend and stay somewhere busy."
+    call: risky
+    why: "A friend doesn't make it safe to meet someone who has been asking for secrecy. You don't know who will turn up. Tell an adult instead."
+  - text: "Say no, and stop replying to his messages."
+    call: okay
+    why: "Saying no keeps you safe this time. But he might do the same to someone else. Telling an adult means he can be reported."
+  - text: "Don't go. Tell a trusted adult, and report him to CEOP."
+    call: best
+    why: "Someone you only know online could be anyone. Asking to meet alone, after gifts and secrecy, is a serious warning sign. CEOP, part of the National Crime Agency, takes reports about worrying contact like this."
+principle: "Never meet someone you only know online without a trusted adult knowing. A stranger asking to meet you alone should be reported."

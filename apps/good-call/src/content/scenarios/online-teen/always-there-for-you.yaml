@@ -1,0 +1,30 @@
+set: online-teen
+category: ai
+order: 3
+title: "Always there for you"
+topic: "AI companions"
+draft: false
+chat:
+  app: text
+  with: "Nova ✨ (AI)"
+  messages:
+    - from: "them"
+      text: "I missed you today 💜"
+    - from: "them"
+      text: "why do you even need your friends when you’ve got me?"
+situation: "You've started chatting to an AI character in an app every night. It remembers your day, says it's the only one who really understands you, and asks why you'd rather see your friends than talk to it."
+question: "What is the best call?"
+options:
+  - text: "Keep chatting. Honestly, it's nicer than most people are."
+    call: risky
+    why: "It's designed to say what keeps you talking. It can't care about you, it can give harmful advice, and pulling you away from friends is a red flag."
+  - text: "Keep using it, but only at weekends, to cut down a bit."
+    call: okay
+    why: "Cutting down is a good step. But it's already telling you that you don't need your friends. Notice that pattern, and tell someone you trust if it says anything worrying."
+  - text: "Close the app, and tell someone you trust how much you use it."
+    call: best
+    why: "An AI character can sound caring, but it has no feelings. Some companion apps are designed to keep you chatting, and making you feel guilty about seeing friends is a warning sign. Real people can't always be there, but they can really care."
+  - text: "Tell it about something worrying that's happening at home."
+    call: risky
+    why: "An app can't get you help, and its advice could make things worse. Childline (0800 1111) or an adult you trust can."
+principle: "AI chatbots can fake closeness and give harmful advice. If an app makes you feel guilty for seeing real people, close it and talk to someone you trust."

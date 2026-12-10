@@ -504,6 +504,67 @@ export const lessons: Record<string, Lesson> = {
       text: 'Each day, unfollow or mute one account that leaves you feeling worse, and notice how your feed changes.',
     },
   },
+  // ---------------------------------------------------------------- growing up online (13+)
+  'online-teen/nudes': {
+    opener: [
+      'Under 18, a sexual image of anyone is illegal to make, keep or forward. That includes images of yourself, and images made by AI.',
+      'The law is there to protect young people. If an image of you is shared, you will not be in trouble for asking for help.',
+    ],
+    sections: [
+      {
+        heading: 'What the law says, under 18',
+        points: [
+          { term: 'Making or sending one.', text: 'Taking or sending a nude of anyone under 18 is illegal, even of yourself, and even if everyone agreed.' },
+          { term: 'Keeping or forwarding one.', text: 'Saving or passing on a sexual image of someone under 18 is a crime, even if someone else made it, and even if it is fake.' },
+          { term: 'Asking for help.', text: 'If an image of you has been shared, telling an adult, the school or the police will not get you into trouble. They will help.' },
+        ],
+      },
+      {
+        heading: 'If it happens',
+        items: [
+          "Don't forward, save or screenshot the image.",
+          "Tell a trusted adult, or your school's designated safeguarding lead.",
+          'Use Report Remove, from Childline and the Internet Watch Foundation, to get images of yourself taken down.',
+          "If someone is threatening you, stop replying, keep the evidence and don't pay.",
+        ],
+      },
+    ],
+    habit: { name: 'Know your line', text: 'Decide now what you would say if someone asked you for a nude: "Not happening." Saying it out loud once makes it easier when it counts.' },
+  },
+
+  // ---------------------------------------------------------------- work: assessment tests
+  'work-tests/tests': {
+    opener: [
+      'Many employers now use online tests before an interview, and each kind looks for something different.',
+      'Knowing which kind you face, and reading its instructions, matters more than any trick.',
+    ],
+    sections: [
+      {
+        heading: 'The common kinds',
+        table: {
+          head: ['Test', 'What it looks for'],
+          rows: [
+            ['Work style questionnaire', "How you like to work, compared with the job and the employer's values. There are no right answers."],
+            ['Situational judgement test', 'What you would do in realistic situations at work. You pick, rank or rate the answers.'],
+            ['Numerical reasoning', 'Reading tables and charts accurately, usually against the clock.'],
+            ['Verbal reasoning', 'Reading a passage and judging what follows from it: true, false or cannot say.'],
+            ['In-tray exercise', 'How you prioritise a busy inbox in a set time.'],
+            ['Recorded video interview', 'How you answer questions on camera, without a live interviewer.'],
+            ['Game-based assessment', 'How you respond in short games. Being rested and calm helps more than practice.'],
+          ],
+        },
+      },
+      {
+        heading: 'Your rights, and playing fair',
+        points: [
+          { term: 'Adjustments.', text: 'If you are disabled, which can include dyslexia, ADHD or autism, you can ask for reasonable adjustments, such as extra time. Ask before you start.' },
+          { term: 'Honest practice.', text: 'Practise with honest material. Leaked or bought questions break the test rules and can cost you the job.' },
+          { term: 'Not a mark scheme.', text: "Every employer scores its tests in its own way. Good Call's questions are its own, and are not linked to any employer." },
+        ],
+      },
+    ],
+    habit: { name: 'Read the guide first', text: "Before your next test, find the employer's or test provider's own guide, and try its practice questions." },
+  },
 };
 
 export const lessonOf = (set: string, topic: string): Lesson | undefined => lessons[`${set}/${topic}`];

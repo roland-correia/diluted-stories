@@ -106,7 +106,7 @@ wipe?.addEventListener('click', (event) => {
 wipe?.addEventListener('close', () => {
   if (wipe.returnValue !== 'delete') return;
   try {
-    for (const key of ['gc-progress', 'gc-profile', 'gc-stats']) localStorage.removeItem(key);
+    for (const key of ['gc-progress', 'gc-profile', 'gc-stats', 'gc-seasons']) localStorage.removeItem(key);
   } catch {
     // Storage blocked: there was nothing saved to delete.
   }
