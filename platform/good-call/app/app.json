@@ -6,6 +6,7 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
+    "primaryColor": "#005c4c",
     "ios": {
       "bundleIdentifier": "com.dilutedstories.goodcall",
       "supportsTablet": true,
@@ -24,6 +25,21 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 120,
+          "resizeMode": "contain",
+          "backgroundColor": "#f4f1e8",
+          "dark": {
+            "image": "./assets/splash-icon.png",
+            "backgroundColor": "#08100b"
+          }
+        }
+      ]
+    ]
   }
 }

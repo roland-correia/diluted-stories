@@ -194,8 +194,8 @@ Each of these needs an account in your name, so none has been made:
 
 ## Build order
 
-1. The Expo app for pupils, with its icon and store listing: done. Next: a
-   splash screen, the privacy notice and screens for teachers.
+1. The Expo app for pupils, with its icon, splash screen and store listing: done.
+   Next: the privacy notice and screens for teachers.
 2. The Postgres store and real sign-in.
 3. The teacher dashboard and episode releases.
 4. The school admin pages: course visibility, the age band, the DSL, the audit log.
@@ -206,8 +206,7 @@ Each of these needs an account in your name, so none has been made:
 
 Staff invitations and management, exporting or deleting a whole school's data,
 habits, rate limiting, real-time progress for teachers, the coach and teacher
-screens in the app, seasons in the app, push notifications, and the app's splash
-screen.
+screens in the app, seasons in the app, and push notifications.
 
 ## Not tested
 
@@ -223,3 +222,7 @@ screen.
   joining, an episode, Settings, Download my data (the share sheet), signing out
   and the trial. It hasn't run on an iPad, an Android emulator or a real phone,
   or as an EAS build, yet.
+- The native splash screen and icons have been checked in the generated iOS and
+  Android projects (`npx expo prebuild`), not on a device: Expo Go shows its own.
+  The splash holds until the app knows which screen to open; from a cold start in
+  Expo Go, no loading screen showed.

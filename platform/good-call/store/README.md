@@ -104,13 +104,15 @@ come from the server code (`server/src/store.ts` and `server/src/app.ts`).
 3. **Host the API** over HTTPS, with the Postgres store, and set
    `EXPO_PUBLIC_API_URL` for the `preview` and `production` EAS environments.
    A build without it stops on opening, on purpose.
-4. **A splash screen.** The native one needs the `expo-splash-screen` package,
-   which isn't installed yet.
-5. **Screenshots,** from a build made with EAS rather than Expo Go (Expo Go adds
+4. **Screenshots,** from a build made with EAS rather than Expo Go (Expo Go adds
    its own button to every screen). The App Store asks for the largest iPhone
    size and, with iPad support on, the largest iPad size.
-6. **Build and submit.** From `app/`: `npx eas-cli login`, `npx eas-cli init`
+5. **Build and submit.** From `app/`: `npx eas-cli login`, `npx eas-cli init`
    (this adds the project id to `app.json`), then
    `npx eas-cli build --profile preview` to test on real phones, and
    `npx eas-cli build --profile production` followed by `npx eas-cli submit`.
    Build numbers go up by themselves (`autoIncrement`, kept by EAS).
+6. **Check dark mode on Android** in the preview build. The Android theme follows
+   the phone (`DayNight`), but Expo warns that `userInterfaceStyle` on Android
+   needs the `expo-system-ui` package, which isn't installed. If the app stays
+   light on a phone set to dark, install it.
