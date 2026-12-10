@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Share, Text, View } from 'react-native';
-import { Body, Button, Card, Field, Heading, Notice, Screen, Status, Small, TextButton, Title, Toggle } from '../ui';
+import { Body, Button, Card, Field, Heading, Notice, Reveal, Screen, Status, Small, TextButton, Title, Toggle } from '../ui';
 import { get, messageFor, send } from '../api';
 import { useTheme } from '../theme';
 
@@ -141,11 +141,11 @@ export function ClassDetail({ classId, onBack }: { classId: string; onBack: () =
         onPress={() => Share.share({ message: `Join our Good Call class in the app with the code ${cls.code}` }).catch(() => undefined)}
       />
       {confirmCode ? (
-        <>
+        <Reveal>
           <Notice role="alert">The old code stops working at once. Pupils already in the class stay in it.</Notice>
           <Button label="Make a new code" onPress={() => act(() => send('POST', `/v1/classes/${classId}/codes`), 'New code made.').then((ok) => ok && setConfirmCode(false))} disabled={busy} />
           <Button label="Keep this code" kind="secondary" onPress={() => setConfirmCode(false)} />
-        </>
+        </Reveal>
       ) : (
         <TextButton label="Make a new code" onPress={() => setConfirmCode(true)} hint="If the code has been shared with someone outside the class" />
       )}
@@ -194,11 +194,11 @@ export function ClassDetail({ classId, onBack }: { classId: string; onBack: () =
 
       <Heading>Delete the class</Heading>
       {confirmDelete ? (
-        <>
+        <Reveal>
           <Notice role="alert">This deletes the class and every pupil's account and answers in it, for good.</Notice>
           <Button label="Delete the class" onPress={() => act(() => send('DELETE', `/v1/classes/${classId}`), '', false).then((ok) => ok && onBack())} disabled={busy} />
           <Button label="Keep the class" kind="secondary" onPress={() => setConfirmDelete(false)} />
-        </>
+        </Reveal>
       ) : (
         <Button label="Delete the class" kind="secondary" onPress={() => setConfirmDelete(true)} />
       )}

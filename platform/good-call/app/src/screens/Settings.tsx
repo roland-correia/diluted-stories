@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Share } from 'react-native';
-import { Body, Button, Field, Heading, Notice, Screen, Small, Title } from '../ui';
+import { Body, Button, Field, Heading, Notice, Reveal, Screen, Small, Status, Title } from '../ui';
 import { client, clearProfile, messageFor, type Profile } from '../api';
 
 export function Settings({ profile, onBack, onSignedOut }: { profile: Profile; onBack: () => void; onSignedOut: () => void }) {
@@ -56,14 +56,15 @@ export function Settings({ profile, onBack, onSignedOut }: { profile: Profile; o
       setPassword('');
       setMessage('Password changed. Any other devices signed in as you have been signed out.');
     } catch (e) {
-      setMessage(messageFor(e, "Couldn't change your password. Try again."));
+      const wrong = e instanceof Error && e.message === 'invalid_credentials';
+      setMessage(wrong ? "That isn't your current password. Check it and try again." : messageFor(e, "Couldn't change your password. Try again."));
     } finally {
       setBusy(false);
     }
   }
 
   const deletion = confirmDelete ? (
-    <>
+    <Reveal>
       <Notice role="alert">
         {profile.mode === 'staff'
           ? "This deletes your account for good. Your classes stay with the school, for an admin to manage. It can't be undone."
@@ -71,13 +72,20 @@ export function Settings({ profile, onBack, onSignedOut }: { profile: Profile; o
       </Notice>
       <Button label="Delete my account" onPress={deleteAccount} disabled={busy} />
       <Button label="Keep my account" kind="secondary" onPress={() => setConfirmDelete(false)} />
-    </>
+    </Reveal>
   ) : (
     <Button label="Delete my account" kind="secondary" onPress={() => setConfirmDelete(true)} />
   );
 
   return (
-    <Screen footer={<Button label="Back" kind="secondary" onPress={onBack} />}>
+    <Screen
+      footer={
+        <>
+          {message ? <Status message={message} onDismiss={() => setMessage('')} /> : null}
+          <Button label="Back" kind="secondary" onPress={onBack} />
+        </>
+      }
+    >
       <Title>Settings</Title>
       {profile.mode === 'trial' ? (
         <>
@@ -109,7 +117,6 @@ export function Settings({ profile, onBack, onSignedOut }: { profile: Profile; o
           {deletion}
         </>
       )}
-      {message ? <Notice role="alert">{message}</Notice> : null}
     </Screen>
   );
 }

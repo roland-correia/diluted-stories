@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Share, Text, View } from 'react-native';
-import { Body, Button, Card, Choice, Field, Heading, Notice, Screen, Status, Small, TextButton, Title, Toggle } from '../ui';
+import { Body, Button, Card, Choice, Field, Heading, Notice, Reveal, Screen, Status, Small, TextButton, Title, Toggle } from '../ui';
 import { get, messageFor, send, type Me, type Profile } from '../api';
 import { useTheme } from '../theme';
 
@@ -359,14 +359,14 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
       <Heading>The school's data</Heading>
       <Button label="Download the school's data" kind="secondary" onPress={exportData} />
       {confirmDelete ? (
-        <>
+        <Reveal>
           <Notice role="alert">
             This deletes {dash.org.name}: every class, every pupil's and every member of staff's account, and all their answers, for good. It can't be undone.
           </Notice>
           <Field label={`Type "${dash.org.name}" to confirm`} value={deleteName} onChangeText={setDeleteName} autoCorrect={false} autoCapitalize="none" />
           <Button label="Delete the school" onPress={deleteSchool} disabled={busy || deleteName.trim() !== dash.org.name} />
           <Button label="Keep the school" kind="secondary" onPress={() => { setConfirmDelete(false); setDeleteName(''); }} />
-        </>
+        </Reveal>
       ) : (
         <Button label="Delete the school" kind="secondary" onPress={() => setConfirmDelete(true)} />
       )}
