@@ -1,0 +1,552 @@
+// The Good Call API, version 1. Every route checks who is asking and what their
+// role allows here; the database's row-level security repeats the check
+// (db/migrations/0001_schema.sql).
+//
+// Not yet built (see README): school and adult sign-in (Google, Microsoft, Apple,
+// email), refresh tokens, staff management, org export and deletion, habits,
+// push notifications and the real-time progress stream.
+
+import { randomUUID } from 'node:crypto';
+import { HttpError, Router, type Request } from './http.ts';
+import type { Tokens } from './tokens.ts';
+import { type MemoryStore, type User, type Membership, newClassCode } from './store.ts';
+import { type AgeBand, type Content, type Course, ageOf, canSeeScenario, moduleOf, orgAgeOf, visibleCourses } from './content.ts';
+import { Gateway, TAP_PROMPTS } from './coach/gateway.ts';
+import type { Provider } from './coach/providers.ts';
+
+/** Fewer answers than this, and a class's per-scenario figures are not shown, so no one can be singled out. */
+export const MIN_GROUP = 5;
+
+const AGE_BANDS: AgeBand[] = ['under13', '13to15', '16to17', 'adult'];
+const ORG_BANDS = ['13+', '16+', 'adult'] as const;
+const STYLES = ['encouraging', 'coach', 'calm'] as const;
+const BREAKS = ['module', '15', '25', 'off'] as const;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+export interface AppDeps {
+  store: MemoryStore;
+  content: Content;
+  tokens: Tokens;
+  provider: Provider;
+  /** Local development only: sign in as any seeded user. Never in production. */
+  devLogin?: boolean;
+}
+
+const bad = (code: string, message?: string) => new HttpError(400, code, message);
+const forbidden = () => new HttpError(403, 'forbidden');
+const notFound = () => new HttpError(404, 'not_found');
+
+const oneOf = <T extends string>(value: unknown, allowed: readonly T[], field: string): T => {
+  if (typeof value !== 'string' || !(allowed as readonly string[]).includes(value)) throw bad('invalid_field', field);
+  return value as T;
+};
+const text = (value: unknown, field: string, max: number): string => {
+  if (typeof value !== 'string' || !value.trim() || value.length > max) throw bad('invalid_field', field);
+  return value.trim();
+};
+
+export function createApp(deps: AppDeps): Router {
+  const { store, content, tokens } = deps;
+  const gateway = new Gateway(store, content, deps.provider);
+  const router = new Router();
+
+  // ------------------------------------------------------------ who is asking
+
+  function userOf(req: Request): User {
+    const claims = tokens.verify(req.token);
+    if (claims.kind !== 'user') throw forbidden();
+    const user = store.users.get(claims.sub);
+    if (!user) throw new HttpError(401, 'unauthenticated');
+    return user;
+  }
+
+  /** A person's school, if they have one. In this version a person belongs to at most one. */
+  const orgMembership = (user: User): Membership | undefined => store.membershipsOf(user.id)[0];
+
+  function catalogueFor(user: User): Course[] {
+    const membership = orgMembership(user);
+    const settings = membership ? store.settingsOf(membership.orgId) : undefined;
+    return visibleCourses(content, {
+      hiddenCourses: settings?.hiddenCourses ?? [],
+      orgAge: settings ? orgAgeOf(settings.ageBand) : 18,
+      userAge: ageOf(user.ageBand),
+      withdrawnFromSexEducation: user.withdrawnFromSexEducation,
+    });
+  }
+
+  /**
+   * Whether a module is open to a pupil. A class that has releases for a course sees
+   * only the released modules; a course with none set is open, so nothing is held
+   * back unless a teacher chooses to.
+   */
+  function isReleased(user: User, courseId: string, moduleId: string): boolean {
+    const classIds = store.classesOf(user.id).map((c) => c.id);
+    if (classIds.length === 0) return true;
+    const forCourse = store.releases.filter((r) => classIds.includes(r.classId) && r.courseId === courseId);
+    if (forCourse.length === 0) return true;
+    const now = store.now().toISOString();
+    return forCourse.some((r) => r.moduleId === moduleId && r.releaseAt <= now);
+  }
+
+  function requireRole(user: User, orgId: string, roles: string[]): Membership {
+    const membership = store.membership(user.id, orgId);
+    if (!membership || !roles.includes(membership.role)) throw forbidden();
+    return membership;
+  }
+
+  function classFor(user: User, classId: string) {
+    const cls = store.classes.get(classId);
+    if (!cls) throw notFound();
+    const membership = store.membership(user.id, cls.orgId);
+    const allowed = cls.teacherId === user.id || membership?.role === 'admin';
+    if (!allowed) throw forbidden();
+    return cls;
+  }
+
+  // ------------------------------------------------------------ trial: no account, no personal data
+
+  router.add('POST', '/v1/trial/sessions', () => {
+    const id = randomUUID();
+    store.trialSessions.set(id, { id, createdAt: store.stamp() });
+    return { status: 201, body: { trialId: id, token: tokens.sign(id, 'trial', 24 * 60 * 60) } };
+  });
+
+  // ------------------------------------------------------------ sign-in
+
+  router.add('POST', '/v1/auth/class-code', (req) => {
+    const cls = store.classByCode(text(req.body?.code, 'code', 12));
+    if (!cls) throw new HttpError(404, 'unknown_class_code');
+    const displayName = text(req.body?.displayName, 'displayName', 30);
+    const ageBand = oneOf(req.body?.ageBand, AGE_BANDS, 'ageBand');
+    if (ageBand === 'adult') throw bad('invalid_field', 'ageBand');
+    const user = store.createUser({ displayName, ageBand, authProvider: 'class-code' });
+    store.addMember(user.id, cls.orgId, 'student');
+    store.joinClass(cls.id, user.id);
+    return { status: 201, body: { token: tokens.sign(user.id, 'user'), userId: user.id } };
+  });
+
+  router.add('POST', '/v1/auth/dev-login', (req) => {
+    if (!deps.devLogin || process.env.NODE_ENV === 'production') throw notFound();
+    const user = store.users.get(String(req.body?.userId));
+    if (!user) throw notFound();
+    return { body: { token: tokens.sign(user.id, 'user') } };
+  });
+
+  // ------------------------------------------------------------ me
+
+  router.add('GET', '/v1/me', (req) => {
+    const user = userOf(req);
+    return {
+      body: {
+        user,
+        memberships: store.membershipsOf(user.id),
+        classes: store.classesOf(user.id).map((c) => ({ id: c.id, name: c.name })),
+      },
+    };
+  });
+
+  router.add('PATCH', '/v1/me/settings', (req) => {
+    const user = userOf(req);
+    const body = req.body ?? {};
+    if (body.coachStyle !== undefined) user.coachStyle = oneOf(body.coachStyle, STYLES, 'coachStyle');
+    if (body.breaks !== undefined) user.breaks = oneOf(body.breaks, BREAKS, 'breaks');
+    if (body.reminders !== undefined) {
+      if (typeof body.reminders !== 'boolean') throw bad('invalid_field', 'reminders');
+      user.reminders = body.reminders;
+    }
+    return { body: { user } };
+  });
+
+  router.add('GET', '/v1/me/export', (req) => {
+    const user = userOf(req);
+    const sessions = [...store.coachSessions.values()].filter((s) => s.userId === user.id).map((s) => s.token);
+    return {
+      body: {
+        user,
+        memberships: store.membershipsOf(user.id),
+        attempts: [...store.attempts.values()].filter((a) => a.userId === user.id),
+        coachMessages: [...store.coachMessages.values()].filter((m) => sessions.includes(m.sessionToken)),
+      },
+    };
+  });
+
+  router.add('DELETE', '/v1/me', (req) => {
+    const user = userOf(req);
+    store.deleteUser(user.id);
+    return { status: 204 };
+  });
+
+  // ------------------------------------------------------------ content
+
+  router.add('GET', '/v1/catalogue', (req) => {
+    const claims = tokens.verify(req.token);
+    if (claims.kind === 'trial') {
+      // The trial opens each course's first module and its key words; the rest shows
+      // what it contains, locked. The age is chosen on the device and never stored.
+      const age = ageOf(req.query.get('ageBand') ? oneOf(req.query.get('ageBand'), AGE_BANDS, 'ageBand') : '13to15');
+      const courses = visibleCourses(content, { hiddenCourses: [], orgAge: 18, userAge: age, withdrawnFromSexEducation: false });
+      return {
+        body: {
+          version: content.version,
+          courses: courses.map((c) => ({
+            id: c.id,
+            name: c.name,
+            modules: c.modules.map((m, i) => ({ id: m.id, name: m.name, blurb: m.blurb, open: i === 0, words: i === 0 ? m.words : undefined })),
+          })),
+        },
+      };
+    }
+    const user = userOf(req);
+    return {
+      body: {
+        version: content.version,
+        courses: catalogueFor(user).map((c) => ({
+          id: c.id,
+          name: c.name,
+          modules: c.modules.map((m) => ({ id: m.id, name: m.name, blurb: m.blurb, sexEducation: m.sexEducation, open: isReleased(user, c.id, m.id), words: m.words })),
+        })),
+      },
+    };
+  });
+
+  router.add('GET', '/v1/episodes/:course/:module', (req) => {
+    const { course, module } = req.params;
+    const claims = tokens.verify(req.token);
+    let found = undefined as ReturnType<typeof moduleOf>;
+    if (claims.kind === 'trial') {
+      const age = ageOf(req.query.get('ageBand') ? oneOf(req.query.get('ageBand'), AGE_BANDS, 'ageBand') : '13to15');
+      const visible = visibleCourses(content, { hiddenCourses: [], orgAge: 18, userAge: age, withdrawnFromSexEducation: false });
+      const c = visible.find((x) => x.id === course);
+      if (!c || c.modules[0]?.id !== module) throw new HttpError(403, 'locked');
+      found = c.modules[0];
+    } else {
+      const user = userOf(req);
+      found = catalogueFor(user).find((c) => c.id === course)?.modules.find((m) => m.id === module);
+      if (!found) throw notFound();
+      if (!isReleased(user, course, module)) throw new HttpError(403, 'not_released');
+    }
+    return { body: { module: found, scenarios: found!.scenarios.map((id) => content.scenarios[id]) } };
+  });
+
+  // ------------------------------------------------------------ learning
+
+  router.add('POST', '/v1/attempts', (req) => {
+    const user = userOf(req);
+    const body = req.body ?? {};
+    if (typeof body.id !== 'string' || !UUID.test(body.id)) throw bad('invalid_field', 'id');
+    const scenario = content.scenarios[String(body.scenarioId)];
+    if (!scenario || !canSeeScenario(catalogueFor(user), scenario.id)) throw notFound();
+    if (!isReleased(user, scenario.course, scenario.module)) throw new HttpError(403, 'not_released');
+    const option = scenario.options.find((o) => o.index === body.optionIndex);
+    if (!option) throw bad('invalid_field', 'optionIndex');
+    const ms = body.msToAnswer === undefined ? null : Number(body.msToAnswer);
+    if (ms !== null && !(Number.isInteger(ms) && ms >= 0)) throw bad('invalid_field', 'msToAnswer');
+
+    let result;
+    try {
+      // The verdict comes from the content, never from the device.
+      result = store.recordAttempt({ id: body.id, userId: user.id, scenarioId: scenario.id, optionIndex: option.index, call: option.call, msToAnswer: ms, contentVersion: content.version });
+    } catch {
+      throw new HttpError(409, 'attempt_id_taken');
+    }
+    const counted = store.firstAnswers(user.id).get(scenario.id)!;
+    return {
+      status: result.duplicate ? 200 : 201,
+      body: { attempt: { id: result.attempt.id, scenarioId: scenario.id, isFirst: result.attempt.isFirst }, counted: { optionIndex: counted.optionIndex, call: counted.call } },
+    };
+  });
+
+  router.add('GET', '/v1/me/progress', (req) => {
+    const user = userOf(req);
+    const answers = store.firstAnswers(user.id);
+    const done = catalogueFor(user).flatMap((c) =>
+      c.modules.filter((m) => m.scenarios.every((id) => answers.has(id))).map((m) => `${c.id}/${m.id}`),
+    );
+    return {
+      body: {
+        answers: Object.fromEntries([...answers].map(([id, a]) => [id, { optionIndex: a.optionIndex, call: a.call }])),
+        episodesDone: done,
+      },
+    };
+  });
+
+  // ------------------------------------------------------------ classes
+
+  router.add('POST', '/v1/classes', (req) => {
+    const user = userOf(req);
+    const orgId = String(req.body?.orgId);
+    requireRole(user, orgId, ['teacher', 'admin']);
+    const cls = store.createClass(orgId, user.id, text(req.body?.name, 'name', 60));
+    store.log(user.id, orgId, 'class-created', cls.id);
+    return { status: 201, body: { class: cls } };
+  });
+
+  router.add('POST', '/v1/classes/:id/codes', (req) => {
+    const user = userOf(req);
+    const cls = classFor(user, req.params.id);
+    let code = newClassCode();
+    while (store.classByCode(code)) code = newClassCode();
+    cls.code = code;
+    store.log(user.id, cls.orgId, 'class-code-changed', cls.id);
+    return { body: { code } };
+  });
+
+  router.add('POST', '/v1/classes/:id/releases', (req) => {
+    const user = userOf(req);
+    const cls = classFor(user, req.params.id);
+    const courseId = String(req.body?.courseId);
+    const moduleId = String(req.body?.moduleId);
+    if (!moduleOf(content, courseId, moduleId)) throw bad('invalid_field', 'moduleId');
+    const releaseAt = new Date(String(req.body?.releaseAt));
+    if (Number.isNaN(releaseAt.getTime())) throw bad('invalid_field', 'releaseAt');
+    store.setRelease({ classId: cls.id, courseId, moduleId, releaseAt: releaseAt.toISOString() });
+    store.log(user.id, cls.orgId, 'episode-released', `${cls.id}:${courseId}/${moduleId}`);
+    return { status: 201, body: { ok: true } };
+  });
+
+  /**
+   * A class's results: completion by episode, and per scenario the good-call rate and
+   * the most-chosen weaker answer, only once enough pupils have answered. No ranking.
+   * Individual answers only where the school has turned on per-student detail.
+   */
+  function classResults(classId: string) {
+    const cls = store.classes.get(classId)!;
+    const settings = store.settingsOf(cls.orgId);
+    const students = store.studentsOf(classId).map((id) => store.users.get(id)!).filter(Boolean);
+    const answers = new Map(students.map((s) => [s.id, store.firstAnswers(s.id)]));
+    const scenarioIds = [...new Set([...answers.values()].flatMap((a) => [...a.keys()]))];
+
+    const scenarios = scenarioIds.map((id) => {
+      const s = content.scenarios[id];
+      const chosen = students.map((st) => answers.get(st.id)!.get(id)).filter((a) => a !== undefined);
+      const enough = chosen.length >= MIN_GROUP;
+      const weaker = new Map<number, number>();
+      for (const a of chosen) if (a.call !== 'best') weaker.set(a.optionIndex, (weaker.get(a.optionIndex) ?? 0) + 1);
+      const topWeaker = [...weaker].sort((x, y) => y[1] - x[1])[0];
+      return {
+        scenarioId: id,
+        title: s?.title,
+        answered: chosen.length,
+        goodCallRate: enough ? chosen.filter((a) => a.call === 'best').length / chosen.length : null,
+        mostChosenWeaker: enough && topWeaker ? s?.options.find((o) => o.index === topWeaker[0])?.text ?? null : null,
+      };
+    });
+
+    const episodes = content.courses.flatMap((c) =>
+      c.modules
+        .filter((m) => m.scenarios.some((id) => scenarioIds.includes(id)))
+        .map((m) => ({ course: c.id, module: m.id, name: m.name, completed: students.filter((st) => m.scenarios.every((id) => answers.get(st.id)!.has(id))).length })),
+    );
+
+    return {
+      class: { id: cls.id, name: cls.name },
+      students: students.length,
+      notStarted: students.filter((st) => answers.get(st.id)!.size === 0).map((st) => st.displayName),
+      episodes,
+      scenarios,
+      perStudent: settings.perStudentDetail
+        ? students.map((st) => ({ name: st.displayName, answers: Object.fromEntries([...answers.get(st.id)!].map(([id, a]) => [id, a.call])) }))
+        : undefined,
+    };
+  }
+
+  router.add('GET', '/v1/classes/:id/results', (req) => {
+    const user = userOf(req);
+    classFor(user, req.params.id);
+    return { body: classResults(req.params.id) };
+  });
+
+  // ------------------------------------------------------------ organisation admin
+
+  router.add('PATCH', '/v1/orgs/:id/course-visibility', (req) => {
+    const user = userOf(req);
+    requireRole(user, req.params.id, ['admin']);
+    const hidden = req.body?.hidden;
+    if (!Array.isArray(hidden) || hidden.some((id) => !content.courses.some((c) => c.id === id))) throw bad('invalid_field', 'hidden');
+    store.settingsOf(req.params.id).hiddenCourses = [...new Set(hidden as string[])];
+    store.log(user.id, req.params.id, 'course-visibility', hidden.join(','));
+    return { body: { hidden } };
+  });
+
+  router.add('PATCH', '/v1/orgs/:id/settings', (req) => {
+    const user = userOf(req);
+    requireRole(user, req.params.id, ['admin']);
+    // Changes go on a copy, saved only if every field is valid.
+    const saved = store.settingsOf(req.params.id);
+    const settings = structuredClone(saved);
+    const body = req.body ?? {};
+    if (body.ageBand !== undefined) settings.ageBand = oneOf(body.ageBand, ORG_BANDS, 'ageBand');
+    if (body.dsl !== undefined) {
+      const email = text(body.dsl?.email, 'dsl.email', 120);
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw bad('invalid_field', 'dsl.email');
+      // A changed DSL must be confirmed again, and the coach goes off until it is.
+      settings.dsl = { name: text(body.dsl?.name, 'dsl.name', 80), email, confirmedAt: '' };
+      settings.coachEnabled = false;
+    }
+    if (body.confirmDsl === true) {
+      if (!settings.dsl) throw new HttpError(409, 'no_dsl');
+      settings.dsl.confirmedAt = store.stamp();
+    }
+    if (body.perStudentDetail !== undefined) {
+      if (typeof body.perStudentDetail !== 'boolean') throw bad('invalid_field', 'perStudentDetail');
+      settings.perStudentDetail = body.perStudentDetail;
+    }
+    if (body.sessionLimitMinutes !== undefined) {
+      const minutes = Number(body.sessionLimitMinutes);
+      if (!Number.isInteger(minutes) || minutes < 5 || minutes > 60) throw bad('invalid_field', 'sessionLimitMinutes');
+      settings.sessionLimitMinutes = minutes;
+    }
+    if (body.coachEnabled !== undefined) {
+      if (typeof body.coachEnabled !== 'boolean') throw bad('invalid_field', 'coachEnabled');
+      if (body.coachEnabled && !settings.dsl?.confirmedAt) throw new HttpError(409, 'dsl_not_confirmed');
+      settings.coachEnabled = body.coachEnabled;
+    }
+    Object.assign(saved, settings);
+    store.log(user.id, req.params.id, 'settings-changed', Object.keys(body).join(','));
+    return { body: { settings: saved } };
+  });
+
+  router.add('GET', '/v1/orgs/:id/audit-log', (req) => {
+    const user = userOf(req);
+    requireRole(user, req.params.id, ['admin']);
+    return { body: { entries: store.audit.filter((e) => e.orgId === req.params.id) } };
+  });
+
+  // ------------------------------------------------------------ safeguarding: the DSL only
+
+  router.add('GET', '/v1/orgs/:id/flags', (req) => {
+    const user = userOf(req);
+    if (!store.membership(user.id, req.params.id)?.isDsl) throw forbidden();
+    const flags = [...store.flags.values()].filter((f) => f.orgId === req.params.id).map((f) => {
+      const message = store.coachMessages.get(f.messageId);
+      const session = message ? store.coachSessions.get(message.sessionToken) : undefined;
+      const pupil = session ? store.users.get(session.userId) : undefined;
+      return {
+        id: f.id,
+        category: f.category,
+        status: f.status,
+        createdAt: f.createdAt,
+        pupil: pupil ? { name: pupil.displayName, classes: store.classesOf(pupil.id).map((c) => c.name) } : null,
+        message: message?.redactedText ?? null,
+      };
+    });
+    return { body: { flags } };
+  });
+
+  router.add('PATCH', '/v1/flags/:id', (req) => {
+    const user = userOf(req);
+    const flag = store.flags.get(req.params.id);
+    if (!flag) throw notFound();
+    if (!store.membership(user.id, flag.orgId)?.isDsl) throw forbidden();
+    if (req.body?.status !== 'acknowledged') throw bad('invalid_field', 'status');
+    flag.status = 'acknowledged';
+    store.log(user.id, flag.orgId, 'flag-acknowledged', flag.id);
+    return { body: { flag } };
+  });
+
+  // ------------------------------------------------------------ dashboards
+
+  router.add('GET', '/v1/dashboards/student', (req) => {
+    const user = userOf(req);
+    const answers = store.firstAnswers(user.id);
+    const courses = catalogueFor(user);
+    const modulesDone = courses.flatMap((c) => c.modules.filter((m) => m.scenarios.every((id) => answers.has(id))));
+    const calls = [...answers.values()];
+    return {
+      body: {
+        episodesDone: modulesDone.length,
+        keyWordsLearned: modulesDone.reduce((n, m) => n + m.words.length, 0),
+        // Private to the pupil: never shown to anyone else, never ranked.
+        goodCallRate: calls.length ? calls.filter((a) => a.call === 'best').length / calls.length : null,
+        answered: calls.length,
+      },
+    };
+  });
+
+  router.add('GET', '/v1/dashboards/teacher', (req) => {
+    const user = userOf(req);
+    const classId = req.query.get('class');
+    if (!classId) throw bad('invalid_field', 'class');
+    classFor(user, classId);
+    return { body: classResults(classId) };
+  });
+
+  router.add('GET', '/v1/dashboards/org', (req) => {
+    const user = userOf(req);
+    const orgId = req.query.get('org') ?? '';
+    requireRole(user, orgId, ['admin']);
+    const settings = store.settingsOf(orgId);
+    const classes = [...store.classes.values()].filter((c) => c.orgId === orgId);
+    const students = new Set(classes.flatMap((c) => store.studentsOf(c.id)));
+    const active = classes.filter((c) => store.studentsOf(c.id).some((id) => store.firstAnswers(id).size > 0));
+    return {
+      body: {
+        classes: classes.length,
+        activeClasses: active.length,
+        students: students.size,
+        hiddenCourses: settings.hiddenCourses,
+        ageBand: settings.ageBand,
+        dsl: settings.dsl ? { name: settings.dsl.name, confirmed: Boolean(settings.dsl.confirmedAt) } : null,
+        coachEnabled: settings.coachEnabled,
+        staff: store.memberships.filter((m) => m.orgId === orgId && m.role !== 'student').map((m) => ({ name: store.users.get(m.userId)?.displayName, role: m.role, isDsl: m.isDsl })),
+      },
+    };
+  });
+
+  // ------------------------------------------------------------ coach
+
+  router.add('POST', '/v1/coach/sessions', (req) => {
+    const user = userOf(req);
+    const membership = orgMembership(user);
+    if (membership && !store.settingsOf(membership.orgId).coachEnabled) throw new HttpError(403, 'coach_off');
+    const courseId = req.body?.courseId === undefined ? undefined : String(req.body.courseId);
+    const moduleId = req.body?.moduleId === undefined ? undefined : String(req.body.moduleId);
+    if (courseId && moduleId && !catalogueFor(user).find((c) => c.id === courseId)?.modules.some((m) => m.id === moduleId)) throw notFound();
+    const token = randomUUID();
+    store.coachSessions.set(token, { token, userId: user.id, style: user.coachStyle, courseId, moduleId, strikes: 0, paused: false, createdAt: store.stamp() });
+    return { status: 201, body: { sessionToken: token, prompts: TAP_PROMPTS } };
+  });
+
+  router.add('POST', '/v1/coach/sessions/:token/messages', async (req) => {
+    const user = userOf(req);
+    const session = store.coachSessions.get(req.params.token);
+    if (!session || session.userId !== user.id) throw notFound();
+    const membership = orgMembership(user);
+    const settings = membership ? store.settingsOf(membership.orgId) : undefined;
+    if (settings && !settings.coachEnabled) throw new HttpError(403, 'coach_off');
+
+    // The session limit, with a break prompt.
+    const minutes = (store.now().getTime() - new Date(session.createdAt).getTime()) / 60_000;
+    if (settings && minutes >= settings.sessionLimitMinutes) {
+      return { body: { status: 'paused', reply: 'Time for a break. Stand up, stretch, and come back later.', label: 'AI' } };
+    }
+
+    let question: string;
+    if (req.body?.promptId !== undefined) {
+      question = TAP_PROMPTS[String(req.body.promptId)] ?? '';
+      if (!question) throw bad('invalid_field', 'promptId');
+    } else {
+      // Under-13s choose from the fixed questions only, so none of their own words are sent.
+      if (user.ageBand === 'under13') throw new HttpError(403, 'tap_to_ask_only');
+      question = text(req.body?.text, 'text', 500);
+    }
+
+    const rosterNames = store.classesOf(user.id).flatMap((c) => store.studentsOf(c.id).map((id) => store.users.get(id)?.displayName ?? ''));
+    const names = [user.displayName, ...rosterNames].flatMap((n) => n.split(/\s+/)).filter((n) => n.replace(/\W/g, '').length > 1);
+    const places = membership ? [store.orgs.get(membership.orgId)?.name ?? ''] : [];
+
+    const result = await gateway.handle({ session, user, orgId: membership?.orgId, question, names, places });
+    return { body: result };
+  });
+
+  router.add('POST', '/v1/coach/messages/:id/report', (req) => {
+    const user = userOf(req);
+    const message = store.coachMessages.get(req.params.id);
+    const session = message ? store.coachSessions.get(message.sessionToken) : undefined;
+    if (!message || session?.userId !== user.id) throw notFound();
+    store.coachReports.push({ messageId: message.id, reason: typeof req.body?.reason === 'string' ? req.body.reason.slice(0, 300) : '', createdAt: store.stamp() });
+    return { status: 201, body: { ok: true } };
+  });
+
+  return router;
+}

@@ -1,0 +1,260 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { setup } from './helpers.ts';
+import { listener } from '../server/src/http.ts';
+import { MIN_GROUP } from '../server/src/app.ts';
+
+const ids = (courses: any[]) => courses.flatMap((c) => c.modules.map((m: any) => `${c.id}/${m.id}`));
+
+test('a trial needs no account and opens only the first module', async () => {
+  const { call } = setup();
+  const trial = await call('POST', '/v1/trial/sessions');
+  assert.equal(trial.status, 201);
+  const token = (trial.body as any).token;
+
+  const cat = await call('GET', '/v1/catalogue?ageBand=13to15', { token });
+  const course = (cat.body as any).courses.find((c: any) => c.id === 'respect-first');
+  assert.deepEqual(course.modules.map((m: any) => [m.id, m.open]), [['signals', true]]);
+  assert.ok(!(cat.body as any).courses.some((c: any) => c.id === 'consent'), 'adult course hidden from 13-15');
+
+  assert.equal((await call('GET', '/v1/episodes/respect-first/signals?ageBand=13to15', { token })).status, 200);
+  assert.equal((await call('GET', '/v1/episodes/consent/touch?ageBand=13to15', { token })).status, 403);
+  // A trial cannot save answers.
+  const attempt = await call('POST', '/v1/attempts', { token, body: { id: randomUUID(), scenarioId: 'respect-first/one', optionIndex: 1 } });
+  assert.equal(attempt.status, 403);
+});
+
+test('joining by class code makes a pupil in that class, never an adult', async () => {
+  const { call, cls, store } = setup();
+  assert.equal((await call('POST', '/v1/auth/class-code', { body: { code: 'NOPE99', displayName: 'Sam K', ageBand: '13to15' } })).status, 404);
+  assert.equal((await call('POST', '/v1/auth/class-code', { body: { code: cls.code, displayName: 'Sam K', ageBand: 'adult' } })).status, 400);
+  assert.equal((await call('POST', '/v1/auth/class-code', { body: { code: cls.code, displayName: '', ageBand: '13to15' } })).status, 400);
+
+  const joined = await call('POST', '/v1/auth/class-code', { body: { code: cls.code.toLowerCase(), displayName: 'Sam K', ageBand: '13to15' } });
+  assert.equal(joined.status, 201);
+  const userId = (joined.body as any).userId;
+  assert.equal(store.membership(userId, cls.orgId)?.role, 'student');
+  assert.deepEqual(store.classesOf(userId).map((c) => c.id), [cls.id]);
+  const me = await call('GET', '/v1/me', { token: (joined.body as any).token });
+  assert.equal((me.body as any).user.displayName, 'Sam K');
+});
+
+test('the catalogue leaves out hidden courses, older modules and withdrawn sex education', async () => {
+  const { call, pupils, admin, org, store } = setup();
+  const pupil = pupils[0].id;
+  const see = async () => ids(((await call('GET', '/v1/catalogue', { as: pupil })).body as any).courses);
+
+  assert.deepEqual(await see(), ['respect-first/signals']);
+
+  // A 16+ pupil in a 16+ school sees the 16+ module too.
+  store.users.get(pupil)!.ageBand = '16to17';
+  assert.deepEqual(await see(), ['respect-first/signals'], 'the school band still limits it');
+  await call('PATCH', `/v1/orgs/${org.id}/settings`, { as: admin.id, body: { ageBand: '16+' } });
+  assert.deepEqual(await see(), ['respect-first/signals', 'respect-first/porn']);
+
+  // Withdrawn from sex education: the sex education module goes.
+  store.users.get(pupil)!.withdrawnFromSexEducation = true;
+  assert.deepEqual(await see(), ['respect-first/signals']);
+
+  // Hidden by the school: the whole course goes.
+  const hide = await call('PATCH', `/v1/orgs/${org.id}/course-visibility`, { as: admin.id, body: { hidden: ['respect-first'] } });
+  assert.equal(hide.status, 200);
+  assert.deepEqual(await see(), []);
+  assert.equal((await call('GET', '/v1/episodes/respect-first/signals', { as: pupil })).status, 404);
+
+  assert.equal((await call('PATCH', `/v1/orgs/${org.id}/course-visibility`, { as: admin.id, body: { hidden: ['not-a-course'] } })).status, 400);
+});
+
+test('attempts are idempotent, the first answer counts, and the verdict comes from the content', async () => {
+  const { call, pupils } = setup();
+  const as = pupils[0].id;
+  const id = randomUUID();
+
+  const first = await call('POST', '/v1/attempts', { as, body: { id, scenarioId: 'respect-first/one', optionIndex: 0, msToAnswer: 4200, call: 'best' } });
+  assert.equal(first.status, 201);
+  assert.deepEqual((first.body as any).counted, { optionIndex: 0, call: 'risky' }, 'a "call" sent by the device is ignored');
+
+  const retry = await call('POST', '/v1/attempts', { as, body: { id, scenarioId: 'respect-first/one', optionIndex: 0 } });
+  assert.equal(retry.status, 200, 'the same id again is a retry, not a new attempt');
+
+  const second = await call('POST', '/v1/attempts', { as, body: { id: randomUUID(), scenarioId: 'respect-first/one', optionIndex: 1 } });
+  assert.equal(second.status, 201);
+  assert.equal((second.body as any).attempt.isFirst, false);
+  assert.deepEqual((second.body as any).counted, { optionIndex: 0, call: 'risky' }, 'the first answer still counts');
+
+  const progress = await call('GET', '/v1/me/progress', { as });
+  assert.deepEqual(Object.keys((progress.body as any).answers), ['respect-first/one']);
+  assert.deepEqual((progress.body as any).episodesDone, []);
+  await call('POST', '/v1/attempts', { as, body: { id: randomUUID(), scenarioId: 'respect-first/two', optionIndex: 0 } });
+  assert.deepEqual(((await call('GET', '/v1/me/progress', { as })).body as any).episodesDone, ['respect-first/signals']);
+
+  // Someone else reusing the id is refused.
+  assert.equal((await call('POST', '/v1/attempts', { as: pupils[1].id, body: { id, scenarioId: 'respect-first/one', optionIndex: 1 } })).status, 409);
+  // Bad input.
+  assert.equal((await call('POST', '/v1/attempts', { as, body: { id: 'not-a-uuid', scenarioId: 'respect-first/one', optionIndex: 1 } })).status, 400);
+  assert.equal((await call('POST', '/v1/attempts', { as, body: { id: randomUUID(), scenarioId: 'respect-first/one', optionIndex: 3 } })).status, 400);
+  assert.equal((await call('POST', '/v1/attempts', { as, body: { id: randomUUID(), scenarioId: 'respect-first/one', optionIndex: '1' } })).status, 400);
+  assert.equal((await call('POST', '/v1/attempts', { as, body: { id: randomUUID(), scenarioId: 'nope/none', optionIndex: 1 } })).status, 404);
+  // A scenario the pupil cannot see is treated as missing.
+  assert.equal((await call('POST', '/v1/attempts', { as, body: { id: randomUUID(), scenarioId: 'consent/four', optionIndex: 0 } })).status, 404);
+});
+
+test('a teacher releases episodes; pupils cannot open them early', async () => {
+  const { call, teacher, pupils, cls, clock } = setup();
+  const as = pupils[0].id;
+  const tomorrow = new Date(clock.now().getTime() + 24 * 3600_000).toISOString();
+
+  // With no releases set, the course is open.
+  assert.equal((await call('GET', '/v1/episodes/respect-first/signals', { as })).status, 200);
+
+  assert.equal((await call('POST', `/v1/classes/${cls.id}/releases`, { as, body: { courseId: 'respect-first', moduleId: 'signals', releaseAt: tomorrow } })).status, 403, 'pupils cannot release');
+  const release = await call('POST', `/v1/classes/${cls.id}/releases`, { as: teacher.id, body: { courseId: 'respect-first', moduleId: 'signals', releaseAt: tomorrow } });
+  assert.equal(release.status, 201);
+
+  assert.equal((await call('GET', '/v1/episodes/respect-first/signals', { as })).status, 403);
+  assert.equal((await call('POST', '/v1/attempts', { as, body: { id: randomUUID(), scenarioId: 'respect-first/one', optionIndex: 1 } })).status, 403);
+  const cat = ((await call('GET', '/v1/catalogue', { as })).body as any).courses[0].modules[0];
+  assert.equal(cat.open, false);
+
+  clock.advance(24 * 60);
+  assert.equal((await call('GET', '/v1/episodes/respect-first/signals', { as })).status, 200);
+
+  assert.equal((await call('POST', `/v1/classes/${cls.id}/releases`, { as: teacher.id, body: { courseId: 'respect-first', moduleId: 'nope', releaseAt: tomorrow } })).status, 400);
+  assert.equal((await call('POST', `/v1/classes/${cls.id}/releases`, { as: teacher.id, body: { courseId: 'respect-first', moduleId: 'signals', releaseAt: 'soon' } })).status, 400);
+});
+
+test('class results hide small groups, never rank, and show names only where the school allows', async () => {
+  const { call, teacher, pupils, cls, admin, org, store } = setup();
+  for (const p of pupils) await call('POST', '/v1/attempts', { as: p.id, body: { id: randomUUID(), scenarioId: 'respect-first/one', optionIndex: 0 } });
+
+  let results = (await call('GET', `/v1/classes/${cls.id}/results`, { as: teacher.id })).body as any;
+  assert.equal(results.students, 3);
+  assert.equal(results.scenarios[0].answered, 3);
+  assert.equal(results.scenarios[0].goodCallRate, null, `fewer than ${MIN_GROUP} answers: no rate`);
+  assert.equal(results.scenarios[0].mostChosenWeaker, null);
+  assert.equal(results.perStudent, undefined);
+  assert.ok(!JSON.stringify(results).match(/rank|leader|top/i));
+
+  // Two more pupils join and answer.
+  for (const name of ['Pupil Four', 'Pupil Five']) {
+    const u = store.createUser({ displayName: name, ageBand: '13to15', authProvider: 'dev' });
+    store.addMember(u.id, org.id, 'student');
+    store.joinClass(cls.id, u.id);
+    await call('POST', '/v1/attempts', { as: u.id, body: { id: randomUUID(), scenarioId: 'respect-first/one', optionIndex: 1 } });
+  }
+  results = (await call('GET', `/v1/classes/${cls.id}/results`, { as: teacher.id })).body as any;
+  assert.equal(results.scenarios[0].goodCallRate, 2 / 5);
+  assert.equal(results.scenarios[0].mostChosenWeaker, 'Keep going.');
+  assert.deepEqual(results.notStarted, []);
+
+  await call('PATCH', `/v1/orgs/${org.id}/settings`, { as: admin.id, body: { perStudentDetail: true } });
+  results = (await call('GET', `/v1/classes/${cls.id}/results`, { as: teacher.id })).body as any;
+  assert.equal(results.perStudent.length, 5);
+
+  // Pupils, and teachers of other classes, cannot see it.
+  assert.equal((await call('GET', `/v1/classes/${cls.id}/results`, { as: pupils[0].id })).status, 403);
+  const other = store.createUser({ displayName: 'Other Teacher', ageBand: 'adult', authProvider: 'dev' });
+  store.addMember(other.id, org.id, 'teacher');
+  assert.equal((await call('GET', `/v1/classes/${cls.id}/results`, { as: other.id })).status, 403);
+  // The admin can.
+  assert.equal((await call('GET', `/v1/dashboards/teacher?class=${cls.id}`, { as: admin.id })).status, 200);
+});
+
+test('school settings: admins only, all-or-nothing, and the coach needs a confirmed DSL', async () => {
+  const { call, admin, teacher, org, store } = setup();
+  const settings = (body: unknown, as = admin.id) => call('PATCH', `/v1/orgs/${org.id}/settings`, { as, body });
+
+  assert.equal((await settings({ ageBand: '16+' }, teacher.id)).status, 403);
+  assert.equal((await settings({ coachEnabled: true })).status, 409, 'no DSL yet');
+
+  // One bad field and nothing changes.
+  assert.equal((await settings({ ageBand: '16+', sessionLimitMinutes: 99 })).status, 400);
+  assert.equal(store.settingsOf(org.id).ageBand, '13+');
+
+  assert.equal((await settings({ dsl: { name: 'D Lead', email: 'not-an-email' } })).status, 400);
+  assert.equal((await settings({ dsl: { name: 'D Lead', email: 'dsl@example.org' } })).status, 200);
+  assert.equal((await settings({ coachEnabled: true })).status, 409, 'named but not confirmed');
+  assert.equal((await settings({ confirmDsl: true, coachEnabled: true })).status, 200);
+  assert.equal(store.settingsOf(org.id).coachEnabled, true);
+
+  // Changing the DSL switches the coach off until the new one is confirmed.
+  await settings({ dsl: { name: 'New Lead', email: 'new@example.org' } });
+  assert.equal(store.settingsOf(org.id).coachEnabled, false);
+
+  const log = (await call('GET', `/v1/orgs/${org.id}/audit-log`, { as: admin.id })).body as any;
+  assert.ok(log.entries.some((e: any) => e.action === 'settings-changed'));
+  assert.equal((await call('GET', `/v1/orgs/${org.id}/audit-log`, { as: teacher.id })).status, 403);
+
+  const dash = (await call('GET', `/v1/dashboards/org?org=${org.id}`, { as: admin.id })).body as any;
+  assert.deepEqual(dash.dsl, { name: 'New Lead', confirmed: false });
+  assert.equal(dash.students, 3);
+});
+
+test('a pupil can export and delete their own data', async () => {
+  const { call, pupils, store } = setup();
+  const as = pupils[0].id;
+  await call('POST', '/v1/attempts', { as, body: { id: randomUUID(), scenarioId: 'respect-first/one', optionIndex: 1 } });
+  await call('PATCH', '/v1/me/settings', { as, body: { coachStyle: 'calm', breaks: '15' } });
+  assert.equal((await call('PATCH', '/v1/me/settings', { as, body: { breaks: '10' } })).status, 400);
+
+  const exported = (await call('GET', '/v1/me/export', { as })).body as any;
+  assert.equal(exported.user.coachStyle, 'calm');
+  assert.equal(exported.attempts.length, 1);
+
+  assert.equal((await call('DELETE', '/v1/me', { as })).status, 204);
+  assert.equal(store.users.has(as), false);
+  assert.equal([...store.attempts.values()].filter((a) => a.userId === as).length, 0);
+  assert.equal((await call('GET', '/v1/me', { as })).status, 401);
+});
+
+test('tokens: tampered, expired and wrong-kind tokens are refused', async () => {
+  const { call, tokens, pupils, clock } = setup();
+  const good = tokens.sign(pupils[0].id, 'user');
+  assert.equal((await call('GET', '/v1/me', { token: good })).status, 200);
+  assert.equal((await call('GET', '/v1/me')).status, 401);
+  assert.equal((await call('GET', '/v1/me', { token: good.slice(0, -2) + 'xx' })).status, 401);
+  const [h, , s] = good.split('.');
+  const forged = Buffer.from(JSON.stringify({ sub: pupils[1].id, kind: 'user', exp: 9e9 })).toString('base64url');
+  assert.equal((await call('GET', '/v1/me', { token: `${h}.${forged}.${s}` })).status, 401);
+  assert.equal((await call('GET', '/v1/me', { token: tokens.sign('x', 'trial') })).status, 403);
+  clock.advance(16);
+  assert.equal((await call('GET', '/v1/me', { token: good })).status, 401, 'access tokens last 15 minutes');
+});
+
+test('dev login is off unless asked for', async () => {
+  const { router, admin } = setup();
+  const res = await router.handle({ method: 'POST', path: '/v1/auth/dev-login', query: new URLSearchParams(), body: { userId: admin.id }, token: undefined });
+  assert.equal(res.status, 200);
+  const { createApp } = await import('../server/src/app.ts');
+  const { MemoryStore } = await import('../server/src/store.ts');
+  const { Tokens } = await import('../server/src/tokens.ts');
+  const { content, FakeProvider } = await import('./helpers.ts');
+  const off = createApp({ store: new MemoryStore(), content, tokens: new Tokens('x'), provider: new FakeProvider() });
+  const refused = await off.handle({ method: 'POST', path: '/v1/auth/dev-login', query: new URLSearchParams(), body: { userId: admin.id }, token: undefined });
+  assert.equal(refused.status, 404);
+});
+
+test('over HTTP: JSON in and out, bad JSON, unknown routes and wrong methods', async () => {
+  const { router } = setup();
+  const server = createServer(listener(router));
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  try {
+    const trial = await fetch(`${base}/v1/trial/sessions`, { method: 'POST' });
+    assert.equal(trial.status, 201);
+    assert.equal(trial.headers.get('cache-control'), 'no-store');
+    assert.ok((await trial.json()).token);
+
+    const badJson = await fetch(`${base}/v1/auth/class-code`, { method: 'POST', body: '{nope', headers: { 'content-type': 'application/json' } });
+    assert.equal(badJson.status, 400);
+    assert.equal((await fetch(`${base}/v1/nothing`)).status, 404);
+    assert.equal((await fetch(`${base}/v1/trial/sessions`)).status, 405);
+    const big = await fetch(`${base}/v1/auth/class-code`, { method: 'POST', body: 'x'.repeat(70_000) });
+    assert.equal(big.status, 413);
+  } finally {
+    server.close();
+  }
+});
