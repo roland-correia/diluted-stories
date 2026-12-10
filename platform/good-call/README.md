@@ -5,8 +5,9 @@ that follows a pupil between devices, dashboards for teachers and schools, and a
 optional study coach behind a safety gateway.
 
 This is a **local scaffold**. Nothing here is deployed, and no account with any
-service has been made. The server runs on Node alone, with no packages to install,
-so it can be tried and tested now and connected to real services later. The phone
+service has been made. The server runs on Node alone, with no packages to run it,
+so it can be tried and tested now and connected to real services later. The tests
+use two development packages: PGlite, to run the SQL, and Node's types. The phone
 app in `app/` is built with Expo.
 
 The website in `apps/good-call` is unchanged and stays the free, no-account version.
@@ -16,9 +17,15 @@ The website in `apps/good-call` is unchanged and stays the free, no-account vers
 Needs Node 24 or later. Node runs the TypeScript files directly.
 
 ```bash
-cd platform/good-call
+cd platform/good-call && npm ci
+```
+
+```bash
 npm test
 ```
+
+`npm run typecheck` checks the server's TypeScript (it borrows the app's
+compiler, so run `npm ci` in `app/` first).
 
 To run the API on your machine with made-up people:
 
@@ -38,9 +45,15 @@ cp .env.example .env
 npm start
 ```
 
-It prints a class code and the ids of a made-up admin, teacher and pupil. Join as a
-pupil with `POST /v1/auth/class-code`, or sign in as the seeded staff with
-`POST /v1/auth/dev-login` (local only; refused when `NODE_ENV=production`).
+With `DEV_LOGIN=true`, as in `.env.example`, it seeds a made-up school, Example
+Academy, the first time, and prints its class code and the email addresses and
+password of its admin and teacher (set in `server/src/seed.ts`, for local use
+only). Sign in as them in the app, or join a class as a pupil with the code.
+`POST /v1/auth/dev-login` also signs in by id; it's refused when
+`NODE_ENV=production`.
+
+The data is kept in `data/store.json` between restarts (`DATA_FILE=none` keeps it
+in memory only). Delete that file to start again from the seed.
 
 ### The app
 
@@ -77,8 +90,29 @@ What the app does:
   answer's call and reason, the takeaway, and at the end the key words and lessons.
 - **Answers:** saved on the device first and sent when there's a connection. A
   trial's answers are never sent.
-- **Settings:** download my data, sign out, and delete my account (asked twice).
-  Leaving a trial forgets it.
+- **The coach,** once the school has switched it on: questions about the current
+  episode. Under-13s pick from a fixed list instead of typing.
+- **Settings:** download my data, sign out (a pupil is asked first, because a
+  pupil has no password to sign back in with), and delete my account (asked
+  twice). Leaving a trial forgets it.
+
+For staff, under **Teachers and school staff**:
+- **Getting in:** register a new school (its first admin), sign in with email and
+  password, join with an invitation code from an admin, or set a new password
+  with a reset code from an admin. Invitation codes last 14 days and reset codes
+  24 hours; each works once.
+- **Classes:** make, rename and delete classes; share the class code or make a new
+  one; see who has joined; mark a pupil as withdrawn from sex education; remove a
+  pupil; release a course one episode at a time; see how the class is doing.
+- **Run the school** (admins): staff roles, the safeguarding lead, password reset
+  codes, removing staff, invitation codes, the school's age band, whether
+  teachers see each pupil's answers, the coach and its session length, which
+  courses show, the activity log, downloading the school's data, and deleting the
+  school (by typing its name).
+- **Safeguarding** (the lead only): confirm the role, then see and acknowledge
+  flags from the coach.
+- **Settings:** change password, sign out, download my data, delete my account.
+  The last admin can't leave a school without another.
 
 Nothing in the app animates, so there is no motion to reduce. Colours follow the
 website's, in light and dark. The UI shows no numbering.
@@ -95,17 +129,24 @@ website's, in light and dark. The UI shows no numbering.
 | `server/src/coach/` | The study coach's gateway: redaction, a safety check, the course text, the model call, a check on the reply. |
 | `server/src/tokens.ts`, `http.ts` | Signed access tokens and a small router, both on Node's own modules. |
 | `db/migrations/0002_refresh_tokens.sql` | Refresh tokens, kept only as hashes, each usable once. |
+| `db/migrations/0003_staff_accounts.sql` | Staff email sign-in, invitations, password reset codes and the safeguarding lead's confirmation. |
+| `server/src/school.ts` | Staff and school routes: registering a school, email sign-in, invitations, password resets, staff, classes and pupils, and exporting or deleting a whole school. |
+| `server/src/passwords.ts` | Staff passwords, hashed with scrypt from Node's own crypto. |
+| `server/src/ratelimit.ts` | Limits how often one address, email or account can try sign-ins, codes and passwords. In memory, so for one server. |
+| `server/src/persist.ts` | Keeps the local store in one JSON file between restarts. For local use and a pilot, until the Postgres store exists. |
 | `client/src/sync.ts` | The app's link to the API. Answers are saved on the device and sent when there is a connection. Expired sign-ins are renewed. |
 | `app/` | The Expo app (iPhone, Android, web), with its EAS build profiles in `app/eas.json`. |
 | `store/` | The store listing, privacy answers, a draft privacy notice for the app, and what's left before submitting. |
-| `test/` | 33 tests on Node's own test runner. |
+| `test/` | 49 tests on Node's own test runner, including the SQL migrations and their row-level security, run in PGlite. |
 
 ## How it keeps people safe
 
 **Privacy.** A pupil gives a first name and initial and picks an age band. No date
 of birth, email or phone number is ever asked for. The trial needs no account at
-all. A pupil can download or delete their own data (`GET /v1/me/export`,
-`DELETE /v1/me`).
+all. Staff give a name, an email address and a password; the password is kept only
+as a scrypt hash, and invitation and reset codes only as hashes. Anyone can
+download or delete their own data (`GET /v1/me/export`, `DELETE /v1/me`), and an
+admin can download or delete the whole school's.
 
 **What a pupil sees.** The catalogue leaves out:
 - courses the school has hidden
@@ -160,16 +201,17 @@ Each of these needs an account in your name, so none has been made:
    Postgres store with the same methods as `MemoryStore`. Have the API connect as a
    role without `bypassrls`. For each request it runs
    `select set_config('app.user_id', '<uuid>', true)` inside a transaction.
-2. **Sign-in for staff and adults.** Google and Microsoft for schools, Apple and
-   email for the App Store and adults. Supabase Auth can provide these; its user id
-   becomes `users.id`. Pupils keep the class-code sign-in and refresh tokens.
+2. **An email service,** so password reset codes and invitations can be emailed.
+   Until then an admin makes a code in the app and passes it on. Staff sign-in by
+   email and password is built; Google and Microsoft sign-in for schools, and Apple
+   sign-in, could come later. Pupils keep the class-code sign-in.
 3. **Anthropic, for the coach.** `npm install @anthropic-ai/sdk`, put
    `ANTHROPIC_API_KEY` in the server's secret store only, and set
    `COACH_PROVIDER=anthropic`. The model is `claude-opus-5-5`. A refusal, or a reply
    cut short, counts as no reply.
 4. **Push notifications (APNs and FCM),** through Expo's push service, for
    episode releases and reminders. Pupils opt in.
-5. **Email to the DSL** when a flag is raised. Say only that there is a new flag,
+5. **Email to the DSL** when a flag is raised, through the same email service. Say only that there is a new flag,
    and link to it; never include the message.
 6. **App Store and Google Play,** through EAS Build. This needs an Apple Developer
    account and a Google Play developer account. The app id, icons and build
@@ -191,37 +233,39 @@ Each of these needs an account in your name, so none has been made:
   that figure is an assumption.
 - Decide whether a school keeps safeguarding flags after a pupil deletes their
   account. At the moment the flag stays but loses its link to the pupil.
+- Decide how a pupil gets back in after signing out or on a new phone. Pupils have
+  no password, so today they join their class again as a new pupil.
 
 ## Build order
 
 1. The Expo app for pupils, with its icon, splash screen and store listing: done.
-   Next: the privacy notice and screens for teachers.
-2. The Postgres store and real sign-in.
-3. The teacher dashboard and episode releases.
-4. The school admin pages: course visibility, the age band, the DSL, the audit log.
+2. Staff sign-in, classes, episode releases, the teacher's results, the school
+   admin pages and the safeguarding lead's page: done, on the local store.
+3. The coach in the app: done, off by default, with a stand-in model.
+4. Next: the Postgres store, an email service, and hosting.
 5. Push notifications.
-6. The coach, last, after the safety work above.
+6. The real coach model, last, after the safety work above.
 
 ## Not built yet
 
-Staff invitations and management, exporting or deleting a whole school's data,
-habits, rate limiting, real-time progress for teachers, the coach and teacher
-screens in the app, seasons in the app, and push notifications.
+Habits, real-time progress for teachers, seasons in the app, push notifications,
+emails (reset codes, invitations, new flags), and Google, Microsoft or Apple
+sign-in. Rate limits are kept in memory, which suits one server only.
 
 ## Not tested
 
-- The SQL has not been run: there is no Postgres on this machine. It needs applying
-  to a test database, and its row-level security needs testing, before use.
+- The SQL migrations run in PGlite (Postgres compiled to WebAssembly) in
+  `test/db.test.ts`, which checks the row-level security as the API would meet it.
+  They haven't been applied to Supabase itself.
 - The Anthropic provider has not been called: there is no key, and the SDK isn't
   installed. The gateway around it is tested with a stand-in model.
-- The server's TypeScript is run by Node and covered by the tests, but not
-  type-checked: `@types/node` isn't installed. The app is type-checked
-  (`npm run typecheck` in `app/`).
-- The app has been tried in its web version at 375 and 320 px, and in Expo Go on
-  the iPhone 18 Pro simulator, light and dark, with real taps. On the iPhone:
-  joining, an episode, Settings, Download my data (the share sheet), signing out
-  and the trial. It hasn't run on an iPad, an Android emulator or a real phone,
-  or as an EAS build, yet.
+- The app has been tried in its web version at 375 and 320 px, light and dark,
+  and in Expo Go on the iPhone 18 Pro and iPad Pro 11-inch simulators, with real
+  taps. On the iPhone, the pupil and staff flows, light and dark, including
+  joining, the coach, classes, Run the school, Safeguarding, and registering and
+  deleting a school. On the iPad, the start screen, the course
+  list in both orientations and an episode. It hasn't run on an Android emulator
+  or a real phone, or as an EAS build, yet.
 - The native splash screen and icons have been checked in the generated iOS and
   Android projects (`npx expo prebuild`), not on a device: Expo Go shows its own.
   The splash holds until the app knows which screen to open; from a cold start in
