@@ -89,6 +89,26 @@ export function Body({ children, muted }: { children: ReactNode; muted?: boolean
   return <Text style={[styles.body, { color: muted ? t.muted : t.ink }]}>{children}</Text>;
 }
 
+/**
+ * Runs a press once the keyboard is away. The press then sees everything typed (iOS can
+ * hand over a text field's last letters only when it loses focus) and anything it shows
+ * isn't hidden behind the keyboard. Runs at once when there is no keyboard.
+ */
+function afterKeyboard(run: () => void) {
+  if (!Keyboard.isVisible()) return run();
+  let done = false;
+  const go = () => {
+    if (done) return;
+    done = true;
+    sub.remove();
+    clearTimeout(timer);
+    run();
+  };
+  const sub = Keyboard.addListener('keyboardDidHide', go);
+  const timer = setTimeout(go, 600);
+  Keyboard.dismiss();
+}
+
 export function Button({
   label,
   onPress,
@@ -104,13 +124,15 @@ export function Button({
 }) {
   const t = useTheme();
   const primary = kind === 'primary';
+  // The press may run after the keyboard has gone: by then this is the newest onPress.
+  const latest = useRef(onPress);
+  latest.current = onPress;
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ disabled: Boolean(disabled) }}
       accessibilityHint={hint}
-      // Put the keyboard away first, so whatever the press shows is in view.
-      onPress={disabled ? undefined : () => { Keyboard.dismiss(); onPress(); }}
+      onPress={disabled ? undefined : () => afterKeyboard(() => latest.current())}
       style={({ pressed }) => [
         styles.button,
         {
@@ -149,6 +171,11 @@ export function Field({ label, ...props }: TextInputProps & { label: string }) {
         placeholderTextColor={t.muted}
         style={[styles.input, { color: t.ink, backgroundColor: t.surface, borderColor: t.line }]}
         {...props}
+        // When the field loses focus, take its text as it stands, in case any change didn't arrive.
+        onEndEditing={(e) => {
+          if (props.onChangeText && e.nativeEvent.text !== props.value) props.onChangeText(e.nativeEvent.text);
+          props.onEndEditing?.(e);
+        }}
       />
     </View>
   );
