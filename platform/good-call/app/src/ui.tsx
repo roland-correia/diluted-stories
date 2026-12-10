@@ -1,23 +1,68 @@
 // Shared building blocks. Nothing here animates, so there is no motion to reduce.
 
-import { useEffect, type ReactNode } from 'react';
-import { AccessibilityInfo, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
+import { createContext, useCallback, useContext, useEffect, useRef, type ReactNode } from 'react';
+import { AccessibilityInfo, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ScrollViewInstance, type TextInputProps } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from './theme';
 
+/** Scrolls the screen, if needed, so a stretch of it (top and bottom, in content coordinates) is in view. */
+const RevealContext = createContext<((top: number, bottom: number) => void) | null>(null);
+
 export function Screen({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
   const t = useTheme();
+  const scroll = useRef<ScrollViewInstance>(null);
+  const view = useRef({ offset: 0, height: 0 });
+  const reveal = useCallback((top: number, bottom: number) => {
+    const { offset, height } = view.current;
+    if (!height) return;
+    // Jumps, never glides: nothing in the app animates.
+    if (bottom > offset + height) scroll.current?.scrollTo({ y: Math.min(top, bottom - height), animated: false });
+    else if (top < offset) scroll.current?.scrollTo({ y: top, animated: false });
+  }, []);
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.ground }} edges={['top', 'left', 'right', 'bottom']}>
-      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-        <View style={styles.column}>{children}</View>
-      </ScrollView>
-      {footer ? (
-        <View style={[styles.footer, { borderTopColor: t.line, backgroundColor: t.ground }]}>
-          <View style={styles.column}>{footer}</View>
-        </View>
-      ) : null}
+      {/* Keeps the footer, and its messages, above the keyboard. */}
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <ScrollView
+          ref={scroll}
+          contentContainerStyle={styles.scroll}
+          keyboardShouldPersistTaps="handled"
+          automaticallyAdjustKeyboardInsets
+          scrollEventThrottle={32}
+          onScroll={(e) => (view.current.offset = e.nativeEvent.contentOffset.y)}
+          onLayout={(e) => (view.current.height = e.nativeEvent.layout.height)}
+        >
+          <RevealContext.Provider value={reveal}>
+            <View style={styles.column}>{children}</View>
+          </RevealContext.Provider>
+        </ScrollView>
+        {footer ? (
+          <View style={[styles.footer, { borderTopColor: t.line, backgroundColor: t.ground }]}>
+            <View style={styles.column}>{footer}</View>
+          </View>
+        ) : null}
+      </KeyboardAvoidingView>
     </SafeAreaView>
+  );
+}
+
+/**
+ * Something that appears after a tap, such as a "Delete? Keep?" choice: brought fully
+ * into view when it appears. Put it directly inside a Screen.
+ */
+export function Reveal({ children }: { children: ReactNode }) {
+  const reveal = useContext(RevealContext);
+  const pad = styles.scroll.padding;
+  return (
+    <View
+      style={styles.stack}
+      onLayout={(e) => {
+        const { y, height } = e.nativeEvent.layout;
+        reveal?.(y + pad, y + height + pad * 2);
+      }}
+    >
+      {children}
+    </View>
   );
 }
 
@@ -64,7 +109,8 @@ export function Button({
       accessibilityRole="button"
       accessibilityState={{ disabled: Boolean(disabled) }}
       accessibilityHint={hint}
-      onPress={disabled ? undefined : onPress}
+      // Put the keyboard away first, so whatever the press shows is in view.
+      onPress={disabled ? undefined : () => { Keyboard.dismiss(); onPress(); }}
       style={({ pressed }) => [
         styles.button,
         {
@@ -204,6 +250,7 @@ export function Status({ message, onDismiss }: { message: string; onDismiss: () 
 
 export const styles = StyleSheet.create({
   scroll: { flexGrow: 1, padding: 16 },
+  stack: { gap: 14 },
   column: { width: '100%', maxWidth: 560, alignSelf: 'center', gap: 14 },
   footer: { borderTopWidth: StyleSheet.hairlineWidth, paddingHorizontal: 16, paddingVertical: 10 },
   title: { fontSize: 28, fontWeight: '700', lineHeight: 34 },
