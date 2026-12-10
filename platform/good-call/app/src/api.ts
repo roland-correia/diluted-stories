@@ -2,10 +2,11 @@
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { randomUUID } from 'expo-crypto';
+import { apiUrl } from '../../client/src/api-url';
 import { SyncClient } from '../../client/src/sync';
 
-/** Where the API is. Set EXPO_PUBLIC_API_URL; the default is the local server. */
-export const API_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8787';
+/** Where the API is: EXPO_PUBLIC_API_URL, or the local server while developing. */
+export const API_URL = apiUrl(process.env.EXPO_PUBLIC_API_URL, __DEV__);
 
 let signedOutListener: () => void = () => {};
 export const onSignedOut = (listener: () => void) => (signedOutListener = listener);

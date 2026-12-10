@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
+import { apiUrl } from '../client/src/api-url.ts';
 import { MemoryKeyValue, SyncClient } from '../client/src/sync.ts';
 import { setup } from './helpers.ts';
 
@@ -133,4 +134,13 @@ test('signing out sends what it can, then forgets the sign-in and the queue', as
   assert.equal(await client.token(), null);
   assert.deepEqual(await client.pending(), []);
   assert.equal(store.firstAnswers(userId).size, 1);
+});
+
+test('a release build needs an HTTPS API address; development falls back to the local server', () => {
+  assert.equal(apiUrl(undefined, true), 'http://localhost:8787');
+  assert.equal(apiUrl('http://192.168.1.20:8787', true), 'http://192.168.1.20:8787');
+  assert.equal(apiUrl('https://api.example.test', false), 'https://api.example.test');
+  assert.throws(() => apiUrl(undefined, false), /not set/);
+  assert.throws(() => apiUrl('', false), /not set/);
+  assert.throws(() => apiUrl('http://api.example.test', false), /https/);
 });

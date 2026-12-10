@@ -59,6 +59,12 @@ version. The app looks for the API at `http://localhost:8787`; set
 `EXPO_PUBLIC_API_URL` to change that. An Android emulator reaches your computer at
 `http://10.0.2.2:8787`, and a real phone needs your computer's address on the same
 network. The web version also needs `CORS_ORIGINS=http://localhost:8081` in `.env`.
+A release build has no default: it needs `EXPO_PUBLIC_API_URL` set to an HTTPS
+address, and stops on opening without one.
+
+The icon is the website's own speech bubble and tick. `app/scripts/icons.sh`
+rebuilds its PNGs from `app/assets/source/` (on a Mac). The store listing, the
+privacy answers and the steps to publish are in [`store/`](store/README.md).
 
 What the app does:
 - **Starting:** try it with no account (pick an age band; the first episode of each
@@ -90,8 +96,9 @@ website's, in light and dark. The UI shows no numbering.
 | `server/src/tokens.ts`, `http.ts` | Signed access tokens and a small router, both on Node's own modules. |
 | `db/migrations/0002_refresh_tokens.sql` | Refresh tokens, kept only as hashes, each usable once. |
 | `client/src/sync.ts` | The app's link to the API. Answers are saved on the device and sent when there is a connection. Expired sign-ins are renewed. |
-| `app/` | The Expo app (iPhone, Android, web). |
-| `test/` | 32 tests on Node's own test runner. |
+| `app/` | The Expo app (iPhone, Android, web), with its EAS build profiles in `app/eas.json`. |
+| `store/` | The store listing, privacy answers, a draft privacy notice for the app, and what's left before submitting. |
+| `test/` | 33 tests on Node's own test runner. |
 
 ## How it keeps people safe
 
@@ -165,8 +172,8 @@ Each of these needs an account in your name, so none has been made:
 5. **Email to the DSL** when a flag is raised. Say only that there is a new flag,
    and link to it; never include the message.
 6. **App Store and Google Play,** through EAS Build. This needs an Apple Developer
-   account and a Google Play developer account, plus a bundle id, icons and a
-   privacy policy for each store.
+   account and a Google Play developer account. The app id, icons and build
+   profiles are ready; the rest is in [`store/`](store/README.md).
 
 ## Before the first school uses it
 
@@ -187,8 +194,8 @@ Each of these needs an account in your name, so none has been made:
 
 ## Build order
 
-1. The Expo app for pupils: done. Next: its own icon and store listings,
-   and screens for teachers.
+1. The Expo app for pupils, with its icon and store listing: done. Next: a
+   splash screen, the privacy notice and screens for teachers.
 2. The Postgres store and real sign-in.
 3. The teacher dashboard and episode releases.
 4. The school admin pages: course visibility, the age band, the DSL, the audit log.
@@ -199,7 +206,8 @@ Each of these needs an account in your name, so none has been made:
 
 Staff invitations and management, exporting or deleting a whole school's data,
 habits, rate limiting, real-time progress for teachers, the coach and teacher
-screens in the app, seasons in the app, push notifications, and the app's own icon.
+screens in the app, seasons in the app, push notifications, and the app's splash
+screen.
 
 ## Not tested
 
@@ -210,6 +218,8 @@ screens in the app, seasons in the app, push notifications, and the app's own ic
 - The server's TypeScript is run by Node and covered by the tests, but not
   type-checked: `@types/node` isn't installed. The app is type-checked
   (`npm run typecheck` in `app/`).
-- The app has been tried in its web version only, at 375 and 320 px, light and
-  dark, with real taps. It hasn't run on the iPhone simulator, an Android
-  emulator or a real phone yet.
+- The app has been tried in its web version at 375 and 320 px, and in Expo Go on
+  the iPhone 18 Pro simulator, light and dark, with real taps. On the iPhone:
+  joining, an episode, Settings, Download my data (the share sheet), signing out
+  and the trial. It hasn't run on an iPad, an Android emulator or a real phone,
+  or as an EAS build, yet.
