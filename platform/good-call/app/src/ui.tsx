@@ -1,23 +1,38 @@
 // Shared building blocks. Nothing here animates, so there is no motion to reduce.
 
 import { createContext, useCallback, useContext, useEffect, useRef, type ReactNode } from 'react';
-import { AccessibilityInfo, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ScrollViewInstance, type TextInputProps } from 'react-native';
+import { AccessibilityInfo, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ScrollViewInstance, type TextInputProps, type ViewInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from './theme';
 
-/** Scrolls the screen, if needed, so a stretch of it (top and bottom, in content coordinates) is in view. */
-const RevealContext = createContext<((top: number, bottom: number) => void) | null>(null);
+/**
+ * Scrolls the screen, if needed, so a view inside it is fully in view. The view is measured
+ * against the screen's content, so it can sit at any depth.
+ */
+const RevealContext = createContext<((box: ViewInstance) => void) | null>(null);
 
 export function Screen({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
   const t = useTheme();
   const scroll = useRef<ScrollViewInstance>(null);
+  const content = useRef<ViewInstance>(null);
   const view = useRef({ offset: 0, height: 0 });
-  const reveal = useCallback((top: number, bottom: number) => {
-    const { offset, height } = view.current;
-    if (!height) return;
-    // Jumps, never glides: nothing in the app animates.
-    if (bottom > offset + height) scroll.current?.scrollTo({ y: Math.min(top, bottom - height), animated: false });
-    else if (top < offset) scroll.current?.scrollTo({ y: top, animated: false });
+  const reveal = useCallback((box: ViewInstance) => {
+    if (!content.current) return;
+    box.measureLayout(
+      content.current,
+      (_x, y, _width, boxHeight) => {
+        const { offset, height } = view.current;
+        if (!height) return;
+        // The content sits inside the scroll view's padding; leave the same gap around the view.
+        const pad = styles.scroll.padding;
+        const top = y + pad;
+        const bottom = y + boxHeight + pad * 2;
+        // Jumps, never glides: nothing in the app animates.
+        if (bottom > offset + height) scroll.current?.scrollTo({ y: Math.min(top, bottom - height), animated: false });
+        else if (top < offset) scroll.current?.scrollTo({ y: top, animated: false });
+      },
+      () => undefined,
+    );
   }, []);
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.ground }} edges={['top', 'left', 'right', 'bottom']}>
@@ -33,7 +48,9 @@ export function Screen({ children, footer }: { children: ReactNode; footer?: Rea
           onLayout={(e) => (view.current.height = e.nativeEvent.layout.height)}
         >
           <RevealContext.Provider value={reveal}>
-            <View style={styles.column}>{children}</View>
+            <View ref={content} style={styles.column}>
+              {children}
+            </View>
           </RevealContext.Provider>
         </ScrollView>
         {footer ? (
@@ -47,18 +64,22 @@ export function Screen({ children, footer }: { children: ReactNode; footer?: Rea
 }
 
 /**
- * Something that appears after a tap, such as a "Delete? Keep?" choice: brought fully
- * into view when it appears. Put it directly inside a Screen.
+ * Something that appears after a tap, such as a "Delete? Keep?" choice or a new code:
+ * brought fully into view when it appears. Put it anywhere inside a Screen.
  */
 export function Reveal({ children }: { children: ReactNode }) {
   const reveal = useContext(RevealContext);
-  const pad = styles.scroll.padding;
+  const box = useRef<ViewInstance>(null);
+  // Only when it first appears: growing later, say when something opens inside it, doesn't move the screen.
+  const shown = useRef(false);
   return (
     <View
+      ref={box}
       style={styles.stack}
-      onLayout={(e) => {
-        const { y, height } = e.nativeEvent.layout;
-        reveal?.(y + pad, y + height + pad * 2);
+      onLayout={() => {
+        if (shown.current || !box.current) return;
+        shown.current = true;
+        reveal?.(box.current);
       }}
     >
       {children}
@@ -89,6 +110,29 @@ export function Body({ children, muted }: { children: ReactNode; muted?: boolean
   return <Text style={[styles.body, { color: muted ? t.muted : t.ink }]}>{children}</Text>;
 }
 
+/**
+ * Runs a press once no text box is being typed in. The press then sees everything typed
+ * (iOS can hand over a text box's last letters only when it loses focus) and anything it
+ * shows isn't hidden behind the keyboard. Runs at once when no text box has focus.
+ * Asks which box has focus rather than whether the keyboard shows: in testing the
+ * keyboard was reported hidden while it was up.
+ */
+function afterKeyboard(run: () => void) {
+  // The web has no on-screen keyboard to wait for, and no TextInput.State to ask.
+  if (Platform.OS === 'web' || !TextInput.State?.currentlyFocusedInput?.()) return run();
+  let done = false;
+  const go = () => {
+    if (done) return;
+    done = true;
+    sub.remove();
+    clearTimeout(timer);
+    run();
+  };
+  const sub = Keyboard.addListener('keyboardDidHide', go);
+  const timer = setTimeout(go, 600);
+  Keyboard.dismiss();
+}
+
 export function Button({
   label,
   onPress,
@@ -98,29 +142,32 @@ export function Button({
 }: {
   label: string;
   onPress: () => void;
-  kind?: 'primary' | 'secondary';
+  /** `danger` is for the last press before something is deleted for good. */
+  kind?: 'primary' | 'secondary' | 'danger';
   disabled?: boolean;
   hint?: string;
 }) {
   const t = useTheme();
-  const primary = kind === 'primary';
+  const filled = kind === 'primary' ? { bg: t.accent, ink: t.accentInk } : kind === 'danger' ? { bg: t.risky.ink, ink: t.risky.bg } : null;
+  // The press may run after the keyboard has gone: by then this is the newest onPress.
+  const latest = useRef(onPress);
+  latest.current = onPress;
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ disabled: Boolean(disabled) }}
       accessibilityHint={hint}
-      // Put the keyboard away first, so whatever the press shows is in view.
-      onPress={disabled ? undefined : () => { Keyboard.dismiss(); onPress(); }}
+      onPress={disabled ? undefined : () => afterKeyboard(() => latest.current())}
       style={({ pressed }) => [
         styles.button,
         {
-          backgroundColor: primary ? t.accent : t.surface,
-          borderColor: primary ? t.accent : t.line,
+          backgroundColor: filled ? filled.bg : t.surface,
+          borderColor: filled ? filled.bg : t.line,
           opacity: disabled ? 0.55 : pressed ? 0.85 : 1,
         },
       ]}
     >
-      <Text style={[styles.buttonText, { color: primary ? t.accentInk : t.ink }]}>{label}</Text>
+      <Text style={[styles.buttonText, { color: filled ? filled.ink : t.ink }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -139,8 +186,16 @@ export function Card({ children, onPress, label, selected, tone }: { children: R
   );
 }
 
-export function Field({ label, ...props }: TextInputProps & { label: string }) {
+/**
+ * A labelled text box. Give onSubmit to the last box of a form: Return then
+ * does what the form's button does, once the box's last letters are in.
+ */
+export function Field({ label, onSubmit, ...props }: TextInputProps & { label: string; onSubmit?: () => void }) {
   const t = useTheme();
+  const submit = useRef(onSubmit);
+  submit.current = onSubmit;
+  // The text Return sent. The box reports it again as it lets go, by when the form may have cleared it.
+  const sent = useRef<string | null>(null);
   return (
     <View style={styles.field}>
       <Text style={[styles.label, { color: t.ink }]}>{label}</Text>
@@ -148,7 +203,26 @@ export function Field({ label, ...props }: TextInputProps & { label: string }) {
         accessibilityLabel={label}
         placeholderTextColor={t.muted}
         style={[styles.input, { color: t.ink, backgroundColor: t.surface, borderColor: t.line }]}
+        {...(onSubmit
+          ? {
+              returnKeyType: 'go' as const,
+              // Return can arrive before the last letters typed have, so take the text from Return itself
+              // and submit on the next turn, once the form has it.
+              onSubmitEditing: (e: { nativeEvent: { text: string } }) => {
+                sent.current = e.nativeEvent.text;
+                if (props.onChangeText && e.nativeEvent.text !== props.value) props.onChangeText(e.nativeEvent.text);
+                setTimeout(() => submit.current?.(), 0);
+              },
+            }
+          : null)}
         {...props}
+        // When the field loses focus, take its text as it stands, in case any change didn't arrive.
+        onEndEditing={(e) => {
+          const echo = sent.current === e.nativeEvent.text;
+          sent.current = null;
+          if (!echo && props.onChangeText && e.nativeEvent.text !== props.value) props.onChangeText(e.nativeEvent.text);
+          props.onEndEditing?.(e);
+        }}
       />
     </View>
   );

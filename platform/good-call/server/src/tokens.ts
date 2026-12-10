@@ -37,6 +37,8 @@ export class Tokens {
     if (!header || !payload || !signature) throw new HttpError(401, 'invalid_token');
     const expected = createHmac('sha256', this.secret).update(`${header}.${payload}`).digest();
     const given = Buffer.from(signature, 'base64url');
+    // Decoding is lenient, so only the exact encoding this server issued is accepted.
+    if (given.toString('base64url') !== signature) throw new HttpError(401, 'invalid_token');
     if (given.length !== expected.length || !timingSafeEqual(given, expected)) throw new HttpError(401, 'invalid_token');
     let claims: Claims;
     try {

@@ -8,8 +8,8 @@ they are marked **To decide**. The DPIA in the platform README comes first.
 
 ## Privacy in the Good Call app
 
-The Good Call app has two ways in: joining your class with a code from your
-teacher, or trying it with no account.
+The Good Call app has three ways in: joining your class with a code from your
+teacher, trying it with no account, or signing in as a member of school staff.
 
 ### Trying it with no account
 
@@ -33,6 +33,26 @@ episodes are hidden. Only your school can set it.
 
 Your phone keeps your sign-in, and any answers made offline until they are sent.
 
+### The study coach
+
+Your school can switch on a study coach that answers questions about the episode
+you're on. It's off unless your school has switched it on, and your school must
+have a safeguarding lead first.
+
+Before your message goes anywhere, the names of people in your class, your
+school's name, emails, phone numbers, postcodes, social media names and links are
+taken out. Your message and the coach's reply are kept
+for 90 days, then deleted. If you're under 13, you choose from a list of questions
+instead of typing.
+
+If a message sounds like you, or someone else, might be at risk, the coach points
+you to Childline and 999, and your school's safeguarding lead is told, so they can
+help. They see that message, with those details taken out, and your name. No one else at school sees your coach
+messages.
+
+**To decide:** naming the AI provider that writes the replies, and what it agrees
+to about keeping and using messages.
+
 ### Who can see it
 
 Your teacher can see whether you've started, and how many in your class have
@@ -46,6 +66,16 @@ anyone else. Your answers are never used to build a profile of you.
 **To decide:** who is responsible for the data. For class accounts this is
 usually the school, with Good Call processing the data on its behalf under a data
 processing agreement.
+
+### School staff
+
+If you're a member of staff, we keep your name, your email address, your role,
+and your password as a scrambled code (a hash) that can't be turned back into the
+password. We keep a record of changes staff make to the school in the app, such
+as making a class or changing a setting, so admins can see who changed what.
+
+Your school's admins can see your name, email address and role, and can remove
+you from the school.
 
 ### Where it is kept
 
@@ -64,8 +94,10 @@ removes it. A sign-in on your phone lasts up to 60 days without being used.
 In the app, under Settings:
 
 - **Download my data** gives you a copy of your account, your settings and your answers.
-- **Delete my account** removes your account, your answers and your sign-ins. It
-  can't be undone.
+- **Delete my account** removes your account, your answers, your coach messages
+  and your sign-ins. It can't be undone.
+
+A school's admin can also download or delete everything the school holds.
 
 ### Questions and complaints
 

@@ -229,7 +229,14 @@ test('tokens: tampered, expired and wrong-kind tokens are refused', async () => 
   const good = tokens.sign(pupils[0].id, 'user');
   assert.equal((await call('GET', '/v1/me', { token: good })).status, 200);
   assert.equal((await call('GET', '/v1/me')).status, 401);
-  assert.equal((await call('GET', '/v1/me', { token: good.slice(0, -2) + 'xx' })).status, 401);
+  // Change a character that carries signature bits, so the tamper is always real.
+  const flip = (c: string) => (c === 'A' ? 'B' : 'A');
+  assert.equal((await call('GET', '/v1/me', { token: good.slice(0, -3) + flip(good.at(-3)!) + good.slice(-2) })).status, 401);
+  // Another spelling of the same signature, using the last character's spare bits, is refused too.
+  const last = good.at(-1)!;
+  const sibling = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'[('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'.indexOf(last)) | 1];
+  assert.notEqual(sibling, last);
+  assert.equal((await call('GET', '/v1/me', { token: good.slice(0, -1) + sibling })).status, 401);
   const [h, , s] = good.split('.');
   const forged = Buffer.from(JSON.stringify({ sub: pupils[1].id, kind: 'user', exp: 9e9 })).toString('base64url');
   assert.equal((await call('GET', '/v1/me', { token: `${h}.${forged}.${s}` })).status, 401);

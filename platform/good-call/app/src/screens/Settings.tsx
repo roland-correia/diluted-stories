@@ -5,6 +5,7 @@ import { client, clearProfile, messageFor, type Profile } from '../api';
 
 export function Settings({ profile, onBack, onSignedOut }: { profile: Profile; onBack: () => void; onSignedOut: () => void }) {
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [confirmLeave, setConfirmLeave] = useState(false);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [current, setCurrent] = useState('');
@@ -70,11 +71,11 @@ export function Settings({ profile, onBack, onSignedOut }: { profile: Profile; o
           ? "This deletes your account for good. Your classes stay with the school, for an admin to manage. It can't be undone."
           : "This deletes your account and your answers for good. It can't be undone."}
       </Notice>
-      <Button label="Delete my account" onPress={deleteAccount} disabled={busy} />
+      <Button label="Delete my account" kind="danger" onPress={deleteAccount} disabled={busy} />
       <Button label="Keep my account" kind="secondary" onPress={() => setConfirmDelete(false)} />
     </Reveal>
   ) : (
-    <Button label="Delete my account" kind="secondary" onPress={() => setConfirmDelete(true)} />
+    <Button label="Delete my account" kind="secondary" onPress={() => { setConfirmLeave(false); setConfirmDelete(true); }} />
   );
 
   return (
@@ -100,7 +101,7 @@ export function Settings({ profile, onBack, onSignedOut }: { profile: Profile; o
           </Body>
           <Heading>Change your password</Heading>
           <Field label="Current password" value={current} onChangeText={setCurrent} secureTextEntry autoCapitalize="none" autoComplete="current-password" textContentType="password" />
-          <Field label="New password" value={password} onChangeText={setPassword} secureTextEntry autoCapitalize="none" autoComplete="new-password" textContentType="password" />
+          <Field label="New password" value={password} onChangeText={setPassword} secureTextEntry autoCapitalize="none" autoComplete="new-password" textContentType="password" onSubmit={() => !busy && current && password && changePassword()} />
           <Small>At least 10 characters.</Small>
           <Button label="Change my password" kind="secondary" onPress={changePassword} disabled={busy || !current || !password} />
           <Heading>Your account</Heading>
@@ -113,7 +114,16 @@ export function Settings({ profile, onBack, onSignedOut }: { profile: Profile; o
           <Heading>Your data</Heading>
           <Body muted>Your teacher can see whether you've started, and how many in your class have finished each episode. Your own answers are only shown to them as part of the whole class, unless your school has chosen otherwise.</Body>
           <Button label="Download my data" kind="secondary" onPress={exportData} />
-          <Button label="Sign out" kind="secondary" onPress={leave} disabled={busy} />
+          {/* A pupil has no password, so signing out can't be undone. */}
+          {confirmLeave ? (
+            <Reveal>
+              <Notice role="alert">You can't sign back in to this account. To use Good Call again, you'd join with your class code and start again from the beginning.</Notice>
+              <Button label="Sign out" onPress={leave} disabled={busy} />
+              <Button label="Stay signed in" kind="secondary" onPress={() => setConfirmLeave(false)} />
+            </Reveal>
+          ) : (
+            <Button label="Sign out" kind="secondary" onPress={() => { setConfirmDelete(false); setConfirmLeave(true); }} />
+          )}
           {deletion}
         </>
       )}

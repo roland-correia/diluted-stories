@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Text, View } from 'react-native';
-import { Body, Button, Card, Field, Notice, Screen, Small, TextButton, Title } from '../ui';
+import { Body, Button, Card, Field, Notice, Reveal, Screen, Small, TextButton, Title } from '../ui';
 import { messageFor, send, type Profile } from '../api';
 import { useTheme } from '../theme';
 
@@ -78,7 +78,7 @@ export function Coach({ profile, course, onBack }: { profile: Profile; course?: 
       footer={
         !tapOnly && token && !stopped ? (
           <View style={{ gap: 8 }}>
-            <Field label="Your question" value={text} onChangeText={setText} maxLength={500} placeholder="Ask about the course" returnKeyType="send" onSubmitEditing={() => text.trim() && ask(text.trim(), { text: text.trim() })} />
+            <Field label="Your question" value={text} onChangeText={setText} maxLength={500} placeholder="Ask about the course" returnKeyType="send" onSubmit={() => !busy && text.trim() && ask(text.trim(), { text: text.trim() })} />
             <Button label={busy ? 'Asking…' : 'Ask'} onPress={() => ask(text.trim(), { text: text.trim() })} disabled={busy || !text.trim()} />
           </View>
         ) : undefined
@@ -91,32 +91,36 @@ export function Coach({ profile, course, onBack }: { profile: Profile; course?: 
       {error ? <Notice role="alert">{error}</Notice> : null}
 
       {turns.map((turn, i) => (
-        <View key={i} style={{ gap: 8 }}>
-          <Card>
-            <Small strong>You asked</Small>
-            <Body>{turn.question}</Body>
-          </Card>
-          {turn.answer ? (
-            <Card tone={turn.answer.status === 'help' ? t.okay : undefined}>
-              <Small strong>AI</Small>
-              <Body>{turn.answer.reply}</Body>
-              {turn.answer.messageId ? (
-                turn.reported ? (
-                  <Small>Thanks. This reply has been reported.</Small>
-                ) : (
-                  <TextButton label="Report this reply" onPress={() => report(i)} hint="If it was wrong, unkind or made you uncomfortable" />
-                )
-              ) : null}
+        <Reveal key={i}>
+          <View style={{ gap: 8 }}>
+            <Card>
+              <Small strong>You asked</Small>
+              <Body>{turn.question}</Body>
             </Card>
-          ) : (
-            <Small>Thinking…</Small>
-          )}
-        </View>
+            {turn.answer ? (
+              <Reveal>
+                <Card tone={turn.answer.status === 'help' ? t.okay : undefined}>
+                  <Small strong>AI</Small>
+                  <Body>{turn.answer.reply}</Body>
+                  {turn.answer.messageId ? (
+                    turn.reported ? (
+                      <Small>Thanks. This reply has been reported.</Small>
+                    ) : (
+                      <TextButton label="Report this reply" onPress={() => report(i)} hint="If it was wrong, unkind or made you uncomfortable" />
+                    )
+                  ) : null}
+                </Card>
+              </Reveal>
+            ) : (
+              <Small>Thinking…</Small>
+            )}
+          </View>
+        </Reveal>
       ))}
 
       {token && !stopped ? (
         <>
-          <Small strong>{tapOnly ? 'Choose a question' : 'Or choose a question'}</Small>
+          <Small strong>{tapOnly ? 'Choose a question' : 'Choose a question, or type your own below'}</Small>
           {Object.entries(prompts).map(([id, question]) => (
             <Button key={id} label={question} kind="secondary" onPress={() => ask(question, { promptId: id })} disabled={busy} />
           ))}

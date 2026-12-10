@@ -101,7 +101,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
   const [removing, setRemoving] = useState<string | null>(null);
   const [inviteRole, setInviteRole] = useState<'teacher' | 'admin'>('teacher');
   // A code just made, shown where it was asked for: 'invite', or the person's id for a reset code.
-  const [newCode, setNewCode] = useState<{ for: string; label: string; code: string; until: string } | null>(null);
+  const [newCode, setNewCode] = useState<{ for: string; label: string; code: string; until: string; inviteId?: string } | null>(null);
   const [deleteName, setDeleteName] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
 
@@ -150,9 +150,9 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
 
   async function invite() {
     setNewCode(null);
-    const made: { value?: { code: string; expiresAt: string } } = {};
+    const made: { value?: { id: string; code: string; expiresAt: string } } = {};
     const ok = await act(async () => (made.value = await send('POST', `/v1/orgs/${orgId}/invites`, { role: inviteRole })), '');
-    if (ok && made.value) setNewCode({ for: 'invite', label: `Invitation for a new ${inviteRole === 'admin' ? 'admin' : 'teacher'}`, code: made.value.code, until: made.value.expiresAt });
+    if (ok && made.value) setNewCode({ for: 'invite', label: `Invitation for a new ${inviteRole === 'admin' ? 'admin' : 'teacher'}`, code: made.value.code, until: made.value.expiresAt, inviteId: made.value.id });
   }
 
   async function resetCode(person: StaffMember) {
@@ -186,6 +186,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
 
   const codeCard = (where: string) =>
     newCode?.for === where ? (
+      <Reveal>
         <Card>
           <Small strong>{newCode.label}</Small>
           <Text selectable accessibilityLabel={newCode.code.split('').join(' ')} style={{ color: t.ink, fontSize: 26, fontWeight: '800', letterSpacing: 2, textAlign: 'center' }}>
@@ -195,6 +196,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
           <Button label="Share the code" kind="secondary" onPress={() => Share.share({ message: `Your Good Call code: ${newCode.code}` }).catch(() => undefined)} />
           <TextButton label="Done" onPress={() => setNewCode(null)} />
         </Card>
+      </Reveal>
     ) : null;
 
   if (!dash) {
@@ -245,30 +247,30 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
             </Small>
             {s.email ? <Small>{s.email}</Small> : null}
             {open === s.id ? (
-              <View style={{ gap: 8 }}>
+              <Reveal>
                 <Choice label="Role" options={[...roles]} value={s.role} onChange={(role) => role !== s.role && changeStaff(s.id, { role }, `${s.name} is now ${role === 'admin' ? 'an admin' : 'a teacher'}.`)} />
                 {s.isDsl ? null : (
                   <Button
-                    label="Make them the safeguarding lead"
+                    label={me ? 'Make me the safeguarding lead' : 'Make them the safeguarding lead'}
                     kind="secondary"
                     disabled={busy}
-                    hint="They confirm it themselves. The coach stays off until they do."
-                    onPress={() => changeStaff(s.id, { isDsl: true }, `${s.name} is the safeguarding lead. They need to confirm it in the app.`)}
+                    hint={me ? 'You confirm it under Safeguarding. The coach stays off until you do.' : 'They confirm it themselves. The coach stays off until they do.'}
+                    onPress={() => changeStaff(s.id, { isDsl: true }, me ? "You're the safeguarding lead. Confirm it under Safeguarding." : `${s.name} is the safeguarding lead. They need to confirm it in the app.`)}
                   />
                 )}
                 {s.email && !me ? <Button label="Make a password reset code" kind="secondary" disabled={busy} onPress={() => resetCode(s)} /> : null}
                 {codeCard(s.id)}
                 {me ? null : removing === s.id ? (
-                  <>
+                  <Reveal>
                     <Notice role="alert">This closes {s.name}'s account. Their classes stay, for you to manage.</Notice>
-                    <Button label={`Remove ${s.name}`} disabled={busy} onPress={() => act(() => send('DELETE', `/v1/orgs/${orgId}/staff/${s.id}`), `${s.name} was removed.`)} />
+                    <Button label={`Remove ${s.name}`} kind="danger" disabled={busy} onPress={() => act(() => send('DELETE', `/v1/orgs/${orgId}/staff/${s.id}`), `${s.name} was removed.`)} />
                     <Button label="Keep them" kind="secondary" onPress={() => setRemoving(null)} />
-                  </>
+                  </Reveal>
                 ) : (
                   <TextButton label="Remove from the school" danger onPress={() => setRemoving(s.id)} />
                 )}
                 <TextButton label="Close" onPress={() => setOpen(null)} />
-              </View>
+              </Reveal>
             ) : (
               <TextButton label="Manage" onPress={() => { setOpen(s.id); setRemoving(null); }} />
             )}
@@ -288,7 +290,16 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
               {i.role === 'admin' ? 'Admin' : 'Teacher'} invitation, until {when(i.expiresAt)}
             </Small>
           </View>
-          <TextButton label="Cancel it" danger onPress={() => act(() => send('DELETE', `/v1/orgs/${orgId}/invites/${i.id}`), 'Invitation cancelled.')} />
+          <TextButton
+            label="Cancel it"
+            danger
+            onPress={() =>
+              act(() => send('DELETE', `/v1/orgs/${orgId}/invites/${i.id}`), 'Invitation cancelled.').then((ok) => {
+                // A cancelled code no longer works, so stop showing it.
+                if (ok) setNewCode((shown) => (shown?.inviteId === i.id ? null : shown));
+              })
+            }
+          />
         </View>
       ))}
 
@@ -364,7 +375,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
             This deletes {dash.org.name}: every class, every pupil's and every member of staff's account, and all their answers, for good. It can't be undone.
           </Notice>
           <Field label={`Type "${dash.org.name}" to confirm`} value={deleteName} onChangeText={setDeleteName} autoCorrect={false} autoCapitalize="none" />
-          <Button label="Delete the school" onPress={deleteSchool} disabled={busy || deleteName.trim() !== dash.org.name} />
+          <Button label="Delete the school" kind="danger" onPress={deleteSchool} disabled={busy || deleteName.trim() !== dash.org.name} />
           <Button label="Keep the school" kind="secondary" onPress={() => { setConfirmDelete(false); setDeleteName(''); }} />
         </Reveal>
       ) : (
