@@ -1,7 +1,7 @@
 // Shared building blocks. Nothing here animates, so there is no motion to reduce.
 
-import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
+import { useEffect, type ReactNode } from 'react';
+import { AccessibilityInfo, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from './theme';
 
@@ -135,11 +135,69 @@ export function Choice<T extends string>({ label, options, value, onChange }: { 
   );
 }
 
+/** An on/off setting. It changes at once, without sliding, so nothing moves. */
+export function Toggle({ label, value, onChange, hint, disabled }: { label: string; value: boolean; onChange: (v: boolean) => void; hint?: string; disabled?: boolean }) {
+  const t = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="switch"
+      accessibilityLabel={label}
+      accessibilityHint={hint}
+      accessibilityState={{ checked: value, disabled: Boolean(disabled) }}
+      onPress={disabled ? undefined : () => onChange(!value)}
+      style={[styles.toggle, { backgroundColor: t.surface, borderColor: t.line, opacity: disabled ? 0.55 : 1 }]}
+    >
+      <View style={{ flex: 1, gap: 2 }}>
+        <Text style={[styles.label, { color: t.ink }]}>{label}</Text>
+        {hint ? <Text style={{ color: t.muted, fontSize: 15, lineHeight: 21 }}>{hint}</Text> : null}
+      </View>
+      <View style={[styles.pill, { backgroundColor: value ? t.accent : t.ground, borderColor: value ? t.accent : t.line }]}>
+        <Text style={{ color: value ? t.accentInk : t.ink, fontSize: 15, fontWeight: '700' }}>{value ? 'On' : 'Off'}</Text>
+      </View>
+    </Pressable>
+  );
+}
+
+/** A small text button, for going back or a less important action. */
+export function TextButton({ label, onPress, hint, danger }: { label: string; onPress: () => void; hint?: string; danger?: boolean }) {
+  const t = useTheme();
+  return (
+    <Pressable accessibilityRole="button" accessibilityHint={hint} onPress={onPress} hitSlop={8} style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}>
+      <Text style={{ color: danger ? t.risky.ink : t.accent, fontSize: 16, fontWeight: '700' }}>{label}</Text>
+    </Pressable>
+  );
+}
+
+/** Smaller, quieter text, for details under a heading or inside a card. */
+export function Small({ children, strong }: { children: ReactNode; strong?: boolean }) {
+  const t = useTheme();
+  return <Text style={{ color: strong ? t.ink : t.muted, fontSize: 15, lineHeight: 21, fontWeight: strong ? '700' : '400' }}>{children}</Text>;
+}
+
 export function Notice({ children, role = 'status' }: { children: ReactNode; role?: 'status' | 'alert' }) {
   const t = useTheme();
   return (
     <View accessibilityLiveRegion="polite" role={role} style={[styles.notice, { backgroundColor: t.surface, borderColor: t.line }]}>
       <Text style={[styles.body, { color: t.ink }]}>{children}</Text>
+    </View>
+  );
+}
+
+/**
+ * What just happened, after an action, shown at the foot of the screen so it is in
+ * view wherever the action was, and read out by screen readers.
+ */
+export function Status({ message, onDismiss }: { message: string; onDismiss: () => void }) {
+  useEffect(() => {
+    if (message) AccessibilityInfo.announceForAccessibility(message);
+  }, [message]);
+  if (!message) return null;
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+      <View style={{ flex: 1 }}>
+        <Notice>{message}</Notice>
+      </View>
+      <TextButton label="OK" onPress={onDismiss} hint="Hides this message" />
     </View>
   );
 }
@@ -161,4 +219,6 @@ export const styles = StyleSheet.create({
   choice: { minHeight: 44, borderWidth: 1, borderRadius: 22, paddingHorizontal: 14, justifyContent: 'center' },
   choiceText: { fontSize: 16, fontWeight: '600' },
   notice: { borderWidth: 1, borderRadius: 12, padding: 12 },
+  toggle: { minHeight: 56, borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  pill: { minWidth: 52, minHeight: 32, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 10 },
 });

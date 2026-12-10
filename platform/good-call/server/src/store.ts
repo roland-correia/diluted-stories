@@ -19,7 +19,8 @@ export interface OrgSettings {
   orgId: string;
   hiddenCourses: string[];
   ageBand: OrgAgeBand;
-  dsl?: { name: string; email: string; confirmedAt: string };
+  /** The designated safeguarding lead: a member of staff, who confirms the role themselves. */
+  dsl?: { userId: string; name: string; email: string; confirmedAt: string };
   coachEnabled: boolean;
   perStudentDetail: boolean;
   sessionLimitMinutes: number;
@@ -100,6 +101,26 @@ export interface Flag {
   createdAt: string;
 }
 
+/** A member of staff's sign-in. Kept apart from User so it never appears in an API reply. */
+export interface Credential {
+  userId: string;
+  /** Lower case. */
+  email: string;
+  passwordHash: string;
+}
+
+/** An invitation for a member of staff to join a school. Only the code's hash is kept. */
+export interface Invite {
+  id: string;
+  codeHash: string;
+  orgId: string;
+  role: 'teacher' | 'admin';
+  createdBy: string;
+  createdAt: string;
+  expiresAt: string;
+  usedBy?: string;
+}
+
 export interface AuditEntry {
   actorId: string;
   orgId: string;
@@ -114,7 +135,26 @@ export const hashToken = (token: string) => createHash('sha256').update(token).d
 
 // Class codes avoid letters and digits that are easy to confuse (0/O, 1/I/L).
 const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-export const newClassCode = () => Array.from({ length: 6 }, () => CODE_ALPHABET[randomInt(CODE_ALPHABET.length)]).join('');
+const randomCode = (length: number) => Array.from({ length }, () => CODE_ALPHABET[randomInt(CODE_ALPHABET.length)]).join('');
+export const newClassCode = () => randomCode(6);
+
+/**
+ * A one-time code for a staff invitation or a password reset: ten characters, shown
+ * as two groups of five. Only its hash is kept. Typing it with or without the dash,
+ * in any case, works.
+ */
+export const newOneTimeCode = () => {
+  const code = randomCode(10);
+  return `${code.slice(0, 5)}-${code.slice(5)}`;
+};
+export const normaliseCode = (code: string) => code.toUpperCase().replace(/[^A-Z0-9]/g, '');
+export const hashCode = (code: string) => hashToken(normaliseCode(code));
+
+export const INVITE_DAYS = 14;
+export const RESET_HOURS = 24;
+/** Coach messages are deleted after this many days (db/migrations/0001_schema.sql). */
+export const COACH_MESSAGE_DAYS = 90;
+const DAY = 86_400_000;
 
 export class MemoryStore {
   now: () => Date;
@@ -134,6 +174,11 @@ export class MemoryStore {
   audit: AuditEntry[] = [];
   /** Refresh tokens, by the SHA-256 of the token: the token itself is never kept. */
   refreshTokens = new Map<string, { userId: string; expiresAt: number }>();
+  /** Staff sign-ins, by user id. */
+  credentials = new Map<string, Credential>();
+  invites = new Map<string, Invite>();
+  /** Password reset codes, by the hash of the code. */
+  resetCodes = new Map<string, { userId: string; expiresAt: number }>();
 
   constructor(now: () => Date = () => new Date()) {
     this.now = now;
@@ -207,10 +252,66 @@ export class MemoryStore {
     this.refreshTokens.delete(hashToken(token));
   }
 
+  // ------------------------------------------------------------ staff sign-in
+
+  credentialByEmail = (email: string) => [...this.credentials.values()].find((c) => c.email === email.trim().toLowerCase());
+
+  setCredential(userId: string, email: string, passwordHash: string) {
+    this.credentials.set(userId, { userId, email: email.trim().toLowerCase(), passwordHash });
+  }
+
+  /** Signs a person out everywhere: every refresh token they have stops working. */
+  revokeAllRefreshTokens(userId: string) {
+    for (const [key, t] of this.refreshTokens) if (t.userId === userId) this.refreshTokens.delete(key);
+  }
+
+  createInvite(orgId: string, role: Invite['role'], createdBy: string): { invite: Invite; code: string } {
+    const code = newOneTimeCode();
+    const now = this.now().getTime();
+    const invite: Invite = { id: randomUUID(), codeHash: hashCode(code), orgId, role, createdBy, createdAt: new Date(now).toISOString(), expiresAt: new Date(now + INVITE_DAYS * DAY).toISOString() };
+    this.invites.set(invite.id, invite);
+    return { invite, code };
+  }
+
+  /** An invitation that can still be used: not used, not expired. */
+  openInvite(code: string): Invite | undefined {
+    const hash = hashCode(code);
+    const now = this.now().toISOString();
+    return [...this.invites.values()].find((i) => i.codeHash === hash && !i.usedBy && i.expiresAt > now);
+  }
+
+  createResetCode(userId: string): { code: string; expiresAt: string } {
+    // A new code replaces any earlier one for the same person.
+    for (const [key, r] of this.resetCodes) if (r.userId === userId) this.resetCodes.delete(key);
+    const code = newOneTimeCode();
+    const expiresAt = this.now().getTime() + RESET_HOURS * 3_600_000;
+    this.resetCodes.set(hashCode(code), { userId, expiresAt });
+    return { code, expiresAt: new Date(expiresAt).toISOString() };
+  }
+
+  /** Uses up a reset code. Returns whose it was, or nothing if it is unknown or expired. */
+  takeResetCode(code: string): string | undefined {
+    const key = hashCode(code);
+    const found = this.resetCodes.get(key);
+    this.resetCodes.delete(key);
+    if (!found || found.expiresAt <= this.now().getTime() || !this.users.has(found.userId)) return undefined;
+    return found.userId;
+  }
+
   /** Removes a person and everything that belongs to them (account deletion). */
   deleteUser(userId: string) {
+    // If they were a school's safeguarding lead, the school has none until another is chosen.
+    for (const m of this.membershipsOf(userId)) {
+      const settings = this.settings.get(m.orgId);
+      if (settings?.dsl?.userId === userId) {
+        settings.dsl = undefined;
+        settings.coachEnabled = false;
+      }
+    }
     this.users.delete(userId);
-    for (const [key, t] of this.refreshTokens) if (t.userId === userId) this.refreshTokens.delete(key);
+    this.credentials.delete(userId);
+    this.revokeAllRefreshTokens(userId);
+    for (const [key, r] of this.resetCodes) if (r.userId === userId) this.resetCodes.delete(key);
     this.memberships = this.memberships.filter((m) => m.userId !== userId);
     this.classMembers = this.classMembers.filter((m) => m.userId !== userId);
     for (const [id, attempt] of this.attempts) if (attempt.userId === userId) this.attempts.delete(id);
@@ -237,6 +338,28 @@ export class MemoryStore {
 
   joinClass(classId: string, userId: string) {
     if (!this.classMembers.some((m) => m.classId === classId && m.userId === userId)) this.classMembers.push({ classId, userId });
+  }
+
+  /** Deletes a class and its pupils' accounts: a pupil's account exists only for the class they joined. */
+  deleteClass(classId: string) {
+    for (const userId of this.studentsOf(classId)) {
+      const onlyHere = this.membershipsOf(userId).every((m) => m.role === 'student');
+      if (onlyHere) this.deleteUser(userId);
+    }
+    this.classMembers = this.classMembers.filter((m) => m.classId !== classId);
+    this.releases = this.releases.filter((r) => r.classId !== classId);
+    this.classes.delete(classId);
+  }
+
+  /** Deletes a school and everyone and everything in it. */
+  deleteOrg(orgId: string) {
+    for (const cls of [...this.classes.values()].filter((c) => c.orgId === orgId)) this.deleteClass(cls.id);
+    for (const m of this.memberships.filter((m) => m.orgId === orgId)) this.deleteUser(m.userId);
+    for (const [id, invite] of this.invites) if (invite.orgId === orgId) this.invites.delete(id);
+    for (const [id, flag] of this.flags) if (flag.orgId === orgId) this.flags.delete(id);
+    this.audit = this.audit.filter((e) => e.orgId !== orgId);
+    this.settings.delete(orgId);
+    this.orgs.delete(orgId);
   }
 
   setRelease(release: Release) {
@@ -270,4 +393,95 @@ export class MemoryStore {
     for (const a of this.attempts.values()) if (a.userId === userId && a.isFirst) out.set(a.scenarioId, a);
     return out;
   }
+
+  // ------------------------------------------------------------ keeping it on disk, and tidying up
+
+  /** Everything the store holds, as plain JSON, for saving to disk. */
+  snapshot(): Snapshot {
+    return {
+      version: 1,
+      orgs: [...this.orgs.values()],
+      settings: [...this.settings.values()],
+      users: [...this.users.values()],
+      memberships: this.memberships,
+      classes: [...this.classes.values()],
+      classMembers: this.classMembers,
+      releases: this.releases,
+      attempts: [...this.attempts.values()],
+      trialSessions: [...this.trialSessions.values()],
+      coachSessions: [...this.coachSessions.values()],
+      coachMessages: [...this.coachMessages.values()],
+      coachReports: this.coachReports,
+      flags: [...this.flags.values()],
+      audit: this.audit,
+      refreshTokens: [...this.refreshTokens.entries()],
+      credentials: [...this.credentials.values()],
+      invites: [...this.invites.values()],
+      resetCodes: [...this.resetCodes.entries()],
+    };
+  }
+
+  /** Loads a snapshot made by snapshot(), replacing what the store holds. */
+  restore(s: Snapshot) {
+    if (s.version !== 1) throw new Error(`unknown data version ${s.version}`);
+    const byKey = <T,>(list: T[], key: (x: T) => string) => new Map(list.map((x) => [key(x), x]));
+    this.orgs = byKey(s.orgs, (o) => o.id);
+    this.settings = byKey(s.settings, (o) => o.orgId);
+    this.users = byKey(s.users, (u) => u.id);
+    this.memberships = s.memberships;
+    this.classes = byKey(s.classes, (c) => c.id);
+    this.classMembers = s.classMembers;
+    this.releases = s.releases;
+    this.attempts = byKey(s.attempts, (a) => a.id);
+    this.trialSessions = byKey(s.trialSessions, (t) => t.id);
+    this.coachSessions = byKey(s.coachSessions, (c) => c.token);
+    this.coachMessages = byKey(s.coachMessages, (m) => m.id);
+    this.coachReports = s.coachReports;
+    this.flags = byKey(s.flags, (f) => f.id);
+    this.audit = s.audit;
+    this.refreshTokens = new Map(s.refreshTokens);
+    this.credentials = byKey(s.credentials, (c) => c.userId);
+    this.invites = byKey(s.invites, (i) => i.id);
+    this.resetCodes = new Map(s.resetCodes);
+  }
+
+  /**
+   * Deletes what has run its course: expired sign-ins and codes, day-old trials,
+   * used or expired invitations, and coach messages past their keeping time.
+   */
+  purge() {
+    const now = this.now().getTime();
+    for (const [key, t] of this.refreshTokens) if (t.expiresAt <= now) this.refreshTokens.delete(key);
+    for (const [key, r] of this.resetCodes) if (r.expiresAt <= now) this.resetCodes.delete(key);
+    for (const [id, t] of this.trialSessions) if (new Date(t.createdAt).getTime() <= now - DAY) this.trialSessions.delete(id);
+    for (const [id, i] of this.invites) if (i.usedBy || new Date(i.expiresAt).getTime() <= now) this.invites.delete(id);
+    const oldest = now - COACH_MESSAGE_DAYS * DAY;
+    for (const [id, m] of this.coachMessages) if (new Date(m.createdAt).getTime() <= oldest) this.coachMessages.delete(id);
+    for (const [token, session] of this.coachSessions) {
+      const used = [...this.coachMessages.values()].some((m) => m.sessionToken === token);
+      if (!used && new Date(session.createdAt).getTime() <= oldest) this.coachSessions.delete(token);
+    }
+  }
+}
+
+export interface Snapshot {
+  version: 1;
+  orgs: Org[];
+  settings: OrgSettings[];
+  users: User[];
+  memberships: Membership[];
+  classes: Class[];
+  classMembers: { classId: string; userId: string }[];
+  releases: Release[];
+  attempts: Attempt[];
+  trialSessions: { id: string; createdAt: string }[];
+  coachSessions: CoachSession[];
+  coachMessages: CoachMessage[];
+  coachReports: { messageId: string; reason: string; createdAt: string }[];
+  flags: Flag[];
+  audit: AuditEntry[];
+  refreshTokens: [string, { userId: string; expiresAt: number }][];
+  credentials: Credential[];
+  invites: Invite[];
+  resetCodes: [string, { userId: string; expiresAt: number }][];
 }

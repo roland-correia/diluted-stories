@@ -69,7 +69,7 @@ test('the model is told the rules and given only the module text', () => {
 
 async function coachReady() {
   const ctx = setup();
-  await ctx.call('PATCH', `/v1/orgs/${ctx.org.id}/settings`, { as: ctx.admin.id, body: { dsl: { name: 'Admin A', email: 'dsl@example.org' }, confirmDsl: true, coachEnabled: true } });
+  await ctx.call('PATCH', `/v1/orgs/${ctx.org.id}/settings`, { as: ctx.admin.id, body: { coachEnabled: true } });
   const start = async (as: string) => {
     const res = await ctx.call('POST', '/v1/coach/sessions', { as, body: { courseId: 'respect-first', moduleId: 'signals' } });
     assert.equal(res.status, 201);

@@ -7,7 +7,22 @@ import { calls, useTheme } from '../theme';
 /** As on the website: a short pause to read every answer before the call can be made. */
 const THINK_MS = 3000;
 
-export function Episode({ profile, course, module, onDone }: { profile: Profile; course: CatalogueCourse; module: CatalogueModule; onDone: () => void }) {
+export function Episode({
+  profile,
+  course,
+  module,
+  coach,
+  onDone,
+  onCoach,
+}: {
+  profile: Profile;
+  course: CatalogueCourse;
+  module: CatalogueModule;
+  /** The school has the coach switched on. */
+  coach?: boolean;
+  onDone: () => void;
+  onCoach: () => void;
+}) {
   const t = useTheme();
   const [episode, setEpisode] = useState<EpisodeData | null>(null);
   const [error, setError] = useState('');
@@ -54,6 +69,7 @@ export function Episode({ profile, course, module, onDone }: { profile: Profile;
     return (
       <Screen footer={<Button label="Back to courses" onPress={onDone} />}>
         <Title>{module.name}: done</Title>
+        {coach ? <Button label="Ask the coach about this episode" kind="secondary" onPress={onCoach} /> : null}
         {episode.module.words.length ? <Heading>Key words</Heading> : null}
         {episode.module.words.map((w) => (
           <Card key={w.term}>

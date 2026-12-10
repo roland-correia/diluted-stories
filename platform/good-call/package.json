@@ -10,6 +10,11 @@
   "scripts": {
     "import-content": "node server/scripts/import-content.ts",
     "start": "node server/src/main.ts",
-    "test": "node --test test/"
+    "test": "node --test test/",
+    "typecheck": "app/node_modules/.bin/tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@types/node": "^26.6.11"
   }
 }

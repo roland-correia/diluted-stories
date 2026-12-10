@@ -1,0 +1,157 @@
+// Runs db/migrations in PGlite (Postgres compiled to WebAssembly, in this process)
+// and checks the row-level security as the API would meet it: every query runs as
+// the app_api role, with the signed-in user set the way the API sets it.
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { PGlite } from '@electric-sql/pglite';
+import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto';
+
+const migrations = resolve(import.meta.dirname, '../db/migrations');
+const HASH = 'scrypt$65536$8$2$c2FsdA$a2V5';
+
+async function database() {
+  const db = await PGlite.create({ extensions: { pgcrypto } });
+  for (const file of readdirSync(migrations).filter((f) => f.endsWith('.sql')).sort()) {
+    await db.exec(readFileSync(resolve(migrations, file), 'utf8'));
+  }
+  /** Runs one query as the API, signed in as `user` (or no one). */
+  const as = async <T = any>(user: string | null, sql: string, params: unknown[] = []) =>
+    db.transaction(async (tx) => {
+      await tx.query('set local role app_api');
+      await tx.query("select set_config('app.user_id', $1, true)", [user ?? '']);
+      return (await tx.query<T>(sql, params)).rows;
+    });
+  const fails = async (promise: Promise<unknown>, pattern: RegExp, message?: string) => assert.rejects(promise, (e: Error) => pattern.test(e.message), message);
+  return { db, as, fails };
+}
+
+async function school(as: Awaited<ReturnType<typeof database>>['as'], name: string, email: string) {
+  const [row] = await as(null, 'select * from register_school($1, $2, $3, $4, $5, $6)', [name, 'school', '13+', 'Head', email, HASH]);
+  return row as { user_id: string; org_id: string };
+}
+
+test('the migrations apply, and a school registers before anyone is signed in', async () => {
+  const { as, fails } = await database();
+  const a = await school(as, 'Hillside', 'Head@Hillside.example ');
+  assert.ok(a.user_id && a.org_id);
+
+  const [found] = await as(null, 'select * from credential_for($1)', ['head@hillside.example']);
+  assert.equal(found.user_id, a.user_id, 'emails are stored in lower case');
+  assert.deepEqual(await as(null, 'select * from credential_for($1)', ['nobody@hillside.example']), []);
+  await fails(school(as, 'Again', 'head@hillside.example'), /duplicate key/);
+
+  // Nobody reads sign-ins or reset codes directly, not even their owner.
+  await fails(as(a.user_id, 'select * from staff_credentials'), /permission denied/);
+  await fails(as(a.user_id, 'select * from reset_codes'), /permission denied/);
+  const [me] = await as(a.user_id, 'select display_name, age_band from users where id = $1', [a.user_id]);
+  assert.deepEqual(me, { display_name: 'Head', age_band: 'adult' });
+});
+
+test('invitations: admins of the school only; each makes one account, while it is open', async () => {
+  const { db, as, fails } = await database();
+  const a = await school(as, 'Hillside', 'head@hillside.example');
+  const b = await school(as, 'Riverside', 'head@riverside.example');
+
+  await as(a.user_id, 'insert into invites (org_id, code_hash, role, created_by) values ($1, $2, $3, $4)', [a.org_id, 'h1', 'teacher', a.user_id]);
+  await fails(as(b.user_id, 'insert into invites (org_id, code_hash, role, created_by) values ($1, $2, $3, $4)', [a.org_id, 'h2', 'admin', b.user_id]), /row-level security/);
+  assert.equal((await as(b.user_id, 'select * from invites')).length, 0, "another school's admin sees none");
+  assert.equal((await as(a.user_id, 'select * from invites')).length, 1);
+
+  const [{ accept_invite: teacher }] = await as(null, 'select accept_invite($1, $2, $3, $4)', ['h1', 'Teach', 'teach@hillside.example', HASH]);
+  await fails(as(null, 'select accept_invite($1, $2, $3, $4)', ['h1', 'Again', 'again@hillside.example', HASH]), /unknown_invite/);
+  const [m] = (await db.query<any>('select role, org_id from memberships where user_id = $1', [teacher])).rows;
+  assert.deepEqual(m, { role: 'teacher', org_id: a.org_id });
+
+  // A teacher can't see or make invitations.
+  assert.equal((await as(teacher, 'select * from invites')).length, 0);
+  await fails(as(teacher, 'insert into invites (org_id, code_hash, role, created_by) values ($1, $2, $3, $4)', [a.org_id, 'h3', 'admin', teacher]), /row-level security/);
+
+  // Expired ones don't work.
+  await db.query("insert into invites (org_id, code_hash, role, expires_at) values ($1, 'old', 'teacher', now() - interval '1 minute')", [a.org_id]);
+  await fails(as(null, 'select accept_invite($1, $2, $3, $4)', ['old', 'Late', 'late@hillside.example', HASH]), /unknown_invite/);
+});
+
+test('password resets: an admin of the same school makes the code; it works once and signs out everywhere', async () => {
+  const { db, as, fails } = await database();
+  const a = await school(as, 'Hillside', 'head@hillside.example');
+  const b = await school(as, 'Riverside', 'head@riverside.example');
+  await db.query("insert into invites (org_id, code_hash, role) values ($1, 'inv', 'teacher')", [a.org_id]);
+  const [{ accept_invite: teacher }] = await as(null, 'select accept_invite($1, $2, $3, $4)', ['inv', 'Teach', 'teach@hillside.example', HASH]);
+  await as(teacher, "insert into refresh_tokens (token_hash, user_id, expires_at) values ('rt', $1, now() + interval '1 day')", [teacher]);
+
+  await fails(as(b.user_id, 'select create_reset_code($1, $2)', [teacher, 'reset']), /forbidden/);
+  await fails(as(teacher, 'select create_reset_code($1, $2)', [a.user_id, 'reset']), /forbidden/, 'teachers cannot');
+  await as(a.user_id, 'select create_reset_code($1, $2)', [teacher, 'reset']);
+
+  const newHash = 'scrypt$65536$8$2$bmV3$bmV3';
+  const [{ use_reset_code: who }] = await as(null, 'select use_reset_code($1, $2)', ['reset', newHash]);
+  assert.equal(who, teacher);
+  const [{ use_reset_code: again }] = await as(null, 'select use_reset_code($1, $2)', ['reset', newHash]);
+  assert.equal(again, null, 'once only');
+  const [{ password_hash }] = await as(null, 'select * from credential_for($1)', ['teach@hillside.example']);
+  assert.equal(password_hash, newHash);
+  assert.equal((await db.query('select * from refresh_tokens where user_id = $1', [teacher])).rows.length, 0);
+});
+
+test('the safeguarding lead: chosen by an admin, confirmed only by themselves, and the only one who sees flags', async () => {
+  const { db, as, fails } = await database();
+  const a = await school(as, 'Hillside', 'head@hillside.example');
+  await db.query("insert into invites (org_id, code_hash, role) values ($1, 'inv', 'teacher')", [a.org_id]);
+  const [{ accept_invite: lead }] = await as(null, 'select accept_invite($1, $2, $3, $4)', ['inv', 'Lead', 'lead@hillside.example', HASH]);
+
+  await fails(as(lead, 'select choose_dsl($1, $2)', [a.org_id, lead]), /forbidden/, 'teachers cannot choose');
+  await as(a.user_id, 'select choose_dsl($1, $2)', [a.org_id, lead]);
+  await fails(as(a.user_id, 'update org_settings set coach_enabled = true where org_id = $1', [a.org_id]), /coach_needs_dsl/);
+  await fails(as(a.user_id, 'update org_settings set dsl_user_id = $2 where org_id = $1', [a.org_id, a.user_id]), /permission denied/, 'only through choose_dsl');
+  await fails(as(a.user_id, 'select confirm_dsl($1)', [a.org_id]), /forbidden/, 'only the lead confirms');
+  await as(lead, 'select confirm_dsl($1)', [a.org_id]);
+  await as(a.user_id, 'update org_settings set coach_enabled = true where org_id = $1', [a.org_id]);
+
+  await db.query("insert into safeguarding_flags (org_id, category) values ($1, 'harm')", [a.org_id]);
+  assert.equal((await as(lead, 'select * from safeguarding_flags')).length, 1);
+  assert.equal((await as(a.user_id, 'select * from safeguarding_flags')).length, 0, 'the admin is not the lead');
+
+  // Pupils and staff can't make themselves the lead.
+  await fails(as(lead, 'update memberships set is_dsl = true where user_id = $1', [a.user_id]), /permission denied/);
+
+  // When the lead's account goes, so does the lead, and the coach switches off.
+  await db.query('delete from users where id = $1', [lead]);
+  const [settings] = (await db.query<any>('select dsl_user_id, dsl_confirmed_at, coach_enabled from org_settings where org_id = $1', [a.org_id])).rows;
+  assert.deepEqual(settings, { dsl_user_id: null, dsl_confirmed_at: null, coach_enabled: false });
+});
+
+test('pupils and staff only see the people they should', async () => {
+  const { db, as, fails } = await database();
+  const a = await school(as, 'Hillside', 'head@hillside.example');
+  const b = await school(as, 'Riverside', 'head@riverside.example');
+  await db.query("insert into invites (org_id, code_hash, role) values ($1, 'inv', 'teacher')", [a.org_id]);
+  const [{ accept_invite: teacher }] = await as(null, 'select accept_invite($1, $2, $3, $4)', ['inv', 'Teach', 'teach@hillside.example', HASH]);
+  const [cls] = await as(teacher, "insert into classes (org_id, teacher_id, name, code) values ($1, $2, 'Year 9', 'ABC234') returning id", [a.org_id, teacher]);
+  const [{ join_class: pupil }] = await as(null, "select join_class('abc234', 'Sam', '13to15')");
+  const [{ join_class: other }] = await as(null, "select join_class('ABC234', 'Alex', '13to15')");
+
+  const names = async (user: string) => (await as<{ display_name: string }>(user, 'select display_name from users order by display_name')).map((r) => r.display_name);
+  assert.deepEqual(await names(pupil), ['Sam'], 'a pupil sees only themselves');
+  assert.deepEqual(await names(teacher), ['Alex', 'Sam', 'Teach'], 'a teacher sees their pupils');
+  assert.deepEqual(await names(b.user_id), ['Head'], "another school's admin sees nobody here");
+  assert.equal((await as(b.user_id, 'select * from classes')).length, 0);
+  assert.equal((await as(pupil, 'select * from classes where id = $1', [cls.id])).length, 1);
+
+  // A pupil can't change their own age band or withdrawal; the school records withdrawal.
+  await fails(as(pupil, "update users set age_band = 'adult' where id = $1", [pupil]), /permission denied/);
+  await fails(as(pupil, 'select set_withdrawal($1, true)', [pupil]), /forbidden/);
+  await fails(as(b.user_id, 'select set_withdrawal($1, true)', [pupil]), /forbidden/);
+  await as(teacher, 'select set_withdrawal($1, true)', [pupil]);
+
+  // Answers are written by their owner, and never changed.
+  const attempt = (user: string, owner: string) =>
+    as(user, "insert into attempts (id, user_id, scenario_id, option_index, call, is_first, content_version) values (gen_random_uuid(), $1, 's1', 0, 'best', true, 'v1')", [owner]);
+  await attempt(pupil, pupil);
+  await fails(attempt(pupil, other), /row-level security/);
+  await fails(as(pupil, "update attempts set call = 'risky'"), /permission denied/);
+  assert.equal((await as(teacher, 'select * from attempts')).length, 1);
+  assert.equal((await as(other, 'select * from attempts')).length, 0);
+});

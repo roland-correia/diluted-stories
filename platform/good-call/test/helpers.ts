@@ -5,7 +5,12 @@ import { createApp } from '../server/src/app.ts';
 import { loadContent } from '../server/src/content.ts';
 import { MemoryStore } from '../server/src/store.ts';
 import { Tokens } from '../server/src/tokens.ts';
-import { seed } from '../server/src/seed.ts';
+import { seedSync } from '../server/src/seed.ts';
+import { cost } from '../server/src/passwords.ts';
+
+// Cheap password hashing, so the tests run quickly. The real cost is in passwords.ts.
+cost.N = 1024;
+cost.p = 1;
 import type { CoachPrompt, Provider } from '../server/src/coach/providers.ts';
 
 export const content = loadContent(resolve(import.meta.dirname, 'fixtures/content.json'));
@@ -32,7 +37,7 @@ export function setup() {
   const tokens = new Tokens('test-secret', () => clock.now().getTime());
   const provider = new FakeProvider();
   const router = createApp({ store, content, tokens, provider, devLogin: true });
-  const s = seed(store);
+  const s = seedSync(store);
   const call = async (method: string, path: string, opts: { as?: string; token?: string; body?: unknown } = {}) => {
     const token = opts.token ?? (opts.as ? tokens.sign(opts.as, 'user') : undefined);
     const url = new URL(path, 'http://x');

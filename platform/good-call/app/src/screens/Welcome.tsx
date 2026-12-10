@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Body, Button, Choice, Notice, Screen, Title } from '../ui';
+import { Body, Button, Choice, Notice, Screen, TextButton, Title } from '../ui';
 import { client, saveProfile, type AgeBand, type Profile } from '../api';
 
 const trialBands: { value: AgeBand; label: string }[] = [
@@ -8,7 +8,7 @@ const trialBands: { value: AgeBand; label: string }[] = [
   { value: 'adult', label: '18 or over' },
 ];
 
-export function Welcome({ onJoin, onReady }: { onJoin: () => void; onReady: (p: Profile) => void }) {
+export function Welcome({ onJoin, onStaff, onReady }: { onJoin: () => void; onStaff: () => void; onReady: (p: Profile) => void }) {
   const [band, setBand] = useState<AgeBand | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -38,6 +38,7 @@ export function Welcome({ onJoin, onReady }: { onJoin: () => void; onReady: (p: 
       <Choice label="How old are you?" options={trialBands} value={band} onChange={setBand} />
       <Button label={busy ? 'Starting…' : 'Try it'} kind="secondary" onPress={tryIt} disabled={busy} />
       {error ? <Notice role="alert">{error}</Notice> : null}
+      <TextButton label="Teachers and school staff" onPress={onStaff} hint="Sign in, join your school, or register a school" />
     </Screen>
   );
 }

@@ -1,4 +1,4 @@
-// Runs the API locally: npm start (after npm run import-content).
+// Runs the API: npm start (after npm run import-content).
 
 import { createServer } from 'node:http';
 import { existsSync, readFileSync } from 'node:fs';
@@ -9,7 +9,8 @@ import { listener } from './http.ts';
 import { MemoryStore } from './store.ts';
 import { Tokens } from './tokens.ts';
 import { AnthropicProvider, StubProvider } from './coach/providers.ts';
-import { seed } from './seed.ts';
+import { seed, SEED_PASSWORD } from './seed.ts';
+import { loadStore, saveStore } from './persist.ts';
 
 const root = resolve(import.meta.dirname, '../..');
 
@@ -30,18 +31,50 @@ if (!existsSync(contentFile)) {
 }
 
 const store = new MemoryStore();
+// Where the data is kept. DATA_FILE=none keeps it in memory only (it goes on restart).
+const dataFile = process.env.DATA_FILE === 'none' ? null : resolve(root, process.env.DATA_FILE ?? 'data/store.json');
+if (dataFile && loadStore(store, dataFile)) console.log(`Loaded data from ${dataFile}`);
+
 const provider = process.env.COACH_PROVIDER === 'anthropic' ? new AnthropicProvider() : new StubProvider();
 const devLogin = !production && process.env.DEV_LOGIN === 'true';
 const app = createApp({ store, content: loadContent(contentFile), tokens: new Tokens(process.env.TOKEN_SECRET), provider, devLogin });
 
+// Expired sign-ins, old trials and coach messages past their time go every hour.
+const tidy = () => {
+  store.purge();
+  if (dataFile) saveStore(store, dataFile);
+};
+setInterval(tidy, 60 * 60_000).unref();
+
 const port = Number(process.env.PORT ?? 8787);
+// 127.0.0.1 keeps it to this computer. HOST=0.0.0.0 lets a phone on the same network
+// reach it; in production it sits behind a proxy that serves HTTPS.
+const host = process.env.HOST ?? '127.0.0.1';
 // Local web testing only, for example CORS_ORIGINS=http://localhost:8081 for Expo's web version.
 const allowedOrigins = (process.env.CORS_ORIGINS ?? '').split(',').map((o) => o.trim()).filter(Boolean);
-createServer(listener(app, { allowedOrigins })).listen(port, '127.0.0.1', () => {
-  console.log(`Good Call API on http://127.0.0.1:${port} (coach: ${provider.name})`);
-  if (devLogin) {
-    const s = seed(store);
+const server = createServer(
+  listener(app, {
+    allowedOrigins,
+    trustProxy: process.env.TRUST_PROXY === 'true',
+    onWrite: dataFile ? () => saveStore(store, dataFile) : undefined,
+  }),
+);
+
+server.listen(port, host, async () => {
+  console.log(`Good Call API on http://${host}:${port} (coach: ${provider.name}, data: ${dataFile ?? 'memory only'})`);
+  if (devLogin && store.orgs.size === 0) {
+    const s = await seed(store, { passwords: true });
+    tidy();
     console.log(`Seeded Example Academy. Class code ${s.cls.code}.`);
+    console.log(`Staff sign-in: admin@example.org or teacher@example.org, password ${SEED_PASSWORD}`);
     console.log(`dev-login ids: admin ${s.admin.id}, teacher ${s.teacher.id}, pupil ${s.pupils[0].id}`);
   }
 });
+
+// Save once more on the way out.
+for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+  process.on(signal, () => {
+    if (dataFile) saveStore(store, dataFile);
+    process.exit(0);
+  });
+}

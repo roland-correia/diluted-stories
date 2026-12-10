@@ -166,30 +166,44 @@ test('class results hide small groups, never rank, and show names only where the
 test('school settings: admins only, all-or-nothing, and the coach needs a confirmed DSL', async () => {
   const { call, admin, teacher, org, store } = setup();
   const settings = (body: unknown, as = admin.id) => call('PATCH', `/v1/orgs/${org.id}/settings`, { as, body });
+  const staff = (userId: string, body: unknown) => call('PATCH', `/v1/orgs/${org.id}/staff/${userId}`, { as: admin.id, body });
 
   assert.equal((await settings({ ageBand: '16+' }, teacher.id)).status, 403);
-  assert.equal((await settings({ coachEnabled: true })).status, 409, 'no DSL yet');
 
   // One bad field and nothing changes.
   assert.equal((await settings({ ageBand: '16+', sessionLimitMinutes: 99 })).status, 400);
   assert.equal(store.settingsOf(org.id).ageBand, '13+');
 
-  assert.equal((await settings({ dsl: { name: 'D Lead', email: 'not-an-email' } })).status, 400);
-  assert.equal((await settings({ dsl: { name: 'D Lead', email: 'dsl@example.org' } })).status, 200);
-  assert.equal((await settings({ coachEnabled: true })).status, 409, 'named but not confirmed');
-  assert.equal((await settings({ confirmDsl: true, coachEnabled: true })).status, 200);
-  assert.equal(store.settingsOf(org.id).coachEnabled, true);
+  // No safeguarding lead: no coach.
+  assert.equal((await staff(admin.id, { isDsl: false })).status, 200);
+  assert.equal(store.settingsOf(org.id).dsl, undefined);
+  assert.equal((await settings({ coachEnabled: true })).status, 409, 'no DSL');
 
-  // Changing the DSL switches the coach off until the new one is confirmed.
-  await settings({ dsl: { name: 'New Lead', email: 'new@example.org' } });
+  // A lead is chosen from the staff, and must confirm it themselves.
+  assert.equal((await staff(teacher.id, { isDsl: true })).status, 200);
+  assert.equal((await settings({ coachEnabled: true })).status, 409, 'chosen but not confirmed');
+  assert.equal((await call('POST', `/v1/orgs/${org.id}/dsl/confirm`, { as: admin.id })).status, 403, 'only the lead confirms');
+  const me = (await call('GET', '/v1/me', { as: teacher.id })).body as any;
+  assert.equal(me.org.dslToConfirm, true);
+  assert.equal((await call('POST', `/v1/orgs/${org.id}/dsl/confirm`, { as: teacher.id })).status, 200);
+  assert.equal((await settings({ coachEnabled: true })).status, 200);
+  assert.equal(store.settingsOf(org.id).coachEnabled, true);
+  // Only the lead sees flags.
+  assert.equal((await call('GET', `/v1/orgs/${org.id}/flags`, { as: teacher.id })).status, 200);
+  assert.equal((await call('GET', `/v1/orgs/${org.id}/flags`, { as: admin.id })).status, 403);
+
+  // A new lead switches the coach off until they confirm; there is only ever one.
+  assert.equal((await staff(admin.id, { isDsl: true })).status, 200);
   assert.equal(store.settingsOf(org.id).coachEnabled, false);
+  assert.equal(store.membership(teacher.id, org.id)!.isDsl, false);
 
   const log = (await call('GET', `/v1/orgs/${org.id}/audit-log`, { as: admin.id })).body as any;
   assert.ok(log.entries.some((e: any) => e.action === 'settings-changed'));
+  assert.ok(log.entries.some((e: any) => e.action === 'dsl-confirmed'));
   assert.equal((await call('GET', `/v1/orgs/${org.id}/audit-log`, { as: teacher.id })).status, 403);
 
   const dash = (await call('GET', `/v1/dashboards/org?org=${org.id}`, { as: admin.id })).body as any;
-  assert.deepEqual(dash.dsl, { name: 'New Lead', confirmed: false });
+  assert.deepEqual(dash.dsl, { name: 'Admin A', confirmed: false });
   assert.equal(dash.students, 3);
 });
 

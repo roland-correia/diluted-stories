@@ -19,6 +19,8 @@ export interface Request {
   params: Record<string, string>;
   body: any;
   token: string | undefined;
+  /** The caller's address, for rate limits. */
+  ip?: string;
 }
 
 export interface Response {
@@ -89,10 +91,14 @@ async function readBody(req: IncomingMessage): Promise<any> {
 }
 
 /**
- * Turns a Router into a listener for http.createServer. `allowedOrigins` lists web
- * pages allowed to call the API from a browser (the phone apps don't need this).
+ * Turns a Router into a listener for http.createServer.
+ * - `allowedOrigins`: web pages allowed to call the API from a browser (the phone apps
+ *   don't need this).
+ * - `trustProxy`: take the caller's address from X-Forwarded-For. Only behind a proxy
+ *   that sets it; otherwise anyone could choose their own address.
+ * - `onWrite`: called after every request that can change data, to save it.
  */
-export function listener(router: Router, options: { allowedOrigins?: string[] } = {}) {
+export function listener(router: Router, options: { allowedOrigins?: string[]; trustProxy?: boolean; onWrite?: () => void } = {}) {
   const allowed = new Set(options.allowedOrigins ?? []);
   return async (req: IncomingMessage, res: ServerResponse) => {
     const url = new URL(req.url ?? '/', 'http://localhost');
@@ -115,7 +121,9 @@ export function listener(router: Router, options: { allowedOrigins?: string[] } 
     let result: { status: number; body: unknown };
     try {
       const auth = req.headers.authorization;
+      const forwarded = options.trustProxy ? String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim() : '';
       result = await router.handle({
+        ip: forwarded || req.socket.remoteAddress || undefined,
         method: req.method ?? 'GET',
         path: url.pathname,
         query: url.searchParams,
@@ -127,6 +135,15 @@ export function listener(router: Router, options: { allowedOrigins?: string[] } 
         error instanceof HttpError
           ? { status: error.status, body: { error: error.code } }
           : { status: 500, body: { error: 'server_error' } };
+    }
+    if (req.method !== 'GET' && options.onWrite) {
+      try {
+        options.onWrite();
+      } catch (error) {
+        // The change is in memory but not on disk: say so rather than pretend.
+        console.error('Could not save data', error);
+        result = { status: 500, body: { error: 'server_error' } };
+      }
     }
     res.writeHead(result.status, {
       ...cors,
