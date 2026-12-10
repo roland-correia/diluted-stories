@@ -192,6 +192,8 @@ export function Field({ label, onSubmit, ...props }: TextInputProps & { label: s
   const t = useTheme();
   const submit = useRef(onSubmit);
   submit.current = onSubmit;
+  // The text Return sent. The box reports it again as it lets go, by when the form may have cleared it.
+  const sent = useRef<string | null>(null);
   return (
     <View style={styles.field}>
       <Text style={[styles.label, { color: t.ink }]}>{label}</Text>
@@ -205,6 +207,7 @@ export function Field({ label, onSubmit, ...props }: TextInputProps & { label: s
               // Return can arrive before the last letters typed have, so take the text from Return itself
               // and submit on the next turn, once the form has it.
               onSubmitEditing: (e: { nativeEvent: { text: string } }) => {
+                sent.current = e.nativeEvent.text;
                 if (props.onChangeText && e.nativeEvent.text !== props.value) props.onChangeText(e.nativeEvent.text);
                 setTimeout(() => submit.current?.(), 0);
               },
@@ -213,7 +216,9 @@ export function Field({ label, onSubmit, ...props }: TextInputProps & { label: s
         {...props}
         // When the field loses focus, take its text as it stands, in case any change didn't arrive.
         onEndEditing={(e) => {
-          if (props.onChangeText && e.nativeEvent.text !== props.value) props.onChangeText(e.nativeEvent.text);
+          const echo = sent.current === e.nativeEvent.text;
+          sent.current = null;
+          if (!echo && props.onChangeText && e.nativeEvent.text !== props.value) props.onChangeText(e.nativeEvent.text);
           props.onEndEditing?.(e);
         }}
       />
