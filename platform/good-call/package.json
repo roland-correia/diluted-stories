@@ -11,5 +11,9 @@
     "import-content": "node server/scripts/import-content.ts",
     "start": "node server/src/main.ts",
     "test": "node --test test/"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@types/node": "^26.6.11"
   }
 }

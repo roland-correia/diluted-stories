@@ -1,0 +1,17 @@
+{
+  // Type-checks the server, client and tests. Node runs these .ts files directly
+  // (type stripping), so this only checks; it never builds anything.
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": ["server", "client", "test"]
+}

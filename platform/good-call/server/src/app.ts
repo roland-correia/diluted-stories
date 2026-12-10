@@ -2,8 +2,9 @@
 // role allows here; the database's row-level security repeats the check
 // (db/migrations/0001_schema.sql).
 //
-// Not yet built (see README): school and adult sign-in (Google, Microsoft, Apple,
-// email), staff management, org export and deletion, habits,
+// Staff, schools and class management are in school.ts.
+//
+// Not yet built (see README): sign-in with Google, Microsoft or Apple, habits,
 // push notifications and the real-time progress stream.
 
 import { randomUUID } from 'node:crypto';
@@ -13,6 +14,8 @@ import { type MemoryStore, type User, type Membership, newClassCode } from './st
 import { type AgeBand, type Content, type Course, ageOf, canSeeScenario, moduleOf, orgAgeOf, visibleCourses } from './content.ts';
 import { Gateway, TAP_PROMPTS } from './coach/gateway.ts';
 import type { Provider } from './coach/providers.ts';
+import { RateLimiter } from './ratelimit.ts';
+import { addSchoolRoutes } from './school.ts';
 
 /** Fewer answers than this, and a class's per-scenario figures are not shown, so no one can be singled out. */
 export const MIN_GROUP = 5;
@@ -30,6 +33,8 @@ export interface AppDeps {
   provider: Provider;
   /** Local development only: sign in as any seeded user. Never in production. */
   devLogin?: boolean;
+  /** Request limits for sign-in routes. One is made if not given. */
+  limiter?: RateLimiter;
 }
 
 const bad = (code: string, message?: string) => new HttpError(400, code, message);
@@ -49,6 +54,17 @@ export function createApp(deps: AppDeps): Router {
   const { store, content, tokens } = deps;
   const gateway = new Gateway(store, content, deps.provider);
   const router = new Router();
+  const limiter = deps.limiter ?? new RateLimiter(() => store.now().getTime());
+
+  /**
+   * Limits how often one address (and, where given, one email or account) may call a
+   * route. Schools share one address for a whole building, so the limits allow a
+   * class joining at once while stopping anyone trying codes or passwords at speed.
+   */
+  function limit(req: Request, name: string, max: number, windowMinutes: number, key?: string) {
+    const who = key === undefined ? `ip:${req.ip ?? 'unknown'}` : `key:${key}`;
+    if (!limiter.take(`${name}:${who}`, max, windowMinutes * 60_000)) throw new HttpError(429, 'too_many_requests');
+  }
 
   // ------------------------------------------------------------ who is asking
 
@@ -117,6 +133,7 @@ export function createApp(deps: AppDeps): Router {
   // ------------------------------------------------------------ sign-in
 
   router.add('POST', '/v1/auth/class-code', (req) => {
+    limit(req, 'class-code', 120, 10);
     const cls = store.classByCode(text(req.body?.code, 'code', 12));
     if (!cls) throw new HttpError(404, 'unknown_class_code');
     const displayName = text(req.body?.displayName, 'displayName', 30);
@@ -154,11 +171,26 @@ export function createApp(deps: AppDeps): Router {
 
   router.add('GET', '/v1/me', (req) => {
     const user = userOf(req);
+    const membership = orgMembership(user);
+    const org = membership ? store.orgs.get(membership.orgId) : undefined;
+    const settings = org ? store.settingsOf(org.id) : undefined;
     return {
       body: {
         user,
+        email: store.credentials.get(user.id)?.email ?? null,
         memberships: store.membershipsOf(user.id),
         classes: store.classesOf(user.id).map((c) => ({ id: c.id, name: c.name })),
+        org:
+          org && settings
+            ? {
+                id: org.id,
+                name: org.name,
+                type: org.type,
+                coachEnabled: settings.coachEnabled,
+                // The safeguarding lead still has to confirm the role.
+                dslToConfirm: settings.dsl?.userId === user.id && !settings.dsl.confirmedAt,
+              }
+            : null,
       },
     };
   });
@@ -190,6 +222,11 @@ export function createApp(deps: AppDeps): Router {
 
   router.add('DELETE', '/v1/me', (req) => {
     const user = userOf(req);
+    // A school always keeps an admin: another must be made one first.
+    for (const m of store.membershipsOf(user.id)) {
+      const otherAdmins = store.memberships.filter((o) => o.orgId === m.orgId && o.role === 'admin' && o.userId !== user.id);
+      if (m.role === 'admin' && otherAdmins.length === 0) throw new HttpError(409, 'last_admin');
+    }
     store.deleteUser(user.id);
     return { status: 204 };
   });
@@ -393,18 +430,9 @@ export function createApp(deps: AppDeps): Router {
     const saved = store.settingsOf(req.params.id);
     const settings = structuredClone(saved);
     const body = req.body ?? {};
+    // The safeguarding lead is chosen from the staff (PATCH /v1/orgs/:id/staff/:userId)
+    // and confirms it themselves (POST /v1/orgs/:id/dsl/confirm), not here.
     if (body.ageBand !== undefined) settings.ageBand = oneOf(body.ageBand, ORG_BANDS, 'ageBand');
-    if (body.dsl !== undefined) {
-      const email = text(body.dsl?.email, 'dsl.email', 120);
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw bad('invalid_field', 'dsl.email');
-      // A changed DSL must be confirmed again, and the coach goes off until it is.
-      settings.dsl = { name: text(body.dsl?.name, 'dsl.name', 80), email, confirmedAt: '' };
-      settings.coachEnabled = false;
-    }
-    if (body.confirmDsl === true) {
-      if (!settings.dsl) throw new HttpError(409, 'no_dsl');
-      settings.dsl.confirmedAt = store.stamp();
-    }
     if (body.perStudentDetail !== undefined) {
       if (typeof body.perStudentDetail !== 'boolean') throw bad('invalid_field', 'perStudentDetail');
       settings.perStudentDetail = body.perStudentDetail;
@@ -506,7 +534,12 @@ export function createApp(deps: AppDeps): Router {
         ageBand: settings.ageBand,
         dsl: settings.dsl ? { name: settings.dsl.name, confirmed: Boolean(settings.dsl.confirmedAt) } : null,
         coachEnabled: settings.coachEnabled,
-        staff: store.memberships.filter((m) => m.orgId === orgId && m.role !== 'student').map((m) => ({ name: store.users.get(m.userId)?.displayName, role: m.role, isDsl: m.isDsl })),
+        perStudentDetail: settings.perStudentDetail,
+        sessionLimitMinutes: settings.sessionLimitMinutes,
+        org: store.orgs.get(orgId),
+        // Every course, for the course visibility switches, with the age it starts at.
+        courses: content.courses.map((c) => ({ id: c.id, name: c.name, minAge: c.minAge })),
+        staff: store.memberships.filter((m) => m.orgId === orgId && m.role !== 'student').map((m) => ({ id: m.userId, name: store.users.get(m.userId)?.displayName, role: m.role, isDsl: m.isDsl })),
       },
     };
   });
@@ -565,6 +598,8 @@ export function createApp(deps: AppDeps): Router {
     store.coachReports.push({ messageId: message.id, reason: typeof req.body?.reason === 'string' ? req.body.reason.slice(0, 300) : '', createdAt: store.stamp() });
     return { status: 201, body: { ok: true } };
   });
+
+  addSchoolRoutes(router, { store, content, userOf, requireRole, classFor, session, limit });
 
   return router;
 }
