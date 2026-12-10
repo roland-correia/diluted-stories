@@ -34,7 +34,7 @@ export const storage = [
   },
   {
     key: 'gc-seasons',
-    what: 'The seasons you follow: the day you started each one, and any episodes you opened early.',
+    what: 'The seasons you follow: the day you started each one, any episodes you opened early, and the day you finished it.',
     where: 'Good Call',
   },
   {

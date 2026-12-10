@@ -2,7 +2,8 @@
 // or coming, the next date, "Open it early", and the finale once all are done.
 //
 // Saved in this browser only, under 'gc-seasons': for each season followed, the day
-// it was started and the episodes opened early. Answers come from the course itself
+// it was started, the episodes opened early and the day it was finished (for the
+// certificate). Answers come from the course itself
 // (src/scripts/progress.ts), so an episode done in the course is done here too.
 
 import { readProgress, PROGRESS_EVENT } from './progress';
@@ -14,6 +15,7 @@ const KEY = 'gc-seasons';
 interface SeasonState {
   start: string;
   early: string[];
+  done?: string;
 }
 
 function readAll(): Record<string, SeasonState> {
@@ -108,9 +110,12 @@ if (page) {
 
     finale.hidden = !allDone;
     if (allDone) {
+      // The day it was finished is kept, so the certificate's date stays the same.
+      const finished = season?.done ?? today;
+      if (!season?.done) save({ start: season?.start ?? today, early: season?.early ?? [], done: finished });
       const name = readProfile().character.name.trim();
       finale.querySelector<HTMLElement>('[data-certificate-name]')!.textContent = name || 'Well done';
-      finale.querySelector<HTMLElement>('[data-certificate-date]')!.textContent = new Date().toLocaleDateString('en-GB', {
+      finale.querySelector<HTMLElement>('[data-certificate-date]')!.textContent = fromKey(finished).toLocaleDateString('en-GB', {
         day: 'numeric',
         month: 'long',
         year: 'numeric',
