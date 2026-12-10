@@ -136,6 +136,24 @@ test('signing out sends what it can, then forgets the sign-in and the queue', as
   assert.equal(store.firstAnswers(userId).size, 1);
 });
 
+test("staff sign in through the same client; a pupil's waiting answers are never sent under a staff account", async () => {
+  const ctx = await joined();
+  ctx.net.state.online = false;
+  const scenarioId = Object.keys((await import('./helpers.ts')).content.scenarios)[0];
+  await ctx.client.answer(scenarioId, 0);
+  ctx.net.state.online = true;
+
+  const school = await ctx.client.signIn('/v1/schools', { schoolName: 'Hillside', name: 'Head H', email: 'head@hillside.example', password: 'correct horse battery' });
+  assert.ok(school.orgId);
+  assert.deepEqual(await ctx.client.pending(), [], 'the queue is cleared');
+  const me = await ctx.client.request('GET', '/v1/me');
+  assert.equal(me.data.org.name, 'Hillside');
+
+  await assert.rejects(ctx.client.signIn('/v1/auth/email', { email: 'head@hillside.example', password: 'wrong password!' }), /invalid_credentials/);
+  const again = await ctx.client.signIn('/v1/auth/email', { email: 'head@hillside.example', password: 'correct horse battery' });
+  assert.equal(again.userId, school.userId);
+});
+
 test('a release build needs an HTTPS API address; development falls back to the local server', () => {
   assert.equal(apiUrl(undefined, true), 'http://localhost:8787');
   assert.equal(apiUrl('http://192.168.1.20:8787', true), 'http://192.168.1.20:8787');

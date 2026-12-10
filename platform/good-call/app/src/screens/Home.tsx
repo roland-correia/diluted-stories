@@ -1,15 +1,29 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import { Body, Button, Card, Heading, Notice, Screen, Title } from '../ui';
-import { ApiError, client, get, type CatalogueCourse, type CatalogueModule, type Profile } from '../api';
+import { ApiError, client, get, type CatalogueCourse, type CatalogueModule, type Me, type Profile } from '../api';
 import { useTheme } from '../theme';
 
-export function Home({ profile, onOpen, onSettings }: { profile: Profile; onOpen: (course: CatalogueCourse, module: CatalogueModule) => void; onSettings: () => void }) {
+export function Home({
+  profile,
+  onOpen,
+  onSettings,
+  onCoach,
+  onBack,
+}: {
+  profile: Profile;
+  onOpen: (course: CatalogueCourse, module: CatalogueModule, coach: boolean) => void;
+  onSettings: () => void;
+  onCoach: () => void;
+  /** Staff previewing the courses go back to their classes. */
+  onBack?: () => void;
+}) {
   const t = useTheme();
   const [courses, setCourses] = useState<CatalogueCourse[] | null>(null);
   const [done, setDone] = useState<string[]>([]);
   const [error, setError] = useState('');
   const [waiting, setWaiting] = useState(0);
+  const [coach, setCoach] = useState(false);
 
   const load = useCallback(async () => {
     setError('');
@@ -19,6 +33,7 @@ export function Home({ profile, onOpen, onSettings }: { profile: Profile; onOpen
       setCourses(catalogue.courses);
       if (profile.mode === 'pupil') {
         setDone((await get<{ episodesDone: string[] }>('/v1/me/progress')).episodesDone);
+        setCoach(Boolean((await get<Me>('/v1/me')).org?.coachEnabled));
         setWaiting((await client.flush()).waiting);
       }
     } catch (e) {
@@ -32,9 +47,11 @@ export function Home({ profile, onOpen, onSettings }: { profile: Profile; onOpen
   }, [load]);
 
   return (
-    <Screen footer={<Button label="Settings" kind="secondary" onPress={onSettings} />}>
-      <Title>{profile.mode === 'pupil' && profile.name ? `Hi, ${profile.name.split(' ')[0]}` : 'Try Good Call'}</Title>
+    <Screen footer={onBack ? <Button label="Back to classes" kind="secondary" onPress={onBack} /> : <Button label="Settings" kind="secondary" onPress={onSettings} />}>
+      <Title>{profile.mode === 'staff' ? 'Preview the courses' : profile.mode === 'pupil' && profile.name ? `Hi, ${profile.name.split(' ')[0]}` : 'Try Good Call'}</Title>
       {profile.mode === 'trial' ? <Body muted>The first episode of each course is open. Join a class for the rest.</Body> : null}
+      {profile.mode === 'staff' ? <Body muted>Every episode your school shows, as pupils see it. Your answers aren't saved.</Body> : null}
+      {coach ? <Button label="Ask the coach" kind="secondary" onPress={onCoach} hint="An AI that answers questions about the course" /> : null}
       {waiting > 0 ? <Notice>Some answers are saved on this device. They'll be sent when you're back online.</Notice> : null}
       {error ? (
         <>
@@ -52,7 +69,7 @@ export function Home({ profile, onOpen, onSettings }: { profile: Profile; onOpen
             return (
               <Card
                 key={m.id}
-                onPress={m.open ? () => onOpen(course, m) : undefined}
+                onPress={m.open ? () => onOpen(course, m, coach) : undefined}
                 label={`${m.name}. ${m.blurb}.${status ? ` ${status}.` : ''}`}
               >
                 <Text style={{ color: m.open ? t.ink : t.muted, fontSize: 18, fontWeight: '700' }}>{m.name}</Text>

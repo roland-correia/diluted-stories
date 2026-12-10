@@ -133,12 +133,21 @@ export class SyncClient {
   }
 
   async joinClass(code: string, displayName: string, ageBand: string) {
-    const { status, data } = await this.request('POST', '/v1/auth/class-code', { code, displayName, ageBand });
-    if (status !== 201) throw new Error(data?.error ?? `status ${status}`);
-    // A new account: anything left from an earlier one is never sent under this one.
+    const data = await this.signIn('/v1/auth/class-code', { code, displayName, ageBand });
+    return data.userId as string;
+  }
+
+  /**
+   * Any route that starts a sign-in: joining a class, a staff sign-in, accepting an
+   * invitation, registering a school, using a reset code. Throws the API's error code.
+   * Answers left from an earlier account are never sent under the new one.
+   */
+  async signIn(path: string, body: unknown): Promise<any> {
+    const { status, data } = await this.request('POST', path, body);
+    if ((status !== 200 && status !== 201) || !data?.token) throw new Error(data?.error ?? `status ${status}`);
     await this.changeQueue(() => ({ list: [], result: undefined }));
     await this.setSession(data.token, data.refreshToken);
-    return data.userId as string;
+    return data;
   }
 
   /**

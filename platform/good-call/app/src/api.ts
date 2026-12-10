@@ -63,11 +63,38 @@ export interface Episode {
   scenarios: Scenario[];
 }
 
-/** How this device is signed in: a trial (on this device only) or a pupil in a class. */
+/** How this device is signed in: a trial (on this device only), a pupil in a class, or a member of staff. */
 export interface Profile {
-  mode: 'trial' | 'pupil';
+  mode: 'trial' | 'pupil' | 'staff';
   ageBand: AgeBand;
   name?: string;
+  /** Staff only. */
+  role?: 'teacher' | 'admin';
+  orgId?: string;
+  orgName?: string;
+  isDsl?: boolean;
+}
+
+export interface Me {
+  user: { id: string; displayName: string; ageBand: AgeBand };
+  email: string | null;
+  memberships: { orgId: string; role: 'student' | 'teacher' | 'admin'; isDsl: boolean }[];
+  classes: { id: string; name: string }[];
+  org: { id: string; name: string; type: string; coachEnabled: boolean; dslToConfirm: boolean } | null;
+}
+
+/** A member of staff's profile, from who the API says they are. */
+export function staffProfile(me: Me): Profile {
+  const membership = me.memberships[0];
+  return {
+    mode: 'staff',
+    ageBand: 'adult',
+    name: me.user.displayName,
+    role: membership?.role === 'admin' ? 'admin' : 'teacher',
+    orgId: membership?.orgId,
+    orgName: me.org?.name,
+    isDsl: Boolean(membership?.isDsl),
+  };
 }
 
 const PROFILE_KEY = 'gc-profile';
@@ -94,13 +121,40 @@ export class ApiError extends Error {
 }
 
 /** A GET that throws ApiError('offline') with no connection, or the API's error code. */
-export async function get<T>(path: string): Promise<T> {
+export const get = <T>(path: string) => send<T>('GET', path);
+
+/** Any request: throws ApiError('offline') with no connection, or the API's error code. */
+export async function send<T = any>(method: string, path: string, body?: unknown): Promise<T> {
   let res;
   try {
-    res = await client.request('GET', path);
+    res = await client.request(method, path, body);
   } catch {
     throw new ApiError('offline');
   }
-  if (res.status !== 200) throw new ApiError(res.data?.error ?? `status_${res.status}`);
+  if (res.status < 200 || res.status > 299) throw new ApiError(res.data?.error ?? `status_${res.status}`);
   return res.data as T;
 }
+
+const messages: Record<string, string> = {
+  offline: "You're offline. Check your connection and try again.",
+  invalid_credentials: "That email and password don't match. Check them, or ask your school's admin for a reset code.",
+  email_taken: 'There is already an account with that email. Sign in instead.',
+  weak_password: 'Use a password of at least 10 characters.',
+  unknown_invite: "That invitation code doesn't work. It may have been used or run out: ask your admin for a new one.",
+  unknown_reset_code: "That reset code doesn't work. It may have been used or run out: ask your admin for a new one.",
+  too_many_requests: 'Too many tries. Wait a few minutes, then try again.',
+  last_admin: 'Your school needs at least one admin. Make someone else an admin first.',
+  use_account_deletion: 'To remove yourself, delete your account in Settings.',
+  dsl_not_confirmed: 'The safeguarding lead must confirm the role before the coach can be switched on.',
+  confirm_name: "The name doesn't match. Type the school's name exactly.",
+  no_password: "This account doesn't use a password.",
+  forbidden: "You can't do that with your account.",
+  not_found: "That isn't there any more. Go back and try again.",
+  invalid_field: 'Check what you typed and try again.',
+  coach_off: "Your school hasn't switched the coach on.",
+  tap_to_ask_only: 'Choose one of the questions.',
+};
+
+/** What to tell someone when a request fails. */
+export const messageFor = (error: unknown, fallback = 'Something went wrong. Try again.') =>
+  (error instanceof ApiError || error instanceof Error ? messages[error.message] : undefined) ?? fallback;
