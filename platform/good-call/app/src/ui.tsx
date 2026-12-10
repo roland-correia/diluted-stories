@@ -1,23 +1,38 @@
 // Shared building blocks. Nothing here animates, so there is no motion to reduce.
 
 import { createContext, useCallback, useContext, useEffect, useRef, type ReactNode } from 'react';
-import { AccessibilityInfo, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ScrollViewInstance, type TextInputProps } from 'react-native';
+import { AccessibilityInfo, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ScrollViewInstance, type TextInputProps, type ViewInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from './theme';
 
-/** Scrolls the screen, if needed, so a stretch of it (top and bottom, in content coordinates) is in view. */
-const RevealContext = createContext<((top: number, bottom: number) => void) | null>(null);
+/**
+ * Scrolls the screen, if needed, so a view inside it is fully in view. The view is measured
+ * against the screen's content, so it can sit at any depth.
+ */
+const RevealContext = createContext<((box: ViewInstance) => void) | null>(null);
 
 export function Screen({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
   const t = useTheme();
   const scroll = useRef<ScrollViewInstance>(null);
+  const content = useRef<ViewInstance>(null);
   const view = useRef({ offset: 0, height: 0 });
-  const reveal = useCallback((top: number, bottom: number) => {
-    const { offset, height } = view.current;
-    if (!height) return;
-    // Jumps, never glides: nothing in the app animates.
-    if (bottom > offset + height) scroll.current?.scrollTo({ y: Math.min(top, bottom - height), animated: false });
-    else if (top < offset) scroll.current?.scrollTo({ y: top, animated: false });
+  const reveal = useCallback((box: ViewInstance) => {
+    if (!content.current) return;
+    box.measureLayout(
+      content.current,
+      (_x, y, _width, boxHeight) => {
+        const { offset, height } = view.current;
+        if (!height) return;
+        // The content sits inside the scroll view's padding; leave the same gap around the view.
+        const pad = styles.scroll.padding;
+        const top = y + pad;
+        const bottom = y + boxHeight + pad * 2;
+        // Jumps, never glides: nothing in the app animates.
+        if (bottom > offset + height) scroll.current?.scrollTo({ y: Math.min(top, bottom - height), animated: false });
+        else if (top < offset) scroll.current?.scrollTo({ y: top, animated: false });
+      },
+      () => undefined,
+    );
   }, []);
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.ground }} edges={['top', 'left', 'right', 'bottom']}>
@@ -33,7 +48,9 @@ export function Screen({ children, footer }: { children: ReactNode; footer?: Rea
           onLayout={(e) => (view.current.height = e.nativeEvent.layout.height)}
         >
           <RevealContext.Provider value={reveal}>
-            <View style={styles.column}>{children}</View>
+            <View ref={content} style={styles.column}>
+              {children}
+            </View>
           </RevealContext.Provider>
         </ScrollView>
         {footer ? (
@@ -47,18 +64,22 @@ export function Screen({ children, footer }: { children: ReactNode; footer?: Rea
 }
 
 /**
- * Something that appears after a tap, such as a "Delete? Keep?" choice: brought fully
- * into view when it appears. Put it directly inside a Screen.
+ * Something that appears after a tap, such as a "Delete? Keep?" choice or a new code:
+ * brought fully into view when it appears. Put it anywhere inside a Screen.
  */
 export function Reveal({ children }: { children: ReactNode }) {
   const reveal = useContext(RevealContext);
-  const pad = styles.scroll.padding;
+  const box = useRef<ViewInstance>(null);
+  // Only when it first appears: growing later, say when something opens inside it, doesn't move the screen.
+  const shown = useRef(false);
   return (
     <View
+      ref={box}
       style={styles.stack}
-      onLayout={(e) => {
-        const { y, height } = e.nativeEvent.layout;
-        reveal?.(y + pad, y + height + pad * 2);
+      onLayout={() => {
+        if (shown.current || !box.current) return;
+        shown.current = true;
+        reveal?.(box.current);
       }}
     >
       {children}

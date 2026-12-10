@@ -186,6 +186,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
 
   const codeCard = (where: string) =>
     newCode?.for === where ? (
+      <Reveal>
         <Card>
           <Small strong>{newCode.label}</Small>
           <Text selectable accessibilityLabel={newCode.code.split('').join(' ')} style={{ color: t.ink, fontSize: 26, fontWeight: '800', letterSpacing: 2, textAlign: 'center' }}>
@@ -195,6 +196,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
           <Button label="Share the code" kind="secondary" onPress={() => Share.share({ message: `Your Good Call code: ${newCode.code}` }).catch(() => undefined)} />
           <TextButton label="Done" onPress={() => setNewCode(null)} />
         </Card>
+      </Reveal>
     ) : null;
 
   if (!dash) {
@@ -245,7 +247,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
             </Small>
             {s.email ? <Small>{s.email}</Small> : null}
             {open === s.id ? (
-              <View style={{ gap: 8 }}>
+              <Reveal>
                 <Choice label="Role" options={[...roles]} value={s.role} onChange={(role) => role !== s.role && changeStaff(s.id, { role }, `${s.name} is now ${role === 'admin' ? 'an admin' : 'a teacher'}.`)} />
                 {s.isDsl ? null : (
                   <Button
@@ -259,16 +261,16 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
                 {s.email && !me ? <Button label="Make a password reset code" kind="secondary" disabled={busy} onPress={() => resetCode(s)} /> : null}
                 {codeCard(s.id)}
                 {me ? null : removing === s.id ? (
-                  <>
+                  <Reveal>
                     <Notice role="alert">This closes {s.name}'s account. Their classes stay, for you to manage.</Notice>
                     <Button label={`Remove ${s.name}`} disabled={busy} onPress={() => act(() => send('DELETE', `/v1/orgs/${orgId}/staff/${s.id}`), `${s.name} was removed.`)} />
                     <Button label="Keep them" kind="secondary" onPress={() => setRemoving(null)} />
-                  </>
+                  </Reveal>
                 ) : (
                   <TextButton label="Remove from the school" danger onPress={() => setRemoving(s.id)} />
                 )}
                 <TextButton label="Close" onPress={() => setOpen(null)} />
-              </View>
+              </Reveal>
             ) : (
               <TextButton label="Manage" onPress={() => { setOpen(s.id); setRemoving(null); }} />
             )}
