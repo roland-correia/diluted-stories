@@ -292,7 +292,7 @@ test('over HTTP: JSON in and out, bad JSON, unknown routes, wrong methods and al
   }
 });
 
-test('refresh tokens: each works once, expire, and go when the account is deleted', async () => {
+test('refresh tokens: replaced ones stop after a minute, expire, and go when the account is deleted', async () => {
   const { call, cls, clock, store } = setup();
   const joined = (await call('POST', '/v1/auth/class-code', { body: { code: cls.code, displayName: 'Sam K', ageBand: '13to15' } })).body as any;
   assert.ok(joined.refreshToken);
@@ -302,12 +302,18 @@ test('refresh tokens: each works once, expire, and go when the account is delete
   assert.equal(renewed.status, 200);
   const next = (renewed.body as any).refreshToken;
   assert.notEqual(next, joined.refreshToken);
-  assert.equal((await call('POST', '/v1/auth/refresh', { body: { refreshToken: joined.refreshToken } })).status, 401, 'used once');
+  // A reply lost on a poor connection, or two renewals at once: the old one still works briefly.
+  const retried = await call('POST', '/v1/auth/refresh', { body: { refreshToken: joined.refreshToken } });
+  assert.equal(retried.status, 200, 'still works within the minute');
+  assert.notEqual((retried.body as any).refreshToken, next, 'with a new token of its own');
+  clock.advance(1.05);
+  assert.equal((await call('POST', '/v1/auth/refresh', { body: { refreshToken: joined.refreshToken } })).status, 401, 'refused after the minute');
+  assert.equal((await call('POST', '/v1/auth/refresh', { body: { refreshToken: next } })).status, 200, 'the new one is unaffected');
   assert.equal((await call('POST', '/v1/auth/refresh', { body: {} })).status, 400);
   assert.equal((await call('GET', '/v1/me', { token: (renewed.body as any).token })).status, 200);
 
-  // Sign-out revokes it.
-  const third = (await call('POST', '/v1/auth/refresh', { body: { refreshToken: next } })).body as any;
+  // Sign-out revokes it at once, with no minute's grace.
+  const third = (await call('POST', '/v1/auth/refresh', { body: { refreshToken: (retried.body as any).refreshToken } })).body as any;
   assert.equal((await call('POST', '/v1/auth/sign-out', { body: { refreshToken: third.refreshToken } })).status, 204);
   assert.equal((await call('POST', '/v1/auth/refresh', { body: { refreshToken: third.refreshToken } })).status, 401);
 

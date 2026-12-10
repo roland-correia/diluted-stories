@@ -1,7 +1,9 @@
 // The AI gateway: the only way a coach message reaches a model.
 //
-//   1. paused sessions stop here
-//   2. classify: safeguarding, inappropriate, out of scope, or fine
+//   1. classify: safeguarding, inappropriate, out of scope, or fine. A possible
+//      disclosure is always answered with the help links and flagged, even in a
+//      paused session or after too many questions
+//   2. paused sessions, and pupils who have asked too much too fast, stop here
 //   3. redact names, the school, contact details and links
 //   4. retrieve the current module's course text
 //   5. call the model under the session's random token (no names or ids)
@@ -53,6 +55,8 @@ export interface GatewayInput {
   names: string[];
   /** The school's name, to redact. */
   places: string[];
+  /** False when the pupil has asked too many questions in a short time: no model call. */
+  modelAllowed?: boolean;
 }
 
 /** The facts the coach may use: the current module's key words, lessons and reasons. */
@@ -105,10 +109,11 @@ export class Gateway {
       return { messageId: id, status, reply, label: 'AI' };
     };
 
-    if (session.paused) return finish('paused', 'The coach is paused for now. ' + HELP);
-
+    // Classified first, so a disclosure is never missed, whatever state the session is in.
     const verdict: Verdict = classify(input.question);
     verdicts.push(verdict.kind === 'safeguarding' ? `safeguarding:${verdict.category}` : verdict.kind);
+
+    if (verdict.kind !== 'safeguarding' && session.paused) return finish('paused', 'The coach is paused for now. ' + HELP);
 
     if (verdict.kind === 'safeguarding') {
       // A calm reply that names human help, and the coaching stops.
@@ -134,6 +139,11 @@ export class Gateway {
 
     if (verdict.kind === 'out-of-scope') {
       return finish('out-of-scope', 'The coach only answers questions about Good Call and its courses. For anything else, a teacher or a trusted adult can help.');
+    }
+
+    if (input.modelAllowed === false) {
+      verdicts.push('rate-limited');
+      return finish('unavailable', "You've asked a lot of questions in a short time. Take a few minutes, then ask again.");
     }
 
     try {

@@ -131,6 +131,8 @@ export interface AuditEntry {
 
 /** How long a device stays signed in without being used. */
 export const REFRESH_DAYS = 60;
+/** How long a refresh token still works after it has been swapped for a new one. */
+export const REFRESH_REUSE_SECONDS = 60;
 export const hashToken = (token: string) => createHash('sha256').update(token).digest('base64url');
 
 // Class codes avoid letters and digits that are easy to confuse (0/O, 1/I/L).
@@ -180,8 +182,46 @@ export class MemoryStore {
   /** Password reset codes, by the hash of the code. */
   resetCodes = new Map<string, { userId: string; expiresAt: number }>();
 
+  /**
+   * Lookups by person and by class, so a request touches only what it needs however
+   * many answers the store holds. Kept in step by the methods below; nothing outside
+   * the store changes these collections.
+   */
+  private byUser = {
+    memberships: new Map<string, Membership[]>(),
+    classes: new Map<string, Set<string>>(),
+    attempts: new Map<string, Attempt[]>(),
+    first: new Map<string, Map<string, Attempt>>(),
+  };
+  private byClass = new Map<string, Set<string>>();
+
   constructor(now: () => Date = () => new Date()) {
     this.now = now;
+  }
+
+  /** Rebuilds the lookups from the collections, after a restore. */
+  private reindex() {
+    this.byUser = { memberships: new Map(), classes: new Map(), attempts: new Map(), first: new Map() };
+    this.byClass = new Map();
+    for (const m of this.memberships) this.indexMembership(m);
+    for (const m of this.classMembers) this.indexClassMember(m.classId, m.userId);
+    for (const a of this.attempts.values()) this.indexAttempt(a);
+  }
+
+  private indexMembership(m: Membership) {
+    const list = this.byUser.memberships.get(m.userId);
+    if (list) list.push(m);
+    else this.byUser.memberships.set(m.userId, [m]);
+  }
+
+  private indexClassMember(classId: string, userId: string) {
+    (this.byClass.get(classId) ?? this.byClass.set(classId, new Set()).get(classId)!).add(userId);
+    (this.byUser.classes.get(userId) ?? this.byUser.classes.set(userId, new Set()).get(userId)!).add(classId);
+  }
+
+  private indexAttempt(a: Attempt) {
+    (this.byUser.attempts.get(a.userId) ?? this.byUser.attempts.set(a.userId, []).get(a.userId)!).push(a);
+    if (a.isFirst) (this.byUser.first.get(a.userId) ?? this.byUser.first.set(a.userId, new Map()).get(a.userId)!).set(a.scenarioId, a);
   }
 
   stamp = () => this.now().toISOString();
@@ -223,12 +263,18 @@ export class MemoryStore {
 
   addMember(userId: string, orgId: string, role: Role, isDsl = false) {
     if (isDsl && role === 'student') throw new Error('only staff can be the DSL');
-    this.memberships = this.memberships.filter((m) => !(m.userId === userId && m.orgId === orgId));
-    this.memberships.push({ userId, orgId, role, isDsl });
+    const membership = { userId, orgId, role, isDsl };
+    const mine = this.byUser.memberships.get(userId) ?? [];
+    if (mine.some((m) => m.orgId === orgId)) {
+      this.memberships = this.memberships.filter((m) => !(m.userId === userId && m.orgId === orgId));
+      this.byUser.memberships.set(userId, mine.filter((m) => m.orgId !== orgId));
+    }
+    this.memberships.push(membership);
+    this.indexMembership(membership);
   }
 
-  membershipsOf = (userId: string) => this.memberships.filter((m) => m.userId === userId);
-  membership = (userId: string, orgId: string) => this.memberships.find((m) => m.userId === userId && m.orgId === orgId);
+  membershipsOf = (userId: string): Membership[] => [...(this.byUser.memberships.get(userId) ?? [])];
+  membership = (userId: string, orgId: string) => this.byUser.memberships.get(userId)?.find((m) => m.orgId === orgId);
 
   // ------------------------------------------------------------ refresh tokens
 
@@ -239,12 +285,23 @@ export class MemoryStore {
     return token;
   }
 
-  /** Swaps a refresh token for a new one (each works once). Returns the user, or nothing if it is unknown, used or expired. */
+  /**
+   * Swaps a refresh token for a new one. Returns the user, or nothing if the token is
+   * unknown, expired or replaced more than REFRESH_REUSE_SECONDS ago.
+   *
+   * A replaced token keeps working for that short while, as most sign-in services
+   * allow, because a phone can lose the reply on a poor connection, or renew twice at
+   * once, and a pupil signed out has no password to sign back in with.
+   */
   rotateRefreshToken(token: string): { userId: string; token: string } | undefined {
     const key = hashToken(token);
     const found = this.refreshTokens.get(key);
-    this.refreshTokens.delete(key);
-    if (!found || found.expiresAt <= this.now().getTime() || !this.users.has(found.userId)) return undefined;
+    const now = this.now().getTime();
+    if (!found || found.expiresAt <= now || !this.users.has(found.userId)) {
+      this.refreshTokens.delete(key);
+      return undefined;
+    }
+    found.expiresAt = Math.min(found.expiresAt, now + REFRESH_REUSE_SECONDS * 1000);
     return { userId: found.userId, token: this.issueRefreshToken(found.userId) };
   }
 
@@ -312,9 +369,17 @@ export class MemoryStore {
     this.credentials.delete(userId);
     this.revokeAllRefreshTokens(userId);
     for (const [key, r] of this.resetCodes) if (r.userId === userId) this.resetCodes.delete(key);
-    this.memberships = this.memberships.filter((m) => m.userId !== userId);
-    this.classMembers = this.classMembers.filter((m) => m.userId !== userId);
-    for (const [id, attempt] of this.attempts) if (attempt.userId === userId) this.attempts.delete(id);
+    if (this.byUser.memberships.has(userId)) this.memberships = this.memberships.filter((m) => m.userId !== userId);
+    this.byUser.memberships.delete(userId);
+    const classIds = this.byUser.classes.get(userId);
+    if (classIds) {
+      this.classMembers = this.classMembers.filter((m) => m.userId !== userId);
+      for (const classId of classIds) this.byClass.get(classId)?.delete(userId);
+      this.byUser.classes.delete(userId);
+    }
+    for (const attempt of this.byUser.attempts.get(userId) ?? []) this.attempts.delete(attempt.id);
+    this.byUser.attempts.delete(userId);
+    this.byUser.first.delete(userId);
     for (const [token, session] of this.coachSessions) {
       if (session.userId !== userId) continue;
       this.coachSessions.delete(token);
@@ -333,11 +398,13 @@ export class MemoryStore {
   }
 
   classByCode = (code: string) => [...this.classes.values()].find((c) => c.code === code.trim().toUpperCase());
-  studentsOf = (classId: string) => this.classMembers.filter((m) => m.classId === classId).map((m) => m.userId);
-  classesOf = (userId: string) => this.classMembers.filter((m) => m.userId === userId).map((m) => this.classes.get(m.classId)!);
+  studentsOf = (classId: string): string[] => [...(this.byClass.get(classId) ?? [])];
+  classesOf = (userId: string): Class[] => [...(this.byUser.classes.get(userId) ?? [])].map((id) => this.classes.get(id)).filter((c): c is Class => Boolean(c));
 
   joinClass(classId: string, userId: string) {
-    if (!this.classMembers.some((m) => m.classId === classId && m.userId === userId)) this.classMembers.push({ classId, userId });
+    if (this.byClass.get(classId)?.has(userId)) return;
+    this.classMembers.push({ classId, userId });
+    this.indexClassMember(classId, userId);
   }
 
   /** Deletes a class and its pupils' accounts: a pupil's account exists only for the class they joined. */
@@ -347,6 +414,8 @@ export class MemoryStore {
       if (onlyHere) this.deleteUser(userId);
     }
     this.classMembers = this.classMembers.filter((m) => m.classId !== classId);
+    for (const userId of this.byClass.get(classId) ?? []) this.byUser.classes.get(userId)?.delete(classId);
+    this.byClass.delete(classId);
     this.releases = this.releases.filter((r) => r.classId !== classId);
     this.classes.delete(classId);
   }
@@ -381,17 +450,21 @@ export class MemoryStore {
       if (existing.userId !== fields.userId) throw new Error('attempt id belongs to someone else');
       return { attempt: existing, duplicate: true };
     }
-    const isFirst = ![...this.attempts.values()].some((a) => a.userId === fields.userId && a.scenarioId === fields.scenarioId && a.isFirst);
+    const isFirst = !this.byUser.first.get(fields.userId)?.has(fields.scenarioId);
     const attempt: Attempt = { ...fields, isFirst, createdAt: this.stamp() };
     this.attempts.set(attempt.id, attempt);
+    this.indexAttempt(attempt);
     return { attempt, duplicate: false };
   }
 
   /** Each person's first answer to each scenario: the one that counts. */
   firstAnswers(userId: string): Map<string, Attempt> {
-    const out = new Map<string, Attempt>();
-    for (const a of this.attempts.values()) if (a.userId === userId && a.isFirst) out.set(a.scenarioId, a);
-    return out;
+    return new Map(this.byUser.first.get(userId) ?? []);
+  }
+
+  /** Every answer a person has given, first or not. */
+  attemptsOf(userId: string): Attempt[] {
+    return [...(this.byUser.attempts.get(userId) ?? [])];
   }
 
   // ------------------------------------------------------------ keeping it on disk, and tidying up
@@ -443,6 +516,7 @@ export class MemoryStore {
     this.credentials = byKey(s.credentials, (c) => c.userId);
     this.invites = byKey(s.invites, (i) => i.id);
     this.resetCodes = new Map(s.resetCodes);
+    this.reindex();
   }
 
   /**
@@ -457,9 +531,9 @@ export class MemoryStore {
     for (const [id, i] of this.invites) if (i.usedBy || new Date(i.expiresAt).getTime() <= now) this.invites.delete(id);
     const oldest = now - COACH_MESSAGE_DAYS * DAY;
     for (const [id, m] of this.coachMessages) if (new Date(m.createdAt).getTime() <= oldest) this.coachMessages.delete(id);
+    const used = new Set([...this.coachMessages.values()].map((m) => m.sessionToken));
     for (const [token, session] of this.coachSessions) {
-      const used = [...this.coachMessages.values()].some((m) => m.sessionToken === token);
-      if (!used && new Date(session.createdAt).getTime() <= oldest) this.coachSessions.delete(token);
+      if (!used.has(token) && new Date(session.createdAt).getTime() <= oldest) this.coachSessions.delete(token);
     }
   }
 }

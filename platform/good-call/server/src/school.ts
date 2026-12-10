@@ -18,6 +18,8 @@ export interface SchoolContext {
   session(userId: string): { token: string; refreshToken: string };
   /** Counts a request against a limit; throws 429 once it is reached. */
   limit(req: Request, name: string, max: number, windowMinutes: number, key?: string): void;
+  /** Counts a try against a limit and returns a function that takes it back if the try works. */
+  tries(req: Request, name: string, max: number, windowMinutes: number, key?: string): () => void;
 }
 
 const ORG_TYPES = ['school', 'college', 'ngo'] as const;
@@ -49,7 +51,7 @@ const newPassword = (value: unknown): string => {
 };
 
 export function addSchoolRoutes(router: Router, ctx: SchoolContext) {
-  const { store, content, userOf, requireRole, classFor, session, limit } = ctx;
+  const { store, content, userOf, requireRole, classFor, session, limit, tries } = ctx;
 
   const admins = (orgId: string) => store.memberships.filter((m) => m.orgId === orgId && m.role === 'admin');
   const staffOf = (orgId: string) => store.memberships.filter((m) => m.orgId === orgId && m.role !== 'student');
@@ -104,16 +106,22 @@ export function addSchoolRoutes(router: Router, ctx: SchoolContext) {
     const body = req.body ?? {};
     const address = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
     const password = typeof body.password === 'string' ? body.password : '';
-    limit(req, 'login', 60, 10);
-    limit(req, 'login-email', 10, 15, address);
+    // A staffroom signs in from one address, many at the same moment, so the limit per
+    // address is loose. Guessing one person's password is held to 10 tries.
+    limit(req, 'login', 600, 10);
+    const fromHere = tries(req, 'login-wrong', 100, 10);
+    const forEmail = tries(req, 'login-email-wrong', 10, 15, address);
     const credential = address ? store.credentialByEmail(address) : undefined;
     const ok = credential ? await verifyPassword(password, credential.passwordHash) : await verifyNothing(password);
     if (!ok || !credential || !store.users.has(credential.userId)) throw new HttpError(401, 'invalid_credentials');
+    fromHere();
+    forEmail();
     return { body: { ...session(credential.userId), userId: credential.userId } };
   });
 
   router.add('POST', '/v1/auth/invite', async (req) => {
-    limit(req, 'invite', 30, 10);
+    limit(req, 'invite', 300, 10);
+    const worked = tries(req, 'invite-wrong', 30, 10);
     const body = req.body ?? {};
     const code = text(body.code, 'code', 20);
     const name = text(body.name, 'name', 60);
@@ -131,18 +139,21 @@ export function addSchoolRoutes(router: Router, ctx: SchoolContext) {
     store.setCredential(user.id, address, passwordHash);
     store.addMember(user.id, invite.orgId, invite.role);
     invite.usedBy = user.id;
+    worked();
     store.log(user.id, invite.orgId, 'staff-joined', `${user.id}:${invite.role}`);
     return { status: 201, body: { ...session(user.id), userId: user.id } };
   });
 
   router.add('POST', '/v1/auth/reset', async (req) => {
-    limit(req, 'reset', 30, 10);
+    limit(req, 'reset', 300, 10);
+    const worked = tries(req, 'reset-wrong', 30, 10);
     const code = text(req.body?.code, 'code', 20);
     const password = newPassword(req.body?.password);
     const passwordHash = await hashPassword(password);
     const userId = store.takeResetCode(code);
     const credential = userId ? store.credentials.get(userId) : undefined;
     if (!userId || !credential) throw new HttpError(404, 'unknown_reset_code');
+    worked();
     credential.passwordHash = passwordHash;
     // Every device signed in with the old password is signed out.
     store.revokeAllRefreshTokens(userId);
@@ -158,7 +169,10 @@ export function addSchoolRoutes(router: Router, ctx: SchoolContext) {
     const current = typeof req.body?.current === 'string' ? req.body.current : '';
     const password = newPassword(req.body?.password);
     if (!(await verifyPassword(current, credential.passwordHash))) throw new HttpError(401, 'invalid_credentials');
-    credential.passwordHash = await hashPassword(password);
+    const passwordHash = await hashPassword(password);
+    // The account may have been removed, or its password reset, while the hashing ran.
+    if (!store.users.has(user.id) || store.credentials.get(user.id) !== credential) throw new HttpError(401, 'invalid_credentials');
+    credential.passwordHash = passwordHash;
     store.revokeAllRefreshTokens(user.id);
     for (const m of store.membershipsOf(user.id)) store.log(user.id, m.orgId, 'password-changed', user.id);
     return { body: session(user.id) };
@@ -379,7 +393,7 @@ export function addSchoolRoutes(router: Router, ctx: SchoolContext) {
         staff: staffOf(orgId).map(staffView),
         classes: classes.map((c) => ({ ...c, students: store.studentsOf(c.id), releases: store.releases.filter((r) => r.classId === c.id) })),
         people: [...memberIds].map((id) => store.users.get(id)).filter(Boolean),
-        attempts: [...store.attempts.values()].filter((a) => memberIds.has(a.userId)),
+        attempts: [...memberIds].flatMap((id) => store.attemptsOf(id)),
         flags: [...store.flags.values()].filter((f) => f.orgId === orgId),
         audit: store.audit.filter((e) => e.orgId === orgId),
       },
