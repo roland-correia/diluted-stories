@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Android themed icon: one colour, with the tick cut out of the bubble. The second
+       subpath is the outline of the tick's 5-wide round-ended stroke, so even-odd
+       filling leaves it as a hole. -->
+  <g transform="translate(12.16 11.85) scale(0.62)">
+    <path fill="#fff" fill-rule="evenodd" d="M18 10 H46 A10 10 0 0 1 56 20 V36 A10 10 0 0 1 46 46 H28 L18 55 V46 A10 10 0 0 1 8 36 V20 A10 10 0 0 1 18 10 Z M22.7678 26.7322 L28.4699 32.4343 L41.2025 19.2625 A2.5 2.5 0 0 1 44.7975 22.7375 L30.2975 37.7375 A2.5 2.5 0 0 1 26.7322 37.7678 L19.2322 30.2678 A2.5 2.5 0 0 1 22.7678 26.7322 Z"/>
+  </g>
+</svg>
