@@ -251,11 +251,11 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
                 <Choice label="Role" options={[...roles]} value={s.role} onChange={(role) => role !== s.role && changeStaff(s.id, { role }, `${s.name} is now ${role === 'admin' ? 'an admin' : 'a teacher'}.`)} />
                 {s.isDsl ? null : (
                   <Button
-                    label="Make them the safeguarding lead"
+                    label={me ? 'Make me the safeguarding lead' : 'Make them the safeguarding lead'}
                     kind="secondary"
                     disabled={busy}
-                    hint="They confirm it themselves. The coach stays off until they do."
-                    onPress={() => changeStaff(s.id, { isDsl: true }, `${s.name} is the safeguarding lead. They need to confirm it in the app.`)}
+                    hint={me ? 'You confirm it under Safeguarding. The coach stays off until you do.' : 'They confirm it themselves. The coach stays off until they do.'}
+                    onPress={() => changeStaff(s.id, { isDsl: true }, me ? "You're the safeguarding lead. Confirm it under Safeguarding." : `${s.name} is the safeguarding lead. They need to confirm it in the app.`)}
                   />
                 )}
                 {s.email && !me ? <Button label="Make a password reset code" kind="secondary" disabled={busy} onPress={() => resetCode(s)} /> : null}
