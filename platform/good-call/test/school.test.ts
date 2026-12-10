@@ -225,6 +225,15 @@ test('sign-in routes are rate limited, by address and by email', async () => {
   // A whole class joining from one school address is fine.
   const join = (n: number) => ctx.router.handle({ method: 'POST', path: '/v1/auth/class-code', query: new URLSearchParams(), body: { code: ctx.cls.code, displayName: `Pupil ${n}`, ageBand: '13to15' }, token: undefined, ip: '192.0.2.7' });
   for (let i = 0; i < 35; i++) assert.equal((await join(i)).status, 201);
+  // Up to 300 joins to one class in ten minutes, however many addresses they come from.
+  const joinFrom = (n: number) => ctx.router.handle({ method: 'POST', path: '/v1/auth/class-code', query: new URLSearchParams(), body: { code: ctx.cls.code, displayName: `Pupil ${n}`, ageBand: '13to15' }, token: undefined, ip: `198.51.100.${n % 250}` });
+  for (let i = 35; i < 300; i++) assert.equal((await joinFrom(i)).status, 201);
+  assert.equal((await joinFrom(300)).status, 429, 'a class code that has got out can’t flood the class');
+  const other = ctx.store.createClass(ctx.org.id, ctx.teacher.id, 'Year 10');
+  const toOther = await ctx.router.handle({ method: 'POST', path: '/v1/auth/class-code', query: new URLSearchParams(), body: { code: other.code, displayName: 'New', ageBand: '13to15' }, token: undefined, ip: '192.0.2.7' });
+  assert.equal(toOther.status, 201, 'other classes are unaffected');
+  ctx.clock.advance(11);
+  assert.equal((await joinFrom(301)).status, 201, 'the window has passed');
 });
 
 test('data survives a restart, and expired things are tidied away', async () => {

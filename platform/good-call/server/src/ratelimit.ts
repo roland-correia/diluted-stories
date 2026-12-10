@@ -22,6 +22,12 @@ export class RateLimiter {
     return entry.count <= limit;
   }
 
+  /** Takes back one request counted against `key`, for a try that turned out fine. */
+  refund(key: string) {
+    const entry = this.hits.get(key);
+    if (entry && entry.resetAt > this.now() && entry.count > 0) entry.count -= 1;
+  }
+
   /** Forgets windows that have ended. */
   sweep() {
     const now = this.now();

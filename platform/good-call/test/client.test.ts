@@ -100,7 +100,10 @@ test('an expired access token is renewed once and the request retried', async ()
   assert.equal(store.firstAnswers(userId).size, 2);
   const secondRefresh = await storage.getItem('gc-refresh');
   assert.ok(secondRefresh && secondRefresh !== firstRefresh, 'the refresh token was replaced');
-  assert.equal(store.refreshTokens.size, 1, 'one renewal for both requests, and the old token is gone');
+  assert.equal(store.refreshTokens.size, 2, 'one renewal for both requests');
+  clock.advance(2);
+  store.purge();
+  assert.equal(store.refreshTokens.size, 1, 'the old token is gone a minute later');
 });
 
 test('a sign-in that cannot be renewed signs the device out; answers wait, then go on sign-out', async () => {
