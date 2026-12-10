@@ -118,7 +118,8 @@ export function Body({ children, muted }: { children: ReactNode; muted?: boolean
  * keyboard was reported hidden while it was up.
  */
 function afterKeyboard(run: () => void) {
-  if (!TextInput.State.currentlyFocusedInput()) return run();
+  // The web has no on-screen keyboard to wait for, and no TextInput.State to ask.
+  if (Platform.OS === 'web' || !TextInput.State?.currentlyFocusedInput?.()) return run();
   let done = false;
   const go = () => {
     if (done) return;
