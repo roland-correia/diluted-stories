@@ -8,6 +8,8 @@ import QuizCard from '../../../components/QuizCard.astro';
 import { getLiveSets, pathOf, slugOf, sectionsOf, type Scenario, type Section } from '../../../lib/scenarios';
 import { sets } from '../../../lib/site';
 import { href } from '../../../lib/paths';
+import AgeGate from '../../../components/AgeGate.astro';
+import { minAgeOf, moduleMinAge } from '../../../lib/ages';
 
 export async function getStaticPaths() {
   const liveSets = await getLiveSets();
@@ -33,6 +35,8 @@ const setPath = href(`/practice/${scenario.set}/`);
 // Back, and the button after answering, return to this question in its course's reader.
 const quizPath = `${setPath}#step=${slugOf(entry)}`;
 const label = chapter ? `${chapter.name}. ${scenario.topic}` : scenario.topic;
+// Who this question is written for: its module's age, or its course's (src/lib/ages.ts).
+const minAge = chapter ? moduleMinAge(scenario.set, chapter.id) : minAgeOf(scenario.set);
 ---
 
 <Base
@@ -41,7 +45,8 @@ const label = chapter ? `${chapter.name}. ${scenario.topic}` : scenario.topic;
   path={pathOf(entry)}
   chrome="bare"
 >
-  <div class="reader">
+  <AgeGate age={minAge} what="question" />
+  <div class="reader" data-min-age={minAge}>
   <header class="reader-top">
     <div class="reader-bar">
       <a class="iconbtn round" href={quizPath} aria-label={`Close, and go to this question in ${set.name}`}>

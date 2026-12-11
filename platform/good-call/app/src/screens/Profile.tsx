@@ -9,13 +9,13 @@ import { backgroundColour, Character, type CharacterHandle, type Move } from '..
 import { Icon } from '../components/art';
 import { Footer, Sheet, useOpenSettings } from '../components/shell';
 import { catalogue } from '../content';
-import { client, clearProfile } from '../api';
+import { client, clearProfile, saveProfile } from '../api';
 import { eraseRecord, unlockedAchievements, useRecord } from '../learner';
-import { useLibrary } from '../library';
+import { freeBands, useLibrary } from '../library';
 import { useNav } from '../nav';
 import { useSession } from '../session';
 import { mix, useTheme } from '../theme';
-import { Button, COLUMN, T } from '../ui';
+import { Button, Choice, COLUMN, T } from '../ui';
 import { achievements, formatDuration, POINTS } from '../website';
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
@@ -252,6 +252,24 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
         <T size="lg" w={700} lh={1.2} header>
           Settings
         </T>
+        {profile?.mode === 'trial' ? (
+          <View style={{ gap: 6 }}>
+            <Choice
+              label="Your age group"
+              options={freeBands}
+              value={profile.ageBand}
+              onChange={(ageBand) => {
+                if (ageBand === profile.ageBand) return;
+                const next = { ...profile, ageBand };
+                saveProfile(next).catch(() => undefined);
+                session.setProfile(next);
+              }}
+            />
+            <T size="sm" color={t.muted}>
+              {`Showing ${library.courses.length} ${library.courses.length === 1 ? 'course' : 'courses'} written for your age group.`}
+            </T>
+          </View>
+        ) : null}
         <Button kind="secondary" label="Reading settings" onPress={openSettings} />
         {profile?.mode === 'trial' ? (
           <>

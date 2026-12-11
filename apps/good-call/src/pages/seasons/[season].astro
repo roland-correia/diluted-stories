@@ -11,6 +11,8 @@ import { getLiveSets, sectionsOf } from '../../lib/scenarios';
 import { sets } from '../../lib/site';
 import { takeawaysFor } from '../../lib/takeaways';
 import { slugOf } from '../../lib/scenarios';
+import AgeGate from '../../components/AgeGate.astro';
+import { minAgeOf } from '../../lib/ages';
 
 export async function getStaticPaths() {
   const live = await getLiveSets();
@@ -52,7 +54,8 @@ const check = seededShuffle(episodes, `${season.id}:check`)
 ---
 
 <Base title={`${season.name}: a season`} description={season.blurb} path={`/seasons/${season.id}/`}>
-  <div class="season" data-season={season.id} data-days={DAYS_BETWEEN_EPISODES}>
+  <AgeGate age={minAgeOf(season.set)} what="season" />
+  <div class="season" data-season={season.id} data-days={DAYS_BETWEEN_EPISODES} data-min-age={minAgeOf(season.set)}>
     <a class="fine" href={href('/seasons/')}>All seasons</a>
     <div class="season-head">
       <BookCover id={season.set} decorative />

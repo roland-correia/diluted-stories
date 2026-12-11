@@ -7,6 +7,7 @@ import { pointsEarned, courseStates, facts, PROFILE_EVENT, readProfile, unlocked
 import { backgroundColour } from './avatar';
 import { mountStage, type Stage } from './stage';
 import { formatDuration, POINTS } from '../lib/game';
+import { isAgeBand } from '../lib/ages';
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -112,6 +113,33 @@ wipe?.addEventListener('close', () => {
   }
   location.reload();
 });
+
+// The age group, which decides which courses show (src/lib/ages.ts). Changing it applies
+// straight away: src/scripts/ages.ts hears the profile change.
+const ageSetting = document.querySelector<HTMLFieldSetElement>('[data-age-setting]');
+if (ageSetting) {
+  ageSetting.hidden = false;
+  const shows = ageSetting.querySelector<HTMLElement>('[data-age-shows]')!;
+  const showAge = () => {
+    const band = readProfile().age;
+    ageSetting.querySelectorAll<HTMLInputElement>('input[name="profile-age"]').forEach((input) => {
+      input.checked = input.value === band;
+    });
+    const count = courseStates().length;
+    shows.textContent = band
+      ? `Showing ${plural(count, 'course')} written for your age group.`
+      : 'Choose one to see only the courses written for your age.';
+  };
+  ageSetting.addEventListener('change', (event) => {
+    const value = (event.target as HTMLInputElement).value;
+    if (!isAgeBand(value)) return;
+    updateProfile((profile) => {
+      profile.age = value;
+    });
+  });
+  showAge();
+  document.addEventListener(PROFILE_EVENT, showAge);
+}
 
 render();
 document.addEventListener(PROGRESS_EVENT, render);

@@ -43,6 +43,7 @@ const { sceneFor, sceneForTopic } = await lib('scene-map.ts');
 const { sceneSvg } = await lib('scenes.ts');
 const { courseNarration, topicsOf, minutesFor } = await lib('course-narration.ts');
 const { questionNarration, SAMPLE } = await lib('narration.ts');
+const { minAgeOf, moduleMinAge } = await lib('ages.ts');
 const { say } = await lib('voice-clips.ts');
 const { sentences, speakable } = await lib('speech.ts');
 const { optionOrder } = await lib('option-order.ts');
@@ -170,7 +171,8 @@ for (const [id, set] of Object.entries<any>(site.sets)) {
   };
   const entries = set.live ? scenariosOf(id) : [];
   if (!set.live || entries.length === 0) {
-    catalogue.push({ ...base, live: false });
+    // Who it will be written for, so it is only announced to those ages (src/lib/ages.ts).
+    catalogue.push({ ...base, live: false, minAge: minAgeOf(id) });
     continue;
   }
 
@@ -200,7 +202,7 @@ for (const [id, set] of Object.entries<any>(site.sets)) {
       blurb: topic.blurb,
       strand: topic.strand ?? null,
       sexEducation: fromPlatform?.sexEducation ?? false,
-      minAge: fromPlatform?.minAge ?? platform?.minAge ?? 18,
+      minAge: moduleMinAge(id, topic.id),
       first: t === 0,
       minutes: minutesFor(topic.scenarios.length),
       ids: topic.scenarios.map((s: Entry) => s.id),
@@ -263,10 +265,10 @@ for (const [id, set] of Object.entries<any>(site.sets)) {
   catalogue.push({
     ...base,
     live: true,
+    minAge: minAgeOf(id),
     intro: set.intro,
     note: set.note,
     rules: set.rules,
-    minAge: platform?.minAge ?? 18,
     questions: entries.length,
     // The book page's estimate: a minute and a half a question, to the nearest five minutes.
     minutes: Math.max(5, Math.round((entries.length * 1.5) / 5) * 5),

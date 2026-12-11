@@ -34,11 +34,11 @@ export function Explore({ category: initial }: { category?: string }) {
   const [category, setCategory] = useState<string | null>(initial && catalogue.categories[initial] ? initial : null);
   const [savedOpen, setSavedOpen] = useState(false);
 
-  // Every course this learner can open, and those coming later.
+  // Every course this learner can open, and those coming later for their age.
   const index = useMemo(
     () =>
       catalogue.courses
-        .filter((c) => !c.live || library.byId(c.id))
+        .filter((c) => library.shows(c))
         .map((course) => {
           const words = normalise(course.keywords ?? [course.name, course.blurb, course.tagline, catalogue.categories[course.category]?.name ?? '', course.cover.sub ?? ''].join(' '));
           return { course, words, squashed: words.replace(/ /g, '') };
@@ -105,17 +105,20 @@ export function Explore({ category: initial }: { category?: string }) {
             Browse by topic
           </T>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.rem * 0.7 }}>
-            {Object.entries(catalogue.categories).map(([id, c]) => (
-              <TopicTile
-                key={id}
-                name={c.name}
-                blurb={c.blurb}
-                colour={c.colour}
-                pressed={category === id}
-                width={(inner - t.rem * 0.7) / 2}
-                onPress={() => setCategory(category === id ? null : id)}
-              />
-            ))}
+            {/* Only topics with a course for this learner, as the website does. */}
+            {Object.entries(catalogue.categories)
+              .filter(([id]) => index.some(({ course }) => course.category === id))
+              .map(([id, c]) => (
+                <TopicTile
+                  key={id}
+                  name={c.name}
+                  blurb={c.blurb}
+                  colour={c.colour}
+                  pressed={category === id}
+                  width={(inner - t.rem * 0.7) / 2}
+                  onPress={() => setCategory(category === id ? null : id)}
+                />
+              ))}
           </View>
         </View>
       ) : null}

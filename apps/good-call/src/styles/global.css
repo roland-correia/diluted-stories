@@ -1372,11 +1372,40 @@ html.splash-on .splash {
 .splash-form { display: flex; flex-direction: column; gap: 0.9rem; width: 100%; text-align: left; animation: splash-rise 0.5s var(--ease) both; }
 .splash-form h2 { text-align: center; }
 .splash-form .fine { text-align: center; }
-.splash-form input {
+.splash-form input[type='text'] {
   min-height: 3.3rem; padding: 0 1rem; border-radius: 14px; border: 1px solid var(--line); background: var(--surface);
   font-size: var(--t-base); text-align: center;
 }
-.splash-form input:focus { outline: 3px solid var(--accent); outline-offset: 2px; }
+.splash-form input[type='text']:focus { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* The age group: the same choices as the reading settings (.seg), centred. */
+.splash-age { display: flex; flex-direction: column; }
+.splash-age legend { width: 100%; text-align: center; font-size: var(--t-md); }
+/* One row of three that stays put when one is chosen and gains its tick. */
+.splash-age .seg, .age-setting .seg { flex-wrap: nowrap; }
+.splash-age .seg label, .age-setting .seg label { flex: 1 1 0; min-width: 0; }
+.splash-age .seg span, .age-setting .seg span { padding: 0.3rem 0.4rem; }
+.splash-error { color: var(--risky-ink); }
+
+/* ==========================================================================
+   AGES (src/lib/ages.ts)
+   html[data-age] is the visitor's age group (13, 16 or 18), set before the page paints.
+   Anything marked data-min-age above it is hidden: courses on shelves and in Explore,
+   and modules written for older ages. src/scripts/ages.ts also hides shelves and topics
+   left empty, and a course page shows its age note in place of the course.
+   ========================================================================== */
+html[data-age='13'] [data-min-age='16'], html[data-age='13'] [data-min-age='18'], html[data-age='16'] [data-min-age='18'],
+html[data-age='13'] li:has(> [data-min-age='16']), html[data-age='13'] li:has(> [data-min-age='18']), html[data-age='16'] li:has(> [data-min-age='18']) {
+  display: none !important;
+}
+.age-gate { display: none; }
+.age-gate {
+  flex-direction: column; align-items: center; gap: 0.9rem; width: min(30rem, calc(100% - 2.5rem)); margin: 3rem auto 0; padding: 1.6rem 1.25rem;
+  border-radius: 24px; border: 1px solid var(--line); background: var(--surface); text-align: center;
+}
+.age-gate h1 { font-size: var(--t-xl); }
+.age-gate p { color: var(--muted); }
+.age-gate .textbtn { align-self: center; }
+html[data-age='13'] .age-gate[data-gate-age='16'], html[data-age='13'] .age-gate[data-gate-age='18'], html[data-age='16'] .age-gate[data-gate-age='18'] { display: flex; }
 @keyframes splash-draw { to { stroke-dashoffset: 0; } }
 @keyframes splash-pop { 50% { transform: scale(1.18); } }
 @keyframes splash-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

@@ -2,7 +2,7 @@
 // Start/Continue button, the save bookmark and the unlockable item.
 
 import { PROGRESS_EVENT, readProgress } from './progress';
-import { courseStates, PROFILE_EVENT, readProfile, updateProfile } from './store';
+import { courseStates, PROFILE_EVENT, readProfile, updateProfile, visitorAge } from './store';
 import { avatarSvg } from './avatar';
 
 const page = document.querySelector<HTMLElement>('[data-book-page]');
@@ -42,8 +42,17 @@ if (page) {
       start.href = `${readerPath}#step=done`;
     }
 
+    // The modules written for this visitor's age, and how long they take: a minute and a
+    // half a question, to the nearest five minutes, as the page works it out.
+    const age = visitorAge();
+    const cards = Array.from(page!.querySelectorAll<HTMLElement>('[data-topic-card]')).filter(
+      (card) => age === null || Number(card.dataset.minAge ?? 0) <= age,
+    );
+    page!.querySelector<HTMLElement>('[data-book-modules]')!.textContent = plural(cards.length, 'module');
+    page!.querySelector<HTMLElement>('[data-book-minutes]')!.textContent = String(Math.max(5, Math.round((state.total * 1.5) / 5) * 5));
+
     // Each topic: how much of it is answered.
-    page!.querySelectorAll<HTMLElement>('[data-topic-card]').forEach((card) => {
+    cards.forEach((card) => {
       const ids = card.dataset.ids!.split(',');
       const done = ids.filter((qid) => progress[qid]).length;
       card.classList.toggle('done', done === ids.length);

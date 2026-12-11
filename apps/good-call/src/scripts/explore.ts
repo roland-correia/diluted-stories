@@ -4,6 +4,7 @@
 // and the browser's Back button. Nothing is sent anywhere.
 
 import { categories, type CategoryId } from '../lib/courses';
+import { AGE_EVENT, hiddenByAge } from './ages';
 
 const form = document.querySelector<HTMLFormElement>('[data-search-form]');
 const input = document.querySelector<HTMLInputElement>('[data-search]');
@@ -34,17 +35,18 @@ if (form && input && title && count && empty) {
   const index = results.map((result) => {
     const book = result.querySelector<HTMLElement>('[data-book]')!;
     const words = normalise(book.dataset.keywords ?? '');
-    return { result, words, squashed: words.replace(/ /g, ''), category: book.dataset.category };
+    return { result, book, words, squashed: words.replace(/ /g, ''), category: book.dataset.category };
   });
 
   function apply() {
     const query = input!.value.trim();
     const terms = normalise(query).split(' ').filter(Boolean);
     let shown = 0;
-    for (const { result, words, squashed, category: bookCategory } of index) {
+    for (const { result, book, words, squashed, category: bookCategory } of index) {
       const matchesTerms = terms.every((term) => words.includes(term) || squashed.includes(term));
       const matchesCategory = !category || bookCategory === category;
-      result.hidden = !(matchesTerms && matchesCategory);
+      // Courses written for older ages are never results (src/scripts/ages.ts).
+      result.hidden = hiddenByAge(book) || !(matchesTerms && matchesCategory);
       if (!result.hidden) shown += 1;
     }
 
@@ -66,6 +68,7 @@ if (form && input && title && count && empty) {
   }
 
   input.addEventListener('input', apply);
+  document.addEventListener(AGE_EVENT, apply);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     apply();

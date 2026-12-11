@@ -26,7 +26,7 @@
 // Without JavaScript every step is shown in order and this file does nothing.
 
 import { readProgress, clearSet, callLabels, PROGRESS_EVENT, CALL_EVENT, THINK_EVENT, type Call } from './progress';
-import { readStats, updateProfile } from './store';
+import { readStats, updateProfile, visitorAge } from './store';
 import { POINTS, DAILY_GOAL, dayKey } from '../lib/game';
 import { drawScenes } from './scene';
 import { addToCalendar, nextMoments } from './ics';
@@ -61,6 +61,14 @@ const deck = document.querySelector<HTMLElement>('[data-deck]');
 if (deck) setUpDeck(deck);
 
 function setUpDeck(deck: HTMLElement) {
+  // Modules written for an older age than the visitor are left out altogether: their
+  // steps, their part of the progress bar and their answers in the summary (src/lib/ages.ts).
+  const age = visitorAge();
+  if (age !== null) {
+    deck.querySelectorAll<HTMLElement>('[data-slide][data-min-age], [data-seg][data-min-age], .done-group[data-min-age]').forEach((el) => {
+      if (Number(el.dataset.minAge) > age) el.remove();
+    });
+  }
   const stage = deck.querySelector<HTMLElement>('[data-deck-stage]')!;
   const slides = Array.from(stage.querySelectorAll<HTMLElement>('[data-slide]'));
   const summary = slides[slides.length - 1];

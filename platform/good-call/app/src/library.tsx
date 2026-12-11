@@ -16,6 +16,7 @@ import { catalogue, courseFiles } from './content';
 import type { CourseFile, CourseSummary, LiveCourse, ModuleSummary } from './content-types';
 import { ApiError, get, type AgeBand, type Profile } from './api';
 import type { CourseIds } from './learner';
+import { AGE_BANDS, ageOf } from './website';
 
 export interface LibraryModule extends ModuleSummary {
   open: boolean;
@@ -35,12 +36,19 @@ export interface Library {
   /** Courses a pupil's school shows that this copy of the app doesn't have yet. */
   missing: number;
   byId: (id: string) => LibraryCourse | undefined;
+  /** Whether a course goes on this person's shelves: one they can open, or one coming later for their age. */
+  shows: (course: CourseSummary) => boolean;
   /** For the learner's facts: every visible course's question ids. */
   courseIds: CourseIds;
   reload: () => void;
 }
 
-const ages: Record<AgeBand, number> = { under13: 0, '13to15': 13, '16to17': 16, adult: 18 };
+// The youngest age in each group, as the website counts it (src/lib/ages.ts). Under 13
+// is only for pupils, whose school decides what they see.
+const ages: Record<AgeBand, number> = { under13: 0, '13to15': ageOf('13to15'), '16to17': ageOf('16to17'), adult: ageOf('adult') };
+
+/** The age groups someone learning for free chooses from: the website's three. */
+export const freeBands: { value: AgeBand; label: string }[] = AGE_BANDS.map((band) => ({ value: band.id, label: band.label }));
 
 const live = (c: CourseSummary): c is LiveCourse => c.live && Boolean(c.modules);
 
@@ -134,13 +142,15 @@ export function LibraryProvider({ profile, children }: { profile: Profile | null
 
   const value = useMemo<Library>(() => {
     const byId = new Map(state.courses.map((c) => [c.course.id, c]));
+    const age = band ? ages[band] : 0;
     return {
       ...state,
       byId: (id) => byId.get(id),
+      shows: (course) => (course.live ? byId.has(course.id) : (course.minAge ?? ageOf('adult')) <= age),
       courseIds: state.courses.map((c) => ({ id: c.course.id, ids: c.ids })),
       reload,
     };
-  }, [state, reload]);
+  }, [state, reload, band]);
 
   return <LibraryContext.Provider value={value}>{children}</LibraryContext.Provider>;
 }

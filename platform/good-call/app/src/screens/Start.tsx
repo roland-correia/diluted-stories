@@ -12,12 +12,7 @@ import { useNav } from '../nav';
 import { useSession } from '../session';
 import { useTheme } from '../theme';
 import { Button, Choice, Field, Notice, Screen, T, TextButton } from '../ui';
-
-const bands: { value: AgeBand; label: string }[] = [
-  { value: '13to15', label: '13 to 15' },
-  { value: '16to17', label: '16 or 17' },
-  { value: 'adult', label: '18 or over' },
-];
+import { freeBands } from '../library';
 
 export function Start() {
   const t = useTheme();
@@ -64,7 +59,7 @@ export function Start() {
             textContentType="givenName"
             autoCorrect={false}
           />
-          <Choice label="How old are you?" options={bands} value={band} onChange={setBand} />
+          <Choice label="How old are you?" options={freeBands} value={band} onChange={setBand} />
           <T size="sm" color={t.muted}>
             Under 13? Join with the class code from your teacher.
           </T>

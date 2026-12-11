@@ -1,9 +1,10 @@
 ---
 // The opening screen: the Good Call mark draws itself (the speech bubble, then the
 // tick), and on a first visit it asks the visitor's name, so the app knows how to
-// address them. It shows when someone arrives from outside Good Call, and whenever
-// no name has been given yet (the inline script in Base.astro decides, before the
+// address them, and their age group, so it only shows courses written for their age. It shows when someone arrives from outside Good Call, and whenever
+// name or age has been given yet (the inline script in Base.astro decides, before the
 // page paints). src/scripts/splash.ts runs it. Without JavaScript it never shows.
+import { AGE_BANDS } from '../lib/ages';
 ---
 
 <div class="splash" data-splash role="dialog" aria-modal="true" aria-labelledby="splash-label">
@@ -33,6 +34,21 @@
         required
         aria-describedby="splash-hint"
       />
+      <fieldset class="splash-age">
+        <legend>How old are you?</legend>
+        <div class="seg">
+          {
+            AGE_BANDS.map((band) => (
+              <label>
+                <input type="radio" name="age" value={band.id} required />
+                <span>{band.label}</span>
+              </label>
+            ))
+          }
+        </div>
+        <p class="fine">Under 13? Good Call is for ages 13 and over. Ask your teacher about using it with your class.</p>
+      </fieldset>
+      <p class="fine splash-error" data-splash-error role="alert" hidden></p>
       <button class="btn block" type="submit">Let's begin</button>
     </form>
   </div>

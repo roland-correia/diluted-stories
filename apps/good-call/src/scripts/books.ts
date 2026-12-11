@@ -7,7 +7,7 @@
 // Used on Home, Explore and Profile. Redraws when an answer or the profile changes.
 
 import { PROGRESS_EVENT, readProgress } from './progress';
-import { courseStates, PROFILE_EVENT, readProfile, readStats, type CourseState } from './store';
+import { courseStates, PROFILE_EVENT, readProfile, readStats, visitorAge, type CourseState } from './store';
 import { DAILY_GOAL, dayKey } from '../lib/game';
 import { avatarSvg } from './avatar';
 
@@ -76,7 +76,10 @@ function render() {
       // One segment per module, and the first module not yet finished named as next.
       const progress = readProgress();
       let nextName = '';
+      const age = visitorAge();
       card.querySelectorAll<HTMLElement>('[data-mod-ids]').forEach((mod) => {
+        // Modules written for older ages are hidden, and never named as next.
+        if (age !== null && Number(mod.dataset.minAge ?? 0) > age) return;
         const ids = mod.dataset.modIds!.split(',');
         const done = ids.filter((qid) => progress[qid]).length;
         mod.querySelector('i')!.style.width = `${(done / ids.length) * 100}%`;

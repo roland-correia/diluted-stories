@@ -64,7 +64,7 @@ export function Home() {
   const shelves = catalogue.shelves
     .map((shelf) => ({
       ...shelf,
-      books: catalogue.courses.filter((c) => c.group === shelf.id && (!c.live || library.byId(c.id))),
+      books: catalogue.courses.filter((c) => c.group === shelf.id && library.shows(c)),
     }))
     // A shelf with nothing this learner can open (only books coming later) isn't shown.
     .filter((shelf) => shelf.books.some((c) => c.live));
