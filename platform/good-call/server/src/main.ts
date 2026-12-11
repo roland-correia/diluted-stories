@@ -38,7 +38,9 @@ const saver = dataFile ? new Saver(store, dataFile) : null;
 
 const provider = process.env.COACH_PROVIDER === 'anthropic' ? new AnthropicProvider() : new StubProvider();
 const devLogin = !production && process.env.DEV_LOGIN === 'true';
-const app = createApp({ store, content: loadContent(contentFile), tokens: new Tokens(process.env.TOKEN_SECRET), provider, devLogin });
+// The coach is off for now: no school can switch it on until COACH=on.
+const coachAvailable = process.env.COACH === 'on';
+const app = createApp({ store, content: loadContent(contentFile), tokens: new Tokens(process.env.TOKEN_SECRET), provider, devLogin, coachAvailable });
 
 // Expired sign-ins, old trials and coach messages past their time go every hour.
 const tidy = () => {
@@ -76,7 +78,7 @@ server.headersTimeout = 66_000;
 server.keepAliveTimeout = 65_000;
 
 server.listen(port, host, async () => {
-  console.log(`Good Call API on http://${host}:${port} (coach: ${provider.name}, data: ${dataFile ?? 'memory only'})`);
+  console.log(`Good Call API on http://${host}:${port} (coach: ${coachAvailable ? provider.name : 'off'}, data: ${dataFile ?? 'memory only'})`);
   if (devLogin && store.orgs.size === 0) {
     const s = await seed(store, { passwords: true });
     if (dataFile) saveStore(store, dataFile);

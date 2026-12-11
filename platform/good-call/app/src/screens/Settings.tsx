@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Share } from 'react-native';
 import { Body, Button, Field, Heading, Notice, Reveal, Screen, Small, Status, Title } from '../ui';
 import { client, clearProfile, messageFor, type Profile } from '../api';
+import { saveText, today } from '../files';
 
 export function Settings({ profile, onBack, onSignedOut }: { profile: Profile; onBack: () => void; onSignedOut: () => void }) {
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -23,7 +23,7 @@ export function Settings({ profile, onBack, onSignedOut }: { profile: Profile; o
     try {
       const res = await client.request('GET', '/v1/me/export');
       if (res.status !== 200) throw new Error();
-      await Share.share({ title: 'My Good Call data', message: JSON.stringify(res.data, null, 2) });
+      await saveText(`good-call-my-data-${today()}.json`, JSON.stringify(res.data, null, 2), 'application/json');
     } catch {
       setMessage("Couldn't get your data. Check your connection and try again.");
     }
@@ -35,7 +35,7 @@ export function Settings({ profile, onBack, onSignedOut }: { profile: Profile; o
     try {
       const res = await client.request('DELETE', '/v1/me');
       if (res.status !== 204) throw new Error(res.data?.error ?? 'failed');
-      await client.signOut();
+      await client.forget();
       await clearProfile();
       onSignedOut();
     } catch (e) {

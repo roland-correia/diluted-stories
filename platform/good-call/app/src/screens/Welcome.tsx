@@ -18,12 +18,15 @@ export function Welcome({ onJoin, onStaff, onReady }: { onJoin: () => void; onSt
     setBusy(true);
     setError('');
     try {
-      await client.startTrial();
+      // No account and no sign-in: the trial reads the same public content as everyone
+      // its age, and its answers stay on this device. Anything left from an earlier
+      // sign-in on this device goes first.
+      await client.signOut();
       const profile: Profile = { mode: 'trial', ageBand: band };
       await saveProfile(profile);
       onReady(profile);
     } catch (e) {
-      setError(messageFor(e, "Couldn't connect. Check your connection and try again."));
+      setError(messageFor(e, "Couldn't start. Try again."));
     } finally {
       setBusy(false);
     }

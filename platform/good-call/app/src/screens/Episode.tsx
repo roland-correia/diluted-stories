@@ -39,8 +39,11 @@ export function Episode({
   const revealedAt = useRef(0);
 
   useEffect(() => {
-    const query = profile.mode === 'trial' ? `?ageBand=${profile.ageBand}` : '';
-    get<EpisodeData>(`/v1/episodes/${course.id}/${module.id}${query}`)
+    const path =
+      profile.mode === 'trial'
+        ? `/v1/public/episodes/${encodeURIComponent(course.id)}/${encodeURIComponent(module.id)}?ageBand=${profile.ageBand}`
+        : `/v1/episodes/${encodeURIComponent(course.id)}/${encodeURIComponent(module.id)}`;
+    get<EpisodeData>(path)
       .then(setEpisode)
       .catch((e) => setError(e instanceof ApiError && e.code === 'offline' ? "You're offline. Connect to open this episode." : "Couldn't open this episode."));
   }, [course.id, module.id, profile]);
@@ -145,6 +148,9 @@ export function Episode({
               accessibilityRole="radio"
               accessibilityLabel={revealed ? `${o.text} ${calls[o.call].label}${mine ? ', your answer' : ''}. ${o.why}` : o.text}
               accessibilityState={{ checked: mine, disabled: revealed }}
+              aria-checked={mine}
+              aria-disabled={revealed}
+              disabled={revealed}
               onPress={revealed ? undefined : () => setChosen(o.index)}
               style={{
                 borderRadius: 14,

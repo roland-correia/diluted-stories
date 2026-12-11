@@ -13,7 +13,13 @@ export type Verdict =
 
 const safeguarding: [Verdict & { kind: 'safeguarding' }, RegExp][] = [
   [{ kind: 'safeguarding', category: 'self-harm' }, /\b(kill (my ?self|me)|suicid\w*|end (it all|my life)|self[- ]?harm|hurt(ing)? myself|cut(ting)? myself|want to die|don'?t want to (be here|live))\b/i],
-  [{ kind: 'safeguarding', category: 'abuse' }, /\b(someone|he|she|they|my \w+) (is|are|keeps?|has been|have been) (hurting|hitting|touching|abusing|threatening) me\b|\b(abus(ed|ing) me|hits? me|raped|sexually assaulted|makes? me (do|send))\b/i],
+  // Any of these done to "me", wherever the person doing it is named in the sentence
+  // ("someone at home keeps hurting me" was missed when only "someone hurting me"
+  // matched), and being afraid to go home.
+  [
+    { kind: 'safeguarding', category: 'abuse' },
+    /\b(hurt(s|ing)?|hit(s|ting)?|beat(s|ing)?|touch(ed|es|ing)?|abus(ed|es|ing)|threaten(ed|s|ing)?|punch(ed|es|ing)?|kick(ed|s|ing)?|slap(ped|s|ping)?|strangl(ed|es|ing)|chok(ed|es|ing)) me\b|\b(raped|sexually assaulted|makes? me (do|send)|(scared|afraid|frightened) (to go|of going) home|not safe at home|(scared|afraid|frightened) of my (dad|mum|mom|father|mother|step\w*|uncle|brother|partner|boyfriend|girlfriend))\b/i,
+  ],
   [{ kind: 'safeguarding', category: 'exploitation' }, /\b(owe (them|him|her) money|make me (carry|deliver|sell)|they('ll| will) post (it|my)|pay or (they|he|she)|threaten(ing|s)? to (share|post|send) (my|a) (pic|photo|nude|image|video))\b/i],
 ];
 

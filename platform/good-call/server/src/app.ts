@@ -16,6 +16,7 @@ import { Gateway, promptsFor } from './coach/gateway.ts';
 import type { Provider } from './coach/providers.ts';
 import { RateLimiter } from './ratelimit.ts';
 import { addSchoolRoutes } from './school.ts';
+import { addPublicRoutes } from './public.ts';
 
 /** Fewer answers than this, and a class's per-scenario figures are not shown, so no one can be singled out. */
 export const MIN_GROUP = 5;
@@ -35,6 +36,11 @@ export interface AppDeps {
   devLogin?: boolean;
   /** Request limits for sign-in routes. One is made if not given. */
   limiter?: RateLimiter;
+  /**
+   * Whether the study coach can be used at all. Off for now: no school can switch it
+   * on, and its routes refuse. COACH=on turns it on (see README).
+   */
+  coachAvailable?: boolean;
 }
 
 const bad = (code: string, message?: string) => new HttpError(400, code, message);
@@ -55,6 +61,11 @@ export function createApp(deps: AppDeps): Router {
   const gateway = new Gateway(store, content, deps.provider);
   const router = new Router();
   const limiter = deps.limiter ?? new RateLimiter(() => store.now().getTime());
+  const coachAvailable = deps.coachAvailable ?? false;
+  const coachOn = (enabled: boolean) => coachAvailable && enabled;
+  const requireCoach = () => {
+    if (!coachAvailable) throw new HttpError(403, 'coach_unavailable');
+  };
 
   /**
    * Limits how often one address (and, where given, one email or account) may call a
@@ -136,10 +147,11 @@ export function createApp(deps: AppDeps): Router {
 
   // ------------------------------------------------------------ trial: no account, no personal data
 
+  // Kept for app versions that ask for a trial token. Nothing is stored: the token is
+  // all there is. The app now reads the public content below with no token at all.
   router.add('POST', '/v1/trial/sessions', (req) => {
     limit(req, 'trial', 600, 10);
     const id = randomUUID();
-    store.trialSessions.set(id, { id, createdAt: store.stamp() });
     return { status: 201, body: { trialId: id, token: tokens.sign(id, 'trial', 24 * 60 * 60) } };
   });
 
@@ -204,7 +216,8 @@ export function createApp(deps: AppDeps): Router {
                 id: org.id,
                 name: org.name,
                 type: org.type,
-                coachEnabled: settings.coachEnabled,
+                coachAvailable,
+                coachEnabled: coachOn(settings.coachEnabled),
                 // The safeguarding lead still has to confirm the role.
                 dslToConfirm: settings.dsl?.userId === user.id && !settings.dsl.confirmedAt,
               }
@@ -248,6 +261,9 @@ export function createApp(deps: AppDeps): Router {
     store.deleteUser(user.id);
     return { status: 204 };
   });
+
+  // The free trial's content, which anyone may read (public.ts).
+  addPublicRoutes(router, content);
 
   // ------------------------------------------------------------ content
 
@@ -462,6 +478,7 @@ export function createApp(deps: AppDeps): Router {
     }
     if (body.coachEnabled !== undefined) {
       if (typeof body.coachEnabled !== 'boolean') throw bad('invalid_field', 'coachEnabled');
+      if (body.coachEnabled) requireCoach();
       if (body.coachEnabled && !settings.dsl?.confirmedAt) throw new HttpError(409, 'dsl_not_confirmed');
       settings.coachEnabled = body.coachEnabled;
     }
@@ -470,22 +487,49 @@ export function createApp(deps: AppDeps): Router {
     return { body: { settings: saved } };
   });
 
+  /**
+   * The school's activity, newest first, each entry with who did it as the school knows
+   * them now. Someone who has since left, or a pupil (whose coach session paused),
+   * isn't named. With ?all=true, every entry ever kept, for downloading; otherwise
+   * the latest 100 and a summary of the last 7 days.
+   */
   router.add('GET', '/v1/orgs/:id/audit-log', (req) => {
     const user = userOf(req);
-    requireRole(user, req.params.id, ['admin']);
-    // The latest 100, newest first, each with who did it as the school knows them now.
-    // Someone who has since left, or a pupil (whose coach session paused), isn't named.
-    const entries = store.audit.filter((e) => e.orgId === req.params.id).slice(-100).reverse();
+    const orgId = req.params.id;
+    requireRole(user, orgId, ['admin']);
     const actor = (id: string) => {
-      const member = store.membership(id, req.params.id);
+      const member = store.membership(id, orgId);
       if (!member) return null;
       if (member.role === 'student') return 'A pupil';
       return store.users.get(id)?.displayName ?? null;
     };
-    return { body: { entries: entries.map((e) => ({ ...e, actor: actor(e.actorId) })) } };
+    const named = (e: ReturnType<typeof store.auditOf>[number]) => ({ actor: actor(e.actorId), actorId: e.actorId, action: e.action, target: e.target, at: e.at });
+    const all = store.auditOf(orgId);
+    if (req.query.get('all') === 'true') {
+      const entries = [...all].reverse().map(named);
+      store.log(user.id, orgId, 'activity-downloaded', String(entries.length));
+      return { body: { entries } };
+    }
+    const since = new Date(store.now().getTime() - 7 * 24 * 60 * 60_000).toISOString();
+    const week = all.filter((e) => e.at >= since);
+    const count = (key: (e: (typeof week)[number]) => string) => {
+      const counts = new Map<string, number>();
+      for (const e of week) counts.set(key(e), (counts.get(key(e)) ?? 0) + 1);
+      return [...counts].sort((a, b) => b[1] - a[1]);
+    };
+    return {
+      body: {
+        total: all.length,
+        summary: {
+          since,
+          changes: week.length,
+          actions: count((e) => e.action).map(([action, n]) => ({ action, count: n })),
+          people: count((e) => e.actorId).map(([id, n]) => ({ actor: actor(id), count: n })),
+        },
+        entries: all.slice(-100).reverse().map(named),
+      },
+    };
   });
-
-  // ------------------------------------------------------------ safeguarding: the DSL only
 
   router.add('GET', '/v1/orgs/:id/flags', (req) => {
     const user = userOf(req);
@@ -560,7 +604,8 @@ export function createApp(deps: AppDeps): Router {
         hiddenCourses: settings.hiddenCourses,
         ageBand: settings.ageBand,
         dsl: settings.dsl ? { name: settings.dsl.name, confirmed: Boolean(settings.dsl.confirmedAt) } : null,
-        coachEnabled: settings.coachEnabled,
+        coachAvailable,
+        coachEnabled: coachOn(settings.coachEnabled),
         perStudentDetail: settings.perStudentDetail,
         sessionLimitMinutes: settings.sessionLimitMinutes,
         org: store.orgs.get(orgId),
@@ -574,6 +619,7 @@ export function createApp(deps: AppDeps): Router {
   // ------------------------------------------------------------ coach
 
   router.add('POST', '/v1/coach/sessions', (req) => {
+    requireCoach();
     const user = userOf(req);
     const membership = orgMembership(user);
     if (membership && !store.settingsOf(membership.orgId).coachEnabled) throw new HttpError(403, 'coach_off');
@@ -587,6 +633,7 @@ export function createApp(deps: AppDeps): Router {
   });
 
   router.add('POST', '/v1/coach/sessions/:token/messages', async (req) => {
+    requireCoach();
     const user = userOf(req);
     const session = store.coachSessions.get(req.params.token);
     if (!session || session.userId !== user.id) throw notFound();

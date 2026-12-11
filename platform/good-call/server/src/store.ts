@@ -194,6 +194,8 @@ export class MemoryStore {
     first: new Map<string, Map<string, Attempt>>(),
   };
   private byClass = new Map<string, Set<string>>();
+  /** Each school's activity, oldest first. */
+  private auditByOrg = new Map<string, AuditEntry[]>();
 
   constructor(now: () => Date = () => new Date()) {
     this.now = now;
@@ -203,9 +205,20 @@ export class MemoryStore {
   private reindex() {
     this.byUser = { memberships: new Map(), classes: new Map(), attempts: new Map(), first: new Map() };
     this.byClass = new Map();
+    this.auditByOrg = new Map();
+    for (const e of this.audit) this.indexAudit(e);
     for (const m of this.memberships) this.indexMembership(m);
     for (const m of this.classMembers) this.indexClassMember(m.classId, m.userId);
     for (const a of this.attempts.values()) this.indexAttempt(a);
+  }
+
+  private indexAudit(e: AuditEntry) {
+    (this.auditByOrg.get(e.orgId) ?? this.auditByOrg.set(e.orgId, []).get(e.orgId)!).push(e);
+  }
+
+  /** A school's activity, oldest first. Don't change the list it returns. */
+  auditOf(orgId: string): readonly AuditEntry[] {
+    return this.auditByOrg.get(orgId) ?? [];
   }
 
   private indexMembership(m: Membership) {
@@ -242,7 +255,9 @@ export class MemoryStore {
   }
 
   log(actorId: string, orgId: string, action: string, target: string) {
-    this.audit.push({ actorId, orgId, action, target, at: this.stamp() });
+    const entry = { actorId, orgId, action, target, at: this.stamp() };
+    this.audit.push(entry);
+    this.indexAudit(entry);
   }
 
   // ------------------------------------------------------------ people
@@ -427,6 +442,7 @@ export class MemoryStore {
     for (const [id, invite] of this.invites) if (invite.orgId === orgId) this.invites.delete(id);
     for (const [id, flag] of this.flags) if (flag.orgId === orgId) this.flags.delete(id);
     this.audit = this.audit.filter((e) => e.orgId !== orgId);
+    this.auditByOrg.delete(orgId);
     this.settings.delete(orgId);
     this.orgs.delete(orgId);
   }

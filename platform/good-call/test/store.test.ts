@@ -36,6 +36,10 @@ function checkAgainstScans(store: MemoryStore) {
   for (const a of store.attempts.values()) assert.ok(store.users.has(a.userId), 'no answers from deleted people');
   for (const m of store.classMembers) assert.ok(store.users.has(m.userId) && store.classes.has(m.classId), 'no members of deleted classes');
   for (const m of store.memberships) assert.ok(store.users.has(m.userId), 'no memberships of deleted people');
+  // Each school's activity, in order.
+  for (const org of [...store.orgs.keys(), 'no-such-school']) {
+    assert.deepEqual(store.auditOf(org), store.audit.filter((e) => e.orgId === org));
+  }
 }
 
 test('lookups by person and class always match a full scan', () => {
@@ -52,6 +56,7 @@ test('lookups by person and class always match a full scan', () => {
     const roll = next();
     const classes = [...store.classes.values()];
     const pupils = [...store.users.values()].filter((u) => u.id !== teacher.id);
+    if (next() < 0.2) store.log(teacher.id, pick(orgs).id, 'something', `step ${step}`);
     if (roll < 0.05 || !classes.length) {
       store.createClass(pick(orgs).id, teacher.id, `Class ${step}`);
     } else if (roll < 0.3) {

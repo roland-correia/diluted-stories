@@ -1,8 +1,8 @@
 # Good Call platform
 
 The school version of Good Call: accounts, classes, episode releases, progress
-that follows a pupil between devices, dashboards for teachers and schools, and an
-optional study coach behind a safety gateway.
+that follows a pupil between devices, dashboards for teachers and schools, and a
+study coach behind a safety gateway, which is switched off for now.
 
 This is a **local scaffold**. Nothing here is deployed, and no account with any
 service has been made. The server runs on Node alone, with no packages to run it,
@@ -36,6 +36,26 @@ of a burst of answers, as in a deploy, loses none the server had confirmed. It
 prints timings and exits with an error on anything unexpected. `PUPILS`, `CLASSES`,
 `STAFF` and `HISTORY` (earlier answers already in the store) change its size; it has
 passed with 2,000 pupils on top of 200,000 earlier answers.
+
+`npm run load:public` tests the free version: people with no account and no school,
+trying it. They read only the public catalogue and open episodes, which are the same
+for everyone of an age band, so the server works them out once, and nothing is stored
+for them. It starts `npm run start:public` (one worker per CPU core, restarting any
+that crash) and sends it requests from several processes at once, a third of them
+asking whether what they already have is still current, as a phone does. On an
+8-core Mac, with the senders on the same machine, 4 workers answered between 89,831
+and 115,879 requests a second in different runs (p99 3.7 to 5.3 ms) with no errors:
+at one request a minute each, about 5 to 7 million people at once. In production these replies carry
+`Cache-Control: public, max-age=300, stale-while-revalidate=86400` and an `ETag`, so
+a CDN in front answers almost all of them and the server sees few.
+
+`npm run buttons` presses every button in the app that calls the API, 100 times
+each (`RUNS` changes that), against a real server, as different people from
+different addresses. It writes every press to `reports/buttons.csv` and a summary,
+with anything to improve, to `reports/buttons.md`. The coach's buttons run against
+a second server with the coach on. `test/screens/press.js` does the same for the
+app's own screens in its web version, pressing each button and checking what it
+shows; its results are in `reports/screens.md`.
 
 To run the API on your machine with made-up people:
 
@@ -100,7 +120,8 @@ privacy answers and the steps to publish are in [`store/`](store/README.md).
 
 What the app does:
 - **Starting:** try it with no account (pick an age band; the first episode of each
-  course opens), or join a class with its code, a first name and initial, and an
+  course opens, read from the public catalogue, and nothing about the person is
+  sent or stored), or join a class with its code, a first name and initial, and an
   age band.
 - **Courses:** only what the pupil's age, school and class allow. Episodes not yet
   released say so.
@@ -109,8 +130,9 @@ What the app does:
   answer's call and reason, the takeaway, and at the end the key words and lessons.
 - **Answers:** saved on the device first and sent when there's a connection. A
   trial's answers are never sent.
-- **The coach,** once the school has switched it on: questions about the current
-  episode. Under-13s pick from a fixed list instead of typing.
+- **The coach** is switched off for now, and nothing in the app mentions it. With
+  `COACH=on` on the server, a school can switch it on: questions about the current
+  episode, and under-13s pick from a fixed list instead of typing.
 - **Settings:** download my data, sign out (a pupil is asked first, because a
   pupil has no password to sign back in with), and delete my account (asked
   twice). Leaving a trial forgets it.
@@ -125,9 +147,12 @@ For staff, under **Teachers and school staff**:
   pupil; release a course one episode at a time; see how the class is doing.
 - **Run the school** (admins): staff roles, the safeguarding lead, password reset
   codes, removing staff, invitation codes, the school's age band, whether
-  teachers see each pupil's answers, the coach and its session length, which
-  courses show, the activity log, downloading the school's data, and deleting the
-  school (by typing its name).
+  teachers see each pupil's answers, which courses show, downloading the school's
+  data, and deleting the school (by typing its name). **Activity:** a summary of the
+  last 7 days (how many changes, of what kind, and by whom), the latest changes in
+  plain words, and a download of the school's whole history as a spreadsheet (CSV),
+  whose cells can't run as formulas. The coach and its session length show here
+  only when the server has the coach on.
 - **Safeguarding** (the lead only): confirm the role, then see and acknowledge
   flags from the coach.
 - **Settings:** change password, sign out, download my data, delete my account.
@@ -144,6 +169,8 @@ website's, in light and dark. The UI shows no numbering.
 | `server/src/app.ts` | The `/v1` API. Every route checks the person's role; the database checks again. |
 | `server/src/store.ts` | An in-memory store with the same shape as the schema, for local use and tests. |
 | `server/src/content.ts` | The course catalogue and who may see what. |
+| `server/src/public.ts` | The free version's content: the catalogue and open episodes, worked out once, cacheable by a CDN. |
+| `server/src/public-main.ts` | A server for that content alone, one worker per core, for the free version at scale. |
 | `server/scripts/import-content.ts` | Builds `content/content.json` from the website's own scenarios, key words and lessons, so both teach the same thing. Drafts are left out. |
 | `server/src/coach/` | The study coach's gateway: redaction, a safety check, the course text, the model call, a check on the reply. |
 | `server/src/tokens.ts`, `http.ts` | Signed access tokens and a small router, both on Node's own modules. |
@@ -157,7 +184,7 @@ website's, in light and dark. The UI shows no numbering.
 | `client/src/sync.ts` | The app's link to the API. Answers are saved on the device and sent when there is a connection. Expired sign-ins are renewed. |
 | `app/` | The Expo app (iPhone, Android, web), with its EAS build profiles in `app/eas.json`. |
 | `store/` | The store listing, privacy answers, a draft privacy notice for the app, and what's left before submitting. |
-| `test/` | 58 tests on Node's own test runner, including the SQL migrations and their row-level security, run in PGlite, and 200 pupils at once over real HTTP. |
+| `test/` | 62 tests on Node's own test runner, including the SQL migrations and their row-level security, run in PGlite, and 200 pupils at once over real HTTP. |
 
 ## How it keeps people safe
 
@@ -194,7 +221,9 @@ answer, but only once at least 5 pupils have answered, so no one can be singled
 out. Nothing is ranked. Individual answers are shown only if the school turns that
 on.
 
-**The coach.** It's off until a school names and confirms its designated
+**The coach.** It's switched off on the server for now: without `COACH=on`, no
+school can switch it on and its routes answer 403 `coach_unavailable`. With it on,
+it's off until a school names and confirms its designated
 safeguarding lead (DSL); the database enforces this too. When a pupil sends a
 message, the gateway:
 1. Checks it first. A possible disclosure (self-harm, abuse, exploitation) gets a
@@ -263,7 +292,7 @@ Each of these needs an account in your name, so none has been made:
 1. The Expo app for pupils, with its icon, splash screen and store listing: done.
 2. Staff sign-in, classes, episode releases, the teacher's results, the school
    admin pages and the safeguarding lead's page: done, on the local store.
-3. The coach in the app: done, off by default, with a stand-in model.
+3. The coach in the app: built, with a stand-in model, and switched off for now.
 4. Next: the Postgres store, an email service, and hosting.
 5. Push notifications.
 6. The real coach model, last, after the safety work above.
@@ -288,6 +317,9 @@ sign-in. Rate limits are kept in memory, which suits one server only.
   deleting a school. On the iPad, the start screen, the course
   list in both orientations and an episode. It hasn't run on an Android emulator
   or a real phone, or as an EAS build, yet.
+- "Millions at once" for the free version is worked out from the public server's
+  speed on one Mac (above), not tested with millions of devices. It relies on a CDN
+  in front, which isn't set up yet.
 - The load test has run on a Mac only, through a pool of kept-alive connections as
   from the HTTPS proxy in front of the server in production. A Mac's queue for new
   connections holds 128, which a bare Node server also overflows. It hasn't run on a
