@@ -4,6 +4,7 @@ import { Body, Button, Card, Choice, Field, Heading, Notice, Reveal, Screen, Sta
 import { get, messageFor, send, type Me, type Profile } from '../api';
 import { csv, saveText, today } from '../files';
 import { useTheme } from '../theme';
+import { StaffBar } from '../components/shell';
 
 interface OrgDashboard {
   classes: number;
@@ -233,7 +234,8 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
       const { entries } = await get<{ entries: (AuditEntry & { target: string })[] }>(`/v1/orgs/${orgId}/audit-log?all=true`);
       const rows = entries.map((e) => [e.at, e.actor ?? 'Someone who has left', describe(e.action), e.action, e.target]);
       const saved = await saveText(`good-call-activity-${today()}.csv`, csv([['When (UTC)', 'Who', 'What', 'Action', 'Detail'], ...rows]), 'text/csv');
-      if (saved) setMessage(`${Platform.OS === 'web' ? 'Downloaded' : 'Saved'} all ${pl(entries.length, 'entry', 'entries')}.`);
+      // On a phone the share sheet can't say whether the file was kept, so say only what it holds.
+      if (saved) setMessage(Platform.OS === 'web' ? `Downloaded all ${pl(entries.length, 'entry', 'entries')}.` : `The file has all ${pl(entries.length, 'entry', 'entries')}.`);
       await load();
     } catch (e) {
       setMessage(messageFor(e, "Couldn't get the activity. Try again."));
@@ -259,7 +261,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
       <Reveal>
         <Card>
           <Small strong>{newCode.label}</Small>
-          <Text selectable accessibilityLabel={newCode.code.split('').join(' ')} style={{ color: t.ink, fontSize: 26, fontWeight: '800', letterSpacing: 2, textAlign: 'center' }}>
+          <Text selectable accessibilityLabel={newCode.code.split('').join(' ')} style={{ ...t.font(800), color: t.ink, fontSize: (26 * t.rem) / 16, letterSpacing: 2, textAlign: 'center' }}>
             {newCode.code}
           </Text>
           <Small>Works once, until {when(newCode.until)}. Give it to them in person or by a message only they see. It won't be shown again.</Small>
@@ -287,7 +289,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
 
 
   return (
-    <Screen footer={message ? <Status message={message} onDismiss={() => setMessage('')} /> : undefined}>
+    <Screen header={<StaffBar />} footer={message ? <Status message={message} onDismiss={() => setMessage('')} /> : undefined}>
       <TextButton label="‹ Classes" onPress={onBack} />
       <Title>Run the school</Title>
       <Body muted>{dash.org.name}</Body>
@@ -306,7 +308,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
         const me = s.id === myId;
         return (
           <Card key={s.id}>
-            <Text style={{ color: t.ink, fontSize: 18, fontWeight: '700' }}>
+            <Text style={{ ...t.font(700), color: t.ink, fontSize: (18 * t.rem) / 16 }}>
               {s.name}
               {me ? ' (you)' : ''}
             </Text>

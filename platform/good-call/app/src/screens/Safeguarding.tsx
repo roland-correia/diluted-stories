@@ -3,6 +3,7 @@ import { Text } from 'react-native';
 import { Body, Button, Card, Heading, Notice, Screen, Status, Small, TextButton, Title } from '../ui';
 import { get, messageFor, send, type Me, type Profile } from '../api';
 import { useTheme } from '../theme';
+import { StaffBar } from '../components/shell';
 
 interface Flag {
   id: string;
@@ -65,7 +66,7 @@ export function Safeguarding({ profile, onBack }: { profile: Profile; onBack: ()
   const seen = flags?.filter((f) => f.status !== 'new') ?? [];
 
   return (
-    <Screen footer={message ? <Status message={message} onDismiss={() => setMessage('')} /> : undefined}>
+    <Screen header={<StaffBar />} footer={message ? <Status message={message} onDismiss={() => setMessage('')} /> : undefined}>
       <TextButton label="‹ Classes" onPress={onBack} />
       <Title>Safeguarding</Title>
       {error ? (
@@ -127,12 +128,12 @@ function FlagBody({ flag }: { flag: Flag }) {
   const t = useTheme();
   return (
     <>
-      <Text style={{ color: t.ink, fontSize: 18, fontWeight: '700' }}>{flag.pupil ? flag.pupil.name : 'A pupil who has since left'}</Text>
+      <Text style={{ ...t.font(700), color: t.ink, fontSize: (18 * t.rem) / 16 }}>{flag.pupil ? flag.pupil.name : 'A pupil who has since left'}</Text>
       <Small>
         {when(flag.createdAt)}
         {flag.pupil?.classes.length ? ` · ${flag.pupil.classes.join(', ')}` : ''} · {categories[flag.category] ?? flag.category}
       </Small>
-      {flag.message ? <Text style={{ color: t.ink, fontSize: 16, lineHeight: 23 }}>"{flag.message}"</Text> : null}
+      {flag.message ? <Text style={{ ...t.font(400), color: t.ink, fontSize: (16 * t.rem) / 16, lineHeight: (23 * t.rem) / 16 }}>"{flag.message}"</Text> : null}
     </>
   );
 }

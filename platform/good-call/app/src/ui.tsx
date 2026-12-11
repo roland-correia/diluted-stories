@@ -1,9 +1,103 @@
-// Shared building blocks. Nothing here animates, so there is no motion to reduce.
+// Shared building blocks, in the website's look (apps/good-call/src/styles/global.css):
+// Lexend, pill buttons, soft cards, and text that follows the reading settings.
 
 import { createContext, useCallback, useContext, useEffect, useRef, type ReactNode } from 'react';
-import { AccessibilityInfo, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ScrollViewInstance, type TextInputProps, type ViewInstance } from 'react-native';
+import {
+  AccessibilityInfo,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  type ScrollViewInstance,
+  type StyleProp,
+  type TextInputProps,
+  type TextStyle,
+  type ViewInstance,
+  type ViewStyle,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useTheme } from './theme';
+import { useTheme, type Size, type Weight } from './theme';
+
+/** The reading column's width: 34rem, as on the website. */
+export const COLUMN = 612;
+
+// ---------------------------------------------------------------- text
+
+/**
+ * Text in Lexend, sized by the website's type scale and the reader's text size, with
+ * its line height and spacing (roomy or not). `reading` text also follows the
+ * reader's alignment (left, or justified).
+ */
+export function T({
+  children,
+  size = 'base',
+  w = 400,
+  color,
+  lh,
+  align,
+  reading,
+  header,
+  link,
+  style,
+  lines,
+  selectable,
+  ...rest
+}: {
+  children: ReactNode;
+  size?: Size;
+  w?: Weight;
+  color?: string;
+  /** Line height as a multiple of the size; the reading setting's by default. */
+  lh?: number;
+  align?: TextStyle['textAlign'];
+  reading?: boolean;
+  /** A heading, for screen readers. */
+  header?: boolean;
+  /** A link within a sentence. */
+  link?: boolean;
+  style?: StyleProp<TextStyle>;
+  lines?: number;
+  selectable?: boolean;
+  accessibilityLabel?: string;
+  accessible?: boolean;
+  importantForAccessibility?: 'auto' | 'yes' | 'no' | 'no-hide-descendants';
+  accessibilityElementsHidden?: boolean;
+  nativeID?: string;
+  onPress?: () => void;
+}) {
+  const t = useTheme();
+  const fontSize = t.size(size);
+  const textAlign = align ?? (reading && t.settings.align === 'justify' ? 'justify' : undefined);
+  return (
+    <Text
+      accessibilityRole={header ? 'header' : link ? 'link' : undefined}
+      numberOfLines={lines}
+      selectable={selectable}
+      maxFontSizeMultiplier={2}
+      style={[
+        {
+          color: color ?? t.ink,
+          fontSize,
+          lineHeight: Math.round(fontSize * (lh ?? t.lh)),
+          letterSpacing: fontSize * t.ls,
+          textAlign,
+        },
+        t.font(w),
+        style,
+      ]}
+      {...rest}
+    >
+      {children}
+    </Text>
+  );
+}
+
+// ---------------------------------------------------------------- screens
 
 /**
  * Scrolls the screen, if needed, so a view inside it is fully in view. The view is measured
@@ -11,36 +105,58 @@ import { useTheme } from './theme';
  */
 const RevealContext = createContext<((box: ViewInstance) => void) | null>(null);
 
-export function Screen({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
+export function Screen({
+  children,
+  footer,
+  header,
+  edges = ['top', 'left', 'right', 'bottom'],
+  padded = true,
+  scrollRef,
+  bottom,
+}: {
+  children: ReactNode;
+  footer?: ReactNode;
+  /** Below everything, as it is, such as the tab bar. */
+  bottom?: ReactNode;
+  /** Above the scrolling content, such as the app bar. */
+  header?: ReactNode;
+  edges?: ('top' | 'left' | 'right' | 'bottom')[];
+  padded?: boolean;
+  scrollRef?: React.RefObject<ScrollViewInstance | null>;
+}) {
   const t = useTheme();
-  const scroll = useRef<ScrollViewInstance>(null);
+  const own = useRef<ScrollViewInstance>(null);
+  const scroll = scrollRef ?? own;
   const content = useRef<ViewInstance>(null);
   const view = useRef({ offset: 0, height: 0 });
-  const reveal = useCallback((box: ViewInstance) => {
-    if (!content.current) return;
-    box.measureLayout(
-      content.current,
-      (_x, y, _width, boxHeight) => {
-        const { offset, height } = view.current;
-        if (!height) return;
-        // The content sits inside the scroll view's padding; leave the same gap around the view.
-        const pad = styles.scroll.padding;
-        const top = y + pad;
-        const bottom = y + boxHeight + pad * 2;
-        // Jumps, never glides: nothing in the app animates.
-        if (bottom > offset + height) scroll.current?.scrollTo({ y: Math.min(top, bottom - height), animated: false });
-        else if (top < offset) scroll.current?.scrollTo({ y: top, animated: false });
-      },
-      () => undefined,
-    );
-  }, []);
+  const reveal = useCallback(
+    (box: ViewInstance) => {
+      if (!content.current) return;
+      box.measureLayout(
+        content.current,
+        (_x, y, _width, boxHeight) => {
+          const { offset, height } = view.current;
+          if (!height) return;
+          const pad = 18;
+          const top = y + pad;
+          const bottom = y + boxHeight + pad * 2;
+          const animated = !t.reduced;
+          if (bottom > offset + height) scroll.current?.scrollTo({ y: Math.min(top, bottom - height), animated });
+          else if (top < offset) scroll.current?.scrollTo({ y: top, animated });
+        },
+        () => undefined,
+      );
+    },
+    [scroll, t.reduced],
+  );
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: t.ground }} edges={['top', 'left', 'right', 'bottom']}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: t.ground }} edges={edges}>
+      {header}
       {/* Keeps the footer, and its messages, above the keyboard. */}
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView
           ref={scroll}
-          contentContainerStyle={styles.scroll}
+          contentContainerStyle={[{ flexGrow: 1 }, padded && { paddingHorizontal: t.rem * 1.15, paddingTop: t.rem * 1.1, paddingBottom: t.rem * 2 }]}
           keyboardShouldPersistTaps="handled"
           automaticallyAdjustKeyboardInsets
           scrollEventThrottle={32}
@@ -48,17 +164,18 @@ export function Screen({ children, footer }: { children: ReactNode; footer?: Rea
           onLayout={(e) => (view.current.height = e.nativeEvent.layout.height)}
         >
           <RevealContext.Provider value={reveal}>
-            <View ref={content} style={styles.column}>
+            <View ref={content} style={[styles.column, { gap: t.rem * 1.1, flexGrow: 1 }]}>
               {children}
             </View>
           </RevealContext.Provider>
         </ScrollView>
         {footer ? (
-          <View style={[styles.footer, { borderTopColor: t.line, backgroundColor: t.ground }]}>
-            <View style={styles.column}>{footer}</View>
+          <View style={[styles.footer, { borderTopColor: t.line, backgroundColor: t.ground, paddingHorizontal: t.rem * 1.15 }]}>
+            <View style={[styles.column, { gap: 10 }]}>{footer}</View>
           </View>
         ) : null}
       </KeyboardAvoidingView>
+      {bottom}
     </SafeAreaView>
   );
 }
@@ -88,36 +205,47 @@ export function Reveal({ children }: { children: ReactNode }) {
 }
 
 export function Title({ children }: { children: ReactNode }) {
-  const t = useTheme();
   return (
-    <Text accessibilityRole="header" style={[styles.title, { color: t.ink }]}>
+    <T size="2xl" w={800} lh={1.12} header style={{ letterSpacing: -0.5 }}>
       {children}
-    </Text>
+    </T>
   );
 }
 
 export function Heading({ children }: { children: ReactNode }) {
-  const t = useTheme();
   return (
-    <Text accessibilityRole="header" style={[styles.heading, { color: t.ink }]}>
+    <T size="lg" w={700} lh={1.2} header>
       {children}
-    </Text>
+    </T>
   );
 }
 
 export function Body({ children, muted }: { children: ReactNode; muted?: boolean }) {
   const t = useTheme();
-  return <Text style={[styles.body, { color: muted ? t.muted : t.ink }]}>{children}</Text>;
+  return (
+    <T reading color={muted ? t.muted : t.ink}>
+      {children}
+    </T>
+  );
 }
+
+export function Kicker({ children, color }: { children: ReactNode; color?: string }) {
+  const t = useTheme();
+  return (
+    <T size="sm" w={700} color={color ?? t.accent} style={{ letterSpacing: t.size('sm') * 0.04 }}>
+      {children}
+    </T>
+  );
+}
+
+// ---------------------------------------------------------------- buttons
 
 /**
  * Runs a press once no text box is being typed in. The press then sees everything typed
  * (iOS can hand over a text box's last letters only when it loses focus) and anything it
  * shows isn't hidden behind the keyboard. Runs at once when no text box has focus.
- * Asks which box has focus rather than whether the keyboard shows: in testing the
- * keyboard was reported hidden while it was up.
  */
-function afterKeyboard(run: () => void) {
+export function afterKeyboard(run: () => void) {
   // The web has no on-screen keyboard to wait for, and no TextInput.State to ask.
   if (Platform.OS === 'web' || !TextInput.State?.currentlyFocusedInput?.()) return run();
   let done = false;
@@ -139,22 +267,28 @@ export function Button({
   kind = 'primary',
   disabled,
   hint,
+  icon,
+  style,
 }: {
   label: string;
   onPress: () => void;
-  /** `danger` is for the last press before something is deleted for good. */
-  kind?: 'primary' | 'secondary' | 'danger';
+  /** `secondary` is the website's ghost button. `danger` is for the last press before something is deleted for good. */
+  kind?: 'primary' | 'secondary' | 'danger' | 'gold';
   disabled?: boolean;
   hint?: string;
+  icon?: ReactNode;
+  style?: StyleProp<ViewStyle>;
 }) {
   const t = useTheme();
-  const filled = kind === 'primary' ? { bg: t.accent, ink: t.accentInk } : kind === 'danger' ? { bg: t.risky.ink, ink: t.risky.bg } : null;
+  const filled =
+    kind === 'primary' ? { bg: t.accent, ink: t.accentInk } : kind === 'danger' ? { bg: t.risky.ink, ink: t.risky.bg } : kind === 'gold' ? { bg: t.gold, ink: '#1c1503' } : null;
   // The press may run after the keyboard has gone: by then this is the newest onPress.
   const latest = useRef(onPress);
   latest.current = onPress;
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={label}
       accessibilityState={{ disabled: Boolean(disabled) }}
       aria-disabled={Boolean(disabled)}
       disabled={Boolean(disabled)}
@@ -163,27 +297,96 @@ export function Button({
       style={({ pressed }) => [
         styles.button,
         {
-          backgroundColor: filled ? filled.bg : t.surface,
+          minHeight: Math.max(48, t.rem * 3.1),
+          paddingHorizontal: t.rem * 1.3,
+          backgroundColor: filled ? filled.bg : 'transparent',
           borderColor: filled ? filled.bg : t.line,
-          opacity: disabled ? 0.55 : pressed ? 0.85 : 1,
+          opacity: disabled ? 0.45 : 1,
+          transform: [{ scale: pressed && !disabled && !t.reduced ? 0.97 : 1 }],
         },
+        style,
       ]}
     >
-      <Text style={[styles.buttonText, { color: filled ? filled.ink : t.ink }]}>{label}</Text>
+      {icon}
+      <T w={700} lh={1.3} align="center" color={filled ? filled.ink : t.ink}>
+        {label}
+      </T>
     </Pressable>
   );
 }
 
-export function Card({ children, onPress, label, selected, tone }: { children: ReactNode; onPress?: () => void; label?: string; selected?: boolean; tone?: { bg: string; line: string } }) {
+/** A small text button, for going back or a less important action. */
+export function TextButton({
+  label,
+  onPress,
+  hint,
+  danger,
+  disabled,
+  muted,
+  align = 'flex-start',
+}: {
+  label: string;
+  onPress: () => void;
+  hint?: string;
+  danger?: boolean;
+  /** Quieter, for a way out such as "Skip for now". */
+  muted?: boolean;
+  disabled?: boolean;
+  align?: ViewStyle['alignSelf'];
+}) {
   const t = useTheme();
-  const style = [
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityHint={hint}
+      accessibilityState={{ disabled: Boolean(disabled) }}
+      aria-disabled={Boolean(disabled)}
+      disabled={Boolean(disabled)}
+      onPress={disabled ? undefined : onPress}
+      hitSlop={8}
+      style={{ minHeight: 48, justifyContent: 'center', alignSelf: align, opacity: disabled ? 0.45 : 1 }}
+    >
+      <T w={600} color={danger ? t.risky.ink : muted ? t.muted : t.ink} style={{ textDecorationLine: 'underline' }}>
+        {label}
+      </T>
+    </Pressable>
+  );
+}
+
+// ---------------------------------------------------------------- cards and forms
+
+export function Card({
+  children,
+  onPress,
+  label,
+  selected,
+  tone,
+  style,
+}: {
+  children: ReactNode;
+  onPress?: () => void;
+  label?: string;
+  selected?: boolean;
+  tone?: { bg: string; line: string };
+  style?: StyleProp<ViewStyle>;
+}) {
+  const t = useTheme();
+  const look = [
     styles.card,
-    { backgroundColor: tone?.bg ?? t.surface, borderColor: selected ? t.accent : tone?.line ?? t.line, borderWidth: selected ? 2 : 1 },
+    { padding: t.rem * 1.1, gap: t.rem * 0.6 },
+    { backgroundColor: tone?.bg ?? t.surface, borderColor: selected ? t.accent : (tone?.line ?? t.line), borderWidth: selected ? 2 : 1 },
+    style,
   ];
   // Read out as one item, with its label, when it can't be pressed too.
-  if (!onPress) return <View style={style} accessible={Boolean(label)} accessibilityLabel={label}>{children}</View>;
+  if (!onPress)
+    return (
+      <View style={look} accessible={Boolean(label)} accessibilityLabel={label}>
+        {children}
+      </View>
+    );
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={({ pressed }) => [style, pressed && { opacity: 0.85 }]}>
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={({ pressed }) => [look, pressed && { opacity: 0.85 }]}>
       {children}
     </Pressable>
   );
@@ -193,7 +396,7 @@ export function Card({ children, onPress, label, selected, tone }: { children: R
  * A labelled text box. Give onSubmit to the last box of a form: Return then
  * does what the form's button does, once the box's last letters are in.
  */
-export function Field({ label, onSubmit, ...props }: TextInputProps & { label: string; onSubmit?: () => void }) {
+export function Field({ label, hint, onSubmit, ...props }: TextInputProps & { label: string; hint?: string; onSubmit?: () => void }) {
   const t = useTheme();
   const submit = useRef(onSubmit);
   submit.current = onSubmit;
@@ -201,11 +404,22 @@ export function Field({ label, onSubmit, ...props }: TextInputProps & { label: s
   const sent = useRef<string | null>(null);
   return (
     <View style={styles.field}>
-      <Text style={[styles.label, { color: t.ink }]}>{label}</Text>
+      <T w={600}>{label}</T>
+      {hint ? (
+        <T size="sm" color={t.muted}>
+          {hint}
+        </T>
+      ) : null}
       <TextInput
         accessibilityLabel={label}
+        accessibilityHint={hint}
         placeholderTextColor={t.muted}
-        style={[styles.input, { color: t.ink, backgroundColor: t.surface, borderColor: t.line }]}
+        maxFontSizeMultiplier={2}
+        style={[
+          styles.input,
+          t.font(400),
+          { color: t.ink, backgroundColor: t.surface, borderColor: t.line, fontSize: t.size('base'), minHeight: Math.max(48, t.rem * 3) },
+        ]}
         {...(onSubmit
           ? {
               returnKeyType: 'go' as const,
@@ -231,12 +445,24 @@ export function Field({ label, onSubmit, ...props }: TextInputProps & { label: s
   );
 }
 
-/** A row of choices, one picked (radio buttons). */
-export function Choice<T extends string>({ label, options, value, onChange }: { label: string; options: { value: T; label: string }[]; value: T | null; onChange: (v: T) => void }) {
+/** A row of choices, one picked (radio buttons), in the website's segmented style. */
+export function Choice<V extends string>({
+  label,
+  options,
+  value,
+  onChange,
+  hideLabel,
+}: {
+  label: string;
+  options: { value: V; label: string }[];
+  value: V | null;
+  onChange: (v: V) => void;
+  hideLabel?: boolean;
+}) {
   const t = useTheme();
   return (
     <View style={styles.field} accessibilityRole="radiogroup" accessibilityLabel={label}>
-      <Text style={[styles.label, { color: t.ink }]}>{label}</Text>
+      {hideLabel ? null : <T w={600}>{label}</T>}
       <View style={styles.choices}>
         {options.map((o) => {
           const on = o.value === value;
@@ -248,9 +474,12 @@ export function Choice<T extends string>({ label, options, value, onChange }: { 
               accessibilityState={{ checked: on }}
               aria-checked={on}
               onPress={() => onChange(o.value)}
-              style={[styles.choice, { backgroundColor: on ? t.accent : t.surface, borderColor: on ? t.accent : t.line }]}
+              style={[styles.choice, { minHeight: Math.max(48, t.rem * 3), backgroundColor: on ? t.accentSoft : t.surface, borderColor: on ? t.accent : t.line }]}
             >
-              <Text style={[styles.choiceText, { color: on ? t.accentInk : t.ink }]}>{o.label}</Text>
+              <T size="sm" w={on ? 700 : 400} lh={1.3} align="center">
+                {on ? '✓ ' : ''}
+                {o.label}
+              </T>
             </Pressable>
           );
         })}
@@ -259,7 +488,7 @@ export function Choice<T extends string>({ label, options, value, onChange }: { 
   );
 }
 
-/** An on/off setting. It changes at once, without sliding, so nothing moves. */
+/** An on/off setting. */
 export function Toggle({ label, value, onChange, hint, disabled }: { label: string; value: boolean; onChange: (v: boolean) => void; hint?: string; disabled?: boolean }) {
   const t = useTheme();
   return (
@@ -272,34 +501,21 @@ export function Toggle({ label, value, onChange, hint, disabled }: { label: stri
       aria-disabled={Boolean(disabled)}
       disabled={Boolean(disabled)}
       onPress={disabled ? undefined : () => onChange(!value)}
-      style={[styles.toggle, { backgroundColor: t.surface, borderColor: t.line, opacity: disabled ? 0.55 : 1 }]}
+      style={[styles.toggle, { backgroundColor: t.surface, borderColor: t.line, opacity: disabled ? 0.45 : 1 }]}
     >
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={[styles.label, { color: t.ink }]}>{label}</Text>
-        {hint ? <Text style={{ color: t.muted, fontSize: 15, lineHeight: 21 }}>{hint}</Text> : null}
+        <T w={600}>{label}</T>
+        {hint ? (
+          <T size="sm" color={t.muted}>
+            {hint}
+          </T>
+        ) : null}
       </View>
       <View style={[styles.pill, { backgroundColor: value ? t.accent : t.ground, borderColor: value ? t.accent : t.line }]}>
-        <Text style={{ color: value ? t.accentInk : t.ink, fontSize: 15, fontWeight: '700' }}>{value ? 'On' : 'Off'}</Text>
+        <T size="sm" w={700} color={value ? t.accentInk : t.ink}>
+          {value ? 'On' : 'Off'}
+        </T>
       </View>
-    </Pressable>
-  );
-}
-
-/** A small text button, for going back or a less important action. */
-export function TextButton({ label, onPress, hint, danger, disabled }: { label: string; onPress: () => void; hint?: string; danger?: boolean; disabled?: boolean }) {
-  const t = useTheme();
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityHint={hint}
-      accessibilityState={{ disabled: Boolean(disabled) }}
-      aria-disabled={Boolean(disabled)}
-      disabled={Boolean(disabled)}
-      onPress={disabled ? undefined : onPress}
-      hitSlop={8}
-      style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start', opacity: disabled ? 0.55 : 1 }}
-    >
-      <Text style={{ color: danger ? t.risky.ink : t.accent, fontSize: 16, fontWeight: '700' }}>{label}</Text>
     </Pressable>
   );
 }
@@ -307,14 +523,21 @@ export function TextButton({ label, onPress, hint, danger, disabled }: { label: 
 /** Smaller, quieter text, for details under a heading or inside a card. */
 export function Small({ children, strong }: { children: ReactNode; strong?: boolean }) {
   const t = useTheme();
-  return <Text style={{ color: strong ? t.ink : t.muted, fontSize: 15, lineHeight: 21, fontWeight: strong ? '700' : '400' }}>{children}</Text>;
+  return (
+    <T size="sm" w={strong ? 700 : 400} color={strong ? t.ink : t.muted}>
+      {children}
+    </T>
+  );
 }
 
+/** A short message: the website's notice, in its gentle amber. */
 export function Notice({ children, role = 'status' }: { children: ReactNode; role?: 'status' | 'alert' }) {
   const t = useTheme();
   return (
-    <View accessibilityLiveRegion="polite" role={role} style={[styles.notice, { backgroundColor: t.surface, borderColor: t.line }]}>
-      <Text style={[styles.body, { color: t.ink }]}>{children}</Text>
+    <View accessibilityLiveRegion="polite" role={role} style={[styles.notice, { backgroundColor: t.okay.bg, borderColor: t.okay.line }]}>
+      <T size="sm" w={600} lh={1.45} color={t.okay.ink}>
+        {children}
+      </T>
     </View>
   );
 }
@@ -339,23 +562,16 @@ export function Status({ message, onDismiss }: { message: string; onDismiss: () 
 }
 
 export const styles = StyleSheet.create({
-  scroll: { flexGrow: 1, padding: 16 },
   stack: { gap: 14 },
-  column: { width: '100%', maxWidth: 560, alignSelf: 'center', gap: 14 },
-  footer: { borderTopWidth: StyleSheet.hairlineWidth, paddingHorizontal: 16, paddingVertical: 10 },
-  title: { fontSize: 28, fontWeight: '700', lineHeight: 34 },
-  heading: { fontSize: 20, fontWeight: '700', lineHeight: 26 },
-  body: { fontSize: 17, lineHeight: 25 },
-  button: { minHeight: 48, borderRadius: 12, borderWidth: 1, paddingHorizontal: 16, paddingVertical: 12, alignItems: 'center', justifyContent: 'center' },
-  buttonText: { fontSize: 17, fontWeight: '600', textAlign: 'center' },
-  card: { borderRadius: 14, padding: 14, gap: 6 },
+  column: { width: '100%', maxWidth: COLUMN, alignSelf: 'center' },
+  footer: { borderTopWidth: StyleSheet.hairlineWidth, paddingVertical: 10 },
+  button: { borderRadius: 999, borderWidth: 2, paddingVertical: 8, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
+  card: { borderRadius: 20 },
   field: { gap: 6 },
-  label: { fontSize: 16, fontWeight: '600' },
-  input: { minHeight: 48, borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, fontSize: 17 },
+  input: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 14 },
   choices: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  choice: { minHeight: 44, borderWidth: 1, borderRadius: 22, paddingHorizontal: 14, justifyContent: 'center' },
-  choiceText: { fontSize: 16, fontWeight: '600' },
-  notice: { borderWidth: 1, borderRadius: 12, padding: 12 },
-  toggle: { minHeight: 56, borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  choice: { flexGrow: 1, borderWidth: 2, borderRadius: 12, paddingHorizontal: 12, justifyContent: 'center' },
+  notice: { borderWidth: 1, borderRadius: 12, paddingVertical: 11, paddingHorizontal: 15 },
+  toggle: { minHeight: 56, borderWidth: 1, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 12 },
   pill: { minWidth: 52, minHeight: 32, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 10 },
 });

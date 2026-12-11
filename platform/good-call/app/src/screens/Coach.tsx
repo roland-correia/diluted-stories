@@ -127,7 +127,7 @@ export function Coach({ profile, course, onBack }: { profile: Profile; course?: 
         </>
       ) : null}
       {stopped ? <Body muted>The coach has stopped for now. Talk to a teacher or another adult you trust.</Body> : null}
-      <Text style={{ color: t.muted, fontSize: 15, lineHeight: 21 }}>{HELP_LINE}</Text>
+      <Text style={{ ...t.font(400), color: t.muted, fontSize: (15 * t.rem) / 16, lineHeight: (21 * t.rem) / 16 }}>{HELP_LINE}</Text>
     </Screen>
   );
 }

@@ -102,6 +102,14 @@ With the API running:
 cd app && npm ci
 ```
 
+The app's courses, covers, scenes and characters come from the website's own
+files. Build them into `app/src/content` (it isn't committed) the first time, and
+again whenever a course changes on the website:
+
+```bash
+npm --prefix .. run app-content
+```
+
 ```bash
 npx expo start
 ```

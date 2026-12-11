@@ -3,6 +3,8 @@ import { Text } from 'react-native';
 import { Body, Button, Card, Field, Heading, Notice, Screen, Small, Title } from '../ui';
 import { get, messageFor, saveProfile, send, staffProfile, type Me, type Profile } from '../api';
 import { useTheme } from '../theme';
+import { StaffBar } from '../components/shell';
+import { greeting } from '../components/books';
 
 export interface ClassSummary {
   id: string;
@@ -87,8 +89,8 @@ export function StaffHome({
   const isAdmin = profile.role === 'admin';
 
   return (
-    <Screen footer={<Button label="Settings" kind="secondary" onPress={onSettings} />}>
-      <Title>{profile.name ? `Hi, ${profile.name}` : 'Your classes'}</Title>
+    <Screen header={<StaffBar />} footer={<Button label="Settings" kind="secondary" onPress={onSettings} />}>
+      <Title>{profile.name ? `${greeting()}, ${profile.name}` : 'Your classes'}</Title>
       {profile.orgName ? <Body muted>{profile.orgName}</Body> : null}
 
       {dslToConfirm ? (
@@ -112,7 +114,7 @@ export function StaffHome({
       {classes && classes.length === 0 ? <Body muted>No classes yet. Make one below, then give its pupils the code.</Body> : null}
       {classes?.map((c) => (
         <Card key={c.id} onPress={() => onClass(c.id)} label={`${c.name}. ${pupils(c.students)}. Code ${c.code.split('').join(' ')}.`}>
-          <Text style={{ color: t.ink, fontSize: 18, fontWeight: '700' }}>{c.name}</Text>
+          <Text style={{ ...t.font(700), color: t.ink, fontSize: (18 * t.rem) / 16 }}>{c.name}</Text>
           <Small>
             {pupils(c.students)} · Code {c.code}
             {isAdmin && !c.mine && c.teacher ? ` · ${c.teacher}` : ''}

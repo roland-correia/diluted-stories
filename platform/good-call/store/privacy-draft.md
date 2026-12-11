@@ -8,14 +8,31 @@ they are marked **To decide**. The DPIA in the platform README comes first.
 
 ## Privacy in the Good Call app
 
-The Good Call app has three ways in: joining your class with a code from your
-teacher, trying it with no account, or signing in as a member of school staff.
+The Good Call app has three ways in: starting on your own with no account,
+joining your class with a code from your teacher, or signing in as a member of
+school staff.
 
-### Trying it with no account
+### Starting on your own, with no account
 
-Nothing about you is saved. The app gets a random code that lets it load the open
-episodes for a day, and the server notes when that code was made. Your answers
-stay on the screen and are never sent.
+Everything stays on your phone, as it does on the website. The app keeps there:
+
+- the name you choose, and your age group (13 to 15, 16 or 17, or 18 and over),
+  so you only see courses written for your age,
+- your first answer to each question,
+- your points, streak, time spent learning, achievements and character,
+- the habits you plan, and how they went,
+- your reading settings.
+
+None of it is sent to us or to anyone else, and there is no account. "Delete all
+my Good Call data" on your profile removes all of it from the phone.
+
+When you tap Listen with the natural voice, the app fetches the recorded clips
+from dilutedstories.com, as the website does. Like any website, that server sees
+your phone's internet address when it sends them. With the phone's own voice
+instead, nothing is fetched.
+
+When you add a reminder to your calendar, the app hands a calendar file to your
+phone's share sheet. Where it goes from there is up to you.
 
 ### Joining your class
 
@@ -32,8 +49,14 @@ If your school has withdrawn you from sex education, we keep that too, so those
 episodes are hidden. Only your school can set it.
 
 Your phone keeps your sign-in, and any answers made offline until they are sent.
+Your character, the habits you plan, your time spent learning and your reading
+settings stay on your phone and are not sent. Signing out removes them, and the
+class's course list, from the phone.
 
 ### The study coach
+
+The study coach is switched off in this version of the app. This section is kept
+for when it returns, after a specialist review.
 
 Your school can switch on a study coach that answers questions about the episode
 you're on. It's off unless your school has switched it on, and your school must

@@ -1,0 +1,170 @@
+// Which courses and modules this person can see, and which are open.
+//
+// - Free (no account): every live course and module written for their age, all open,
+//   as on the website. Nothing is asked of the server.
+// - A pupil: what their school shows them (the server's catalogue, which follows the
+//   school's age setting, hidden courses, sex education withdrawals and releases),
+//   kept on the device so it opens offline too.
+// - Staff previewing: everything their school shows, all open.
+//
+// The content itself (covers, lessons, questions, scenes, voice) is in the app
+// (src/content), made from the website's files, so it reads the same everywhere.
+
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { catalogue, courseFiles } from './content';
+import type { CourseFile, CourseSummary, LiveCourse, ModuleSummary } from './content-types';
+import { ApiError, get, type AgeBand, type Profile } from './api';
+import type { CourseIds } from './learner';
+
+export interface LibraryModule extends ModuleSummary {
+  open: boolean;
+}
+
+export interface LibraryCourse {
+  course: LiveCourse;
+  /** The modules this person can see, in order. */
+  modules: LibraryModule[];
+  /** The questions in those modules: what counts for progress and points. */
+  ids: string[];
+}
+
+export interface Library {
+  status: 'loading' | 'ready' | 'offline' | 'error';
+  courses: LibraryCourse[];
+  /** Courses a pupil's school shows that this copy of the app doesn't have yet. */
+  missing: number;
+  byId: (id: string) => LibraryCourse | undefined;
+  /** For the learner's facts: every visible course's question ids. */
+  courseIds: CourseIds;
+  reload: () => void;
+}
+
+const ages: Record<AgeBand, number> = { under13: 0, '13to15': 13, '16to17': 16, adult: 18 };
+
+const live = (c: CourseSummary): c is LiveCourse => c.live && Boolean(c.modules);
+
+/** The free version: by age, everything open. */
+export function freeLibrary(band: AgeBand): LibraryCourse[] {
+  const age = ages[band];
+  return catalogue.courses
+    .filter(live)
+    .filter((c) => c.minAge <= age)
+    .map((course) => {
+      const modules = course.modules.filter((m) => m.minAge <= age).map((m) => ({ ...m, open: true }));
+      return { course, modules, ids: modules.flatMap((m) => m.ids) };
+    })
+    .filter((c) => c.modules.length > 0);
+}
+
+interface ServerCourse {
+  id: string;
+  modules: { id: string; open: boolean }[];
+}
+
+/** A school's catalogue, drawn from the app's own content. */
+function fromServer(courses: ServerCourse[], everythingOpen: boolean) {
+  const out: LibraryCourse[] = [];
+  let missing = 0;
+  for (const sc of courses) {
+    const course = catalogue.courses.find((c) => c.id === sc.id);
+    if (!course || !live(course)) {
+      missing += 1;
+      continue;
+    }
+    const modules: LibraryModule[] = [];
+    for (const sm of sc.modules) {
+      const m = course.modules.find((x) => x.id === sm.id);
+      if (m) modules.push({ ...m, open: everythingOpen || sm.open });
+    }
+    if (modules.length) out.push({ course, modules, ids: modules.flatMap((m) => m.ids) });
+  }
+  return { courses: out, missing };
+}
+
+const CACHE_KEY = 'gc-library';
+
+const LibraryContext = createContext<Library | null>(null);
+
+export function LibraryProvider({ profile, children }: { profile: Profile | null; children: ReactNode }) {
+  const [state, setState] = useState<{ status: Library['status']; courses: LibraryCourse[]; missing: number }>({ status: 'loading', courses: [], missing: 0 });
+  const [attempt, setAttempt] = useState(0);
+  const mode = profile?.mode;
+  const band = profile?.ageBand;
+
+  useEffect(() => {
+    let cancelled = false;
+    if (!mode || !band) {
+      setState({ status: 'ready', courses: [], missing: 0 });
+      return;
+    }
+    if (mode === 'trial') {
+      setState({ status: 'ready', courses: freeLibrary(band), missing: 0 });
+      return;
+    }
+    (async () => {
+      // A pupil's last copy first, so the courses show at once and offline.
+      if (mode === 'pupil') {
+        const cached = await AsyncStorage.getItem(CACHE_KEY).catch(() => null);
+        if (cached && !cancelled) {
+          try {
+            setState({ status: 'loading', ...fromServer(JSON.parse(cached), false) });
+          } catch {
+            // A damaged copy is fetched again below.
+          }
+        }
+      }
+      try {
+        const res = await get<{ courses: ServerCourse[] }>('/v1/catalogue');
+        if (cancelled) return;
+        if (mode === 'pupil') AsyncStorage.setItem(CACHE_KEY, JSON.stringify(res.courses)).catch(() => undefined);
+        setState({ status: 'ready', ...fromServer(res.courses, mode === 'staff') });
+      } catch (e) {
+        if (cancelled) return;
+        const offline = e instanceof ApiError && e.code === 'offline';
+        setState((s) => ({ ...s, status: offline ? 'offline' : 'error' }));
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [mode, band, attempt]);
+
+  const reload = useCallback(() => setAttempt((n) => n + 1), []);
+
+  const value = useMemo<Library>(() => {
+    const byId = new Map(state.courses.map((c) => [c.course.id, c]));
+    return {
+      ...state,
+      byId: (id) => byId.get(id),
+      courseIds: state.courses.map((c) => ({ id: c.course.id, ids: c.ids })),
+      reload,
+    };
+  }, [state, reload]);
+
+  return <LibraryContext.Provider value={value}>{children}</LibraryContext.Provider>;
+}
+
+export function useLibrary(): Library {
+  const library = useContext(LibraryContext);
+  if (!library) throw new Error('useLibrary needs the LibraryProvider');
+  return library;
+}
+
+/** Forgets the pupil's cached catalogue, when they sign out. */
+export const forgetLibrary = () => AsyncStorage.removeItem(CACHE_KEY).catch(() => undefined);
+
+const files = new Map<string, CourseFile>();
+
+/** A course's full content, loaded the first time it is needed. */
+export function courseFile(id: string): CourseFile | undefined {
+  let file = files.get(id);
+  if (!file && courseFiles[id]) {
+    file = courseFiles[id]();
+    files.set(id, file);
+  }
+  return file;
+}
+
+/** A course on its shelf, whether or not this person can open it (for covers of courses coming later). */
+export const summaryOf = (id: string) => catalogue.courses.find((c) => c.id === id);

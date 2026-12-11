@@ -1,6 +1,12 @@
 import { useState } from 'react';
-import { Body, Button, Choice, Field, Notice, Screen, Title } from '../ui';
+import { View } from 'react-native';
+import { Mark } from '../components/art';
 import { client, messageFor, saveProfile, type AgeBand, type Profile } from '../api';
+import { getRecord, updateMe } from '../learner';
+import { useNav } from '../nav';
+import { useSession } from '../session';
+import { useTheme } from '../theme';
+import { Body, Button, Choice, Field, Notice, Screen, TextButton, Title } from '../ui';
 
 const bands: { value: AgeBand; label: string }[] = [
   { value: 'under13', label: 'Under 13' },
@@ -13,7 +19,10 @@ const messages: Record<string, string> = {
   invalid_field: 'Check the code, your name and your age.',
 };
 
-export function Join({ onBack, onReady }: { onBack: () => void; onReady: (p: Profile) => void }) {
+export function Join() {
+  const t = useTheme();
+  const nav = useNav();
+  const session = useSession();
   const [code, setCode] = useState('');
   const [name, setName] = useState('');
   const [band, setBand] = useState<AgeBand | null>(null);
@@ -28,25 +37,30 @@ export function Join({ onBack, onReady }: { onBack: () => void; onReady: (p: Pro
       await client.joinClass(code.trim(), name.trim(), band);
       const profile: Profile = { mode: 'pupil', ageBand: band, name: name.trim() };
       await saveProfile(profile);
-      onReady(profile);
+      await session.ready(profile);
+      // The class's own record: Good Call talks to them by their first name.
+      if (!getRecord().me.character.name) updateMe((me) => ({ ...me, character: { ...me.character, name: name.trim().split(/\s+/)[0].slice(0, 20) } }));
     } catch (e) {
-      const code = e instanceof Error ? e.message : '';
-      setError(messages[code] ?? messageFor(e, "Couldn't connect. Check your connection and try again."));
-    } finally {
+      const c = e instanceof Error ? e.message : '';
+      setError(messages[c] ?? messageFor(e, "Couldn't connect. Check your connection and try again."));
       setBusy(false);
     }
   }
 
   return (
     <Screen>
+      <View style={{ alignItems: 'flex-start' }}>
+        <Mark size={40} />
+      </View>
       <Title>Join your class</Title>
       <Body muted>Your teacher has a code of six letters and numbers. Use your first name and the first letter of your surname only.</Body>
       <Field label="Class code" value={code} onChangeText={(v) => setCode(v.toUpperCase())} autoCapitalize="characters" autoCorrect={false} maxLength={12} />
       <Field label="First name and initial" value={name} onChangeText={setName} placeholder="For example, Sam K" autoCorrect={false} maxLength={30} />
       <Choice label="How old are you?" options={bands} value={band} onChange={setBand} />
-      <Button label={busy ? 'Joining…' : 'Join'} onPress={join} disabled={busy} />
-      <Button label="Back" kind="secondary" onPress={onBack} />
       {error ? <Notice role="alert">{error}</Notice> : null}
+      <Button label={busy ? 'Joining…' : 'Join'} onPress={join} disabled={busy} />
+      <TextButton label="Back" onPress={() => (nav.canGoBack ? nav.back() : nav.reset({ name: 'start' }))} />
+      <View style={{ height: t.rem }} />
     </Screen>
   );
 }

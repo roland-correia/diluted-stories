@@ -1,194 +1,269 @@
-import { useCallback, useEffect, useState } from 'react';
-import { BackHandler } from 'react-native';
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { BackHandler, View } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
+import * as SystemUI from 'expo-system-ui';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { clearProfile, client, loadProfile, onSignedOut, type CatalogueCourse, type CatalogueModule, type Profile } from './src/api';
-import { Screen, Body } from './src/ui';
-import { Welcome } from './src/screens/Welcome';
+import {
+  Lexend_300Light,
+  Lexend_400Regular,
+  Lexend_500Medium,
+  Lexend_600SemiBold,
+  Lexend_700Bold,
+  Lexend_800ExtraBold,
+  useFonts,
+} from '@expo-google-fonts/lexend';
+import { clearProfile, client, get, loadProfile, onSignedOut, type Me, type Profile } from './src/api';
+import { ThemeProvider, useTheme } from './src/theme';
+import { ActivityArea, useActivity } from './src/activity';
+import { eraseRecord, mergeAnswers, openRecord, type Answer } from './src/learner';
+import { forgetLibrary, LibraryProvider, useLibrary } from './src/library';
+import { NavContext, type Nav, type Route } from './src/nav';
+import { SessionContext, type Session } from './src/session';
+import { SettingsProvider, ToastProvider } from './src/components/shell';
+import { Opening } from './src/components/Opening';
+import { stopSpeaking } from './src/voice';
+import { Start } from './src/screens/Start';
 import { Join } from './src/screens/Join';
-import { Home } from './src/screens/Home';
-import { Episode } from './src/screens/Episode';
-import { Settings } from './src/screens/Settings';
 import { StaffStart } from './src/screens/StaffStart';
+import { Tabs } from './src/screens/Tabs';
+import { Course } from './src/screens/Course';
+import { Reader } from './src/screens/Reader';
+import { CharacterEditor } from './src/screens/CharacterEditor';
+import { Season, Seasons } from './src/screens/Season';
+import { Settings } from './src/screens/Settings';
 import { StaffHome } from './src/screens/StaffHome';
 import { ClassDetail } from './src/screens/ClassDetail';
 import { Admin } from './src/screens/Admin';
 import { Safeguarding } from './src/screens/Safeguarding';
 import { Coach } from './src/screens/Coach';
 
-// Keep the splash screen up until the app knows which screen to open, so a
-// "Loading" screen never flashes past. It closes without fading.
+// Keep the splash screen up until the app knows which screen to open and its font is
+// ready, so nothing flashes past in the wrong font. The opening screen takes over.
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
-type Route =
-  | { name: 'loading' }
-  | { name: 'welcome' }
-  | { name: 'join' }
-  | { name: 'staff-start' }
-  | { name: 'home' }
-  | { name: 'episode'; course: CatalogueCourse; module: CatalogueModule; coach: boolean }
-  | { name: 'coach'; course?: { courseId: string; moduleId: string; name: string } }
-  | { name: 'settings' }
-  // Staff
-  | { name: 'staff-home' }
-  | { name: 'preview' }
-  | { name: 'class'; id: string }
-  | { name: 'admin' }
-  | { name: 'safeguarding' };
-
-/** Where a signed-in person starts. */
-const homeFor = (p: Profile): Route => (p.mode === 'staff' ? { name: 'staff-home' } : { name: 'home' });
-
 export default function App() {
-  const [route, setRoute] = useState<Route>({ name: 'loading' });
-  const [profile, setProfile] = useState<Profile | null>(null);
+  const [fontsLoaded, fontError] = useFonts({
+    Lexend_300Light,
+    Lexend_400Regular,
+    Lexend_500Medium,
+    Lexend_600SemiBold,
+    Lexend_700Bold,
+    Lexend_800ExtraBold,
+  });
+  return (
+    <SafeAreaProvider>
+      <ThemeProvider fonts={fontsLoaded && !fontError}>
+        <ToastProvider>
+          <SettingsProvider>
+            <Root fontsDone={fontsLoaded || Boolean(fontError)} />
+          </SettingsProvider>
+        </ToastProvider>
+      </ThemeProvider>
+    </SafeAreaProvider>
+  );
+}
+
+/** Where a person starts. */
+const homeFor = (p: Profile | null): Route => (!p ? { name: 'start' } : p.mode === 'staff' ? { name: 'staff-home' } : { name: 'tabs', tab: 'home' });
+
+/** Opens the learner's record that goes with who is signed in. */
+const openRecordFor = (p: Profile | null) => openRecord(p?.mode === 'staff' ? 'memory' : p?.mode === 'pupil' ? 'pupil' : 'free');
+
+function Root({ fontsDone }: { fontsDone: boolean }) {
+  const t = useTheme();
+  const [profile, setProfile] = useState<Profile | null | undefined>(undefined);
+  const [stack, setStack] = useState<Route[]>([]);
+  const [opening, setOpening] = useState(true);
+  const [coach, setCoach] = useState(false);
+  const current = useRef<Profile | null>(null);
+  current.current = profile ?? null;
+
+  /** Back to the start. A pupil's class record and course list go with them: the server keeps their answers. */
+  const leave = useCallback(async () => {
+    stopSpeaking();
+    if (current.current?.mode === 'pupil') {
+      await eraseRecord('pupil');
+      await forgetLibrary();
+    }
+    await openRecord('free');
+    setProfile(null);
+    setCoach(false);
+    setStack([{ name: 'start' }]);
+  }, []);
 
   useEffect(() => {
     loadProfile()
       .catch(() => null)
-      .then((p) => {
+      .then(async (p) => {
+        await openRecordFor(p);
         setProfile(p);
-        setRoute(p ? homeFor(p) : { name: 'welcome' });
+        setStack([homeFor(p)]);
       });
     // If the sign-in can't be renewed, go back to the start.
     onSignedOut(() => {
       clearProfile();
-      setProfile(null);
-      setRoute({ name: 'welcome' });
+      leave();
     });
-  }, []);
+  }, [leave]);
 
+  const loaded = profile !== undefined && fontsDone;
   useEffect(() => {
-    if (route.name !== 'loading') SplashScreen.hide();
-  }, [route.name]);
+    if (loaded) SplashScreen.hide();
+  }, [loaded]);
 
-  // Where going back leads from each screen; null lets Android close the app as usual.
-  const backFrom = useCallback(
-    (r: Route): Route | null => {
-      const home: Route = profile ? homeFor(profile) : { name: 'welcome' };
-      switch (r.name) {
-        case 'join':
-        case 'staff-start':
-          return { name: 'welcome' };
-        case 'episode':
-          return profile?.mode === 'staff' ? { name: 'preview' } : { name: 'home' };
-        case 'coach':
-          return { name: 'home' };
-        case 'settings':
-        case 'preview':
-        case 'class':
-        case 'admin':
-        case 'safeguarding':
-          return home;
-        default:
-          return null;
+  // The window behind the app matches the background, so nothing flashes white.
+  useEffect(() => {
+    SystemUI.setBackgroundColorAsync(t.ground).catch(() => undefined);
+  }, [t.ground]);
+
+  // A pupil's answers: any saved offline go first, then those the server has (from
+  // another device, or before this copy of the app) are added to this device's.
+  useEffect(() => {
+    if (profile?.mode !== 'pupil') return;
+    let cancelled = false;
+    (async () => {
+      await client.flush().catch(() => undefined);
+      try {
+        const [progress, me] = await Promise.all([get<{ answers: Record<string, { optionIndex: number; call: Answer['call'] }> }>('/v1/me/progress'), get<Me>('/v1/me')]);
+        if (cancelled) return;
+        mergeAnswers(Object.fromEntries(Object.entries(progress.answers).map(([id, a]) => [id, { call: a.call, choice: a.optionIndex }])));
+        setCoach(Boolean(me.org?.coachEnabled));
+      } catch {
+        // Offline: this device's answers stand until the next time.
       }
-    },
-    [profile],
-  );
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [profile]);
 
-  // Android's back button steps back a screen rather than closing the app.
+  const nav = useMemo<Nav>(() => {
+    const top = stack[stack.length - 1] ?? { name: 'start' };
+    const change = (next: (s: Route[]) => Route[]) => {
+      stopSpeaking();
+      setStack(next);
+    };
+    return {
+      route: top,
+      push: (route) => change((s) => [...s, route]),
+      replace: (route) => change((s) => [...s.slice(0, -1), route]),
+      back: () => change((s) => (s.length > 1 ? s.slice(0, -1) : s)),
+      reset: (route) => change(() => [route]),
+      canGoBack: stack.length > 1,
+    };
+  }, [stack]);
+
+  // Android's back button steps back a screen, then to Home, before it closes the app.
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      const to = backFrom(route);
-      if (to) setRoute(to);
-      return Boolean(to);
+      if (stack.length > 1) {
+        nav.back();
+        return true;
+      }
+      const top = stack[0];
+      if (top?.name === 'tabs' && top.tab !== 'home') {
+        nav.reset({ name: 'tabs', tab: 'home' });
+        return true;
+      }
+      if (top?.name === 'join' || top?.name === 'staff-start') {
+        nav.reset({ name: 'start' });
+        return true;
+      }
+      return false;
     });
     return () => sub.remove();
-  }, [route, backFrom]);
+  }, [stack, nav]);
 
-  const ready = (p: Profile) => {
+  const ready = useCallback(async (p: Profile) => {
+    await openRecordFor(p);
     setProfile(p);
-    setRoute(homeFor(p));
-  };
-  const signedOut = () => {
-    setProfile(null);
-    setRoute({ name: 'welcome' });
-  };
-  const go = (r: Route) => () => setRoute(r);
-  const back = () => setRoute(backFrom(route) ?? (profile ? homeFor(profile) : { name: 'welcome' }));
+    setStack([homeFor(p)]);
+  }, []);
 
+  const signedOut = leave;
+
+  const session = useMemo<Session>(
+    () => ({ profile: profile ?? null, ready, signedOut, setProfile: (p) => setProfile(p), coach }),
+    [profile, ready, signedOut, coach],
+  );
+
+  if (!loaded) return <View style={{ flex: 1, backgroundColor: t.ground }} />;
+
+  return (
+    <SessionContext.Provider value={session}>
+      <NavContext.Provider value={nav}>
+        <LibraryProvider profile={profile ?? null}>
+          <StatusBar style={t.scheme === 'dark' ? 'light' : 'dark'} />
+          <ActivityArea>
+            <Learner enabled={profile?.mode === 'trial' || profile?.mode === 'pupil'} />
+            <Screens route={nav.route} profile={profile ?? null} />
+          </ActivityArea>
+          {opening ? <Opening onDone={() => setOpening(false)} /> : null}
+        </LibraryProvider>
+      </NavContext.Provider>
+    </SessionContext.Provider>
+  );
+}
+
+/** The activity clock and celebrations, for a learner whose record is kept. */
+function Learner({ enabled }: { enabled: boolean }) {
+  const library = useLibrary();
+  useActivity(enabled, library.courseIds);
+  return null;
+}
+
+function Screens({ route, profile }: { route: Route; profile: Profile | null }) {
+  const nav = useContext(NavContext)!;
+  const session = useContext(SessionContext)!;
   // After a school is deleted, every account in it is gone: forget this device's sign-in.
   const schoolDeleted = async () => {
     await client.signOut().catch(() => undefined);
     await clearProfile();
-    signedOut();
+    session.signedOut();
   };
-
-  let screen;
-  if (route.name === 'loading') {
-    screen = (
-      <Screen>
-        <Body muted>Loading…</Body>
-      </Screen>
-    );
-  } else if (route.name === 'join') {
-    screen = <Join onBack={go({ name: 'welcome' })} onReady={ready} />;
-  } else if (route.name === 'staff-start') {
-    screen = <StaffStart onBack={go({ name: 'welcome' })} onReady={ready} />;
-  } else if (!profile || route.name === 'welcome') {
-    screen = <Welcome onJoin={go({ name: 'join' })} onStaff={go({ name: 'staff-start' })} onReady={ready} />;
-  } else if (route.name === 'episode') {
-    screen = (
-      <Episode
-        profile={profile}
-        course={route.course}
-        module={route.module}
-        coach={route.coach}
-        onDone={back}
-        onCoach={go({ name: 'coach', course: { courseId: route.course.id, moduleId: route.module.id, name: route.module.name } })}
-      />
-    );
-  } else if (route.name === 'coach') {
-    screen = <Coach profile={profile} course={route.course} onBack={back} />;
-  } else if (route.name === 'settings') {
-    screen = <Settings profile={profile} onBack={back} onSignedOut={signedOut} />;
-  } else if (profile.mode === 'staff') {
-    if (route.name === 'preview') {
-      screen = (
-        <Home
-          profile={profile}
-          onOpen={(course, module) => setRoute({ name: 'episode', course, module, coach: false })}
-          onSettings={go({ name: 'settings' })}
-          onCoach={() => undefined}
-          onBack={back}
-        />
-      );
-    } else if (route.name === 'class') {
-      screen = <ClassDetail classId={route.id} onBack={back} />;
-    } else if (route.name === 'admin' && profile.role === 'admin') {
-      screen = <Admin profile={profile} onBack={back} onSchoolDeleted={schoolDeleted} />;
-    } else if (route.name === 'safeguarding' && profile.isDsl) {
-      screen = <Safeguarding profile={profile} onBack={back} />;
-    } else {
-      screen = (
+  switch (route.name) {
+    case 'start':
+      return <Start />;
+    case 'join':
+      return <Join />;
+    case 'staff-start':
+      return <StaffStart onBack={() => nav.reset({ name: 'start' })} onReady={session.ready} />;
+    case 'tabs':
+      return profile ? <Tabs tab={route.tab} focus={route.focus} category={route.category} /> : <Start />;
+    case 'course':
+      return <Course id={route.id} />;
+    case 'reader':
+      return <Reader id={route.id} step={route.step} />;
+    case 'character':
+      return <CharacterEditor />;
+    case 'seasons':
+      return <Seasons />;
+    case 'season':
+      return <Season id={route.id} />;
+    case 'account':
+      return profile ? <Settings profile={profile} onBack={nav.back} onSignedOut={session.signedOut} /> : <Start />;
+    case 'coach':
+      return profile ? <Coach profile={profile} course={route.course} onBack={nav.back} /> : <Start />;
+    case 'staff-home':
+      return profile?.mode === 'staff' ? (
         <StaffHome
           profile={profile}
-          onProfile={setProfile}
-          onClass={(id) => setRoute({ name: 'class', id })}
-          onPreview={go({ name: 'preview' })}
-          onAdmin={go({ name: 'admin' })}
-          onSafeguarding={go({ name: 'safeguarding' })}
-          onSettings={go({ name: 'settings' })}
+          onProfile={session.setProfile}
+          onClass={(id) => nav.push({ name: 'class', id })}
+          onPreview={() => nav.push({ name: 'tabs', tab: 'home' })}
+          onAdmin={() => nav.push({ name: 'admin' })}
+          onSafeguarding={() => nav.push({ name: 'safeguarding' })}
+          onSettings={() => nav.push({ name: 'account' })}
         />
+      ) : (
+        <Start />
       );
-    }
-  } else {
-    screen = (
-      <Home
-        profile={profile}
-        onOpen={(course, module, coach) => setRoute({ name: 'episode', course, module, coach })}
-        onSettings={go({ name: 'settings' })}
-        onCoach={go({ name: 'coach' })}
-      />
-    );
+    case 'class':
+      return profile?.mode === 'staff' ? <ClassDetail classId={route.id} onBack={nav.back} /> : <Start />;
+    case 'admin':
+      return profile?.mode === 'staff' && profile.role === 'admin' ? <Admin profile={profile} onBack={nav.back} onSchoolDeleted={schoolDeleted} /> : <Start />;
+    case 'safeguarding':
+      return profile?.mode === 'staff' && profile.isDsl ? <Safeguarding profile={profile} onBack={nav.back} /> : <Start />;
   }
-
-  return (
-    <SafeAreaProvider>
-      <StatusBar style="auto" />
-      {screen}
-    </SafeAreaProvider>
-  );
 }
