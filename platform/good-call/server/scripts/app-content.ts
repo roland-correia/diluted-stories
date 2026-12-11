@@ -267,6 +267,7 @@ for (const [id, set] of Object.entries<any>(site.sets)) {
     live: true,
     minAge: minAgeOf(id),
     intro: set.intro,
+    ...('introYounger' in set ? { introYounger: set.introYounger } : {}),
     note: set.note,
     rules: set.rules,
     questions: entries.length,

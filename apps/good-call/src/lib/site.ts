@@ -40,6 +40,11 @@ export const sets = {
     blurb: 'For men and boys: swap guessing for asking, and impulse for choice',
     intro:
       'Respect First helps men and older boys swap guessing for asking, and impulse for choice. Its five short modules cover reading signals honestly, consent as the law defines it, seeing people rather than bodies, how porn differs from real life, and how to change a habit that is not working for you. Every answer comes with its reasoning, and nothing here is meant to shame anyone.',
+    // Under 16, the last two modules are hidden (src/lib/ages.ts), so the intro leaves them out.
+    introYounger: {
+      below: 16,
+      text: 'Respect First helps men and older boys swap guessing for asking, and impulse for choice. Its three short modules cover reading signals honestly, consent as the law defines it, and seeing people rather than bodies. Every answer comes with its reasoning, and nothing here is meant to shame anyone.',
+    },
     note: 'For men and boys aged 13 and over. The last two modules talk about porn directly and are for ages 16 and over. Nothing is described in detail. Where the law is mentioned, it is the law in England and Wales.',
     rules: [
       'The only reliable sign of what someone wants is what they tell you, clearly and freely.',
