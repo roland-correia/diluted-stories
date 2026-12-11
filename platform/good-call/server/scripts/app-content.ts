@@ -20,6 +20,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import type { Content } from '../src/content.ts';
+import { isMotion } from '../../client/src/scene-frames.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const web = resolve(here, '../../../../apps/good-call');
@@ -92,13 +93,28 @@ function speech(pieces: string[]) {
 
 // ---------------------------------------------------------------- scenes
 
-/** React Native's SVG reads colours as rgba(r, g, b, a), and has no CSS animations. */
+/**
+ * The parts of a scene that move on the website (.scene .twinkle and the rest in
+ * global.css). The app has no CSS, so each keeps its motion as data-motion, and any
+ * delay as data-delay in seconds; client/src/scene-frames.ts says how, and
+ * app/src/components/SceneMotion.tsx moves them.
+ */
+function motionOf(classes: string): string | undefined {
+  const names = classes.split(/\s+/);
+  // "sweep sweep-2" is the second beam: its own pivot and timing.
+  return names.includes('sweep-2') ? 'sweep-2' : names.find(isMotion);
+}
+
+/** React Native's SVG reads colours as rgba(r, g, b, a), and has no CSS. */
 function forNative(svg: string): string {
   return svg
     .replace(/rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)/g, 'rgba($1, $2, $3, $4)')
-    .replace(/\s*style="animation-delay:[^"]*"/g, '')
-    .replace(/\s*class="[^"]*"/g, '')
-    .replace(/\s*(aria-hidden|focusable|pointer-events|data-[a-z-]+)="[^"]*"/g, '')
+    .replace(/\s*style="animation-delay:([\d.]+)s"/g, ' data-delay="$1"')
+    .replace(/\s*class="([^"]*)"/g, (_all, classes: string) => {
+      const motion = motionOf(classes);
+      return motion ? ` data-motion="${motion}"` : '';
+    })
+    .replace(/\s*(aria-hidden|focusable|pointer-events|data-(?!motion|delay)[a-z-]+)="[^"]*"/g, '')
     .replace(/\s+\/>/g, '/>')
     .replace(/>\s+</g, '><');
 }
@@ -267,6 +283,7 @@ for (const [id, set] of Object.entries<any>(site.sets)) {
     live: true,
     minAge: minAgeOf(id),
     intro: set.intro,
+    ...('introYounger' in set ? { introYounger: set.introYounger } : {}),
     note: set.note,
     rules: set.rules,
     questions: entries.length,

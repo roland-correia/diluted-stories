@@ -76,7 +76,16 @@ const minAge = minAgeOf(id);
 
     <section class="group course-text" aria-labelledby="about-title">
       <h2 id="about-title">About this course</h2>
-      <p>{set.intro}</p>
+      {
+        'introYounger' in set ? (
+          <>
+            <p data-min-age={set.introYounger.below}>{set.intro}</p>
+            <p data-below-age={set.introYounger.below}>{set.introYounger.text}</p>
+          </>
+        ) : (
+          <p>{set.intro}</p>
+        )
+      }
       <p class="notice">{set.note}</p>
     </section>
 

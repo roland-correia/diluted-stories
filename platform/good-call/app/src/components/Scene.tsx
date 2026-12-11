@@ -4,16 +4,15 @@
 
 import { forwardRef, memo, useState } from 'react';
 import { View } from 'react-native';
-import { SvgXml } from 'react-native-svg';
 import type { SceneArt } from '../content-types';
 import { useTheme } from '../theme';
 import { Character, type CharacterHandle } from './Character';
+import { SceneDrawing } from './SceneMotion';
 
 const ratios = { wide: 21 / 9, tall: 16 / 9, thumb: 4 / 3 } as const;
 
-const Art = memo(function Art({ svg, width, height }: { svg: string; width: number; height: number }) {
-  return <SvgXml xml={svg} width={width} height={height} />;
-});
+/** The drawing moves gently, as on the website, except in small thumbnails and with reduced motion. */
+const Art = memo(SceneDrawing);
 
 export const Scene = forwardRef<CharacterHandle, { art: SceneArt | undefined; cast?: string; size?: keyof typeof ratios; flat?: boolean }>(function Scene({ art, cast, size = 'wide', flat }, ref) {
   const t = useTheme();
@@ -32,7 +31,7 @@ export const Scene = forwardRef<CharacterHandle, { art: SceneArt | undefined; ca
       {art && width > 0 ? (
         <>
           <View style={{ position: 'absolute', left: ox, top: oy }}>
-            <Art svg={art.svg} width={360 * s} height={200 * s} />
+            <Art svg={art.svg} width={360 * s} height={200 * s} still={t.reduced || size === 'thumb'} />
           </View>
           <View style={{ position: 'absolute', left: ox + art.me.x * s, top: oy + art.me.y * s }}>
             <Character ref={ref} cast={cast} height={art.me.height * s} />

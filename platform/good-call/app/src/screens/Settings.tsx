@@ -6,6 +6,8 @@ import { saveText, today } from '../files';
 export function Settings({ profile, onBack, onSignedOut }: { profile: Profile; onBack: () => void; onSignedOut: () => void }) {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [confirmLeave, setConfirmLeave] = useState(false);
+  /** Answers still on this phone, not yet sent to the class: lost if a pupil signs out now. */
+  const [unsent, setUnsent] = useState(0);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [current, setCurrent] = useState('');
@@ -16,6 +18,14 @@ export function Settings({ profile, onBack, onSignedOut }: { profile: Profile; o
     await client.signOut();
     await clearProfile();
     onSignedOut();
+  }
+
+  /** Before a pupil confirms signing out: sends what it can, and counts what is still waiting. */
+  async function askToLeave() {
+    setConfirmDelete(false);
+    setConfirmLeave(true);
+    const result = await client.flush().catch(() => null);
+    setUnsent(result ? result.waiting : (await client.pending()).length);
   }
 
   async function exportData() {
@@ -117,12 +127,18 @@ export function Settings({ profile, onBack, onSignedOut }: { profile: Profile; o
           {/* A pupil has no password, so signing out can't be undone. */}
           {confirmLeave ? (
             <Reveal>
+              {unsent > 0 ? (
+                <Notice role="alert">
+                  {unsent === 1 ? "1 answer hasn't" : `${unsent} answers haven't`} reached your class yet. If you sign out now,{' '}
+                  {unsent === 1 ? 'it will' : 'they will'} be lost. Connect to the internet and come back here first: {unsent === 1 ? 'it' : 'they'} will be sent.
+                </Notice>
+              ) : null}
               <Notice role="alert">You can't sign back in to this account. To use Good Call again, you'd join with your class code and start again from the beginning.</Notice>
               <Button label="Sign out" kind="danger" onPress={leave} disabled={busy} />
               <Button label="Stay signed in" kind="secondary" onPress={() => setConfirmLeave(false)} />
             </Reveal>
           ) : (
-            <Button label="Sign out" kind="secondary" onPress={() => { setConfirmDelete(false); setConfirmLeave(true); }} />
+            <Button label="Sign out" kind="secondary" onPress={askToLeave} />
           )}
           {deletion}
         </>

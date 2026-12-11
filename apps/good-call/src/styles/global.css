@@ -432,7 +432,8 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 .book-hero {
   position: relative; display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center;
   margin: 0 -1.15rem; padding: 1rem 1.15rem 1.6rem;
-  background: radial-gradient(90% 70% at 50% 30%, color-mix(in srgb, var(--c1) 55%, transparent), transparent 75%);
+  /* 66% wide, so it has faded out at the sides where the column is narrower than the screen. */
+  background: radial-gradient(66% 70% at 50% 30%, color-mix(in srgb, var(--c1) 55%, transparent), transparent 75%);
 }
 .book-nav { display: flex; justify-content: space-between; align-items: center; width: 100%; }
 .book-hero .cover-wrap { width: min(52vw, 13.5rem); perspective: 900px; }
@@ -1405,6 +1406,10 @@ html[data-age='13'] [data-min-age='16'], html[data-age='13'] [data-min-age='18']
 html[data-age='13'] li:has(> [data-min-age='16']), html[data-age='13'] li:has(> [data-min-age='18']), html[data-age='16'] li:has(> [data-min-age='18']) {
   display: none !important;
 }
+/* The other way round: text only for those known to be under an age, such as a course
+   intro that leaves out the modules they can't see. Hidden until the age is known. */
+[data-below-age] { display: none; }
+html[data-age='13'] [data-below-age='16'], html[data-age='13'] [data-below-age='18'], html[data-age='16'] [data-below-age='18'] { display: revert; }
 .age-gate { display: none; }
 .age-gate {
   flex-direction: column; align-items: center; gap: 0.9rem; width: min(30rem, calc(100% - 2.5rem)); margin: 3rem auto 0; padding: 1.6rem 1.25rem;

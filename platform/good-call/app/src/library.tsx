@@ -36,6 +36,8 @@ export interface Library {
   /** Courses a pupil's school shows that this copy of the app doesn't have yet. */
   missing: number;
   byId: (id: string) => LibraryCourse | undefined;
+  /** This person's age, as the lowest age of their age group (0 under 13). */
+  age: number;
   /** Whether a course goes on this person's shelves: one they can open, or one coming later for their age. */
   shows: (course: CourseSummary) => boolean;
   /** For the learner's facts: every visible course's question ids. */
@@ -145,6 +147,7 @@ export function LibraryProvider({ profile, children }: { profile: Profile | null
     const age = band ? ages[band] : 0;
     return {
       ...state,
+      age,
       byId: (id) => byId.get(id),
       shows: (course) => (course.live ? byId.has(course.id) : (course.minAge ?? ageOf('adult')) <= age),
       courseIds: state.courses.map((c) => ({ id: c.course.id, ids: c.ids })),
