@@ -32,25 +32,9 @@ const webSeasons: { id: string; name: string; set: string; episodes: string[] }[
   ? (await lib('seasons.ts')).seasons
   : [];
 
-// The youngest age each course is written for, from its own note on the website.
-// To confirm with each course's reviewer before schools use it.
-const courseAge: Record<string, number> = {
-  consent: 18,
-  'respect-first': 13,
-  online: 16,
-  'online-teen': 13,
-  racism: 18,
-  interview: 16,
-  administrator: 16,
-  'customer-service': 16,
-  'work-tests': 16,
-};
-const DEFAULT_AGE = 18;
-// Modules written for an older age than the rest of their course.
-const moduleAge: Record<string, number> = {
-  'respect-first/porn': 16,
-  'respect-first/habit': 16,
-};
+// Who each course and module is written for, shared with the website and the app.
+const { minAgeOf, moduleMinAge } = await lib('ages.ts');
+
 // Sex education modules, used only where site.ts does not mark a `strand` itself.
 const sexEducationFallback = new Set([
   'consent/intimacy',
@@ -109,13 +93,13 @@ for (const [courseId, set] of Object.entries<any>(site.sets)) {
       name: section.name,
       blurb: section.blurb,
       sexEducation: hasStrands ? section.strand === 'sex' : sexEducationFallback.has(key),
-      minAge: Math.max(courseAge[courseId] ?? DEFAULT_AGE, moduleAge[key] ?? 0),
+      minAge: moduleMinAge(courseId, section.id),
       scenarios: inModule.map((e) => `${courseId}/${e.slug}`),
       words,
       learned,
     });
   }
-  courses.push({ id: courseId, name: set.name, group: set.group, minAge: courseAge[courseId] ?? DEFAULT_AGE, modules });
+  courses.push({ id: courseId, name: set.name, group: set.group, minAge: minAgeOf(courseId), modules });
 }
 
 const seasons: Season[] = webSeasons

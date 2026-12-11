@@ -11,6 +11,7 @@ import { getLiveSets } from '../../lib/scenarios';
 import { achievements, POINTS } from '../../lib/game';
 import { badgeIcons } from '../../lib/icons';
 import { href } from '../../lib/paths';
+import { AGE_BANDS } from '../../lib/ages';
 
 const liveSets = await getLiveSets();
 ---
@@ -139,6 +140,20 @@ const liveSets = await getLiveSets();
 
   <section class="group" aria-labelledby="settings-title">
     <h2 id="settings-title">Settings</h2>
+    <fieldset id="your-age" class="age-setting" data-age-setting hidden>
+      <legend>Your age group</legend>
+      <div class="seg">
+        {
+          AGE_BANDS.map((band) => (
+            <label>
+              <input type="radio" name="profile-age" value={band.id} />
+              <span>{band.label}</span>
+            </label>
+          ))
+        }
+      </div>
+      <p class="fine" data-age-shows aria-live="polite"></p>
+    </fieldset>
     <button type="button" class="btn ghost block" data-open-settings aria-haspopup="dialog">Reading settings</button>
     <button type="button" class="btn ghost block" data-wipe aria-haspopup="dialog">Delete all my Good Call data</button>
   </section>

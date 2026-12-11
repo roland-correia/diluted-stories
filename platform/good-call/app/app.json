@@ -39,7 +39,10 @@
             "backgroundColor": "#08100b"
           }
         }
-      ]
+      ],
+      "expo-font",
+      "expo-audio",
+      "expo-sharing"
     ]
   }
 }

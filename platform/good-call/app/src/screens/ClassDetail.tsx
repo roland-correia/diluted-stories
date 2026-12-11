@@ -3,6 +3,7 @@ import { Share, Text, View } from 'react-native';
 import { Body, Button, Card, Field, Heading, Notice, Reveal, Screen, Status, Small, TextButton, Title, Toggle } from '../ui';
 import { get, messageFor, send } from '../api';
 import { useTheme } from '../theme';
+import { StaffBar } from '../components/shell';
 
 interface Pupil {
   id: string;
@@ -109,7 +110,7 @@ export function ClassDetail({ classId, onBack }: { classId: string; onBack: () =
   const saveName = () => act(() => send('PATCH', `/v1/classes/${classId}`, { name: name.trim() }), 'Renamed.').then((ok) => ok && setRenaming(false));
 
   return (
-    <Screen footer={message ? <Status message={message} onDismiss={() => setMessage('')} /> : undefined}>
+    <Screen header={<StaffBar />} footer={message ? <Status message={message} onDismiss={() => setMessage('')} /> : undefined}>
       <TextButton label="‹ Classes" onPress={onBack} />
       {renaming ? (
         <>
@@ -127,7 +128,7 @@ export function ClassDetail({ classId, onBack }: { classId: string; onBack: () =
 
       <Heading>Class code</Heading>
       <Card>
-        <Text accessibilityLabel={`Class code ${cls.code.split('').join(' ')}`} selectable style={{ color: t.ink, fontSize: 34, fontWeight: '800', letterSpacing: 4, textAlign: 'center' }}>
+        <Text accessibilityLabel={`Class code ${cls.code.split('').join(' ')}`} selectable style={{ ...t.font(800), color: t.ink, fontSize: (34 * t.rem) / 16, letterSpacing: 4, textAlign: 'center' }}>
           {cls.code}
         </Text>
         <Small>Pupils join in the app with this code, their first name and initial, and their age.</Small>
@@ -151,7 +152,7 @@ export function ClassDetail({ classId, onBack }: { classId: string; onBack: () =
       {students.length === 0 ? <Body muted>No one has joined yet.</Body> : null}
       {students.map((p) => (
         <Card key={p.id}>
-          <Text style={{ color: t.ink, fontSize: 18, fontWeight: '700' }}>{p.name}</Text>
+          <Text style={{ ...t.font(700), color: t.ink, fontSize: (18 * t.rem) / 16 }}>{p.name}</Text>
           <Small>{p.started ? 'Started' : 'Not started yet'}</Small>
           <Toggle
             label="Withdrawn from sex education"
@@ -212,7 +213,7 @@ function ResultsView({ results }: { results: Results | null }) {
       {results.notStarted.length ? <Small>Not started yet: {results.notStarted.join(', ')}</Small> : <Small>Everyone has started.</Small>}
       {results.episodes.map((e) => (
         <Card key={`${e.course}/${e.module}`}>
-          <Text style={{ color: t.ink, fontSize: 17, fontWeight: '700' }}>{e.name}</Text>
+          <Text style={{ ...t.font(700), color: t.ink, fontSize: (17 * t.rem) / 16 }}>{e.name}</Text>
           <Small>
             {e.completed} of {results.students} finished
           </Small>
@@ -220,7 +221,7 @@ function ResultsView({ results }: { results: Results | null }) {
       ))}
       {results.scenarios.map((s) => (
         <Card key={s.scenarioId}>
-          <Text style={{ color: t.ink, fontSize: 17, fontWeight: '700' }}>{s.title}</Text>
+          <Text style={{ ...t.font(700), color: t.ink, fontSize: (17 * t.rem) / 16 }}>{s.title}</Text>
           {s.goodCallRate === null ? (
             <Small>Shown once {MIN_GROUP} pupils have answered, so no one can be singled out.</Small>
           ) : (
@@ -275,14 +276,14 @@ function CourseReleases({
   };
   return (
     <Card>
-      <Text style={{ color: t.ink, fontSize: 18, fontWeight: '700' }}>{course.name}</Text>
+      <Text style={{ ...t.font(700), color: t.ink, fontSize: (18 * t.rem) / 16 }}>{course.name}</Text>
       <Small>{held ? 'Released one episode at a time.' : 'Every episode is open.'}</Small>
       {course.modules.map((m) => {
         const s = status(m.id);
         return (
           <View key={m.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap', paddingVertical: 4 }}>
             <View style={{ flex: 1, minWidth: 160 }}>
-              <Text style={{ color: t.ink, fontSize: 16, fontWeight: '600' }}>{m.name}</Text>
+              <Text style={{ ...t.font(600), color: t.ink, fontSize: (16 * t.rem) / 16 }}>{m.name}</Text>
               <Small>
                 {s}
                 {m.sexEducation ? ' · Sex education' : ''}

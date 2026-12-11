@@ -1,93 +1,268 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Text, View } from 'react-native';
-import { Body, Button, Card, Heading, Notice, Screen, Title } from '../ui';
-import { ApiError, client, get, type CatalogueCourse, type CatalogueModule, type Me, type Profile } from '../api';
-import { useTheme } from '../theme';
+// Home, as on the website: a greeting by name with the learner's character, today's
+// goal, "Did you try it?" for a habit they planned, the course to continue, the
+// shelves of books, seasons and a way to search everything.
 
-export function Home({
-  profile,
-  onOpen,
-  onSettings,
-  onCoach,
-  onBack,
-}: {
-  profile: Profile;
-  onOpen: (course: CatalogueCourse, module: CatalogueModule, coach: boolean) => void;
-  onSettings: () => void;
-  onCoach: () => void;
-  /** Staff previewing the courses go back to their classes. */
-  onBack?: () => void;
-}) {
+import { useEffect, useState } from 'react';
+import { Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import { Book, describe, greeting, ModuleBar, nextModule, percentOf, useCourseStates } from '../components/books';
+import { Portrait } from '../components/Character';
+import { Cover } from '../components/Cover';
+import { Footer } from '../components/shell';
+import { Icon, Ring } from '../components/art';
+import { catalogue } from '../content';
+import { client } from '../api';
+import { dueCheckIn, updateMe, useRecord, type Plan } from '../learner';
+import { useLibrary } from '../library';
+import { useNav } from '../nav';
+import { useSession } from '../session';
+import { mix, useTheme } from '../theme';
+import { Button, Kicker, Notice, T, TextButton } from '../ui';
+import { DAILY_GOAL, dayKey, POINTS } from '../website';
+
+const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+export function Home() {
   const t = useTheme();
-  const [courses, setCourses] = useState<CatalogueCourse[] | null>(null);
-  const [done, setDone] = useState<string[]>([]);
-  const [error, setError] = useState('');
+  const nav = useNav();
+  const { profile, coach } = useSession();
+  const library = useLibrary();
+  const record = useRecord();
+  const states = useCourseStates();
+  const { width } = useWindowDimensions();
   const [waiting, setWaiting] = useState(0);
-  const [coach, setCoach] = useState(false);
 
-  const load = useCallback(async () => {
-    setError('');
-    try {
-      if (profile.mode === 'pupil') {
-        // Answers saved on this device go first, so the progress below counts them.
-        setWaiting((await client.flush()).waiting);
-        const [catalogue, progress, me] = await Promise.all([
-          get<{ courses: CatalogueCourse[] }>('/v1/catalogue'),
-          get<{ episodesDone: string[] }>('/v1/me/progress'),
-          get<Me>('/v1/me'),
-        ]);
-        setDone(progress.episodesDone);
-        setCoach(Boolean(me.org?.coachEnabled));
-        setCourses(catalogue.courses);
-      } else {
-        const path = profile.mode === 'trial' ? `/v1/public/catalogue?ageBand=${profile.ageBand}` : '/v1/catalogue';
-        setCourses((await get<{ courses: CatalogueCourse[] }>(path)).courses);
-      }
-    } catch (e) {
-      setError(e instanceof ApiError && e.code === 'offline' ? "You're offline. Connect to load your courses." : "Couldn't load your courses. Try again.");
-      if (profile.mode === 'pupil') setWaiting((await client.pending()).length);
-    }
-  }, [profile]);
-
+  // A pupil's answers saved offline, waiting to be sent.
   useEffect(() => {
-    load();
-  }, [load]);
+    if (profile?.mode !== 'pupil') return;
+    let live = true;
+    const check = () =>
+      client
+        .pending()
+        .then((p) => live && setWaiting(p.length))
+        .catch(() => undefined);
+    check();
+    const timer = setInterval(check, 10000);
+    return () => {
+      live = false;
+      clearInterval(timer);
+    };
+  }, [profile?.mode, record.progress]);
+
+  const name = record.me.character.name.trim();
+  const today = record.stats.counts[dayKey()] ?? 0;
+  const met = today >= DAILY_GOAL;
+
+  // Continue learning: the course read most recently, if it is unfinished; otherwise any started and unfinished.
+  const unfinished = (id?: string) => {
+    const s = id ? states.get(id) : undefined;
+    return s && s.answered > 0 && !s.complete ? s : undefined;
+  };
+  const pick = unfinished(record.me.lastCourse) ?? [...states.values()].find((s) => s.answered > 0 && !s.complete);
+  const continuing = pick ? library.byId(pick.id) : undefined;
+  const next = continuing ? nextModule(continuing, record.progress) : undefined;
+
+  const shelves = catalogue.shelves
+    .map((shelf) => ({
+      ...shelf,
+      books: catalogue.courses.filter((c) => c.group === shelf.id && library.shows(c)),
+    }))
+    // A shelf with nothing this learner can open (only books coming later) isn't shown.
+    .filter((shelf) => shelf.books.some((c) => c.live));
+  const seasons = catalogue.seasons.filter((s) => library.byId(s.set));
+  const avatar = width <= 352 ? t.rem * 4.75 : t.rem * 5.75;
 
   return (
-    <Screen footer={onBack ? <Button label="Back to classes" kind="secondary" onPress={onBack} /> : <Button label="Settings" kind="secondary" onPress={onSettings} />}>
-      <Title>{profile.mode === 'staff' ? 'Preview the courses' : profile.mode === 'pupil' && profile.name ? `Hi, ${profile.name.split(' ')[0]}` : 'Try Good Call'}</Title>
-      {profile.mode === 'trial' ? <Body muted>The first episode of each course is open. Join a class for the rest.</Body> : null}
-      {profile.mode === 'staff' ? <Body muted>Every episode your school shows, as pupils see it. Your answers aren't saved.</Body> : null}
-      {coach ? <Button label="Ask the coach" kind="secondary" onPress={onCoach} hint="An AI that answers questions about the course" /> : null}
-      {waiting > 0 ? <Notice>Some answers are saved on this device. They'll be sent when you're back online.</Notice> : null}
-      {error ? (
-        <>
-          <Notice role="alert">{error}</Notice>
-          <Button label="Try again" kind="secondary" onPress={load} />
-        </>
+    <>
+      {profile?.mode === 'staff' ? (
+        <View style={{ gap: 10 }}>
+          <Notice>A preview of every course your school shows, as pupils see it. Your answers here aren't saved.</Notice>
+          <Button kind="secondary" label="Back to classes" onPress={() => nav.reset({ name: 'staff-home' })} />
+        </View>
       ) : null}
-      {!courses && !error ? <Body muted>Loading the courses…</Body> : null}
-      {courses && courses.length === 0 ? <Notice>There's nothing here for your age yet. Ask your teacher what to try.</Notice> : null}
-      {courses?.map((course) => (
-        <View key={course.id} style={{ gap: 10 }}>
-          <Heading>{course.name}</Heading>
-          {course.modules.map((m) => {
-            const finished = done.includes(`${course.id}/${m.id}`);
-            const status = finished ? 'Done' : m.open ? '' : profile.mode === 'trial' ? 'Join a class to open' : 'Not released yet';
-            return (
-              <Card
-                key={m.id}
-                onPress={m.open ? () => onOpen(course, m, coach) : undefined}
-                label={`${m.name}. ${m.blurb}.${status ? ` ${status}.` : ''}`}
-              >
-                <Text style={{ color: m.open ? t.ink : t.muted, fontSize: 18, fontWeight: '700' }}>{m.name}</Text>
-                <Text style={{ color: t.muted, fontSize: 16, lineHeight: 22 }}>{m.blurb}</Text>
-                {status ? <Text style={{ color: finished ? t.best.ink : t.muted, fontSize: 15, fontWeight: '600' }}>{status}</Text> : null}
-              </Card>
-            );
-          })}
+      {waiting > 0 ? <Notice>Some answers are saved on this device. They'll be sent when you're back online.</Notice> : null}
+      {library.status === 'offline' && library.courses.length === 0 ? (
+        <View style={{ gap: 10 }}>
+          <Notice role="alert">You're offline. Connect to load your courses.</Notice>
+          <Button kind="secondary" label="Try again" onPress={library.reload} />
+        </View>
+      ) : null}
+      {library.status === 'error' ? (
+        <View style={{ gap: 10 }}>
+          <Notice role="alert">Couldn't load your courses. Try again.</Notice>
+          <Button kind="secondary" label="Try again" onPress={library.reload} />
+        </View>
+      ) : null}
+      {library.missing > 0 ? <Notice>Your school has more courses for you. Update the app to see them.</Notice> : null}
+
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.rem * 0.9 }}>
+        <View
+          style={{
+            borderRadius: avatar,
+            borderWidth: 3,
+            borderColor: t.surface,
+            shadowColor: '#000',
+            shadowOpacity: 0.3,
+            shadowRadius: 11,
+            shadowOffset: { width: 0, height: 8 },
+            elevation: 4,
+          }}
+        >
+          <Portrait character={record.me.character} size={avatar} />
+        </View>
+        <View style={{ flex: 1, alignItems: 'flex-start', gap: t.rem * 0.4, minWidth: 0 }}>
+          <T size={width <= 352 ? 'lg' : 'xl'} w={800} lh={1.12} header>
+            {name ? `${greeting()}, ${name}` : greeting()}
+          </T>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={met ? `Daily goal met: ${today} questions today` : `Today: ${today} of ${DAILY_GOAL} questions`}
+            onPress={() => nav.reset({ name: 'tabs', tab: 'profile', focus: 'stats' })}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 4, paddingLeft: 4, paddingRight: 13, borderRadius: 999, backgroundColor: t.surface, borderWidth: 1, borderColor: t.line, minHeight: 44 }}
+          >
+            <Ring value={today / DAILY_GOAL} size={t.rem * 1.75} color={met ? t.gold : t.accent} />
+            <T size="sm" w={700} lh={1.15} style={{ fontVariant: ['tabular-nums'] }}>
+              {met ? `${today} done` : `${today} of ${DAILY_GOAL}`}{' '}
+              <T size="sm" w={600} color={t.muted} lh={1.15}>
+                today
+              </T>
+            </T>
+          </Pressable>
+        </View>
+      </View>
+
+      <CheckIn />
+
+      {continuing && pick ? (
+        <View style={{ gap: 12 }}>
+          <T size="lg" w={700} lh={1.2} header>
+            Continue learning
+          </T>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Continue ${continuing.course.name}. ${describe(pick)}.${next ? ` Next: ${next.name}.` : ''}`}
+            onPress={() => nav.push({ name: 'reader', id: continuing.course.id })}
+            style={({ pressed }) => ({
+              flexDirection: 'row',
+              gap: t.rem,
+              alignItems: 'center',
+              padding: t.rem * 0.9,
+              borderRadius: 20,
+              backgroundColor: t.surface,
+              borderWidth: 1,
+              borderColor: pressed ? t.accent : t.line,
+            })}
+          >
+            <Cover course={continuing.course} width={t.rem * 5.2} />
+            <View style={{ flex: 1, gap: 2 }}>
+              <T w={700} lh={1.3}>
+                {continuing.course.name}
+              </T>
+              <T size="sm" color={t.muted}>
+                {next ? `Next: ${next.name}` : describe(pick)}
+              </T>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 8 }}>
+                <ModuleBar course={continuing} progress={record.progress} wide={next?.id} />
+                <T size="xs" w={700} color={t.accent}>
+                  {percentOf(pick)}%
+                </T>
+              </View>
+            </View>
+          </Pressable>
+        </View>
+      ) : null}
+
+      {coach ? <Button kind="secondary" label="Ask the coach" hint="An AI that answers questions about the course" onPress={() => nav.push({ name: 'coach' })} /> : null}
+
+      {shelves.map((shelf) => (
+        <View key={shelf.id} style={{ gap: t.rem * 0.8 }}>
+          <T size="lg" w={700} lh={1.2} header>
+            {shelf.name}
+          </T>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={{ marginHorizontal: -t.rem * 1.15 }}
+            contentContainerStyle={{ gap: t.rem * 0.9, paddingHorizontal: t.rem * 1.15, paddingTop: 7, paddingBottom: 14 }}
+            accessibilityLabel={shelf.name}
+          >
+            {shelf.books.map((course) => (
+              <Book key={course.id} course={course} state={states.get(course.id)} onOpen={course.live ? () => nav.push({ name: 'course', id: course.id }) : undefined} />
+            ))}
+          </ScrollView>
         </View>
       ))}
-    </Screen>
+
+      {seasons.length ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Try a season. One module a week for six weeks, with a finale at the end."
+          onPress={() => (seasons.length === 1 ? nav.push({ name: 'season', id: seasons[0].id }) : nav.push({ name: 'seasons' }))}
+          style={({ pressed }) => ({ flexDirection: 'row', gap: t.rem * 0.9, alignItems: 'flex-start', padding: t.rem * 0.9, borderRadius: 18, borderWidth: 2, borderColor: pressed ? t.accent : t.line })}
+        >
+          <View style={{ flex: 1, gap: 4 }}>
+            <T w={700}>Try a season</T>
+            <T size="sm" color={t.muted}>
+              One module a week for six weeks, with a finale at the end.
+            </T>
+          </View>
+          <Icon name="next" size={22} color={t.muted} />
+        </Pressable>
+      ) : null}
+
+      <Button kind="secondary" label="Search every course" onPress={() => nav.reset({ name: 'tabs', tab: 'explore' })} />
+      <Footer />
+    </>
+  );
+}
+
+/** "Did you try it?": a habit planned at the end of a module, asked about from the next day. */
+function CheckIn() {
+  const t = useTheme();
+  const record = useRecord();
+  const [answered, setAnswered] = useState<{ plan: Plan; thanks: string } | null>(null);
+  const due = dueCheckIn(record.me.plans);
+  const plan = answered?.plan ?? due;
+  if (!plan) return null;
+
+  function answer(status: 'done' | 'skipped' | 'later') {
+    if (!plan) return;
+    updateMe((me) => ({
+      ...me,
+      plans: me.plans.map((p) => (p.key === plan.key && p.made === plan.made && !p.status ? (status === 'later' ? { ...p, snoozed: dayKey() } : { ...p, status }) : p)),
+    }));
+    setAnswered({
+      plan,
+      thanks:
+        status === 'done'
+          ? `Brilliant. That's how a good call becomes a habit. +${POINTS.followThrough} points.`
+          : status === 'later'
+            ? "No problem. We'll ask again tomorrow. Missing a day doesn't undo a habit."
+            : "Fair enough. Not every habit fits everyone. There's another at the end of every module.",
+    });
+  }
+
+  return (
+    <View style={{ gap: t.rem * 0.55, paddingVertical: t.rem * 1.05, paddingHorizontal: t.rem * 1.1, borderRadius: 22, backgroundColor: t.accentSoft, borderWidth: 2, borderColor: mix(t.accent, 35, t.ground) }}>
+      <Kicker>Did you try it?</Kicker>
+      <T size="lg" w={700} lh={1.25}>
+        {plan.name}
+      </T>
+      <T size="sm" w={600} color={t.muted}>
+        Your plan: {capital(plan.cue)}
+      </T>
+      {answered ? (
+        <T w={700} accessibilityLabel={answered.thanks}>
+          {answered.thanks}
+        </T>
+      ) : (
+        <View style={{ gap: 8, marginTop: 4 }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+            <Button label="I did it" onPress={() => answer('done')} style={{ flexGrow: 1, flexBasis: t.rem * 8 }} />
+            <Button label="Not yet" kind="secondary" onPress={() => answer('later')} style={{ flexGrow: 1, flexBasis: t.rem * 8 }} />
+          </View>
+          <TextButton label="Not for me" onPress={() => answer('skipped')} />
+        </View>
+      )}
+    </View>
   );
 }

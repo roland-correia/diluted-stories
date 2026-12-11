@@ -155,3 +155,45 @@ test('pupils and staff only see the people they should', async () => {
   assert.equal((await as(teacher, 'select * from attempts')).length, 1);
   assert.equal((await as(other, 'select * from attempts')).length, 0);
 });
+
+test('class codes: typed any way; a new code keeps every pupil and retires the old one for good', async () => {
+  const { db, as, fails } = await database();
+  const a = await school(as, 'Hillside', 'head@hillside.example');
+  const b = await school(as, 'Riverside', 'head@riverside.example');
+  const [y9] = await as(a.user_id, "insert into classes (org_id, teacher_id, name, code) values ($1, $2, 'Year 9', 'abc-234') returning id, code", [a.org_id, a.user_id]);
+  const [y10] = await as(a.user_id, "insert into classes (org_id, teacher_id, name, code) values ($1, $2, 'Year 10', 'DEF567') returning id, code", [a.org_id, a.user_id]);
+  const [r9] = await as(b.user_id, "insert into classes (org_id, teacher_id, name, code) values ($1, $2, 'Year 9', 'GHJ892') returning id, code", [b.org_id, b.user_id]);
+  assert.equal(y9.code, 'ABC234', 'stored without the dash, in capitals');
+
+  const join = async (code: string, name: string) => (await as(null, 'select join_class($1, $2, $3)', [code, name, '13to15']))[0].join_class as string;
+  const classOf = async (user: string) => (await db.query<any>('select class_id from class_members where user_id = $1', [user])).rows.map((r) => r.class_id);
+  const sam = await join(' abc 234 ', 'Sam');
+  const alex = await join('def-567', 'Alex');
+  const kim = await join('ghj892', 'Kim');
+  assert.deepEqual(await classOf(sam), [y9.id]);
+  assert.deepEqual(await classOf(alex), [y10.id]);
+  assert.deepEqual(await classOf(kim), [r9.id]);
+  const [m] = (await db.query<any>('select org_id from memberships where user_id = $1', [kim])).rows;
+  assert.equal(m.org_id, b.org_id, 'each code joins its own school');
+  await fails(join('ABC235', 'Typo'), /unknown_class_code/);
+
+  // A new code for Year 9: Sam stays; the old code says it has changed; the new one works.
+  await as(a.user_id, "update classes set code = 'KMN345' where id = $1", [y9.id]);
+  assert.deepEqual(await classOf(sam), [y9.id], 'pupils already in the class stay in it');
+  await fails(join('ABC234', 'Late'), /class_code_changed/);
+  const lee = await join('kmn345', 'Lee');
+  assert.deepEqual(await classOf(lee), [y9.id]);
+
+  // Another school can't change Hillside's code, and a retired code is never reused.
+  assert.equal((await as(b.user_id, "update classes set code = 'PQR678' where id = $1 returning id", [y9.id])).length, 0);
+  await fails(as(b.user_id, "insert into classes (org_id, teacher_id, name, code) values ($1, $2, 'Copy', 'ABC234')", [b.org_id, b.user_id]), /class_code_retired/);
+  await fails(as(a.user_id, "update classes set code = 'abc234' where id = $1", [y10.id]), /class_code_retired/);
+  await fails(as(a.user_id, "update classes set code = '--' where id = $1", [y10.id]), /invalid_class_code/);
+  // Nobody reads the retired codes.
+  await fails(as(a.user_id, 'select * from retired_class_codes'), /permission denied/);
+
+  // A deleted class's codes stay retired, and simply don't match any more.
+  await as(a.user_id, 'delete from classes where id = $1', [y10.id]);
+  await fails(join('DEF567', 'Gone'), /unknown_class_code/);
+  await fails(as(a.user_id, "insert into classes (org_id, teacher_id, name, code) values ($1, $2, 'New', 'DEF567')", [a.org_id, a.user_id]), /class_code_retired/);
+});

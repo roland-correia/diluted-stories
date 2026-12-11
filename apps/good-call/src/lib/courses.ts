@@ -245,7 +245,7 @@ export const courses: Record<SetId, Course> = {
     charities: [charity.swgfl, charity.suzyLamplugh, charity.iwf],
   },
   'online-teen': {
-    cover: { lines: ['Growing up', 'online'], sub: 'Ages 13+', from: '#1f6b78', to: '#081d22', accent: '#a5ecf2', motif: 'groupchat' },
+    cover: { lines: ['Growing up', 'online'], from: '#1f6b78', to: '#081d22', accent: '#a5ecf2', motif: 'groupchat' },
     tagline: 'Group chats, fakes and feeds, on your terms',
     category: 'sex',
     charities: [charity.childline, charity.iwf, charity.swgfl],

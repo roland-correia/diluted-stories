@@ -1,11 +1,12 @@
 ---
-// A course on a shelf or in a grid: its cover and its name. Screen readers also hear
+// A course on a shelf or in a grid: its cover, its name and who it is for ("Ages 13+"). Screen readers also hear
 // how far the visitor has got, which src/scripts/books.ts fills in.
 // Courses that are not live yet are shown greyed out, as "Coming soon", and do not link anywhere.
 import BookCover from './BookCover.astro';
 import { sets, type SetId } from '../lib/site';
 import { courses } from '../lib/courses';
 import { href } from '../lib/paths';
+import { ageLabel, minAgeOf } from '../lib/ages';
 
 interface Props {
   id: SetId;
@@ -18,21 +19,25 @@ const set = sets[id];
 const course = courses[id];
 // Parenting courses keep their age range on its own line: 'The early weeks', then '0 to 3 months'.
 const shortName = set.name.split(':')[0];
+// Hidden from visitors younger than this (src/lib/ages.ts).
+const minAge = minAgeOf(id);
 ---
 
 {
   set.live ? (
-    <a class="book" href={href(`/courses/${id}/`)} data-book={id} data-category={course.category} data-keywords={keywords}>
+    <a class="book" href={href(`/courses/${id}/`)} data-book={id} data-min-age={minAge} data-category={course.category} data-keywords={keywords}>
       <BookCover id={id} decorative />
       <b>{shortName}</b>
       {course.cover.sub && <small>{course.cover.sub}</small>}
+      <small class="age-label">{ageLabel(minAge)}</small>
       <small class="visually-hidden" data-book-status />
     </a>
   ) : (
-    <div class="book soon" data-book={id} data-category={course.category} data-keywords={keywords}>
+    <div class="book soon" data-book={id} data-min-age={minAge} data-category={course.category} data-keywords={keywords}>
       <BookCover id={id} decorative />
       <b>{set.name}</b>
       <small>Coming soon</small>
+      <small class="age-label">{ageLabel(minAge)}</small>
     </div>
   )
 }

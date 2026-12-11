@@ -6,7 +6,8 @@
 // reader users stay on the screen in front of them. Once it closes, it sends
 // SPLASH_DONE, so achievements earned earlier are announced only when visible.
 
-import { updateProfile } from './store';
+import { readProfile, updateProfile } from './store';
+import { ageOf, isAgeBand } from '../lib/ages';
 
 export const SPLASH_DONE = 'gc:splash-done';
 
@@ -30,6 +31,12 @@ if (splash && root.classList.contains('splash-on')) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const form = splash.querySelector<HTMLFormElement>('[data-splash-form]')!;
   const input = form.querySelector<HTMLInputElement>('input[name="name"]')!;
+  const error = form.querySelector<HTMLElement>('[data-splash-error]')!;
+
+  // Someone who gave their name before ages were asked is only asked their age.
+  const known = readProfile();
+  if (known.character.name) input.value = known.character.name;
+  if (known.age) form.querySelector<HTMLInputElement>(`input[name="age"][value="${known.age}"]`)!.checked = true;
 
   // Everything else on the page waits behind the opening screen.
   for (const el of Array.from(document.body.children) as HTMLElement[]) {
@@ -54,7 +61,8 @@ if (splash && root.classList.contains('splash-on')) {
     splash.classList.add('asking');
     splash.setAttribute('aria-labelledby', 'splash-question');
     form.hidden = false;
-    input.focus();
+    if (input.value) form.querySelector<HTMLInputElement>('input[name="age"]')!.focus();
+    else input.focus();
   }, drawn);
 
   form.addEventListener('submit', (event) => {
@@ -65,8 +73,17 @@ if (splash && root.classList.contains('splash-on')) {
       input.focus();
       return;
     }
+    const age = new FormData(form).get('age');
+    if (!isAgeBand(age)) {
+      error.textContent = 'Choose your age group, so we only show courses written for your age.';
+      error.hidden = false;
+      form.querySelector<HTMLInputElement>('input[name="age"]')!.focus();
+      return;
+    }
+    root.setAttribute('data-age', String(ageOf(age)));
     updateProfile((profile) => {
       profile.character.name = name;
+      profile.age = age;
     });
     close();
   });

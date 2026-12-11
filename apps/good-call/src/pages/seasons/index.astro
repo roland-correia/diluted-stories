@@ -6,6 +6,7 @@ import { href } from '../../lib/paths';
 import { seasons } from '../../lib/seasons';
 import { getLiveSets } from '../../lib/scenarios';
 import { sets } from '../../lib/site';
+import { minAgeOf } from '../../lib/ages';
 
 const live = new Set((await getLiveSets()).map((set) => set.id));
 const available = seasons.filter((season) => live.has(season.set));
@@ -22,7 +23,7 @@ const available = seasons.filter((season) => live.has(season.set));
     {
       available.map((season) => (
         <li>
-          <a class="season-card" href={href(`/seasons/${season.id}/`)}>
+          <a class="season-card" href={href(`/seasons/${season.id}/`)} data-min-age={minAgeOf(season.set)}>
             <BookCover id={season.set} decorative />
             <span>
               <b>{season.name}</b>

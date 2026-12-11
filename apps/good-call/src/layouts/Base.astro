@@ -72,20 +72,25 @@ const canonical = absolute(path);
       The opening screen (src/components/Splash.astro), decided before the page paints:
       - shown when arriving from outside Good Call (another site, a link, a new tab),
         but not when moving between its own pages;
-      - and always, with a question, until the visitor has told us their name.
+      - and always, with a question, until the visitor has told us their name and age.
       If this browser blocks storage, the name could never be saved, so it does not ask.
+      The age group also goes on <html> as data-age (13, 16 or 18), so courses written
+      for older ages are hidden before anything paints (src/lib/ages.ts).
     -->
     <script is:inline define:vars={{ base: import.meta.env.BASE_URL.replace(/\/$/, '') }}>
       try {
         var profile = JSON.parse(localStorage.getItem('gc-profile') || '{}');
         var named = Boolean(profile.character && String(profile.character.name || '').trim());
+        var ages = { '13to15': 13, '16to17': 16, adult: 18 };
+        var aged = Object.prototype.hasOwnProperty.call(ages, profile.age);
+        if (aged) document.documentElement.setAttribute('data-age', String(ages[profile.age]));
         var inside = false;
         try {
           var from = new URL(document.referrer);
           inside = from.origin === location.origin && from.pathname.indexOf(base + '/') === 0;
         } catch (e) {}
-        if (!inside || !named) document.documentElement.classList.add('splash-on');
-        if (!named) document.documentElement.classList.add('splash-ask');
+        if (!inside || !named || !aged) document.documentElement.classList.add('splash-on');
+        if (!named || !aged) document.documentElement.classList.add('splash-ask');
       } catch (e) {}
     </script>
   </head>
@@ -137,6 +142,7 @@ const canonical = absolute(path);
     <Catalogue />
     <script>
       import '../scripts/splash.ts';
+      import '../scripts/ages.ts';
       import '../scripts/settings.ts';
       import '../scripts/info.ts';
       import '../scripts/activity.ts';

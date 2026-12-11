@@ -13,6 +13,7 @@ import { getLiveSets, sectionsOf } from '../lib/scenarios';
 import { sets, groups, type SetId } from '../lib/site';
 import { href } from '../lib/paths';
 import { DAILY_GOAL } from '../lib/game';
+import { moduleMinAge } from '../lib/ages';
 
 const liveSets = await getLiveSets();
 const all = Object.keys(sets) as SetId[];
@@ -65,7 +66,7 @@ const shelves = [
               <span class="mod-progress">
                 <ol class="mod-bar" aria-hidden="true">
                   {parts.map((part) => (
-                    <li data-mod-ids={part.scenarios.map((s) => s.id).join(',')} data-mod-name={part.name}>
+                    <li data-mod-ids={part.scenarios.map((s) => s.id).join(',')} data-mod-name={part.name} data-min-age={moduleMinAge(id, part.id)}>
                       <i />
                     </li>
                   ))}
@@ -81,7 +82,7 @@ const shelves = [
 
   {
     shelves.map((group) => (
-      <section class="shelf" id={group.id} aria-labelledby={`${group.id}-title`}>
+      <section class="shelf" id={group.id} aria-labelledby={`${group.id}-title`} data-age-shelf>
         <div class="shelf-head">
           <h2 id={`${group.id}-title`}>{group.name}</h2>
         </div>

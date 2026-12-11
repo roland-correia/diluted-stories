@@ -33,6 +33,8 @@ import { href } from '../../../lib/paths';
 import { courseNarration, topicsOf } from '../../../lib/course-narration';
 import { say } from '../../../lib/voice-clips';
 import { takeawaysFor } from '../../../lib/takeaways';
+import AgeGate from '../../../components/AgeGate.astro';
+import { minAgeOf, moduleMinAge } from '../../../lib/ages';
 
 export async function getStaticPaths() {
   const liveSets = await getLiveSets();
@@ -55,7 +57,7 @@ const topics: Section[] = topicsOf(id, scenarios);
 // What Listen says on each step, as ids of the clips made in advance (src/lib/voice-clips.ts).
 const narration = courseNarration(id, scenarios);
 const bookPath = href(`/courses/${id}/`);
-const next = nextId ? { name: sets[nextId].name, path: href(`/courses/${nextId}/`) } : undefined;
+const next = nextId ? { name: sets[nextId].name, path: href(`/courses/${nextId}/`), minAge: minAgeOf(nextId) } : undefined;
 const cues = cuesFor(id);
 // Courses that can bring something up get a quiet link to the help list on each module's intro.
 const sensitive = set.group !== 'work';
@@ -83,7 +85,8 @@ const keyOfQuestion = (entry: Scenario) => slugOf(entry);
 ---
 
 <Base title={`Reading: ${set.name}`} description={set.intro} path={`/practice/${id}/`} chrome="bare">
-  <div class="reader" style={`--tint: ${course.cover.from}`}>
+  <AgeGate age={minAgeOf(id)} />
+  <div class="reader" data-min-age={minAgeOf(id)} style={`--tint: ${course.cover.from}`}>
     <div class="deck" data-deck data-set={id}>
       <header class="reader-top">
         <div class="reader-bar">
@@ -93,7 +96,7 @@ const keyOfQuestion = (entry: Scenario) => slugOf(entry);
           <ol class="deck-segs" aria-hidden="true">
             {
               topics.map((topic) => (
-                <li data-seg data-topic={topic.id} data-ids={topic.scenarios.map((s) => s.id).join(',')}>
+                <li data-seg data-topic={topic.id} data-min-age={moduleMinAge(id, topic.id)} data-ids={topic.scenarios.map((s) => s.id).join(',')}>
                   <i data-seg-fill />
                 </li>
               ))
@@ -128,6 +131,7 @@ const keyOfQuestion = (entry: Scenario) => slugOf(entry);
                 data-kind={step.kind}
                 data-key={step.key}
                 data-topic={step.topic.id}
+                data-min-age={moduleMinAge(id, step.topic.id)}
                 aria-label={step.topic.name}
                 data-say={narration.steps.get(step.key)?.say ? say(narration.steps.get(step.key)!.say!) || undefined : undefined}
                 data-say-done={step.kind === 'wrap' ? say(narration.steps.get(step.key)!.wrap!.complete) || undefined : undefined}
@@ -191,7 +195,7 @@ const keyOfQuestion = (entry: Scenario) => slugOf(entry);
           <button type="button" class="btn block" data-resume hidden>Pick up where you left off</button>
           {
             next && (
-              <a class="btn block" href={next.path} data-next-module>
+              <a class="btn block" href={next.path} data-next-module data-min-age={next.minAge}>
                 Next course: {next.name}
               </a>
             )
@@ -201,7 +205,7 @@ const keyOfQuestion = (entry: Scenario) => slugOf(entry);
             <summary>Your answers</summary>
             {
               topics.map((topic) => (
-                <section class="done-group" aria-label={topic.name}>
+                <section class="done-group" aria-label={topic.name} data-min-age={moduleMinAge(id, topic.id)}>
                   <h3>{topic.name}</h3>
                   <ul class="done-list">
                     {topic.scenarios.map((entry) => (

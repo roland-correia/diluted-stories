@@ -1,0 +1,29 @@
+---
+// Shown in place of a course, or a season, written for an older age than the visitor
+// said they are (src/lib/ages.ts). It is hidden unless html[data-age] is below `age`;
+// the course itself carries data-min-age, so the two swap without any script.
+import { ageNote } from '../lib/ages';
+import { href } from '../lib/paths';
+
+interface Props {
+  age: number;
+  /** What it is: "course" or "season". */
+  what?: string;
+}
+
+const { age, what = 'course' } = Astro.props;
+---
+
+{
+  age > 13 && (
+    <section class="age-gate" data-gate-age={age} aria-labelledby="age-gate-title">
+      <h1 id="age-gate-title">{ageNote(age)}</h1>
+      <p>
+        This {what} is written for people aged {age} and over, so Good Call doesn't show it to your age group. There are
+        other courses written for you.
+      </p>
+      <a class="btn block" href={href('/')}>Find a course for you</a>
+      <a class="textbtn" href={href('/profile/#your-age')}>Chose the wrong age? Change it</a>
+    </section>
+  )
+}

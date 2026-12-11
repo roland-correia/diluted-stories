@@ -18,6 +18,7 @@ import {
   type Facts,
 } from '../lib/game';
 import { cast, type CastId, type CastMember } from '../lib/cast';
+import { ageOf, isAgeBand, type AgeBand } from '../lib/ages';
 
 const PROFILE_KEY = 'gc-profile';
 const STATS_KEY = 'gc-stats';
@@ -37,6 +38,8 @@ export interface Profile {
   lastCourse?: string;
   /** Habits planned at the end of modules (src/scripts/habits.ts), newest last. */
   plans: Plan[];
+  /** The visitor's age group, asked with their name, so they only see courses written for their age (src/lib/ages.ts). */
+  age?: AgeBand;
 }
 
 /** A habit the visitor planned to try: "When [cue], I'll try [name]." */
@@ -104,6 +107,7 @@ export const readProfile = (): Profile => {
     cast: typeof saved.cast === 'string' ? saved.cast : defaultCharacter.cast,
     background: saved.background ?? defaultCharacter.background,
   };
+  if (!isAgeBand(profile.age)) delete profile.age;
   return profile;
 };
 export const writeProfile = (profile: Profile) => write(PROFILE_KEY, profile);
@@ -126,18 +130,38 @@ export interface CatalogueCourse {
   path: string;
   ids: string[];
   charities: string[];
+  /** The youngest age the course is written for (src/lib/ages.ts). */
+  minAge: number;
+  /** Questions in modules written for an older age than the course, and that age. */
+  older: Record<string, number>;
 }
 
 let catalogueCache: CatalogueCourse[] | undefined;
 
+/** The visitor's age group as an age (13, 16 or 18), or null before they have said. */
+export function visitorAge(): number | null {
+  const age = readProfile().age;
+  return age ? ageOf(age) : null;
+}
+
+/**
+ * The courses written for this visitor's age, each with only the questions written for
+ * it, so completion, points and achievements count what they can see. Everything,
+ * before they have said their age.
+ */
 export function catalogue(): CatalogueCourse[] {
-  if (catalogueCache) return catalogueCache;
-  try {
-    catalogueCache = JSON.parse(document.getElementById('gc-catalogue')?.textContent ?? '[]');
-  } catch {
-    catalogueCache = [];
+  if (!catalogueCache) {
+    try {
+      catalogueCache = JSON.parse(document.getElementById('gc-catalogue')?.textContent ?? '[]');
+    } catch {
+      catalogueCache = [];
+    }
   }
-  return catalogueCache!;
+  const age = visitorAge();
+  if (age === null) return catalogueCache!;
+  return catalogueCache!
+    .filter((course) => course.minAge <= age)
+    .map((course) => ({ ...course, ids: course.ids.filter((id) => (course.older?.[id] ?? 0) <= age) }));
 }
 
 // ---------------------------------------------------------------- what has been earned

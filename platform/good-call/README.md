@@ -102,6 +102,14 @@ With the API running:
 cd app && npm ci
 ```
 
+The app's courses, covers, scenes and characters come from the website's own
+files. Build them into `app/src/content` (it isn't committed) the first time, and
+again whenever a course changes on the website:
+
+```bash
+npm --prefix .. run app-content
+```
+
 ```bash
 npx expo start
 ```
@@ -176,6 +184,7 @@ website's, in light and dark. The UI shows no numbering.
 | `server/src/tokens.ts`, `http.ts` | Signed access tokens and a small router, both on Node's own modules. |
 | `db/migrations/0002_refresh_tokens.sql` | Refresh tokens, kept only as hashes, each usable once. |
 | `db/migrations/0003_staff_accounts.sql` | Staff email sign-in, invitations, password reset codes and the safeguarding lead's confirmation. |
+| `db/migrations/0004_class_codes.sql` | Class codes typed any way; a new code keeps every pupil, and replaced codes are never reused. |
 | `server/src/school.ts` | Staff and school routes: registering a school, email sign-in, invitations, password resets, staff, classes and pupils, and exporting or deleting a whole school. |
 | `server/src/passwords.ts` | Staff passwords, hashed with scrypt from Node's own crypto. |
 | `server/src/ratelimit.ts` | Limits wrong tries: class codes, passwords, invitations and reset codes. A school shares one address, so right answers aren't what's limited. In memory, so for one server. |

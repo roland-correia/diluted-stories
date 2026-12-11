@@ -9,7 +9,7 @@
 //
 // Keys come from: src/scripts/settings.ts, apps/good-call/src/scripts/{settings,progress,store,deck,seasons}.ts,
 // apps/5-minute-mandarin/src/scripts/{settings,progress}.ts and apps/5-minute-mandarin/src/app/store.ts.
-export const STORAGE_UPDATED = '9 December 2026';
+export const STORAGE_UPDATED = '11 December 2026';
 
 export const storage = [
   {
@@ -29,7 +29,7 @@ export const storage = [
   },
   {
     key: 'gc-profile',
-    what: 'Your character (its name, who you play and its background colour), the courses you saved, the course you read last, the habits you planned at the end of modules and how they went, and which achievements and new characters you have already been shown.',
+    what: 'The name you gave and your age group (so you only see courses written for your age), your character (its name, who you play and its background colour), the courses you saved, the course you read last, the habits you planned at the end of modules and how they went, and which achievements and new characters you have already been shown.',
     where: 'Good Call',
   },
   {

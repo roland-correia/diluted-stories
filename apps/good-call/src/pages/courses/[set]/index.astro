@@ -15,6 +15,8 @@ import { courses, categories } from '../../../lib/courses';
 import { sceneForTopic } from '../../../lib/scene-map';
 import { href } from '../../../lib/paths';
 import { cast, castUnlockedBy, hasArt } from '../../../lib/cast';
+import AgeGate from '../../../components/AgeGate.astro';
+import { ageLabel, minAgeOf, moduleMinAge } from '../../../lib/ages';
 
 export async function getStaticPaths() {
   const liveSets = await getLiveSets();
@@ -36,10 +38,13 @@ const isWork = set.group === 'work';
 // Courses that follow the RSE guidance label each module, so parents and schools can see
 // which parts count as sex education (see /parents/).
 const hasStrands = topics.some((topic) => topic.strand);
+// Who it is written for (src/lib/ages.ts): the whole course, and any module for older ages.
+const minAge = minAgeOf(id);
 ---
 
 <Base title={set.name} description={`${course.tagline}. ${set.intro}`} path={`/courses/${id}/`} chrome="bare">
-  <div class="book-page" data-book-page={id} style={`--c1: ${course.cover.from}`}>
+  <AgeGate age={minAge} />
+  <div class="book-page" data-book-page={id} data-min-age={minAge} style={`--c1: ${course.cover.from}`}>
     <div class="book-hero">
       <div class="book-nav">
         <a class="iconbtn round" href={href('/')} aria-label="Back to home">
@@ -61,9 +66,10 @@ const hasStrands = topics.some((topic) => topic.strand);
         <span data-book-percent>{plural(scenarios.length, 'question')}</span>
       </span>
       <h1>{set.name}</h1>
+      <p class="age-label">{ageLabel(minAge)}</p>
       <p class="book-by">{course.tagline}</p>
       <p class="meta">
-        <b>Good Call</b> · {plural(topics.length, 'module')} · about {minutes} min
+        <b>Good Call</b> · <span data-book-modules>{plural(topics.length, 'module')}</span> · about <span data-book-minutes>{minutes}</span> min
       </p>
       <a class="badge" href={href(`/explore/?category=${course.category}`)}>{categories[course.category].name}</a>
     </div>
@@ -81,7 +87,7 @@ const hasStrands = topics.some((topic) => topic.strand);
           topics.map((topic) => {
             return (
               <li>
-                <a class="topic-card" href={`${reader}#step=intro-${topic.id}`} data-topic-card data-ids={topic.scenarios.map((s) => s.id).join(',')}>
+                <a class="topic-card" href={`${reader}#step=intro-${topic.id}`} data-topic-card data-min-age={moduleMinAge(id, topic.id)} data-ids={topic.scenarios.map((s) => s.id).join(',')}>
                   <Scene spec={sceneForTopic(id, topic.id)} seed={`${id}/${topic.id}`} size="thumb" />
                   <span>
                     <b>{topic.name}</b>
@@ -156,7 +162,7 @@ const hasStrands = topics.some((topic) => topic.strand);
     <Footer />
   </div>
 
-  <div class="cta-bar">
+  <div class="cta-bar" data-min-age={minAge}>
     <a class="btn" href={reader} data-start>Start the course</a>
   </div>
 
