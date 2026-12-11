@@ -63,6 +63,8 @@ export interface CourseSummary {
   /** False for a course that is coming later: it has a cover, but nothing to read yet. */
   live: boolean;
   intro?: string;
+  /** In place of the intro for anyone under `below`, when modules are hidden from them. */
+  introYounger?: { below: number; text: string };
   note?: string;
   rules?: string[];
   minAge?: number;

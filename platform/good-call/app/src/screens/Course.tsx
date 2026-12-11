@@ -6,7 +6,7 @@
 
 import { useEffect, useMemo, useRef } from 'react';
 import { Animated, Easing, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
-import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
+import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { AgeLabel, useCourseStates } from '../components/books';
 import { Portrait } from '../components/Character';
 import { Cover } from '../components/Cover';
@@ -75,17 +75,23 @@ export function Course({ id }: { id: string }) {
       footer={<Button label={cta} onPress={start} />}
     >
       <View style={{ paddingHorizontal: t.rem * 1.15, gap: t.rem * 1.5, paddingBottom: t.rem }}>
-        {/* The hero: the cover on a glow of its own colour. */}
+        {/* The hero: the cover on a glow of its own colour, faded out before the sides (the website's .book-hero). */}
         <View style={{ alignItems: 'center', gap: t.rem, marginHorizontal: -t.rem * 1.15, paddingHorizontal: t.rem * 1.15, paddingTop: t.rem, paddingBottom: t.rem * 1.6 }}>
           <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
 <Svg width="100%" height="100%" preserveAspectRatio="none">
             <Defs>
-              <RadialGradient id="glow" cx="50%" cy="30%" rx="90%" ry="70%">
+              <RadialGradient id="glow" cx="50%" cy="30%" rx="66%" ry="70%">
                 <Stop offset="0" stopColor={course.cover.from} stopOpacity={0.55} />
                 <Stop offset="0.75" stopColor={course.cover.from} stopOpacity={0} />
               </RadialGradient>
+              {/* The screen starts below the status bar, so the glow fades in from there rather than starting on a line. */}
+              <LinearGradient id="top" x1="0" y1="0" x2="0" y2="1">
+                <Stop offset="0" stopColor={t.ground} stopOpacity={1} />
+                <Stop offset="0.12" stopColor={t.ground} stopOpacity={0} />
+              </LinearGradient>
             </Defs>
             <Rect width="100%" height="100%" fill="url(#glow)" />
+            <Rect width="100%" height="100%" fill="url(#top)" />
           </Svg>
 </View>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', width: '100%', maxWidth: COLUMN }}>
@@ -162,7 +168,7 @@ export function Course({ id }: { id: string }) {
           <T size="lg" w={700} lh={1.2} header>
             About this course
           </T>
-          <T reading>{course.intro}</T>
+          <T reading>{course.introYounger && library.age < course.introYounger.below ? course.introYounger.text : course.intro}</T>
           {course.note ? <Notice>{course.note}</Notice> : null}
         </View>
 
