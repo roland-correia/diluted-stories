@@ -10,6 +10,7 @@ import { SvgXml } from 'react-native-svg';
 import type { CourseSummary } from '../content-types';
 import { useTheme } from '../theme';
 import { useLoop } from './art';
+import { AGE_BADGE_BOX, ageBadge, DEFAULT_AGE } from '../website';
 
 const W = 200;
 const H = 300;
@@ -121,6 +122,20 @@ export const Cover = memo(function Cover({
                 GOOD CALL
               </SvgText>
             </G>
+            {/* The age rating, opposite the Good Call mark, as the website draws it. */}
+            <Rect x={AGE_BADGE_BOX.x} y={AGE_BADGE_BOX.y} width={AGE_BADGE_BOX.width} height={AGE_BADGE_BOX.height} rx={AGE_BADGE_BOX.rx} fill={c.accent} />
+            <SvgText
+              x={AGE_BADGE_BOX.x + AGE_BADGE_BOX.width / 2}
+              y={AGE_BADGE_BOX.y + AGE_BADGE_BOX.baseline}
+              textAnchor="middle"
+              fontSize={AGE_BADGE_BOX.fontSize}
+              fill={c.to}
+              fontFamily={font.title}
+              fontWeight={font.title ? undefined : '800'}
+              letterSpacing={0.22}
+            >
+              {ageBadge(course.minAge ?? DEFAULT_AGE)}
+            </SvgText>
             <Rect width={9} height={H} fill="#000" opacity={0.28} />
             <Rect x={9} width={1.4} height={H} fill="#fff" opacity={0.14} />
           </G>

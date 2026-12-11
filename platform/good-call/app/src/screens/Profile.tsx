@@ -286,7 +286,7 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
 
       <Sheet open={wipeOpen} onClose={() => setWipeOpen(false)} title="Delete all your Good Call data?">
         <T reading>
-          Your name, character, answers, saved courses, seasons, time, streak and points are saved on this device only. Nothing is sent to Good Call or anyone else, and there is no account.
+          Your name, age group, character, answers, saved courses, seasons, time, streak, points and settings are saved on this device only. Nothing is sent to Good Call or anyone else, and there is no account.
         </T>
         <T reading>Deleting removes all of it from this device, and it cannot be undone. Your reading settings stay as they are.</T>
         <Button kind="danger" label="Yes, delete everything" onPress={wipe} />

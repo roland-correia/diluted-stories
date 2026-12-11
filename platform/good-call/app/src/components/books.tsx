@@ -10,6 +10,7 @@ import { useLibrary, type LibraryCourse } from '../library';
 import { useTheme } from '../theme';
 import { T } from '../ui';
 import { Cover } from './Cover';
+import { ageLabel, DEFAULT_AGE } from '../website';
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -49,9 +50,10 @@ export const Book = memo(function Book({ course, state, onOpen, width }: { cours
   const t = useTheme();
   const w = width ?? t.rem * 7.6;
   const soon = !course.live || !onOpen;
+  const age = ageLabel(course.minAge ?? DEFAULT_AGE);
   const label = soon
-    ? `${course.name}. Coming soon.`
-    : `${course.shortName}${course.cover.sub ? `, ${course.cover.sub}` : ''}. ${state ? describe(state) : ''}`;
+    ? `${course.name}. Coming soon. ${age}.`
+    : `${course.shortName}${course.cover.sub ? `, ${course.cover.sub}` : ''}. ${age}. ${state ? describe(state) : ''}`;
   return (
     <Pressable
       accessibilityRole={soon ? undefined : 'button'}
@@ -75,10 +77,23 @@ export const Book = memo(function Book({ course, state, onOpen, width }: { cours
             {course.cover.sub}
           </T>
         ) : null}
+        <AgeLabel age={course.minAge ?? DEFAULT_AGE} />
       </View>
     </Pressable>
   );
 });
+
+/** Who a course is written for, under its name: "Ages 13+", as on the website. */
+export function AgeLabel({ age, center }: { age: number; center?: boolean }) {
+  const t = useTheme();
+  return (
+    <View style={{ alignSelf: center ? 'center' : 'flex-start', marginTop: center ? 0 : 4, paddingHorizontal: 8, paddingVertical: 1, borderRadius: 999, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface }}>
+      <T size="xs" w={700} lh={1.4}>
+        {ageLabel(age)}
+      </T>
+    </View>
+  );
+}
 
 /**
  * A course's progress, module by module: one segment each, filling as its questions are

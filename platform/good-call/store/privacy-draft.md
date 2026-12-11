@@ -34,6 +34,23 @@ instead, nothing is fetched.
 When you add a reminder to your calendar, the app hands a calendar file to your
 phone's share sheet. Where it goes from there is up to you.
 
+### What the app keeps on your phone
+
+The app uses your phone's own app storage, which works like the website's browser
+storage. It uses no cookies, no analytics, no advertising and no tracking, so
+there is nothing to agree to. Each item only remembers something you chose or did:
+
+- **Your settings:** text size, light or dark, the Listen voice, breaks and
+  reduced motion.
+- **Your profile:** the name you chose, your age group and your character.
+- **Your progress:** your answers, points, streak, time spent, seasons and habits.
+- **The course list:** a copy of the courses, so the app opens without waiting.
+- **If you joined a class:** your sign-in, and any answers waiting to be sent
+  when you are back online.
+
+Signing out, or "Delete all my Good Call data" on your profile, removes them from
+the phone. Deleting the app does too.
+
 ### Joining your class
 
 When you join, we keep:

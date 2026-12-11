@@ -16,6 +16,7 @@ const bands: { value: AgeBand; label: string }[] = [
 
 const messages: Record<string, string> = {
   unknown_class_code: "That code doesn't match a class. Check it with your teacher.",
+  class_code_changed: 'Your teacher has made a new code for this class. Ask them for the new one.',
   invalid_field: 'Check the code, your name and your age.',
 };
 

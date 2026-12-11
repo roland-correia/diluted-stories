@@ -181,6 +181,12 @@ export class MemoryStore {
   invites = new Map<string, Invite>();
   /** Password reset codes, by the hash of the code. */
   resetCodes = new Map<string, { userId: string; expiresAt: number }>();
+  /**
+   * Class codes that have been replaced, and the class each belonged to. They never
+   * let anyone in again, and are never given to another class, so an old code still
+   * going round can only ever say "this code has changed".
+   */
+  retiredCodes = new Map<string, string>();
 
   /**
    * Lookups by person and by class, so a request touches only what it needs however
@@ -194,6 +200,8 @@ export class MemoryStore {
     first: new Map<string, Map<string, Attempt>>(),
   };
   private byClass = new Map<string, Set<string>>();
+  /** Each class's current code, to its id. */
+  private byCode = new Map<string, string>();
   /** Each school's activity, oldest first. */
   private auditByOrg = new Map<string, AuditEntry[]>();
 
@@ -205,6 +213,7 @@ export class MemoryStore {
   private reindex() {
     this.byUser = { memberships: new Map(), classes: new Map(), attempts: new Map(), first: new Map() };
     this.byClass = new Map();
+    this.byCode = new Map([...this.classes.values()].map((c) => [c.code, c.id]));
     this.auditByOrg = new Map();
     for (const e of this.audit) this.indexAudit(e);
     for (const m of this.memberships) this.indexMembership(m);
@@ -404,15 +413,45 @@ export class MemoryStore {
 
   // ------------------------------------------------------------ classes
 
-  createClass(orgId: string, teacherId: string, name: string): Class {
+  /** A class code no class has ever had. */
+  private freshClassCode(): string {
     let code = newClassCode();
-    while ([...this.classes.values()].some((c) => c.code === code)) code = newClassCode();
-    const cls = { id: randomUUID(), orgId, teacherId, name, code };
+    while (this.byCode.has(code) || this.retiredCodes.has(code)) code = newClassCode();
+    return code;
+  }
+
+  createClass(orgId: string, teacherId: string, name: string): Class {
+    const cls = { id: randomUUID(), orgId, teacherId, name, code: this.freshClassCode() };
     this.classes.set(cls.id, cls);
+    this.byCode.set(cls.code, cls.id);
     return cls;
   }
 
-  classByCode = (code: string) => [...this.classes.values()].find((c) => c.code === code.trim().toUpperCase());
+  /** The class a code lets pupils join, typed in any case, with or without spaces or dashes. */
+  classByCode = (code: string): Class | undefined => {
+    const id = this.byCode.get(normaliseCode(code));
+    return id ? this.classes.get(id) : undefined;
+  };
+
+  /** The class a code used to belong to, if a teacher has since made a new one. */
+  classByRetiredCode = (code: string): Class | undefined => {
+    const id = this.retiredCodes.get(normaliseCode(code));
+    return id ? this.classes.get(id) : undefined;
+  };
+
+  /**
+   * Gives a class a new code. The old one stops letting anyone join, straight away.
+   * Pupils already in the class stay in it: they belong to the class, not to the code.
+   */
+  changeClassCode(classId: string): string {
+    const cls = this.classes.get(classId);
+    if (!cls) throw new Error(`no class ${classId}`);
+    this.retiredCodes.set(cls.code, cls.id);
+    this.byCode.delete(cls.code);
+    cls.code = this.freshClassCode();
+    this.byCode.set(cls.code, cls.id);
+    return cls.code;
+  }
   studentsOf = (classId: string): string[] => [...(this.byClass.get(classId) ?? [])];
   classesOf = (userId: string): Class[] => [...(this.byUser.classes.get(userId) ?? [])].map((id) => this.classes.get(id)).filter((c): c is Class => Boolean(c));
 
@@ -432,6 +471,12 @@ export class MemoryStore {
     for (const userId of this.byClass.get(classId) ?? []) this.byUser.classes.get(userId)?.delete(classId);
     this.byClass.delete(classId);
     this.releases = this.releases.filter((r) => r.classId !== classId);
+    // Its code is kept aside, never to be given to another class.
+    const cls = this.classes.get(classId);
+    if (cls) {
+      this.byCode.delete(cls.code);
+      this.retiredCodes.set(cls.code, classId);
+    }
     this.classes.delete(classId);
   }
 
@@ -507,6 +552,7 @@ export class MemoryStore {
       credentials: [...this.credentials.values()],
       invites: [...this.invites.values()],
       resetCodes: [...this.resetCodes.entries()],
+      retiredCodes: [...this.retiredCodes.entries()],
     };
   }
 
@@ -532,6 +578,8 @@ export class MemoryStore {
     this.credentials = byKey(s.credentials, (c) => c.userId);
     this.invites = byKey(s.invites, (i) => i.id);
     this.resetCodes = new Map(s.resetCodes);
+    // Files saved before codes were kept aside have none.
+    this.retiredCodes = new Map(s.retiredCodes ?? []);
     this.reindex();
   }
 
@@ -574,4 +622,5 @@ export interface Snapshot {
   credentials: Credential[];
   invites: Invite[];
   resetCodes: [string, { userId: string; expiresAt: number }][];
+  retiredCodes?: [string, string][];
 }

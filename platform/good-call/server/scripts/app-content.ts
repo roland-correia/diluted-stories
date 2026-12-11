@@ -43,7 +43,7 @@ const { sceneFor, sceneForTopic } = await lib('scene-map.ts');
 const { sceneSvg } = await lib('scenes.ts');
 const { courseNarration, topicsOf, minutesFor } = await lib('course-narration.ts');
 const { questionNarration, SAMPLE } = await lib('narration.ts');
-const { minAgeOf, moduleMinAge } = await lib('ages.ts');
+const { ageLabel, minAgeOf, moduleMinAge } = await lib('ages.ts');
 const { say } = await lib('voice-clips.ts');
 const { sentences, speakable } = await lib('speech.ts');
 const { optionOrder } = await lib('option-order.ts');
@@ -257,7 +257,7 @@ for (const [id, set] of Object.entries<any>(site.sets)) {
   }
 
   const unlocks = castUnlockedBy(id);
-  const keywords = [set.name, set.blurb, look.tagline, exploreCategories[look.category].name, look.cover.sub ?? '']
+  const keywords = [set.name, set.blurb, look.tagline, exploreCategories[look.category].name, look.cover.sub ?? '', ageLabel(minAgeOf(id))]
     .concat(topics.length > 1 || topics[0].id !== id ? topics.map((t: any) => `${t.name} ${t.blurb}`) : [])
     .concat(entries.map((e) => `${e.data.title} ${e.data.topic}`))
     .join(' ');

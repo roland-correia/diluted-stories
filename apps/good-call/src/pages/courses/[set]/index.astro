@@ -16,7 +16,7 @@ import { sceneForTopic } from '../../../lib/scene-map';
 import { href } from '../../../lib/paths';
 import { cast, castUnlockedBy, hasArt } from '../../../lib/cast';
 import AgeGate from '../../../components/AgeGate.astro';
-import { minAgeOf, moduleMinAge } from '../../../lib/ages';
+import { ageLabel, minAgeOf, moduleMinAge } from '../../../lib/ages';
 
 export async function getStaticPaths() {
   const liveSets = await getLiveSets();
@@ -66,6 +66,7 @@ const minAge = minAgeOf(id);
         <span data-book-percent>{plural(scenarios.length, 'question')}</span>
       </span>
       <h1>{set.name}</h1>
+      <p class="age-label">{ageLabel(minAge)}</p>
       <p class="book-by">{course.tagline}</p>
       <p class="meta">
         <b>Good Call</b> · <span data-book-modules>{plural(topics.length, 'module')}</span> · about <span data-book-minutes>{minutes}</span> min

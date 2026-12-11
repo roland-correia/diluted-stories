@@ -2,14 +2,19 @@
 // draws itself, the speech bubble then the tick, and "Good Call" rises beneath it.
 // With reduced motion it is simply there.
 
-import { useEffect, useRef } from 'react';
+import { forwardRef, useEffect, useRef, type ComponentProps } from 'react';
 import { Animated, Easing, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '../theme';
 import { T } from '../ui';
 import { BUBBLE, BUBBLE_LENGTH, TICK, TICK_LENGTH } from './art';
 
-const AnimatedPath = Animated.createAnimatedComponent(Path);
+// Animated adds `collapsable: false` to everything it animates. That means nothing to a
+// drawn line, and on the web it would reach the page as an unknown attribute.
+const DrawnPath = forwardRef<Path, ComponentProps<typeof Path> & { collapsable?: boolean }>(({ collapsable: _, ...props }, ref) => (
+  <Path ref={ref} {...props} />
+));
+const AnimatedPath = Animated.createAnimatedComponent(DrawnPath);
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
 
 /** The drawn mark and the word, as on the opening screen. `small` once a question is asked under it. */

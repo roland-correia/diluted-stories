@@ -10,7 +10,7 @@
 import { randomUUID } from 'node:crypto';
 import { HttpError, Router, type Request } from './http.ts';
 import type { Tokens } from './tokens.ts';
-import { type MemoryStore, type User, type Membership, newClassCode } from './store.ts';
+import { type MemoryStore, type User, type Membership } from './store.ts';
 import { type AgeBand, type Content, type Course, ageOf, canSeeScenario, moduleOf, orgAgeOf, visibleCourses } from './content.ts';
 import { Gateway, promptsFor } from './coach/gateway.ts';
 import type { Provider } from './coach/providers.ts';
@@ -162,8 +162,19 @@ export function createApp(deps: AppDeps): Router {
     // one address, and joins to one class, so a code that gets out can't flood a class.
     limit(req, 'class-code', 5000, 10);
     const worked = tries(req, 'class-code-wrong', 30, 10);
-    const cls = store.classByCode(text(req.body?.code, 'code', 12));
-    if (!cls) throw new HttpError(404, 'unknown_class_code');
+    const code = text(req.body?.code, 'code', 12);
+    const cls = store.classByCode(code);
+    if (!cls) {
+      // A code the teacher has replaced: say so, so the pupil knows to ask for the new one.
+      // It isn't counted as a wrong guess: a whole class trying the old code from the
+      // school's one address must not lock out the pupils who have the new one. It lets
+      // no one in, so it is no help to anyone guessing.
+      if (store.classByRetiredCode(code)) {
+        worked();
+        throw new HttpError(410, 'class_code_changed');
+      }
+      throw new HttpError(404, 'unknown_class_code');
+    }
     worked();
     limit(req, 'class-join', 300, 10, `class:${cls.id}`);
     const displayName = text(req.body?.displayName, 'displayName', 30);
@@ -373,9 +384,7 @@ export function createApp(deps: AppDeps): Router {
   router.add('POST', '/v1/classes/:id/codes', (req) => {
     const user = userOf(req);
     const cls = classFor(user, req.params.id);
-    let code = newClassCode();
-    while (store.classByCode(code)) code = newClassCode();
-    cls.code = code;
+    const code = store.changeClassCode(cls.id);
     store.log(user.id, cls.orgId, 'class-code-changed', cls.id);
     return { body: { code } };
   });

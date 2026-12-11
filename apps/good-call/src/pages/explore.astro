@@ -9,6 +9,7 @@ import Book from '../components/Book.astro';
 import { getLiveSets, sectionsOf } from '../lib/scenarios';
 import { sets, type SetId } from '../lib/site';
 import { courses, categories, type CategoryId } from '../lib/courses';
+import { ageLabel, minAgeOf } from '../lib/ages';
 
 const liveSets = await getLiveSets();
 const all = Object.keys(sets) as SetId[];
@@ -18,7 +19,7 @@ const keywordsOf = (id: SetId) => {
   const set = sets[id];
   const course = courses[id];
   const live = liveSets.find((entry) => entry.id === id);
-  const words = [set.name, set.blurb, course.tagline, categories[course.category].name, course.cover.sub ?? ''];
+  const words = [set.name, set.blurb, course.tagline, categories[course.category].name, course.cover.sub ?? '', ageLabel(minAgeOf(id))];
   if (live) {
     words.push(...sectionsOf(id, live.scenarios).map((section) => `${section.name} ${section.blurb}`));
     words.push(...live.scenarios.map((entry) => `${entry.data.title} ${entry.data.topic}`));

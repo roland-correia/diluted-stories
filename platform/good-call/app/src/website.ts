@@ -21,4 +21,5 @@ export {
 } from '../../../../apps/good-call/src/lib/game';
 export { icsText, nextMoments, tomorrowEvening, type Reminder } from '../../../../apps/good-call/src/scripts/ics';
 export { DAYS_BETWEEN_EPISODES, seededShuffle } from '../../../../apps/good-call/src/lib/seasons';
-export { AGE_BANDS, ageOf } from '../../../../apps/good-call/src/lib/ages';
+export { AGE_BADGE_BOX } from '../../../../apps/good-call/src/lib/cover-svg';
+export { AGE_BANDS, ageBadge, ageLabel, ageOf, DEFAULT_AGE } from '../../../../apps/good-call/src/lib/ages';

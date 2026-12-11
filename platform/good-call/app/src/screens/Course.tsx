@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { Animated, Easing, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
-import { useCourseStates } from '../components/books';
+import { AgeLabel, useCourseStates } from '../components/books';
 import { Portrait } from '../components/Character';
 import { Cover } from '../components/Cover';
 import { Scene } from '../components/Scene';
@@ -134,6 +134,7 @@ export function Course({ id }: { id: string }) {
           <T size="xl" w={800} lh={1.15} align="center" header>
             {course.name}
           </T>
+          <AgeLabel age={course.minAge} center />
           <T color={t.muted} align="center">
             {course.tagline}
           </T>

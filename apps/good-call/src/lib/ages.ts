@@ -42,5 +42,11 @@ export const minAgeOf = (course: string): number => courseAge[course] ?? DEFAULT
 
 export const moduleMinAge = (course: string, module: string): number => Math.max(minAgeOf(course), moduleAge[`${course}/${module}`] ?? 0);
 
+/** The rating on a cover: "13+". */
+export const ageBadge = (age: number): string => `${age}+`;
+
+/** The rating written under a course's title: "Ages 13+". */
+export const ageLabel = (age: number): string => `Ages ${age}+`;
+
 /** "For ages 16 and over", for a course or module someone is too young for. */
 export const ageNote = (age: number): string => `For ages ${age} and over`;

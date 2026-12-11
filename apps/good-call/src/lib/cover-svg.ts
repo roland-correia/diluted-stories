@@ -5,6 +5,7 @@
 // drifting, the picture floating) is CSS on the website and the app's own on a phone.
 import { courses, type Motif } from './courses';
 import { sets, type SetId } from './site';
+import { ageBadge, minAgeOf } from './ages';
 
 // Each picture is drawn in a 100 x 100 box, in the cover's accent colour.
 const motifs = (a: string): Record<Motif, string> => ({
@@ -109,11 +110,22 @@ export function coverSvg(id: SetId, o: CoverOptions): string {
   const { size, titleTop, titleBottom, motifTop } = coverLayout(id);
   const uid = o.uid;
   const classes = ['cover', o.large ? 'cover-large' : '', o.class ?? ''].filter(Boolean).join(' ');
-  const label = o.decorative ? ' aria-hidden="true"' : ` role="img" aria-label="Cover of ${escape(name)}"`;
+  const age = minAgeOf(id);
+  const label = o.decorative ? ' aria-hidden="true"' : ` role="img" aria-label="Cover of ${escape(name)}, for ages ${age} and over"`;
   const title = cover.lines.map((line, i) => `<tspan x="22" dy="${i === 0 ? 0 : size * 1.02}">${escape(line)}</tspan>`).join('');
   const sub = cover.sub ? `<text class="cover-sub" x="23" y="${titleBottom + 24}" fill="${cover.accent}">${escape(cover.sub)}</text>` : '';
-  return `<svg class="${classes}" viewBox="0 0 200 300"${label} focusable="false"><defs><linearGradient id="bg-${uid}" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="${cover.from}"></stop><stop offset="1" stop-color="${cover.to}"></stop></linearGradient><radialGradient id="glow-${uid}"><stop offset="0" stop-color="${cover.accent}" stop-opacity="0.38"></stop><stop offset="1" stop-color="${cover.accent}" stop-opacity="0"></stop></radialGradient><clipPath id="clip-${uid}"><rect width="200" height="300" rx="9"></rect></clipPath></defs><g clip-path="url(#clip-${uid})"><rect width="200" height="300" fill="url(#bg-${uid})"></rect><g class="cover-light"><circle cx="160" cy="80" r="90" fill="url(#glow-${uid})"></circle><circle cx="30" cy="250" r="100" fill="url(#glow-${uid})"></circle></g><text class="cover-title" x="22" y="${titleTop}" font-size="${size}">${title}</text>${sub}<g transform="translate(42 ${motifTop}) scale(1.16)"><g class="cover-motif">${motifSvg(cover.motif, cover.accent)}</g></g><g transform="translate(22 270)">${BRAND(cover.accent)}<text class="cover-brand" x="20" y="11.5" fill="${cover.accent}">GOOD CALL</text></g><rect width="9" height="300" fill="#000" opacity="0.28"></rect><rect x="9" width="1.4" height="300" fill="#fff" opacity="0.14"></rect></g></svg>`;
+  return `<svg class="${classes}" viewBox="0 0 200 300"${label} focusable="false"><defs><linearGradient id="bg-${uid}" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="${cover.from}"></stop><stop offset="1" stop-color="${cover.to}"></stop></linearGradient><radialGradient id="glow-${uid}"><stop offset="0" stop-color="${cover.accent}" stop-opacity="0.38"></stop><stop offset="1" stop-color="${cover.accent}" stop-opacity="0"></stop></radialGradient><clipPath id="clip-${uid}"><rect width="200" height="300" rx="9"></rect></clipPath></defs><g clip-path="url(#clip-${uid})"><rect width="200" height="300" fill="url(#bg-${uid})"></rect><g class="cover-light"><circle cx="160" cy="80" r="90" fill="url(#glow-${uid})"></circle><circle cx="30" cy="250" r="100" fill="url(#glow-${uid})"></circle></g><text class="cover-title" x="22" y="${titleTop}" font-size="${size}">${title}</text>${sub}<g transform="translate(42 ${motifTop}) scale(1.16)"><g class="cover-motif">${motifSvg(cover.motif, cover.accent)}</g></g><g transform="translate(22 270)">${BRAND(cover.accent)}<text class="cover-brand" x="20" y="11.5" fill="${cover.accent}">GOOD CALL</text></g>${AGE_BADGE(age, cover.accent, cover.to)}<rect width="9" height="300" fill="#000" opacity="0.28"></rect><rect x="9" width="1.4" height="300" fill="#fff" opacity="0.14"></rect></g></svg>`;
 }
+
+/**
+ * The age rating at the foot of every cover, opposite the Good Call mark: "13+" on a
+ * pill in the cover's accent colour (src/lib/ages.ts). The app draws the same shape.
+ */
+export const AGE_BADGE_BOX = { x: 144, y: 261, width: 40, height: 24, rx: 12, baseline: 16.6, fontSize: 13.5 };
+export const AGE_BADGE = (age: number, accent: string, ink: string) => {
+  const b = AGE_BADGE_BOX;
+  return `<g class="cover-age-badge"><rect x="${b.x}" y="${b.y}" width="${b.width}" height="${b.height}" rx="${b.rx}" fill="${accent}"></rect><text class="cover-age" x="${b.x + b.width / 2}" y="${b.y + b.baseline}" font-size="${b.fontSize}" text-anchor="middle" fill="${ink}">${ageBadge(age)}</text></g>`;
+};
 
 /** The small Good Call mark at the foot of every cover. */
 export const BRAND = (accent: string) =>
