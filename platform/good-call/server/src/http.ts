@@ -56,7 +56,11 @@ export class Router {
       pathMatched = true;
       if (route.method !== req.method) continue;
       const params: Record<string, string> = {};
-      route.keys.forEach((key, i) => (params[key] = decodeURIComponent(match[i + 1])));
+      try {
+        route.keys.forEach((key, i) => (params[key] = decodeURIComponent(match[i + 1])));
+      } catch {
+        return { status: 400, body: { error: 'invalid_path' } };
+      }
       try {
         const res = await route.handler({ ...req, params });
         return { status: res.status ?? 200, body: res.body ?? null };
@@ -73,6 +77,16 @@ export class Router {
 }
 
 const MAX_BODY = 64 * 1024;
+
+/** Sent with every reply. The API serves JSON only, never pages. */
+const SECURITY_HEADERS = {
+  'content-type': 'application/json; charset=utf-8',
+  'cache-control': 'no-store',
+  'x-content-type-options': 'nosniff',
+  'x-frame-options': 'DENY',
+  'referrer-policy': 'no-referrer',
+  'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
+};
 
 async function readBody(req: IncomingMessage): Promise<any> {
   const chunks: Buffer[] = [];
@@ -96,12 +110,28 @@ async function readBody(req: IncomingMessage): Promise<any> {
  *   don't need this).
  * - `trustProxy`: take the caller's address from X-Forwarded-For. Only behind a proxy
  *   that sets it; otherwise anyone could choose their own address.
- * - `onWrite`: called after every request that can change data, to save it.
+ * - `onWrite`: called after every request that can change data, so it gets saved.
+ * - `health`: answers GET /health, for the host's checks: 200 when all is well, 503
+ *   when not. It says nothing about the data.
  */
-export function listener(router: Router, options: { allowedOrigins?: string[]; trustProxy?: boolean; onWrite?: () => void } = {}) {
+export function listener(
+  router: Router,
+  options: { allowedOrigins?: string[]; trustProxy?: boolean; onWrite?: () => void; health?: () => { ok: boolean; [key: string]: unknown } } = {},
+) {
   const allowed = new Set(options.allowedOrigins ?? []);
   return async (req: IncomingMessage, res: ServerResponse) => {
-    const url = new URL(req.url ?? '/', 'http://localhost');
+    let url: URL;
+    try {
+      url = new URL(req.url ?? '/', 'http://localhost');
+    } catch {
+      res.writeHead(400, SECURITY_HEADERS).end(JSON.stringify({ error: 'invalid_path' }));
+      return;
+    }
+    if (options.health && url.pathname === '/health' && req.method === 'GET') {
+      const health = options.health();
+      res.writeHead(health.ok ? 200 : 503, SECURITY_HEADERS).end(JSON.stringify(health));
+      return;
+    }
     const origin = req.headers.origin;
     const cors: Record<string, string> =
       origin && allowed.has(origin)
@@ -136,21 +166,8 @@ export function listener(router: Router, options: { allowedOrigins?: string[]; t
           ? { status: error.status, body: { error: error.code } }
           : { status: 500, body: { error: 'server_error' } };
     }
-    if (req.method !== 'GET' && options.onWrite) {
-      try {
-        options.onWrite();
-      } catch (error) {
-        // The change is in memory but not on disk: say so rather than pretend.
-        console.error('Could not save data', error);
-        result = { status: 500, body: { error: 'server_error' } };
-      }
-    }
-    res.writeHead(result.status, {
-      ...cors,
-      'content-type': 'application/json; charset=utf-8',
-      'cache-control': 'no-store',
-      'x-content-type-options': 'nosniff',
-    });
+    if (req.method !== 'GET' && options.onWrite) options.onWrite();
+    res.writeHead(result.status, { ...cors, ...SECURITY_HEADERS });
     res.end(result.status === 204 ? undefined : JSON.stringify(result.body));
   };
 }

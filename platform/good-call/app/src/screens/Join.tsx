@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Body, Button, Choice, Field, Notice, Screen, Title } from '../ui';
-import { client, saveProfile, type AgeBand, type Profile } from '../api';
+import { client, messageFor, saveProfile, type AgeBand, type Profile } from '../api';
 
 const bands: { value: AgeBand; label: string }[] = [
   { value: 'under13', label: 'Under 13' },
@@ -31,7 +31,7 @@ export function Join({ onBack, onReady }: { onBack: () => void; onReady: (p: Pro
       onReady(profile);
     } catch (e) {
       const code = e instanceof Error ? e.message : '';
-      setError(messages[code] ?? "Couldn't connect. Check your connection and try again.");
+      setError(messages[code] ?? messageFor(e, "Couldn't connect. Check your connection and try again."));
     } finally {
       setBusy(false);
     }

@@ -106,6 +106,7 @@ export function StaffHome({
       ) : null}
 
       <Heading>{isAdmin ? 'Classes' : 'Your classes'}</Heading>
+      {!classes && !error ? <Body muted>Loading…</Body> : null}
       {classes && classes.length === 0 ? <Body muted>No classes yet. Make one below, then give its pupils the code.</Body> : null}
       {classes?.map((c) => (
         <Card key={c.id} onPress={() => onClass(c.id)} label={`${c.name}. ${pupils(c.students)}. Code ${c.code.split('').join(' ')}.`}>

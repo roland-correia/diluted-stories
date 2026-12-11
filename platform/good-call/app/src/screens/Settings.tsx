@@ -118,7 +118,7 @@ export function Settings({ profile, onBack, onSignedOut }: { profile: Profile; o
           {confirmLeave ? (
             <Reveal>
               <Notice role="alert">You can't sign back in to this account. To use Good Call again, you'd join with your class code and start again from the beginning.</Notice>
-              <Button label="Sign out" onPress={leave} disabled={busy} />
+              <Button label="Sign out" kind="danger" onPress={leave} disabled={busy} />
               <Button label="Stay signed in" kind="secondary" onPress={() => setConfirmLeave(false)} />
             </Reveal>
           ) : (

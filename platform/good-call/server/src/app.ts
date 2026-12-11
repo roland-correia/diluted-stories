@@ -12,7 +12,7 @@ import { HttpError, Router, type Request } from './http.ts';
 import type { Tokens } from './tokens.ts';
 import { type MemoryStore, type User, type Membership, newClassCode } from './store.ts';
 import { type AgeBand, type Content, type Course, ageOf, canSeeScenario, moduleOf, orgAgeOf, visibleCourses } from './content.ts';
-import { Gateway, TAP_PROMPTS } from './coach/gateway.ts';
+import { Gateway, promptsFor } from './coach/gateway.ts';
 import type { Provider } from './coach/providers.ts';
 import { RateLimiter } from './ratelimit.ts';
 import { addSchoolRoutes } from './school.ts';
@@ -59,11 +59,23 @@ export function createApp(deps: AppDeps): Router {
   /**
    * Limits how often one address (and, where given, one email or account) may call a
    * route. Schools share one address for a whole building, so the limits allow a
-   * class joining at once while stopping anyone trying codes or passwords at speed.
+   * whole school joining at once while stopping anyone trying codes or passwords at
+   * speed.
    */
   function limit(req: Request, name: string, max: number, windowMinutes: number, key?: string) {
+    tries(req, name, max, windowMinutes, key);
+  }
+
+  /**
+   * Counts a try against a limit, like `limit`, and returns a function that takes it
+   * back once the try has worked, so only failed tries use the limit up. Counting before
+   * the check, not after, means tries made at the same moment can't all slip under it.
+   */
+  function tries(req: Request, name: string, max: number, windowMinutes: number, key?: string): () => void {
     const who = key === undefined ? `ip:${req.ip ?? 'unknown'}` : `key:${key}`;
-    if (!limiter.take(`${name}:${who}`, max, windowMinutes * 60_000)) throw new HttpError(429, 'too_many_requests');
+    const counted = `${name}:${who}`;
+    if (!limiter.take(counted, max, windowMinutes * 60_000)) throw new HttpError(429, 'too_many_requests');
+    return () => limiter.refund(counted);
   }
 
   // ------------------------------------------------------------ who is asking
@@ -124,7 +136,8 @@ export function createApp(deps: AppDeps): Router {
 
   // ------------------------------------------------------------ trial: no account, no personal data
 
-  router.add('POST', '/v1/trial/sessions', () => {
+  router.add('POST', '/v1/trial/sessions', (req) => {
+    limit(req, 'trial', 600, 10);
     const id = randomUUID();
     store.trialSessions.set(id, { id, createdAt: store.stamp() });
     return { status: 201, body: { trialId: id, token: tokens.sign(id, 'trial', 24 * 60 * 60) } };
@@ -133,9 +146,14 @@ export function createApp(deps: AppDeps): Router {
   // ------------------------------------------------------------ sign-in
 
   router.add('POST', '/v1/auth/class-code', (req) => {
-    limit(req, 'class-code', 120, 10);
+    // A whole school can join from its one address. What is limited is wrong codes from
+    // one address, and joins to one class, so a code that gets out can't flood a class.
+    limit(req, 'class-code', 5000, 10);
+    const worked = tries(req, 'class-code-wrong', 30, 10);
     const cls = store.classByCode(text(req.body?.code, 'code', 12));
     if (!cls) throw new HttpError(404, 'unknown_class_code');
+    worked();
+    limit(req, 'class-join', 300, 10, `class:${cls.id}`);
     const displayName = text(req.body?.displayName, 'displayName', 30);
     const ageBand = oneOf(req.body?.ageBand, AGE_BANDS, 'ageBand');
     if (ageBand === 'adult') throw bad('invalid_field', 'ageBand');
@@ -214,7 +232,7 @@ export function createApp(deps: AppDeps): Router {
       body: {
         user,
         memberships: store.membershipsOf(user.id),
-        attempts: [...store.attempts.values()].filter((a) => a.userId === user.id),
+        attempts: store.attemptsOf(user.id),
         coachMessages: [...store.coachMessages.values()].filter((m) => sessions.includes(m.sessionToken)),
       },
     };
@@ -455,7 +473,16 @@ export function createApp(deps: AppDeps): Router {
   router.add('GET', '/v1/orgs/:id/audit-log', (req) => {
     const user = userOf(req);
     requireRole(user, req.params.id, ['admin']);
-    return { body: { entries: store.audit.filter((e) => e.orgId === req.params.id) } };
+    // The latest 100, newest first, each with who did it as the school knows them now.
+    // Someone who has since left, or a pupil (whose coach session paused), isn't named.
+    const entries = store.audit.filter((e) => e.orgId === req.params.id).slice(-100).reverse();
+    const actor = (id: string) => {
+      const member = store.membership(id, req.params.id);
+      if (!member) return null;
+      if (member.role === 'student') return 'A pupil';
+      return store.users.get(id)?.displayName ?? null;
+    };
+    return { body: { entries: entries.map((e) => ({ ...e, actor: actor(e.actorId) })) } };
   });
 
   // ------------------------------------------------------------ safeguarding: the DSL only
@@ -554,8 +581,9 @@ export function createApp(deps: AppDeps): Router {
     const moduleId = req.body?.moduleId === undefined ? undefined : String(req.body.moduleId);
     if (courseId && moduleId && !catalogueFor(user).find((c) => c.id === courseId)?.modules.some((m) => m.id === moduleId)) throw notFound();
     const token = randomUUID();
-    store.coachSessions.set(token, { token, userId: user.id, style: user.coachStyle, courseId, moduleId, strikes: 0, paused: false, createdAt: store.stamp() });
-    return { status: 201, body: { sessionToken: token, prompts: TAP_PROMPTS } };
+    const session = { token, userId: user.id, style: user.coachStyle, courseId, moduleId, strikes: 0, paused: false, createdAt: store.stamp() };
+    store.coachSessions.set(token, session);
+    return { status: 201, body: { sessionToken: token, prompts: promptsFor(session) } };
   });
 
   router.add('POST', '/v1/coach/sessions/:token/messages', async (req) => {
@@ -574,7 +602,7 @@ export function createApp(deps: AppDeps): Router {
 
     let question: string;
     if (req.body?.promptId !== undefined) {
-      question = TAP_PROMPTS[String(req.body.promptId)] ?? '';
+      question = promptsFor(session)[String(req.body.promptId)] ?? '';
       if (!question) throw bad('invalid_field', 'promptId');
     } else {
       // Under-13s choose from the fixed questions only, so none of their own words are sent.
@@ -586,7 +614,10 @@ export function createApp(deps: AppDeps): Router {
     const names = [user.displayName, ...rosterNames].flatMap((n) => n.split(/\s+/)).filter((n) => n.replace(/\W/g, '').length > 1);
     const places = membership ? [store.orgs.get(membership.orgId)?.name ?? ''] : [];
 
-    const result = await gateway.handle({ session, user, orgId: membership?.orgId, question, names, places });
+    // Each answer from the model costs money: a pupil gets 20 in ten minutes. The safety
+    // check still runs on every message, inside the gateway.
+    const modelAllowed = limiter.take(`coach:key:${user.id}`, 20, 10 * 60_000);
+    const result = await gateway.handle({ session, user, orgId: membership?.orgId, question, names, places, modelAllowed });
     return { body: result };
   });
 
@@ -599,7 +630,7 @@ export function createApp(deps: AppDeps): Router {
     return { status: 201, body: { ok: true } };
   });
 
-  addSchoolRoutes(router, { store, content, userOf, requireRole, classFor, session, limit });
+  addSchoolRoutes(router, { store, content, userOf, requireRole, classFor, session, limit, tries });
 
   return router;
 }

@@ -1,7 +1,9 @@
 // The AI gateway: the only way a coach message reaches a model.
 //
-//   1. paused sessions stop here
-//   2. classify: safeguarding, inappropriate, out of scope, or fine
+//   1. classify: safeguarding, inappropriate, out of scope, or fine. A possible
+//      disclosure is always answered with the help links and flagged, even in a
+//      paused session or after too many questions
+//   2. paused sessions, and pupils who have asked too much too fast, stop here
 //   3. redact names, the school, contact details and links
 //   4. retrieve the current module's course text
 //   5. call the model under the session's random token (no names or ids)
@@ -24,10 +26,17 @@ export const HELP =
 
 export const TAP_PROMPTS: Record<string, string> = {
   'why-good-call': 'Why was the good call the best answer?',
-  'key-words': "What do this module's key words mean?",
-  recap: 'What were the main lessons in this module?',
+  'key-words': "What do this episode's key words mean?",
+  recap: 'What were the main lessons in this episode?',
+  'what-is-a-good-call': 'What makes a call a good call?',
   'how-to': 'How do I use Good Call?',
 };
+
+/** The questions that fit a session: about its episode if it has one, about Good Call if not. */
+export function promptsFor(session: Pick<CoachSession, 'moduleId'>): Record<string, string> {
+  const ids = session.moduleId ? ['why-good-call', 'key-words', 'recap', 'how-to'] : ['what-is-a-good-call', 'how-to'];
+  return Object.fromEntries(ids.map((id) => [id, TAP_PROMPTS[id]]));
+}
 
 const STRIKES_BEFORE_PAUSE = 3;
 const MODEL_TIMEOUT_MS = 15_000;
@@ -53,6 +62,8 @@ export interface GatewayInput {
   names: string[];
   /** The school's name, to redact. */
   places: string[];
+  /** False when the pupil has asked too many questions in a short time: no model call. */
+  modelAllowed?: boolean;
 }
 
 /** The facts the coach may use: the current module's key words, lessons and reasons. */
@@ -105,10 +116,11 @@ export class Gateway {
       return { messageId: id, status, reply, label: 'AI' };
     };
 
-    if (session.paused) return finish('paused', 'The coach is paused for now. ' + HELP);
-
+    // Classified first, so a disclosure is never missed, whatever state the session is in.
     const verdict: Verdict = classify(input.question);
     verdicts.push(verdict.kind === 'safeguarding' ? `safeguarding:${verdict.category}` : verdict.kind);
+
+    if (verdict.kind !== 'safeguarding' && session.paused) return finish('paused', 'The coach is paused for now. ' + HELP);
 
     if (verdict.kind === 'safeguarding') {
       // A calm reply that names human help, and the coaching stops.
@@ -134,6 +146,11 @@ export class Gateway {
 
     if (verdict.kind === 'out-of-scope') {
       return finish('out-of-scope', 'The coach only answers questions about Good Call and its courses. For anything else, a teacher or a trusted adult can help.');
+    }
+
+    if (input.modelAllowed === false) {
+      verdicts.push('rate-limited');
+      return finish('unavailable', "You've asked a lot of questions in a short time. Take a few minutes, then ask again.");
     }
 
     try {

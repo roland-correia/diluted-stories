@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Pressable, Text, View } from 'react-native';
 import { Body, Button, Card, Heading, Notice, Screen, Title } from '../ui';
 import { ApiError, client, get, type CatalogueCourse, type CatalogueModule, type Episode as EpisodeData, type Profile } from '../api';
@@ -6,6 +6,11 @@ import { calls, useTheme } from '../theme';
 
 /** As on the website: a short pause to read every answer before the call can be made. */
 const THINK_MS = 3000;
+/**
+ * "Next" takes the place of "Make the call", so the second tap of a quick double tap
+ * would skip the reasons unread. It waits this long after they appear.
+ */
+const NEXT_AFTER_MS = 800;
 
 export function Episode({
   profile,
@@ -31,6 +36,7 @@ export function Episode({
   const [revealed, setRevealed] = useState(false);
   const [thinking, setThinking] = useState(true);
   const [shownAt, setShownAt] = useState(Date.now());
+  const revealedAt = useRef(0);
 
   useEffect(() => {
     const query = profile.mode === 'trial' ? `?ageBand=${profile.ageBand}` : '';
@@ -90,14 +96,17 @@ export function Episode({
   const picked = options.find((o) => o.index === chosen);
 
   function makeCall() {
-    if (!picked || thinking) return;
+    // Once only: a second tap mustn't save the answer twice.
+    if (!picked || thinking || revealed) return;
     setRevealed(true);
+    revealedAt.current = Date.now();
     AccessibilityInfo.announceForAccessibility(calls[picked.call].label);
     // Pupils' answers are kept, and sent when there is a connection. A trial's stay on this screen.
     if (profile.mode === 'pupil') client.answer(scenario.id, picked.index, Date.now() - shownAt).catch(() => undefined);
   }
 
   function next() {
+    if (Date.now() - revealedAt.current < NEXT_AFTER_MS) return;
     setChosen(null);
     setRevealed(false);
     setAt(at + 1);
