@@ -80,7 +80,8 @@ export interface Me {
   email: string | null;
   memberships: { orgId: string; role: 'student' | 'teacher' | 'admin'; isDsl: boolean }[];
   classes: { id: string; name: string }[];
-  org: { id: string; name: string; type: string; coachEnabled: boolean; dslToConfirm: boolean } | null;
+  /** coachAvailable: whether the coach exists at all yet (off for now). */
+  org: { id: string; name: string; type: string; coachAvailable: boolean; coachEnabled: boolean; dslToConfirm: boolean } | null;
 }
 
 /** A member of staff's profile, from who the API says they are. */
@@ -100,13 +101,16 @@ export function staffProfile(me: Me): Profile {
 const PROFILE_KEY = 'gc-profile';
 
 export async function loadProfile(): Promise<Profile | null> {
-  if (!(await client.token())) return null;
   const raw = await AsyncStorage.getItem(PROFILE_KEY);
+  let profile: Profile | null = null;
   try {
-    return raw ? (JSON.parse(raw) as Profile) : null;
+    profile = raw ? (JSON.parse(raw) as Profile) : null;
   } catch {
     return null;
   }
+  // A trial has no sign-in: it reads public content. Everyone else needs one.
+  if (profile?.mode === 'trial') return profile;
+  return (await client.token()) ? profile : null;
 }
 
 export const saveProfile = (profile: Profile) => AsyncStorage.setItem(PROFILE_KEY, JSON.stringify(profile));

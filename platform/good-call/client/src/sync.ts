@@ -162,6 +162,16 @@ export class SyncClient {
     await this.changeQueue(() => ({ list: [], result: undefined }));
   }
 
+  /**
+   * Forgets this device's sign-in and unsent answers without asking the server, for
+   * after the account is deleted: the server has already removed both, so signing
+   * out would only wait on requests it refuses.
+   */
+  async forget() {
+    await this.clearSession();
+    await this.changeQueue(() => ({ list: [], result: undefined }));
+  }
+
   async pending(): Promise<PendingAttempt[]> {
     const raw = await this.storage.getItem(QUEUE_KEY);
     if (!raw) return [];

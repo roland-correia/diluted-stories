@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Share, Text, View } from 'react-native';
+import { Platform, Share, Text, View } from 'react-native';
 import { Body, Button, Card, Choice, Field, Heading, Notice, Reveal, Screen, Status, Small, TextButton, Title, Toggle } from '../ui';
 import { get, messageFor, send, type Me, type Profile } from '../api';
+import { csv, saveText, today } from '../files';
 import { useTheme } from '../theme';
 
 interface OrgDashboard {
@@ -11,6 +12,7 @@ interface OrgDashboard {
   hiddenCourses: string[];
   ageBand: '13+' | '16+' | 'adult';
   dsl: { name: string; confirmed: boolean } | null;
+  coachAvailable: boolean;
   coachEnabled: boolean;
   perStudentDetail: boolean;
   sessionLimitMinutes: number;
@@ -38,6 +40,12 @@ interface AuditEntry {
   at: string;
 }
 
+interface AuditLog {
+  total: number;
+  summary: { since: string; changes: number; actions: { action: string; count: number }[]; people: { actor: string | null; count: number }[] };
+  entries: AuditEntry[];
+}
+
 const actions: Record<string, string> = {
   'school-registered': 'registered the school',
   'staff-joined': 'joined',
@@ -62,7 +70,50 @@ const actions: Record<string, string> = {
   'flag-acknowledged': 'acknowledged a safeguarding flag',
   'school-exported': "downloaded the school's data",
   'coach-paused': 'had the coach paused, after misusing it',
+  'activity-downloaded': 'downloaded the activity history',
 };
+
+const pl = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+/** Each kind of change, counted, for the week's summary. */
+const counted: Record<string, (n: number) => string> = {
+  'school-registered': () => 'the school registered',
+  'staff-joined': (n) => `${pl(n, 'member', 'members')} of staff joined`,
+  'invite-created': (n) => `${pl(n, 'invitation', 'invitations')} made`,
+  'invite-cancelled': (n) => `${pl(n, 'invitation', 'invitations')} cancelled`,
+  'staff-changed': (n) => `${pl(n, 'change', 'changes')} to staff roles`,
+  'staff-removed': (n) => `${pl(n, 'member', 'members')} of staff removed`,
+  'reset-code-created': (n) => `${pl(n, 'password reset code', 'password reset codes')} made`,
+  'password-reset': (n) => `${pl(n, 'password', 'passwords')} reset`,
+  'password-changed': (n) => `${pl(n, 'password', 'passwords')} changed`,
+  'dsl-confirmed': () => 'the safeguarding lead confirmed',
+  'class-created': (n) => `${pl(n, 'class', 'classes')} made`,
+  'class-renamed': (n) => `${pl(n, 'class', 'classes')} renamed`,
+  'class-deleted': (n) => `${pl(n, 'class', 'classes')} deleted`,
+  'class-code-changed': (n) => `${pl(n, 'new class code', 'new class codes')}`,
+  'episode-released': (n) => `${pl(n, 'episode', 'episodes')} opened`,
+  'course-opened': (n) => `${pl(n, 'course', 'courses')} opened in full`,
+  'withdrawal-changed': (n) => `${pl(n, 'change', 'changes')} to pupils' withdrawals`,
+  'pupil-removed': (n) => `${pl(n, 'pupil', 'pupils')} removed`,
+  'settings-changed': (n) => `${pl(n, 'change', 'changes')} to settings`,
+  'course-visibility': (n) => `${pl(n, 'change', 'changes')} to which courses show`,
+  'flag-acknowledged': (n) => `${pl(n, 'safeguarding flag', 'safeguarding flags')} acknowledged`,
+  'school-exported': (n) => `the school's data downloaded ${n === 1 ? 'once' : `${n} times`}`,
+  'activity-downloaded': (n) => `the activity history downloaded ${n === 1 ? 'once' : `${n} times`}`,
+  'coach-paused': (n) => `${pl(n, 'coach session', 'coach sessions')} paused for misuse`,
+};
+const describe = (action: string) => actions[action] ?? action.replace(/-/g, ' ');
+
+/** The latest entries, with the same person doing the same thing in a row shown once. */
+function collapse(entries: AuditEntry[], max: number) {
+  const runs: { entry: AuditEntry; times: number }[] = [];
+  for (const e of entries) {
+    const last = runs.at(-1);
+    if (last && last.entry.actor === e.actor && last.entry.action === e.action) last.times++;
+    else if (runs.length < max) runs.push({ entry: e, times: 1 });
+    else break;
+  }
+  return runs;
+}
 
 const roles = [
   { value: 'teacher', label: 'Teacher' },
@@ -94,7 +145,8 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
   const [dash, setDash] = useState<OrgDashboard | null>(null);
   const [staff, setStaff] = useState<StaffMember[]>([]);
   const [invites, setInvites] = useState<Invite[]>([]);
-  const [audit, setAudit] = useState<AuditEntry[]>([]);
+  const [audit, setAudit] = useState<AuditLog | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const [myId, setMyId] = useState('');
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
@@ -114,14 +166,13 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
         get<OrgDashboard>(`/v1/dashboards/org?org=${orgId}`),
         get<{ staff: StaffMember[] }>(`/v1/orgs/${orgId}/staff`),
         get<{ invites: Invite[] }>(`/v1/orgs/${orgId}/invites`),
-        get<{ entries: AuditEntry[] }>(`/v1/orgs/${orgId}/audit-log`),
+        get<AuditLog>(`/v1/orgs/${orgId}/audit-log`),
         get<Me>('/v1/me'),
       ]);
       setDash(d);
       setStaff(s.staff);
       setInvites(i.invites);
-      // Newest first, from the API.
-      setAudit(a.entries.slice(0, 25));
+      setAudit(a);
       setMyId(me.user.id);
     } catch (e) {
       setError(messageFor(e, "Couldn't load the school. Try again."));
@@ -169,9 +220,25 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
     setMessage('');
     try {
       const data = await get(`/v1/orgs/${orgId}/export`);
-      await Share.share({ title: `${dash?.org.name ?? 'School'} data`, message: JSON.stringify(data, null, 2) });
+      await saveText(`good-call-school-data-${today()}.json`, JSON.stringify(data, null, 2), 'application/json');
     } catch (e) {
       setMessage(messageFor(e, "Couldn't get the school's data. Try again."));
+    }
+  }
+
+  async function exportActivity() {
+    setBusy(true);
+    setMessage('');
+    try {
+      const { entries } = await get<{ entries: (AuditEntry & { target: string })[] }>(`/v1/orgs/${orgId}/audit-log?all=true`);
+      const rows = entries.map((e) => [e.at, e.actor ?? 'Someone who has left', describe(e.action), e.action, e.target]);
+      const saved = await saveText(`good-call-activity-${today()}.csv`, csv([['When (UTC)', 'Who', 'What', 'Action', 'Detail'], ...rows]), 'text/csv');
+      if (saved) setMessage(`${Platform.OS === 'web' ? 'Downloaded' : 'Saved'} all ${pl(entries.length, 'entry', 'entries')}.`);
+      await load();
+    } catch (e) {
+      setMessage(messageFor(e, "Couldn't get the activity. Try again."));
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -256,7 +323,15 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
                     label={me ? 'Make me the safeguarding lead' : 'Make them the safeguarding lead'}
                     kind="secondary"
                     disabled={busy}
-                    hint={me ? 'You confirm it under Safeguarding. The coach stays off until you do.' : 'They confirm it themselves. The coach stays off until they do.'}
+                    hint={
+                      dash.coachAvailable
+                        ? me
+                          ? 'You confirm it under Safeguarding. The coach stays off until you do.'
+                          : 'They confirm it themselves. The coach stays off until they do.'
+                        : me
+                          ? 'You confirm it under Safeguarding.'
+                          : 'They confirm it themselves, in the app.'
+                    }
                     onPress={() => changeStaff(s.id, { isDsl: true }, me ? "You're the safeguarding lead. Confirm it under Safeguarding." : `${s.name} is the safeguarding lead. They need to confirm it in the app.`)}
                   />
                 )}
@@ -325,14 +400,17 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
         disabled={busy}
         onChange={(v) => settings({ perStudentDetail: v }, 'Saved.')}
       />
-      <Toggle
-        label="The coach"
-        hint={dash.dsl?.confirmed ? 'An AI that answers questions about the course. Off unless you switch it on.' : 'Needs a confirmed safeguarding lead first.'}
-        value={dash.coachEnabled}
-        disabled={busy || (!dash.dsl?.confirmed && !dash.coachEnabled)}
-        onChange={(v) => settings({ coachEnabled: v }, v ? 'The coach is on.' : 'The coach is off.')}
-      />
-      {dash.coachEnabled ? (
+      {/* The coach is off everywhere for now; its switch appears once it is available. */}
+      {dash.coachAvailable ? (
+        <Toggle
+          label="The coach"
+          hint={dash.dsl?.confirmed ? 'An AI that answers questions about the course. Off unless you switch it on.' : 'Needs a confirmed safeguarding lead first.'}
+          value={dash.coachEnabled}
+          disabled={busy || (!dash.dsl?.confirmed && !dash.coachEnabled)}
+          onChange={(v) => settings({ coachEnabled: v }, v ? 'The coach is on.' : 'The coach is off.')}
+        />
+      ) : null}
+      {dash.coachAvailable && dash.coachEnabled ? (
         <Choice
           label="A coach session lasts up to"
           options={limits}
@@ -375,12 +453,46 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
       ) : null}
 
       <Heading>Recent activity</Heading>
-      {audit.length === 0 ? <Body muted>Nothing yet.</Body> : null}
-      {audit.map((e, i) => (
-        <Small key={`${e.at}-${i}`}>
-          {whenExactly(e.at)}: {e.actor ?? 'Someone who has left'} {actions[e.action] ?? e.action.replace(/-/g, ' ')}
-        </Small>
-      ))}
+      {audit && audit.total === 0 ? <Body muted>Nothing yet.</Body> : null}
+      {audit && audit.total > 0 ? (
+        <>
+          <Card>
+            <Small strong>
+              {audit.summary.changes === 0
+                ? 'No changes in the last 7 days.'
+                : `In the last 7 days: ${pl(audit.summary.changes, 'change', 'changes')} by ${pl(audit.summary.people.length, 'person', 'people')}`}
+            </Small>
+            {audit.summary.actions.slice(0, 6).map((a) => (
+              <Small key={a.action}>{(counted[a.action] ?? ((n: number) => `${describe(a.action)}, ${pl(n, 'time', 'times')}`))(a.count)}</Small>
+            ))}
+            {audit.summary.actions.length > 6 ? <Small>and {pl(audit.summary.actions.length - 6, 'other kind', 'other kinds')} of change</Small> : null}
+            {audit.summary.people.length ? (
+              <Small>
+                Most active:{' '}
+                {audit.summary.people
+                  .slice(0, 3)
+                  .map((p) => `${p.actor ?? 'someone who has left'} (${p.count})`)
+                  .join(', ')}
+              </Small>
+            ) : null}
+          </Card>
+          <Small strong>Latest</Small>
+          {collapse(audit.entries, showAll ? 100 : 8).map(({ entry: e, times }, i) => (
+            <Small key={`${e.at}-${i}`}>
+              {whenExactly(e.at)}: {e.actor ?? 'Someone who has left'} {describe(e.action)}
+              {times > 1 ? `, ${times} times` : ''}
+            </Small>
+          ))}
+          {!showAll && collapse(audit.entries, 9).length > 8 ? <TextButton label="Show more" onPress={() => setShowAll(true)} /> : null}
+          <Button
+            label={busy ? 'Getting it…' : 'Download the full history'}
+            kind="secondary"
+            onPress={exportActivity}
+            disabled={busy}
+            hint={`Every entry since the school started, ${pl(audit.total, 'entry', 'entries')}, as a spreadsheet file`}
+          />
+        </>
+      ) : null}
 
       <Heading>The school's data</Heading>
       <Button label="Download the school's data" kind="secondary" onPress={exportData} />

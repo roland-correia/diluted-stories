@@ -25,6 +25,7 @@ export function Safeguarding({ profile, onBack }: { profile: Profile; onBack: ()
   const t = useTheme();
   const orgId = profile.orgId!;
   const [toConfirm, setToConfirm] = useState(false);
+  const [coach, setCoach] = useState(false);
   const [flags, setFlags] = useState<Flag[] | null>(null);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
@@ -35,6 +36,7 @@ export function Safeguarding({ profile, onBack }: { profile: Profile; onBack: ()
     try {
       const me = await get<Me>('/v1/me');
       setToConfirm(Boolean(me.org?.dslToConfirm));
+      setCoach(Boolean(me.org?.coachAvailable));
       setFlags((await get<{ flags: Flag[] }>(`/v1/orgs/${orgId}/flags`)).flags.sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
     } catch (e) {
       setError(messageFor(e, "Couldn't load safeguarding flags. Try again."));
@@ -77,12 +79,25 @@ export function Safeguarding({ profile, onBack }: { profile: Profile; onBack: ()
         <Card>
           <Heading>Confirm your role</Heading>
           <Body>You've been named as your school's designated safeguarding lead for Good Call.</Body>
-          <Body>
-            If a pupil writes something to the coach that suggests they may be at risk, the coach stops, shows them how to get help, and a flag appears here for you. Only
-            you see flags.
-          </Body>
-          <Body muted>The coach stays off until you confirm.</Body>
-          <Button label="I'm the safeguarding lead" onPress={() => act(() => send('POST', `/v1/orgs/${orgId}/dsl/confirm`), 'Confirmed. An admin can now switch the coach on in Run the school.')} disabled={busy} />
+          {coach ? (
+            <>
+              <Body>
+                If a pupil writes something to the coach that suggests they may be at risk, the coach stops, shows them how to get help, and a flag appears here for
+                you. Only you see flags.
+              </Body>
+              <Body muted>The coach stays off until you confirm.</Body>
+            </>
+          ) : (
+            <Body>
+              Good Call's study coach is off for now. When it's on, if a pupil writes something to it that suggests they may be at risk, it stops, shows them how to get
+              help, and a flag appears here for you. Only you see flags.
+            </Body>
+          )}
+          <Button
+            label="I'm the safeguarding lead"
+            onPress={() => act(() => send('POST', `/v1/orgs/${orgId}/dsl/confirm`), coach ? 'Confirmed. An admin can now switch the coach on in Run the school.' : 'Confirmed.')}
+            disabled={busy}
+          />
         </Card>
       ) : null}
 

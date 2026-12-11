@@ -395,7 +395,7 @@ export function addSchoolRoutes(router: Router, ctx: SchoolContext) {
         people: [...memberIds].map((id) => store.users.get(id)).filter(Boolean),
         attempts: [...memberIds].flatMap((id) => store.attemptsOf(id)),
         flags: [...store.flags.values()].filter((f) => f.orgId === orgId),
-        audit: store.audit.filter((e) => e.orgId === orgId),
+        audit: [...store.auditOf(orgId)],
       },
     };
   });

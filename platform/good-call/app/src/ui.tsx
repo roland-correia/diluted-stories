@@ -156,6 +156,8 @@ export function Button({
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ disabled: Boolean(disabled) }}
+      aria-disabled={Boolean(disabled)}
+      disabled={Boolean(disabled)}
       accessibilityHint={hint}
       onPress={disabled ? undefined : () => afterKeyboard(() => latest.current())}
       style={({ pressed }) => [
@@ -244,6 +246,7 @@ export function Choice<T extends string>({ label, options, value, onChange }: { 
               accessibilityRole="radio"
               accessibilityLabel={o.label}
               accessibilityState={{ checked: on }}
+              aria-checked={on}
               onPress={() => onChange(o.value)}
               style={[styles.choice, { backgroundColor: on ? t.accent : t.surface, borderColor: on ? t.accent : t.line }]}
             >
@@ -265,6 +268,9 @@ export function Toggle({ label, value, onChange, hint, disabled }: { label: stri
       accessibilityLabel={label}
       accessibilityHint={hint}
       accessibilityState={{ checked: value, disabled: Boolean(disabled) }}
+      aria-checked={value}
+      aria-disabled={Boolean(disabled)}
+      disabled={Boolean(disabled)}
       onPress={disabled ? undefined : () => onChange(!value)}
       style={[styles.toggle, { backgroundColor: t.surface, borderColor: t.line, opacity: disabled ? 0.55 : 1 }]}
     >
@@ -287,6 +293,8 @@ export function TextButton({ label, onPress, hint, danger, disabled }: { label: 
       accessibilityRole="button"
       accessibilityHint={hint}
       accessibilityState={{ disabled: Boolean(disabled) }}
+      aria-disabled={Boolean(disabled)}
+      disabled={Boolean(disabled)}
       onPress={disabled ? undefined : onPress}
       hitSlop={8}
       style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start', opacity: disabled ? 0.55 : 1 }}

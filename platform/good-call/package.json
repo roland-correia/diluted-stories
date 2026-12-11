@@ -12,7 +12,10 @@
     "start": "node server/src/main.ts",
     "test": "node --test test/",
     "typecheck": "app/node_modules/.bin/tsc -p tsconfig.json",
-    "load": "node server/scripts/load.ts"
+    "load": "node server/scripts/load.ts",
+    "start:public": "node server/src/public-main.ts",
+    "load:public": "node server/scripts/load-public.ts",
+    "buttons": "node server/scripts/buttons.ts"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.3",

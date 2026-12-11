@@ -36,7 +36,8 @@ export function setup() {
   const store = new MemoryStore(() => clock.now());
   const tokens = new Tokens('test-secret', () => clock.now().getTime());
   const provider = new FakeProvider();
-  const router = createApp({ store, content, tokens, provider, devLogin: true });
+  // The coach is off in the product for now; the tests switch it on to keep it working for later.
+  const router = createApp({ store, content, tokens, provider, devLogin: true, coachAvailable: true });
   const s = seedSync(store);
   const call = async (method: string, path: string, opts: { as?: string; token?: string; body?: unknown } = {}) => {
     const token = opts.token ?? (opts.as ? tokens.sign(opts.as, 'user') : undefined);

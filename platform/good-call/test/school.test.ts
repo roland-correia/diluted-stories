@@ -280,3 +280,27 @@ test('over HTTP: every change is saved, reads are not, and the address comes fro
   assert.equal(saves, 2, 'one save per POST, none for GETs');
   assert.deepEqual(seen.map((ip) => (ip === '203.0.113.9' ? 'proxy' : 'socket')), ['socket', 'socket', 'proxy', 'proxy']);
 });
+
+test('activity: a summary of the last 7 days, the latest 100, and every entry ever to download', async () => {
+  const { call, store, org, admin, teacher, clock } = setup();
+  for (let i = 0; i < 3; i++) store.log(teacher.id, org.id, 'class-renamed', `c${i}`);
+  clock.advance(8 * 24 * 60); // a week and a day later
+  for (let i = 0; i < 150; i++) store.log(admin.id, org.id, i % 2 ? 'invite-created' : 'class-created', `x${i}`);
+  store.log(teacher.id, org.id, 'class-renamed', 'latest');
+  const total = store.audit.filter((e) => e.orgId === org.id).length;
+
+  const log = (await call('GET', `/v1/orgs/${org.id}/audit-log`, { as: admin.id })).body as any;
+  assert.equal(log.total, total);
+  assert.equal(log.entries.length, 100);
+  assert.equal(log.entries[0].target, 'latest', 'newest first');
+  assert.equal(log.entries[0].actor, 'Teacher T');
+  assert.equal(log.summary.changes, 151, 'only the last 7 days');
+  assert.deepEqual(log.summary.actions.slice(0, 2).map((a: any) => [a.action, a.count]), [['class-created', 75], ['invite-created', 75]]);
+  assert.deepEqual(log.summary.people.map((p: any) => [p.actor, p.count]), [['Admin A', 150], ['Teacher T', 1]]);
+
+  const everything = (await call('GET', `/v1/orgs/${org.id}/audit-log?all=true`, { as: admin.id })).body as any;
+  assert.equal(everything.entries.length, total, 'every entry, however old');
+  assert.equal(everything.entries.at(-1).target, store.audit.find((e) => e.orgId === org.id)!.target, 'oldest last');
+  assert.equal(store.audit.at(-1)!.action, 'activity-downloaded', 'the download is itself recorded');
+  assert.equal((await call('GET', `/v1/orgs/${org.id}/audit-log?all=true`, { as: teacher.id })).status, 403);
+});

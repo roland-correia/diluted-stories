@@ -166,3 +166,48 @@ test('a whole year group at once over real HTTP: every pupil joins and every ans
     server.close();
   }
 });
+
+test('the free trial reads public content: no account, nothing stored, and cacheable', async () => {
+  const ctx = setup();
+  const server = createServer(listener(ctx.router, {}));
+  const base = await serve(server);
+  const before = JSON.stringify(ctx.store.snapshot());
+  try {
+    const res = await fetch(`${base}/v1/public/catalogue?ageBand=13to15`);
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get('cache-control') ?? '', /^public, max-age=300/);
+    const etag = res.headers.get('etag');
+    assert.ok(etag);
+    const catalogue = await res.json();
+    const course = catalogue.courses[0];
+    assert.equal(course.modules[0].open, true);
+    assert.ok(course.modules.slice(1).every((m: any) => !m.open && !m.words), 'only the first episode is open');
+
+    // Asked again with the ETag: nothing to send.
+    const again = await fetch(`${base}/v1/public/catalogue?ageBand=13to15`, { headers: { 'if-none-match': etag! } });
+    assert.equal(again.status, 304);
+    assert.equal(await again.text(), '');
+    // As a CDN sends it: weak, and among others.
+    const weak = await fetch(`${base}/v1/public/catalogue?ageBand=13to15`, { headers: { 'if-none-match': `"old", W/${etag}` } });
+    assert.equal(weak.status, 304);
+    assert.equal((await fetch(`${base}/v1/public/catalogue?ageBand=13to15`, { headers: { 'if-none-match': '"old"' } })).status, 200);
+
+    const episode = await fetch(`${base}/v1/public/episodes/${course.id}/${course.modules[0].id}?ageBand=13to15`);
+    assert.equal(episode.status, 200);
+    assert.ok((await episode.json()).scenarios.length > 0);
+    if (course.modules[1]) assert.equal((await fetch(`${base}/v1/public/episodes/${course.id}/${course.modules[1].id}?ageBand=13to15`)).status, 403, 'the rest needs a class');
+    assert.equal((await fetch(`${base}/v1/public/episodes/no-such-course/x?ageBand=13to15`)).status, 404);
+    assert.equal((await fetch(`${base}/v1/public/catalogue?ageBand=nope`)).status, 400);
+
+    // Different ages see different courses, each with its own ETag.
+    const adult = await fetch(`${base}/v1/public/catalogue?ageBand=adult`);
+    assert.notEqual(adult.headers.get('etag'), etag);
+    assert.ok((await adult.json()).courses.length >= catalogue.courses.length);
+
+    // Signed-in replies are still never cached.
+    assert.equal((await fetch(`${base}/v1/catalogue`)).headers.get('cache-control'), 'no-store');
+    assert.equal(JSON.stringify(ctx.store.snapshot()), before, 'nothing stored');
+  } finally {
+    server.close();
+  }
+});

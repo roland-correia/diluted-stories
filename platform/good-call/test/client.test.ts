@@ -139,6 +139,19 @@ test('signing out sends what it can, then forgets the sign-in and the queue', as
   assert.equal(store.firstAnswers(userId).size, 1);
 });
 
+test('after the account is deleted, the device forgets it without asking the server again', async () => {
+  const { client, net, store, userId } = await joined();
+  net.state.online = false;
+  await client.answer('respect-first/one', 0);
+  // The account is gone (as after DELETE /v1/me). Offline, any request would throw.
+  store.deleteUser(userId);
+  await client.forget();
+  assert.equal(await client.token(), null);
+  assert.deepEqual(await client.pending(), [], 'answers from the deleted account are not kept');
+  net.state.online = true;
+  assert.deepEqual(await client.flush(), { sent: 0, dropped: 0, waiting: 0 }, 'nothing left to send');
+});
+
 test("staff sign in through the same client; a pupil's waiting answers are never sent under a staff account", async () => {
   const ctx = await joined();
   ctx.net.state.online = false;

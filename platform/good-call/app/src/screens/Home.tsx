@@ -28,7 +28,6 @@ export function Home({
   const load = useCallback(async () => {
     setError('');
     try {
-      const query = profile.mode === 'trial' ? `?ageBand=${profile.ageBand}` : '';
       if (profile.mode === 'pupil') {
         // Answers saved on this device go first, so the progress below counts them.
         setWaiting((await client.flush()).waiting);
@@ -41,7 +40,8 @@ export function Home({
         setCoach(Boolean(me.org?.coachEnabled));
         setCourses(catalogue.courses);
       } else {
-        setCourses((await get<{ courses: CatalogueCourse[] }>(`/v1/catalogue${query}`)).courses);
+        const path = profile.mode === 'trial' ? `/v1/public/catalogue?ageBand=${profile.ageBand}` : '/v1/catalogue';
+        setCourses((await get<{ courses: CatalogueCourse[] }>(path)).courses);
       }
     } catch (e) {
       setError(e instanceof ApiError && e.code === 'offline' ? "You're offline. Connect to load your courses." : "Couldn't load your courses. Try again.");

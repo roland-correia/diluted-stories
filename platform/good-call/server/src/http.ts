@@ -21,11 +21,25 @@ export interface Request {
   token: string | undefined;
   /** The caller's address, for rate limits. */
   ip?: string;
+  /** The ETag the caller already has, for replies that can be cached. */
+  ifNoneMatch?: string;
 }
 
 export interface Response {
   status?: number;
   body?: unknown;
+  /** The body already as JSON text, for replies made once and sent many times. */
+  raw?: string;
+  /** Extra headers, such as caching for content anyone may read. */
+  headers?: Record<string, string>;
+}
+
+/** What a handled request comes to. */
+export interface Result {
+  status: number;
+  body: unknown;
+  raw?: string;
+  headers?: Record<string, string>;
 }
 
 export type Handler = (req: Request) => Response | Promise<Response>;
@@ -48,7 +62,7 @@ export class Router {
     this.routes.push({ method, pattern, keys, handler });
   }
 
-  async handle(req: Omit<Request, 'params'>): Promise<{ status: number; body: unknown }> {
+  async handle(req: Omit<Request, 'params'>): Promise<Result> {
     let pathMatched = false;
     for (const route of this.routes) {
       const match = route.pattern.exec(req.path);
@@ -63,7 +77,7 @@ export class Router {
       }
       try {
         const res = await route.handler({ ...req, params });
-        return { status: res.status ?? 200, body: res.body ?? null };
+        return { status: res.status ?? 200, body: res.body ?? null, raw: res.raw, headers: res.headers };
       } catch (error) {
         if (error instanceof HttpError) return { status: error.status, body: { error: error.code, message: error.message } };
         console.error(error);
@@ -148,7 +162,7 @@ export function listener(
       res.end();
       return;
     }
-    let result: { status: number; body: unknown };
+    let result: Result;
     try {
       const auth = req.headers.authorization;
       const forwarded = options.trustProxy ? String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim() : '';
@@ -159,6 +173,7 @@ export function listener(
         query: url.searchParams,
         body: await readBody(req),
         token: auth?.startsWith('Bearer ') ? auth.slice(7) : undefined,
+        ifNoneMatch: typeof req.headers['if-none-match'] === 'string' ? req.headers['if-none-match'] : undefined,
       });
     } catch (error) {
       result =
@@ -167,7 +182,7 @@ export function listener(
           : { status: 500, body: { error: 'server_error' } };
     }
     if (req.method !== 'GET' && options.onWrite) options.onWrite();
-    res.writeHead(result.status, { ...cors, ...SECURITY_HEADERS });
-    res.end(result.status === 204 ? undefined : JSON.stringify(result.body));
+    res.writeHead(result.status, { ...cors, ...SECURITY_HEADERS, ...result.headers });
+    res.end(result.status === 204 || result.status === 304 ? undefined : (result.raw ?? JSON.stringify(result.body)));
   };
 }

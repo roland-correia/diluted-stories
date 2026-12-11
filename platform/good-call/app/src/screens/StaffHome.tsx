@@ -33,6 +33,7 @@ export function StaffHome({
   const t = useTheme();
   const [classes, setClasses] = useState<ClassSummary[] | null>(null);
   const [dslToConfirm, setDslToConfirm] = useState(false);
+  const [coachAvailable, setCoachAvailable] = useState(false);
   const [newFlags, setNewFlags] = useState(0);
   const [newName, setNewName] = useState('');
   const [error, setError] = useState('');
@@ -52,6 +53,7 @@ export function StaffHome({
         latest.current.onProfile(fresh);
       }
       setDslToConfirm(Boolean(me.org?.dslToConfirm));
+      setCoachAvailable(Boolean(me.org?.coachAvailable));
       // The lead sees new concerns here, without having to open Safeguarding to check.
       if (fresh.isDsl && fresh.orgId) {
         const { flags } = await get<{ flags: { status: string }[] }>(`/v1/orgs/${fresh.orgId}/flags`);
@@ -90,7 +92,7 @@ export function StaffHome({
       {profile.orgName ? <Body muted>{profile.orgName}</Body> : null}
 
       {dslToConfirm ? (
-        <Notice role="alert">You've been named as the designated safeguarding lead. Confirm the role so the school can use the coach.</Notice>
+        <Notice role="alert">{`You've been named as the designated safeguarding lead. ${coachAvailable ? 'Confirm the role so the school can use the coach.' : 'Confirm the role under Safeguarding.'}`}</Notice>
       ) : null}
       {newFlags ? (
         <Notice role="alert">{newFlags === 1 ? 'A pupil may need help. One new safeguarding flag is waiting for you.' : `Pupils may need help. ${newFlags} new safeguarding flags are waiting for you.`}</Notice>

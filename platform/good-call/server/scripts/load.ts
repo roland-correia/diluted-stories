@@ -112,7 +112,7 @@ function report() {
 function start(dataFile: string): Promise<ChildProcess> {
   const child = spawn(process.execPath, ['server/src/main.ts'], {
     cwd: root,
-    env: { ...process.env, PORT: String(PORT), DATA_FILE: dataFile, DEV_LOGIN: 'true', TOKEN_SECRET: 'load-test-secret', TRUST_PROXY: 'true', COACH_PROVIDER: 'stub', NODE_ENV: 'development' },
+    env: { ...process.env, PORT: String(PORT), DATA_FILE: dataFile, DEV_LOGIN: 'true', TOKEN_SECRET: 'load-test-secret', TRUST_PROXY: 'true', COACH: 'on', COACH_PROVIDER: 'stub', NODE_ENV: 'development' },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   let errors = '';

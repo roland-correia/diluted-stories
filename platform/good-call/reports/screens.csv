@@ -1,0 +1,67 @@
+part,screen,button,presses,passed,median_ms,p95_ms,failures
+all,Welcome,Age: 13 to 15,100,100,21,22,{}
+all,Welcome,Age: 16 or 17,100,100,21,22,{}
+all,Welcome,Age: 18 or over,100,100,21,22,{}
+all,Welcome,Join my class,100,100,22,22,{}
+all,Join,Age: Under 13,100,100,21,22,{}
+all,Join,Age: 13 to 15,100,100,21,22,{}
+all,Join,Age: 16 or 17,100,100,21,22,{}
+all,Join,Join (nothing typed),100,100,22,22,{}
+all,Join,Back,100,100,22,22,{}
+all,Welcome,Teachers and school staff,100,100,22,22,{}
+all,For schools,Choice: I have an invitation,100,100,22,22,{}
+all,For schools,Choice: Register a school,100,100,21,22,{}
+all,For schools,Choice: I have a reset code,100,100,22,22,{}
+all,For schools,Choice: Sign in,100,100,22,22,{}
+all,For schools,Sign in (nothing typed),100,100,22,22,{}
+all,For schools,‹ Back,100,100,22,22,{}
+all,Welcome,Try it,100,100,23,23,{}
+all,Home (trial),Settings,100,100,22,22,{}
+all,Settings (trial),Back,100,100,23,23,{}
+all,Settings (trial),Leave the trial,100,100,22,22,{}
+all,Home (trial),An open episode,100,100,21,22,{}
+all,Episode,Take a moment (pressed while reading),100,100,-,-,{}
+all,Episode,An answer,100,100,21,22,{}
+all,Episode,Make the call,100,100,22,23,{}
+all,Episode,"Next, tapped straight after Make the call (a double tap)",100,100,-,-,{}
+all,Episode,Next,100,100,21,22,{}
+all,Episode,‹ Courses,100,100,21,22,{}
+all,Home (pupil),Settings,100,100,22,23,{}
+all,Settings (pupil),Download my data,100,100,0,0,{}
+all,Settings (pupil),Sign out,100,100,22,23,{}
+all,Settings (pupil),Stay signed in,100,100,22,23,{}
+all,Settings (pupil),Delete my account,100,100,22,23,{}
+all,Settings (pupil),Keep my account,100,100,22,23,{}
+all,Settings (pupil),Back,100,100,22,23,{}
+all,Settings (pupil),Delete my account (confirmed),5,5,6,6,{}
+all,Classes,Run the school,100,100,22,23,{}
+all,Run the school,Manage,100,100,22,22,{}
+all,Run the school,Close,100,100,22,22,{}
+all,Run the school,Make an invitation code,100,100,22,23,{}
+all,Run the school,Done (the new code),100,100,22,22,{}
+all,Run the school,Cancel it (the new invitation),100,100,22,23,{}
+all,Run the school,OK (the message),100,100,22,22,{}
+all,Run the school,Show more,100,100,22,23,{}
+all,Run the school,Delete the school,100,100,22,23,{}
+all,Run the school,Keep the school,100,100,22,22,{}
+all,Run the school,‹ Classes,100,100,22,22,{}
+all,Classes,Safeguarding,100,100,21,22,{}
+all,Safeguarding,‹ Classes,100,100,22,22,{}
+all,Classes,Preview the courses,100,100,22,22,{}
+all,Preview,Back to classes,100,100,22,22,{}
+all,Classes,A class (Year 9 PSHE),100,100,22,23,{}
+all,Class,Rename the class,100,100,21,22,{}
+all,Class,Cancel (renaming),100,100,22,22,{}
+all,Class,Make a new code,100,100,22,22,{}
+all,Class,Keep this code,100,100,21,22,{}
+all,Class,Remove from the class,100,100,22,22,{}
+all,Class,Keep them,100,100,21,22,{}
+all,Class,Delete the class,100,100,22,22,{}
+all,Class,Keep the class,100,100,21,22,{}
+all,Class,‹ Classes,100,100,22,22,{}
+all,Classes,Settings,100,100,21,22,{}
+all,Settings (staff),Delete my account,100,100,21,22,{}
+all,Settings (staff),Keep my account,100,100,22,22,{}
+all,Settings (staff),Change my password (nothing typed),100,100,-,-,{}
+all,Settings (staff),Back,100,100,22,22,{}
+all,Classes,Make the class (no name),100,100,21,22,{}
