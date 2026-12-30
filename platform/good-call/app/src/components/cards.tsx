@@ -8,7 +8,7 @@ import { useNav } from '../nav';
 import { describe, useModuleStates } from '../progress';
 import { hue, mix, useTheme } from '../theme';
 import { spoken, T } from '../ui';
-import { minutesToRead, moduleIcon, pictureOf, spaceOf, type Article, type SetId, type Space } from '../website';
+import { iconOf, minutesToRead, moduleIcon, pictureOf, spaceOf, type Article, type SetId, type Space, type SpaceId } from '../website';
 import { Icon, Ring, Tile } from './art';
 import { Banner, bannerOf, BannerTop } from './banners';
 import { openLink } from './shell';
@@ -137,25 +137,25 @@ export function ModuleCard({ module, where, locked, row }: { module: ModuleInfo;
   );
 }
 
-export function ArticleCard({ article, where }: { article: Article; where?: boolean }) {
+/** An article. Its picture is on the colour of `space`, or of the first space it belongs to. */
+export function ArticleCard({ article, space = article.spaces[0] }: { article: Article; space?: SpaceId }) {
   const t = useTheme();
   const nav = useNav();
   const minutes = `${minutesToRead(article)} min read`;
+  const { back, ink } = bannerOf(space);
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={spoken(article.title, article.summary, minutes)}
       onPress={() => nav.push({ name: 'article', id: article.id })}
-      style={({ pressed }) => ({ gap: t.rem * 0.35, padding: t.rem, borderRadius: 18, borderWidth: 1, borderColor: pressed ? t.accent : t.line, backgroundColor: t.surface })}
+      style={({ pressed }) => ({ gap: t.rem * 0.6, padding: t.rem, borderRadius: 20, borderWidth: 1, borderColor: pressed ? back : t.line, backgroundColor: t.surface, transform: [{ scale: pressed && !t.reduced ? 0.985 : 1 }] })}
     >
-      {where ? (
-        <T size="sm" lh={1.4} w={600} color={hue(t, article.spaces[0]).c}>
-          {spaceOf(article.spaces[0]).name}
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.rem * 0.85 }}>
+        <Tile svg={iconOf(article.icon)} color={back} ink={ink} size={t.rem * 3} />
+        <T size="md" w={700} lh={1.3} style={{ flex: 1 }}>
+          {article.title}
         </T>
-      ) : null}
-      <T size="md" w={700} lh={1.3}>
-        {article.title}
-      </T>
+      </View>
       <T size="sm" color={t.muted} lh={1.55}>
         {article.summary}
       </T>

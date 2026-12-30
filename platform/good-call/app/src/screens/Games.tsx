@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, AppState, Pressable, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import { Bullets, Group, ModuleCard } from '../components/cards';
-import { GameTile } from '../components/GameCards';
+import { bannerOf, Hero } from '../components/banners';
 import { Disclosure, RoundButton, Segmented, useOpenSettings } from '../components/shell';
 import { countAnswer, getRecord, saveGames, useRecord } from '../learner';
 import { useLibrary } from '../library';
@@ -288,13 +288,7 @@ function Intro({ id }: { id: GameId | 'mix' }) {
   const practise = game ? byKey(game.module) : undefined;
   return (
     <>
-      <GameTile svg={game?.icon ?? channels.games.icon} size={t.rem * 4} solid />
-      <View style={{ gap: 6 }}>
-        <T size="2xl" w={700} lh={1.2} header>
-          {game?.name ?? 'Mix'}
-        </T>
-        <T color={t.muted}>{game?.blurb ?? 'Five questions from five different games. What you missed before comes first.'}</T>
-      </View>
+      <Hero colours={bannerOf('work')} icon={game?.icon ?? channels.games.icon} title={game?.name ?? 'Mix'} text={game?.blurb ?? 'Five questions from five different games. What you missed before comes first.'} />
       <T reading>{game?.why ?? `Mixing the kinds is harder than doing one at a time, and it helps you remember for longer.${t.settings.rewards === 'hide' ? '' : ` Finish a mix to collect ${POINTS.dailyMix} points, once a day.`}`}</T>
       {game ? (
         <Segmented
@@ -320,18 +314,12 @@ function Intro({ id }: { id: GameId | 'mix' }) {
 
 function End({ id, round, inTime }: { id: GameId | 'mix'; round: Round; inTime: number | null }) {
   const t = useTheme();
+  const { character } = useRecord().me;
   const { title, text, strong, again } = useMemo(() => roundUp(round.results), [round]);
   useEffect(() => AccessibilityInfo.announceForAccessibility(`${title}. ${text}`), [title, text]);
   return (
     <>
-      <View style={{ gap: 6 }}>
-        <T size="2xl" w={700} lh={1.2} header>
-          {title}
-        </T>
-        <T size="md" color={t.muted} lh={1.5}>
-          {text}
-        </T>
-      </View>
+      <Hero celebrate={again.length === 0} colours={bannerOf('work')} face={character.cast} title={title} text={text} />
       {id === 'mix' ? <Notice>{`Today's mix is done.${t.settings.rewards === 'hide' ? '' : ` It earns ${POINTS.dailyMix} points, once a day.`}`}</Notice> : null}
       {strong.length ? (
         <Group title="Going well">

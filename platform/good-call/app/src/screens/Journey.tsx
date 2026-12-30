@@ -5,7 +5,7 @@
 import { useState } from 'react';
 import { Image, Modal, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ownBanner, Stage } from '../components/banners';
+import { Hero, ownBanner } from '../components/banners';
 import { Group, TermList } from '../components/cards';
 import { Footer, longDate, RoundButton, TabBar, Ticks, useOpenSettings } from '../components/shell';
 import { pictures } from '../content/journey';
@@ -40,16 +40,7 @@ export function Journey() {
       }
       bottom={<TabBar onTab={(tab) => nav.reset({ name: 'tabs', tab })} />}
     >
-      <Stage colours={ownBanner('#bfe6d5')} face="afro" size={Math.min(t.rem * 8, room * 0.42)}>
-        <View style={{ minHeight: t.rem * 8.6, justifyContent: 'center', gap: 4, padding: t.rem * 1.15, width: t.scale > 1.3 ? '100%' : '64%' }}>
-          <T size="2xl" w={800} lh={1.15} header color="#14201b">
-            Journey
-          </T>
-          <T size="sm" lh={1.45} color="#14201b">
-            How Good Call has changed since its first version, and why
-          </T>
-        </View>
-      </Stage>
+      <Hero colours={ownBanner('#bfe6d5')} face="afro" title="Journey" text="How Good Call has changed since its first version, and why" />
 
       <View>
         {stages.map((stage, i) => (

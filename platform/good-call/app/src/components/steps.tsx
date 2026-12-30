@@ -8,11 +8,11 @@ import type { Call, LessonSection, ModuleFull, Scenario } from '../content-types
 import { updateMe, useRecord } from '../learner';
 import { groupOf, type LibraryModule } from '../library';
 import { calls, mix, useTheme } from '../theme';
-import { Button, Kicker, T, TextButton, useRoom } from '../ui';
+import { Button, Kicker, T, TextButton } from '../ui';
 import { addToCalendar } from '../files';
 import { dayKey, spaceOf, tomorrowEvening } from '../website';
 import { Icon } from './art';
-import { bannerOf, Confetti, Stage } from './banners';
+import { bannerOf, Hero } from './banners';
 import { Scene } from './Scene';
 import { Chevron, Disclosure, openLink, Ticks, useToast, WEBSITE } from './shell';
 
@@ -350,7 +350,7 @@ export function StepFinish({
     <View style={{ gap: t.rem * 1.25 }}>
       <View style={{ gap: t.rem * 0.6 }}>
         {left === 0 ? (
-          <Finished name={module.name} space={module.space} cast={me.character.cast} text={`${good} good ${good === 1 ? 'call' : 'calls'} out of ${questions.length}`} />
+          <Hero celebrate colours={bannerOf(module.space)} face={me.character.cast} kicker="Module complete" title={module.name} text={`${good} good ${good === 1 ? 'call' : 'calls'} out of ${questions.length}`} />
         ) : (
           <>
             <Kicker>Not finished yet</Kicker>
@@ -392,32 +392,6 @@ export function StepFinish({
         {answered > 0 && onRestart ? <TextButton label="Start again" hint="Clears your answers in this module" onPress={onRestart} align="center" muted /> : null}
       </View>
     </View>
-  );
-}
-
-/** Every question answered: the learner's character on the space's colour, and paper falling once. */
-function Finished({ name, space, cast, text }: { name: string; space: LibraryModule['space']; cast: string; text: string }) {
-  const t = useTheme();
-  const room = useRoom();
-  const colours = bannerOf(space);
-  const size = Math.min(t.rem * 8.6, room * 0.45);
-  const padding = t.rem * 1.15;
-  const words = t.scale > 1.3 ? room - padding * 2 : room - padding - size * 0.95;
-  return (
-    <Stage colours={colours} face={cast} size={size}>
-      <View accessible accessibilityRole="header" accessibilityLabel={`Module complete. ${name}. ${text}`} style={{ width: padding + words, minHeight: t.rem * 9.6, justifyContent: 'center', gap: 5, paddingLeft: padding, paddingVertical: t.rem }}>
-        <T size="sm" w={600} lh={1.3} color={colours.ink}>
-          Module complete
-        </T>
-        <T size="2xl" w={800} lh={1.12} color={colours.ink} fit={words} style={{ letterSpacing: -0.4 }}>
-          {name}
-        </T>
-        <T size="sm" w={600} lh={1.4} color={colours.ink}>
-          {text}
-        </T>
-      </View>
-      <Confetti height={t.rem * 11} />
-    </Stage>
   );
 }
 

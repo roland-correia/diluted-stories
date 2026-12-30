@@ -203,6 +203,35 @@ export function BannerTop({ colours, face, icon, title, text }: { colours: Banne
   );
 }
 
+/** The top of a page, on a colour: a finished module, the start and end of a game, Journey. Read out as one heading. */
+export function Hero({ colours, face, icon, kicker, title, text, celebrate }: { colours: BannerColours; face?: string; icon?: string; kicker?: string; title: string; text?: string; celebrate?: boolean }) {
+  const t = useTheme();
+  const room = useRoom();
+  const size = Math.min(t.rem * 8.4, room * 0.44);
+  const padding = t.rem * 1.15;
+  const words = useWords(size, padding);
+  return (
+    <Stage colours={colours} face={face} icon={icon} size={size}>
+      <View accessible accessibilityRole="header" accessibilityLabel={spoken(kicker, title, text)} style={{ width: padding + words, minHeight: t.rem * 9.2, justifyContent: 'center', gap: 5, paddingLeft: padding, paddingVertical: t.rem }}>
+        {kicker ? (
+          <T size="sm" w={600} lh={1.3} color={colours.ink}>
+            {kicker}
+          </T>
+        ) : null}
+        <T size="2xl" w={800} lh={1.12} color={colours.ink} fit={words} style={{ letterSpacing: -0.4 }}>
+          {title}
+        </T>
+        {text ? (
+          <T size="sm" w={500} lh={1.45} color={colours.ink}>
+            {text}
+          </T>
+        ) : null}
+      </View>
+      {celebrate ? <Confetti height={t.rem * 12} /> : null}
+    </Stage>
+  );
+}
+
 /** One of the tiles on Search. */
 export function WallTile({ colours, face, icon, name, width, hint, onPress }: { colours: BannerColours; face?: string; icon?: string; name: string; width: number; hint?: string; onPress: () => void }) {
   const t = useTheme();

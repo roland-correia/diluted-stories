@@ -1,5 +1,6 @@
 // A small line icon for each module, so a module can be found by its picture as well as its
 // name. 24 x 24, drawn with a 1.8 line. The website and the app use the same ones.
+// Articles and opportunities pick from them too.
 
 import type { SetId } from './site';
 
@@ -60,7 +61,10 @@ const icons = {
   mend: '<path d="M6.2 17.8a3.4 3.4 0 0 1 0-4.8L13 6.2a3.4 3.4 0 0 1 4.8 4.8L11 17.8a3.4 3.4 0 0 1-4.8 0zM10.4 12v.1M12 13.6v.1M12 10.4v.1M13.6 12v.1"/>',
 } as const;
 
-const chosen: Record<string, keyof typeof icons> = {
+export type IconId = keyof typeof icons;
+export const iconOf = (id: IconId): string => icons[id];
+
+const chosen: Record<string, IconId> = {
   'consent/touch': 'hand',
   'consent/asking': 'ask',
   'consent/choice': 'tick',
@@ -112,7 +116,7 @@ const chosen: Record<string, keyof typeof icons> = {
 };
 
 /** Parenting's modules are the same few subjects at each age, so they share their icons. */
-const parenting: Record<string, keyof typeof icons> = {
+const parenting: Record<string, IconId> = {
   safety: 'shield',
   bonding: 'heart',
   connection: 'heart',

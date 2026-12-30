@@ -23,14 +23,14 @@ export { icsText, tomorrowEvening, type Reminder } from '../../../../apps/good-c
 export { AGE_BANDS, ageFrom, ageNow, ageOf, changeAge, mustWait, readBirth, suits, WAIT_KEY, waitUntil, yearsOld, YOUNGEST, type AgeChange, type KeptAge } from '../../../../apps/good-call/src/lib/ages';
 export { characters, DEFAULT_CHARACTER, isCharacter, PORTRAIT } from '../../../../apps/good-call/src/lib/characters';
 export { BUBBLE, MARK_BOX, MARK_STROKE, TICK } from '../../../../apps/good-call/src/lib/logo';
-export { moduleIcon } from '../../../../apps/good-call/src/lib/module-icons';
+export { iconOf, moduleIcon } from '../../../../apps/good-call/src/lib/module-icons';
 export { keyNow } from '../../../../apps/good-call/src/lib/moved';
 export { pictureOf, wall, type Tile as WallTile } from '../../../../apps/good-call/src/lib/explore';
 export { lessons, nextSteps, stages, type Stage } from '../../../../apps/good-call/src/lib/journey';
 export { groupSlug, SITE_NAME, TAGLINE, type SetId } from '../../../../apps/good-call/src/lib/site';
 export { channels, isSection, SECTIONS, spaceOf, spaces, type Channel, type ChannelId, type Space, type SpaceId } from '../../../../apps/good-call/src/lib/spaces';
 export { articles, articlesIn, minutesToRead, type Article } from '../../../../apps/good-call/src/lib/articles';
-export { finders, KINDS, opportunities, type Kind, type Opportunity } from '../../../../apps/good-call/src/lib/opportunities';
+export { finders, KIND_LOOK, KINDS, opportunities, type Kind, type Opportunity } from '../../../../apps/good-call/src/lib/opportunities';
 export { SCAM_GROUPS, SCAM_READERS, SCAMS_CHECKED, scams, scamSources, type Scam, type ScamGroup, type ScamReader } from '../../../../apps/good-call/src/lib/scam-library';
 export { care, COMMUNITY_AGE, rules, starters } from '../../../../apps/good-call/src/lib/community';
 export {

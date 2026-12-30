@@ -10,7 +10,9 @@ import { useOpportunities } from '../opportunities';
 import { useSpaces } from '../spaces';
 import { useTheme } from '../theme';
 import { Button, spoken, T } from '../ui';
-import { finders, KINDS, type Kind, type Opportunity } from '../website';
+import { finders, iconOf, KIND_LOOK, KINDS, type Kind, type Opportunity } from '../website';
+import { Tile } from './art';
+import { bannerOf } from './banners';
 import { Chips, Fine, Group, LinkRow } from './cards';
 import { Chevron, longDate, openLink, useToast } from './shell';
 
@@ -31,6 +33,8 @@ function OpportunityCard({ item }: { item: Opportunity }) {
   const t = useTheme();
   const toast = useToast();
   const left = timeLeft(item);
+  const look = KIND_LOOK[item.kind];
+  const { back, ink } = bannerOf(look.colour);
   const notOpen = item.opens && Date.parse(item.opens) > Date.now();
   const rows: [string, string][] = [
     ['When', item.when],
@@ -54,7 +58,7 @@ function OpportunityCard({ item }: { item: Opportunity }) {
   }
 
   return (
-    <View style={{ borderRadius: 18, borderWidth: 1, borderColor: open ? t.accent : t.line, backgroundColor: t.surface }}>
+    <View style={{ borderRadius: 20, borderWidth: 1, borderColor: open ? t.accent : t.line, backgroundColor: t.surface }}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={spoken(`${item.title}, ${item.org}, ${item.place}`, KINDS[item.kind], left.text)}
@@ -63,6 +67,7 @@ function OpportunityCard({ item }: { item: Opportunity }) {
         onPress={() => setOpen(!open)}
         style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12, padding: t.rem }}
       >
+        <Tile svg={iconOf(look.icon)} color={back} ink={ink} size={t.rem * 2.8} />
         <View style={{ flex: 1, gap: 4 }}>
           <T size="md" w={700} lh={1.3}>
             {item.title}
