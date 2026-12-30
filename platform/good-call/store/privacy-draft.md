@@ -53,11 +53,13 @@ there is nothing to agree to. Each item only remembers something you chose or di
 - **Your progress:** your answers, points, streak, time spent, seasons and habits.
 - **The course list:** a copy of the courses, so the app opens without waiting.
 - **The opportunities list:** the last copy read, the same for everyone.
-- **If you joined a class:** your sign-in, and any answers waiting to be sent
-  when you are back online.
+- **If you joined a class, or you are staff:** your sign-in, kept in your phone's
+  secure storage (the Keychain on an iPhone, the Keystore on Android), and any
+  answers waiting to be sent when you are back online.
 
 Signing out, or "Delete all my Good Call data" on your profile, removes them from
-the phone. Deleting the app does too.
+the phone. Deleting the app does too. An iPhone can hold on to a sign-in after the
+app is deleted; if you install the app again, it removes the old one when it opens.
 
 ### Joining your class
 

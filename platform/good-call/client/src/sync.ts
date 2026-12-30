@@ -1,5 +1,5 @@
 // The app's link to the API, written without React Native so it runs and is tested
-// in Node. The Expo app passes in its own storage (AsyncStorage) and fetch.
+// in Node. The Expo app passes in its own storage (app/src/storage.ts) and fetch.
 //
 // Answers are saved on the device first and sent when there is a connection. Each
 // carries an id made on the device, so sending one twice never counts it twice.
@@ -24,6 +24,8 @@ type Fetch = (url: string, init: { method: string; headers: Record<string, strin
 const QUEUE_KEY = 'gc-pending-attempts';
 const TOKEN_KEY = 'gc-token';
 const REFRESH_KEY = 'gc-refresh';
+/** What a sign-in is kept under. The app keeps these in the phone's secure storage. */
+export const SIGN_IN_KEYS = [TOKEN_KEY, REFRESH_KEY] as const;
 
 export interface FlushResult {
   sent: number;
