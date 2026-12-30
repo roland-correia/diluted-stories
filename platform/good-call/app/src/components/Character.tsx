@@ -73,6 +73,7 @@ export const Character = forwardRef<CharacterHandle, { cast?: string; height: nu
         Animated.timing(breath, { toValue: 1, duration: 1600, easing: ease, useNativeDriver: true }),
         Animated.timing(breath, { toValue: 0, duration: 1600, easing: ease, useNativeDriver: true }),
       ]),
+      { iterations: 6 },
     );
     loop.start();
     return () => loop.stop();
@@ -89,6 +90,7 @@ export const Character = forwardRef<CharacterHandle, { cast?: string; height: nu
         Animated.timing(blink, { toValue: 0, duration: 0, useNativeDriver: true }),
         Animated.delay(182),
       ]),
+      { iterations: 4 },
     );
     loop.start();
     return () => loop.stop();

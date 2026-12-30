@@ -16,6 +16,7 @@ import { addToCalendar } from '../files';
 import { useLibrary } from '../library';
 import { useNav } from '../nav';
 import { timeLeft } from '../../../client/src/opportunities';
+import { Chevron, Fold } from '../components/shell';
 import { useOpportunities } from '../opportunities';
 import { useSession } from '../session';
 import { mix, useSettings, useTheme } from '../theme';
@@ -104,7 +105,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
   const t = useTheme();
   return (
     <View style={{ gap: t.rem * 0.8, marginTop: t.rem * 0.4 }}>
-      <T size="lg" w={700} lh={1.2} header>
+      <T size="lg" w={700} lh={1.3} header>
         {title}
       </T>
       {children}
@@ -170,13 +171,14 @@ function Tag({ children, soon }: { children: ReactNode; soon?: boolean }) {
   );
 }
 
+/** Closed, what helps someone decide whether to look; the rest on opening, as on the website. */
 function OpportunityCard({ item }: { item: Opportunity }) {
+  const [open, setOpen] = useState(false);
   const t = useTheme();
   const toast = useToast();
   const left = timeLeft(item);
   const notOpen = item.opens && Date.parse(item.opens) > Date.now();
   const rows: [string, string][] = [
-    ['Where', item.place],
     ['When', item.when],
     ['Pay', item.pay],
     ['Who', item.who],
@@ -198,17 +200,36 @@ function OpportunityCard({ item }: { item: Opportunity }) {
   }
 
   return (
-    <View style={{ gap: t.rem * 0.5, padding: t.rem, borderRadius: 20, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface }}>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 6 }}>
-        <Tag>{KINDS[item.kind]}</Tag>
-        <Tag soon={left.soon}>{left.text}</Tag>
-      </View>
-      <T size="md" w={700} lh={1.3} header>
-        {item.title}
-      </T>
-      <T size="sm" color={t.muted}>
-        {item.org}
-      </T>
+    <View style={{ borderRadius: 20, borderWidth: 1, borderColor: open ? t.accent : t.line, backgroundColor: t.surface }}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`${item.title}, ${item.org}, ${item.place}. ${KINDS[item.kind]}. ${left.text}`}
+        accessibilityState={{ expanded: open }}
+        aria-expanded={open}
+        onPress={() => setOpen(!open)}
+        style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12, padding: t.rem }}
+      >
+        <View style={{ flex: 1, gap: 4 }}>
+          <T size="md" w={700} lh={1.3} header>
+            {item.title}
+          </T>
+          <T size="sm" color={t.muted}>
+            {item.org}
+          </T>
+          <T size="sm" color={t.muted}>
+            {item.place}
+          </T>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 6 }}>
+            <Tag>{KINDS[item.kind]}</Tag>
+            <Tag soon={left.soon}>{left.text}</Tag>
+          </View>
+        </View>
+        <View style={{ marginTop: t.rem * 0.5 }}>
+          <Chevron open={open} />
+        </View>
+      </Pressable>
+      {open ? (
+      <View style={{ gap: t.rem * 0.6, paddingHorizontal: t.rem, paddingBottom: t.rem }}>
       <View style={{ gap: 6, marginVertical: 4 }}>
         {rows.map(([name, value]) => (
           <View key={name} style={{ flexDirection: 'row', gap: 10 }} accessible accessibilityLabel={`${name}: ${value}`}>
@@ -225,6 +246,8 @@ function OpportunityCard({ item }: { item: Opportunity }) {
         <Button label="See it on their site" hint={`${item.title}, ${item.org}. Opens in your browser`} onPress={() => openLink(item.url)} style={{ flexGrow: 1, flexBasis: t.rem * 9 }} />
         <Button kind="secondary" label="Remind me" hint={`Adds the deadline for ${item.title} to your calendar`} onPress={remind} style={{ flexGrow: 1, flexBasis: t.rem * 9 }} />
       </View>
+      </View>
+      ) : null}
     </View>
   );
 }
@@ -331,7 +354,7 @@ export function Spaces() {
   return (
     <>
       <View style={{ gap: 6 }}>
-        <T size="2xl" w={800} lh={1.12} header style={{ letterSpacing: -0.5 }}>
+        <T size="2xl" w={700} lh={1.2} header>
           Spaces
         </T>
         <T size="md" color={t.muted} lh={1.5}>
@@ -432,7 +455,7 @@ export function SpaceScreen({ id, channel }: { id: SpaceId; channel?: ChannelId 
   const intro = (
     <View style={{ gap: 6 }}>
       {current ? <Kicker>{space.name}</Kicker> : null}
-      <T size="2xl" w={800} lh={1.12} header style={{ letterSpacing: -0.5 }}>
+      <T size="2xl" w={700} lh={1.2} header>
         {current ? channels[current].name : space.name}
       </T>
       <T size="md" color={t.muted} lh={1.5}>
@@ -696,6 +719,9 @@ function ScamLibrary() {
   const [query, setQuery] = useState('');
   const [reader, setReader] = useState<ScamReader | null>(null);
   const terms = normal(query).split(' ').filter(Boolean);
+  // The groups start folded; searching, or choosing a reader, opens those with a match.
+  const [opened, setOpened] = useState<ScamGroup[]>([]);
+  const finding = terms.length > 0 || reader !== null;
   const shown = scams.filter((s) => terms.every((term) => searchable.get(s.id)!.includes(term)) && (!reader || s.readers.includes(reader)));
   return (
     <>
@@ -741,11 +767,11 @@ function ScamLibrary() {
       {(Object.keys(SCAM_GROUPS) as ScamGroup[]).map((group) => {
         const items = shown.filter((s) => s.group === group);
         return items.length ? (
-          <Group key={group} title={SCAM_GROUPS[group]}>
+          <Fold key={group} title={SCAM_GROUPS[group]} count={items.length} open={finding || opened.includes(group)} onToggle={() => setOpened((all) => (all.includes(group) ? all.filter((g) => g !== group) : [...all, group]))}>
             {items.map((scam) => (
               <ScamEntry key={scam.id} scam={scam} />
             ))}
-          </Group>
+          </Fold>
         ) : null;
       })}
       {shown.length === 0 ? (
@@ -959,7 +985,7 @@ export function ArticleScreen({ id }: { id: string }) {
     <Screen header={bar}>
       <View style={{ gap: t.rem * 0.7 }}>
         {space ? <Kicker>{space.name}</Kicker> : null}
-        <T size="2xl" w={800} lh={1.15} header style={{ letterSpacing: -0.5 }}>
+        <T size="2xl" w={700} lh={1.2} header>
           {article.title}
         </T>
         <T size="sm" color={t.muted}>

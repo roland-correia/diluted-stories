@@ -256,6 +256,18 @@ as the British Dyslexia Association recommends; "Justified" is an option in the 
 (`html[data-align]`). Long-form pages (About, Disclaimer) use `.longform` and
 `.page-section`: plain text, no cards, with space and a hairline between sections.
 
+## Calm by default
+
+- Covers, shelves and the tab bar do not move. Scenes play for about twenty seconds, then settle: give a new
+  looping animation a count, not `infinite`.
+- `data-motion="still"` (Aa, "Calm and focus") does what the device's reduced motion setting does. Scripts ask
+  `still()` in `src/scripts/motion.ts`, never `matchMedia` directly.
+- `data-rewards="hide"` hides points, streaks, the daily goal and achievements. Give anything new of that kind
+  the `data-reward` attribute. Everything is still counted.
+- Long lists fold (`<details>`): show what helps someone choose, and the rest on opening.
+- A new setting goes in `src/scripts/settings.ts`, the inline script in `Base.astro` and the app's `theme.tsx`;
+  `platform/good-call/test/reading-settings.test.ts` checks that the three agree.
+
 ## Character, points, streaks and achievements
 
 All of it lives in the visitor's browser, under `gc-profile` and `gc-stats` (`src/scripts/store.ts`),

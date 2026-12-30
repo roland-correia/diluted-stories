@@ -181,7 +181,7 @@ function summary(slide: HTMLElement): string[] {
   const complete = Boolean(slide.querySelector('[data-done-badge]:not([hidden])'));
   const course = text(slide.querySelector('h2'));
   return complete
-    ? [`Course complete! ${sentence(course)}`, text(slide.querySelector('[data-done-score]')), ...all(slide, '[data-done-reward] span:not([hidden])').map(text)]
+    ? [`Course complete! ${sentence(course)}`, text(slide.querySelector('[data-done-score]')), ...all(slide, '[data-done-reward] span:not([hidden])').filter((span) => span.getClientRects().length > 0).map(text)]
     : [`Your progress: ${sentence(course)}`, text(slide.querySelector('[data-done-score]'))];
 }
 

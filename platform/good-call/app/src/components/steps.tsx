@@ -43,7 +43,7 @@ export function Rise({ children, delay = 0, distance = 10, style }: { children: 
 export function StepHeading({ children, display }: { children: ReactNode; display?: boolean }) {
   return (
     <Rise>
-      <T size={display ? '2xl' : 'xl'} w={800} lh={display ? 1.06 : 1.15} header style={{ letterSpacing: display ? -0.8 : -0.3 }}>
+      <T size={display ? '2xl' : 'xl'} w={700} lh={1.2} header style={{ letterSpacing: display ? -0.8 : -0.3 }}>
         {children}
       </T>
     </Rise>
@@ -518,7 +518,7 @@ export function StepWrap({ courseId, module, cues }: { courseId: string; module:
         <T size="sm" w={700} color={t.accent} style={{ letterSpacing: 0.6 }}>
           Try this
         </T>
-        <T size="lg" w={800} lh={1.2} header>
+        <T size="lg" w={700} lh={1.2} header>
           {habit.name}
         </T>
         <T reading>{habit.text}</T>

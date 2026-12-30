@@ -85,13 +85,36 @@ learning for some, because attention is split. So Listen is a choice, never on b
 
 ## Calm, not compulsive
 
-**What we do.** No timers, no leaderboards, no countdowns, no loss-framed streak warnings. Motion
-is gentle and turns off for anyone who asks their device for reduced motion. Points and
-achievements celebrate effort and follow-through, not speed.
+**What we do.** No timers, no leaderboards, no countdowns, no loss-framed streak warnings. Points and
+achievements celebrate effort and follow-through, not speed. Under Aa, "Calm and focus", anyone can hide
+points, streaks, the daily goal and achievements; they are still counted, so nothing is lost.
 
 **Why.** Learning sticks better when people feel safe. Pressure designs raise engagement in the
 short term but can undermine motivation and wellbeing, which matters for a platform about consent,
 sex and online harm.
+
+## One thing at a time
+
+**What we do.**
+- Book covers, shelves and the tab bar stay still. The scene in a lesson moves for about twenty seconds,
+  then settles. "Still", under Aa, stops all movement, as the device's own reduced motion setting does.
+- Long lists open as short ones. An opportunity shows what, who, where and how long is left; the scam library
+  opens as its seven groups; the profile shows the achievements earned and the next four. The rest is one tap away.
+- The settings are in four short groups, with one open at a time. Long guides start with "On this page".
+- Labels are in sentence case. Headings are bold and body text is not.
+
+**Why.** W3C's guidance for people with cognitive and learning disabilities advises avoiding dense text with
+little white space, cluttered pages and distractions, and letting people switch distractions off
+([Making Content Usable](https://www.w3.org/TR/coga-usable/)). WCAG asks for a way to stop movement that starts
+by itself and lasts more than five seconds beside other content
+([Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)). The UK government's
+design posters advise simple, consistent layouts for autistic users, and for dyslexic users no large blocks of
+heavy text, underlining, italics or capitals
+([GOV.UK](https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/)). These are
+general guidance, not proof that this design suits everyone: it still needs testing with neurodivergent people.
+
+**Where we fall short.** Course covers still set their titles in capitals, as a book jacket would. Each title
+is written again beside its cover in sentence case.
 
 ## Questions that test judgement, not guessing
 

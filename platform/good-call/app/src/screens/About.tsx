@@ -143,7 +143,7 @@ export function About({ scroll }: { scroll: RefObject<ScrollViewInstance | null>
         <T size="sm" w={700} color={t.accent} style={{ letterSpacing: 0.6 }}>
           About Good Call
         </T>
-        <T size="2xl" w={800} lh={1.12} align="center" header style={{ letterSpacing: -0.5 }}>
+        <T size="2xl" w={700} lh={1.2} align="center" header>
           Practice for the moments that matter
         </T>
         <T color={t.muted} align="center" style={{ maxWidth: t.rem * 30, marginTop: 6 }}>
@@ -156,7 +156,7 @@ export function About({ scroll }: { scroll: RefObject<ScrollViewInstance | null>
       </View>
 
       <View style={{ gap: 12 }}>
-        <T size="lg" w={700} lh={1.2} header>
+        <T size="lg" w={700} lh={1.3} header>
           Who it is for
         </T>
         <View style={[card(t), { padding: t.rem }]}>
@@ -172,7 +172,7 @@ export function About({ scroll }: { scroll: RefObject<ScrollViewInstance | null>
       </View>
 
       <View style={{ gap: 12 }}>
-        <T size="lg" w={700} lh={1.2} header>
+        <T size="lg" w={700} lh={1.3} header>
           What we stand for
         </T>
         <View style={[card(t), { paddingHorizontal: t.rem, paddingVertical: 4 }]}>
@@ -187,7 +187,7 @@ export function About({ scroll }: { scroll: RefObject<ScrollViewInstance | null>
       </View>
 
       <View style={{ gap: 12 }} onLayout={(e) => (howAt.current = e.nativeEvent.layout.y)}>
-        <T size="lg" w={700} lh={1.2} header>
+        <T size="lg" w={700} lh={1.3} header>
           How it works
         </T>
         <View style={[card(t), { padding: t.rem, gap: t.rem * 1.1 }]}>
@@ -205,7 +205,7 @@ export function About({ scroll }: { scroll: RefObject<ScrollViewInstance | null>
       </View>
 
       <View style={{ gap: 12 }}>
-        <T size="lg" w={700} lh={1.2} header>
+        <T size="lg" w={700} lh={1.3} header>
           How answers are judged
         </T>
         <T color={t.muted}>Real situations are rarely just right or wrong, so there are three verdicts.</T>
@@ -234,7 +234,7 @@ export function About({ scroll }: { scroll: RefObject<ScrollViewInstance | null>
       </View>
 
       <View style={{ gap: 12 }}>
-        <T size="lg" w={700} lh={1.2} header>
+        <T size="lg" w={700} lh={1.3} header>
           About points
         </T>
         <T color={t.muted}>You collect points as you learn.</T>

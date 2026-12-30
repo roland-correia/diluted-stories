@@ -10,6 +10,7 @@ import { AppState, Platform, View } from 'react-native';
 import { useToast } from './components/shell';
 import { catalogue } from './content';
 import { addSeconds, factsOf, getRecord, hasRestored, isReady, restoredNoted, subscribe, unlockedAchievements, updateMe, type CourseIds } from './learner';
+import { useSettings } from './theme';
 import { achievements } from './website';
 
 const IDLE_AFTER = 3 * 60 * 1000;
@@ -46,6 +47,9 @@ export function useActivity(enabled: boolean, courseIds: CourseIds) {
   const toast = useToast();
   const ids = useRef(courseIds);
   ids.current = courseIds;
+  const { settings } = useSettings();
+  const rewardsHidden = useRef(false);
+  rewardsHidden.current = settings.rewards === 'hide';
 
   useEffect(() => {
     if (!enabled) return;
@@ -83,7 +87,7 @@ export function useActivity(enabled: boolean, courseIds: CourseIds) {
       for (const id of unlockedAchievements(factsOf(ids.current, record))) {
         if (seen.has(id)) continue;
         const a = achievements.find((x) => x.id === id);
-        if (a && !quiet) toast(`Achievement unlocked: ${a.name}`, a.praise);
+        if (a && !quiet && !rewardsHidden.current) toast(`Achievement unlocked: ${a.name}`, a.praise);
         fresh.push(id);
       }
       // A character unlocked by a finished course (not those open from the start), once their art is here.

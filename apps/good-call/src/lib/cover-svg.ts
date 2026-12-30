@@ -1,8 +1,7 @@
 // A course's cover, drawn as a book: a gradient, soft light, a picture and the title set
 // like a book jacket. All of it is SVG, made here, so there are no image licences to worry
 // about. Shared by the website's covers (src/components/BookCover.astro) and the app, which
-// draws the same covers from the same code (platform/good-call). The movement (the light
-// drifting, the picture floating) is CSS on the website and the app's own on a phone.
+// draws the same covers from the same code (platform/good-call). Covers stay still.
 import { courses, type Motif } from './courses';
 import { sets, type SetId } from './site';
 import { ageBadge, minAgeOf } from './ages';

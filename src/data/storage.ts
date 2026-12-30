@@ -20,7 +20,7 @@ export const storage = [
   },
   {
     key: 'gc-settings',
-    what: 'The same reading settings, for Good Call, plus text alignment, the read-aloud voice, when to offer a break and any sections you have hidden.',
+    what: 'The same reading settings, for Good Call, plus text alignment, movement, whether to show points and streaks, the read-aloud voice, when to offer a break and any sections you have hidden.',
     where: 'Good Call',
   },
   {

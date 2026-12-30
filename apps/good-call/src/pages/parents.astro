@@ -4,6 +4,7 @@
 // question to talk about at home for each module. Linked from the footer and from
 // the course pages that label their modules.
 import Base from '../layouts/Base.astro';
+import OnThisPage from '../components/OnThisPage.astro';
 import { href } from '../lib/paths';
 import { getLiveSets, sectionsOf } from '../lib/scenarios';
 import { sets, strands, calls } from '../lib/site';
@@ -22,6 +23,16 @@ const courses = (await getLiveSets())
 >
   <h1>For parents and carers</h1>
 
+  <OnThisPage
+    sections={[
+      { id: 'see-title', name: 'You can see everything' },
+      { id: 'judged-title', name: 'How answers are judged' },
+      { id: 'withdraw-title', name: 'Relationships, sex education and withdrawal' },
+      { id: 'talk-title', name: 'Module by module, with something to talk about' },
+      { id: 'help-title', name: 'If you are worried about a child' },
+    ]}
+  />
+
   <div class="longform">
     <section class="page-section prose" aria-labelledby="see-title">
       <h2 id="see-title">You can see everything</h2>
@@ -35,7 +46,7 @@ const courses = (await getLiveSets())
     <section class="page-section prose" aria-labelledby="judged-title">
       <h2 id="judged-title">How answers are judged</h2>
       <p>
-        Real situations are rarely just right or wrong, so there are three verdicts: <b>{calls.best.label}</b>,
+        Real situations are rarely just right or wrong, so there are three verdicts: <b>{calls.best.label}</b>,{' '}
         <b>{calls.okay.label}</b> and <b>{calls.risky.label}</b>. Every answer comes with its reason, whichever is
         chosen, and the reasons talk about the choice, never the person.
       </p>
@@ -62,7 +73,7 @@ const courses = (await getLiveSets())
         <li>Parents can ask to see all the materials a school uses.</li>
       </ul>
       <p>
-        Good Call marks each module in these courses as <b>{strands.relationships.name.toLowerCase()}</b> or
+        Good Call marks each module in these courses as <b>{strands.relationships.name.toLowerCase()}</b> or{' '}
         <b>{strands.sex.name.toLowerCase()}</b>. The labels are our suggestion: the school decides, and its RSE policy
         says how. Topics about staying safe and the law, such as consent, image law and strangulation, are marked as
         relationships education so every young person can learn them.

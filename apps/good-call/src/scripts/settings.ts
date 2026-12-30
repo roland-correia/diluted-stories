@@ -1,5 +1,5 @@
-// Reading settings: text size, spacing, text alignment, background, the
-// read-aloud voice and when to offer a break.
+// Reading settings: text size, spacing, text alignment, background, movement,
+// points and streaks, the read-aloud voice and when to offer a break.
 // Saved in this browser's localStorage. The tiny inline script in Base.astro
 // applies them before first paint; this file wires up the dialog and saves changes.
 
@@ -15,6 +15,8 @@ const allowed = {
   bg: ['auto', 'soft', 'cream', 'dark'],
   voice: ['natural', 'device'],
   breaks: ['module', '15', '25', 'off'],
+  motion: ['gentle', 'still'],
+  rewards: ['show', 'hide'],
 } as const;
 
 type SettingName = keyof typeof allowed;
@@ -90,6 +92,11 @@ if (dialog) {
     });
     dialog.addEventListener('close', () => previewing && stopSpeaking());
   }
+
+  // Opening a group closes the one before it, which can leave its heading above the top.
+  dialog.querySelectorAll<HTMLDetailsElement>('.set-group').forEach((group) =>
+    group.addEventListener('toggle', () => group.open && dialog.open && group.scrollIntoView({ block: 'nearest' })),
+  );
 
   // A click on the dimmed backdrop lands on the <dialog> element itself.
   dialog.addEventListener('click', (event) => {

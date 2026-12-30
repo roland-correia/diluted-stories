@@ -40,7 +40,7 @@ export function CharacterEditor() {
         <RoundButton label="Back to your profile" icon="back" onPress={nav.back} />
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-        <T size="2xl" w={800} lh={1.12} header style={{ letterSpacing: -0.5 }}>
+        <T size="2xl" w={700} lh={1.2} header>
           Your character
         </T>
         <InfoTip

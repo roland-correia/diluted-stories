@@ -72,7 +72,7 @@ const practice = gamesFor(id);
       <p class="age-label">{ageLabel(minAge)}</p>
       <p class="book-by">{course.tagline}</p>
       <p class="meta">
-        <b>Good Call</b> · <span data-book-modules>{plural(topics.length, 'module')}</span> · about <span data-book-minutes>{minutes}</span> min
+        <b>Good Call</b> · <span data-book-modules>{plural(topics.length, 'module')}</span> · about <span data-book-minutes>{minutes}</span>&nbsp;min
       </p>
       <a class="badge" href={href(`/explore/?category=${course.category}`)}>{categories[course.category].name}</a>
     </div>

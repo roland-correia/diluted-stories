@@ -41,7 +41,7 @@ export function Sheet({ open, onClose, title, children, footer }: { open: boolea
             <View style={{ width: 40, height: 5, borderRadius: 3, backgroundColor: t.line }} />
           </View>
           <ScrollView contentContainerStyle={{ padding: t.rem * 1.15, gap: t.rem * 1.1 }} keyboardShouldPersistTaps="handled">
-            <T size="lg" w={700} lh={1.2} header>
+            <T size="lg" w={700} lh={1.3} header>
               {title}
             </T>
             {children}
@@ -101,6 +101,40 @@ export function Segmented<V extends string>({ legend, options, value, onChange, 
   );
 }
 
+/** A small arrow: down when closed, up when open. */
+export function Chevron({ open }: { open: boolean }) {
+  const t = useTheme();
+  return <View style={{ width: 11, height: 11, marginRight: 6, marginTop: open ? 6 : -4, borderColor: t.muted, borderRightWidth: 2.5, borderBottomWidth: 2.5, transform: [{ rotate: open ? '225deg' : '45deg' }] }} />;
+}
+
+/** A heading that opens to show what is under it, so a long list starts as a short one. */
+export function Fold({ title, count, open, onToggle, children, small }: { title: string; count?: number; open: boolean; onToggle: () => void; children: ReactNode; small?: boolean }) {
+  const t = useTheme();
+  return (
+    <View style={{ borderTopWidth: 1, borderTopColor: t.line }}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={count === undefined ? title : `${title}, ${count}`}
+        accessibilityState={{ expanded: open }}
+        aria-expanded={open}
+        onPress={onToggle}
+        style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: t.rem * (small ? 3.25 : 3.5), paddingVertical: 6 }}
+      >
+        <T size={small ? 'base' : 'lg'} w={700} lh={1.3} header style={{ flex: 1 }}>
+          {title}
+        </T>
+        {count === undefined ? null : (
+          <T size="sm" color={t.muted}>
+            {count}
+          </T>
+        )}
+        <Chevron open={open} />
+      </Pressable>
+      {open ? <View style={{ gap: t.rem * (small ? 1.4 : 0.75), paddingTop: 6, paddingBottom: t.rem * 1.4 }}>{children}</View> : null}
+    </View>
+  );
+}
+
 const SettingsContext = createContext<() => void>(() => undefined);
 export const useOpenSettings = () => useContext(SettingsContext);
 
@@ -119,6 +153,9 @@ function ReadingSettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
   const { settings, setSetting } = useSettings();
   const voice = useVoiceStatus();
   const [hearing, setHearing] = useState(false);
+  // One group open at a time, as on the website.
+  const [group, setGroup] = useState('text');
+  const fold = (id: string, title: string) => ({ title, small: true, open: group === id, onToggle: () => setGroup(group === id ? '' : id) });
   const set =
     <K extends keyof ReadingSettings>(key: K) =>
     (value: ReadingSettings[K]) =>
@@ -133,10 +170,31 @@ function ReadingSettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
   }, [voice]);
   return (
     <Sheet open={open} onClose={close} title="Reading settings" footer={<Button label="Done" onPress={close} />}>
+      <View>
+      <Fold {...fold('text', 'Text and colour')}>
       <Segmented legend="Text size" value={settings.size} onChange={set('size')} options={[['sm', 'Smaller'], ['md', 'Default'], ['lg', 'Larger']]} />
       <Segmented legend="Spacing" value={settings.space} onChange={set('space')} options={[['normal', 'Default'], ['roomy', 'Roomy']]} />
       <Segmented legend="Text alignment" value={settings.align} onChange={set('align')} options={[['left', 'Left (easier to read)'], ['justify', 'Justified']]} />
       <Segmented legend="Background" value={settings.bg} onChange={set('bg')} options={[['auto', 'Auto'], ['soft', 'Soft'], ['cream', 'Cream'], ['dark', 'Dark']]} />
+      </Fold>
+      <Fold {...fold('calm', 'Calm and focus')}>
+      <Segmented legend="Movement" value={settings.motion} onChange={set('motion')} options={[['gentle', 'Gentle'], ['still', 'Still']]} note="Still stops the pictures and buttons moving." />
+      <Segmented
+        legend="Points and streaks"
+        value={settings.rewards}
+        onChange={set('rewards')}
+        options={[['show', 'Show'], ['hide', 'Hide']]}
+        note="Hiding them also hides the daily goal and achievements. Nothing you have earned is lost."
+      />
+      <Segmented
+        legend="Breaks"
+        value={settings.breaks}
+        onChange={set('breaks')}
+        options={[['module', 'Each module'], ['15', '15 min'], ['25', '25 min'], ['off', 'Off']]}
+        note="When to offer a short break. Never in the middle of a question."
+      />
+      </Fold>
+      <Fold {...fold('voice', 'Read aloud')}>
       <Segmented
         legend="Read-aloud voice"
         value={settings.voice}
@@ -160,14 +218,11 @@ function ReadingSettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
           speak([catalogue.sample], settings.voice);
         }}
       />
-      <Segmented
-        legend="Breaks"
-        value={settings.breaks}
-        onChange={set('breaks')}
-        options={[['module', 'Each module'], ['15', '15 min'], ['25', '25 min'], ['off', 'Off']]}
-        note="When to offer a short break. Never in the middle of a question."
-      />
+      </Fold>
+      <Fold {...fold('see', 'What you see')}>
       <SectionSwitches />
+      </Fold>
+      </View>
     </Sheet>
   );
 }
@@ -179,7 +234,6 @@ function SectionSwitches() {
   const off = settings.off.split(' ').filter(Boolean);
   return (
     <View style={{ gap: 8 }}>
-      <T w={700}>What you see</T>
       <View style={{ borderWidth: 1, borderColor: t.line, borderRadius: 14, backgroundColor: t.surface }}>
         {SECTIONS.map(({ id, name }, i) => {
           const on = !off.includes(id);
@@ -345,6 +399,7 @@ function Flame({ lit }: { lit: boolean }) {
 export function AppBar({ streak, points, onHome, onStreak, onPoints, extra }: { streak: number; points: number; onHome: () => void; onStreak: () => void; onPoints: () => void; extra?: ReactNode }) {
   const t = useTheme();
   const openSettings = useOpenSettings();
+  const rewards = t.settings.rewards === 'show';
   const { width } = useWindowDimensions();
   // On narrow phones, or with larger text, the mark stands alone.
   const markOnly = width < 360 || t.settings.size === 'lg' || t.scale > 1.2;
@@ -362,6 +417,8 @@ export function AppBar({ streak, points, onHome, onStreak, onPoints, extra }: { 
         </Pressable>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: width <= 440 ? 6 : 8, flexShrink: 0 }}>
           {extra}
+          {rewards ? (
+          <>
           <Chip onPress={onStreak} label={`${streak} day streak`}>
             <Flame lit={streak > 0} />
             <T size="sm" w={700} max={BAR_SCALE} color={t.blue} style={{ fontVariant: ['tabular-nums'] }}>
@@ -374,6 +431,8 @@ export function AppBar({ streak, points, onHome, onStreak, onPoints, extra }: { 
               {points}
             </T>
           </Chip>
+          </>
+          ) : null}
           <RoundButton label="Reading settings" onPress={openSettings} text="Aa" />
         </View>
       </View>

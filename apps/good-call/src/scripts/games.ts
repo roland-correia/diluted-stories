@@ -10,6 +10,7 @@ import { dayKey, POINTS } from '../lib/game';
 import { href } from '../lib/paths';
 import { markAnsweredToday, PROFILE_EVENT, readGames, writeGames } from './store';
 import { CELEBRATE_EVENT } from './activity';
+import { still } from './motion';
 import { canSpeak, onVoiceState, speak, stopSpeaking, unlockAudio, voiceState } from './voice';
 
 type Child = Node | string | false | undefined | null;
@@ -44,7 +45,6 @@ function setUp(root: HTMLElement) {
   const play = root.querySelector<HTMLElement>('[data-game-play]')!;
   const form = root.querySelector<HTMLFormElement>('[data-game-setup]')!;
   const clockBox = form.elements.namedItem('clock') as HTMLInputElement;
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let round: Round;
   let inTime = 0;
   let stopClock = () => {};
@@ -89,7 +89,7 @@ function setUp(root: HTMLElement) {
   /** Moves to the top of what is new, and tells a screen reader where it is. */
   function goTo(el: HTMLElement, block: ScrollLogicalPosition = 'start') {
     el.focus({ preventScroll: true });
-    el.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block });
+    el.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block });
   }
 
   function listenButton(text: () => string[]) {
@@ -405,7 +405,7 @@ function setUp(root: HTMLElement) {
     play.replaceChildren(h('section', { class: 'game-end' },
       head,
       h('p', { class: 'lead' }, text),
-      game === 'mix' && h('p', { class: 'notice' }, `Today's mix is done. It earns ${POINTS.dailyMix} points, once a day.`),
+      game === 'mix' && h('p', { class: 'notice' }, "Today's mix is done.", h('span', { 'data-reward': true }, ` It earns ${POINTS.dailyMix} points, once a day.`)),
       list('Going well', strong),
       list('Coming back tomorrow', again),
       record.clock && h('p', { class: 'fine' }, `Right and inside the time: ${inTime} of ${round.results.length}.`),
