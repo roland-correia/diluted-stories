@@ -438,10 +438,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
               hint={`${c.space}. From age ${c.minAge}.`}
               value={shown}
               disabled={busy}
-              onChange={(v) => {
-                const hidden = v ? dash.hiddenCourses.filter((id) => id !== c.id) : [...dash.hiddenCourses, c.id];
-                act(() => send('PATCH', `/v1/orgs/${orgId}/course-visibility`, { hidden }), v ? `${c.name} is shown.` : `${c.name} is hidden.`);
-              }}
+              onChange={(v) => act(() => send('PATCH', `/v1/orgs/${orgId}/course-visibility`, { course: c.id, shown: v }), v ? `${c.name} is shown.` : `${c.name} is hidden.`)}
             />
           );
         })}

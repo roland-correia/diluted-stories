@@ -217,7 +217,7 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 .chip[hidden] { display: none; }
 .chip svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .chip-points { color: var(--gold); }
-.chip-points svg circle { fill: var(--gold-soft); }
+.chip-points svg path { fill: var(--gold-soft); }
 .appbar .chip { padding: 0 0.6rem; }
 
 /* Chips that choose what a list shows. */

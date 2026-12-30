@@ -19,8 +19,11 @@ const runs = [
     [`App: games, every level, right and wrong: ${games} (375, dark)`, 'games.mjs', '375', 'dark', games],
     [`App: games, every level, right and wrong: ${games} (320, light)`, 'games.mjs', '320', 'light', games],
   ]),
-  ['App: a school, its classes, codes and pupils (375, dark)', 'people.mjs', '375', 'd'],
-  ['App: a school, its classes, codes and pupils (320, light)', 'people.mjs', '320', 'l'],
+  // One after the other: they change the same made-up school's settings.
+  [
+    ['App: a school, its classes, codes and pupils (375, dark)', 'people.mjs', '375', 'd'],
+    ['App: a school, its classes, codes and pupils (320, light)', 'people.mjs', '320', 'l'],
+  ],
 ];
 
 function run([name, file, width, mode, what, shard]) {
@@ -40,17 +43,20 @@ function run([name, file, width, mode, what, shard]) {
 }
 
 // A few at a time: each one is its own browser.
-const results = [];
+const finished = [];
 let next = 0;
 await Promise.all(
   Array.from({ length: Number(process.env.AT_ONCE ?? 4) }, async () => {
     while (next < runs.length) {
       const i = next++;
-      results[i] = await run(runs[i]);
+      const inTurn = Array.isArray(runs[i][0]) ? runs[i] : [runs[i]];
+      finished[i] = [];
+      for (const one of inTurn) finished[i].push(await run(one));
     }
   }),
 );
 
+const results = finished.flat();
 const sum = (key) => results.reduce((total, r) => total + r[key], 0);
 writeFileSync(
   new URL('../../reports/screens.md', import.meta.url),

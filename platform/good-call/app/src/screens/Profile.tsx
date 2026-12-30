@@ -80,7 +80,7 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'settings'; scrol
                 <Stat width={half} icon="flame" value={days(facts.streak)} label={facts.bestStreak > facts.streak ? `Streak. Best: ${days(facts.bestStreak)}` : 'Streak'} title="Streak" about={['Answer a question, or spend a minute learning, to add a day.']} />
                 <Stat
                   width={half}
-                  icon="coin"
+                  icon="star"
                   gold
                   value={String(facts.points)}
                   label="Points"
@@ -200,7 +200,7 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'settings'; scrol
 const statIcons = {
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   flame: '<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.6 1.2 2.6 2.3 2.8C10.8 8.6 11.4 5.6 12 3z"/>',
-  coin: '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.2c0-1.2 1.1-2 2.5-2s2.5.8 2.5 1.9c0 2.6-5 1.5-5 4 0 1.1 1.1 1.9 2.5 1.9s2.5-.8 2.5-2"/>',
+  star: '<path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   books: '<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/>',
 };

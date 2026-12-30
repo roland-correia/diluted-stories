@@ -494,11 +494,16 @@ export function createApp(deps: AppDeps): Router {
   router.add('PATCH', '/v1/orgs/:id/course-visibility', (req) => {
     const user = userOf(req);
     requireRole(user, req.params.id, ['admin']);
-    const hidden = req.body?.hidden;
-    if (!Array.isArray(hidden) || hidden.some((id) => !content.courses.some((c) => c.id === id))) throw bad('invalid_field', 'hidden');
-    store.settingsOf(req.params.id).hiddenCourses = [...new Set(hidden as string[])];
-    store.log(user.id, req.params.id, 'course-visibility', hidden.join(','));
-    return { body: { hidden } };
+    const { course, shown } = req.body ?? {};
+    if (!content.courses.some((c) => c.id === course)) throw bad('invalid_field', 'course');
+    if (typeof shown !== 'boolean') throw bad('invalid_field', 'shown');
+    // One group at a time, never the whole list: two admins switching different groups at the
+    // same moment must not undo each other.
+    const settings = store.settingsOf(req.params.id);
+    const others = settings.hiddenCourses.filter((id) => id !== course);
+    settings.hiddenCourses = shown ? others : [...others, course];
+    store.log(user.id, req.params.id, 'course-visibility', `${course} ${shown ? 'shown' : 'hidden'}`);
+    return { body: { hidden: settings.hiddenCourses } };
   });
 
   router.add('PATCH', '/v1/orgs/:id/settings', (req) => {

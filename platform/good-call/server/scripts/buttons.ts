@@ -461,11 +461,11 @@ async function main() {
   });
   await call('PATCH', `/v1/orgs/${orgId}/settings`, { token: A, body: { perStudentDetail: false } });
   await button('School', 'A group switch', async (i) => {
-    const hidden = i % 2 ? [course.id] : [];
-    const r = status(await call('PATCH', `/v1/orgs/${orgId}/course-visibility`, { token: A, body: { hidden } }), 200);
+    const on = i % 2 === 0;
+    const r = status(await call('PATCH', `/v1/orgs/${orgId}/course-visibility`, { token: A, body: { course: course.id, shown: on } }), 200);
     const p = await pupil();
     const shown = (await call('GET', '/v1/catalogue', { token: p.token })).data.courses.some((c: any) => c.id === course.id);
-    expect(shown === !hidden.length, 'pupils still see it');
+    expect(shown === on, 'pupils still see it');
     return r;
   });
   await button('School', 'The coach switch (off: refused)', async () => {

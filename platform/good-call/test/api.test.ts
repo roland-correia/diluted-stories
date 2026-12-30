@@ -67,12 +67,21 @@ test('the catalogue leaves out hidden groups, older modules and withdrawn sex ed
   assert.deepEqual(await see(), ['respect-first/signals']);
 
   // Hidden by the school: the whole course goes.
-  const hide = await call('PATCH', `/v1/orgs/${org.id}/course-visibility`, { as: admin.id, body: { hidden: ['respect-first'] } });
+  const hide = await call('PATCH', `/v1/orgs/${org.id}/course-visibility`, { as: admin.id, body: { course: 'respect-first', shown: false } });
   assert.equal(hide.status, 200);
   assert.deepEqual(await see(), []);
   assert.equal((await call('GET', '/v1/episodes/respect-first/signals', { as: pupil })).status, 404);
 
-  assert.equal((await call('PATCH', `/v1/orgs/${org.id}/course-visibility`, { as: admin.id, body: { hidden: ['not-a-course'] } })).status, 400);
+  // Another admin, whose screen is out of date, shows a different group: this one stays hidden.
+  const other = await call('PATCH', `/v1/orgs/${org.id}/course-visibility`, { as: admin.id, body: { course: 'consent', shown: true } });
+  assert.deepEqual(other.body, { hidden: ['respect-first'] });
+  assert.deepEqual(await see(), []);
+
+  const change = async (body: object, as = admin.id) => (await call('PATCH', `/v1/orgs/${org.id}/course-visibility`, { as, body })).status;
+  assert.equal(await change({ course: 'not-a-course', shown: false }), 400);
+  assert.equal(await change({ course: 'respect-first' }), 400);
+  assert.equal(await change({ course: 'respect-first', shown: true }, pupil), 403);
+  assert.deepEqual(await see(), [], 'none of those changed anything');
 });
 
 test('attempts are idempotent, the first answer counts, and the verdict comes from the content', async () => {

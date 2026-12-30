@@ -128,16 +128,15 @@ export function Icon({
   );
 }
 
-/** The points coin, as in the website's chips. */
-export function Coin({ size = 20 }: { size?: number }) {
+/** The points star, as in the website's chips. */
+export function Star({ size = 20 }: { size?: number }) {
   const t = useTheme();
   return (
     <View style={{ width: size, height: size }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" pointerEvents="none">
     <Svg width={size} height={size} viewBox="0 0 24 24">
-      <Circle cx={12} cy={12} r={8} fill={t.goldSoft} stroke={t.gold} strokeWidth={1.8} />
       <Path
-        d="M12 8v8M9.5 10.2c0-1.2 1.1-2 2.5-2s2.5.8 2.5 1.9c0 2.6-5 1.5-5 4 0 1.1 1.1 1.9 2.5 1.9s2.5-.8 2.5-2"
-        fill="none"
+        d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"
+        fill={t.goldSoft}
         stroke={t.gold}
         strokeWidth={1.8}
         strokeLinecap="round"

@@ -12,7 +12,7 @@ import { Button, COLUMN, T } from '../ui';
 import { useNav } from '../nav';
 import { speak, stopSpeaking, useVoiceStatus } from '../voice';
 import { SECTIONS } from '../website';
-import { Coin, Icon, Mark, Wordmark, type IconName } from './art';
+import { Icon, Mark, Star, Wordmark, type IconName } from './art';
 
 // ---------------------------------------------------------------- bottom sheets
 
@@ -408,7 +408,7 @@ export function PointsChip({ points, onPress }: { points: number; onPress: () =>
   if (points === 0 || t.settings.rewards === 'hide') return null;
   return (
     <Chip onPress={onPress} label={`${points} points`}>
-      <Coin size={18} />
+      <Star size={18} />
       <T size="sm" w={700} max={BAR_SCALE} color={t.gold} style={{ fontVariant: ['tabular-nums'] }}>
         {points}
       </T>

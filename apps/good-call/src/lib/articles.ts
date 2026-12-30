@@ -261,7 +261,7 @@ const all: Article[] = [
       },
       {
         heading: 'Why learning the tricks helps',
-        text: ['Researchers have tested showing people common tricks before they meet them. A review of 42 studies found a small, steady gain: people got better at telling false information from true, and trusted true information a little more, not less. Those studies looked at false information in general, not only scams, but it is the same idea behind our scams course and the scam library.'],
+        text: ['Researchers have tested showing people common tricks before they meet them. A review of 42 studies found a small, steady gain: people got better at telling false information from true, and trusted true information a little more, not less. Those studies looked at false information in general, not only scams, but it is the same idea behind our Scams modules and the scam library.'],
       },
       {
         heading: 'If someone you know was caught',
