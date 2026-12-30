@@ -1,0 +1,20 @@
+set: scams
+category: shopping
+order: 2
+title: "A deposit to hold it"
+topic: "Renting"
+draft: false
+scene: desk:0
+situation: "Sam, 19, is looking for a room near college. One is lovely and cheap. The landlord is abroad, so there can't be a viewing, but £400 today will hold it."
+question: "What is the best call?"
+options:
+  - text: "Say no to paying before seeing it in person."
+    call: best
+    why: "Someone who really has a room can find a way to show it. If the photos were copied from another advert, a viewing is where the story falls apart."
+  - text: "Ask for a video tour first."
+    call: okay
+    why: "It is a fair question, but a video can be borrowed from another listing. It isn't the same as standing in the room."
+  - text: "Send the £400, as rooms this cheap go fast."
+    call: risky
+    why: "The low price and the rush are the bait. Once it is sent, there may be no landlord and no room."
+principle: "No viewing, no money. That holds for rooms, cars and pets."

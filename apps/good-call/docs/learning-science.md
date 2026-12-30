@@ -117,6 +117,35 @@ stick better than reading it (Richland, Kornell and Kao, 2009, *Journal of Exper
 Applied* 15(3)). Coming back to the main points after practice is a second, spaced retrieval of the
 same ideas, which strengthens memory (see "Answer first" above).
 
+## Learning the trick, not only the example
+
+**What we do.** The scams course starts with the few tricks behind most scams (pressure, authority,
+secrecy, an unlikely reward), then practises them on many different stories. The scam library lists
+the known stories, for looking one up.
+
+**Why.** Meeting a weakened form of a trick, with an explanation, helps people recognise it later
+("psychological inoculation"). A meta-analysis of 42 studies found that it made false information seem less
+believable (d = -0.36) and improved telling true from false, but by a small amount (d = 0.20)
+([JMIR, 2023, 25:e49255](https://www.jmir.org/2023/1/e49255)). Those studies are about false
+information in general, not only scams, so we treat it as a good reason to teach this way and not as proof
+that the course prevents fraud.
+
+## A moment before you post
+
+**What we do.** The community's filter shows what to change before a post is sent, and leaves the
+change to the writer. If someone may be in danger, it shows who can help first.
+
+**Why.** In a randomised experiment on Twitter, people shown a prompt to reconsider an offensive reply
+posted 6% fewer offensive tweets than people who were not (Katsaros, Yang and Fratamico, 2021,
+[arXiv 2112.00773](https://arxiv.org/abs/2112.00773)). That is a small effect, which is why a person also
+reads every post before it appears.
+
+## You choose what you see
+
+**What we do.** Every section can be switched off under Aa, and nothing nags you to turn it back on.
+
+**Why.** This follows "Calm, not compulsive" above: more on offer should not mean more to get through.
+
 ## What we have not done
 
 - We have not tested Good Call itself in a trial. These choices follow the evidence above. They

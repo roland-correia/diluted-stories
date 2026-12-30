@@ -1,0 +1,25 @@
+set: scams
+category: messages
+order: 1
+title: "Your parcel is waiting"
+topic: "Text messages"
+draft: false
+chat:
+  app: text
+  with: "+44 7700 900142"
+  messages:
+    - from: "them"
+      text: "Your parcel is being held. A £1.45 redelivery fee is due today: parcel-fee-uk.example"
+situation: "Lena, 29, is expecting a delivery when this arrives."
+question: "What is the best call?"
+options:
+  - text: "Pay it. It's only £1.45."
+    call: risky
+    why: "The £1.45 is not the point. The page is there to collect the card details, and a call from \"the bank\" may follow."
+  - text: "Delete the message."
+    call: okay
+    why: "That keeps Lena safe. Forwarding it to 7726 first is free, and helps the phone companies block the number for everyone else."
+  - text: "Forward it to 7726 and check the shop's app."
+    call: best
+    why: "If there is a real problem with the parcel, the app or the shop's own site will say so. 7726 is free, and spells SPAM on a keypad."
+principle: "Don't tap the link. Go to the real app or site yourself and look there."

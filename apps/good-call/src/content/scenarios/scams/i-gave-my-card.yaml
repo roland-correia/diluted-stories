@@ -1,0 +1,20 @@
+set: scams
+category: after
+order: 1
+title: "I gave them my card details"
+topic: "Act fast"
+draft: false
+scene: kitchen:0
+situation: "Two minutes after typing her card number into a delivery page, Zara, 31, realises that it was fake. Nothing has left her account."
+question: "What is the best call?"
+options:
+  - text: "Watch her account closely for the next few days."
+    call: okay
+    why: "Keeping an eye on it is part of the answer, but waiting gives them time to use the card."
+  - text: "Freeze the card, then call 159."
+    call: best
+    why: "Most banking apps can freeze a card in seconds. Telling the bank before anything goes is the best timing there is."
+  - text: "Leave it, as nothing has been taken."
+    call: risky
+    why: "Card details are often used or sold days later. Nothing taken yet means there is still time to stop it."
+principle: "Tell your bank first, and fast. Everything else can wait ten minutes."

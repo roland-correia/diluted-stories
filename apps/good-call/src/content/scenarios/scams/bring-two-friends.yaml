@@ -1,0 +1,20 @@
+set: scams
+category: rich
+order: 3
+title: "Bring two friends"
+topic: "Pyramid schemes"
+draft: false
+scene: cafe:1
+situation: "An old school friend invites Aisha, 23, to \"a business opportunity\". It costs £200 to join. She earns it back by bringing in two friends, and more when they each bring in two of theirs."
+question: "What is the best call?"
+options:
+  - text: "Join, and ask the two friends she thinks could use the money."
+    call: risky
+    why: "Now three people have paid, and two of them did it because they trust her. In a pyramid, almost everyone is at the bottom."
+  - text: "Say she'll think about it and stop replying."
+    call: okay
+    why: "She keeps her money, but her friend is probably caught in it too, and might listen if someone asks a gentle question."
+  - text: "Say no, and ask her friend what the business sells."
+    call: best
+    why: "If the money comes from new joiners and not from a product, it has to run out. The question may help her friend to see it."
+principle: "If you earn by recruiting and not by selling something people want, the money comes from the last people in."

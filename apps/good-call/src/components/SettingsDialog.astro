@@ -1,6 +1,7 @@
 ---
 import { SAMPLE } from '../lib/narration';
 import { say } from '../lib/voice-clips';
+import { SECTIONS } from '../lib/spaces';
 // Reading settings, opened by the "Aa" button. It uses the browser's own
 // <dialog>, which traps keyboard focus and closes on Escape without extra code.
 // The choices are saved in this browser only (see src/scripts/settings.ts).
@@ -66,6 +67,22 @@ import { say } from '../lib/voice-clips';
         <label><input type="radio" name="breaks" value="off" /><span>Off</span></label>
       </div>
       <p class="fine">When to offer a short break. Never in the middle of a question.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>What you see</legend>
+      <div class="switches">
+        {
+          SECTIONS.map(({ id, name }) => (
+            <label class="switch">
+              <span>{name}</span>
+              <input type="checkbox" role="switch" checked data-section-switch={id} />
+              <i aria-hidden="true" />
+            </label>
+          ))
+        }
+      </div>
+      <p class="fine">Turn off anything you are not interested in. You can turn it back on here.</p>
     </fieldset>
 
     <button class="btn block" value="done">Done</button>

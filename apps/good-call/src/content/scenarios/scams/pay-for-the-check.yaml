@@ -1,0 +1,20 @@
+set: scams
+category: jobs
+order: 1
+title: "Pay for your background check"
+topic: "Upfront fees"
+draft: false
+scene: kitchen:0
+situation: "Chloe, 18, has been offered a job in a nursery after a short phone call. Before she starts, the recruiter needs £65 by bank transfer for her DBS check."
+question: "What is the best call?"
+options:
+  - text: "Pay it, as nurseries really do need DBS checks."
+    call: risky
+    why: "They do, and that's what makes it believable. But the money goes to the \"recruiter\", and the check and the job never arrive."
+  - text: "Ask to pay it out of her first wages."
+    call: okay
+    why: "It is a sensible question, and a real employer might be fine with it. A scammer will find a reason why not, and keep pushing."
+  - text: "Ring the nursery on its own number."
+    call: best
+    why: "Two minutes will tell her whether the job exists. The government's advice is never to send money before starting a job."
+principle: "A job pays you. If it asks for money first, check that it exists."

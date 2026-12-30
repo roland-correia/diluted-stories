@@ -52,14 +52,19 @@ export function Start() {
           <Field
             label="Your name"
             value={name}
-            onChangeText={setName}
+            onChangeText={(value) => {
+              setName(value);
+              setError('');
+            }}
+            onSubmit={begin}
+            returnKeyType="go"
             maxLength={20}
             autoCapitalize="words"
             autoComplete="given-name"
             textContentType="givenName"
             autoCorrect={false}
           />
-          <Choice label="How old are you?" options={freeBands} value={band} onChange={setBand} />
+          <Choice label="How old are you?" options={freeBands} value={band} onChange={(value) => (setBand(value), setError(''))} />
           <T size="sm" color={t.muted}>
             Under 13? Join with the class code from your teacher.
           </T>

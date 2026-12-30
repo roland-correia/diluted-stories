@@ -1,0 +1,13 @@
+---
+// Shown in place of a section the visitor has switched off, when a link leads to it.
+interface Props {
+  id: string;
+  name: string;
+}
+const { id, name } = Astro.props;
+---
+
+<div class="section-off" data-section-off={id}>
+  <p><b>You have turned {name} off.</b></p>
+  <button type="button" class="btn ghost" data-section-on={id}>Show it again</button>
+</div>

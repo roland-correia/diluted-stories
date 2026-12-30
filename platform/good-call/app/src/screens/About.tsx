@@ -258,6 +258,8 @@ export function About({ scroll }: { scroll: RefObject<ScrollViewInstance | null>
         </View>
       </View>
 
+      <Button kind="secondary" label="See how far we've come" hint="Opens in your browser" onPress={() => openLink(`${WEBSITE}/journey/`)} />
+
       <View style={{ alignItems: 'center', gap: t.rem * 0.8, paddingVertical: t.rem * 1.4, paddingHorizontal: t.rem * 1.2, borderRadius: 24, borderWidth: 1, borderColor: mix(t.gold, 35, t.line), backgroundColor: mix(t.goldSoft, 70, t.surface) }}>
         <Chip svg={icon.heart} gold />
         <T size="lg" w={700} header>

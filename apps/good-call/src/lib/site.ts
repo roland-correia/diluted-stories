@@ -112,6 +112,24 @@ export const sets = {
     ],
     live: true,
   },
+  scams: {
+    name: 'Scams and get-rich-quick schemes',
+    group: 'everyday',
+    blurb: 'Spot the tricks behind fake deals, jobs, calls and investments, at any age',
+    intro:
+      'Scams are built by professionals to work on ordinary people, from a 14-year-old buying trainers to a grandparent answering the phone. This course teaches the handful of tricks behind nearly all of them, then practises on the ones you are most likely to meet: get-rich-quick offers, fake messages and calls, shopping, jobs, and people who are not who they say. It ends with what to do if it has already happened, to you or to someone you love.',
+    note: 'For ages 13 and over. General information, not financial advice. The numbers and services are for the UK; in Scotland, report fraud to Police Scotland on 101.',
+    rules: [
+      'Hurry, secrecy and an unusual way to pay are the three signs that turn up most often.',
+      'Never use the link or number you were sent. Find the real one yourself.',
+      'No honest investment is guaranteed. If someone promises, walk away.',
+      'A job never asks you to pay first.',
+      'Your bank will never ask you to move money to keep it safe. Hang up and call 159.',
+      'Do not send money to anyone you have not met in person.',
+      'If it happens, tell your bank first, and fast. It is not your fault.',
+    ],
+    live: true,
+  },
   'parent-newborn': {
     name: 'The early weeks: 0 to 3 months',
     group: 'parenting',
@@ -376,6 +394,15 @@ export const categories: Partial<Record<SetId, Record<string, Category>>> = {
     strangers: { name: 'Strangers and location', blurb: 'Who can see where you are, and when a new friend is not what they seem', strand: 'relationships' },
     feeds: { name: 'Feeds and pressure', blurb: 'Misogyny for clicks, comparison and switching off', strand: 'relationships' },
     exploitation: { name: 'Exploitation', blurb: 'Easy money, favours and debts that are traps', strand: 'relationships' },
+  },
+  scams: {
+    tricks: { name: 'How scams work', blurb: 'Hurry, secrecy and borrowed trust: the tricks behind nearly all of them' },
+    rich: { name: 'Get rich quick', blurb: 'Trading courses, guaranteed returns and pyramid schemes' },
+    messages: { name: 'Fake messages and calls', blurb: 'Parcels, banks, tax refunds and "Hi Mum"' },
+    shopping: { name: 'Buying, selling and renting', blurb: 'Fake shops, deposits, tickets and overpayments' },
+    jobs: { name: 'Fake jobs', blurb: 'Upfront fees, easy tasks and offers with no interview' },
+    people: { name: "People who aren't who they say", blurb: 'Romance, famous faces, copied voices and "just share your screen"' },
+    after: { name: 'If it happens', blurb: 'What to do first, and how to help someone else' },
   },
   'parent-newborn': {
     safety: { name: 'Health and safety', blurb: 'Safer sleep, illness and everyday risks in the first weeks' },

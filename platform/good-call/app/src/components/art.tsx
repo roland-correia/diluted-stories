@@ -129,6 +129,8 @@ export function BrandMark({ current }: { current?: boolean }) {
 export const icons = {
   home: '<path d="M4 11.5L12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
   explore: '<circle cx="11" cy="11" r="6.2"/><path d="M15.6 15.6L20 20"/>',
+  spaces:
+    '<rect x="4" y="4.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4.5" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><path d="M16.75 13.6v6.3M13.6 16.75h6.3"/>',
   profile: '<circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c0-4 3.2-6.5 7-6.5s7 2.5 7 6.5"/>',
   flame: '<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.6 1.2 2.6 2.3 2.8C10.8 8.6 11.4 5.6 12 3z"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',

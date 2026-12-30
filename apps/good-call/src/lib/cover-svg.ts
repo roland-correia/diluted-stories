@@ -75,6 +75,14 @@ const motifs = (a: string): Record<Motif, string> => ({
     <path d="M50 37h16M50 55h16M30 73h36" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity="0.6"/>
     <circle cx="76" cy="76" r="15" fill="#fff" opacity="0.9"/>
     <path d="M76 67v9l6 4" fill="none" stroke="${a}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+  // A coin on a fishing hook: the bait in "too good to be true".
+  hook: `<path d="M50 4v38" stroke="${a}" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="50" cy="8" r="5" fill="none" stroke="${a}" stroke-width="4"/>
+    <path d="M50 42v22a17 17 0 0 1-34 0v-6" fill="none" stroke="${a}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M16 58l-7 9M16 58l9 6" stroke="${a}" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="66" cy="64" r="24" fill="${a}"/>
+    <circle cx="66" cy="64" r="17.5" fill="none" stroke="#fff" stroke-width="2.4" opacity="0.7"/>
+    <path d="M73 55c-2-4-11-4-11 2v15m-5 0h17m-17-8h12" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>`,
   flag: `<path d="M6 90l30-44 16 20 12-14 30 38z" fill="${a}" opacity="0.8"/>
     <path d="M52 66V14" stroke="${a}" stroke-width="4" stroke-linecap="round"/>
     <path d="M52 16h30l-8 9 8 9H52z" fill="#fff" opacity="0.9"/>`,

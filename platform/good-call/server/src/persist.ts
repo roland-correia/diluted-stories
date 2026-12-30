@@ -8,6 +8,11 @@ import { mkdir, rename, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import type { MemoryStore, Snapshot } from './store.ts';
 
+/** Anything that can hand over all it holds: the school store, or the community's (community/store.ts). */
+interface Kept {
+  snapshot(): unknown;
+}
+
 export function loadStore(store: MemoryStore, file: string): boolean {
   if (!existsSync(file)) return false;
   store.restore(JSON.parse(readFileSync(file, 'utf8')) as Snapshot);
@@ -15,7 +20,7 @@ export function loadStore(store: MemoryStore, file: string): boolean {
 }
 
 /** Saves straight away, holding everything else up. For tests and for the last save before exiting. */
-export function saveStore(store: MemoryStore, file: string) {
+export function saveStore(store: Kept, file: string) {
   mkdirSync(dirname(file), { recursive: true });
   const temporary = `${file}.${process.pid}.tmp`;
   writeFileSync(temporary, JSON.stringify(store.snapshot()), { mode: 0o600 });
@@ -31,7 +36,7 @@ export function saveStore(store: MemoryStore, file: string) {
  * changes can be lost. Stopping it normally (SIGTERM, Ctrl-C) saves first: see main.ts.
  */
 export class Saver {
-  store: MemoryStore;
+  store: Kept;
   file: string;
   delayMs: number;
   private timer: ReturnType<typeof setTimeout> | null = null;
@@ -41,7 +46,7 @@ export class Saver {
   lastError: Error | null = null;
   lastSavedAt: Date | null = null;
 
-  constructor(store: MemoryStore, file: string, delayMs = 1000) {
+  constructor(store: Kept, file: string, delayMs = 1000) {
     this.store = store;
     this.file = file;
     this.delayMs = delayMs;

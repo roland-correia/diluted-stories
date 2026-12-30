@@ -1,0 +1,31 @@
+set: scams
+category: tricks
+order: 2
+title: "Keep this between us"
+topic: "Secrecy"
+draft: false
+chat:
+  app: dm
+  with: "Zane"
+  messages:
+    - from: "them"
+      text: "£50 in, £100 out by Friday. Easy"
+    - from: "me"
+      text: "Let me ask my brother first"
+    - from: "them"
+      text: "Nah don't tell anyone, they'll ruin it for you"
+    - from: "them"
+      text: "This is just between us 🤫"
+situation: "Priya, 16, is chatting to someone who says they can double her birthday money by Friday. When she says she'll ask her brother, the messages change."
+question: "What is the best call?"
+options:
+  - text: "Agree to keep it quiet until the money comes through."
+    call: risky
+    why: "Being asked to keep a money deal secret is a warning sign on its own. The secret protects the scammer, not you."
+  - text: "Say no and leave it there, without telling anyone."
+    call: okay
+    why: "Saying no protects you. Telling someone as well means they can help you report it, and spot it if it comes round again."
+  - text: "Show her brother the messages."
+    call: best
+    why: "A second pair of eyes is the thing scams work hardest to avoid. Saying it out loud to someone you trust often breaks the spell."
+principle: "Anyone who tells you not to talk about money has given you the reason to talk about it."

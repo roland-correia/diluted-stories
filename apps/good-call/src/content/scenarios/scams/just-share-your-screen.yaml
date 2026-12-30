@@ -1,0 +1,20 @@
+set: scams
+category: people
+order: 4
+title: "Just share your screen"
+topic: "Remote access"
+draft: false
+scene: desk:0
+situation: "A pop-up says Mr Khan's laptop has a virus, and gives a helpline. The person who answers is patient and kind, and asks him to install an app so they can \"see the problem\"."
+question: "What is the best call?"
+options:
+  - text: "Install it, as they clearly know about computers."
+    call: risky
+    why: "That app hands over the screen, and with it his banking, passwords and email."
+  - text: "Install it, but keep his bank page closed."
+    call: okay
+    why: "They can wait, look around, or ask him to log in. No version of this is safe with someone who found him through a pop-up."
+  - text: "Hang up, restart the laptop and ask someone he knows for help."
+    call: best
+    why: "A web page can't tell that you have a virus. Real companies don't put helplines in pop-ups."
+principle: "Never let someone who contacted you, or whose number came from a pop-up, see your screen."

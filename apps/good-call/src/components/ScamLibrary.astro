@@ -1,0 +1,85 @@
+---
+// The scam library (src/lib/scam-library.ts): every entry opens to show how it works,
+// the signs and what to do. Without JavaScript the search is left out and all are listed.
+import { SCAM_GROUPS, SCAM_READERS, SCAMS_CHECKED, scamSources, scams, type ScamGroup, type ScamReader } from '../lib/scam-library';
+import { href } from '../lib/paths';
+
+const groups = (Object.keys(SCAM_GROUPS) as ScamGroup[]).map((id) => ({ id, name: SCAM_GROUPS[id], items: scams.filter((s) => s.group === id) }));
+const readers = Object.keys(SCAM_READERS) as ScamReader[];
+const checked = new Date(SCAMS_CHECKED).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<a class="feature urgent" href={href('/articles/first-hour-after-a-scam/')}>
+  <span>
+    <b>Has it just happened?</b>
+    <small>Call your bank on 159 now, then follow these steps.</small>
+  </span>
+</a>
+
+<form class="library-find" role="search" action="">
+  <div class="search">
+    <label for="scam-search" class="visually-hidden">Search the scam library</label>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.2"></circle><path d="M15.6 15.6L20 20"></path></svg>
+    <input id="scam-search" type="search" placeholder="Try parcel or crypto" autocomplete="off" enterkeyhint="search" data-scam-search />
+  </div>
+  <label class="select-line">
+    <span>Good to know if you are</span>
+    <select data-scam-reader>
+      <option value="">anyone</option>
+      {readers.map((id) => <option value={id}>{SCAM_READERS[id]}</option>)}
+    </select>
+  </label>
+</form>
+<p class="meta" data-scam-count aria-live="polite">{scams.length} scams</p>
+
+{
+  groups.map((group) => (
+    <section class="group" aria-labelledby={`g-${group.id}`} data-scam-group>
+      <h2 id={`g-${group.id}`}>{group.name}</h2>
+      {group.items.map((scam) => (
+        <details
+          class="scam"
+          id={scam.id}
+          data-scam
+          data-readers={scam.readers.join(' ')}
+          data-words={[scam.name, scam.also ?? '', group.name, scam.how, ...scam.signs, scam.act].join(' ')}
+        >
+          <summary>
+            <b>{scam.name}</b>
+            {scam.also && <small>Also called: {scam.also}</small>}
+          </summary>
+          <div class="scam-body">
+            <p>{scam.how}</p>
+            <h3>Signs</h3>
+            <ul class="signs">
+              {scam.signs.map((sign) => (
+                <li>{sign}</li>
+              ))}
+            </ul>
+            <h3>What to do</h3>
+            <p>{scam.act}</p>
+            <p class="fine">
+              Source:{' '}
+              <a href={scamSources[scam.source].url} target="_blank" rel="noopener noreferrer">
+                {scamSources[scam.source].name}
+              </a>
+            </p>
+          </div>
+        </details>
+      ))}
+    </section>
+  ))
+}
+<div class="no-results" data-scam-none hidden>
+  <p>Nothing matches that. It can still be a scam: if someone wants money, a code or a secret, stop and check another way.</p>
+  <button type="button" class="textbtn" style="align-self:center" data-scam-clear>Show every scam</button>
+</div>
+
+<section class="group prose" aria-labelledby="about-library">
+  <h2 id="about-library">About this list</h2>
+  <p>
+    It covers the scams against people named in the official lists we checked on {checked}, starting with Report Fraud's A to Z.
+    New ones appear all the time, so no list is ever complete. The story changes; the tricks underneath rarely do.
+  </p>
+  <p><a href={href('/courses/scams/')}>Practise spotting the tricks in the course</a></p>
+</section>

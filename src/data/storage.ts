@@ -7,9 +7,9 @@
 // below. Setting a cookie or adding analytics also means asking for permission
 // first, so it needs a consent banner as well as a line here.
 //
-// Keys come from: src/scripts/settings.ts, apps/good-call/src/scripts/{settings,progress,store,deck,seasons}.ts,
+// Keys come from: src/scripts/settings.ts, apps/good-call/src/scripts/{settings,sections,progress,store,deck,seasons,community}.ts,
 // apps/5-minute-mandarin/src/scripts/{settings,progress}.ts and apps/5-minute-mandarin/src/app/store.ts.
-export const STORAGE_UPDATED = '11 December 2026';
+export const STORAGE_UPDATED = '30 December 2026';
 
 export const storage = [
   {
@@ -19,7 +19,7 @@ export const storage = [
   },
   {
     key: 'gc-settings',
-    what: 'The same reading settings, for Good Call, plus text alignment, the read-aloud voice and when to offer a break.',
+    what: 'The same reading settings, for Good Call, plus text alignment, the read-aloud voice, when to offer a break and any sections you have hidden.',
     where: 'Good Call',
   },
   {

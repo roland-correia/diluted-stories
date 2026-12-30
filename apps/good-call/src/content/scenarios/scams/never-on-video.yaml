@@ -1,0 +1,20 @@
+set: scams
+category: people
+order: 1
+title: "Never on video"
+topic: "Romance scams"
+draft: false
+scene: living:0
+situation: "Alan, 63, has been talking to Marie for four months. She has written to him every morning since his wife died. Her camera is always broken, and she now needs £700 for a flight to visit him."
+question: "What is the best call?"
+options:
+  - text: "Say he'll pay once they've had a video call."
+    call: okay
+    why: "A call is worth asking for, but video can be faked too. The firmer line is no money to anyone he hasn't met."
+  - text: "Send it, after everything she has done for him."
+    call: risky
+    why: "The kindness was real to him, which is why this hurts so much. The first £700 is rarely the last."
+  - text: "Send nothing, and tell a friend about it."
+    call: best
+    why: "Never sending money to someone you haven't met is a simple rule that holds under pressure. Saying it aloud to a friend makes it easier to see clearly."
+principle: "However close it feels, no money to anyone you haven't met in person."

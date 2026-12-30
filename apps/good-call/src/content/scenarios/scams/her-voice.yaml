@@ -1,0 +1,20 @@
+set: scams
+category: people
+order: 3
+title: "It was her voice"
+topic: "Voice cloning"
+draft: false
+scene: kitchen:0
+situation: "Rose, 78, picks up the phone and hears her granddaughter crying. There has been an accident, she needs £1,500 for a solicitor, and please don't tell Dad."
+question: "What is the best call?"
+options:
+  - text: "Hang up and ring her granddaughter's own number."
+    call: best
+    why: "A voice can be copied from a short clip. Her own number, or someone else in the family, will tell Rose in a minute."
+  - text: "Ask her granddaughter where she is."
+    call: okay
+    why: "Staying calm and asking is good, but the caller will have a story ready. Hanging up is what takes the control away from them."
+  - text: "Send the money, then ask questions once she's safe."
+    call: risky
+    why: "The panic, the crying and \"don't tell Dad\" are all there to get to this moment. Once it is sent, it is hard to get back."
+principle: "Agree a family password now, and always call back on the number you know."

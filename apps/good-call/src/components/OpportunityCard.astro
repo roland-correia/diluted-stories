@@ -1,0 +1,38 @@
+---
+// One opportunity. src/scripts/spaces.ts adds how long is left, and removes it once the
+// deadline has passed.
+import { KINDS, type Opportunity } from '../lib/opportunities';
+
+interface Props {
+  item: Opportunity;
+  /** The heading level that fits the page. */
+  level?: 'h2' | 'h3';
+}
+const { item, level: Heading = 'h3' } = Astro.props;
+const opens = item.opens
+  ? new Date(item.opens).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/London' })
+  : undefined;
+---
+
+<article class="opp" data-opp={item.kind} data-closes={item.closes} data-opens={item.opens} data-min-age={item.minAge}>
+  <p class="opp-top">
+    <span class="tag">{KINDS[item.kind]}</span>
+    <span class="opp-left" data-left hidden></span>
+  </p>
+  <Heading class="opp-title">{item.title}</Heading>
+  <p class="opp-org">{item.org}</p>
+  <dl>
+    <div><dt>Where</dt><dd>{item.place}</dd></div>
+    <div><dt>When</dt><dd>{item.when}</dd></div>
+    <div><dt>Pay</dt><dd>{item.pay}</dd></div>
+    <div><dt>Who</dt><dd>{item.who}</dd></div>
+    {opens && <div data-opens-row><dt>Opens</dt><dd>{opens}</dd></div>}
+    <div><dt>Apply by</dt><dd><b>{item.deadline}</b></dd></div>
+  </dl>
+  <div class="opp-actions">
+    <a class="btn" href={item.url} target="_blank" rel="noopener noreferrer">See it on their site<span class="visually-hidden">: {item.title}, {item.org} (opens in a new tab)</span></a>
+    <button type="button" class="btn ghost" data-remind={JSON.stringify({ title: `Apply: ${item.title}, ${item.org}`, url: item.url, deadline: item.deadline })}>
+      Remind me<span class="visually-hidden"> about {item.title}, {item.org}</span>
+    </button>
+  </div>
+</article>

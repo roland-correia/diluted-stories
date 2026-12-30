@@ -1,5 +1,5 @@
 // The frame around the learner's screens, as on the website: the app bar (Good Call,
-// the streak and points chips, "Aa"), the tab bar (Home, Explore, Profile and the
+// the streak and points chips, "Aa"), the tab bar (Home, Spaces, Explore, Profile and the
 // brand button for About), the reading settings, toasts for anything earned, bottom
 // sheets, and the footer.
 
@@ -10,6 +10,7 @@ import { catalogue } from '../content';
 import { useSettings, useTheme, type ReadingSettings } from '../theme';
 import { Button, COLUMN, T } from '../ui';
 import { speak, stopSpeaking, useVoiceStatus } from '../voice';
+import { SECTIONS } from '../website';
 import { BrandMark, Coin, Icon, Mark, useLoop, Wordmark, type IconName } from './art';
 
 // ---------------------------------------------------------------- bottom sheets
@@ -166,7 +167,46 @@ function ReadingSettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
         options={[['module', 'Each module'], ['15', '15 min'], ['25', '25 min'], ['off', 'Off']]}
         note="When to offer a short break. Never in the middle of a question."
       />
+      <SectionSwitches />
     </Sheet>
+  );
+}
+
+/** "What you see": sections of the spaces that can be switched off, as on the website. */
+function SectionSwitches() {
+  const t = useTheme();
+  const { settings, setSetting } = useSettings();
+  const off = settings.off.split(' ').filter(Boolean);
+  return (
+    <View style={{ gap: 8 }}>
+      <T w={700}>What you see</T>
+      <View style={{ borderWidth: 1, borderColor: t.line, borderRadius: 14, backgroundColor: t.surface }}>
+        {SECTIONS.map(({ id, name }, i) => {
+          const on = !off.includes(id);
+          return (
+            <Pressable
+              key={id}
+              accessibilityRole="switch"
+              accessibilityLabel={name}
+              accessibilityState={{ checked: on }}
+              aria-checked={on}
+              onPress={() => setSetting('off', SECTIONS.map((s) => s.id).filter((s) => (s === id ? on : off.includes(s))).join(' '))}
+              style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: t.rem, minHeight: Math.max(48, t.rem * 3), paddingVertical: 6, paddingHorizontal: t.rem * 0.9, borderTopWidth: i ? 1 : 0, borderTopColor: t.line }}
+            >
+              <T size="sm" w={600} style={{ flex: 1 }}>
+                {name}
+              </T>
+              <View style={{ width: 48, height: 28, borderRadius: 14, borderWidth: 2, justifyContent: 'center', paddingHorizontal: 3, alignItems: on ? 'flex-end' : 'flex-start', borderColor: on ? t.accent : t.muted, backgroundColor: on ? t.accent : t.surface2 }}>
+                <View style={{ width: 17, height: 17, borderRadius: 9, backgroundColor: on ? t.accentInk : t.muted }} />
+              </View>
+            </Pressable>
+          );
+        })}
+      </View>
+      <T size="sm" color={t.muted}>
+        Turn off anything you are not interested in. You can turn it back on here.
+      </T>
+    </View>
   );
 }
 
@@ -308,7 +348,7 @@ export function AppBar({ streak, points, onHome, onStreak, onPoints, extra }: { 
   return (
     <View style={{ width: '100%', maxWidth: COLUMN + t.rem * 2.3, alignSelf: 'center', paddingHorizontal: t.rem * 1.15 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, minHeight: t.rem * 4 }}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Good Call home" onPress={onHome} hitSlop={6} style={{ flexShrink: 1, minHeight: 44, justifyContent: 'center' }}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Good Call home" onPress={onHome} hitSlop={6} style={{ flexShrink: 1, minWidth: 44, minHeight: 44, justifyContent: 'center' }}>
           {markOnly ? (
             <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
               <WordmarkMarkOnly />
@@ -447,13 +487,14 @@ export function RoundButton({
 
 // ---------------------------------------------------------------- the tab bar
 
-export type Tab = 'home' | 'explore' | 'profile' | 'about';
+export type Tab = 'home' | 'spaces' | 'explore' | 'profile' | 'about';
 
 export function TabBar({ current, onTab }: { current: Tab; onTab: (tab: Tab) => void }) {
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const items: { tab: Tab; label: string; icon: IconName }[] = [
     { tab: 'home', label: 'Home', icon: 'home' },
+    { tab: 'spaces', label: 'Spaces', icon: 'spaces' },
     { tab: 'explore', label: 'Explore', icon: 'explore' },
     { tab: 'profile', label: 'Profile', icon: 'profile' },
   ];
@@ -517,6 +558,7 @@ export function Footer() {
   const links: [string, string][] = [
     ['Parents', `${WEBSITE}/parents/`],
     ['Schools', `${WEBSITE}/schools/`],
+    ['Our journey', `${WEBSITE}/journey/`],
     ['Disclaimer', `${WEBSITE}/disclaimer/`],
     ['Privacy', `${WEBSITE}/privacy/`],
     ['Accessibility', `${WEBSITE}/accessibility/`],

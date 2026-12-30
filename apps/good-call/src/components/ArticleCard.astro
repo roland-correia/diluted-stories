@@ -1,0 +1,16 @@
+---
+import { minutesToRead, type Article } from '../lib/articles';
+import { href } from '../lib/paths';
+
+interface Props {
+  article: Article;
+}
+const { article } = Astro.props;
+const minutes = minutesToRead(article);
+---
+
+<a class="article-card" href={href(`/articles/${article.id}/`)} data-min-age={article.minAge}>
+  <b>{article.title}</b>
+  <span>{article.summary}</span>
+  <small>{minutes} min read</small>
+</a>

@@ -1,0 +1,126 @@
+---
+// A space's community. Without a server (PUBLIC_COMMUNITY_API not set, as on the public
+// site today) it shows the rules and the filter, and says plainly that it is not open.
+// With one, src/scripts/community.ts adds the conversations. For adults only.
+import { care, COMMUNITY_AGE, REPORT_REASONS, rules, starters } from '../lib/community';
+import { MAX_POST } from '../lib/post-filter';
+import type { Space } from '../lib/spaces';
+
+interface Props {
+  space: Space;
+}
+const { space } = Astro.props;
+const api = (import.meta.env.PUBLIC_COMMUNITY_API ?? '').replace(/\/$/, '');
+const questions = starters[space.id] ?? [];
+---
+
+<div class="community" data-community={space.id} data-api={api || undefined}>
+  <div class="too-young" data-below-age={COMMUNITY_AGE}>
+    <p><b>The community is for people aged {COMMUNITY_AGE} and over.</b></p>
+    <p>
+      To talk to someone, Childline is free for under-19s on <a href="tel:08001111">0800 1111</a>, day or night.
+    </p>
+  </div>
+  <div class="community-in" data-min-age={COMMUNITY_AGE}>
+    <p class="lead">{space.community}</p>
+
+    {
+      !api && (
+        <div class="notice-card">
+          <b>Not open yet</b>
+          <p>
+            It will open when there are people to read every post before it appears. Until then, here are the rules, and you can
+            try the filter that will check each post. What you type below stays on this page.
+          </p>
+        </div>
+      )
+    }
+
+    <section class="group" aria-labelledby="write">
+      <h2 id="write">{api ? 'Say something' : 'Try the filter'}</h2>
+      {questions.length > 0 && (
+        <div class="starters">
+          <p class="meta" id="starters-label">Something to start with</p>
+          <ul aria-labelledby="starters-label">
+            {questions.map((question) => (
+              <li>{question}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <form class="post-form" data-post-form>
+        <label for="post-text">Your words</label>
+        <textarea id="post-text" rows="5" maxlength={MAX_POST + 200} data-post-text aria-describedby="post-hint" placeholder={`Say "my son" or "my manager", not their name`}></textarea>
+        <p class="fine" id="post-hint">Words only. No names, links or contact details.</p>
+        <div class="post-problems" data-post-problems aria-live="polite"></div>
+        <div class="help-card" data-post-help hidden>
+          <b>Are you or someone else in danger?</b>
+          <p>If anyone is in danger now, call <a href="tel:999">999</a>. Samaritans are free on <a href="tel:116123">116&nbsp;123</a>, day or night.</p>
+          <p>For abuse at home, the National Domestic Abuse Helpline is free on <a href="tel:08082000247">0808&nbsp;2000&nbsp;247</a>. Worried about a child? Call the NSPCC on <a href="tel:08088005000">0808&nbsp;800&nbsp;5000</a>.</p>
+        </div>
+        <button class="btn block" data-post-send>{api ? 'Send for checking' : 'Check my words'}</button>
+        <p class="post-result" data-post-result role="status"></p>
+      </form>
+      <noscript><p class="fine">The filter needs JavaScript.</p></noscript>
+    </section>
+
+    {
+      api && (
+        <section class="group" aria-labelledby="talk">
+          <h2 id="talk">Conversations</h2>
+          <p class="meta" data-community-status role="status">Loading</p>
+          <ul class="posts" data-posts />
+          <button type="button" class="btn ghost block" data-posts-more hidden>Show older posts</button>
+          <button type="button" class="textbtn" data-community-leave hidden>Delete my name and everything I posted</button>
+        </section>
+      )
+    }
+
+    <section class="group" aria-labelledby="rules">
+      <h2 id="rules">The rules</h2>
+      <ul class="rule-list">
+        {rules.map((rule) => (
+          <li>
+            <b>{rule.title}</b>
+            <span>{rule.text}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section class="group" aria-labelledby="care">
+      <h2 id="care">How it is looked after</h2>
+      <ul class="rule-list">
+        {care.map((step) => (
+          <li>
+            <b>{step.title}</b>
+            <span>{step.text}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+
+  {
+    api && (
+      <dialog class="confirm" data-report-dialog aria-labelledby="report-title">
+        <form method="dialog">
+          <h2 id="report-title">Report this post</h2>
+          <fieldset class="report-reasons">
+            <legend>What is wrong with it?</legend>
+            {Object.entries(REPORT_REASONS).map(([id, label], i) => (
+              <label class="opt-line">
+                <input type="radio" name="reason" value={id} checked={i === 0} />
+                <span>{label}</span>
+              </label>
+            ))}
+          </fieldset>
+          <button class="btn block" value="send">Report it</button>
+          <button class="btn ghost block" value="cancel">Cancel</button>
+        </form>
+      </dialog>
+    )
+  }
+</div>
+<script>
+  import '../scripts/community.ts';
+</script>

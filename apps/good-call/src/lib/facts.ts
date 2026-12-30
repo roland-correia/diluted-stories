@@ -3,7 +3,7 @@
 //
 // Rules: one or two sentences, tied to the module, no fear statistics, no brand
 // promotion, and checked against its source every September with the RSHE review.
-// Last checked: 9 December 2026.
+// Last checked: 9 December 2026 (scams: 30 December 2026).
 
 export interface Fact {
   text: string;
@@ -37,6 +37,22 @@ const facts: Record<string, Fact> = {
   'online/nudes': reportRemove,
   'online-teen/nudes': reportRemove,
   'online-teen/ai': deepfakes,
+  'scams/rich': {
+    text: 'The name comes from Charles Ponzi, who promised people in 1920s America a 50% return. Most of the money went to pay earlier investors, until it ran out.',
+    source: { name: 'Financial Conduct Authority', url: 'https://www.fca.org.uk/consumers/get-rich-quick-ponzi-and-pyramid-schemes' },
+  },
+  'scams/messages': {
+    text: 'The number 159 connects customers of almost all UK banks to their own bank. Unlike an ordinary number, it can\'t be faked by a caller.',
+    source: { name: 'Stop Scams UK', url: 'https://stopscamsuk.org.uk/159' },
+  },
+  'scams/jobs': {
+    text: 'The Disclosure and Barring Service advises never sending money before starting a job, including for training, uniforms or a DBS check.',
+    source: { name: 'GOV.UK, 7 signs of job scams', url: 'https://www.gov.uk/government/news/new-year-jobseekers-urged-to-watch-out-for-7-signs-of-job-scams' },
+  },
+  'scams/after': {
+    text: 'Since October 2024, UK banks have had to refund many people who were tricked into making a bank transfer. Tell your bank as soon as you can, and within 13 months.',
+    source: { name: 'Payment Systems Regulator', url: 'https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections/' },
+  },
   'work-tests/tests': {
     text: 'Employers must make reasonable adjustments so disabled people are not put at a disadvantage, and can ask about them to adjust a selection process.',
     source: { name: 'GOV.UK, Disability rights: employment', url: 'https://www.gov.uk/rights-disabled-person/employment' },

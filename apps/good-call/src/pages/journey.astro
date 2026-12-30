@@ -1,0 +1,83 @@
+---
+// Our journey: how the site has changed, with a screenshot of each version and the
+// reason for each decision (src/lib/journey.ts). Opened from About and the footer.
+import Base from '../layouts/Base.astro';
+import { existsSync } from 'node:fs';
+import { lessons, nextSteps, stages } from '../lib/journey';
+import { href } from '../lib/paths';
+
+const day = (date: string) => new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+for (const { file } of stages.flatMap((stage) => stage.shots)) {
+  if (!existsSync(`public/journey/${file}.webp`)) throw new Error(`Journey: public/journey/${file}.webp is missing`);
+}
+---
+
+<Base title="Our journey" description="How this site has changed since its first version, with screenshots and the reasons behind each decision." path="/journey/">
+  <div class="space-intro">
+    <h1>Our journey</h1>
+    <p class="lead">
+      How this site has changed since its first version. Every picture is a real screenshot, and every step says why we did it.
+    </p>
+  </div>
+  <ol class="journey">
+    {
+      stages.map((stage, i) => (
+        <li>
+          <div class="journey-text">
+            <p class="kicker">
+              <time datetime={stage.date}>{day(stage.date)}</time>
+            </p>
+            <h2>{stage.title}</h2>
+            <p>{stage.changed}</p>
+            <p class="journey-why">
+              <b>Why.</b> {stage.why}
+            </p>
+          </div>
+          <div class="journey-shots">
+            {stage.shots.map((shot) => (
+              <a href={href(`/journey/${shot.file}.webp`)} target="_blank" rel="noopener">
+                <img src={href(`/journey/${shot.file}.webp`)} alt={shot.alt} width="540" height="1169" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+                <span class="visually-hidden">(opens the full picture in a new tab)</span>
+              </a>
+            ))}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+  <section class="group" aria-labelledby="learned">
+    <h2 id="learned">What we have learned</h2>
+    <ul class="journey-list">
+      {lessons.map((lesson) => (
+        <li>
+          <b>{lesson.title}</b>
+          <span>{lesson.text}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="group" aria-labelledby="next">
+    <h2 id="next">Where we want to go</h2>
+    <ul class="ticks">
+      {nextSteps.map((step) => (
+        <li>{step}</li>
+      ))}
+    </ul>
+  </section>
+  <a class="btn block" href={href('/spaces/')}>See it as it is today</a>
+</Base>
+
+<style>
+  .journey { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 2.6rem; }
+  .journey > li { display: flex; flex-direction: column; gap: 1rem; }
+  .journey-text { display: flex; flex-direction: column; gap: 0.6rem; }
+  .journey-why { padding-left: 0.95rem; border-left: 3px solid var(--accent); color: var(--muted); }
+  .journey-why b { color: var(--ink); }
+  .journey-shots { display: flex; gap: 0.8rem; }
+  .journey-shots a { flex: 0 1 15rem; min-width: 0; border-radius: 22px; }
+  .journey-shots img { width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--line); box-shadow: 0 18px 36px -22px rgb(0 0 0 / 0.7); }
+  .journey-list { list-style: none; padding: 0.2rem 1rem; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); }
+  .journey-list li { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.8rem 0; }
+  .journey-list li + li { border-top: 1px solid var(--line); }
+  .journey-list span { color: var(--muted); font-size: var(--t-sm); line-height: 1.55; }
+</style>

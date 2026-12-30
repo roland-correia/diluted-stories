@@ -1,0 +1,20 @@
+set: scams
+category: people
+order: 2
+title: "A famous face"
+topic: "Fake adverts"
+draft: false
+scene: living:0
+situation: "A video shows a presenter you have watched for years, telling people about an investment app that \"the banks don't want you to know about\". It looks and sounds just like them."
+question: "What is the best call?"
+options:
+  - text: "Sign up, since they wouldn't risk their name on a scam."
+    call: risky
+    why: "They didn't. Faces and voices can be copied by AI from ordinary clips, and famous ones are copied the most."
+  - text: "Scroll past, and report the advert."
+    call: best
+    why: "You don't need to work out whether the video is fake. An investment that arrives as an advert from a celebrity is reason enough to leave it."
+  - text: "Look closely for signs that it's AI."
+    call: okay
+    why: "Odd blinking or blurry hands can give a fake away, but good ones have neither. Judge the offer, not the video."
+principle: "Seeing is no longer believing. Judge what they ask for, not how real they look."

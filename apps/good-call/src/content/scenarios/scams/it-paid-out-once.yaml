@@ -1,0 +1,20 @@
+set: scams
+category: rich
+order: 4
+title: "It paid out once"
+topic: "Building trust"
+draft: false
+scene: desk:0
+situation: "Tom, 41, put £50 into a trading app a friend sent him. A week later it showed £80, and he withdrew it. The app now says he can unlock \"gold level\" with £2,000."
+question: "What is the best call?"
+options:
+  - text: "Stop there, and check the firm on the FCA Firm Checker."
+    call: best
+    why: "A small payout is a common way to buy trust. A minute on the Firm Checker shows whether the firm is allowed to do this at all."
+  - text: "Put in the £2,000. It has already proved it pays."
+    call: risky
+    why: "It proved it could send £30. The numbers on the screen are whatever the people behind the app choose to show."
+  - text: "Put in £200 this time, not the full £2,000."
+    call: okay
+    why: "Smaller is better than bigger, but it is still money handed to a firm nobody has checked."
+principle: "A small win can be the bait. Check the firm, not the balance on its screen."

@@ -1,0 +1,20 @@
+set: scams
+category: tricks
+order: 4
+title: "Only daft people fall for it"
+topic: "Anyone can be caught"
+draft: false
+scene: cafe:2
+situation: "At lunch, a colleague reads out a news story about a teacher who lost her savings. \"How daft do you have to be?\" he laughs. You notice that Jo, across the table, has gone quiet."
+question: "What is the best thing to say?"
+options:
+  - text: "\"Honestly, it could be any of us on a bad day.\""
+    call: best
+    why: "It is true, and it leaves the door open. People who expect to be laughed at are the ones who don't tell anyone."
+  - text: "Change the subject to something lighter."
+    call: okay
+    why: "It spares Jo the jokes, but the last word on the matter is still that victims are stupid. One kind sentence does more."
+  - text: "Laugh along, since nobody at the table is involved."
+    call: risky
+    why: "You can't know that. If Jo has been caught by one, she has just learned not to say so here."
+principle: "Scams are built by professionals to work on ordinary people. Blame keeps victims quiet, and quiet helps the scammer."

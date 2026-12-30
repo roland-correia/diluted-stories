@@ -88,6 +88,47 @@ const support: Partial<Record<SetId, Help>> = {
       },
     ],
   },
+  scams: {
+    summary: 'If it has happened to you',
+    lead: 'Tell your bank first: call 159, or the number on your card. Then report it. It is not your fault. If you are in danger, call 999.',
+    services: [
+      {
+        name: 'Report Fraud',
+        detail: 'The national service for reporting fraud and cyber crime in England, Wales and Northern Ireland. Online, or on 0300 123 2040. In Scotland, call the police on 101.',
+        url: 'https://www.reportfraud.police.uk/',
+      },
+      {
+        name: 'Victim Support',
+        detail: 'Free, confidential support after a crime, including fraud, whether or not you report it.',
+        url: 'https://www.victimsupport.org.uk/',
+      },
+      {
+        name: 'Citizens Advice',
+        detail: 'What to do after a scam, step by step, and how to try to get your money back.',
+        url: 'https://www.citizensadvice.org.uk/consumer/scams/what-to-do-if-youve-been-scammed/',
+      },
+      {
+        name: 'FCA Firm Checker',
+        detail: 'Check whether a financial firm is allowed to offer what it is offering.',
+        url: 'https://www.fca.org.uk/consumers/fca-firm-checker',
+      },
+      {
+        name: 'JobsAware',
+        detail: 'Free help with fake jobs and unfair treatment at work.',
+        url: 'https://www.jobsaware.co.uk/',
+      },
+      {
+        name: 'Childline',
+        detail: 'For anyone under 19, about anything, including money and online threats.',
+        url: 'https://www.childline.org.uk/',
+      },
+      {
+        name: 'Samaritans',
+        detail: 'Someone to talk to, day or night, about anything. Being scammed can hit hard.',
+        url: 'https://www.samaritans.org/',
+      },
+    ],
+  },
   'respect-first': {
     summary: 'Where to get help',
     lead: 'These UK services are free and confidential. If you or anyone else is in immediate danger, call 999.',

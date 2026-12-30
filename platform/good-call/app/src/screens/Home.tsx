@@ -1,6 +1,6 @@
 // Home, as on the website: a greeting by name with the learner's character, today's
 // goal, "Did you try it?" for a habit they planned, the course to continue, the
-// shelves of books, seasons and a way to search everything.
+// spaces, the shelves of books, seasons and a way to search everything.
 
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
@@ -15,6 +15,7 @@ import { client } from '../api';
 import { dueCheckIn, updateMe, useRecord, type Plan } from '../learner';
 import { useLibrary } from '../library';
 import { useNav } from '../nav';
+import { SpaceRow, useSpaces } from './Spaces';
 import { useSession } from '../session';
 import { mix, useTheme } from '../theme';
 import { Button, Kicker, Notice, T, TextButton } from '../ui';
@@ -28,6 +29,7 @@ export function Home() {
   const { profile, coach } = useSession();
   const library = useLibrary();
   const record = useRecord();
+  const { shows } = useSpaces();
   const states = useCourseStates();
   const { width } = useWindowDimensions();
   const [waiting, setWaiting] = useState(0);
@@ -163,6 +165,8 @@ export function Home() {
 
       {coach ? <Button kind="secondary" label="Ask the coach" hint="An AI that answers questions about the course" onPress={() => nav.push({ name: 'coach' })} /> : null}
 
+      <SpaceRow />
+
       {shelves.map((shelf) => (
         <View key={shelf.id} style={{ gap: t.rem * 0.8 }}>
           <T size="lg" w={700} lh={1.2} header>
@@ -182,7 +186,7 @@ export function Home() {
         </View>
       ))}
 
-      {seasons.length ? (
+      {seasons.length && shows('seasons') ? (
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Try a season. One module a week for six weeks, with a finale at the end."

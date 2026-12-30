@@ -1,0 +1,100 @@
+---
+// A space's front page: the latest from each of its channels.
+import Base from '../../../layouts/Base.astro';
+import SpaceShell from '../../../components/SpaceShell.astro';
+import OpportunityCard from '../../../components/OpportunityCard.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
+import Book from '../../../components/Book.astro';
+import { channels, spaces, type Space } from '../../../lib/spaces';
+import { articlesIn } from '../../../lib/articles';
+import { current } from '../../../lib/opportunities';
+import { scams } from '../../../lib/scam-library';
+import { href } from '../../../lib/paths';
+
+export function getStaticPaths() {
+  return spaces.map((space) => ({ params: { space: space.id }, props: { space } }));
+}
+const { space } = Astro.props as { space: Space };
+const base = `/spaces/${space.id}/`;
+const has = (id: (typeof space.channels)[number]) => space.channels.includes(id);
+const reads = articlesIn(space.id);
+---
+
+<Base title={space.name} description={space.blurb} path={base} tab="spaces">
+  <SpaceShell space={space}>
+    <div class="space-intro">
+      <h1>{space.name}</h1>
+      <p class="lead">{space.blurb}</p>
+    </div>
+
+    {
+      has('opportunities') && (
+        <section class="group" aria-labelledby="opps" data-section="opportunities" data-trim="3">
+          <h2 id="opps">Closing soon</h2>
+          <ul class="opp-list">
+            {current().map((item) => (
+              <li>
+                <OpportunityCard item={item} />
+              </li>
+            ))}
+          </ul>
+          <a class="btn ghost block" href={href(`${base}opportunities/`)}>See every opportunity</a>
+        </section>
+      )
+    }
+
+    <section class="group" aria-labelledby="courses" data-age-shelf>
+      <h2 id="courses">{space.sets.length === 1 ? 'The course' : 'Courses'}</h2>
+      <ul class="shelf-row">
+        {space.sets.map((id) => (
+          <li>
+            <Book id={id} />
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {
+      has('library') && (
+        <a class="feature" href={href(`${base}library/`)} data-section="library">
+          <span class="space-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" set:html={channels.library.icon} />
+          </span>
+          <span>
+            <b>The scam library</b>
+            <small>{scams.length} scams, in plain words. Search for the one you were sent.</small>
+          </span>
+        </a>
+      )
+    }
+
+    <section class="group" aria-labelledby="reads" data-section="articles">
+      <h2 id="reads">Good to read</h2>
+      <ul class="article-list">
+        {reads.slice(0, 3).map((article) => (
+          <li>
+            <ArticleCard article={article} />
+          </li>
+        ))}
+      </ul>
+      {reads.length > 3 && <a class="btn ghost block" href={href(`${base}articles/`)}>See every article</a>}
+    </section>
+
+    {
+      has('community') && (
+        <a class="feature" href={href(`${base}community/`)} data-section="community" data-min-age="18">
+          <span class="space-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" set:html={channels.community.icon} />
+          </span>
+          <span>
+            <b>Community</b>
+            <small>{space.community}</small>
+          </span>
+        </a>
+      )
+    }
+  </SpaceShell>
+  <script>
+    import '../../../scripts/books.ts';
+  </script>
+</Base>

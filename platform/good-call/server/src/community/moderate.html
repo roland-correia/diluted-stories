@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Good Call: posts to read</title>
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#f4f1ea, #0a1410); --card: light-dark(#fff, #121c17); --ink: light-dark(#10201a, #eef4f0); --soft: light-dark(#51625a, #a4b5ac); --line: light-dark(#d5d8d0, #2a3a32); --go: light-dark(#00594a, #58caa6); --go-ink: light-dark(#fff, #06251c); --bad: light-dark(#8f1d14, #ffb3aa); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.55 system-ui, sans-serif; }
+main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; display: flex; flex-direction: column; gap: 1rem; }
+h1 { font-size: 1.6rem; line-height: 1.2; margin: 0; }
+p { margin: 0; }
+.soft { color: var(--soft); font-size: 0.95rem; }
+form, article { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1rem; display: flex; flex-direction: column; gap: 0.7rem; }
+article.urgent { border: 2px solid var(--bad); }
+.words { white-space: pre-line; overflow-wrap: anywhere; font-size: 1.125rem; }
+.reply { border-left: 3px solid var(--line); padding-left: 0.8rem; color: var(--soft); white-space: pre-line; overflow-wrap: anywhere; }
+.alert { color: var(--bad); font-weight: 700; }
+.row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+label { font-weight: 600; }
+input[type=password], select { font: inherit; width: 100%; min-height: 3rem; padding: 0 0.8rem; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); }
+button { font: inherit; font-weight: 700; min-height: 3rem; padding: 0 1.2rem; border-radius: 999px; border: 2px solid var(--go); background: var(--go); color: var(--go-ink); cursor: pointer; }
+button.quiet { background: none; color: var(--ink); border-color: var(--line); }
+button:disabled { opacity: 0.5; }
+:focus-visible { outline: 3px solid var(--go); outline-offset: 3px; }
+.check { display: flex; gap: 0.6rem; align-items: center; min-height: 2.75rem; font-weight: 400; }
+.check input { width: 1.3rem; height: 1.3rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Posts to read</h1>
+<form id="sign-in">
+<label for="key">Your moderator key</label>
+<input id="key" type="password" autocomplete="off" required>
+<button>Open the list</button>
+<p class="soft">The key is kept until you close this tab. Do not share it: every decision is recorded under your name.</p>
+</form>
+<p id="said" role="status" class="soft"></p>
+<div id="list" hidden></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const list = $('list');
+list.style.cssText = 'display:flex;flex-direction:column;gap:1rem';
+let key = '';
+try { key = sessionStorage.getItem('gc-moderator') || ''; } catch {}
+const call = (method, path, body) => fetch('/v1/community/moderation' + path, { method, headers: { authorization: 'Bearer ' + key, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body && JSON.stringify(body) });
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+
+function card(post, rules) {
+  const box = el('article', '', post.urgent ? 'urgent' : '');
+  if (post.urgent) box.append(el('p', 'Someone may be in danger. Read this first.', 'alert'));
+  const about = [post.space, post.alias, new Date(post.createdAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })];
+  if (post.appealed) about.push('asked for another look');
+  if (post.status === 'withdrawn') about.push('deleted by its writer after a report');
+  box.append(el('p', about.join(', '), 'soft'));
+  if (post.reports.length) box.append(el('p', 'Reported: ' + post.reports.join('; '), 'alert'));
+  if (post.replyTo) box.append(el('p', post.replyTo, 'reply'));
+  box.append(el('p', post.text, 'words'));
+  const pick = el('label', 'If it breaks a rule, which one?');
+  const select = el('select');
+  select.append(new Option('Choose a rule', ''), ...rules.map((r) => new Option(r, r)));
+  pick.append(select);
+  const stop = el('label', '', 'check');
+  const tick = el('input');
+  tick.type = 'checkbox';
+  stop.append(tick, 'Also stop this person posting');
+  const row = el('div', '', 'row');
+  const yes = el('button', post.status === 'withdrawn' ? 'Close the report' : post.reports.length ? 'Keep it up' : 'Post it');
+  const no = el('button', 'Do not post', 'quiet');
+  const send = async (body) => {
+    yes.disabled = no.disabled = true;
+    const r = await call('POST', '/posts/' + post.id, body).catch(() => null);
+    if (r && (r.ok || r.status === 404 || r.status === 409)) { $('said').textContent = r.ok ? 'Done.' : 'Someone else has already dealt with that one.'; box.remove(); if (!list.children.length) load(); return; }
+    yes.disabled = no.disabled = false;
+    $('said').textContent = "That didn't save. Try again.";
+  };
+  yes.onclick = () => send({ decision: 'approve' });
+  no.onclick = () => { if (!select.value) { $('said').textContent = 'Choose which rule it breaks, so the writer knows.'; select.focus(); return; } send({ decision: 'decline', rule: select.value, block: tick.checked }); };
+  row.append(yes, no);
+  box.append(pick, stop, row);
+  return box;
+}
+
+async function load() {
+  const r = await call('GET', '/queue').catch(() => null);
+  if (!r || !r.ok) {
+    $('said').textContent = !r ? 'The server cannot be reached.' : r.status === 429 ? 'Too many tries. Wait ten minutes.' : 'That key is not right.';
+    $('sign-in').hidden = false; list.hidden = true;
+    return;
+  }
+  const { posts, waiting, rules, moderator } = await r.json();
+  try { sessionStorage.setItem('gc-moderator', key); } catch {}
+  $('sign-in').hidden = true; list.hidden = false;
+  $('said').textContent = moderator + ': ' + (waiting ? waiting + ' to read' : 'nothing to read just now');
+  list.replaceChildren(...posts.map((p) => card(p, rules)));
+}
+$('sign-in').onsubmit = (e) => { e.preventDefault(); key = $('key').value.trim(); load(); };
+setInterval(() => { if (key && !list.hidden && !list.children.length) load(); }, 60000);
+if (key) load();
+</script>
+</body>
+</html>
