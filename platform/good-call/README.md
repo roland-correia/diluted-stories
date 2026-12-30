@@ -186,6 +186,7 @@ website's, in light and dark. The UI shows no numbering.
 | `db/migrations/0003_staff_accounts.sql` | Staff email sign-in, invitations, password reset codes and the safeguarding lead's confirmation. |
 | `db/migrations/0004_class_codes.sql` | Class codes typed any way; a new code keeps every pupil, and replaced codes are never reused. |
 | `db/migrations/0005_return_codes.sql` | One-time codes a teacher makes to let a pupil back into their account; a replaced sign-in token works for a minute. |
+| `db/migrations/0006_deletion.sql` | Deleting accounts, classes and schools whole, a school always keeping an admin, and people added only by joining. |
 | `server/src/school.ts` | Staff and school routes: registering a school, email sign-in, invitations, password resets, staff, classes and pupils, and exporting or deleting a whole school. |
 | `server/src/passwords.ts` | Staff passwords, hashed with scrypt from Node's own crypto. |
 | `server/src/ratelimit.ts` | Limits wrong tries: class codes, passwords, invitations and reset codes. A school shares one address, so right answers aren't what's limited. In memory, so for one server. |
@@ -194,7 +195,7 @@ website's, in light and dark. The UI shows no numbering.
 | `client/src/sync.ts` | The app's link to the API. Answers are saved on the device and sent when there is a connection. Expired sign-ins are renewed. |
 | `app/` | The Expo app (iPhone, Android, web), with its EAS build profiles in `app/eas.json`. |
 | `store/` | The store listing, privacy answers, a draft privacy notice for the app, and what's left before submitting. |
-| `test/` | 91 tests on Node's own test runner, including the SQL migrations and their row-level security, run in PGlite, and 200 pupils at once over real HTTP. |
+| `test/` | 94 tests on Node's own test runner, including the SQL migrations and their row-level security, run in PGlite, and 200 pupils at once over real HTTP. |
 
 ## How it keeps people safe
 
@@ -261,7 +262,9 @@ Each of these needs an account in your name, so none has been made:
 1. **Supabase (UK region).** Apply the files in `db/migrations/` in order, then write a
    Postgres store with the same methods as `MemoryStore`. Have the API connect as a
    role without `bypassrls`. For each request it runs
-   `select set_config('app.user_id', '<uuid>', true)` inside a transaction.
+   `select set_config('app.user_id', '<uuid>', true)` inside a transaction. Joining,
+   signing in, one-time codes and deleting go through the functions in the
+   migrations. Run the `purge_` functions daily.
 2. **An email service,** so password reset codes and invitations can be emailed.
    Until then an admin makes a code in the app and passes it on. Staff sign-in by
    email and password is built; Google and Microsoft sign-in for schools, and Apple
@@ -294,8 +297,8 @@ Each of these needs an account in your name, so none has been made:
   that figure is an assumption.
 - Decide whether a school keeps safeguarding flags after a pupil deletes their
   account. At the moment the flag stays but loses its link to the pupil.
-- Decide how a pupil gets back in after signing out or on a new phone. Pupils have
-  no password, so today they join their class again as a new pupil.
+- Tell teachers how return codes work: a pupil has no password, so whoever holds
+  the code can open that pupil's account.
 
 ## Build order
 

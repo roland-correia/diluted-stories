@@ -193,7 +193,7 @@ test('class codes: typed any way; a new code keeps every pupil and retires the o
   await fails(as(a.user_id, 'select * from retired_class_codes'), /permission denied/);
 
   // A deleted class's codes stay retired, and simply don't match any more.
-  await as(a.user_id, 'delete from classes where id = $1', [y10.id]);
+  await as(a.user_id, 'select delete_class($1)', [y10.id]);
   await fails(join('DEF567', 'Gone'), /unknown_class_code/);
   await fails(as(a.user_id, "insert into classes (org_id, teacher_id, name, code) values ($1, $2, 'New', 'DEF567')", [a.org_id, a.user_id]), /class_code_retired/);
 });
@@ -243,4 +243,96 @@ test('a replaced refresh token keeps working for a minute, so a lost reply never
   await db.query("update refresh_tokens set expires_at = now() where token_hash = 't1'");
   assert.equal(await rotate('t1', 't4'), null, 'after it, no');
   assert.equal(await rotate('t2', 't5'), a.user_id);
+});
+
+test('deleting: a class or a pupil takes the accounts and answers with it; a teacher leaves their classes behind', async () => {
+  const { db, as, fails } = await database();
+  const a = await school(as, 'Hillside', 'head@hillside.example');
+  const b = await school(as, 'Riverside', 'head@riverside.example');
+  const teach = async (email: string) => {
+    const code = `inv-${email}`;
+    await db.query("insert into invites (org_id, code_hash, role) values ($1, $2, 'teacher')", [a.org_id, code]);
+    return (await as(null, 'select accept_invite($1, $2, $3, $4)', [code, 'Teach', email, HASH]))[0].accept_invite as string;
+  };
+  const teacher = await teach('one@hillside.example');
+  const colleague = await teach('two@hillside.example');
+  const makeClass = async (code: string) => (await as(teacher, "insert into classes (org_id, teacher_id, name, code) values ($1, $2, 'Year 9', $3) returning id", [a.org_id, teacher, code]))[0].id as string;
+  const join = async (code: string, name: string) => (await as(null, "select join_class($1, $2, '13to15')", [code, name]))[0].join_class as string;
+  const users = async () => (await db.query<any>('select display_name from users order by display_name')).rows.map((r) => r.display_name);
+
+  const kept = await makeClass('KEEP22');
+  const going = await makeClass('GONE22');
+  const sam = await join('KEEP22', 'Sam');
+  const kim = await join('KEEP22', 'Kim');
+  await join('GONE22', 'Zoe');
+  await as(sam, "insert into attempts (id, user_id, scenario_id, option_index, call, is_first, content_version) values (gen_random_uuid(), $1, 's1', 0, 'best', true, 'v1')", [sam]);
+
+  // Nothing is deleted, and nobody is added, except through the functions.
+  await fails(as(teacher, 'delete from classes where id = $1', [going]), /permission denied/);
+  await fails(as(sam, 'delete from users where id = $1', [sam]), /permission denied/);
+  await fails(as(teacher, 'insert into class_members (class_id, user_id) values ($1, $2)', [kept, b.user_id]), /permission denied/);
+  await fails(as(a.user_id, "insert into memberships (user_id, org_id, role) values ($1, $2, 'student')", [b.user_id, a.org_id]), /permission denied/);
+
+  // Only the class's teacher or an admin of its school.
+  for (const who of [colleague, b.user_id, sam, null]) {
+    await fails(as(who, 'select remove_pupil($1, $2)', [kept, kim]), /forbidden/);
+    await fails(as(who, 'select delete_class($1)', [going]), /forbidden/);
+  }
+  await fails(as(teacher, 'select remove_pupil($1, $2)', [going, sam]), /not_in_class/);
+  await fails(as(teacher, 'select remove_pupil($1, $2)', [kept, teacher]), /not_in_class/);
+
+  await as(teacher, 'select delete_class($1)', [going]);
+  assert.deepEqual(await users(), ['Head', 'Head', 'Kim', 'Sam', 'Teach', 'Teach'], "the class's pupil has gone, and nobody else");
+  await fails(join('GONE22', 'Late'), /unknown_class_code/);
+  await as(teacher, 'select remove_pupil($1, $2)', [kept, sam]);
+  assert.equal((await db.query('select 1 from attempts')).rows.length, 0, "a removed pupil's answers go too");
+
+  // The teacher leaves: their class and its pupil stay, for the admin.
+  await as(teacher, 'select delete_me()');
+  const [cls] = await as(a.user_id, 'select teacher_id from classes where id = $1', [kept]);
+  assert.equal(cls.teacher_id, null);
+  assert.equal((await as(kim, 'select id from classes')).length, 1, 'the pupil is still in the class');
+  await as(a.user_id, 'select remove_pupil($1, $2)', [kept, kim]);
+  assert.deepEqual((await as(a.user_id, 'select action from audit_log order by id')).map((r) => r.action).slice(-3), ['class-deleted', 'pupil-removed', 'pupil-removed']);
+});
+
+test('deleting: a school always keeps an admin, and deleting it removes everyone in it and nobody else', async () => {
+  const { db, as, fails } = await database();
+  const a = await school(as, 'Hillside', 'head@hillside.example');
+  const b = await school(as, 'Riverside', 'head@riverside.example');
+  await fails(as(a.user_id, 'select delete_me()'), /last_admin/);
+  await fails(as(a.user_id, "update memberships set role = 'teacher' where user_id = $1", [a.user_id]), /last_admin/);
+  await fails(as(null, 'select delete_me()'), /forbidden/);
+  await fails(as(a.user_id, 'select needs_admin($1, $2)', [a.org_id, a.user_id]), /permission denied/);
+
+  await db.query("insert into invites (org_id, code_hash, role) values ($1, 'adm', 'admin'), ($1, 'tea', 'teacher')", [a.org_id]);
+  const [{ accept_invite: second }] = await as(null, 'select accept_invite($1, $2, $3, $4)', ['adm', 'Deputy', 'deputy@hillside.example', HASH]);
+  const [{ accept_invite: teacher }] = await as(null, 'select accept_invite($1, $2, $3, $4)', ['tea', 'Teach', 'teach@hillside.example', HASH]);
+  await fails(as(a.user_id, 'select remove_staff($1, $2)', [a.org_id, a.user_id]), /use_account_deletion/);
+  for (const who of [teacher, b.user_id]) await fails(as(who, 'select remove_staff($1, $2)', [a.org_id, second]), /forbidden/);
+  await fails(as(a.user_id, 'select remove_staff($1, $2)', [a.org_id, b.user_id]), /not_staff/);
+
+  // With two admins, one may leave; the one left may not.
+  await as(a.user_id, 'select delete_me()');
+  await fails(as(second, 'select delete_me()'), /last_admin/);
+  await as(second, "insert into classes (org_id, teacher_id, name, code) values ($1, $2, 'Year 9', 'ABC234')", [a.org_id, second]);
+  await as(null, "select join_class('ABC234', 'Sam', '13to15')");
+
+  for (const who of [teacher, b.user_id, null]) await fails(as(who, 'select delete_school($1)', [a.org_id]), /forbidden/);
+  await as(second, 'select delete_school($1)', [a.org_id]);
+  const left = async (table: string) => Number((await db.query<any>(`select count(*) as n from ${table}`)).rows[0].n);
+  assert.deepEqual([await left('organisations'), await left('users'), await left('classes'), await left('memberships'), await left('staff_credentials')], [1, 1, 0, 1, 1]);
+  assert.equal((await as(b.user_id, 'select name from organisations'))[0].name, 'Riverside');
+});
+
+test('tidying up: day-old trials go, and conversations go once their messages have', async () => {
+  const { db, as } = await database();
+  const a = await school(as, 'Hillside', 'head@hillside.example');
+  await db.query("insert into trial_sessions (created_at) values (now()), (now() - interval '25 hours')");
+  await db.query("insert into coach_sessions (token, user_id, style, created_at) values ('old', $1, 'calm', now() - interval '91 days'), ('busy', $1, 'calm', now() - interval '91 days'), ('new', $1, 'calm', now())", [a.user_id]);
+  await db.query("insert into coach_messages (session_token, redacted_text, reply, created_at) values ('old', 'x', 'y', now() - interval '91 days'), ('busy', 'x', 'y', now())");
+  await db.query('select purge_trial_sessions()');
+  await db.query('select purge_coach_messages()');
+  assert.equal((await db.query('select 1 from trial_sessions')).rows.length, 1);
+  assert.deepEqual((await db.query<any>('select token from coach_sessions order by token')).rows.map((r) => r.token), ['busy', 'new']);
 });
