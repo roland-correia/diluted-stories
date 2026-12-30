@@ -136,12 +136,6 @@ What the app does:
 - **Episodes:** the same scenarios and fixed answer order as the website. There's
   a 3-second pause to read every answer before the call can be made, then every
   answer's call and reason, the takeaway, and at the end the key words and lessons.
-- **Spaces:** the website's spaces, from the same files: courses, articles,
-  opportunities, the scam library and the community (not open yet, adults only).
-  Sections can be hidden under Aa. A pupil sees a space only if their school shows
-  them a course in it. The opportunities list is read from the website's
-  `data/opportunities.json` at most twice a day, so it stays current without an app
-  update; offline, the last copy stands.
 - **Answers:** saved on the device first and sent when there's a connection. A
   trial's answers are never sent.
 - **The coach** is switched off for now, and nothing in the app mentions it. With
@@ -171,6 +165,15 @@ For staff, under **Teachers and school staff**:
   flags from the coach.
 - **Settings:** change password, sign out, download my data, delete my account.
   The last admin can't leave a school without another.
+
+### Spaces in the app
+
+The app has the website's spaces, from the same files: courses, articles,
+opportunities, the scam library and the community (not open yet, adults only).
+Sections can be hidden under Aa. A pupil sees a space only if their school shows
+them a course in it. The opportunities list is read from the website's
+`data/opportunities.json` at most twice a day, so it stays current without an app
+update; offline, the last copy stands.
 
 Nothing in the app animates, so there is no motion to reduce. Colours follow the
 website's, in light and dark. The UI shows no numbering.
@@ -346,7 +349,6 @@ Each of these needs an account in your name, so none has been made:
   that figure is an assumption.
 - Decide whether a school keeps safeguarding flags after a pupil deletes their
   account. At the moment the flag stays but loses its link to the pupil.
-- The community stays off until everything under "Before opening it to anyone" is done.
 - Decide how a pupil gets back in after signing out or on a new phone. Pupils have
   no password, so today they join their class again as a new pupil.
 
