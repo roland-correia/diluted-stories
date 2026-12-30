@@ -1,231 +1,199 @@
-// A course's reader, as on the website (pages/practice/[set]/index.astro and
+// A module's reader, as on the website (pages/spaces/[space]/[group]/[module].astro and
 // scripts/deck.ts): short steps, one screen at a time.
 //
-// - Each module runs: intro, its lesson cards, key words, its questions, what you
-//   learned, then a wrap-up with a habit to plan. After the last module, a summary.
-// - One big button at the bottom says what happens next: "Let's go", "Next", "Try it",
-//   "Make the call", "Continue", "Next module", "My results". Back is beside it,
-//   Listen on the other side, and "Skip for now" under each question (three a visit).
+// - A module runs: its first screen, its lesson cards, its questions, then how it went,
+//   what to remember and a habit to plan. Only what is written for this person's age.
+// - One big button at the bottom says what happens next. Back is beside it, Listen on the
+//   other side, and "Skip for now" under each question (three a visit).
 // - Swipe left and right to move, or use the arrow keys on a keyboard.
-// - It opens where the learner left off: the next unanswered question, or the intro
-//   of the next module they haven't started.
-// - The bar at the top has a segment per module, filling as its questions are
-//   answered; the current module's is wider.
-// - A short break is offered between modules (or every 15 or 25 minutes, or never, as
-//   chosen in the reading settings), never in the middle of a question.
+// - It opens where the learner left off, at the first unanswered question.
+// - A short break is offered every 15 or 25 minutes, only if asked for under Aa, and
+//   never in the middle of a question.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Modal, PanResponder, Platform, Pressable, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
-import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
-import { useFacts } from '../components/books';
-import { Coin, Icon, Ring } from '../components/art';
-import { Question, type QuestionHandle, type QuestionStatus } from '../components/Question';
-import { Disclosure, Footer, HelpList, openLink, RoundButton, Sheet, Ticks, useOpenSettings, WEBSITE } from '../components/shell';
-import { CallMark, Pop, StepIntro, StepLearn, StepRecap, StepWords, StepWrap, planFor } from '../components/steps';
-import { catalogue } from '../content';
-import type { Call, CourseFile, ModuleFull, Scenario } from '../content-types';
-import { addToCalendar } from '../files';
+import { AccessibilityInfo, Animated, Easing, PanResponder, Platform, Pressable, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
+import { Question, type QuestionHandle } from '../components/Question';
+import { HelpList, PointsChip, RoundButton, Sheet, useOpenSettings } from '../components/shell';
+import { ease, planFor, StepFinish, StepIntro, StepLearn } from '../components/steps';
+import type { Call, GroupFile, LessonSection, ModuleFull, Scenario, Speech } from '../content-types';
 import { clearAnswers, getRecord, updateMe, useRecord } from '../learner';
-import { courseFile, useLibrary, type LibraryCourse } from '../library';
+import { groupFile, groupOf, useLibrary, type LibraryModule } from '../library';
 import { useNav } from '../nav';
+import { useFacts, useModuleStates } from '../progress';
 import { useSession } from '../session';
-import { calls, useTheme } from '../theme';
-import { Button, COLUMN, Notice, Screen, T, TextButton } from '../ui';
+import { useTheme } from '../theme';
+import { Button, COLUMN, Notice, Screen, T } from '../ui';
 import { speak, stopSpeaking, useVoiceStatus } from '../voice';
-import { DAILY_GOAL, dayKey, nextMoments, POINTS } from '../website';
+import { POINTS, spaceOf, suits } from '../website';
 
 type Step =
-  | { kind: 'intro'; key: string; module: ModuleFull; first: boolean }
-  | { kind: 'learn'; key: string; module: ModuleFull; index: number }
-  | { kind: 'words'; key: string; module: ModuleFull }
-  | { kind: 'question'; key: string; module: ModuleFull; scenario: Scenario }
-  | { kind: 'recap'; key: string; module: ModuleFull }
-  | { kind: 'wrap'; key: string; module: ModuleFull }
-  | { kind: 'done'; key: 'done'; module?: undefined };
+  | { kind: 'intro'; key: string }
+  | { kind: 'learn'; key: string; section: LessonSection; say?: Speech }
+  | { kind: 'question'; key: string; scenario: Scenario }
+  | { kind: 'finish'; key: string };
 
 /** "Skip for now": at most three skips a visit, so questions are answered rather than passed over. */
 const MAX_SKIPS = 3;
 let skipsUsed = 0;
 
-const tips = ['Stand up and stretch for a minute.', 'Look at something far away for 20 seconds.', 'Have a drink of water.', 'Step outside, or open a window, for a minute.'];
+const TIPS = ['Stand up and stretch for a minute.', 'Look at something far away for 20 seconds.', 'Have a drink of water.', 'Step outside, or open a window, for a minute.'];
 
-function stepsOf(entry: LibraryCourse, file: CourseFile): Step[] {
-  const open = entry.modules.filter((m) => m.open);
+function stepsOf(module: LibraryModule, full: ModuleFull, file: GroupFile, age: number): Step[] {
   return [
-    ...open.flatMap((m, i): Step[] => {
-      const module = file.modules.find((x) => x.id === m.id);
-      if (!module) return [];
-      return [
-        { kind: 'intro', key: `intro-${m.id}`, module, first: i === 0 },
-        ...module.sections.map((_, index): Step => ({ kind: 'learn', key: `learn-${m.id}-${index + 1}`, module, index })),
-        ...(module.words.length ? [{ kind: 'words', key: `words-${m.id}`, module } as Step] : []),
-        ...module.ids.filter((id) => file.scenarios[id]).map((id): Step => ({ kind: 'question', key: file.scenarios[id].slug, module, scenario: file.scenarios[id] })),
-        ...(module.learned.length || module.fact ? [{ kind: 'recap', key: `recap-${m.id}`, module } as Step] : []),
-        ...(module.habit ? [{ kind: 'wrap', key: `wrap-${m.id}`, module } as Step] : []),
-      ];
-    }),
-    { kind: 'done', key: 'done' },
+    { kind: 'intro', key: 'intro' },
+    ...full.sections.flatMap((section, i): Step[] => (suits({ minAge: section.minAge ?? 0, maxAge: section.maxAge }, age) ? [{ kind: 'learn', key: `learn-${i}`, section, say: full.say.learn[i] }] : [])),
+    ...module.ids.map((id): Step => ({ kind: 'question', key: id, scenario: file.scenarios[id] })),
+    { kind: 'finish', key: 'finish' },
   ];
 }
 
-export function Reader({ id, step: named }: { id: string; step?: string }) {
+export function Reader({ id }: { id: string }) {
   const library = useLibrary();
-  const entry = library.byId(id);
-  const file = useMemo(() => courseFile(id), [id]);
   const nav = useNav();
-  if (!entry || !file) {
+  const module = library.byKey(id);
+  const file = useMemo(() => groupFile(id.split('/')[0]), [id]);
+  const full = module && file?.modules[module.id];
+  if (!module?.open || !file || !full) {
     return (
       <Screen>
         <View style={{ flexDirection: 'row' }}>
-          <RoundButton label="Close" icon="close" onPress={nav.back} />
+          <RoundButton label="Close" icon="close" onPress={() => (nav.canGoBack ? nav.back() : nav.reset({ name: 'tabs', tab: 'home' }))} />
         </View>
-        {library.status === 'loading' ? <Notice>Loading the course…</Notice> : <Notice role="alert">This course isn't available to you.</Notice>}
+        {library.status === 'loading' ? <Notice>Loading…</Notice> : <Notice role="alert">This module isn't open to you yet.</Notice>}
       </Screen>
     );
   }
-  return <Deck entry={entry} file={file} named={named} />;
+  return <Deck key={id} module={module} file={file} full={full} />;
 }
 
-function Deck({ entry, file, named }: { entry: LibraryCourse; file: CourseFile; named?: string }) {
+function Deck({ module, file, full }: { module: LibraryModule; file: GroupFile; full: ModuleFull }) {
   const t = useTheme();
   const nav = useNav();
   const { profile } = useSession();
-  const library = useLibrary();
+  const { age, byKey, groupsIn } = useLibrary();
   const record = useRecord();
   const facts = useFacts();
+  const states = useModuleStates();
   const openSettings = useOpenSettings();
   const voice = useVoiceStatus();
   const { width } = useWindowDimensions();
-  const course = entry.course;
-  const steps = useMemo(() => stepsOf(entry, file), [entry, file]);
-  const questions = steps.filter((s): s is Extract<Step, { kind: 'question' }> => s.kind === 'question');
-  const ids = questions.map((q) => q.scenario.id);
-  const modules = steps.filter((s) => s.kind === 'intro').map((s) => s.module!);
+  const group = groupOf(module.group);
+  const space = spaceOf(module.space);
+  const steps = useMemo(() => stepsOf(module, full, file, age), [module, full, file, age]);
+  const questions = useMemo(() => module.ids.map((id) => file.scenarios[id]), [module, file]);
+  const learned = useMemo(() => full.learned.filter((lesson) => lesson.ages.includes(age)), [full, age]);
+  const last = steps.length - 1;
+  const isAnswered = (id: string) => Boolean(record.progress[id]);
+  const complete = module.ids.every(isAnswered);
 
   // ---------------------------------------------------------------- where to open
+  // The first unanswered question; the first screen if nothing here has been answered; else the last screen.
   const [index, setIndex] = useState(() => {
-    if (named) {
-      const i = steps.findIndex((s) => s.key === named);
-      if (i > -1) return i;
-    }
-    const progress = getRecord().progress;
-    const first = questions.find((q) => !progress[q.scenario.id]);
-    if (!first) return steps.length - 1;
-    const started = questions.some((q) => q.module.id === first.module.id && progress[q.scenario.id]);
-    if (!started) {
-      const intro = steps.findIndex((s) => s.kind === 'intro' && s.module.id === first.module.id);
-      if (intro > -1) return intro;
-    }
-    return steps.indexOf(first);
+    const { progress } = getRecord();
+    if (!module.ids.some((id) => progress[id])) return 0;
+    const first = module.ids.find((id) => !progress[id]);
+    return first ? steps.findIndex((s) => s.key === first) : last;
   });
-  const current = steps[index];
-  const onDone = current.kind === 'done';
+  const current = steps[Math.min(index, last)];
 
-  // This is now the course to continue from on Home.
+  // This is now the module to carry on with, on Home.
   useEffect(() => {
-    updateMe((me) => (me.lastCourse === course.id ? me : { ...me, lastCourse: course.id }));
-  }, [course.id]);
+    updateMe((me) => (me.lastModule === module.key ? me : { ...me, lastModule: module.key }));
+  }, [module.key]);
 
   // ---------------------------------------------------------------- moving
   const scroll = useRef<ScrollViewInstance>(null);
   const enter = useRef(new Animated.Value(1)).current;
   const drag = useRef(new Animated.Value(0)).current;
-  const direction = useRef<-1 | 0 | 1>(0);
-  const segPop = useRef(new Animated.Value(0)).current;
-  const [status, setStatus] = useState<QuestionStatus>({ thinking: false, nudged: false });
-  const [allOpen, setAllOpen] = useState<Set<string>>(new Set());
+  const direction = useRef<-1 | 1>(1);
+  const [thinking, setThinking] = useState(false);
+  const [allOpen, setAllOpen] = useState<string[]>([]);
   const question = useRef<QuestionHandle>(null);
   const indexRef = useRef(index);
   indexRef.current = index;
 
   const show = useCallback(
-    (target: number, dir: -1 | 0 | 1) => {
+    (target: number, dir: -1 | 1) => {
       const next = Math.max(0, Math.min(steps.length - 1, target));
       if (next === indexRef.current) return;
       stopSpeaking();
-      const from = steps[indexRef.current];
       direction.current = dir;
-      setStatus({ thinking: false, nudged: false });
+      setThinking(false);
       setIndex(next);
       scroll.current?.scrollTo({ y: 0, animated: false });
-      if (!t.reduced && dir !== 0) {
+      if (!t.reduced) {
         enter.setValue(0);
-        Animated.timing(enter, { toValue: 1, duration: 320, easing: Easing.bezier(0.22, 1, 0.36, 1), useNativeDriver: true }).start();
-        if (steps[next].module?.id !== from.module?.id) {
-          segPop.setValue(0);
-          Animated.timing(segPop, { toValue: 1, duration: 600, easing: Easing.out(Easing.quad), useNativeDriver: true }).start();
-        }
+        Animated.timing(enter, { toValue: 1, duration: 280, easing: ease, useNativeDriver: true }).start();
       }
     },
-    [steps, t.reduced, enter, segPop],
+    [steps, t.reduced, enter],
   );
   const goNext = useCallback(() => show(indexRef.current + 1, 1), [show]);
   const goPrev = useCallback(() => show(indexRef.current - 1, -1), [show]);
+  const goTo = (id: string) => show(steps.findIndex((s) => s.key === id), -1);
 
-  // Screen readers hear where they are on each new step.
+  // Screen readers hear which step they are on.
   useEffect(() => {
+    const heading = current.kind === 'learn' ? current.section.heading : current.kind === 'question' ? current.scenario.title : module.name;
     AccessibilityInfo.isScreenReaderEnabled()
-      .then((on) => on && AccessibilityInfo.announceForAccessibility(onDone ? course.name : `${current.module?.name}. ${whereLabel()}`))
+      .then((on) => on && AccessibilityInfo.announceForAccessibility(heading))
       .catch(() => undefined);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index]);
 
   // ---------------------------------------------------------------- breaks
-  const sitting = useRef({ calls: 0, breaks: 0, lastBreak: Date.now() });
+  const breaks = useRef({ taken: 0, last: Date.now() });
   const [breakOpen, setBreakOpen] = useState(false);
-  function breakDue(): boolean {
-    const setting = t.settings.breaks;
-    if (setting === 'off' || sitting.current.calls === 0) return false;
-    if (setting === 'module') {
-      const following = steps[index + 1];
-      return current.kind === 'wrap' && Boolean(following) && following.kind === 'intro';
-    }
-    const minutes = Number(setting);
-    const answered = current.kind !== 'question' || Boolean(record.progress[current.scenario.id]);
-    return answered && Date.now() - sitting.current.lastBreak >= minutes * 60_000;
+  function takeBreak(): boolean {
+    const minutes = Number(t.settings.breaks);
+    if (!minutes || Date.now() - breaks.current.last < minutes * 60_000) return false;
+    breaks.current = { taken: breaks.current.taken + 1, last: Date.now() };
+    setBreakOpen(true);
+    return true;
   }
 
   // ---------------------------------------------------------------- a call
   const [fly, setFly] = useState<{ n: number; key: number } | null>(null);
   const flyV = useRef(new Animated.Value(0)).current;
-  const bump = useRef(new Animated.Value(0)).current;
   const onCall = useCallback(
     (call: Call) => {
       stopSpeaking();
-      sitting.current.calls += 1;
       if (t.reduced) return;
       setFly({ n: POINTS[call], key: Date.now() });
       flyV.setValue(0);
-      Animated.timing(flyV, { toValue: 1, duration: 1100, easing: Easing.bezier(0.22, 1, 0.36, 1), useNativeDriver: true }).start(() => setFly(null));
-      bump.setValue(0);
-      Animated.sequence([Animated.delay(350), Animated.timing(bump, { toValue: 1, duration: 450, easing: Easing.out(Easing.quad), useNativeDriver: true })]).start();
+      Animated.timing(flyV, { toValue: 1, duration: 1100, easing: ease, useNativeDriver: true }).start(() => setFly(null));
     },
-    [t.reduced, flyV, bump],
+    [t.reduced, flyV],
   );
 
   // ---------------------------------------------------------------- the big button
-  const answered = current.kind === 'question' && Boolean(record.progress[current.scenario.id]);
-  const following = steps[index + 1];
+  const answered = current.kind === 'question' && isAnswered(current.scenario.id);
+  const waiting = current.kind === 'question' && !answered && thinking;
+
+  const backToSpace = () => nav.open({ name: 'space', id: space.id, group: groupsIn(space.id).length > 1 ? group.id : undefined });
+  const close = () => (nav.canGoBack ? nav.back() : backToSpace());
+
+  /** What comes after the last screen: what is left here, the space's next unfinished module, or the way back. */
+  const following = useMemo(() => {
+    const siblings = [...states.values()].filter((s) => s.space === module.space && byKey(s.key)?.open);
+    const here = siblings.findIndex((s) => s.key === module.key);
+    const next = [...siblings.slice(here + 1), ...siblings.slice(0, here)].find((s) => !s.complete);
+    return next && byKey(next.key);
+  }, [states, byKey, module]);
+
   let label: string;
   if (current.kind === 'intro') label = "Let's go";
-  else if (current.kind === 'learn' || current.kind === 'words') label = following?.kind === 'question' ? 'Try it' : 'Next';
-  else if (current.kind === 'recap') label = 'Next';
-  else if (current.kind === 'question') label = answered ? 'Continue' : status.thinking ? 'Take a moment' : status.nudged ? 'Sure? Tap again' : 'Make the call';
-  else label = following?.kind === 'done' ? 'My results' : 'Next module';
-  const calling = current.kind === 'question' && !answered;
+  else if (current.kind === 'learn') label = steps[index + 1].kind === 'question' ? 'Try it' : 'Next';
+  else if (current.kind === 'question') label = answered ? 'Continue' : waiting ? 'Take a moment' : 'Make the call';
+  else label = !complete ? 'Answer the rest' : following ? `Next: ${following.name}` : `Back to ${space.name}`;
 
   const pressNext = () => {
-    if (calling) {
-      question.current?.submit();
-      return;
-    }
-    if (breakDue()) {
-      sitting.current.breaks += 1;
-      sitting.current.lastBreak = Date.now();
-      setBreakOpen(true);
-      return;
-    }
-    goNext();
+    if (current.kind === 'question' && !answered) question.current?.submit();
+    else if (current.kind === 'finish') {
+      if (!complete) goTo(module.ids.find((id) => !isAnswered(id))!);
+      else if (following) nav.replace({ name: 'reader', id: following.key });
+      else backToSpace();
+    } else if (!takeBreak()) goNext();
   };
 
   // Arrow keys on a keyboard (the web).
@@ -248,144 +216,67 @@ function Deck({ entry, file, named }: { entry: LibraryCourse; file: CourseFile; 
       PanResponder.create({
         onMoveShouldSetPanResponderCapture: (_e, g) => Math.abs(g.dx) > 12 && Math.abs(g.dx) > Math.abs(g.dy) * 1.2,
         onPanResponderMove: (_e, g) => {
-          const atEnd = (g.dx < 0 && indexRef.current === steps.length - 1) || (g.dx > 0 && indexRef.current === 0);
+          const atEnd = (g.dx < 0 && indexRef.current === last) || (g.dx > 0 && indexRef.current === 0);
           drag.setValue(atEnd ? g.dx * 0.25 : g.dx);
         },
         onPanResponderRelease: (_e, g) => {
-          const settle = () => Animated.timing(drag, { toValue: 0, duration: 260, easing: Easing.bezier(0.22, 1, 0.36, 1), useNativeDriver: true }).start();
-          if (g.dx <= -70 && indexRef.current < steps.length - 1) {
+          if (g.dx <= -70 && indexRef.current < last) {
             drag.setValue(0);
             goNext();
           } else if (g.dx >= 70 && indexRef.current > 0) {
             drag.setValue(0);
             goPrev();
           } else if (t.reduced) drag.setValue(0);
-          else settle();
+          else Animated.timing(drag, { toValue: 0, duration: 260, easing: ease, useNativeDriver: true }).start();
         },
         onPanResponderTerminate: () => drag.setValue(0),
       }),
-    [steps.length, drag, goNext, goPrev, t.reduced],
+    [last, drag, goNext, goPrev, t.reduced],
   );
 
   // ---------------------------------------------------------------- listen
-  function scripts() {
-    if (current.kind === 'done') return [complete ? file.done.complete : file.done.progress];
-    const m = current.module.say;
-    if (current.kind === 'intro') return [m.intro];
-    if (current.kind === 'learn') return [m.learn[current.index]];
-    if (current.kind === 'words') return [m.words];
-    if (current.kind === 'recap') return [m.recap];
-    if (current.kind === 'wrap') {
-      const done = current.module.ids.every((q) => record.progress[q]);
-      const planned = Boolean(planFor(`${course.id}/${current.module.id}`, record.me.plans));
-      return [done ? m.wrap?.complete : m.wrap?.partial, planned ? m.wrap?.planned : m.wrap?.plan];
+  function scripts(): (Speech | undefined)[] {
+    if (current.kind === 'intro') return [full.say.intro];
+    if (current.kind === 'learn') return [current.say];
+    if (current.kind === 'finish') {
+      const { finish } = full.say;
+      return [complete ? finish.complete : finish.partial, ...learned.map((lesson) => lesson.say), finish.habit, planFor(module.key, record.me.plans) ? finish.planned : finish.plan];
     }
     const s = current.scenario;
     const saved = record.progress[s.id];
     if (!saved) return [s.say.base, s.say.options];
     const best = s.options.findIndex((o) => o.call === 'best');
-    const out = [s.say.base, s.say.chosen[saved.choice]];
-    if (best !== saved.choice) out.push(s.say.good);
-    if (allOpen.has(s.id)) s.order.forEach((i) => i !== saved.choice && i !== best && out.push(s.say.other[i]));
-    out.push(s.say.takeaway);
-    return out;
+    const others = allOpen.includes(s.id) ? s.order.filter((i) => i !== saved.choice && i !== best).map((i) => s.say.other[i]) : [];
+    return [s.say.base, s.say.chosen[saved.choice], ...(best === saved.choice ? [] : [s.say.good]), ...others, s.say.takeaway];
   }
   const listen = () => (voice === 'idle' ? speak(scripts(), t.settings.voice) : stopSpeaking());
   useEffect(() => stopSpeaking, []);
 
-  // ---------------------------------------------------------------- the summary
-  const answers = ids.map((q) => record.progress[q]);
-  const answeredCount = answers.filter(Boolean).length;
-  const good = answers.filter((a) => a?.call === 'best').length;
-  const complete = ids.length > 0 && answeredCount === ids.length;
-
-  function whereLabel() {
-    if (onDone) return '';
-    const inModule = questions.filter((q) => q.module.id === current.module!.id);
-    return current.kind === 'intro'
-      ? 'Intro'
-      : current.kind === 'learn'
-        ? 'Learn'
-        : current.kind === 'words'
-          ? 'Key words'
-          : current.kind === 'recap'
-            ? 'Recap'
-            : current.kind === 'wrap'
-              ? 'Wrap-up'
-              : `${inModule.findIndex((q) => q.key === current.key) + 1} of ${inModule.length}`;
-  }
-
-  const [helpOpen, setHelpOpen] = useState(false);
-  const close = () => (nav.canGoBack ? nav.back() : nav.replace({ name: 'course', id: course.id }));
-  const gotoQuestion = (scenarioId: string) => {
-    const i = steps.findIndex((s) => s.kind === 'question' && s.scenario.id === scenarioId);
-    if (i > -1) show(i, -1);
-  };
-  const preview = profile?.mode === 'staff';
+  // ---------------------------------------------------------------- drawing
   const narrow = width < 360;
-  const round = narrow ? 48 : Math.max(52, t.rem * 3.4);
+  const round = narrow ? 48 : Math.max(52, t.rem * 3.2);
+  const cast = record.me.character.cast;
+  const reached = Math.round(((index + 1) / steps.length) * 100);
 
   const header = (
-    <View style={{ width: '100%', maxWidth: COLUMN + t.rem * 2.3, alignSelf: 'center', paddingHorizontal: t.rem * 1.15, paddingTop: 10, paddingBottom: 9, gap: 6, backgroundColor: t.ground, borderBottomWidth: 1, borderBottomColor: t.line }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: narrow ? 6 : 9 }}>
-        <RoundButton label={`Close, and go back to ${course.name}`} icon="close" onPress={close} />
-        <View style={{ flex: 1, flexDirection: 'row', gap: 4, minWidth: 0 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          {modules.map((m) => {
-            const done = m.ids.filter((q) => record.progress[q]).length;
-            const isCurrent = !onDone && current.module?.id === m.id;
-            const full = done === m.ids.length;
-            return (
-              <Animated.View
-                key={m.id}
-                style={{
-                  flexGrow: isCurrent ? 3 : 1,
-                  flexBasis: 0,
-                  height: 10,
-                  borderRadius: 999,
-                  backgroundColor: t.line,
-                  overflow: 'hidden',
-                  transform: isCurrent ? [{ scaleY: segPop.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 2.2, 1] }) }] : [],
-                }}
-              >
-                <View style={{ width: `${(done / Math.max(1, m.ids.length)) * 100}%`, height: '100%', borderRadius: 999, backgroundColor: full ? t.gold : isCurrent ? t.accent : t.accent }} />
-              </Animated.View>
-            );
-          })}
+    <View style={{ width: '100%', maxWidth: COLUMN + t.rem * 2.3, alignSelf: 'center', paddingHorizontal: t.rem * 1.15 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: narrow ? 7 : 11, minHeight: t.rem * 4 }}>
+        <RoundButton label={`Close, and go back to ${space.name}`} icon="close" onPress={close} />
+        <View accessible accessibilityRole="progressbar" accessibilityLabel="Progress" accessibilityValue={{ min: 0, max: 100, now: reached }} style={{ flex: 1, height: t.rem * 0.5, borderRadius: 99, backgroundColor: t.surface2, overflow: 'hidden' }}>
+          <View style={{ width: `${reached}%`, height: '100%', borderRadius: 99, backgroundColor: t.accent }} />
         </View>
-        {t.settings.rewards === 'show' ? (
-        <Animated.View
-          accessible
-          accessibilityLabel={`${facts.points} points`}
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            gap: 5,
-            minHeight: 40,
-            paddingHorizontal: narrow ? 8 : 11,
-            borderRadius: 999,
-            backgroundColor: t.surface,
-            borderWidth: 1,
-            borderColor: t.line,
-            transform: [{ scale: bump.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 1.18, 1] }) }],
-          }}
-        >
-          <Coin size={18} />
-          <T size="sm" w={700} max={1.4} color={t.gold} style={{ fontVariant: ['tabular-nums'] }}>
-            {facts.points}
-          </T>
-          {fly ? (
+        <View>
+          <PointsChip points={facts.points} onPress={() => nav.reset({ name: 'tabs', tab: 'profile', focus: 'stats' })} />
+          {fly && t.settings.rewards === 'show' ? (
             <Animated.View
               key={fly.key}
               pointerEvents="none"
               style={{
                 position: 'absolute',
-                right: 7,
+                right: 9,
                 top: 0,
                 opacity: flyV.interpolate({ inputRange: [0, 0.25, 1], outputRange: [0, 1, 0] }),
-                transform: [
-                  { translateY: flyV.interpolate({ inputRange: [0, 0.25, 1], outputRange: [t.rem * 2.2, t.rem * 1.4, -t.rem * 0.6] }) },
-                  { scale: flyV.interpolate({ inputRange: [0, 0.25, 1], outputRange: [0.6, 1.15, 1] }) },
-                ],
+                transform: [{ translateY: flyV.interpolate({ inputRange: [0, 0.25, 1], outputRange: [t.rem * 2.2, t.rem * 1.4, -t.rem * 0.4] }) }],
               }}
             >
               <T size="sm" w={800} color={t.gold}>
@@ -393,117 +284,53 @@ function Deck({ entry, file, named }: { entry: LibraryCourse; file: CourseFile; 
               </T>
             </Animated.View>
           ) : null}
-        </Animated.View>
-        ) : null}
+        </View>
         <RoundButton label="Settings" text="Aa" onPress={openSettings} />
       </View>
-      <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, minHeight: t.size('sm') * 1.4 }}>
-        <T size="sm" w={700} color={t.accent} lines={1} style={{ flexShrink: 1 }}>
-          {onDone ? (complete ? 'Course complete' : 'Your progress') : current.module?.name}
-        </T>
-        <T size="sm" w={600} color={t.muted} style={{ fontVariant: ['tabular-nums'] }}>
-          {whereLabel()}
-        </T>
-      </View>
     </View>
   );
 
-  const bottom = onDone ? null : (
-    <View style={{ paddingHorizontal: t.rem * 1.15, paddingTop: 10, paddingBottom: 10, backgroundColor: t.ground }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: narrow ? 7 : 10, width: '100%', maxWidth: COLUMN, alignSelf: 'center' }}>
+  const bottom = (
+    <View style={{ paddingHorizontal: t.rem * 1.15, paddingVertical: 10, backgroundColor: t.ground, borderTopWidth: 1, borderTopColor: t.line }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: narrow ? 7 : 11, width: '100%', maxWidth: COLUMN, alignSelf: 'center' }}>
         <RoundButton label="Back" icon="back" onPress={goPrev} disabled={index === 0} size={round} />
-        <GoButton label={label} onPress={pressNext} calling={calling} waiting={calling && status.thinking} nudge={answered} height={round} />
-        <RoundButton
-          label={voice === 'preparing' ? 'Getting ready to read. Tap to stop.' : voice === 'speaking' ? 'Stop listening' : 'Listen to this step'}
-          icon={voice === 'idle' ? 'play' : 'stop'}
-          pressed={voice !== 'idle'}
-          onPress={listen}
-          size={round}
-          tone="blue"
-          pulse={voice === 'preparing'}
-        />
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={label}
+          accessibilityState={{ disabled: waiting }}
+          aria-disabled={waiting}
+          onPress={pressNext}
+          style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: round, borderRadius: 18, backgroundColor: t.accent, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12, paddingVertical: 5, opacity: waiting ? 0.6 : 1, transform: [{ scale: pressed && !waiting && !t.reduced ? 0.98 : 1 }] })}
+        >
+          <T w={700} lh={1.2} color={t.accentInk} align="center">
+            {label}
+          </T>
+        </Pressable>
+        <RoundButton label={voice === 'idle' ? 'Listen' : 'Stop listening'} icon={voice === 'idle' ? 'play' : 'stop'} pressed={voice !== 'idle'} onPress={listen} size={round} pulse={voice === 'preparing'} />
       </View>
     </View>
   );
-
-  const tint = (
-    <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 420 }}>
-    <Svg width="100%" height={420}>
-      <Defs>
-        {/* Fades to nothing at the sides and the bottom of its own box, so no edge shows. */}
-        <RadialGradient id="tint" cx="50%" cy="0%" rx="50%" ry="100%">
-          <Stop offset="0" stopColor={course.cover.from} stopOpacity={0.16} />
-          <Stop offset="1" stopColor={course.cover.from} stopOpacity={0} />
-        </RadialGradient>
-      </Defs>
-      <Rect width="100%" height="100%" fill="url(#tint)" />
-    </Svg>
-    </View>
-  );
-
-  const cardStyle = {
-    gap: t.rem * 1.1,
-    backgroundColor: t.surface,
-    borderWidth: 1,
-    borderColor: t.line,
-    borderRadius: 26,
-    paddingTop: t.rem * 1.1,
-    paddingHorizontal: t.rem * 0.95,
-    paddingBottom: t.rem * 1.4,
-    shadowColor: '#000',
-    shadowOpacity: 0.12,
-    shadowRadius: 20,
-    shadowOffset: { width: 0, height: 18 },
-    elevation: 2,
-  } as const;
 
   return (
     <>
-      <Screen header={header} bottom={bottom} scrollRef={scroll} edges={['top', 'left', 'right', 'bottom']}>
-        {tint}
-        {preview ? <Notice>You're previewing this course. Your answers here aren't saved.</Notice> : null}
+      <Screen header={header} bottom={bottom} scrollRef={scroll}>
+        {profile?.mode === 'staff' ? <Notice>Preview. Your answers here aren't saved.</Notice> : null}
         <View {...pan.panHandlers}>
-          <Animated.View
-            style={[
-              cardStyle,
-              {
-                opacity: enter,
-                transform: [
-                  { translateX: Animated.add(drag, enter.interpolate({ inputRange: [0, 1], outputRange: [direction.current * 36, 0] })) },
-                  { rotate: drag.interpolate({ inputRange: [-300, 300], outputRange: ['-3.6deg', '3.6deg'] }) },
-                ],
-              },
-            ]}
-          >
+          <Animated.View style={{ opacity: enter, transform: [{ translateX: Animated.add(drag, enter.interpolate({ inputRange: [0, 1], outputRange: [direction.current * 28, 0] })) }] }}>
             {current.kind === 'intro' ? (
-              <StepIntro
-                key={current.key}
-                module={current.module}
-                scene={file.scenes[current.module.scene]}
-                cast={record.me.character.cast}
-                first={current.first}
-                help={Boolean(course.help) && course.group !== 'work'}
-                onHelp={() => setHelpOpen(true)}
-              />
+              <StepIntro module={module} full={full} scene={file.scenes[full.scene]} cast={cast} first={Object.keys(record.progress).length === 0} />
             ) : current.kind === 'learn' ? (
-              <StepLearn key={current.key} section={current.module.sections[current.index]} />
-            ) : current.kind === 'words' ? (
-              <StepWords key={current.key} module={current.module} />
-            ) : current.kind === 'recap' ? (
-              <StepRecap key={current.key} module={current.module} onGoto={gotoQuestion} />
-            ) : current.kind === 'wrap' ? (
-              <StepWrap key={current.key} courseId={course.id} module={current.module} cues={file.cues} />
+              <StepLearn key={current.key} section={current.section} />
             ) : current.kind === 'question' ? (
               <Question
                 key={current.key}
                 ref={question}
                 scenario={current.scenario}
-                label={current.scenario.topic}
                 scene={current.scenario.scene ? file.scenes[current.scenario.scene] : undefined}
-                cast={record.me.character.cast}
-                allOpen={allOpen.has(current.scenario.id)}
-                onOpenAll={() => setAllOpen(new Set(allOpen).add(current.scenario.id))}
-                onStatus={setStatus}
+                cast={cast}
+                allOpen={allOpen.includes(current.scenario.id)}
+                onOpenAll={() => setAllOpen([...allOpen, current.scenario.id])}
+                onThinking={setThinking}
                 onCall={onCall}
                 canSkip={skipsUsed < MAX_SKIPS}
                 onSkip={() => {
@@ -512,338 +339,53 @@ function Deck({ entry, file, named }: { entry: LibraryCourse; file: CourseFile; 
                 }}
               />
             ) : (
-              <Done
-                entry={entry}
-                steps={steps}
-                ids={ids}
-                answered={answeredCount}
-                good={good}
-                complete={complete}
-                onGoto={gotoQuestion}
-                onResume={() => {
-                  const first = questions.find((q) => !record.progress[q.scenario.id]);
-                  if (first) show(steps.indexOf(first), -1);
-                }}
-                onReset={() => {
-                  clearAnswers(entry.ids);
-                  setAllOpen(new Set());
-                  show(0, -1);
-                }}
-                onNext={(next) => nav.replace({ name: 'course', id: next })}
-                onBack={close}
-                canReset={profile?.mode !== 'pupil'}
-                nextCourse={nextOnShelf(library.courses, course.id)}
+              <StepFinish
+                module={module}
+                full={full}
+                questions={questions}
+                learned={learned.map((lesson) => lesson.text)}
+                onGoto={goTo}
+                onSpace={complete && !following ? undefined : backToSpace}
+                // A class keeps the first answers, so only someone learning on their own can clear them.
+                onRestart={
+                  profile?.mode === 'pupil'
+                    ? undefined
+                    : () => {
+                        clearAnswers(module.ids);
+                        setAllOpen([]);
+                        show(0, -1);
+                      }
+                }
               />
             )}
           </Animated.View>
         </View>
-        {course.help ? <HelpList help={course.help} /> : null}
-        <Footer />
+        {group.help ? (
+          <View style={{ marginTop: t.rem }}>
+            <HelpList help={group.help} />
+          </View>
+        ) : null}
       </Screen>
-
-      <BreakDialog
-        open={breakOpen}
-        breaks={sitting.current.breaks}
-        setting={t.settings.breaks}
-        courseId={course.id}
-        onGo={() => {
-          setBreakOpen(false);
-          goNext();
-        }}
-        onClose={() => setBreakOpen(false)}
-        onStop={() => {
-          setBreakOpen(false);
-          close();
-        }}
-      />
-      {course.help ? (
-        <Sheet open={helpOpen} onClose={() => setHelpOpen(false)} title={course.help.summary}>
-          <T reading>{course.help.lead}</T>
-          {course.help.services.map((s) => (
-            <View key={s.name} style={{ gap: 2 }}>
-              <T w={600} color={t.accent} link onPress={() => openLink(s.url)} style={{ textDecorationLine: 'underline' }}>
-                {s.name}
-              </T>
-              <T size="sm" color={t.muted}>
-                {s.detail}
-              </T>
-            </View>
-          ))}
-          <Button kind="secondary" label="Close" onPress={() => setHelpOpen(false)} />
-        </Sheet>
-      ) : null}
+      <Sheet open={breakOpen} onClose={() => setBreakOpen(false)} title="Time for a break">
+        <T reading>{TIPS[(breaks.current.taken + TIPS.length - 1) % TIPS.length]}</T>
+        <View style={{ gap: 10 }}>
+          <Button
+            label="Keep going"
+            onPress={() => {
+              setBreakOpen(false);
+              goNext();
+            }}
+          />
+          <Button
+            kind="secondary"
+            label="Stop here"
+            onPress={() => {
+              setBreakOpen(false);
+              close();
+            }}
+          />
+        </View>
+      </Sheet>
     </>
-  );
-}
-
-/** The next course on the same shelf, if there is one. */
-function nextOnShelf(courses: LibraryCourse[], id: string) {
-  const here = courses.find((c) => c.course.id === id);
-  if (!here) return undefined;
-  const shelf = courses.filter((c) => c.course.group === here.course.group);
-  return shelf[shelf.indexOf(here) + 1]?.course;
-}
-
-/** The reader's big button: green to move on, gold when it makes the call. */
-function GoButton({ label, onPress, calling, waiting, nudge, height }: { label: string; onPress: () => void; calling: boolean; waiting: boolean; nudge: boolean; height: number }) {
-  const t = useTheme();
-  const { width } = useWindowDimensions();
-  const bg = calling ? '#e2c068' : t.accent;
-  const ink = calling ? '#1c1503' : t.accentInk;
-  const shadow = calling ? '#a8862f' : t.scheme === 'dark' ? '#2d7a64' : '#003a30';
-  const showArrow = !calling && width >= 375 && t.settings.size !== 'lg';
-  const arrow = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    if (!nudge || t.reduced) return;
-    const loop = Animated.loop(
-      Animated.sequence([
-        Animated.delay(1540),
-        Animated.timing(arrow, { toValue: 1, duration: 220, useNativeDriver: true }),
-        Animated.timing(arrow, { toValue: -0.25, duration: 220, useNativeDriver: true }),
-        Animated.timing(arrow, { toValue: 0, duration: 220, useNativeDriver: true }),
-      ]),
-      { iterations: 2 },
-    );
-    loop.start();
-    return () => loop.stop();
-  }, [nudge, t.reduced, arrow]);
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ disabled: waiting }}
-      aria-disabled={waiting}
-      onPress={onPress}
-      style={({ pressed }) => ({
-        flex: 1,
-        minWidth: 0,
-        minHeight: height,
-        borderRadius: 999,
-        backgroundColor: bg,
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 7,
-        paddingHorizontal: 16,
-        opacity: waiting ? 0.65 : 1,
-        borderBottomWidth: pressed && !waiting ? 1 : 4,
-        borderBottomColor: shadow,
-        transform: [{ translateY: pressed && !waiting ? 3 : 0 }],
-      })}
-    >
-      <T w={800} lh={1.15} color={ink} align="center" style={{ flexShrink: 1 }}>
-        {label}
-      </T>
-      {showArrow ? (
-        <Animated.View style={{ transform: [{ translateX: arrow.interpolate({ inputRange: [-1, 1], outputRange: [-4, 4] }) }] }}>
-          <Icon name="next" size={20} color={ink} width={2.6} />
-        </Animated.View>
-      ) : null}
-    </Pressable>
-  );
-}
-
-// ---------------------------------------------------------------- the summary
-
-function Done({
-  entry,
-  ids,
-  answered,
-  good,
-  complete,
-  onGoto,
-  onResume,
-  onReset,
-  onNext,
-  onBack,
-  canReset,
-  nextCourse,
-}: {
-  entry: LibraryCourse;
-  steps: Step[];
-  ids: string[];
-  answered: number;
-  good: number;
-  complete: boolean;
-  onGoto: (id: string) => void;
-  onResume: () => void;
-  onReset: () => void;
-  onNext: (id: string) => void;
-  onBack: () => void;
-  canReset: boolean;
-  nextCourse?: { id: string; name: string };
-}) {
-  const t = useTheme();
-  const record = useRecord();
-  const file = courseFile(entry.course.id)!;
-  const course = entry.course;
-  const points = ids.reduce((sum, q) => sum + (record.progress[q] ? POINTS[record.progress[q].call] : 0), 0) + (complete ? POINTS.courseComplete : 0);
-  const unlock = course.unlock && catalogue.cast[course.unlock.id] ? course.unlock : null;
-  const left = ids.length - answered;
-  const ring = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    if (complete && !t.reduced) Animated.timing(ring, { toValue: 1, duration: 900, delay: 150, easing: Easing.out(Easing.quad), useNativeDriver: true }).start();
-  }, [complete, t.reduced, ring]);
-  return (
-    <View style={{ gap: t.rem, alignItems: 'stretch' }}>
-      {complete ? (
-        <View style={{ alignSelf: 'center' }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          <Pop>
-            <View style={{ width: t.rem * 4.5, height: t.rem * 4.5, borderRadius: t.rem * 3, backgroundColor: t.accent, alignItems: 'center', justifyContent: 'center' }}>
-              <Icon name="check" size={t.rem * 2.3} color={t.accentInk} width={2.6} />
-            </View>
-          </Pop>
-          {t.reduced ? null : (
-            <Animated.View
-              style={{
-                position: 'absolute',
-                inset: 0,
-                borderRadius: t.rem * 3,
-                borderWidth: 3,
-                borderColor: t.accent,
-                opacity: ring.interpolate({ inputRange: [0, 1], outputRange: [0.8, 0] }),
-                transform: [{ scale: ring.interpolate({ inputRange: [0, 1], outputRange: [1, 1.8] }) }],
-              }}
-            />
-          )}
-        </View>
-      ) : null}
-      <T size="sm" w={700} color={t.accent} align="center" style={{ letterSpacing: 0.6 }}>
-        {complete ? 'Course complete' : 'Your progress'}
-      </T>
-      <T size="xl" w={700} lh={1.2} align="center" header>
-        {course.name}
-      </T>
-      <T size="md" w={600} align="center">
-        {complete
-          ? `You made ${good} good ${good === 1 ? 'call' : 'calls'} out of ${ids.length}.`
-          : `${answered} of ${ids.length} answered. ${left} ${left === 1 ? 'question is' : 'questions are'} waiting for you.`}
-      </T>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10 }}>
-        {t.settings.rewards === 'show' ? <Reward text={`${points} ${points === 1 ? 'point' : 'points'} earned`} /> : null}
-        {unlock && complete ? <Reward text={`Unlocked: ${unlock.name}, to play as`} /> : null}
-      </View>
-      {!complete ? <Button label="Pick up where you left off" onPress={onResume} /> : null}
-      {nextCourse ? <Button kind={complete ? 'primary' : 'secondary'} label={`Next course: ${nextCourse.name}`} onPress={() => onNext(nextCourse.id)} /> : null}
-      <Disclosure summary="Your answers">
-        {entry.modules
-          .filter((m) => m.open)
-          .map((m) => (
-            <View key={m.id} style={{ gap: 8 }}>
-              <T size="md" w={700} header style={{ marginTop: 6 }}>
-                {m.name}
-              </T>
-              {m.ids
-                .filter((q) => file.scenarios[q])
-                .map((q) => {
-                  const a = record.progress[q];
-                  return (
-                    <Pressable
-                      key={q}
-                      accessibilityRole="button"
-                      accessibilityLabel={`${file.scenarios[q].title}. ${a ? `Your call: ${calls[a.call].label}` : 'Not answered yet'}`}
-                      onPress={() => onGoto(q)}
-                      style={({ pressed }) => ({ flexDirection: 'row', gap: 13, alignItems: 'center', paddingVertical: 12, paddingHorizontal: t.rem * 0.9, minHeight: t.rem * 3.4, borderRadius: 14, borderWidth: 1, borderColor: pressed ? t.accent : t.line, backgroundColor: t.surface })}
-                    >
-                      <CallMark call={a?.call} size={t.rem * 1.9} />
-                      <View style={{ flex: 1 }}>
-                        <T w={700} lh={1.3}>
-                          {file.scenarios[q].title}
-                        </T>
-                        <T size="sm" color={t.muted}>
-                          {a ? `Your call: ${calls[a.call].label}` : 'Not answered yet'}
-                        </T>
-                      </View>
-                    </Pressable>
-                  );
-                })}
-            </View>
-          ))}
-      </Disclosure>
-      <Disclosure summary="Principles">
-        <Ticks items={course.rules} />
-      </Disclosure>
-      <Button kind="secondary" label="Back to the course" onPress={onBack} />
-      {canReset ? <TextButton label="Clear my answers and start again" onPress={onReset} align="center" /> : null}
-    </View>
-  );
-}
-
-function Reward({ text }: { text: string }) {
-  const t = useTheme();
-  return (
-    <View style={{ paddingVertical: 6, paddingHorizontal: 14, borderRadius: 999, backgroundColor: t.goldSoft }}>
-      <T size="sm" w={700} color={t.gold}>
-        {text}
-      </T>
-    </View>
-  );
-}
-
-// ---------------------------------------------------------------- a break
-
-function BreakDialog({ open, breaks, setting, courseId, onGo, onClose, onStop }: { open: boolean; breaks: number; setting: string; courseId: string; onGo: () => void; onClose: () => void; onStop: () => void }) {
-  const t = useTheme();
-  const record = useRecord();
-  const [added, setAdded] = useState(false);
-  useEffect(() => {
-    if (open) setAdded(false);
-  }, [open]);
-  const today = record.stats.counts[dayKey()] ?? 0;
-  const reached = today >= DAILY_GOAL;
-  const title = reached && today < DAILY_GOAL + 5 ? 'Daily goal done' : setting === 'module' ? 'Module done' : 'Time for a break';
-  // A different suggestion each break, starting from a different one each day. `breaks` has already counted this one.
-  const tip = tips[(Number(dayKey().replace(/\D/g, '')) + breaks - 1 + tips.length) % tips.length];
-  const text = reached ? `That's ${today} today. ${tip} Then keep going, or come back later.` : `${tip} Then keep going, or come back later.`;
-  const moments = useMemo(() => (open ? nextMoments() : []), [open]);
-  return (
-    <Modal visible={open} transparent animationType={t.reduced ? 'none' : 'fade'} onRequestClose={onClose} statusBarTranslucent>
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 16 }}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(5, 6, 2, 0.55)' }} />
-        <View accessibilityViewIsModal style={{ width: '100%', maxWidth: t.rem * 24, gap: t.rem * 0.85, paddingTop: t.rem * 1.5, paddingHorizontal: t.rem * 1.25, paddingBottom: t.rem * 1.25, borderRadius: 26, borderWidth: 1, borderColor: t.line, backgroundColor: t.ground }}>
-          <Pop>
-            <View style={{ alignSelf: 'center' }}>
-              <Ring value={today / DAILY_GOAL} size={t.rem * 5.5} width={5}>
-                <T size="xl" w={800}>
-                  {today}
-                </T>
-              </Ring>
-            </View>
-          </Pop>
-          <T size="xl" w={700} lh={1.2} align="center" header>
-            {title}
-          </T>
-          <T color={t.muted} align="center">
-            {text}
-          </T>
-          <Button label="Keep going" onPress={onGo} />
-          <Disclosure summary="Plan my next five minutes">
-            {moments.map((m) => (
-              <Button
-                key={m.label}
-                kind="secondary"
-                label={m.label}
-                onPress={async () => {
-                  const ok = await addToCalendar({
-                    title: 'Good Call: five minutes',
-                    start: m.start,
-                    minutes: 5,
-                    description: 'Five questions, then you are done. Pick up where you left off.',
-                    url: `${WEBSITE}/practice/${courseId}/`,
-                  });
-                  if (ok) setAdded(true);
-                }}
-              />
-            ))}
-            {added ? (
-              <T size="sm" color={t.muted}>
-                Added. Your calendar will remind you.
-              </T>
-            ) : null}
-          </Disclosure>
-          <Button kind="secondary" label="Stop here for now" onPress={onStop} />
-        </View>
-      </View>
-    </Modal>
   );
 }

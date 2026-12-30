@@ -7,7 +7,11 @@ import { Animated, Easing, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '../theme';
 import { T } from '../ui';
-import { BUBBLE, BUBBLE_LENGTH, TICK, TICK_LENGTH } from './art';
+import { BUBBLE, MARK_BOX, MARK_STROKE, TICK } from '../website';
+
+/** The lengths of the two paths, for drawing them on. */
+const BUBBLE_LENGTH = 130;
+const TICK_LENGTH = 50;
 
 // Animated adds `collapsable: false` to everything it animates. That means nothing to a
 // drawn line, and on the web it would reach the page as an unknown attribute.
@@ -51,12 +55,12 @@ export function DrawnMark({ small, onDrawn }: { small?: boolean; onDrawn?: () =>
   return (
     <View style={{ alignItems: 'center', gap: t.rem * 1.1 }} accessible accessibilityRole="header" accessibilityLabel="Good Call">
       <Animated.View style={{ transform: [{ scale: pop.interpolate({ inputRange: [0, 1], outputRange: [1, 1.06] }) }] }}>
-        <Svg width={size} height={size} viewBox="0 0 64 64" style={{ overflow: 'visible' }}>
+        <Svg width={size} height={size} viewBox={`0 0 ${MARK_BOX} ${MARK_BOX}`} style={{ overflow: 'visible' }}>
           <AnimatedPath
             d={BUBBLE}
             fill="none"
-            stroke={t.accent}
-            strokeWidth={4.5}
+            stroke={t.ink}
+            strokeWidth={MARK_STROKE}
             strokeLinecap="round"
             strokeLinejoin="round"
             strokeDasharray={`${BUBBLE_LENGTH} ${BUBBLE_LENGTH}`}
@@ -66,7 +70,7 @@ export function DrawnMark({ small, onDrawn }: { small?: boolean; onDrawn?: () =>
             d={TICK}
             fill="none"
             stroke={t.accent}
-            strokeWidth={5}
+            strokeWidth={MARK_STROKE}
             strokeLinecap="round"
             strokeLinejoin="round"
             strokeDasharray={`${TICK_LENGTH} ${TICK_LENGTH}`}
@@ -75,8 +79,8 @@ export function DrawnMark({ small, onDrawn }: { small?: boolean; onDrawn?: () =>
         </Svg>
       </Animated.View>
       <Animated.View style={{ opacity: word, transform: [{ translateY: word.interpolate({ inputRange: [0, 1], outputRange: [8, 0] }) }] }}>
-        <T size="xl" w={300} lh={1.2}>
-          Good <T size="xl" w={700} lh={1.2}>Call</T>
+        <T size="xl" w={700} lh={1.2}>
+          Good Call
         </T>
       </Animated.View>
     </View>

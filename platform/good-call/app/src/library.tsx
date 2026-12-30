@@ -1,47 +1,46 @@
-// Which courses and modules this person can see, and which are open.
+// Which modules this person can see, and which are open.
 //
-// - Free (no account): every live course and module written for their age, all open,
-//   as on the website. Nothing is asked of the server.
+// - Free (no account): every module written for their age, all open, as on the website.
+//   Nothing is asked of the server.
 // - A pupil: what their school shows them (the server's catalogue, which follows the
-//   school's age setting, hidden courses, sex education withdrawals and releases),
-//   kept on the device so it opens offline too.
+//   school's age setting, hidden groups, sex education withdrawals and the class's
+//   schedule), kept on the device so it opens offline too.
 // - Staff previewing: everything their school shows, all open.
 //
-// The content itself (covers, lessons, questions, scenes, voice) is in the app
+// Each question says which ages it is for, so a module holds the questions written for the
+// reader. The content itself (lessons, questions, scenes, voice) is in the app
 // (src/content), made from the website's files, so it reads the same everywhere.
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { catalogue, courseFiles } from './content';
-import type { CourseFile, CourseSummary, LiveCourse, ModuleSummary } from './content-types';
+import { catalogue, groupFiles } from './content';
+import type { GroupFile, GroupInfo, ModuleInfo } from './content-types';
 import { ApiError, get, type AgeBand, type Profile } from './api';
-import type { CourseIds } from './learner';
-import { AGE_BANDS, ageOf } from './website';
+import type { ModuleIds } from './learner';
+import { AGE_BANDS, ageOf, suits, type SpaceId } from './website';
 
-export interface LibraryModule extends ModuleSummary {
+export interface LibraryModule extends ModuleInfo {
   open: boolean;
+  /** Its questions for this person: what counts for progress and points. */
+  ids: string[];
 }
 
-export interface LibraryCourse {
-  course: LiveCourse;
-  /** The modules this person can see, in order. */
+/** The modules of one group that this person can see: "Dating", say. */
+export interface LibraryGroup extends GroupInfo {
   modules: LibraryModule[];
-  /** The questions in those modules: what counts for progress and points. */
-  ids: string[];
 }
 
 export interface Library {
   status: 'loading' | 'ready' | 'offline' | 'error';
-  courses: LibraryCourse[];
-  /** Courses a pupil's school shows that this copy of the app doesn't have yet. */
+  modules: LibraryModule[];
+  /** Modules a pupil's school shows that this copy of the app doesn't have yet. */
   missing: number;
-  byId: (id: string) => LibraryCourse | undefined;
-  /** This person's age, as the lowest age of their age group (0 under 13). */
+  byKey: (key: string) => LibraryModule | undefined;
+  groupsIn: (space: SpaceId) => LibraryGroup[];
+  /** The age this person is shown things for: the lowest of their age group, or their school's if that is lower. */
   age: number;
-  /** Whether a course goes on this person's shelves: one they can open, or one coming later for their age. */
-  shows: (course: CourseSummary) => boolean;
-  /** For the learner's facts: every visible course's question ids. */
-  courseIds: CourseIds;
+  /** For the learner's facts: every visible module's question ids. */
+  moduleIds: ModuleIds;
   reload: () => void;
 }
 
@@ -52,55 +51,50 @@ const ages: Record<AgeBand, number> = { under13: 0, '13to15': ageOf('13to15'), '
 /** The age groups someone learning for free chooses from: the website's three. */
 export const freeBands: { value: AgeBand; label: string }[] = AGE_BANDS.map((band) => ({ value: band.id, label: band.label }));
 
-const live = (c: CourseSummary): c is LiveCourse => c.live && Boolean(c.modules);
-
 /** The free version: by age, everything open. */
-export function freeLibrary(band: AgeBand): LibraryCourse[] {
+export function freeLibrary(band: AgeBand): LibraryModule[] {
   const age = ages[band];
-  return catalogue.courses
-    .filter(live)
-    .filter((c) => c.minAge <= age)
-    .map((course) => {
-      const modules = course.modules.filter((m) => m.minAge <= age).map((m) => ({ ...m, open: true }));
-      return { course, modules, ids: modules.flatMap((m) => m.ids) };
-    })
-    .filter((c) => c.modules.length > 0);
+  return catalogue.modules
+    .map((module) => ({ ...module, open: true, ids: module.questions.filter((q) => suits(q, age)).map((q) => q.id) }))
+    .filter((module) => module.ids.length > 0);
 }
 
+/** As the server lists them: a group is a "course" there, and `ids` are the module's questions for this pupil. */
 interface ServerCourse {
   id: string;
-  modules: { id: string; open: boolean }[];
+  modules: { id: string; open: boolean; ids: string[] }[];
+}
+
+interface ServerCatalogue {
+  /** The age it is made for: the pupil's, or the school's if that is lower. */
+  age: number;
+  courses: ServerCourse[];
 }
 
 /** A school's catalogue, drawn from the app's own content. */
-function fromServer(courses: ServerCourse[], everythingOpen: boolean) {
-  const out: LibraryCourse[] = [];
-  let missing = 0;
-  for (const sc of courses) {
-    const course = catalogue.courses.find((c) => c.id === sc.id);
-    if (!course || !live(course)) {
-      missing += 1;
-      continue;
-    }
-    const modules: LibraryModule[] = [];
-    for (const sm of sc.modules) {
-      const m = course.modules.find((x) => x.id === sm.id);
-      if (m) modules.push({ ...m, open: everythingOpen || sm.open });
-    }
-    if (modules.length) out.push({ course, modules, ids: modules.flatMap((m) => m.ids) });
-  }
-  return { courses: out, missing };
+function fromServer({ age, courses }: ServerCatalogue, everythingOpen: boolean) {
+  const shown = new Map<string, ServerCourse['modules'][number]>(courses.flatMap((c) => c.modules.map((m) => [`${c.id}/${m.id}`, m] as const)));
+  const modules = catalogue.modules.flatMap((module): LibraryModule[] => {
+    const theirs = shown.get(module.key);
+    if (!theirs) return [];
+    const known = new Set<string>(theirs.ids);
+    const ids = module.questions.map((q) => q.id).filter((id) => known.has(id));
+    return ids.length ? [{ ...module, open: everythingOpen || theirs.open, ids }] : [];
+  });
+  return { age, modules, missing: shown.size - modules.length };
 }
 
-const CACHE_KEY = 'gc-library';
+// "gc-library" held an older list, before modules moved into spaces.
+const CACHE_KEY = 'gc-modules';
+const OLD_CACHE_KEY = 'gc-library';
 
-/** The courses, and who they are for: until that matches the profile, they belong to whoever was here before. */
-type Loaded = { who: string; status: Library['status']; courses: LibraryCourse[]; missing: number };
+/** The modules, and who they are for: until that matches the profile, they belong to whoever was here before. */
+type Loaded = { who: string; status: Library['status']; age: number; modules: LibraryModule[]; missing: number };
 
 const LibraryContext = createContext<Library | null>(null);
 
 export function LibraryProvider({ profile, children }: { profile: Profile | null; children: ReactNode }) {
-  const [state, setState] = useState<Loaded>({ who: '', status: 'loading', courses: [], missing: 0 });
+  const [state, setState] = useState<Loaded>({ who: '', status: 'loading', age: 0, modules: [], missing: 0 });
   const [attempt, setAttempt] = useState(0);
   const mode = profile?.mode;
   const band = profile?.ageBand;
@@ -109,17 +103,17 @@ export function LibraryProvider({ profile, children }: { profile: Profile | null
   useEffect(() => {
     let cancelled = false;
     if (!mode || !band) {
-      setState({ who, status: 'ready', courses: [], missing: 0 });
+      setState({ who, status: 'ready', age: 0, modules: [], missing: 0 });
       return;
     }
     if (mode === 'trial') {
-      setState({ who, status: 'ready', courses: freeLibrary(band), missing: 0 });
+      setState({ who, status: 'ready', age: ages[band], modules: freeLibrary(band), missing: 0 });
       return;
     }
-    // Trying again keeps the courses already here; someone new starts with none.
-    setState((s) => ({ ...(s.who === who ? s : { who, courses: [], missing: 0 }), status: 'loading' }));
+    // Trying again keeps the modules already here; someone new starts with none.
+    setState((s) => ({ ...(s.who === who ? s : { who, age: ages[band], modules: [], missing: 0 }), status: 'loading' }));
     (async () => {
-      // A pupil's last copy first, so the courses show at once and offline.
+      // A pupil's last copy first, so the modules show at once and offline.
       if (mode === 'pupil') {
         const cached = await AsyncStorage.getItem(CACHE_KEY).catch(() => null);
         if (cached && !cancelled) {
@@ -131,10 +125,10 @@ export function LibraryProvider({ profile, children }: { profile: Profile | null
         }
       }
       try {
-        const res = await get<{ courses: ServerCourse[] }>('/v1/catalogue');
+        const res = await get<ServerCatalogue>('/v1/catalogue');
         if (cancelled) return;
-        if (mode === 'pupil') AsyncStorage.setItem(CACHE_KEY, JSON.stringify(res.courses)).catch(() => undefined);
-        setState({ who, status: 'ready', ...fromServer(res.courses, mode === 'staff') });
+        if (mode === 'pupil') AsyncStorage.setItem(CACHE_KEY, JSON.stringify(res)).catch(() => undefined);
+        setState({ who, status: 'ready', ...fromServer(res, mode === 'staff') });
       } catch (e) {
         if (cancelled) return;
         const offline = e instanceof ApiError && e.code === 'offline';
@@ -149,17 +143,20 @@ export function LibraryProvider({ profile, children }: { profile: Profile | null
   const reload = useCallback(() => setAttempt((n) => n + 1), []);
 
   const value = useMemo<Library>(() => {
-    const { status, courses, missing } = state.who === who ? state : { status: 'loading' as const, courses: [], missing: 0 };
-    const byId = new Map(courses.map((c) => [c.course.id, c]));
-    const age = band ? ages[band] : 0;
+    const { status, age, modules, missing } = state.who === who ? state : { status: 'loading' as const, age: band ? ages[band] : 0, modules: [], missing: 0 };
+    const byKey = new Map(modules.map((m) => [m.key, m]));
     return {
       status,
-      courses,
+      modules,
       missing,
       age,
-      byId: (id) => byId.get(id),
-      shows: (course) => (course.live ? byId.has(course.id) : (course.minAge ?? ageOf('adult')) <= age),
-      courseIds: courses.map((c) => ({ id: c.course.id, ids: c.ids })),
+      byKey: (key) => byKey.get(key),
+      groupsIn: (space) =>
+        catalogue.groups
+          .filter((group) => group.space === space)
+          .map((group) => ({ ...group, modules: modules.filter((m) => m.group === group.id) }))
+          .filter((group) => group.modules.length > 0),
+      moduleIds: modules.map(({ key, space, ids }) => ({ key, space, ids })),
       reload,
     };
   }, [state, who, reload, band]);
@@ -174,19 +171,18 @@ export function useLibrary(): Library {
 }
 
 /** Forgets the pupil's cached catalogue, when they sign out. */
-export const forgetLibrary = () => AsyncStorage.removeItem(CACHE_KEY).catch(() => undefined);
+export const forgetLibrary = () => AsyncStorage.multiRemove([CACHE_KEY, OLD_CACHE_KEY]).catch(() => undefined);
 
-const files = new Map<string, CourseFile>();
+const files = new Map<string, GroupFile>();
 
-/** A course's full content, loaded the first time it is needed. */
-export function courseFile(id: string): CourseFile | undefined {
+/** A group's full content, loaded the first time one of its modules is opened. */
+export function groupFile(id: string): GroupFile | undefined {
   let file = files.get(id);
-  if (!file && courseFiles[id]) {
-    file = courseFiles[id]();
+  if (!file && groupFiles[id]) {
+    file = groupFiles[id]();
     files.set(id, file);
   }
   return file;
 }
 
-/** A course on its shelf, whether or not this person can open it (for covers of courses coming later). */
-export const summaryOf = (id: string) => catalogue.courses.find((c) => c.id === id);
+export const groupOf = (id: string): GroupInfo => catalogue.groups.find((group) => group.id === id)!;

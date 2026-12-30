@@ -1,0 +1,136 @@
+// Career's opportunities (the website's pages/spaces/[space]/[channel].astro and
+// OpportunityCard.astro): each opens to show the details, the link and a reminder.
+
+import { useState, type ReactNode } from 'react';
+import { Platform, Pressable, View } from 'react-native';
+import { timeLeft } from '../../../client/src/opportunities';
+import { addToCalendar } from '../files';
+import { useNav } from '../nav';
+import { useOpportunities } from '../opportunities';
+import { useSpaces } from '../spaces';
+import { useTheme } from '../theme';
+import { Button, T } from '../ui';
+import { finders, KINDS, type Kind, type Opportunity } from '../website';
+import { Chips, Fine, Group, LinkRow } from './cards';
+import { Chevron, longDate, openLink, useToast } from './shell';
+
+function Tag({ children, soon }: { children: ReactNode; soon?: boolean }) {
+  const t = useTheme();
+  return (
+    <View style={{ paddingHorizontal: 11, paddingVertical: 3, borderRadius: 999, backgroundColor: soon ? t.okay.bg : t.surface2 }}>
+      <T size="xs" w={700} lh={1.4} color={soon ? t.okay.ink : t.ink}>
+        {children}
+      </T>
+    </View>
+  );
+}
+
+/** Closed, what helps someone decide whether to look; the rest on opening. */
+function OpportunityCard({ item }: { item: Opportunity }) {
+  const [open, setOpen] = useState(false);
+  const t = useTheme();
+  const toast = useToast();
+  const left = timeLeft(item);
+  const notOpen = item.opens && Date.parse(item.opens) > Date.now();
+  const rows: [string, string][] = [
+    ['When', item.when],
+    ['Pay', item.pay],
+    ['Who', item.who],
+    ...(notOpen ? ([['Opens', new Date(item.opens!).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })]] as [string, string][]) : []),
+    ['Apply by', item.deadline],
+  ];
+
+  async function remind() {
+    const closes = new Date(item.closes);
+    // Two days before the deadline at 6pm, or an hour from now if that has gone, as on the website.
+    let start = new Date(closes.getFullYear(), closes.getMonth(), closes.getDate() - 2, 18, 0, 0);
+    if (start.getTime() < Date.now() + 30 * 60_000) start = new Date(Date.now() + 60 * 60_000);
+    try {
+      const given = await addToCalendar({ title: `Apply: ${item.title}, ${item.org}`, start, minutes: 30, description: `Closes: ${item.deadline}`, url: item.url }, 'good-call-deadline.ics');
+      if (given && Platform.OS === 'web') toast('Reminder ready', 'Open the file to add it to your calendar.');
+    } catch {
+      toast("That didn't work", 'Try again in a moment.');
+    }
+  }
+
+  return (
+    <View style={{ borderRadius: 18, borderWidth: 1, borderColor: open ? t.accent : t.line, backgroundColor: t.surface }}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`${item.title}, ${item.org}, ${item.place}. ${KINDS[item.kind]}. ${left.text}`}
+        accessibilityState={{ expanded: open }}
+        aria-expanded={open}
+        onPress={() => setOpen(!open)}
+        style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12, padding: t.rem }}
+      >
+        <View style={{ flex: 1, gap: 4 }}>
+          <T size="md" w={700} lh={1.3}>
+            {item.title}
+          </T>
+          <T size="sm" color={t.muted}>
+            {item.org}
+          </T>
+          <T size="sm" color={t.muted}>
+            {item.place}
+          </T>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 7, marginTop: 6 }}>
+            <Tag>{KINDS[item.kind]}</Tag>
+            <Tag soon={left.soon}>{left.text}</Tag>
+          </View>
+        </View>
+        <View style={{ marginTop: t.rem * 0.5 }}>
+          <Chevron open={open} />
+        </View>
+      </Pressable>
+      {open ? (
+        <View style={{ gap: t.rem * 0.8, paddingHorizontal: t.rem, paddingBottom: t.rem }}>
+          <View style={{ gap: 7 }}>
+            {rows.map(([name, value]) => (
+              <View key={name} style={{ flexDirection: 'row', gap: 10 }} accessible accessibilityLabel={`${name}: ${value}`}>
+                <T size="sm" color={t.muted} lh={1.5} style={{ width: t.rem * 4.6 * t.scale }}>
+                  {name}
+                </T>
+                <T size="sm" lh={1.5} w={name === 'Apply by' ? 700 : 400} style={{ flex: 1 }}>
+                  {value}
+                </T>
+              </View>
+            ))}
+          </View>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+            <Button label="See it on their site" hint={`${item.title}, ${item.org}. Opens in your browser`} onPress={() => openLink(item.url)} style={{ flexGrow: 1, flexBasis: t.rem * 9 }} />
+            <Button kind="secondary" label="Remind me" hint={`Adds the deadline for ${item.title} to your calendar`} onPress={remind} style={{ flexGrow: 1, flexBasis: t.rem * 9 }} />
+          </View>
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
+export function Opportunities() {
+  const t = useTheme();
+  const nav = useNav();
+  const { age, shows } = useSpaces();
+  const all = useOpportunities(age);
+  const [chosen, setKind] = useState<Kind | ''>('');
+  const kinds = (Object.keys(KINDS) as Kind[]).filter((k) => all.some((o) => o.kind === k));
+  const kind = chosen && kinds.includes(chosen) ? chosen : '';
+  const shown = kind ? all.filter((o) => o.kind === kind) : all;
+  const checkedOn = all.map((o) => o.checked).sort()[0];
+  return (
+    <>
+      {kinds.length > 1 ? <Chips label="Show" options={[['', 'All'], ...kinds.map((k): [Kind, string] => [k, KINDS[k]])]} value={kind} onChange={setKind} /> : null}
+      {shown.map((item) => (
+        <OpportunityCard key={item.id} item={item} />
+      ))}
+      {shown.length === 0 ? <T color={t.muted}>Nothing open here today.</T> : null}
+      <Group title="More">
+        {finders.map((finder) => (
+          <LinkRow key={finder.name} name={finder.name} url={finder.url} text={finder.text} />
+        ))}
+      </Group>
+      <Fine link={shows('articles') ? 'Check if a job is real' : undefined} onLink={() => nav.push({ name: 'article', id: 'is-this-job-real' })}>
+        {`${checkedOn ? `Checked on each organisation's own page on or after ${longDate(checkedOn)}. ` : ''}We leave out any we also find on LinkedIn, and nobody pays to be listed.`}
+      </Fine>
+    </>
+  );
+}

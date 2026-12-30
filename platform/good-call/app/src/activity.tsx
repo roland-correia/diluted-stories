@@ -2,14 +2,12 @@
 // - counts the time spent learning, only while the app is open and the learner has
 //   touched, scrolled or typed in the last three minutes, so a phone left open
 //   overnight doesn't count;
-// - announces each newly earned achievement, and each character unlocked by a course,
-//   once.
+// - announces each newly earned achievement, once.
 
 import { useEffect, useRef, type ReactNode } from 'react';
 import { AppState, Platform, View } from 'react-native';
 import { useToast } from './components/shell';
-import { catalogue } from './content';
-import { addSeconds, factsOf, getRecord, hasRestored, isReady, restoredNoted, subscribe, unlockedAchievements, updateMe, type CourseIds } from './learner';
+import { addSeconds, factsOf, getRecord, hasRestored, isReady, restoredNoted, subscribe, unlockedAchievements, updateMe, type ModuleIds } from './learner';
 import { useSettings } from './theme';
 import { achievements } from './website';
 
@@ -41,12 +39,12 @@ export function ActivityArea({ children }: { children: ReactNode }) {
 
 /**
  * The clock and the celebrations, for a learner whose record is kept (not staff
- * previewing). `courseIds` are the courses they can see.
+ * previewing). `moduleIds` are the modules they can see.
  */
-export function useActivity(enabled: boolean, courseIds: CourseIds) {
+export function useActivity(enabled: boolean, moduleIds: ModuleIds) {
   const toast = useToast();
-  const ids = useRef(courseIds);
-  ids.current = courseIds;
+  const ids = useRef(moduleIds);
+  ids.current = moduleIds;
   const { settings } = useSettings();
   const rewardsHidden = useRef(false);
   rewardsHidden.current = settings.rewards === 'hide';
@@ -77,7 +75,7 @@ export function useActivity(enabled: boolean, courseIds: CourseIds) {
     const celebrate = () => {
       if (!isReady()) return;
       // What a returning pupil's answers earned was celebrated when they gave them: it is
-      // noted, not announced again. That needs the course list, which can arrive later.
+      // noted, not announced again. That needs the list of modules, which can arrive later.
       const quiet = hasRestored();
       if (quiet && ids.current.length === 0) return;
       if (quiet) restoredNoted();
@@ -89,15 +87,6 @@ export function useActivity(enabled: boolean, courseIds: CourseIds) {
         const a = achievements.find((x) => x.id === id);
         if (a && !quiet && !rewardsHidden.current) toast(`Achievement unlocked: ${a.name}`, a.praise);
         fresh.push(id);
-      }
-      // A character unlocked by a finished course (not those open from the start), once their art is here.
-      for (const [id, member] of Object.entries(catalogue.cast)) {
-        const key = `cast:${id}`;
-        if (!member.unlock || seen.has(key)) continue;
-        const course = ids.current.find((c) => c.id === member.unlock);
-        if (!course || !course.ids.every((q) => record.progress[q])) continue;
-        if (!quiet) toast(`New character: ${member.name}`, 'Choose them in your profile.');
-        fresh.push(key);
       }
       if (fresh.length) updateMe((me) => ({ ...me, seen: [...me.seen, ...fresh] }));
     };

@@ -1,128 +1,81 @@
-// The character, as on the website (pages/profile/character.astro and
-// scripts/character.ts): a name, who they play from the painted cast, and a background.
-// Finishing a course brings a new character to choose; two achievements unlock a
-// background each. Saved on this device and shown on Profile and in every scenario.
+// The character, as on the website (pages/profile/character.astro): a name, a face and a
+// background colour, two of which come with an achievement. Kept on this device only, and
+// shown on Home, on Profile and in every scene.
 
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { Portrait } from '../components/Character';
 import { Icon } from '../components/art';
-import { RoundButton } from '../components/shell';
-import { useCourseStates, useFacts } from '../components/books';
-import { catalogue } from '../content';
 import { unlockedAchievements, updateMe, useRecord } from '../learner';
 import { useNav } from '../nav';
+import { useFacts } from '../progress';
 import { useTheme } from '../theme';
-import { Button, Field, Screen, T } from '../ui';
-import { achievements, backgrounds, bonusBackgrounds, type Character } from '../website';
-import { InfoTip, Stage } from './Profile';
+import { Button, Field, Screen, T, Title, useRoom } from '../ui';
+import { achievements, backgrounds, bonusBackgrounds, characters, type Character } from '../website';
 
 const backgroundNames = ['Mint', 'Sky', 'Peach', 'Lavender', 'Sand', 'Mist'];
-const achievementName = (id: string) => achievements.find((a) => a.id === id)?.name ?? id;
 
 export function CharacterEditor() {
   const t = useTheme();
   const nav = useNav();
-  const record = useRecord();
-  const facts = useFacts();
-  const states = useCourseStates();
-  const [draft, setDraft] = useState<Character>(record.me.character);
-  const unlocked = unlockedAchievements(facts);
+  const room = useRoom();
+  const { me } = useRecord();
+  const [draft, setDraft] = useState<Character>(me.character);
+  const unlocked = unlockedAchievements(useFacts());
+  const gap = t.rem * 0.75;
+  const face = Math.floor((Math.min(room, t.rem * 24) - gap * 3) / 4);
 
   const save = () => {
-    updateMe((me) => ({ ...me, character: { ...draft, name: draft.name.trim().slice(0, 20) }, customised: true }));
+    // Left empty, the name stays as it was.
+    const name = draft.name.trim().slice(0, 20) || me.character.name;
+    updateMe((m) => ({ ...m, character: { ...draft, name }, customised: true }));
     nav.back();
   };
 
   return (
     <Screen>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-        <RoundButton label="Back to your profile" icon="back" onPress={nav.back} />
+      <Title>Character</Title>
+      <View style={{ alignItems: 'center' }}>
+        <Portrait character={draft} size={t.rem * 9} />
       </View>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-        <T size="2xl" w={700} lh={1.2} header>
-          Character
-        </T>
-        <InfoTip
-          label="About your character"
-          title="Character"
-          lines={['Your character plays the main part in every scenario, and appears on your profile.', 'Finishing a course brings a new character to choose, as they join the cast.']}
-        />
-      </View>
-      <Stage character={draft} />
-      <Field
-        label="Name"
-        value={draft.name}
-        onChangeText={(name) => setDraft({ ...draft, name })}
-        maxLength={20}
-        autoComplete="nickname"
-        autoCapitalize="words"
-        autoCorrect={false}
-        placeholder="What should we call you?"
-      />
-      <View style={{ gap: 12 }} accessibilityRole="radiogroup" accessibilityLabel="Choose your character">
-        <T w={700}>Choose your character</T>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
-          {Object.entries(catalogue.cast).map(([id, member]) => {
-            const course = member.unlock ? catalogue.courses.find((c) => c.id === member.unlock) : undefined;
-            const locked = Boolean(member.unlock) && !states.get(member.unlock!)?.complete;
+      <Field label="Name" value={draft.name} onChangeText={(name) => setDraft({ ...draft, name })} maxLength={20} autoComplete="nickname" autoCapitalize="words" autoCorrect={false} />
+      <View style={{ gap: 12 }} accessibilityRole="radiogroup" accessibilityLabel="Character">
+        <T w={700}>Character</T>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
+          {characters.map(({ id, label }) => {
             const on = draft.cast === id;
             return (
               <Pressable
                 key={id}
                 accessibilityRole="radio"
-                accessibilityState={{ checked: on, disabled: locked }}
+                accessibilityState={{ checked: on }}
                 aria-checked={on}
-                accessibilityLabel={locked && course ? `${member.name}. Finish ${course.name} to unlock.` : member.name}
-                disabled={locked}
+                accessibilityLabel={label}
                 onPress={() => setDraft({ ...draft, cast: id })}
-                style={{ width: t.rem * 5.2, alignItems: 'center', gap: 6, opacity: locked ? 0.45 : 1 }}
+                style={{ width: face, height: face, alignItems: 'center', justifyContent: 'center' }}
               >
-                <View style={{ borderRadius: 999, borderWidth: 3, borderColor: on ? t.accent : t.surface, transform: [{ scale: on ? 1.05 : 1 }] }}>
-                  <Portrait character={{ ...draft, cast: id }} size={t.rem * 4.6} />
-                </View>
-                <T size="sm" w={700} lh={1.2} align="center">
-                  {member.name}
-                </T>
-                {locked && course ? (
-                  <T size="xs" color={t.muted} align="center">
-                    Finish {course.name}
-                  </T>
-                ) : null}
+                <Portrait character={{ ...draft, cast: id }} size={face - 12} />
+                <View pointerEvents="none" style={{ position: 'absolute', inset: 0, borderRadius: face / 2, borderWidth: 3, borderColor: on ? t.accent : 'transparent' }} />
               </Pressable>
             );
           })}
         </View>
-        <T size="sm" color={t.muted}>
-          More characters are on their way. Finishing a course will bring a new one to choose.
-        </T>
       </View>
       <View style={{ gap: 12 }} accessibilityRole="radiogroup" accessibilityLabel="Background">
         <T w={700}>Background</T>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
           {backgrounds.map((colour, i) => (
             <Swatch key={colour} colour={colour} label={backgroundNames[i]} on={draft.background === i} onPress={() => setDraft({ ...draft, background: i })} />
           ))}
           {(Object.keys(bonusBackgrounds) as (keyof typeof bonusBackgrounds)[]).map((key) => {
-            const needs = bonusBackgrounds[key].achievement;
-            const open = unlocked.has(needs);
-            return (
-              <Swatch
-                key={key}
-                colour={bonusBackgrounds[key].colour}
-                label={`${key === 'gold' ? 'Gold' : 'Racing green'}, unlocked by the ${achievementName(needs)} achievement`}
-                on={draft.background === key}
-                locked={!open}
-                onPress={() => setDraft({ ...draft, background: key })}
-              />
-            );
+            const { achievement, colour } = bonusBackgrounds[key];
+            const name = key === 'gold' ? 'Gold' : 'Racing green';
+            const open = unlocked.has(achievement);
+            return <Swatch key={key} colour={colour} label={open ? name : `${name}. To unlock: ${achievements.find((a) => a.id === achievement)?.goal}`} on={draft.background === key} locked={!open} onPress={() => setDraft({ ...draft, background: key })} />;
           })}
         </View>
-        <T size="sm" color={t.muted}>
-          Two more backgrounds unlock with the Deep learner and Week strong achievements.
-        </T>
       </View>
-      <Button label="Save my character" onPress={save} />
+      <Button label="Save" onPress={save} />
       <Button kind="secondary" label="Cancel" onPress={nav.back} />
     </Screen>
   );
@@ -138,22 +91,9 @@ function Swatch({ colour, label, on, locked, onPress }: { colour: string; label:
       aria-checked={on}
       disabled={locked}
       onPress={onPress}
-      style={{
-        width: 50,
-        height: 50,
-        borderRadius: 25,
-        backgroundColor: colour,
-        borderWidth: 3,
-        borderColor: t.surface,
-        alignItems: 'center',
-        justifyContent: 'center',
-        opacity: locked ? 0.55 : 1,
-        outlineColor: on ? t.accent : t.line,
-        outlineWidth: on ? 3 : 1,
-        outlineStyle: 'solid',
-      }}
+      style={{ width: 52, height: 52, borderRadius: 26, padding: 3, borderWidth: on ? 3 : 1, borderColor: on ? t.accent : t.line, opacity: locked ? 0.5 : 1 }}
     >
-      {locked ? <Icon name="lock" size={18} color="#ffffff" width={2.2} /> : null}
+      <View style={{ flex: 1, borderRadius: 26, backgroundColor: colour, alignItems: 'center', justifyContent: 'center' }}>{locked ? <Icon name="lock" size={18} color="#ffffff" width={2.2} /> : null}</View>
     </Pressable>
   );
 }

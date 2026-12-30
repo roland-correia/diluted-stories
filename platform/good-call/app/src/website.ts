@@ -1,7 +1,7 @@
 // The website's own rules, used here as they are (Metro watches apps/good-call/src),
-// so the app and the website can never disagree about points, streaks, achievements,
-// the daily goal, calendar reminders, the age groups that decide which courses show, or
-// what is in the spaces: games, articles, opportunities, the scam library and the community's rules.
+// so the app and the website can never disagree about the spaces, the ages, points,
+// streaks, achievements, the characters, the games, articles, opportunities, the scam
+// library or the community's rules.
 
 export {
   achievements,
@@ -11,7 +11,6 @@ export {
   dayKey,
   defaultCharacter,
   DAILY_GOAL,
-  DEFAULT_CAST,
   FALLBACK_NAME,
   formatDuration,
   longestStreak,
@@ -20,11 +19,14 @@ export {
   type Character,
   type Facts,
 } from '../../../../apps/good-call/src/lib/game';
-export { icsText, nextMoments, tomorrowEvening, type Reminder } from '../../../../apps/good-call/src/scripts/ics';
-export { DAYS_BETWEEN_EPISODES, seededShuffle } from '../../../../apps/good-call/src/lib/seasons';
-export { AGE_BADGE_BOX } from '../../../../apps/good-call/src/lib/cover-svg';
-export { AGE_BANDS, ageBadge, ageLabel, ageOf, DEFAULT_AGE } from '../../../../apps/good-call/src/lib/ages';
-export { channels, isSection, SECTIONS, spaces, type Channel, type ChannelId, type Space, type SpaceId } from '../../../../apps/good-call/src/lib/spaces';
+export { icsText, tomorrowEvening, type Reminder } from '../../../../apps/good-call/src/scripts/ics';
+export { AGE_BANDS, ageOf, suits } from '../../../../apps/good-call/src/lib/ages';
+export { characters, DEFAULT_CHARACTER, isCharacter, PORTRAIT } from '../../../../apps/good-call/src/lib/characters';
+export { BUBBLE, MARK_BOX, MARK_STROKE, TICK } from '../../../../apps/good-call/src/lib/logo';
+export { moduleIcon } from '../../../../apps/good-call/src/lib/module-icons';
+export { keyNow } from '../../../../apps/good-call/src/lib/moved';
+export { groupSlug, SITE_NAME, TAGLINE, type SetId } from '../../../../apps/good-call/src/lib/site';
+export { channels, isSection, SECTIONS, spaceOf, spaces, type Channel, type ChannelId, type Space, type SpaceId } from '../../../../apps/good-call/src/lib/spaces';
 export { articles, articlesIn, minutesToRead, type Article } from '../../../../apps/good-call/src/lib/articles';
 export { finders, KINDS, opportunities, type Kind, type Opportunity } from '../../../../apps/good-call/src/lib/opportunities';
 export { SCAM_GROUPS, SCAM_READERS, SCAMS_CHECKED, scams, scamSources, type Scam, type ScamGroup, type ScamReader } from '../../../../apps/good-call/src/lib/scam-library';
@@ -33,7 +35,6 @@ export {
   describe,
   gameOf,
   games,
-  gamesFor,
   LEVELS,
   levels,
   spoken,
@@ -50,3 +51,8 @@ export {
 export { cleanGames, dueSkills, emptyGames, explain, GAMES_KEY, howTo, levelOf, Round, roundUp, setLevel, wraps, type Feedback, type GamesRecord } from '../../../../apps/good-call/src/lib/games/practice';
 export { figureSvg } from '../../../../apps/good-call/src/lib/games/figures';
 export { checkPost, MAX_POST, type FilterResult } from '../../../../apps/good-call/src/lib/post-filter';
+
+import art from '../../../../apps/good-call/src/data/character-art.json';
+
+/** A character's drawing: SVG parts in a 200 by 200 box. */
+export const characterArt = art as Record<string, string>;

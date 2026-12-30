@@ -50,11 +50,17 @@ test('the catalogue leaves out hidden groups, older modules and withdrawn sex ed
 
   assert.deepEqual(await see(), ['respect-first/signals']);
 
+  // The app shows articles, games and spaces for the same age as the modules.
+  const age = async () => ((await call('GET', '/v1/catalogue', { as: pupil })).body as any).age;
+  assert.equal(await age(), 13);
+
   // A 16+ pupil in a 16+ school sees the 16+ module too.
   store.users.get(pupil)!.ageBand = '16to17';
   assert.deepEqual(await see(), ['respect-first/signals'], 'the school band still limits it');
+  assert.equal(await age(), 13);
   await call('PATCH', `/v1/orgs/${org.id}/settings`, { as: admin.id, body: { ageBand: '16+' } });
   assert.deepEqual(await see(), ['respect-first/signals', 'respect-first/porn']);
+  assert.equal(await age(), 16);
 
   // Withdrawn from sex education: the sex education module goes.
   store.users.get(pupil)!.withdrawnFromSexEducation = true;

@@ -55,7 +55,7 @@ function Return({ onBack }: { onBack: () => void }) {
         <Mark size={40} />
       </View>
       <Title>Welcome back</Title>
-      <Body muted>Ask your teacher for a return code. It opens the account you had before, with your answers.</Body>
+      <Body muted>Ask your teacher for a return code.</Body>
       <Field label="Return code" value={code} onChangeText={(v) => setCode(v.toUpperCase())} autoCapitalize="characters" autoCorrect={false} maxLength={20} onSubmit={() => !busy && comeBack()} />
       {error ? <Notice role="alert">{error}</Notice> : null}
       <Button label={busy ? 'Opening…' : 'Open my account'} onPress={comeBack} disabled={busy} />
@@ -102,9 +102,8 @@ function JoinClass({ onReturn }: { onReturn: () => void }) {
       <View style={{ alignItems: 'flex-start' }}>
         <Mark size={40} />
       </View>
-      <Title>Join</Title>
-      <Body muted>Your teacher has a code of six letters and numbers. Use your first name and the first letter of your surname only.</Body>
-      <Field label="Class code" value={code} onChangeText={(v) => setCode(v.toUpperCase())} autoCapitalize="characters" autoCorrect={false} maxLength={12} />
+      <Title>Join your class</Title>
+      <Field label="Class code" hint="Six letters and numbers, from your teacher" value={code} onChangeText={(v) => setCode(v.toUpperCase())} autoCapitalize="characters" autoCorrect={false} maxLength={12} />
       <Field label="First name and initial" value={name} onChangeText={setName} placeholder="For example, Sam K" autoCorrect={false} maxLength={30} />
       <Choice label="How old are you?" options={bands} value={band} onChange={setBand} />
       {error ? <Notice role="alert">{error}</Notice> : null}

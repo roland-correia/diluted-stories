@@ -106,15 +106,22 @@ export function createApp(deps: AppDeps): Router {
   const orgMembership = (user: User): Membership | undefined => store.membershipsOf(user.id)[0];
 
   function catalogueFor(user: User): Course[] {
-    const membership = orgMembership(user);
-    const settings = membership ? store.settingsOf(membership.orgId) : undefined;
     return visibleCourses(content, {
-      hiddenCourses: settings?.hiddenCourses ?? [],
-      orgAge: settings ? orgAgeOf(settings.ageBand) : 18,
-      userAge: ageOf(user.ageBand),
+      hiddenCourses: settingsFor(user)?.hiddenCourses ?? [],
+      ...agesFor(user),
       withdrawnFromSexEducation: user.withdrawnFromSexEducation,
     });
   }
+
+  const settingsFor = (user: User) => {
+    const membership = orgMembership(user);
+    return membership ? store.settingsOf(membership.orgId) : undefined;
+  };
+  /** Someone sees what suits both their own age and their school's setting. */
+  const agesFor = (user: User) => {
+    const settings = settingsFor(user);
+    return { orgAge: settings ? orgAgeOf(settings.ageBand) : 18, userAge: ageOf(user.ageBand) };
+  };
 
   /** A module as this person sees it, or nothing if they can't. */
   const moduleFor = (user: User, courseId: string, moduleId: string) => catalogueFor(user).find((c) => c.id === courseId)?.modules.find((m) => m.id === moduleId);
@@ -316,9 +323,12 @@ export function createApp(deps: AppDeps): Router {
       };
     }
     const user = userOf(req);
+    const { orgAge, userAge } = agesFor(user);
     return {
       body: {
         version: content.version,
+        // The age everything else in the app is shown for: articles, games and spaces.
+        age: Math.min(orgAge, userAge),
         courses: catalogueFor(user).map((c) => ({
           id: c.id,
           name: c.name,
