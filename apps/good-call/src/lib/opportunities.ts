@@ -12,10 +12,10 @@
 
 export const KINDS = {
   job: 'Jobs',
-  training: 'Training & funding',
+  training: 'Training',
   volunteering: 'Volunteering',
-  experience: 'Work experience',
-  voice: 'Have your say',
+  experience: 'Experience',
+  voice: 'Panels',
 } as const;
 export type Kind = keyof typeof KINDS;
 

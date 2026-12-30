@@ -3,6 +3,7 @@
 // brand button for About), the reading settings, toasts for anything earned, bottom
 // sheets, and the footer.
 
+import { longestWord } from '../../../client/src/text-scale';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Animated, Easing, Keyboard, Linking, Modal, Platform, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -56,11 +57,11 @@ export function Sheet({ open, onClose, title, children, footer }: { open: boolea
 // ---------------------------------------------------------------- reading settings
 
 /** The website's segmented choice: a row of boxes, the chosen one ticked. */
-export function Segmented<V extends string>({ legend, options, value, onChange, note }: { legend: string; options: [V, string][]; value: V; onChange: (v: V) => void; note?: string }) {
+export function Segmented<V extends string>({ legend, hideLegend, options, value, onChange, note }: { legend: string; hideLegend?: boolean; options: [V, string][]; value: V; onChange: (v: V) => void; note?: string }) {
   const t = useTheme();
   return (
     <View style={{ gap: 8 }} accessibilityRole="radiogroup" accessibilityLabel={legend}>
-      <T w={700}>{legend}</T>
+      {hideLegend ? null : <T w={700}>{legend}</T>}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
         {options.map(([v, label]) => {
           const on = v === value;
@@ -169,22 +170,22 @@ function ReadingSettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
     if (voice === 'idle') setHearing(false);
   }, [voice]);
   return (
-    <Sheet open={open} onClose={close} title="Reading settings" footer={<Button label="Done" onPress={close} />}>
+    <Sheet open={open} onClose={close} title="Settings" footer={<Button label="Done" onPress={close} />}>
       <View>
-      <Fold {...fold('text', 'Text and colour')}>
-      <Segmented legend="Text size" value={settings.size} onChange={set('size')} options={[['sm', 'Smaller'], ['md', 'Default'], ['lg', 'Larger']]} />
+      <Fold {...fold('text', 'Display')}>
+      <Segmented legend="Size" value={settings.size} onChange={set('size')} options={[['sm', 'Smaller'], ['md', 'Default'], ['lg', 'Larger']]} />
       <Segmented legend="Spacing" value={settings.space} onChange={set('space')} options={[['normal', 'Default'], ['roomy', 'Roomy']]} />
-      <Segmented legend="Text alignment" value={settings.align} onChange={set('align')} options={[['left', 'Left (easier to read)'], ['justify', 'Justified']]} />
+      <Segmented legend="Alignment" value={settings.align} onChange={set('align')} options={[['left', 'Left (easier to read)'], ['justify', 'Justified']]} />
       <Segmented legend="Background" value={settings.bg} onChange={set('bg')} options={[['auto', 'Auto'], ['soft', 'Soft'], ['cream', 'Cream'], ['dark', 'Dark']]} />
       </Fold>
-      <Fold {...fold('calm', 'Calm and focus')}>
+      <Fold {...fold('calm', 'Focus')}>
       <Segmented legend="Movement" value={settings.motion} onChange={set('motion')} options={[['gentle', 'Gentle'], ['still', 'Still']]} note="Still stops the pictures and buttons moving." />
       <Segmented
-        legend="Points and streaks"
+        legend="Points"
         value={settings.rewards}
         onChange={set('rewards')}
         options={[['show', 'Show'], ['hide', 'Hide']]}
-        note="Hiding them also hides the daily goal and achievements. Nothing you have earned is lost."
+        note="Hide also removes streaks, the daily goal and achievements. Nothing you have earned is lost."
       />
       <Segmented
         legend="Breaks"
@@ -194,9 +195,10 @@ function ReadingSettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
         note="When to offer a short break. Never in the middle of a question."
       />
       </Fold>
-      <Fold {...fold('voice', 'Read aloud')}>
+      <Fold {...fold('voice', 'Voice')}>
       <Segmented
         legend="Read-aloud voice"
+        hideLegend
         value={settings.voice}
         onChange={(v) => {
           stopSpeaking();
@@ -219,7 +221,7 @@ function ReadingSettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
         }}
       />
       </Fold>
-      <Fold {...fold('see', 'What you see')}>
+      <Fold {...fold('see', 'Sections')}>
       <SectionSwitches />
       </Fold>
       </View>
@@ -227,7 +229,7 @@ function ReadingSettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
   );
 }
 
-/** "What you see": sections of the spaces that can be switched off, as on the website. */
+/** "Sections": parts of the spaces that can be switched off, as on the website. */
 function SectionSwitches() {
   const t = useTheme();
   const { settings, setSetting } = useSettings();
@@ -433,7 +435,7 @@ export function AppBar({ streak, points, onHome, onStreak, onPoints, extra }: { 
           </Chip>
           </>
           ) : null}
-          <RoundButton label="Reading settings" onPress={openSettings} text="Aa" />
+          <RoundButton label="Settings" onPress={openSettings} text="Aa" />
         </View>
       </View>
     </View>
@@ -456,7 +458,7 @@ export function StaffBar() {
             </T>
           </View>
         </View>
-        <RoundButton label="Reading settings" onPress={openSettings} text="Aa" />
+        <RoundButton label="Settings" onPress={openSettings} text="Aa" />
       </View>
     </View>
   );
@@ -569,6 +571,8 @@ export function TabBar({ current, onTab }: { current: Tab; onTab: (tab: Tab) => 
   // The names grow with the phone's text size as far as the longest, Explore, still fits its tab.
   const tabWidth = (Math.min(width - 24, COLUMN) - 16) / 5;
   const labelScale = Math.max(1, tabWidth / (t.rem * 3.1));
+  // Where larger reading text leaves too little room, all four shrink together.
+  const labelRoom = (label: string) => (tabWidth * longestWord(label)) / longestWord('Explore');
   const typing = useAndroidKeyboard();
   const items: { tab: Tab; label: string; icon: IconName }[] = [
     { tab: 'home', label: 'Home', icon: 'home' },
@@ -603,7 +607,7 @@ export function TabBar({ current, onTab }: { current: Tab; onTab: (tab: Tab) => 
               style={{ flex: 1, minHeight: 56, borderRadius: 16, alignItems: 'center', justifyContent: 'center', gap: 2, backgroundColor: on ? t.surface2 : 'transparent' }}
             >
               <Icon name={item.icon} size={26} color={on ? t.accent : t.muted} width={1.9} />
-              <T size="xs" w={600} lh={1.2} lines={1} max={labelScale} color={on ? t.ink : t.muted}>
+              <T size="xs" w={600} lh={1.2} lines={1} max={labelScale} fit={labelRoom(item.label)} color={on ? t.ink : t.muted}>
                 {item.label}
               </T>
             </Pressable>
@@ -637,7 +641,7 @@ export function Footer() {
   const links: [string, string][] = [
     ['Parents', `${WEBSITE}/parents/`],
     ['Schools', `${WEBSITE}/schools/`],
-    ['Our journey', `${WEBSITE}/journey/`],
+    ['Journey', `${WEBSITE}/journey/`],
     ['Disclaimer', `${WEBSITE}/disclaimer/`],
     ['Privacy', `${WEBSITE}/privacy/`],
     ['Accessibility', `${WEBSITE}/accessibility/`],

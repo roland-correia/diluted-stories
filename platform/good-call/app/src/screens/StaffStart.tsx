@@ -77,7 +77,7 @@ export function StaffStart({ onBack, onReady }: { onBack: () => void; onReady: (
   return (
     <Screen>
       <TextButton label="‹ Back" onPress={onBack} />
-      <Title>For schools</Title>
+      <Title>Schools</Title>
       <Body muted>Teachers and school staff sign in here. Pupils join with the code their teacher gives them.</Body>
       <Choice label="What would you like to do?" options={paths} value={path} onChange={choose} />
 

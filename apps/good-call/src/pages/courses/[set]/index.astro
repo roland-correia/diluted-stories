@@ -36,7 +36,6 @@ const topics: Section[] = sectioned.length > 0 ? sectioned : [{ id, name: set.na
 const minutes = Math.max(5, Math.round((scenarios.length * 1.5) / 5) * 5);
 const reader = href(`/practice/${id}/`);
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
-const isWork = set.group === 'work';
 // Courses that follow the RSE guidance label each module, so parents and schools can see
 // which parts count as sex education (see /parents/).
 const hasStrands = topics.some((topic) => topic.strand);
@@ -57,7 +56,7 @@ const practice = gamesFor(id);
           <button type="button" class="iconbtn round" data-save aria-pressed="false" aria-label="Save this course to your profile" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11v16l-5.5-4-5.5 4z"></path></svg>
           </button>
-          <button type="button" class="iconbtn round" data-open-settings aria-haspopup="dialog" aria-label="Reading settings">Aa</button>
+          <button type="button" class="iconbtn round" data-open-settings aria-haspopup="dialog" aria-label="Settings">Aa</button>
         </span>
       </div>
 
@@ -78,7 +77,7 @@ const practice = gamesFor(id);
     </div>
 
     <section class="group course-text" aria-labelledby="about-title">
-      <h2 id="about-title">About this course</h2>
+      <h2 id="about-title">About</h2>
       {
         'introYounger' in set ? (
           <>
@@ -103,6 +102,7 @@ const practice = gamesFor(id);
                   <Scene spec={sceneForTopic(id, topic.id)} seed={`${id}/${topic.id}`} size="thumb" />
                   <span>
                     <b>{topic.name}</b>
+                    {topic.name !== set.name && <small class="topic-blurb">{topic.blurb}</small>}
                     {topic.strand && <em class={`strand strand-${topic.strand}`}>{strands[topic.strand].short}</em>}
                     <small data-topic-status>{plural(topic.scenarios.length, 'question')}</small>
                   </span>
@@ -116,7 +116,7 @@ const practice = gamesFor(id);
         hasStrands && (
           <p class="fine">
             Each module is marked as relationships or sex education, as the government's RSE guidance defines them.
-            The school decides; these labels are our suggestion. <a href={href('/parents/')}>For parents and carers</a>
+            The school decides; these labels are our suggestion. <a href={href('/parents/')}>Parents</a>
           </p>
         )
       }
@@ -125,7 +125,7 @@ const practice = gamesFor(id);
     {
       practice.length > 0 && (
         <section class="group" aria-labelledby="games-title" data-section="games">
-          <h2 id="games-title">Practise with a game</h2>
+          <h2 id="games-title">Games</h2>
           <ul class="game-list">
             {practice.map((game) => (
               <li>
@@ -140,7 +140,7 @@ const practice = gamesFor(id);
     {
       joinsName && (
         <section class="card" aria-labelledby="unlock-title">
-          <h2 id="unlock-title">Finish it to unlock</h2>
+          <h2 id="unlock-title">Unlocks</h2>
           <div style="display:flex;gap:1rem;align-items:center">
             <span class="avatar-slot" style="width:4.5rem;height:4.5rem;flex:none" data-unlock-cast={joins} aria-hidden="true" />
             <p>
@@ -153,7 +153,7 @@ const practice = gamesFor(id);
     }
 
     <section class="card" id="charities" aria-labelledby="charities-title">
-      <h2 id="charities-title">Charities connected to this course</h2>
+      <h2 id="charities-title">Charities</h2>
       <p>
         You collect points as you learn. We are working on turning points into real donations to charities like these.
         That is not switched on yet, so for now your points simply add up.
@@ -178,7 +178,7 @@ const practice = gamesFor(id);
     </section>
 
     <details class="support">
-      <summary>{isWork ? 'What employers look for' : 'Key principles'}</summary>
+      <summary>Principles</summary>
       <ul class="ticks course-text" style="padding: 0 1rem 1rem">
         {set.rules.map((rule) => <li>{rule}</li>)}
       </ul>

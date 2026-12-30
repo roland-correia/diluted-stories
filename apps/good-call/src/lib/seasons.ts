@@ -23,14 +23,14 @@ export const DAYS_BETWEEN_EPISODES = 7;
 export const seasons: Season[] = [
   {
     id: 'group-chat',
-    name: 'Group chat',
+    name: 'Chats',
     blurb: 'Growing up online, one week at a time: pile-ons, nudes and the law, scams, fakes, strangers and the feed. For ages 13 and up.',
     set: 'online-teen',
     episodes: ['chat', 'nudes', 'scams', 'ai', 'strangers', 'feeds'],
   },
   {
     id: 'test-ready',
-    name: 'Test ready',
+    name: 'Tests',
     blurb: "Get ready for employers' online tests, one kind a week: work style questions, judgement tests, in-trays and video interviews.",
     set: 'work-tests',
     episodes: ['tests', 'style', 'warehouse', 'public', 'in-tray', 'video'],

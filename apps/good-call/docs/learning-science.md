@@ -100,7 +100,8 @@ sex and online harm.
   then settles. "Still", under Aa, stops all movement, as the device's own reduced motion setting does.
 - Long lists open as short ones. An opportunity shows what, who, where and how long is left; the scam library
   opens as its seven groups; the profile shows the achievements earned and the next four. The rest is one tap away.
-- The settings are in four short groups, with one open at a time. Long guides start with "On this page".
+- The settings are in four short groups, with one open at a time. Long guides start with their contents.
+- Names are one word: Career, Library, Patterns. The line under each says exactly what is inside.
 - Labels are in sentence case. Headings are bold and body text is not.
 
 **Why.** W3C's guidance for people with cognitive and learning disabilities advises avoiding dense text with

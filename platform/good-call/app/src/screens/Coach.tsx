@@ -85,7 +85,7 @@ export function Coach({ profile, course, onBack }: { profile: Profile; course?: 
       }
     >
       <TextButton label="‹ Back" onPress={onBack} />
-      <Title>Ask the coach</Title>
+      <Title>Coach</Title>
       {course ? <Body muted>About {course.name}</Body> : null}
       <Notice>The coach is an AI, not a person. It can get things wrong. Don't tell it your full name, where you live, or anything private.</Notice>
       {error ? <Notice role="alert">{error}</Notice> : null}

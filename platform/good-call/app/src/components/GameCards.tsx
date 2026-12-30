@@ -61,7 +61,7 @@ function GameCard({ game }: { game: Game }) {
 export function MixCard() {
   const nav = useNav();
   const done = useRecord().games.mixes.includes(dayKey());
-  return <Card strong title="Today's mix" text={done ? "Done for today. There's a new one tomorrow, or play again now." : 'Five short questions from five different games.'} icon={channels.games.icon} colour="#005c4c" onPress={() => nav.push({ name: 'game', id: 'mix' })} />;
+  return <Card strong title="Mix" text={done ? "Done for today. There's a new one tomorrow, or play again now." : 'Five short questions from five different games.'} icon={channels.games.icon} colour="#005c4c" onPress={() => nav.push({ name: 'game', id: 'mix' })} />;
 }
 
 /** The games that go with a course. */
@@ -72,7 +72,7 @@ export function CourseGames({ course }: { course: string }) {
   return (
     <View style={{ gap: t.rem * 0.8 }}>
       <T size="lg" w={700} lh={1.2} header>
-        Practise with a game
+        Games
       </T>
       {list.map((game) => (
         <GameCard key={game.id} game={game} />
@@ -92,7 +92,7 @@ export function GameList({ onResearch }: { onResearch?: () => void }) {
       ))}
       <View style={{ gap: t.rem * 0.8, marginTop: t.rem * 0.4 }}>
         <T size="lg" w={700} lh={1.2} header>
-          Why these games
+          Why
         </T>
         <T reading>
           People get better at what they practise, so each game copies a real task: a kind of test question, or something you would do at work. Every answer is explained, and what you miss comes back until it sticks.

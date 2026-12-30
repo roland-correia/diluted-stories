@@ -173,7 +173,7 @@ export function About({ scroll }: { scroll: RefObject<ScrollViewInstance | null>
 
       <View style={{ gap: 12 }}>
         <T size="lg" w={700} lh={1.3} header>
-          What we stand for
+          Values
         </T>
         <View style={[card(t), { paddingHorizontal: t.rem, paddingVertical: 4 }]}>
           {values.map((v, i) => (
@@ -235,7 +235,7 @@ export function About({ scroll }: { scroll: RefObject<ScrollViewInstance | null>
 
       <View style={{ gap: 12 }}>
         <T size="lg" w={700} lh={1.3} header>
-          About points
+          Points
         </T>
         <T color={t.muted}>You collect points as you learn.</T>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.rem * 0.7 }}>
@@ -264,7 +264,7 @@ export function About({ scroll }: { scroll: RefObject<ScrollViewInstance | null>
       <View style={{ alignItems: 'center', gap: t.rem * 0.8, paddingVertical: t.rem * 1.4, paddingHorizontal: t.rem * 1.2, borderRadius: 24, borderWidth: 1, borderColor: mix(t.gold, 35, t.line), backgroundColor: mix(t.goldSoft, 70, t.surface) }}>
         <Chip svg={icon.heart} gold />
         <T size="lg" w={700} header>
-          Support Good Call
+          Support
         </T>
         <T color={t.muted}>
           Good Call is free, with no account and no tracking, so that anyone can practise the moments that matter. If you would like to help us write more courses and reach more schools, colleges and NGOs, you will soon be able to donate to Good Call directly.

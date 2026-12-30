@@ -80,7 +80,7 @@ export interface Achievement {
 export const achievements: Achievement[] = [
   {
     id: 'first-call',
-    name: 'First call',
+    name: 'Starter',
     goal: 'Answer your first question.',
     praise: 'Every course starts with one.',
     icon: 'spark',
@@ -88,7 +88,7 @@ export const achievements: Achievement[] = [
   },
   {
     id: 'good-instincts',
-    name: 'Good instincts',
+    name: 'Instinct',
     goal: 'Make 10 good calls.',
     praise: 'Your judgement is getting sharper.',
     icon: 'target',
@@ -96,7 +96,7 @@ export const achievements: Achievement[] = [
   },
   {
     id: 'sound-judgement',
-    name: 'Sound judgement',
+    name: 'Judgement',
     goal: 'Make 50 good calls.',
     praise: 'Fifty times you made the call that respects everyone.',
     icon: 'eye',
@@ -112,7 +112,7 @@ export const achievements: Achievement[] = [
   },
   {
     id: 'first-book',
-    name: 'First book finished',
+    name: 'Finisher',
     goal: 'Finish every question in a course.',
     praise: 'A whole course, start to finish.',
     icon: 'book',
@@ -128,7 +128,7 @@ export const achievements: Achievement[] = [
   },
   {
     id: 'time-well-spent',
-    name: 'Time well spent',
+    name: 'Timekeeper',
     goal: 'Spend 1 hour learning on Good Call.',
     praise: 'An hour of practice for the moments that count.',
     icon: 'clock',
@@ -136,7 +136,7 @@ export const achievements: Achievement[] = [
   },
   {
     id: 'deep-learner',
-    name: 'Deep learner',
+    name: 'Dedicated',
     goal: 'Spend 5 hours learning on Good Call.',
     praise: 'Five hours in. Unlocks a gold background for your character.',
     icon: 'hourglass',
@@ -144,7 +144,7 @@ export const achievements: Achievement[] = [
   },
   {
     id: 'on-a-roll',
-    name: 'On a roll',
+    name: 'Momentum',
     goal: 'Learn on 3 days in a row.',
     praise: 'Three days running.',
     icon: 'flame',
@@ -152,7 +152,7 @@ export const achievements: Achievement[] = [
   },
   {
     id: 'week-strong',
-    name: 'Week strong',
+    name: 'Weeklong',
     goal: 'Learn on 7 days in a row.',
     praise: 'A full week. Unlocks a racing green background for your character.',
     icon: 'fire',
@@ -160,7 +160,7 @@ export const achievements: Achievement[] = [
   },
   {
     id: 'point-collector',
-    name: 'Point collector',
+    name: 'Collector',
     goal: 'Collect 500 points.',
     praise: 'Five hundred points, and counting.',
     icon: 'heart',
@@ -176,7 +176,7 @@ export const achievements: Achievement[] = [
   },
   {
     id: 'warmed-up',
-    name: 'Warmed up',
+    name: 'Regular',
     goal: 'Finish the daily mix of games on 5 different days.',
     praise: 'Five short sessions. Little and often is what makes it stick.',
     icon: 'grid',
@@ -184,7 +184,7 @@ export const achievements: Achievement[] = [
   },
   {
     id: 'make-it-yours',
-    name: 'Make it yours',
+    name: 'Original',
     goal: 'Name and style your character.',
     praise: 'Your character is ready for the scenarios.',
     icon: 'person',

@@ -574,7 +574,7 @@ Full body, head to toe, with both feet fully in the picture. No text.
 
 ### Leila (`leila`)
 
-Adult. Unlocked by Sex, consent and healthy relationships.
+Adult. Unlocked by Consent.
 
 **idle** (new chat)
 
@@ -644,7 +644,7 @@ Full body, head to toe, with both feet fully in the picture. No text.
 
 ### Marcus (`marcus`)
 
-Adult. Unlocked by Respect First.
+Adult. Unlocked by Respect.
 
 **idle** (new chat)
 
@@ -714,7 +714,7 @@ Full body, head to toe, with both feet fully in the picture. No text.
 
 ### Jin (`jin`)
 
-Adult. Unlocked by Dating, apps and online life.
+Adult. Unlocked by Dating.
 
 **idle** (new chat)
 
@@ -784,7 +784,7 @@ Full body, head to toe, with both feet fully in the picture. No text.
 
 ### Yusuf (`yusuf`)
 
-Adult. Unlocked by Race and equality.
+Adult. Unlocked by Race.
 
 **idle** (new chat)
 
@@ -854,7 +854,7 @@ Full body, head to toe, with both feet fully in the picture. No text.
 
 ### Hana (`hana`)
 
-Adult. Unlocked by The early weeks: 0 to 3 months.
+Adult. Unlocked by Newborn.
 
 **idle** (new chat)
 
@@ -924,7 +924,7 @@ Full body, head to toe, with both feet fully in the picture. No text.
 
 ### Nia (`nia`)
 
-Adult. Unlocked by Infancy: 3 to 12 months.
+Adult. Unlocked by Baby.
 
 **idle** (new chat)
 
@@ -994,7 +994,7 @@ Full body, head to toe, with both feet fully in the picture. No text.
 
 ### Ollie (`ollie`)
 
-Adult. Unlocked by The toddler years: 1 to 3.
+Adult. Unlocked by Toddler.
 
 **idle** (new chat)
 
@@ -1064,7 +1064,7 @@ Full body, head to toe, with both feet fully in the picture. No text.
 
 ### Rosa (`rosa`)
 
-Adult. Unlocked by The pre-school years: 3 to 5.
+Adult. Unlocked by Pre-school.
 
 **idle** (new chat)
 
@@ -1134,7 +1134,7 @@ Full body, head to toe, with both feet fully in the picture. No text.
 
 ### Dev (`dev`)
 
-Adult. Unlocked by The primary years: 5 to 11.
+Adult. Unlocked by Primary.
 
 **idle** (new chat)
 
@@ -1204,7 +1204,7 @@ Full body, head to toe, with both feet fully in the picture. No text.
 
 ### Zoe (`zoe`)
 
-Teen. Unlocked by Adolescence: 11 to 18.
+Teen. Unlocked by Teens.
 
 **idle** (new chat)
 
@@ -1274,7 +1274,7 @@ Full body, head to toe, with both feet fully in the picture. No text.
 
 ### Elena (`elena`)
 
-Adult. Unlocked by Adoption, fostering and kinship care.
+Adult. Unlocked by Adoption.
 
 **idle** (new chat)
 
@@ -1344,7 +1344,7 @@ Full body, head to toe, with both feet fully in the picture. No text.
 
 ### Finn (`finn`)
 
-Adult. Unlocked by Parental wellbeing.
+Adult. Unlocked by Wellbeing.
 
 **idle** (new chat)
 
@@ -1414,7 +1414,7 @@ Full body, head to toe, with both feet fully in the picture. No text.
 
 ### Aisha (`aisha`)
 
-Adult. Unlocked by Interview skills.
+Adult. Unlocked by Interviews.
 
 **idle** (new chat)
 
@@ -1484,7 +1484,7 @@ Full body, head to toe, with both feet fully in the picture. No text.
 
 ### Theo (`theo`)
 
-Adult. Unlocked by Office and administration.
+Adult. Unlocked by Office.
 
 **idle** (new chat)
 
@@ -1554,7 +1554,7 @@ Full body, head to toe, with both feet fully in the picture. No text.
 
 ### Lucas (`lucas`)
 
-Adult. Unlocked by Customer service.
+Adult. Unlocked by Customers.
 
 **idle** (new chat)
 

@@ -1,4 +1,4 @@
-// "First things first": put the jobs in order, as in an in-tray exercise. Safety comes
+// "Priorities": put the jobs in order, as in an in-tray exercise. Safety comes
 // first, then whatever is due soonest or is holding somebody else up, then the rest.
 // The details that decide it (the time, who is waiting) are always in the question.
 

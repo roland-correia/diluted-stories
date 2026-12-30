@@ -1,4 +1,4 @@
-// Reading settings: text size, spacing, text alignment, background, movement,
+// Settings: text size, spacing, text alignment, background, movement,
 // points and streaks, the read-aloud voice and when to offer a break.
 // Saved in this browser's localStorage. The tiny inline script in Base.astro
 // applies them before first paint; this file wires up the dialog and saves changes.

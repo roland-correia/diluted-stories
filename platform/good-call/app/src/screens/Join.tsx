@@ -102,7 +102,7 @@ function JoinClass({ onReturn }: { onReturn: () => void }) {
       <View style={{ alignItems: 'flex-start' }}>
         <Mark size={40} />
       </View>
-      <Title>Join your class</Title>
+      <Title>Join</Title>
       <Body muted>Your teacher has a code of six letters and numbers. Use your first name and the first letter of your surname only.</Body>
       <Field label="Class code" value={code} onChangeText={(v) => setCode(v.toUpperCase())} autoCapitalize="characters" autoCorrect={false} maxLength={12} />
       <Field label="First name and initial" value={name} onChangeText={setName} placeholder="For example, Sam K" autoCorrect={false} maxLength={30} />

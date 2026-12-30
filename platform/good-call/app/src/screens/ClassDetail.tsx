@@ -133,7 +133,7 @@ export function ClassDetail({ classId, onBack }: { classId: string; onBack: () =
         </>
       )}
 
-      <Heading>Class code</Heading>
+      <Heading>Code</Heading>
       <Card>
         <Text allowFontScaling={false} accessibilityLabel={`Class code ${cls.code.split('').join(' ')}`} selectable style={{ ...t.font(800), color: t.ink, ...t.text(34), letterSpacing: 4, textAlign: 'center' }}>
           {cls.code}
@@ -194,7 +194,7 @@ export function ClassDetail({ classId, onBack }: { classId: string; onBack: () =
         </Card>
       ))}
 
-      <Heading>How the class is doing</Heading>
+      <Heading>Results</Heading>
       <ResultsView results={results} />
 
       <Heading>Episodes</Heading>

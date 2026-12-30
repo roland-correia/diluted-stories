@@ -20,7 +20,7 @@ import { Chevron, Fold } from '../components/shell';
 import { useOpportunities } from '../opportunities';
 import { useSession } from '../session';
 import { mix, useSettings, useTheme } from '../theme';
-import { Button, COLUMN, Kicker, Screen, T, TextButton } from '../ui';
+import { Button, COLUMN, Kicker, Screen, T, TextButton, useRoom } from '../ui';
 import { speak, stopSpeaking, useVoiceStatus } from '../voice';
 import {
   articles,
@@ -75,10 +75,10 @@ export function useSpaces() {
 
 // ---------------------------------------------------------------- pieces
 
-/** Wide enough that a space's name under its tile never breaks mid-word, at any text size. */
+/** Each tile is as wide as its name, and never narrower than this, so no name breaks mid-word at any text size. */
 function useTileWidth() {
   const t = useTheme();
-  return t.rem * 6 * Math.max(1, t.scale);
+  return t.rem * 4.2;
 }
 
 function Tile({ svg, colour, size }: { svg: string; colour: string; size?: number }) {
@@ -321,14 +321,14 @@ export function SpaceRow() {
   if (open.length === 0) return null;
   return (
     <Group title="Spaces">
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -t.rem * 1.15 }} contentContainerStyle={{ gap: t.rem * 0.35, paddingHorizontal: t.rem * 1.15, flexGrow: 1 }}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -t.rem * 1.15 }} contentContainerStyle={{ gap: t.rem * 0.2, paddingHorizontal: t.rem * 1.15, flexGrow: 1 }}>
         {open.map((space) => (
           <Pressable
             key={space.id}
             accessibilityRole="button"
             accessibilityLabel={`${space.name} space`}
             onPress={() => nav.push({ name: 'space', id: space.id })}
-            style={({ pressed }) => ({ flexGrow: 1, width: tile, alignItems: 'center', gap: t.rem * 0.45, paddingVertical: 6, borderRadius: 14, opacity: pressed ? 0.7 : 1 })}
+            style={({ pressed }) => ({ flexGrow: 1, minWidth: tile, paddingHorizontal: t.rem * 0.25 * t.scale, alignItems: 'center', gap: t.rem * 0.45, paddingVertical: 6, borderRadius: 14, opacity: pressed ? 0.7 : 1 })}
           >
             <Tile svg={space.icon} colour={space.colour} />
             <T size="xs" w={600} lh={1.3} align="center">
@@ -346,6 +346,7 @@ export function SpaceRow() {
 export function Spaces() {
   const t = useTheme();
   const nav = useNav();
+  const room = useRoom();
   const { age, shows, open, channelsOf, read } = useSpaces();
   const soon = useOpportunities(age).slice(0, 3);
   const work = open.some((s) => s.id === 'work');
@@ -371,7 +372,7 @@ export function Spaces() {
           <Pressable accessibilityRole="button" accessibilityLabel={`${space.name}. ${space.blurb}`} onPress={() => nav.push({ name: 'space', id: space.id })} style={{ flexDirection: 'row', gap: t.rem * 0.9 }}>
             <Tile svg={space.icon} colour={space.colour} />
             <View style={{ flex: 1, gap: 3 }}>
-              <T size="md" w={700} lh={1.3}>
+              <T size="md" w={700} lh={1.3} fit={room - t.rem * 5.65 - 2}>
                 {space.name}
               </T>
               <T size="sm" color={t.muted} lh={1.5}>
@@ -397,7 +398,7 @@ export function Spaces() {
         </View>
       ))}
       {work && shows('opportunities') && soon.length ? (
-        <Group title="Closing soon">
+        <Group title="Deadlines">
           {soon.map((item) => (
             <OpportunityCard key={item.id} item={item} />
           ))}
@@ -405,7 +406,7 @@ export function Spaces() {
         </Group>
       ) : null}
       {shows('articles') && reads.length ? (
-        <Group title="Good to read">
+        <Group title="Articles">
           {reads.map((article) => (
             <ArticleCard key={article.id} article={article} />
           ))}
@@ -423,6 +424,7 @@ export function SpaceScreen({ id, channel }: { id: SpaceId; channel?: ChannelId 
   const t = useTheme();
   const nav = useNav();
   const openSettings = useOpenSettings();
+  const room = useRoom();
   const { width } = useWindowDimensions();
   const { open, channelsOf, read, shows } = useSpaces();
   const space = open.find((s) => s.id === id);
@@ -436,7 +438,7 @@ export function SpaceScreen({ id, channel }: { id: SpaceId; channel?: ChannelId 
   const bar = (
     <View style={{ width: '100%', maxWidth: wide ? undefined : COLUMN + t.rem * 2.3, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: t.rem * 4, paddingHorizontal: t.rem * 1.15 }}>
       <RoundButton label="Back" icon="back" onPress={back} />
-      <RoundButton label="Reading settings" text="Aa" onPress={openSettings} />
+      <RoundButton label="Settings" text="Aa" onPress={openSettings} />
     </View>
   );
   const tabs = <TabBar current="spaces" onTab={(tab) => nav.reset({ name: 'tabs', tab })} />;
@@ -455,7 +457,7 @@ export function SpaceScreen({ id, channel }: { id: SpaceId; channel?: ChannelId 
   const intro = (
     <View style={{ gap: 6 }}>
       {current ? <Kicker>{space.name}</Kicker> : null}
-      <T size="2xl" w={700} lh={1.2} header>
+      <T size="2xl" w={700} lh={1.2} header fit={room}>
         {current ? channels[current].name : space.name}
       </T>
       <T size="md" color={t.muted} lh={1.5}>
@@ -529,7 +531,7 @@ function SpaceRail({ wide, open, current, onSpace }: { wide: boolean; open: Spac
         aria-current={on ? 'true' : undefined}
         onPress={() => onSpace(space.id)}
         onLayout={on ? (e) => onItem(e.nativeEvent.layout.x, e.nativeEvent.layout.width) : undefined}
-        style={{ width: wide ? '100%' : tile, alignItems: 'center', gap: 5 }}
+        style={{ ...(wide ? { width: '100%' as const } : { minWidth: tile, paddingHorizontal: t.rem * 0.25 * t.scale }), alignItems: 'center', gap: 5 }}
       >
         <View style={{ width: d + 10, height: d + 10, borderRadius: 19, borderWidth: 2, borderColor: on ? t.accent : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
           <Tile svg={space.icon} colour={space.colour} />
@@ -595,7 +597,7 @@ function Latest({ space, onChannel }: { space: Space; onChannel: (id: ChannelId)
   return (
     <>
       {list.includes('opportunities') && soon.length ? (
-        <Group title="Closing soon">
+        <Group title="Deadlines">
           {soon.map((item) => (
             <OpportunityCard key={item.id} item={item} />
           ))}
@@ -604,9 +606,9 @@ function Latest({ space, onChannel }: { space: Space; onChannel: (id: ChannelId)
       ) : null}
       {list.includes('games') ? <MixCard /> : null}
       <Courses space={space} />
-      {list.includes('library') ? <Feature title="The scam library" text={`${scams.length} scams, in plain words. Search for the one you were sent.`} icon={channels.library.icon} colour={space.colour} onPress={() => onChannel('library')} /> : null}
+      {list.includes('library') ? <Feature title="Library" text={`${scams.length} scams, in plain words. Search for the one you were sent.`} icon={channels.library.icon} colour={space.colour} onPress={() => onChannel('library')} /> : null}
       {list.includes('articles') && reads.length ? (
-        <Group title="Good to read">
+        <Group title="Articles">
           {reads.slice(0, 3).map((article) => (
             <ArticleCard key={article.id} article={article} />
           ))}
@@ -641,7 +643,7 @@ function Courses({ space, grid }: { space: Space; grid?: boolean }) {
     );
   }
   return (
-    <Group title={books.length === 1 ? 'The course' : 'Courses'}>
+    <Group title="Courses">
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -t.rem * 1.15 }} contentContainerStyle={{ gap: t.rem * 0.9, paddingHorizontal: t.rem * 1.15, paddingVertical: 7 }}>
         {books.map((course) => book(course))}
       </ScrollView>
@@ -687,12 +689,12 @@ function Opportunities() {
         <OpportunityCard key={item.id} item={item} />
       ))}
       {shown.length === 0 ? <T color={t.muted}>Nothing open here for your age group today. Try another kind, or the places below.</T> : null}
-      <Group title="Keep looking">
+      <Group title="More">
         {finders.map((finder) => (
           <LinkRow key={finder.name} name={finder.name} url={finder.url} text={finder.text} />
         ))}
       </Group>
-      <Group title="How we choose these">
+      <Group title="About">
         <T reading>
           We read each one on the organisation's own page, and link straight to it. We also search LinkedIn, and leave out anything we find there. That means we looked, not that it can never appear there.
         </T>
@@ -751,10 +753,10 @@ function ScamLibrary() {
       {!terms.length || reader ? (
         <View style={{ gap: 8 }}>
           <T size="sm" w={600}>
-            Good to know if you are
+            For
           </T>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-            <Pill label="anyone" on={reader === null} onPress={() => setReader(null)} />
+            <Pill label="Everyone" on={reader === null} onPress={() => setReader(null)} />
             {(Object.keys(SCAM_READERS) as ScamReader[]).map((id) => (
               <Pill key={id} label={SCAM_READERS[id]} on={reader === id} onPress={() => setReader(id)} />
             ))}
@@ -789,7 +791,7 @@ function ScamLibrary() {
           />
         </View>
       ) : null}
-      <Group title="About this list">
+      <Group title="About">
         <T reading>
           It covers the scams against people named in the official lists we checked on {longDate(SCAMS_CHECKED)}, starting with Report Fraud's A to Z. New ones appear all the time, so no list is ever complete. The story changes; the tricks underneath rarely do.
         </T>
@@ -847,7 +849,7 @@ function Community({ space }: { space: Space }) {
           It will open when there are people to read every post before it appears. Until then, here are the rules, and you can try the filter that will check each post. What you type below stays on this screen.
         </T>
       </View>
-      <Group title="Try the filter">
+      <Group title="Filter">
         {questions.length ? (
           <View style={{ gap: 6 }}>
             <T size="sm" color={t.muted}>
@@ -912,10 +914,10 @@ function Community({ space }: { space: Space }) {
           </View>
         ) : null}
       </Group>
-      <Group title="The rules">
+      <Group title="Rules">
         <TermList items={rules} />
       </Group>
-      <Group title="How it is looked after">
+      <Group title="Moderation">
         <TermList items={care} />
       </Group>
       <Footer />
@@ -955,7 +957,7 @@ export function ArticleScreen({ id }: { id: string }) {
   const bar = (
     <View style={{ width: '100%', maxWidth: COLUMN + t.rem * 2.3, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: t.rem * 4, paddingHorizontal: t.rem * 1.15 }}>
       <RoundButton label="Back" icon="back" onPress={() => (nav.canGoBack ? nav.back() : nav.reset({ name: 'tabs', tab: 'spaces' }))} />
-      <RoundButton label="Reading settings" text="Aa" onPress={openSettings} />
+      <RoundButton label="Settings" text="Aa" onPress={openSettings} />
     </View>
   );
   if (!article) {
@@ -1026,7 +1028,7 @@ export function ArticleScreen({ id }: { id: string }) {
         </T>
       </Group>
       {article.games && shows('games') && open.some((s) => s.id === 'work') ? <Feature title="Play the games" text="Eight kinds of practice, with every answer explained." onPress={() => nav.push({ name: 'space', id: 'work', channel: 'games' })} /> : null}
-      {course ? <Feature title="Practise it" text={course.name} onPress={() => nav.push({ name: 'course', id: course.id })} /> : null}
+      {course ? <Feature title="Course" text={course.name} onPress={() => nav.push({ name: 'course', id: course.id })} /> : null}
       {more.length && space ? (
         <Group title={`More in ${space.name}`}>
           {more.map((a) => (

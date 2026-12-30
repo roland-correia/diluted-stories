@@ -18,7 +18,7 @@ export interface Help {
 
 const support: Partial<Record<SetId, Help>> = {
   consent: {
-    summary: 'If this brings something up for you',
+    summary: 'Help',
     lead: 'You can stop at any time. These UK services are free and confidential. In an emergency, call 999.',
     services: [
       {
@@ -89,7 +89,7 @@ const support: Partial<Record<SetId, Help>> = {
     ],
   },
   scams: {
-    summary: 'If it has happened to you',
+    summary: 'Help',
     lead: 'Tell your bank first: call 159, or the number on your card. Then report it. It is not your fault. If you are in danger, call 999.',
     services: [
       {
@@ -130,7 +130,7 @@ const support: Partial<Record<SetId, Help>> = {
     ],
   },
   'respect-first': {
-    summary: 'Where to get help',
+    summary: 'Help',
     lead: 'These UK services are free and confidential. If you or anyone else is in immediate danger, call 999.',
     services: [
       {
@@ -171,7 +171,7 @@ const support: Partial<Record<SetId, Help>> = {
     ],
   },
   online: {
-    summary: 'Where to get help',
+    summary: 'Help',
     lead: 'These UK services are free and confidential. If you or anyone else is in immediate danger, call 999.',
     services: [
       {
@@ -222,7 +222,7 @@ const support: Partial<Record<SetId, Help>> = {
     ],
   },
   'online-teen': {
-    summary: 'Where to get help',
+    summary: 'Help',
     lead: 'These UK services are free and confidential. If you or anyone else is in immediate danger, call 999.',
     services: [
       {
@@ -243,7 +243,7 @@ const support: Partial<Record<SetId, Help>> = {
     ],
   },
   racism: {
-    summary: 'If this has happened to you, or you have seen it',
+    summary: 'Help',
     lead: 'These UK services are free to use. If you or someone else is in immediate danger, call 999.',
     services: [
       {
@@ -289,7 +289,7 @@ const support: Partial<Record<SetId, Help>> = {
 // Every parenting module shares one list.
 const groupSupport: Partial<Record<GroupId, Help>> = {
   parenting: {
-    summary: 'Where to get help and advice',
+    summary: 'Help',
     lead: 'These UK services are free to use. For health worries call NHS 111. In an emergency, call 999.',
     services: [
       {

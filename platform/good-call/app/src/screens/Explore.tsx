@@ -52,7 +52,7 @@ export function Explore({ category: initial }: { category?: string }) {
   const terms = normalise(trimmed).split(' ').filter(Boolean);
   const shown = index.filter(({ course, words, squashed }) => terms.every((term) => words.includes(term) || squashed.includes(term)) && (!category || course.category === category));
   const scope = category ? catalogue.categories[category].name : '';
-  const title = trimmed ? `Results for “${trimmed}”${scope ? ` in ${scope}` : ''}` : scope || 'All courses';
+  const title = trimmed ? `Results for “${trimmed}”${scope ? ` in ${scope}` : ''}` : scope || 'Courses';
 
   // Until some courses are here, LibraryNotice says why, instead of "0 courses".
   const here = library.courses.length > 0 || library.status === 'ready';
@@ -63,7 +63,9 @@ export function Explore({ category: initial }: { category?: string }) {
   const inner = Math.min(width, COLUMN + t.rem * 2.3) - t.rem * 2.3;
   const gap = t.rem * 0.9;
   const bookWidth = columnsIn(inner, gap, t.rem * 6.8, t.scale).width;
-  const topicWidth = t.scale > 1.3 ? inner : (inner - t.rem * 0.7) / 2;
+  // One topic to a row where large text leaves too little room for a name, as on the website.
+  const half = (inner - t.rem * 0.7) / 2;
+  const topicWidth = half < t.rem * 8.2 * Math.max(1, t.scale) ? inner : half;
 
   const saved = record.me.saved.map((id) => catalogue.courses.find((c) => c.id === id)).filter((c): c is CourseSummary => Boolean(c && c.live && library.byId(c.id)));
 
@@ -109,7 +111,7 @@ export function Explore({ category: initial }: { category?: string }) {
       {here && (!trimmed || category) ? (
         <View style={{ gap: 12 }}>
           <T size="lg" w={700} lh={1.3} header>
-            Browse by topic
+            Topics
           </T>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.rem * 0.7 }}>
             {/* Only topics with a course for this learner, as the website does. */}
@@ -163,7 +165,7 @@ export function Explore({ category: initial }: { category?: string }) {
       ) : null}
       <Footer />
 
-      <Sheet open={savedOpen} onClose={() => setSavedOpen(false)} title="Saved courses">
+      <Sheet open={savedOpen} onClose={() => setSavedOpen(false)} title="Saved">
         {saved.length ? (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: t.rem * 0.9, paddingVertical: 6 }}>
             {saved.map((course) => (
@@ -206,7 +208,8 @@ function TopicTile({ name, blurb, colour, pressed, width, onPress }: { name: str
         borderRadius: 18,
         overflow: 'hidden',
         paddingVertical: t.rem * 0.85,
-        paddingHorizontal: t.rem * 0.9,
+        paddingLeft: t.rem * 0.8,
+        paddingRight: t.rem * 0.7,
         gap: t.rem * 0.35,
         borderWidth: 2,
         borderColor: pressed ? '#fff' : 'transparent',
@@ -225,7 +228,8 @@ function TopicTile({ name, blurb, colour, pressed, width, onPress }: { name: str
         <Rect width={size.w} height={size.h} fill={`url(#${id})`} />
         <Circle cx={size.w + t.rem * 1.2 - t.rem * 2.2} cy={size.h + t.rem * 1.4 - t.rem * 2.2} r={t.rem * 2.2} fill="#fff" opacity={0.14} />
       </Svg>
-      <T w={700} lh={1.25} color="#fff" style={{ minHeight: t.size('base') * 2.5 }}>
+      {/* The longest name, "Relationships", stays whole on the narrowest phones. */}
+      <T w={700} lh={1.25} color="#fff" fit={width - 4 - t.rem * 1.5}>
         {name}
       </T>
       <T size="xs" lh={1.3} color="rgba(255,255,255,0.85)">

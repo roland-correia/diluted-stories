@@ -9,24 +9,24 @@
 // A `draft` entry waits for a specialist to review it and is never shown.
 
 export const SCAM_GROUPS = {
-  messages: 'Messages and calls',
-  money: 'Investments and quick money',
-  shopping: 'Buying, selling and renting',
-  jobs: 'Jobs and earning',
-  people: 'Friends, dating and family',
-  accounts: 'Accounts, devices and identity',
-  after: 'At the door and after a scam',
+  messages: 'Messages',
+  money: 'Money',
+  shopping: 'Shopping',
+  jobs: 'Jobs',
+  people: 'People',
+  accounts: 'Accounts',
+  after: 'Other',
 } as const;
 export type ScamGroup = keyof typeof SCAM_GROUPS;
 
-/** For the "Good to know if you are…" filter. A guide to what to read first, not a claim about who gets caught. */
+/** For the "For" filter. A guide to what to read first, not a claim about who gets caught. */
 export const SCAM_READERS = {
-  teen: 'a teenager',
-  student: 'a student',
-  jobseeker: 'looking for work',
-  parent: 'a parent',
-  later: 'retired, or close to it',
-  dating: 'dating online',
+  teen: 'Teenagers',
+  student: 'Students',
+  jobseeker: 'Jobseekers',
+  parent: 'Parents',
+  later: 'Retirees',
+  dating: 'Daters',
 } as const;
 export type ScamReader = keyof typeof SCAM_READERS;
 

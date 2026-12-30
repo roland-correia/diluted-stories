@@ -90,11 +90,21 @@ const motifs = (a: string): Record<Motif, string> => ({
 /** The picture on a cover, in its 100 x 100 box. */
 export const motifSvg = (motif: Motif, accent: string) => motifs(accent)[motif];
 
-/** Where the title and picture sit: the longest line fills the cover's 156 units of width, in bold capitals. */
+// How wide each capital is in the title's font, Lexend at 800, as a share of its size. Measured in a browser.
+const LETTER: Record<string, number> = {
+  A: 0.69, B: 0.71, C: 0.7, D: 0.78, E: 0.66, F: 0.63, G: 0.79, H: 0.79, I: 0.59, J: 0.68, K: 0.74, L: 0.61, M: 0.88,
+  N: 0.81, O: 0.83, P: 0.67, Q: 0.83, R: 0.7, S: 0.64, T: 0.69, U: 0.78, V: 0.71, W: 0.99, X: 0.71, Y: 0.7, Z: 0.69,
+  '&': 0.79, '-': 0.47, "'": 0.27, ' ': 0.34,
+};
+/** A title line's width at size 1, with the title's slightly tight letter spacing. */
+export const titleWidth = (line: string) =>
+  [...line.toUpperCase()].reduce((width, letter) => width + (LETTER[letter] ?? 0.8) - 0.02, 0);
+
+/** Where the title and picture sit: the longest line fills up to 156 of the cover's 200 units, in bold capitals. */
 export function coverLayout(id: SetId) {
   const { cover } = courses[id];
-  const longest = Math.max(...cover.lines.map((line) => line.length));
-  const size = Math.min(36, Math.floor(156 / (longest * 0.66)));
+  const longest = Math.max(...cover.lines.map(titleWidth));
+  const size = Math.min(32, Math.floor(156 / longest));
   const titleTop = 46;
   const titleBottom = titleTop + (cover.lines.length - 1) * size * 1.02;
   return { size, titleTop, titleBottom, motifTop: Math.max(118, titleBottom + 42) };

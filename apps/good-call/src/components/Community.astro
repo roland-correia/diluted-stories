@@ -37,7 +37,7 @@ const questions = starters[space.id] ?? [];
     }
 
     <section class="group" aria-labelledby="write">
-      <h2 id="write">{api ? 'Say something' : 'Try the filter'}</h2>
+      <h2 id="write">{api ? 'Say something' : 'Filter'}</h2>
       {questions.length > 0 && (
         <div class="starters">
           <p class="meta" id="starters-label">Something to start with</p>
@@ -77,7 +77,7 @@ const questions = starters[space.id] ?? [];
     }
 
     <section class="group" aria-labelledby="rules">
-      <h2 id="rules">The rules</h2>
+      <h2 id="rules">Rules</h2>
       <ul class="rule-list">
         {rules.map((rule) => (
           <li>
@@ -88,7 +88,7 @@ const questions = starters[space.id] ?? [];
       </ul>
     </section>
     <section class="group" aria-labelledby="care">
-      <h2 id="care">How it is looked after</h2>
+      <h2 id="care">Moderation</h2>
       <ul class="rule-list">
         {care.map((step) => (
           <li>

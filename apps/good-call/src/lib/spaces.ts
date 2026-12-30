@@ -2,7 +2,7 @@
 // gathered by subject. Each space has channels, listed down the side on a wide screen
 // and along the top on a phone (src/pages/spaces/). The app shows the same spaces.
 //
-// Anyone can switch off a section they are not interested in (under Aa, "What you see").
+// Anyone can switch off a section they are not interested in (under Aa, "Sections").
 // The choice is kept in gc-settings as `off`, a list of section ids.
 
 import type { SetId } from './site';
@@ -11,6 +11,7 @@ export type SpaceId = 'money' | 'work' | 'parenting' | 'relationships' | 'equali
 export type ChannelId = 'courses' | 'games' | 'articles' | 'opportunities' | 'library' | 'community';
 
 export interface Channel {
+  /** One word, like every name a visitor sees. The blurb says what it is. */
   name: string;
   /** What is in it, in a few words. */
   blurb: string;
@@ -40,7 +41,7 @@ export const channels: Record<ChannelId, Channel> = {
     icon: '<rect x="4" y="7.5" width="16" height="11.5" rx="2"/><path d="M9 7.5V6c0-.8.7-1.5 1.5-1.5h3c.8 0 1.5.7 1.5 1.5v1.5M4 12.5h16"/>',
   },
   library: {
-    name: 'Scam library',
+    name: 'Library',
     blurb: 'Known scams, how each one works and what to do.',
     icon: '<circle cx="11" cy="11" r="6.2"/><path d="M15.6 15.6L20 20M11 8v3.4M11 13.8v.1"/>',
   },
@@ -68,7 +69,7 @@ export interface Space {
 export const spaces: Space[] = [
   {
     id: 'money',
-    name: 'Money & scams',
+    name: 'Money',
     blurb: 'Spot the trick, keep your money, and know what to do if it has already happened.',
     colour: '#c98a2b',
     icon: '<path d="M12 3.5l7 2.8v5.2c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6.3z"/><path d="M14.2 9.3c-.4-.8-1.2-1.2-2.1-1.2-1.3 0-2.2.9-2.2 2.2v4.5M8.8 12h4M8.8 14.8h5.6"/>',
@@ -79,7 +80,7 @@ export const spaces: Space[] = [
   },
   {
     id: 'work',
-    name: 'Work & opportunities',
+    name: 'Career',
     blurb: 'Find something worth applying for, and handle the job once you have it.',
     colour: '#2f6690',
     icon: channels.opportunities.icon,
@@ -101,7 +102,7 @@ export const spaces: Space[] = [
   },
   {
     id: 'relationships',
-    name: 'Relationships & online life',
+    name: 'Relationships',
     blurb: 'Respect, consent, dating and everything that happens on a screen.',
     colour: '#6b3fa0',
     icon: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
@@ -111,7 +112,7 @@ export const spaces: Space[] = [
   },
   {
     id: 'equality',
-    name: 'Fairness & equality',
+    name: 'Equality',
     blurb: 'Racism, disability and your rights, and what to do when something is not fair.',
     colour: '#8a6a1f',
     icon: '<path d="M12 4.5v15M7 19.5h10M5 8h14M5 8l-2.3 5.5a2.7 2.7 0 0 0 4.6 0zM19 8l-2.3 5.5a2.7 2.7 0 0 0 4.6 0z"/>',

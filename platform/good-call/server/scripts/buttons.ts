@@ -342,7 +342,7 @@ async function main() {
     return status(c, 200);
   });
   await button('Classes', 'Preview the courses', async () => status(await call('GET', '/v1/catalogue', { token: A }), 200));
-  await button('Classes', 'Run the school (loads it)', async () => {
+  await button('Classes', 'School (loads it)', async () => {
     const all = await Promise.all([
       call('GET', `/v1/dashboards/org?org=${orgId}`, { token: A }),
       call('GET', `/v1/orgs/${orgId}/staff`, { token: A }),
@@ -409,58 +409,58 @@ async function main() {
     return r;
   });
 
-  // ---------------- Run the school
+  // ---------------- School
   const roleTarget = await newStaff();
-  await button('Run the school', 'Role (Teacher / Admin)', async (i) => {
+  await button('School', 'Role (Teacher / Admin)', async (i) => {
     const role = i % 2 ? 'admin' : 'teacher';
     const r = status(await call('PATCH', `/v1/orgs/${orgId}/staff/${roleTarget.userId}`, { token: A, body: { role } }), 200);
     expect(r.data.staff.role === role, 'role not changed');
     return r;
   });
   const dslTargets = [await newStaff(), await newStaff()];
-  await button('Run the school', 'Make them the safeguarding lead', async (i) => {
+  await button('School', 'Make them the safeguarding lead', async (i) => {
     const target = dslTargets[i % 2];
     const r = status(await call('PATCH', `/v1/orgs/${orgId}/staff/${target.userId}`, { token: A, body: { isDsl: true } }), 200);
     const staff = (await call('GET', `/v1/orgs/${orgId}/staff`, { token: A })).data.staff;
     expect(staff.filter((x: any) => x.isDsl).length === 1, 'more than one lead');
     return r;
   });
-  await button('Run the school', 'Make a password reset code', async () => {
+  await button('School', 'Make a password reset code', async () => {
     const r = status(await call('POST', `/v1/orgs/${orgId}/staff/${roleTarget.userId}/reset`, { token: A }), 201);
     expect(/^[A-Z0-9-]{8,}$/.test(r.data.code), 'no code');
     return r;
   });
-  await button('Run the school', 'Remove from the school (confirmed)', async () => {
+  await button('School', 'Remove from the school (confirmed)', async () => {
     const staff = await newStaff();
     const r = status(await call('DELETE', `/v1/orgs/${orgId}/staff/${staff.userId}`, { token: A }), 204);
     expect((await call('POST', '/v1/auth/email', { body: { email: staff.email, password: PASSWORD } })).status === 401, 'can still sign in');
     return r;
   });
-  await button('Run the school', 'Make an invitation code', async (i) => {
+  await button('School', 'Make an invitation code', async (i) => {
     const r = status(await call('POST', `/v1/orgs/${orgId}/invites`, { token: A, body: { role: i % 2 ? 'admin' : 'teacher' } }), 201);
     expect(r.data.code, 'no code');
     return r;
   });
-  await button('Run the school', 'Cancel it (an invitation)', async () => {
+  await button('School', 'Cancel it (an invitation)', async () => {
     const invite = status(await call('POST', `/v1/orgs/${orgId}/invites`, { token: A, body: { role: 'teacher' } }), 201).data;
     const r = status(await call('DELETE', `/v1/orgs/${orgId}/invites/${invite.id}`, { token: A }), 204);
     expect((await call('POST', '/v1/auth/invite', { body: { code: invite.code, name: 'Late L', email: `late-${randomUUID().slice(0, 8)}@example.org`, password: PASSWORD } })).status >= 400, 'cancelled code still works');
     return r;
   });
   const orgBands = ['13+', '16+', 'adult'];
-  await button('Run the school', 'Who uses Good Call here?', async (i) => {
+  await button('School', 'Who uses Good Call here?', async (i) => {
     const r = status(await call('PATCH', `/v1/orgs/${orgId}/settings`, { token: A, body: { ageBand: orgBands[i % 3] } }), 200);
     expect(r.data.settings.ageBand === orgBands[i % 3], 'not saved');
     return r;
   });
   await call('PATCH', `/v1/orgs/${orgId}/settings`, { token: A, body: { ageBand: '13+' } });
-  await button('Run the school', "Show each pupil's answers (switch)", async (i) => {
+  await button('School', "Show each pupil's answers (switch)", async (i) => {
     const r = status(await call('PATCH', `/v1/orgs/${orgId}/settings`, { token: A, body: { perStudentDetail: i % 2 === 1 } }), 200);
     expect(r.data.settings.perStudentDetail === (i % 2 === 1), 'not saved');
     return r;
   });
   await call('PATCH', `/v1/orgs/${orgId}/settings`, { token: A, body: { perStudentDetail: false } });
-  await button('Run the school', 'A course switch', async (i) => {
+  await button('School', 'A course switch', async (i) => {
     const hidden = i % 2 ? [course.id] : [];
     const r = status(await call('PATCH', `/v1/orgs/${orgId}/course-visibility`, { token: A, body: { hidden } }), 200);
     const p = await pupil();
@@ -468,23 +468,23 @@ async function main() {
     expect(shown === !hidden.length, 'pupils still see it');
     return r;
   });
-  await button('Run the school', 'The coach switch (off: refused)', async () => {
+  await button('School', 'The coach switch (off: refused)', async () => {
     const r = status(await call('PATCH', `/v1/orgs/${orgId}/settings`, { token: A, body: { coachEnabled: true } }), 403);
     expect(r.data.error === 'coach_unavailable', r.data.error);
     return r;
   });
-  await button('Run the school', 'Download the full history', async () => {
+  await button('School', 'Download the full history', async () => {
     const total = (await call('GET', `/v1/orgs/${orgId}/audit-log`, { token: A })).data.total;
     const r = status(await call('GET', `/v1/orgs/${orgId}/audit-log?all=true`, { token: A }), 200);
     expect(r.data.entries.length === total, `${r.data.entries.length} of ${total} entries`);
     return r;
   });
-  await button('Run the school', "Download the school's data", async () => {
+  await button('School', "Download the school's data", async () => {
     const r = status(await call('GET', `/v1/orgs/${orgId}/export`, { token: A }), 200);
     expect(r.data.org?.id === orgId && Array.isArray(r.data.attempts), 'not the school');
     return r;
   });
-  await button('Run the school', 'Delete the school (name typed)', async (i) => {
+  await button('School', 'Delete the school (name typed)', async (i) => {
     const school = status(await call('POST', '/v1/schools', { body: { schoolName: `Closing ${i}`, name: 'Head H', email: `closing-${randomUUID().slice(0, 8)}@example.org`, password: PASSWORD } }), 201).data;
     status(await call('DELETE', `/v1/orgs/${school.orgId}`, { token: school.token, body: { confirmName: 'Wrong name' } }), 400, 409);
     const r = status(await call('DELETE', `/v1/orgs/${school.orgId}`, { token: school.token, body: { confirmName: `Closing ${i}` } }), 204);
@@ -536,7 +536,7 @@ async function main() {
   const corg = (await cc('GET', '/v1/me', { token: cadmin.token })).data.org.id;
   await cc('PATCH', `/v1/orgs/${corg}/staff/${cadmin.userId}`, { token: cadmin.token, body: { isDsl: true } });
   await cc('POST', `/v1/orgs/${corg}/dsl/confirm`, { token: cadmin.token });
-  await button('Run the school (coach on)', 'The coach switch', async (i) => {
+  await button('School (coach on)', 'The coach switch', async (i) => {
     const r = status(await cc('PATCH', `/v1/orgs/${corg}/settings`, { token: cadmin.token, body: { coachEnabled: i % 2 === 1 || i === RUNS } }), 200);
     return r;
   });

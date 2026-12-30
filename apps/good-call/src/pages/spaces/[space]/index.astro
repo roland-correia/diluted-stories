@@ -31,7 +31,7 @@ const reads = articlesIn(space.id);
     {
       has('opportunities') && (
         <section class="group" aria-labelledby="opps" data-section="opportunities" data-trim="3">
-          <h2 id="opps">Closing soon</h2>
+          <h2 id="opps">Deadlines</h2>
           <ul class="opp-list">
             {current().map((item) => (
               <li>
@@ -47,7 +47,7 @@ const reads = articlesIn(space.id);
     {has('games') && <GameFeature />}
 
     <section class="group" aria-labelledby="courses" data-age-shelf>
-      <h2 id="courses">{space.sets.length === 1 ? 'The course' : 'Courses'}</h2>
+      <h2 id="courses">Courses</h2>
       <ul class="shelf-row">
         {space.sets.map((id) => (
           <li>
@@ -64,7 +64,7 @@ const reads = articlesIn(space.id);
             <svg viewBox="0 0 24 24" set:html={channels.library.icon} />
           </span>
           <span>
-            <b>The scam library</b>
+            <b>Library</b>
             <small>{scams.length} scams, in plain words. Search for the one you were sent.</small>
           </span>
         </a>
@@ -72,7 +72,7 @@ const reads = articlesIn(space.id);
     }
 
     <section class="group" aria-labelledby="reads" data-section="articles">
-      <h2 id="reads">Good to read</h2>
+      <h2 id="reads">Articles</h2>
       <ul class="article-list">
         {reads.slice(0, 3).map((article) => (
           <li>
