@@ -9,7 +9,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { AppState, Platform, View } from 'react-native';
 import { useToast } from './components/shell';
 import { catalogue } from './content';
-import { addSeconds, factsOf, getRecord, isReady, subscribe, unlockedAchievements, updateMe, type CourseIds } from './learner';
+import { addSeconds, factsOf, getRecord, hasRestored, isReady, restoredNoted, subscribe, unlockedAchievements, updateMe, type CourseIds } from './learner';
 import { achievements } from './website';
 
 const IDLE_AFTER = 3 * 60 * 1000;
@@ -72,13 +72,18 @@ export function useActivity(enabled: boolean, courseIds: CourseIds) {
 
     const celebrate = () => {
       if (!isReady()) return;
+      // What a returning pupil's answers earned was celebrated when they gave them: it is
+      // noted, not announced again. That needs the course list, which can arrive later.
+      const quiet = hasRestored();
+      if (quiet && ids.current.length === 0) return;
+      if (quiet) restoredNoted();
       const record = getRecord();
       const seen = new Set(record.me.seen);
       const fresh: string[] = [];
       for (const id of unlockedAchievements(factsOf(ids.current, record))) {
         if (seen.has(id)) continue;
         const a = achievements.find((x) => x.id === id);
-        if (a) toast(`Achievement unlocked: ${a.name}`, a.praise);
+        if (a && !quiet) toast(`Achievement unlocked: ${a.name}`, a.praise);
         fresh.push(id);
       }
       // A character unlocked by a finished course (not those open from the start), once their art is here.
@@ -87,7 +92,7 @@ export function useActivity(enabled: boolean, courseIds: CourseIds) {
         if (!member.unlock || seen.has(key)) continue;
         const course = ids.current.find((c) => c.id === member.unlock);
         if (!course || !course.ids.every((q) => record.progress[q])) continue;
-        toast(`New character: ${member.name}`, 'Choose them in your profile.');
+        if (!quiet) toast(`New character: ${member.name}`, 'Choose them in your profile.');
         fresh.push(key);
       }
       if (fresh.length) updateMe((me) => ({ ...me, seen: [...me.seen, ...fresh] }));

@@ -7,6 +7,7 @@ import { Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { Book, describe, greeting, ModuleBar, nextModule, percentOf, useCourseStates } from '../components/books';
 import { Portrait } from '../components/Character';
 import { Cover } from '../components/Cover';
+import { LibraryNotice } from '../components/LibraryNotice';
 import { Footer } from '../components/shell';
 import { Icon, Ring } from '../components/art';
 import { catalogue } from '../content';
@@ -80,18 +81,7 @@ export function Home() {
         </View>
       ) : null}
       {waiting > 0 ? <Notice>Some answers are saved on this device. They'll be sent when you're back online.</Notice> : null}
-      {library.status === 'offline' && library.courses.length === 0 ? (
-        <View style={{ gap: 10 }}>
-          <Notice role="alert">You're offline. Connect to load your courses.</Notice>
-          <Button kind="secondary" label="Try again" onPress={library.reload} />
-        </View>
-      ) : null}
-      {library.status === 'error' ? (
-        <View style={{ gap: 10 }}>
-          <Notice role="alert">Couldn't load your courses. Try again.</Notice>
-          <Button kind="secondary" label="Try again" onPress={library.reload} />
-        </View>
-      ) : null}
+      <LibraryNotice />
       {library.missing > 0 ? <Notice>Your school has more courses for you. Update the app to see them.</Notice> : null}
 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.rem * 0.9 }}>

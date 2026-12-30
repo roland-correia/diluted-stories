@@ -52,6 +52,8 @@ export function ClassDetail({ classId, onBack }: { classId: string; onBack: () =
   const [renaming, setRenaming] = useState(false);
   const [name, setName] = useState('');
   const [removing, setRemoving] = useState<string | null>(null);
+  /** The return code just made, and who it is for. Shown once: only its hash is kept. */
+  const [returning, setReturning] = useState<{ id: string; code: string; expiresAt: string } | null>(null);
   const [confirmCode, setConfirmCode] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -107,6 +109,11 @@ export function ClassDetail({ classId, onBack }: { classId: string; onBack: () =
   }
 
   const { class: cls, students } = data;
+  const makeReturnCode = (p: Pupil) =>
+    act(async () => {
+      const made = await send<{ code: string; expiresAt: string }>('POST', `/v1/classes/${classId}/students/${p.id}/return-code`);
+      setReturning({ id: p.id, ...made });
+    }, `Return code made for ${p.name}.`, false);
   const saveName = () => act(() => send('PATCH', `/v1/classes/${classId}`, { name: name.trim() }), 'Renamed.').then((ok) => ok && setRenaming(false));
 
   return (
@@ -161,6 +168,20 @@ export function ClassDetail({ classId, onBack }: { classId: string; onBack: () =
             disabled={busy}
             onChange={(v) => act(() => send('PATCH', `/v1/classes/${classId}/students/${p.id}`, { withdrawnFromSexEducation: v }), v ? `${p.name} won't see sex education episodes.` : `${p.name} will see every episode.`)}
           />
+          {returning?.id === p.id ? (
+            <Reveal>
+              <Text accessibilityLabel={`Return code for ${p.name}: ${returning.code.split('').join(' ')}`} selectable style={{ ...t.font(800), color: t.ink, fontSize: (24 * t.rem) / 16, letterSpacing: 2, textAlign: 'center' }}>
+                {returning.code}
+              </Text>
+              <Small>
+                Give this to {p.name} only: it opens their account. In the app they tap Join my class, then I've joined before. It works once, until{' '}
+                {new Date(returning.expiresAt).toLocaleString('en-GB', { weekday: 'long', hour: '2-digit', minute: '2-digit' })}, and signs out any other device they were using.
+              </Small>
+              <TextButton label="Done" onPress={() => setReturning(null)} />
+            </Reveal>
+          ) : (
+            <TextButton label="Make a return code" hint={`Lets ${p.name} back into their account on a new phone, or after signing out`} onPress={() => makeReturnCode(p)} disabled={busy} />
+          )}
           {removing === p.id ? (
             <>
               <Notice role="alert">This deletes {p.name}'s account and answers for good.</Notice>

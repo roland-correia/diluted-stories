@@ -77,6 +77,8 @@ let ready = false;
 let persist = true;
 let prefix = '';
 const listeners = new Set<() => void>();
+/** Set when answers come back from the server, until what they had earned is noted (see activity.tsx). */
+let restored = false;
 
 function emit() {
   listeners.forEach((listener) => listener());
@@ -127,6 +129,7 @@ export async function openRecord(mode: 'free' | 'pupil' | 'memory'): Promise<voi
   persist = mode !== 'memory';
   prefix = mode === 'pupil' ? 'pupil:' : '';
   ready = false;
+  restored = false;
   if (!persist) {
     record = empty();
     ready = true;
@@ -194,11 +197,17 @@ export function recordAnswer(id: string, answer: Answer): boolean {
   return true;
 }
 
+export const hasRestored = () => restored;
+export const restoredNoted = () => {
+  restored = false;
+};
+
 /** Answers the server already has (a pupil's, from another device), added without counting them as today's. */
 export function mergeAnswers(answers: Record<string, Answer>) {
   const fresh = Object.entries(answers).filter(([id]) => !record.progress[id]);
   if (fresh.length === 0) return;
   record = { ...record, progress: { ...record.progress, ...Object.fromEntries(fresh) } };
+  restored = true;
   save('progress');
   emit();
 }

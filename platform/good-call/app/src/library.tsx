@@ -94,31 +94,37 @@ function fromServer(courses: ServerCourse[], everythingOpen: boolean) {
 
 const CACHE_KEY = 'gc-library';
 
+/** The courses, and who they are for: until that matches the profile, they belong to whoever was here before. */
+type Loaded = { who: string; status: Library['status']; courses: LibraryCourse[]; missing: number };
+
 const LibraryContext = createContext<Library | null>(null);
 
 export function LibraryProvider({ profile, children }: { profile: Profile | null; children: ReactNode }) {
-  const [state, setState] = useState<{ status: Library['status']; courses: LibraryCourse[]; missing: number }>({ status: 'loading', courses: [], missing: 0 });
+  const [state, setState] = useState<Loaded>({ who: '', status: 'loading', courses: [], missing: 0 });
   const [attempt, setAttempt] = useState(0);
   const mode = profile?.mode;
   const band = profile?.ageBand;
+  const who = `${mode ?? ''}:${band ?? ''}`;
 
   useEffect(() => {
     let cancelled = false;
     if (!mode || !band) {
-      setState({ status: 'ready', courses: [], missing: 0 });
+      setState({ who, status: 'ready', courses: [], missing: 0 });
       return;
     }
     if (mode === 'trial') {
-      setState({ status: 'ready', courses: freeLibrary(band), missing: 0 });
+      setState({ who, status: 'ready', courses: freeLibrary(band), missing: 0 });
       return;
     }
+    // Trying again keeps the courses already here; someone new starts with none.
+    setState((s) => ({ ...(s.who === who ? s : { who, courses: [], missing: 0 }), status: 'loading' }));
     (async () => {
       // A pupil's last copy first, so the courses show at once and offline.
       if (mode === 'pupil') {
         const cached = await AsyncStorage.getItem(CACHE_KEY).catch(() => null);
         if (cached && !cancelled) {
           try {
-            setState({ status: 'loading', ...fromServer(JSON.parse(cached), false) });
+            setState({ who, status: 'loading', ...fromServer(JSON.parse(cached), false) });
           } catch {
             // A damaged copy is fetched again below.
           }
@@ -128,7 +134,7 @@ export function LibraryProvider({ profile, children }: { profile: Profile | null
         const res = await get<{ courses: ServerCourse[] }>('/v1/catalogue');
         if (cancelled) return;
         if (mode === 'pupil') AsyncStorage.setItem(CACHE_KEY, JSON.stringify(res.courses)).catch(() => undefined);
-        setState({ status: 'ready', ...fromServer(res.courses, mode === 'staff') });
+        setState({ who, status: 'ready', ...fromServer(res.courses, mode === 'staff') });
       } catch (e) {
         if (cancelled) return;
         const offline = e instanceof ApiError && e.code === 'offline';
@@ -138,22 +144,25 @@ export function LibraryProvider({ profile, children }: { profile: Profile | null
     return () => {
       cancelled = true;
     };
-  }, [mode, band, attempt]);
+  }, [who, mode, band, attempt]);
 
   const reload = useCallback(() => setAttempt((n) => n + 1), []);
 
   const value = useMemo<Library>(() => {
-    const byId = new Map(state.courses.map((c) => [c.course.id, c]));
+    const { status, courses, missing } = state.who === who ? state : { status: 'loading' as const, courses: [], missing: 0 };
+    const byId = new Map(courses.map((c) => [c.course.id, c]));
     const age = band ? ages[band] : 0;
     return {
-      ...state,
+      status,
+      courses,
+      missing,
       age,
       byId: (id) => byId.get(id),
       shows: (course) => (course.live ? byId.has(course.id) : (course.minAge ?? ageOf('adult')) <= age),
-      courseIds: state.courses.map((c) => ({ id: c.course.id, ids: c.ids })),
+      courseIds: courses.map((c) => ({ id: c.course.id, ids: c.ids })),
       reload,
     };
-  }, [state, reload, band]);
+  }, [state, who, reload, band]);
 
   return <LibraryContext.Provider value={value}>{children}</LibraryContext.Provider>;
 }

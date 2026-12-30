@@ -152,8 +152,9 @@ export function Screen({
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.ground }} edges={edges}>
       {header}
-      {/* Keeps the footer, and its messages, above the keyboard. */}
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      {/* Keeps the footer, and its messages, above the keyboard. Android 15 and later no longer
+          shrink the app for it; where Android still does, there is no overlap and this adds nothing. */}
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'web' ? undefined : 'padding'}>
         <ScrollView
           ref={scroll}
           contentContainerStyle={[{ flexGrow: 1 }, padded && { paddingHorizontal: t.rem * 1.15, paddingTop: t.rem * 1.1, paddingBottom: t.rem * 2 }]}

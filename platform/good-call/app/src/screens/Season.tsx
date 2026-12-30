@@ -5,6 +5,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Platform, Pressable, View } from 'react-native';
 import { Cover } from '../components/Cover';
+import { LibraryNotice } from '../components/LibraryNotice';
 import { Icon } from '../components/art';
 import { Footer, RoundButton } from '../components/shell';
 import { catalogue } from '../content';
@@ -71,7 +72,8 @@ export function Seasons() {
           </Pressable>
         );
       })}
-      {available.length === 0 ? <Notice>No seasons are open to you yet.</Notice> : null}
+      <LibraryNotice />
+      {available.length === 0 && library.status === 'ready' ? <Notice>No seasons are open to you yet.</Notice> : null}
       <Footer />
     </Screen>
   );

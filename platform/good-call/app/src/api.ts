@@ -146,6 +146,7 @@ const messages: Record<string, string> = {
   weak_password: 'Use a password of at least 10 characters.',
   unknown_invite: "That invitation code doesn't work. It may have been used or run out: ask your admin for a new one.",
   unknown_reset_code: "That reset code doesn't work. It may have been used or run out: ask your admin for a new one.",
+  unknown_return_code: "That return code doesn't work. It may have been used or run out: ask your teacher for a new one.",
   too_many_requests: 'Too many tries. Wait a few minutes, then try again.',
   last_admin: 'Your school needs at least one admin. Make someone else an admin first.',
   use_account_deletion: 'To remove yourself, delete your account in Settings.',
