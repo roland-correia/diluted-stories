@@ -1,0 +1,20 @@
+set: scams
+category: tricks
+order: 1
+title: "Ten minutes left"
+topic: "Pressure"
+draft: false
+scene: desk:0
+situation: "Marcus, 34, is about to pay for a cheap holiday let. A countdown on the page says the price ends in ten minutes, and a pop-up says six other people are looking at it."
+question: "What is the best call?"
+options:
+  - text: "Pay now and check the details later, so the price isn't lost."
+    call: risky
+    why: "The countdown is there to make you pay before you think. Checking after the money has gone is checking too late."
+  - text: "Close the page and look the place up separately."
+    call: best
+    why: "A real offer survives a few minutes of checking. If it only works when you rush, that tells you what it is."
+  - text: "Message the owner to ask for more time."
+    call: okay
+    why: "Slowing down is right, but the owner may be the scammer. Checks only count when they come from somewhere else."
+principle: "Hurry is the tool. When something pushes you to act now, that is your cue to stop."

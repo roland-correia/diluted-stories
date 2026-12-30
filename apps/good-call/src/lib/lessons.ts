@@ -32,6 +32,157 @@ export interface Lesson {
 }
 
 export const lessons: Record<string, Lesson> = {
+  // ---------------------------------------------------------------- scams (13+)
+  'scams/tricks': {
+    opener: [
+      'There are hundreds of scams, and only a handful of tricks.',
+      'Learn the tricks and you can spot one you have never seen before.',
+    ],
+    sections: [
+      {
+        heading: 'The tricks, in their own words',
+        table: {
+          head: ['What you hear', 'What it is doing'],
+          rows: [
+            ['"Only ten minutes left"', 'Rushing you, so there is no time to check.'],
+            ['"Don\'t tell anyone yet"', 'Keeping you away from the person who would spot it.'],
+            ['"I\'m calling from your bank"', 'Borrowing the trust you already have in someone else.'],
+            ['"You\'ve been chosen"', 'Flattering you, so that you stop asking why.'],
+            ['"Pay by bank transfer or gift card"', 'Picking a way to pay that is hard to undo.'],
+            ['"Just £1.45"', 'Starting small, to get your details or a first yes.'],
+          ],
+        },
+      },
+      {
+        heading: 'Three questions that catch most of them',
+        items: ['Did they contact me, or did I contact them?', 'What happens if I wait until tomorrow?', 'Who could I ask about this right now?'],
+        ordered: true,
+        after: 'If the honest answer to the second one is "nothing", wait until tomorrow.',
+      },
+    ],
+    habit: { name: 'The one-day rule', text: 'When money comes up out of the blue, say "I\'ll look at it tomorrow." A real offer will still be there.' },
+  },
+  'scams/rich': {
+    opener: [
+      'If someone had a secret way to get rich, they would not need your £49.',
+      'Get-rich-quick offers change their clothes every few years. Underneath, they are the same few ideas.',
+    ],
+    sections: [
+      {
+        heading: 'The same idea in different clothes',
+        points: [
+          { term: 'The course.', text: 'Someone shows off a rich life and sells the secret. The money comes from selling the course, not from the secret.' },
+          { term: 'The guaranteed return.', text: 'Every real investment can lose money. A promise that it can\'t is the warning.' },
+          { term: 'The Ponzi scheme.', text: 'Early investors are paid with the money of later ones. It looks brilliant until new people stop joining.' },
+          { term: 'The pyramid.', text: 'You pay to join and earn by recruiting. Most people are at the bottom, with nobody left to recruit.' },
+        ],
+      },
+      {
+        heading: 'Check before a penny moves',
+        items: ['Can I explain where the profit comes from, in one sentence?', 'Is the firm on the FCA Firm Checker, with the same contact details?', 'Have I told someone who has nothing to gain from it?'],
+        ordered: true,
+        after: 'Three yeses do not make it safe. One no is enough to stop.',
+      },
+    ],
+    habit: { name: 'Follow the money', text: 'When you see an offer to make money, ask one question before anything else: how does the person telling me about it get paid?' },
+  },
+  'scams/messages': {
+    opener: ['You don\'t have to work out whether a message is real.', 'You only have to go and check somewhere the sender doesn\'t control.'],
+    sections: [
+      {
+        heading: 'Where to check instead',
+        table: {
+          head: ['It says it\'s from', 'Check here'],
+          rows: [
+            ['Your bank', 'Hang up and call 159, or the number on your card.'],
+            ['A delivery company', 'The shop\'s own app or order page.'],
+            ['HMRC', 'Your tax account, from GOV.UK.'],
+            ['Your child, parent or friend', 'The number you already have for them.'],
+          ],
+        },
+      },
+      {
+        heading: 'Pass it on, then delete it',
+        points: [
+          { term: 'A text:', text: 'forward it to 7726. It is free.' },
+          { term: 'A call:', text: 'text the word Call and the number to 7726.' },
+          { term: 'An email:', text: 'forward it to report@phishing.gov.uk.' },
+        ],
+      },
+    ],
+    habit: { name: 'Save 159', text: 'Save 159 in your phone now, under the name of your bank. Then you will never need the number a caller gives you.' },
+  },
+  'scams/shopping': {
+    opener: ['Most shopping scams fall apart with one check.', 'The trick is to check before you pay, from somewhere outside the advert.'],
+    sections: [
+      {
+        heading: 'How you pay matters',
+        table: {
+          head: ['Paying by', 'What it means for you'],
+          rows: [
+            ['Card', 'Your bank may be able to get the money back if nothing arrives.'],
+            ['Bank transfer', 'It leaves straight away. Best kept for people and firms you know.'],
+            ['Gift card or crypto', 'No real shop, landlord or official asks for this.'],
+          ],
+        },
+      },
+      {
+        heading: 'Before you pay',
+        items: ['Reviews somewhere other than the seller\'s own site', 'A full address, not only a contact form', 'A way to pay by card', 'For a room, a car or a pet: seen in real life first'],
+        ordered: true,
+      },
+    ],
+    habit: { name: 'Look it up from outside', text: 'Before buying from a new shop, search its name somewhere other than its own site. Do it before you put anything in the basket.' },
+  },
+  'scams/jobs': {
+    opener: ['Money should flow one way in a job: towards you.', 'Fake jobs are after one of three things: your money, your identity or your bank account.'],
+    sections: [
+      {
+        heading: 'Signs of a fake job',
+        points: [
+          { term: 'You are asked to pay.', text: 'For training, a uniform or a DBS check. The government\'s advice is never to send money before you start.' },
+          { term: 'You are hired without an interview.', text: 'Real employers want to meet you, in person or on a call.' },
+          { term: 'The pay does not match the work.', text: '£200 a day for liking videos is not a job.' },
+          { term: 'It came from a random number.', text: 'Look the company up on Companies House, then contact it yourself.' },
+        ],
+      },
+    ],
+    habit: { name: 'Ring the employer', text: 'Before you send ID or bank details for a job, ring the company on the number from its own website and ask if the job is real.' },
+  },
+  'scams/people': {
+    opener: ['Faces, voices and videos can all be copied now.', 'So the question is not "does it look like them?" but "what are they asking me to do?"'],
+    sections: [
+      {
+        heading: 'What stays true, however real it looks',
+        points: [
+          { term: 'Love doesn\'t need a transfer.', text: 'Someone who cares about you will understand that you never send money to people you haven\'t met.' },
+          { term: 'Celebrities don\'t pick your investments.', text: 'A famous face in an advert proves only that someone copied a famous face.' },
+          { term: 'Helplines don\'t come from pop-ups.', text: 'A web page cannot see a virus on your computer.' },
+        ],
+      },
+      {
+        heading: 'Agree a family password',
+        text: 'Pick a word that nobody outside the family would guess, and never post it. If someone rings in a panic, ask for the word. If they can\'t say it, hang up and ring the number you know.',
+      },
+    ],
+    habit: { name: 'Set a family password', text: 'Tonight, agree one word with the people closest to you, to ask for whenever someone calls in trouble and needs money.' },
+  },
+  'scams/after': {
+    opener: ['If it happens, it is not your fault, and it is not too late to act.', 'The person to blame is the one who lied.'],
+    sections: [
+      {
+        heading: 'What to do, in this order',
+        items: ['Stop talking to them. You don\'t owe them a reply.', 'Tell your bank: call 159, or the number on your card.', 'Change any password you gave away.', 'Report it to Report Fraud: online, or on 0300 123 2040. In Scotland, call the police on 101.', 'Tell someone you trust, for you as much as for the money.'],
+        ordered: true,
+      },
+      {
+        heading: 'You may get money back',
+        text: 'If you were tricked into a UK bank transfer, your bank may have to refund you. Ask straight away. The rules cover claims made within 13 months of the last payment. Card payments have protections of their own.',
+      },
+    ],
+    habit: { name: 'Be the safe person', text: 'Tell one person in your family: "If you ever get caught by a scam, ring me. I won\'t laugh." Then mean it.' },
+  },
+
   'respect-first/signals': {
     opener: [
       'The only reliable sign of what someone wants is what they tell you, clearly and freely.',

@@ -1,0 +1,20 @@
+set: scams
+category: jobs
+order: 3
+title: "Hired in an hour"
+topic: "Identity theft"
+draft: false
+scene: desk:0
+situation: "Olu, 45, applied for an office job this morning. By lunchtime he has it, with no interview. The email asks for photos of his passport and a bank statement \"to set up payroll\"."
+question: "What is the best call?"
+options:
+  - text: "Send the passport, but not the bank statement."
+    call: okay
+    why: "Holding something back is a good instinct, but a passport photo is enough to open accounts in his name."
+  - text: "Ring the company before sending anything."
+    call: best
+    why: "Employers do need to see ID, but after an interview, and in a way you can check. A call to the company's own number clears it up."
+  - text: "Send both today, so he doesn't lose the job."
+    call: risky
+    why: "A job offer with no interview is a warning sign in itself. The job may have been invented to collect these documents."
+principle: "Your ID is worth as much as your money. Send it only once you know who is asking."

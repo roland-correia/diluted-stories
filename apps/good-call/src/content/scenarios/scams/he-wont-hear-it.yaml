@@ -1,0 +1,20 @@
+set: scams
+category: after
+order: 4
+title: "He won't hear it"
+topic: "Still caught up in it"
+draft: false
+scene: living:1
+situation: "Your grandad has sent money to an \"investment manager\" three times. When you say it's a scam, he snaps that you're jealous and don't understand business."
+question: "What is the best call?"
+options:
+  - text: "Ask him to show you how it works, and to try taking some money out."
+    call: best
+    why: "Questions let him find the problem himself, with his pride intact. Money that can't be taken out says more than an argument."
+  - text: "Tell him he's being fooled until he admits it."
+    call: risky
+    why: "Scammers warn people that their family won't understand. The harder you push, the more it looks as if they were right."
+  - text: "Leave him to it, as it's his money."
+    call: okay
+    why: "It is his choice, and he may lose everything he has. Staying close is what lets you help when he starts to doubt it."
+principle: "Stay on their side. Curious questions open a door that arguments shut."

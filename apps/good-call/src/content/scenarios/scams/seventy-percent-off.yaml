@@ -1,0 +1,20 @@
+set: scams
+category: shopping
+order: 1
+title: "Seventy percent off"
+topic: "Fake shops"
+draft: false
+scene: bedroom:0
+situation: "Ruby, 14, finds the trainers she wants at 70% off, on a site she has never heard of. The reviews on the page are all five stars, and it only takes bank transfer."
+question: "What is the best call?"
+options:
+  - text: "Get a parent to pay by bank transfer before they sell out."
+    call: risky
+    why: "A shop that won't take cards is avoiding the protection cards give you. The parent loses the money instead of Ruby."
+  - text: "Read more of the reviews on the site first."
+    call: okay
+    why: "Checking reviews is a good habit, but these are written by the shop. Look for reviews somewhere else."
+  - text: "Look the shop up somewhere other than its own site."
+    call: best
+    why: "Reviews elsewhere, a proper address and card payment are quick checks. If any are missing, the bargain isn't one."
+principle: "Check a shop from outside the shop, and pay by card."

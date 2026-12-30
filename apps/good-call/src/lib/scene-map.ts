@@ -25,6 +25,7 @@ const byCourse: Record<string, string> = {
   online: 'bedroom:0',
   'online-teen': 'bedroom:0',
   'work-tests': 'desk:0',
+  scams: 'desk:0',
 };
 
 const byTopic: Record<string, string> = {
@@ -72,6 +73,13 @@ const byTopic: Record<string, string> = {
   'work-tests/public': 'office:1',
   'work-tests/in-tray': 'office:0',
   'work-tests/video': 'desk:0',
+  'scams/tricks': 'cafe:1',
+  'scams/rich': 'bedroom:0',
+  'scams/messages': 'kitchen:0',
+  'scams/shopping': 'desk:0',
+  'scams/jobs': 'desk:0',
+  'scams/people': 'living:0',
+  'scams/after': 'living:1',
 };
 
 const byScenario: Record<string, string> = {

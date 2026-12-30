@@ -1,0 +1,20 @@
+set: scams
+category: after
+order: 3
+title: "Please don't tell anyone"
+topic: "Supporting someone"
+draft: false
+scene: living:1
+situation: "Your friend finally says it. She sent £600 to someone she met online, three weeks ago. \"I'm so stupid. Please don't tell anyone.\""
+question: "What is the best thing to say?"
+options:
+  - text: "\"How did you not see it? It's so obvious.\""
+    call: risky
+    why: "She has already said worse to herself. Hearing it from a friend teaches her not to ask for help again."
+  - text: "\"Don't worry, it's only money. Forget about it.\""
+    call: okay
+    why: "It is meant kindly, but it isn't too late, and she may still be able to get the money back."
+  - text: "\"You're not stupid. Shall we ring your bank together?\""
+    call: best
+    why: "It takes the blame off her and gives her a next step. Banks have to refund many people who were tricked into a transfer, so it is worth asking."
+principle: "Kindness first, then the bank. Shame is what keeps people from getting help."

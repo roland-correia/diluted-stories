@@ -1,0 +1,29 @@
+set: scams
+category: jobs
+order: 2
+title: "Like videos, earn \u00a3200 a day"
+topic: "Task scams"
+draft: false
+chat:
+  app: text
+  with: "Emily, HR"
+  messages:
+    - from: "them"
+      text: "Hi! I found your CV online 😊 We're hiring remote staff"
+    - from: "them"
+      text: "Like and review videos from your phone. £200 a day, 1 hour of work, no experience"
+    - from: "them"
+      text: "Reply YES to start today"
+situation: "Ben, 26, has been out of work for a month. This lands on his phone."
+question: "What is the best call?"
+options:
+  - text: "Block and report it, without replying."
+    call: best
+    why: "Nobody pays £200 a day for liking videos. These start with small payouts, then ask you to pay to unlock the next level."
+  - text: "Try the first few tasks, as they pay straight away."
+    call: risky
+    why: "The first payments are there to win his trust. Next comes a fee to \"upgrade\", and earnings that can never be withdrawn."
+  - text: "Ask which company it's for."
+    call: okay
+    why: "It is a reasonable question, but they will give a real company's name. Real employers don't recruit from random numbers."
+principle: "Easy money for easy tasks ends with you paying them."

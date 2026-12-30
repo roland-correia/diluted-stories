@@ -34,6 +34,98 @@ export interface Takeaways {
 }
 
 export const takeaways: Record<string, Takeaways> = {
+  // ---------------------------------------------------------------- scams
+  'scams/tricks': {
+    words: [
+      { term: 'Social engineering', meaning: 'Tricking a person, not a computer: using hurry, fear, kindness or trust to get them to act.' },
+      { term: 'Impersonation', meaning: 'Pretending to be someone you trust, such as your bank, a delivery firm or a relative.' },
+      { term: 'Data breach', meaning: 'When personal details are stolen or leaked from a company. It is one way a stranger can know your name and address.' },
+      { term: 'Red flag', meaning: 'A sign that something is wrong. One is a reason to slow down. Two are a reason to stop.' },
+    ],
+    learned: [
+      { from: 'ten-minutes-left', text: 'Hurry is a tool. If an offer can\'t survive a few minutes of checking, leave it.' },
+      { from: 'keep-this-between-us', text: 'Being told to keep money a secret is the reason to tell someone.' },
+      { from: 'they-know-my-address', text: 'Knowing your details proves nothing. Hang up and call the number you looked up.' },
+    ],
+  },
+  'scams/rich': {
+    words: [
+      { term: 'Ponzi scheme', meaning: 'A scheme that pays earlier investors with money from later ones. It collapses when new money stops.' },
+      { term: 'Pyramid scheme', meaning: 'A scheme where you pay to join and earn mainly by bringing in other people.' },
+      { term: 'Guaranteed return', meaning: 'A promise that an investment can\'t lose. No honest investment can make it.' },
+      { term: 'FCA Firm Checker', meaning: 'A free tool from the Financial Conduct Authority that shows whether a financial firm is allowed to do what it is offering.' },
+    ],
+    learned: [
+      { from: 'the-screenshot', text: 'Ask how the person selling the secret gets paid. Often, it is by you.' },
+      { from: 'it-paid-out-once', text: 'A small win can be bait. Check the firm, not the balance on its screen.' },
+      { from: 'bring-two-friends', text: 'If the money comes from recruiting and not from a product, it has to run out.' },
+    ],
+  },
+  'scams/messages': {
+    words: [
+      { term: 'Phishing', meaning: 'Emails, texts or calls that pretend to be from someone you trust, to get your details or money.' },
+      { term: 'Spoofing', meaning: 'Faking the name or number that shows up, so a call or text looks as if it comes from your bank.' },
+      { term: '159', meaning: 'A short number that connects you straight to most UK banks.' },
+      { term: '7726', meaning: 'The free number to forward scam texts to. It spells SPAM on a keypad.' },
+    ],
+    learned: [
+      { from: 'the-safe-account', text: 'There is no such thing as a safe account. Hang up and call 159.' },
+      { from: 'hi-mum', text: 'A new number asking for money? Ring the old number first.' },
+      { from: 'a-tax-refund', text: 'Go to GOV.UK yourself, never through a link in a text.' },
+    ],
+  },
+  'scams/shopping': {
+    words: [
+      { term: 'Bank transfer', meaning: 'Sending money straight from your account to another. It is quick, and hard to undo.' },
+      { term: 'Holding deposit', meaning: 'Money paid to reserve something, such as a room. Never pay one before a viewing.' },
+      { term: 'Overpayment scam', meaning: 'A buyer pretends to have paid too much, and asks you to send back the difference.' },
+      { term: 'Official resale', meaning: 'A site named by the venue or artist where fans can sell tickets on safely.' },
+    ],
+    learned: [
+      { from: 'seventy-percent-off', text: 'Check a shop from outside the shop, and pay by card.' },
+      { from: 'deposit-to-hold-it', text: 'No viewing, no money.' },
+      { from: 'paid-too-much', text: 'Trust the money in your account, never a picture of it.' },
+    ],
+  },
+  'scams/jobs': {
+    words: [
+      { term: 'Advance-fee scam', meaning: 'You pay a small amount first to get something bigger, which never comes.' },
+      { term: 'Task scam', meaning: 'Easy paid tasks, small payouts, then a fee to unlock money you can never withdraw.' },
+      { term: 'DBS check', meaning: 'A check of someone\'s criminal record, needed for some jobs. Be wary of anyone who wants the fee sent to them.' },
+      { term: 'Identity theft', meaning: 'Using your documents or details to open accounts or borrow money in your name.' },
+    ],
+    learned: [
+      { from: 'pay-for-the-check', text: 'A job pays you. If it asks for money first, ring the employer.' },
+      { from: 'like-and-earn', text: 'Easy money for easy tasks ends with you paying them.' },
+      { from: 'hired-in-an-hour', text: 'Don\'t send your ID until you know who is asking for it.' },
+    ],
+  },
+  'scams/people': {
+    words: [
+      { term: 'Romance scam', meaning: 'Someone builds a relationship online in order to ask for money.' },
+      { term: 'Deepfake', meaning: 'A video, picture or voice made by AI to look or sound like a real person.' },
+      { term: 'Remote access', meaning: 'Software that lets someone else see or control your screen.' },
+      { term: 'Family password', meaning: 'A secret word agreed in advance, to check that a caller is who they say.' },
+    ],
+    learned: [
+      { from: 'never-on-video', text: 'However close it feels, send no money to anyone you haven\'t met.' },
+      { from: 'her-voice', text: 'A voice can be copied. Hang up and call the number you know.' },
+      { from: 'just-share-your-screen', text: 'Never share your screen with someone whose number came from a pop-up.' },
+    ],
+  },
+  'scams/after': {
+    words: [
+      { term: 'Report Fraud', meaning: 'The national service for reporting fraud and cyber crime in England, Wales and Northern Ireland. It replaced Action Fraud.' },
+      { term: 'Recovery scam', meaning: 'A second scam that offers to get your money back, for a fee.' },
+      { term: 'Reimbursement', meaning: 'Getting money back from your bank after being tricked into sending it.' },
+      { term: 'Freeze', meaning: 'A button in many banking apps that stops a card at once. You can undo it later.' },
+    ],
+    learned: [
+      { from: 'i-gave-my-card', text: 'Freeze the card and call your bank first. Everything else can wait.' },
+      { from: 'we-can-get-it-back', text: 'After one scam, expect another. Never pay a fee to get money back.' },
+      { from: 'please-dont-tell', text: 'Kindness first, then the bank. Shame keeps people from getting help.' },
+    ],
+  },
   // ---------------------------------------------------------------- consent
   'consent/touch': {
     words: [

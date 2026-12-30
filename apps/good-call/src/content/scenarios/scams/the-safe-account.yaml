@@ -1,0 +1,20 @@
+set: scams
+category: messages
+order: 3
+title: "The safe account"
+topic: "Bank impersonation"
+draft: false
+scene: living:0
+situation: "A calm voice says she is from the fraud team at Imran's bank. Someone is emptying his account right now, she says. He must move everything into a \"safe account\" while she stays on the line."
+question: "What is the best call?"
+options:
+  - text: "Move the money while she talks him through it."
+    call: risky
+    why: "There is no such thing as a safe account. The money goes straight to the caller, and staying on the line stops him from checking."
+  - text: "Hang up and call 159."
+    call: best
+    why: "159 goes straight to most UK banks and can't be faked by a caller. A real fraud team will never mind you hanging up."
+  - text: "Check that the number on his screen matches his bank's."
+    call: okay
+    why: "Caller ID can be faked, so a matching number proves nothing. End the call and ring the bank yourself."
+principle: "Your bank will never ask you to move money to keep it safe. Hang up and call 159."

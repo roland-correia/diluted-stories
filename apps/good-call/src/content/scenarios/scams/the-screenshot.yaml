@@ -1,0 +1,20 @@
+set: scams
+category: rich
+order: 1
+title: "The screenshot"
+topic: "Trading courses"
+draft: false
+scene: bedroom:0
+situation: "Theo, 17, follows someone who posts screenshots of big trading profits from a sports car. Today there is an offer: his trading course, £49 instead of £499, and \"you'll make it back in a day\"."
+question: "What is the best call?"
+options:
+  - text: "Watch his free videos for a while before paying."
+    call: okay
+    why: "Waiting beats paying, but the free videos are part of the advert. They are made to lead you to the paid course."
+  - text: "Buy it. £49 is a small risk if the profits are real."
+    call: risky
+    why: "Screenshots are easy to fake, and a rented car is easy to film. The £49 is how he makes his money."
+  - text: "Leave it, and ask where his money really comes from."
+    call: best
+    why: "If trading paid like that, he wouldn't need £49 from a 17-year-old. Asking who gets paid, and by whom, cuts through most of these offers."
+principle: "Ask how the person selling the secret makes their money. Often the answer is: from you."

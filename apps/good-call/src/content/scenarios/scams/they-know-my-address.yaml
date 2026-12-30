@@ -1,0 +1,20 @@
+set: scams
+category: tricks
+order: 3
+title: "They know my address"
+topic: "Trust"
+draft: false
+scene: kitchen:0
+situation: "A caller says they are from Dev's energy company. They know his full name, his address and the supplier he uses. They say he is owed a refund and just need his card number to send it."
+question: "What is the best call?"
+options:
+  - text: "Give the card number, since they clearly have the account open."
+    call: risky
+    why: "Names, addresses and suppliers get leaked, sold and guessed. Knowing them proves nothing about who is calling."
+  - text: "Hang up and ring the number on his bill."
+    call: best
+    why: "Now he knows who he is talking to, because he made the call. If the refund is real, it will still be there."
+  - text: "Ask them a few questions to prove who they are."
+    call: okay
+    why: "It is good to doubt, but a practised scammer has answers ready. The safe test is to end the call and make your own."
+principle: "Knowing things about you is not proof. Trust the number you looked up, not the one that called you."

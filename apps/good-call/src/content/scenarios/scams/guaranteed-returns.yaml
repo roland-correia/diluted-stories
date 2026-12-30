@@ -1,0 +1,31 @@
+set: scams
+category: rich
+order: 2
+title: "Guaranteed returns"
+topic: "Investment groups"
+draft: false
+chat:
+  app: group
+  with: "Wealth Circle VIP"
+  messages:
+    - from: "Analyst Ray"
+      text: "Today's signal is live. 20% a week, guaranteed ✅"
+    - from: "Sue"
+      text: "Just withdrew £900, thank you Ray!! 🙌"
+    - from: "Dan"
+      text: "Life changing. Two places left"
+    - from: "Analyst Ray"
+      text: "Helen, shall I open your account?"
+situation: "Helen, 52, has been added to an investment chat. The members keep thanking the \"analyst\" for their winnings."
+question: "What is the best call?"
+options:
+  - text: "Put in £100 to test it."
+    call: risky
+    why: "Small tests are part of the plan. Some schemes even pay the first one back, so that you trust them with far more."
+  - text: "Leave the group, block it and report it."
+    call: best
+    why: "No honest investment is guaranteed, and strangers don't add you to chats to make you rich. The other members may well be the same person."
+  - text: "Look up the analyst's name online."
+    call: okay
+    why: "Checking is a good instinct, but a name can be borrowed from a real firm. If you ever do want to check one, use the FCA Firm Checker and the contact details on it."
+principle: "Every real investment can lose money. \"Guaranteed\" and \"high returns\" in the same sentence means walk away."

@@ -22,6 +22,7 @@ const scenario = z.object({
     'online',
     'online-teen',
     'racism',
+    'scams',
     'parent-newborn',
     'parent-baby',
     'parent-toddler',

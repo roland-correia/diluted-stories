@@ -1,0 +1,20 @@
+set: scams
+category: messages
+order: 4
+title: "A tax refund"
+topic: "Official-looking messages"
+draft: false
+scene: busstop:0
+situation: "Yusuf, 20, has just finished his first summer job. A text from \"HMRC\" says he is owed £276.40 and should claim it before midnight."
+question: "What is the best call?"
+options:
+  - text: "Reply to ask whether it's genuine."
+    call: okay
+    why: "A reply tells them the number is in use, and the answer will be yes either way. Check somewhere the sender doesn't control."
+  - text: "Sign in to his tax account from GOV.UK."
+    call: best
+    why: "If he is owed anything, it will be there. He can forward the text to 60599, the number HMRC uses for suspicious messages."
+  - text: "Fill in the form, since he did overpay tax this summer."
+    call: risky
+    why: "Some people are owed tax after a summer job, which is why this one works. The form collects his bank details, not his refund."
+principle: "A message can guess right and still be fake. Go to GOV.UK yourself, never through the link."

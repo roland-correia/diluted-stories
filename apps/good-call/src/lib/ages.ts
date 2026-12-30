@@ -26,6 +26,7 @@ export const courseAge: Record<string, number> = {
   online: 16,
   'online-teen': 13,
   racism: 18,
+  scams: 13,
   interview: 16,
   administrator: 16,
   'customer-service': 16,

@@ -1,0 +1,20 @@
+set: scams
+category: jobs
+order: 4
+title: "Parcels at home"
+topic: "Parcel mules"
+draft: true
+scene: living:0
+situation: "Mel, 33, is offered £30 for each parcel she receives at home, relabels and posts on. The sender says it saves on warehouse space."
+question: "What is the best call?"
+options:
+  - text: "Turn it down and report the advert to JobsAware."
+    call: best
+    why: "Goods bought with stolen cards are often moved this way. Her address would be on every one, so the police would come to her."
+  - text: "Take it, as she's only posting boxes."
+    call: risky
+    why: "Even without knowing it, she could be moving stolen goods. The scammers stay hidden, and her name and address don't."
+  - text: "Take one parcel and open it to check."
+    call: okay
+    why: "Looking inside won't show how it was paid for, and she would already be part of it."
+principle: "If a job only needs your address or your bank account, it's you they are using."

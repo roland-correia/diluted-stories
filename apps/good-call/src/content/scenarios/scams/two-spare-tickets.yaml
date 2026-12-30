@@ -1,0 +1,20 @@
+set: scams
+category: shopping
+order: 4
+title: "Two spare tickets"
+topic: "Tickets"
+draft: false
+scene: bedroom:0
+situation: "The gig sold out in minutes. In the comments, someone has two spare at face value: \"Bank transfer only, first to pay gets them.\" Kofi, 22, has wanted to see this band for years."
+question: "What is the best call?"
+options:
+  - text: "Check whether the profile looks real first."
+    call: okay
+    why: "A profile can be stolen or built up over months. It is worth a look, but it can't tell you whether the tickets exist."
+  - text: "Transfer the money now, before someone else does."
+    call: risky
+    why: "A bank transfer to a stranger is very hard to pull back, and \"first to pay\" is there to stop you thinking."
+  - text: "Wait for the official resale site."
+    call: best
+    why: "Official resale checks that the tickets are real and gives you some protection. It is less exciting, and you get in."
+principle: "Buy from the venue or its official resale, and don't pay strangers by bank transfer."

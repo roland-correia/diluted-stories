@@ -10,6 +10,7 @@ export const categories = {
   early: { name: 'Early years', blurb: 'From the first weeks to starting school', colour: '#2f6690' },
   growing: { name: 'School & teen years', blurb: 'Friendships, independence and growing up', colour: '#5a3d8c' },
   family: { name: 'Family life', blurb: 'Adoption, kinship and looking after yourself', colour: '#8c3b4a' },
+  money: { name: 'Money & scams', blurb: 'Fake deals, fake jobs and get-rich-quick', colour: '#7a5a12' },
   careers: { name: 'Careers & work', blurb: 'Interviews and judgement at work', colour: '#005c4c' },
 } as const;
 
@@ -35,7 +36,8 @@ export type Motif =
   | 'heartcheck'
   | 'phone'
   | 'groupchat'
-  | 'testsheet';
+  | 'testsheet'
+  | 'hook';
 
 export interface Cover {
   /** The title as it is set on the cover, one entry per line. */
@@ -223,6 +225,21 @@ const charity = {
     url: 'https://shawtrust.org.uk/',
     why: 'Helps people, including disabled people, into work.',
   },
+  victimSupport: {
+    name: 'Victim Support',
+    url: 'https://www.victimsupport.org.uk/',
+    why: 'Free, confidential support after any crime, including fraud, whether or not you report it.',
+  },
+  ageUk: {
+    name: 'Age UK',
+    url: 'https://www.ageuk.org.uk/',
+    why: 'Advice for older people and their families, including on scams.',
+  },
+  citizensAdvice: {
+    name: 'Citizens Advice',
+    url: 'https://www.citizensadvice.org.uk/',
+    why: 'Free advice on scams, refunds and money problems.',
+  },
 } satisfies Record<string, Charity>;
 
 export const courses: Record<SetId, Course> = {
@@ -255,6 +272,12 @@ export const courses: Record<SetId, Course> = {
     tagline: 'See it, name it, and stand with people',
     category: 'equality',
     charities: [charity.redCard, charity.stopHate, charity.runnymede],
+  },
+  scams: {
+    cover: { lines: ['Too good', 'to be true'], sub: 'Scams & quick riches', from: '#7d5d0e', to: '#1d1503', accent: '#ffdf8a', motif: 'hook' },
+    tagline: 'Know the trick before it finds you',
+    category: 'money',
+    charities: [charity.victimSupport, charity.citizensAdvice, charity.ageUk],
   },
   'parent-newborn': {
     cover: { lines: ['The early', 'weeks'], sub: '0 to 3 months', from: '#2f4f7a', to: '#0d1626', accent: '#c4dbf7', motif: 'moon' },

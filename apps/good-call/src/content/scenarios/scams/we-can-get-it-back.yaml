@@ -1,0 +1,20 @@
+set: scams
+category: after
+order: 2
+title: "We can get your money back"
+topic: "Recovery scams"
+draft: false
+scene: living:0
+situation: "Six weeks after losing £3,000 to a fake investment, Greg, 49, gets a call. A \"recovery agent\" has traced his money and can release it for a £250 fee."
+question: "What is the best call?"
+options:
+  - text: "Pay the £250. It's worth it to get back £3,000."
+    call: risky
+    why: "This is a second scam, aimed at people who have been through the first. The £250 goes the same way."
+  - text: "Hang up, and report this call as well."
+    call: best
+    why: "The authorities don't ring you out of the blue to sell your own money back to you. Asking for a fee up front is the giveaway."
+  - text: "Ask them to take the fee out of the money they recover."
+    call: okay
+    why: "It is a clever answer, but it keeps him talking to someone who is after his details as well as his money."
+principle: "After one scam, expect another. Nobody honest charges you up front to get your money back."

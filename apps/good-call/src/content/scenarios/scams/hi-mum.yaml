@@ -1,0 +1,29 @@
+set: scams
+category: messages
+order: 2
+title: "Hi Mum, new number"
+topic: "Family impersonation"
+draft: false
+chat:
+  app: text
+  with: "Unknown number"
+  messages:
+    - from: "them"
+      text: "Hi Mum, dropped my phone down the loo 🙈 this is my new number"
+    - from: "them"
+      text: "Can't get into my bank on it. Could you pay a bill for me? It's due today"
+    - from: "them"
+      text: "£860, I'll pay you back tomorrow x"
+situation: "Grace, 58, gets this from a number she doesn't know. Her daughter is at work."
+question: "What is the best call?"
+options:
+  - text: "Ring her daughter on the number she already has."
+    call: best
+    why: "One call to the old number settles it. If her daughter doesn't pick up, waiting an hour is still safer than paying."
+  - text: "Ask the new number a question only her daughter would know."
+    call: okay
+    why: "It is better than paying, but answers can be found on social media, and it keeps the chat going. Calling the old number is quicker and surer."
+  - text: "Send the money. It sounds urgent and she can sort it out later."
+    call: risky
+    why: "This is how the scam works: a worried parent, a deadline and an account in someone else's name."
+principle: "A new number asking for money is a stranger until the old number says otherwise."
