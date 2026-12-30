@@ -149,7 +149,7 @@ A return code lasts up to a day.
 
 ### Your choices
 
-In the app, under Settings:
+In the app, under Account:
 
 - **Download my data** gives you a copy of your account, your settings and your answers.
 - **Delete my account** removes your account, your answers, your coach messages

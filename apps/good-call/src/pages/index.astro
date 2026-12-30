@@ -23,7 +23,7 @@ const all = Object.keys(sets) as SetId[];
 const shelf = (group: keyof typeof groups) => all.filter((id) => sets[id].group === group);
 const shelves = [
   { id: 'everyday', name: groups.everyday.name, books: shelf('everyday') },
-  { id: 'parenting', name: 'Parenting, age by age', books: shelf('parenting') },
+  { id: 'parenting', name: groups.parenting.name, books: shelf('parenting') },
   { id: 'work', name: groups.work.name, books: shelf('work') },
 ];
 ---
@@ -55,7 +55,7 @@ const shelves = [
   </section>
 
   <section class="group" aria-labelledby="continue-title" data-continue-section hidden>
-    <h2 id="continue-title">Continue learning</h2>
+    <h2 id="continue-title">Continue</h2>
     {
       liveSets.map(({ id, scenarios }) => {
         const modules = sectionsOf(id, scenarios);
@@ -122,7 +122,7 @@ const shelves = [
 
   <a class="season-card" data-section="seasons" href={href('/seasons/')}>
     <span>
-      <b>Try a season</b>
+      <b>Seasons</b>
       <span>One module a week for six weeks, with a finale at the end.</span>
     </span>
   </a>

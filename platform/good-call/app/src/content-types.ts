@@ -54,7 +54,8 @@ export interface CourseSummary {
   id: string;
   name: string;
   /** The name before any colon, as under a book on a shelf. */
-  shortName: string;
+  /** What the name stands for, in more words. */
+  full: string;
   group: Group;
   blurb: string;
   tagline: string;

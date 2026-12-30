@@ -1,4 +1,4 @@
-// "Build the answer": the STAR method for interview questions. S is the situation you had
+// "Answers": the STAR method for interview questions. S is the situation you had
 // to deal with, T the task you were given, A the action you took, and R the result and
 // what you learned (National Careers Service). Every example is made up.
 

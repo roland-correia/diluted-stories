@@ -151,7 +151,7 @@ function scene(spec: { setting: string; cast: string }, seed: string): [string, 
 const platformCourse = (id: string) => platformContent.courses.find((c) => c.id === id);
 const shelfName: Record<string, string> = {
   everyday: site.groups.everyday.name,
-  parenting: 'Parenting, age by age',
+  parenting: site.groups.parenting.name,
   work: site.groups.work.name,
 };
 const plainWords = (text: string) => text.toLowerCase();
@@ -178,7 +178,7 @@ for (const [id, set] of Object.entries<any>(site.sets)) {
   const base = {
     id,
     name: set.name,
-    shortName: set.name.split(':')[0],
+    full: set.full,
     group: set.group,
     blurb: set.blurb,
     tagline: look.tagline,
@@ -273,8 +273,8 @@ for (const [id, set] of Object.entries<any>(site.sets)) {
   }
 
   const unlocks = castUnlockedBy(id);
-  const keywords = [set.name, set.blurb, look.tagline, exploreCategories[look.category].name, look.cover.sub ?? '', ageLabel(minAgeOf(id))]
-    .concat(topics.length > 1 || topics[0].id !== id ? topics.map((t: any) => `${t.name} ${t.blurb}`) : [])
+  const keywords = [set.name, set.full, set.blurb, look.tagline, exploreCategories[look.category].name, look.cover.sub ?? '', ageLabel(minAgeOf(id))]
+    .concat(topics.length > 1 || topics[0].id !== id ? topics.map((t: any) => `${t.name} ${t.full ?? ''} ${t.blurb}`) : [])
     .concat(entries.map((e) => `${e.data.title} ${e.data.topic}`))
     .join(' ');
 

@@ -131,7 +131,7 @@ export function Home() {
       {continuing && pick ? (
         <View style={{ gap: 12 }}>
           <T size="lg" w={700} lh={1.3} header>
-            Continue learning
+            Continue
           </T>
           <Pressable
             accessibilityRole="button"
@@ -195,12 +195,12 @@ export function Home() {
       {seasons.length && shows('seasons') ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Try a season. One module a week for six weeks, with a finale at the end."
+          accessibilityLabel="Seasons. One module a week for six weeks, with a finale at the end."
           onPress={() => (seasons.length === 1 ? nav.push({ name: 'season', id: seasons[0].id }) : nav.push({ name: 'seasons' }))}
           style={({ pressed }) => ({ flexDirection: 'row', gap: t.rem * 0.9, alignItems: 'flex-start', padding: t.rem * 0.9, borderRadius: 18, borderWidth: 2, borderColor: pressed ? t.accent : t.line })}
         >
           <View style={{ flex: 1, gap: 4 }}>
-            <T w={700}>Try a season</T>
+            <T w={700}>Seasons</T>
             <T size="sm" color={t.muted}>
               One module a week for six weeks, with a finale at the end.
             </T>

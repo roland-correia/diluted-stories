@@ -107,7 +107,7 @@ come from the server code (`server/src/store.ts` and `server/src/app.ts`).
   camera, location, contacts or shared storage, and `app/app.json` keeps those that
   packages would add out of the build. On Android, the app's data isn't copied to the
   phone's cloud backup.
-- **Deletion:** in the app, under Settings, "Delete my account". It removes the
+- **Deletion:** in the app, under Account, "Delete my account". It removes the
   account, its answers, its coach messages and its sign-ins. An admin can delete
   the whole school, with everyone in it.
 - **Not in this app yet:** email and push notifications. Update both forms when

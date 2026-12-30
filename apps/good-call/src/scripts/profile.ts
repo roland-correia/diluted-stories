@@ -25,7 +25,7 @@ function render() {
   const profile = readProfile();
   const name = profile.character.name.trim();
 
-  document.querySelector<HTMLElement>('[data-profile-name]')!.textContent = name || 'Your profile';
+  document.querySelector<HTMLElement>('[data-profile-name]')!.textContent = name || 'Profile';
   document.querySelector<HTMLElement>('[data-character-link]')!.textContent = profile.customised
     ? 'Edit your character'
     : 'Choose your character';
@@ -42,7 +42,7 @@ function render() {
 
   set('time', formatDuration(f.seconds));
   set('streak', plural(f.streak, 'day'));
-  set('best', f.bestStreak > f.streak ? `Day streak. Best: ${plural(f.bestStreak, 'day')}` : 'Day streak');
+  set('best', f.bestStreak > f.streak ? `Streak. Best: ${plural(f.bestStreak, 'day')}` : 'Streak');
   set('points', String(pointsEarned()));
   set('good', String(f.goodCalls));
   set('finished', String(f.coursesCompleted));

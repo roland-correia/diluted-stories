@@ -34,11 +34,11 @@ const covered: [string, string][] = [
 ---
 
 <Base
-  title="For schools"
+  title="Schools"
   description="How Good Call's courses map to the RSHE statutory guidance: what is covered, which modules are sex education, and what is not covered."
   path="/schools/"
 >
-  <h1>For schools</h1>
+  <h1>Schools</h1>
 
   <OnThisPage
     sections={[
@@ -59,9 +59,9 @@ const covered: [string, string][] = [
         against the Department for Education's statutory guidance in force from 1 September 2026.
       </p>
       <ul class="ticks">
-        <li><span><b>Growing up online</b> and <b>Respect First</b>: from age 13 (Respect First's porn modules from 16).</span></li>
-        <li><span><b>Dating, apps and online life</b>: from age 16.</span></li>
-        <li><span><b>Sex, consent and healthy relationships</b>: written for adults. Read it before choosing parts for older pupils.</span></li>
+        <li><span><b>Online</b> (growing up online) and <b>Respect</b>: from age 13 (the porn modules in Respect from 16).</span></li>
+        <li><span><b>Dating</b> (dating, apps and online life): from age 16.</span></li>
+        <li><span><b>Consent</b> (sex, consent and healthy relationships): written for adults. Read it before choosing parts for older pupils.</span></li>
         <li>Every scenario, answer and reason is public, so parents can see all of it, as paragraphs 56 to 60 of the guidance expect.</li>
         <li>No accounts, no tracking and no advertising. Answers stay on the pupil's device.</li>
       </ul>
@@ -96,6 +96,7 @@ const covered: [string, string][] = [
             <h3 id={`school-${course.id}`}>
               <a href={href(`/courses/${course.id}/`)}>{course.set.name}</a>
             </h3>
+            <p>{course.set.full}</p>
             <ul class="parent-modules">
               {course.modules.map((module) => (
                 <li>
@@ -131,9 +132,9 @@ const covered: [string, string][] = [
     <section class="page-section prose" aria-labelledby="review-title">
       <h2 id="review-title">Still being reviewed</h2>
       <p>
-        Two modules are written but not yet published: <b>Family pressure</b>, in the adult consent course (forced
+        Two modules are written but not yet published: <b>Family</b>, in the adult Consent course (forced
         marriage, female genital mutilation and virginity testing; Families 5, Being safe 12 and 13), and
-        <b>Exploitation</b>, in Growing up online (grooming, county lines and money mules; Being safe 11). They follow official guidance, and will be published once a specialist
+        {' '}<b>Exploitation</b>, in the Online course (grooming, county lines and money mules; Being safe 11). They follow official guidance, and will be published once a specialist
         charity has reviewed them.
       </p>
       <p>

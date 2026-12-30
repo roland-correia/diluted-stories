@@ -2,20 +2,20 @@
 import { SAMPLE } from '../lib/narration';
 import { say } from '../lib/voice-clips';
 import { SECTIONS } from '../lib/spaces';
-// Reading settings, opened by the "Aa" button. It uses the browser's own
+// The settings, opened by the "Aa" button. It uses the browser's own
 // <dialog>, which traps keyboard focus and closes on Escape without extra code.
 // The choices are saved in this browser only (see src/scripts/settings.ts).
 ---
 
 <dialog class="settings" id="settings" aria-labelledby="settings-title">
   <form method="dialog">
-    <h2 id="settings-title">Reading settings</h2>
+    <h2 id="settings-title">Settings</h2>
 
     <details class="set-group" name="settings" open>
-      <summary>Text and colour</summary>
+      <summary>Display</summary>
       <div class="set-body">
       <fieldset>
-        <legend>Text size</legend>
+        <legend>Size</legend>
         <div class="seg">
           <label><input type="radio" name="size" value="sm" /><span>Smaller</span></label>
           <label><input type="radio" name="size" value="md" checked /><span>Default</span></label>
@@ -32,7 +32,7 @@ import { SECTIONS } from '../lib/spaces';
       </fieldset>
 
       <fieldset>
-        <legend>Text alignment</legend>
+        <legend>Alignment</legend>
         <div class="seg">
           <label><input type="radio" name="align" value="left" checked /><span>Left (easier to read)</span></label>
           <label><input type="radio" name="align" value="justify" /><span>Justified</span></label>
@@ -52,7 +52,7 @@ import { SECTIONS } from '../lib/spaces';
     </details>
 
     <details class="set-group" name="settings">
-      <summary>Calm and focus</summary>
+      <summary>Focus</summary>
       <div class="set-body">
       <fieldset>
         <legend>Movement</legend>
@@ -64,12 +64,12 @@ import { SECTIONS } from '../lib/spaces';
       </fieldset>
 
       <fieldset>
-        <legend>Points and streaks</legend>
+        <legend>Points</legend>
         <div class="seg">
           <label><input type="radio" name="rewards" value="show" checked /><span>Show</span></label>
           <label><input type="radio" name="rewards" value="hide" /><span>Hide</span></label>
         </div>
-        <p class="fine">Hiding them also hides the daily goal and achievements. Nothing you have earned is lost.</p>
+        <p class="fine">Hide also removes streaks, the daily goal and achievements. Nothing you have earned is lost.</p>
       </fieldset>
 
       <fieldset>
@@ -86,10 +86,10 @@ import { SECTIONS } from '../lib/spaces';
     </details>
 
     <details class="set-group" name="settings">
-      <summary>Read aloud</summary>
+      <summary>Voice</summary>
       <div class="set-body">
       <fieldset class="voice-setting" data-voice-setting>
-        <legend>Read-aloud voice</legend>
+        <legend class="visually-hidden">Read-aloud voice</legend>
         <div class="seg">
           <label><input type="radio" name="voice" value="natural" checked /><span>Natural</span></label>
           <label><input type="radio" name="voice" value="device" /><span>Device</span></label>
@@ -103,10 +103,10 @@ import { SECTIONS } from '../lib/spaces';
     </details>
 
     <details class="set-group" name="settings">
-      <summary>What you see</summary>
+      <summary>Sections</summary>
       <div class="set-body">
       <fieldset>
-        <legend class="visually-hidden">What you see</legend>
+        <legend class="visually-hidden">Sections to show</legend>
         <div class="switches">
           {
             SECTIONS.map(({ id, name }) => (

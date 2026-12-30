@@ -16,7 +16,7 @@ const reads = spaces.map((space) => articles.find((a) => a.spaces[0] === space.i
 
 <Base
   title="Spaces"
-  description="Courses, articles, opportunities, a scam library and a community, gathered by subject: money, work, parenting, relationships and fairness."
+  description="Courses, articles, opportunities, a scam library and a community, gathered by subject: money, career, parenting, relationships and equality."
   path="/spaces/"
   tab="spaces"
 >
@@ -56,7 +56,7 @@ const reads = spaces.map((space) => articles.find((a) => a.spaces[0] === space.i
   </ul>
 
   <section class="group" aria-labelledby="soon-title" data-section="opportunities" data-trim="3">
-    <h2 id="soon-title">Closing soon</h2>
+    <h2 id="soon-title">Deadlines</h2>
     <ul class="opp-list">
       {soon.map((item) => (
         <li>
@@ -68,7 +68,7 @@ const reads = spaces.map((space) => articles.find((a) => a.spaces[0] === space.i
   </section>
 
   <section class="group" aria-labelledby="reads-title" data-section="articles">
-    <h2 id="reads-title">Good to read</h2>
+    <h2 id="reads-title">Articles</h2>
     <ul class="article-list">
       {reads.map((article) => (
         <li>

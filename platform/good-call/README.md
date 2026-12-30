@@ -153,7 +153,7 @@ For staff, under **Teachers and school staff**:
 - **Classes:** make, rename and delete classes; share the class code or make a new
   one; see who has joined; mark a pupil as withdrawn from sex education; remove a
   pupil; release a course one episode at a time; see how the class is doing.
-- **Run the school** (admins): staff roles, the safeguarding lead, password reset
+- **School** (admins): staff roles, the safeguarding lead, password reset
   codes, removing staff, invitation codes, the school's age band, whether
   teachers see each pupil's answers, which courses show, downloading the school's
   data, and deleting the school (by typing its name). **Activity:** a summary of the
@@ -384,7 +384,7 @@ invitations, new flags), and Google, Microsoft or Apple sign-in. Rate limits are
 - The app has been tried in its web version at 375 and 320 px, light and dark,
   and in Expo Go on the iPhone 18 Pro and iPad Pro 11-inch simulators, with real
   taps. On the iPhone, the pupil and staff flows, light and dark, including
-  joining, the coach, classes, Run the school, Safeguarding, and registering and
+  joining, the coach, classes, School, Safeguarding, and registering and
   deleting a school. On the iPad, the start screen, the course
   list in both orientations and an episode. On an Android 16 emulator (a Pixel 8),
   joining a class, the course page, the reader and Listen, answering offline, signing

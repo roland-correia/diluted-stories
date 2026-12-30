@@ -233,7 +233,7 @@ export const takeaways: Record<string, Takeaways> = {
     ],
   },
 
-  // ---------------------------------------------------------------- Respect First
+  // ---------------------------------------------------------------- Respect
   'respect-first/signals': {
     words: [
       { term: 'Misperception', meaning: 'Reading interest that is not there. Research finds men often mistake friendliness for sexual interest.' },

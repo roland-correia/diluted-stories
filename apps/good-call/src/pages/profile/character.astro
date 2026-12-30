@@ -23,8 +23,8 @@ const achievementName = (id: string) => achievements.find((a) => a.id === id)?.n
   tab="profile"
 >
   <div class="with-info">
-    <h1>Your character</h1>
-    <InfoTip id="info-character" label="About your character" title="Your character">
+    <h1>Character</h1>
+    <InfoTip id="info-character" label="About your character" title="Character">
       <p>Your character plays the main part in every scenario, and appears on your profile.</p>
       <p>Finishing a course brings a new character to choose, as they join the cast.</p>
     </InfoTip>
@@ -52,7 +52,7 @@ const achievementName = (id: string) => achievements.find((a) => a.id === id)?.n
                 </span>
                 <span class="cast-name">
                   {cast[id].name}
-                  {unlock && <small data-lock-note>Finish {sets[unlock].name.split(':')[0]}</small>}
+                  {unlock && <small data-lock-note>Finish {sets[unlock].name}</small>}
                 </span>
               </label>
             );

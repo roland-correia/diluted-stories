@@ -19,13 +19,21 @@ import {
   type TextStyle,
   type ViewInstance,
   type ViewStyle,
+  useWindowDimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { MAX_SCALE, grown, textSize } from '../../client/src/text-scale';
+import { LEXEND_HEIGHT, MAX_SCALE, grown, textSize, wholeWords } from '../../client/src/text-scale';
 import { useTheme, type Size, type Weight } from './theme';
 
 /** The reading column's width: 34rem, as on the website. */
 export const COLUMN = 612;
+
+/** How wide a page's column is inside its margins, for names that must stay whole (`fit`). */
+export function useRoom() {
+  const t = useTheme();
+  const { width } = useWindowDimensions();
+  return Math.min(width, COLUMN + t.rem * 2.3) - t.rem * 2.3;
+}
 
 // ---------------------------------------------------------------- text
 
@@ -47,6 +55,7 @@ export function T({
   style,
   lines,
   max = MAX_SCALE,
+  fit,
   selectable,
   ...rest
 }: {
@@ -66,6 +75,8 @@ export function T({
   lines?: number;
   /** The most the phone's text size setting may enlarge this. Only for the bars at the top and bottom, where there is no room to grow. */
   max?: number;
+  /** For a name: the room it has, in points. It shrinks just enough to keep its longest word whole. */
+  fit?: number;
   selectable?: boolean;
   accessibilityLabel?: string;
   accessible?: boolean;
@@ -75,7 +86,9 @@ export function T({
   onPress?: () => void;
 }) {
   const t = useTheme();
-  const { fontSize, lineHeight } = textSize(t.size(size), lh ?? t.lh, Math.min(t.scale, max), Platform.OS === 'android');
+  const full = textSize(t.size(size), lh ?? t.lh, Math.min(t.scale, max), Platform.OS === 'android');
+  const fontSize = fit && typeof children === 'string' ? wholeWords(full.fontSize, children, fit, t.ls) : full.fontSize;
+  const lineHeight = fontSize === full.fontSize ? full.lineHeight : Math.ceil(fontSize * Math.max(lh ?? t.lh, LEXEND_HEIGHT));
   const textAlign = align ?? (reading && t.settings.align === 'justify' ? 'justify' : undefined);
   return (
     <Text

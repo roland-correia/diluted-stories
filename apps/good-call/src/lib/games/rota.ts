@@ -1,4 +1,4 @@
-// "The rota": who works which day, from a few clues. A logic puzzle of the kind that
+// "Rota": who works which day, from a few clues. A logic puzzle of the kind that
 // turns up when planning a real week. Every rota has exactly one answer, no clue is
 // spare, and the working out is made from the clues themselves, one step at a time.
 

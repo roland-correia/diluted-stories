@@ -19,6 +19,8 @@ export async function getScenarios(set: SetId): Promise<Scenario[]> {
 export interface Section {
   id: string;
   name: string;
+  /** The longer name, for search. */
+  full?: string;
   blurb: string;
   /** Relationships or sex education, in courses that follow the RSE guidance. */
   strand?: Strand;

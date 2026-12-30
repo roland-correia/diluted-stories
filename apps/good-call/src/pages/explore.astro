@@ -19,9 +19,9 @@ const keywordsOf = (id: SetId) => {
   const set = sets[id];
   const course = courses[id];
   const live = liveSets.find((entry) => entry.id === id);
-  const words = [set.name, set.blurb, course.tagline, categories[course.category].name, course.cover.sub ?? '', ageLabel(minAgeOf(id))];
+  const words = [set.name, set.full, set.blurb, course.tagline, categories[course.category].name, course.cover.sub ?? '', ageLabel(minAgeOf(id))];
   if (live) {
-    words.push(...sectionsOf(id, live.scenarios).map((section) => `${section.name} ${section.blurb}`));
+    words.push(...sectionsOf(id, live.scenarios).map((section) => `${section.name} ${section.full ?? ''} ${section.blurb}`));
     words.push(...live.scenarios.map((entry) => `${entry.data.title} ${entry.data.topic}`));
   }
   return words.join(' ').toLowerCase();
@@ -59,7 +59,7 @@ const categoryIds = Object.keys(categories) as CategoryId[];
   </form>
 
   <section class="group" aria-labelledby="topics-title" data-categories hidden>
-    <h2 id="topics-title">Browse by topic</h2>
+    <h2 id="topics-title">Topics</h2>
     <ul class="topics">
       {
         categoryIds.map((id) => (
@@ -75,7 +75,7 @@ const categoryIds = Object.keys(categories) as CategoryId[];
   </section>
 
   <section class="group" aria-labelledby="results-title">
-    <h2 id="results-title" data-results-title>All courses</h2>
+    <h2 id="results-title" data-results-title>Courses</h2>
     <p class="meta" data-results-count aria-live="polite"></p>
     <ul class="book-grid" data-results>
       {
@@ -95,7 +95,7 @@ const categoryIds = Object.keys(categories) as CategoryId[];
   <dialog class="sheet" id="saved-sheet" aria-labelledby="saved-title">
     <span class="sheet-grip" aria-hidden="true"></span>
     <div class="sheet-head">
-      <h2 id="saved-title">Saved courses</h2>
+      <h2 id="saved-title">Saved</h2>
       <button type="button" class="iconbtn round" data-close-saved aria-label="Close saved courses">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
       </button>

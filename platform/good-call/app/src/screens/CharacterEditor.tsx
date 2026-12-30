@@ -41,11 +41,11 @@ export function CharacterEditor() {
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
         <T size="2xl" w={700} lh={1.2} header>
-          Your character
+          Character
         </T>
         <InfoTip
           label="About your character"
-          title="Your character"
+          title="Character"
           lines={['Your character plays the main part in every scenario, and appears on your profile.', 'Finishing a course brings a new character to choose, as they join the cast.']}
         />
       </View>
@@ -73,7 +73,7 @@ export function CharacterEditor() {
                 accessibilityRole="radio"
                 accessibilityState={{ checked: on, disabled: locked }}
                 aria-checked={on}
-                accessibilityLabel={locked && course ? `${member.name}. Finish ${course.shortName} to unlock.` : member.name}
+                accessibilityLabel={locked && course ? `${member.name}. Finish ${course.name} to unlock.` : member.name}
                 disabled={locked}
                 onPress={() => setDraft({ ...draft, cast: id })}
                 style={{ width: t.rem * 5.2, alignItems: 'center', gap: 6, opacity: locked ? 0.45 : 1 }}
@@ -86,7 +86,7 @@ export function CharacterEditor() {
                 </T>
                 {locked && course ? (
                   <T size="xs" color={t.muted} align="center">
-                    Finish {course.shortName}
+                    Finish {course.name}
                   </T>
                 ) : null}
               </Pressable>

@@ -248,7 +248,7 @@ function setUp(root: HTMLElement) {
       return form;
     }
 
-    // Spot the slip: a record and its copy, line by line.
+    // Checking: a record and its copy, line by line.
     const maybeNone = q.level === 3;
     const boxes = q.rows.map((_, i) => h('input', { type: 'checkbox', value: i, onchange: () => update() }));
     const update = () => {
@@ -313,7 +313,7 @@ function setUp(root: HTMLElement) {
     return h('div', { class: 'game-form' }, set, check);
   }
 
-  // The rota: people down the side, days along the top.
+  // Rota: people down the side, days along the top.
   function rota(q: RotaQuestion, done: (answer: Answer, helped?: boolean) => void) {
     type Cell = '' | 'no' | 'yes';
     const cells: Cell[][] = q.people.map(() => q.days.map(() => ''));

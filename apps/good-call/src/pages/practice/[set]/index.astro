@@ -52,7 +52,6 @@ const course = courses[id];
 // The character finishing this course unlocks, once their art is here.
 const unlocked = castUnlockedBy(id);
 const joins = unlocked && hasArt(unlocked) ? unlocked : undefined;
-const isWork = set.group === 'work';
 const topics: Section[] = topicsOf(id, scenarios);
 // What Listen says on each step, as ids of the clips made in advance (src/lib/voice-clips.ts).
 const narration = courseNarration(id, scenarios);
@@ -110,7 +109,7 @@ const keyOfQuestion = (entry: Scenario) => slugOf(entry);
             <span data-points>0</span>
             <span class="visually-hidden">&nbsp;points</span>
           </span>
-          <button type="button" class="iconbtn round" data-open-settings aria-haspopup="dialog" aria-label="Reading settings">Aa</button>
+          <button type="button" class="iconbtn round" data-open-settings aria-haspopup="dialog" aria-label="Settings">Aa</button>
         </div>
         <h1 class="visually-hidden">{set.name}</h1>
         <p class="deck-where" aria-live="polite">
@@ -202,7 +201,7 @@ const keyOfQuestion = (entry: Scenario) => slugOf(entry);
           }
 
           <details class="done-fold">
-            <summary>Your answers</summary>
+            <summary>Answers</summary>
             {
               topics.map((topic) => (
                 <section class="done-group" aria-label={topic.name} data-min-age={moduleMinAge(id, topic.id)}>
@@ -228,7 +227,7 @@ const keyOfQuestion = (entry: Scenario) => slugOf(entry);
           </details>
 
           <details class="done-fold">
-            <summary>{isWork ? 'What employers look for' : 'Key principles'}</summary>
+            <summary>Principles</summary>
             <ul class="ticks course-text">
               {set.rules.map((rule) => <li>{rule}</li>)}
             </ul>

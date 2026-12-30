@@ -295,7 +295,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
   return (
     <Screen header={<StaffBar />} footer={message ? <Status message={message} onDismiss={() => setMessage('')} /> : undefined}>
       <TextButton label="‹ Classes" onPress={onBack} />
-      <Title>Run the school</Title>
+      <Title>School</Title>
       <Body muted>{dash.org.name}</Body>
 
       <Card>
@@ -361,7 +361,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
         );
       })}
 
-      <Heading>Invite staff</Heading>
+      <Heading>Invite</Heading>
       <Choice label="Invite them as" options={[...roles]} value={inviteRole} onChange={setInviteRole} />
       <Button label="Make an invitation code" kind="secondary" onPress={invite} disabled={busy} />
       {codeCard('invite')}
@@ -387,7 +387,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
         </View>
       ))}
 
-      <Heading>Safeguarding lead</Heading>
+      <Heading>Safeguarding</Heading>
       {dash.dsl ? (
         <Body>
           {dash.dsl.name}
@@ -458,7 +458,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
         </Card>
       ) : null}
 
-      <Heading>Recent activity</Heading>
+      <Heading>Activity</Heading>
       {audit && audit.total === 0 ? <Body muted>Nothing yet.</Body> : null}
       {audit && audit.total > 0 ? (
         <>
@@ -500,7 +500,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
         </>
       ) : null}
 
-      <Heading>The school's data</Heading>
+      <Heading>Data</Heading>
       <Button label="Download the school's data" kind="secondary" onPress={exportData} />
       {confirmDelete ? (
         <Reveal>

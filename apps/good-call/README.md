@@ -100,7 +100,7 @@ scene (see below).
    still learns them.
 
 The parenting courses (`parent-newborn` to `parent-teen`, then `parent-adoption` and `parent-you`)
-are on the home page's "Parenting, age by age" shelf in the order they are written in `site.ts`,
+are on the home page's "Parenting" shelf in the order they are written in `site.ts`,
 and share one list of support links in `src/components/Support.astro`.
 
 ## Lessons, briefs and habits
@@ -112,9 +112,8 @@ Every module starts with one idea and ends with one habit (`src/lib/modules.ts`)
 - **A lesson** (`src/lib/lessons.ts`) adds cards to tap through between the intro and the questions.
   Each section becomes one card, so keep them short. A two-column table becomes flip cards, a wider
   table and `points` become cards that open, quoted phrases become speech bubbles, and `ordered`
-  items become a self-check with boxes to tick. Respect First and Dating, apps and online life have
-  lessons, as do Nudes and the law (Growing up online) and Know the tests (Assessment tests); the rest
-  have briefs.
+  items become a self-check with boxes to tick. Respect and Dating have lessons,
+  as do Nudes (in Online) and Basics (in Assessments); the rest have briefs.
 - **Key words and what you learned** (`src/lib/takeaways.ts`) are in every module. Key words come
   before the questions: four or five terms in plain English, as cards to think about and then turn
   over. What you learned comes after them: three lessons, each from one of the module's questions
@@ -138,13 +137,26 @@ recap, a five-word key-word check and a certificate kept on the device. Its page
 "Open it early". Every module stays open in the course itself; a season only plans the weeks. A
 module still in review (all its scenarios drafts) is left out of a season automatically.
 
+## Names
+
+A name is one word: a space, a section, a course, a module, a game, a filter, a setting, an achievement.
+The line under it says exactly what is inside, so nothing depends on guessing what the word means.
+
+- Courses and modules keep the longer name in `full` (`src/lib/site.ts`). Search finds a course by it, and
+  the parents' and schools' pages show a course's.
+- Two words are kept where one would mislead: "Adult sites" and "Public sector". The law's own terms, such as
+  "Sex education", are never shortened.
+- Ids never change, because links and saved progress use them.
+- `platform/good-call/test/names.test.ts` checks all of this, and that a cover's title fits its cover.
+- Module and course names are read aloud, so a new name needs recording (`tools/voice/`).
+
 ## Spaces
 
 `/spaces/` gathers everything on one subject: courses, games, articles, opportunities, the scam library
 and the community. The spaces and which channels each has are in `src/lib/spaces.ts`. On a computer the
 spaces and channels stand beside the page; on a phone they are two rows along the top.
 
-- **Hiding sections.** "What you see", under Aa, switches off articles, opportunities, games, the scam
+- **Hiding sections.** "Sections", under Aa, switches off articles, opportunities, games, the scam
   library, the community or seasons everywhere. The choice is `off` in `gc-settings`. `Base.astro` puts it on
   `<html data-off>` before the page paints, and anything marked `data-section="<id>"` is hidden. A link
   that leads to a hidden section says so, and offers to show it again.
@@ -154,7 +166,7 @@ spaces and channels stand beside the page; on a phone they are two rows along th
   deadline. The organisation is also searched for on LinkedIn, and a listing found there is left out. The page
   hides anything past its deadline by itself, but **new ones are added by hand**: run
   `npm run check-opportunities` at least once a week, and remove what it says has closed.
-- **The scam library** (`src/lib/scam-library.ts`): every entry names its source. No list can hold every scam,
+- **The scam library** (`src/lib/scam-library.ts`, shown as "Library"): every entry names its source. No list can hold every scam,
   and the page says so.
 - **The community** (`src/lib/community.ts`, `src/lib/post-filter.ts`): the rules, and the filter that looks
   for names, contact details, links and foul language. The website, the app and the server all use the same filter.
@@ -166,11 +178,11 @@ spaces and channels stand beside the page; on a phone they are two rows along th
 ## Games
 
 `/games/<id>/` holds eight games for work and applications, and `/games/mix/` a daily mix of five. They are
-listed in the Work space, on the courses they go with and on Home. The app runs the same files.
+listed in the Career space, on the courses they go with and on Home. The app runs the same files.
 
-- **The questions** are in `src/lib/games/`. Patterns, numbers, checking and the rota are made fresh each time
+- **The questions** are in `src/lib/games/`. Patterns, Numbers, Checking and Rota are made fresh each time
   (`patterns.ts`, `numbers.ts`, `checking.ts`, `rota.ts`), from a seed, so a test can make the same one again.
-  Reading, the inbox, customers and interview questions are written by hand (`reading.ts`, `inbox.ts`,
+  The questions in Reading, Priorities, Complaints and Answers are written by hand (`reading.ts`, `inbox.ts`,
   `customers.ts`, `interview.ts`). Each needs one best answer that can be defended, and a reason for every option.
 - **What comes next** is in `practice.ts`: something missed comes back in the same round, then the next day, then
   after longer gaps. Three right in a row moves the level up, and two misses move it down.
@@ -180,7 +192,7 @@ listed in the Work space, on the courses they go with and on Home. The app runs 
   once a day; single answers count towards the daily goal but earn none.
 - **Tests:** `platform/good-call/test/games.test.ts` works out hundreds of made questions again by another method.
 
-## Our journey
+## Journey
 
 `/journey/` shows how the site has changed, with a screenshot of each version and the reason for each
 decision (`src/lib/journey.ts`, pictures in `public/journey/`). After a big change, add a stage: a
@@ -370,7 +382,7 @@ and Exploitation, appear once any of their scenarios is published.
 The scenarios are first versions. The Disclaimer page (`/disclaimer/`) says so. They have not been reviewed by a consent
 educator, a lawyer or a recruiter. The legal points (capacity to consent, sleep, agreed conditions,
 sending and sharing intimate images, reporting a data breach) describe the law in England and Wales
-and should be re-checked before each is relied on. Dating, apps and online life also relies on: sexual
+and should be re-checked before each is relied on. Dating also relies on: sexual
 images of under-18s (including AI-made ones), cyberflashing and threats to share intimate images (in
 force from 31 January 2024), age checks on porn services under the Online Safety Act (from 25 July
 2025), the NCA's sextortion advice, and free emergency contraception at pharmacies in England (from

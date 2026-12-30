@@ -56,7 +56,7 @@ if (form && input && title && count && empty) {
 
     const scope = category ? categories[category].name : '';
     if (query) title!.textContent = `Results for “${query}”${scope ? ` in ${scope}` : ''}`;
-    else title!.textContent = scope || 'All courses';
+    else title!.textContent = scope || 'Courses';
     count!.textContent = `${shown} ${shown === 1 ? 'course' : 'courses'}`;
     empty!.hidden = shown > 0;
 

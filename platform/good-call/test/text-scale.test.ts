@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { columnsIn, grown, LEXEND_HEIGHT, textScale, textSize } from '../client/src/text-scale.ts';
+import { columnsIn, grown, LEXEND_HEIGHT, longestWord, textScale, textSize, wholeWords } from '../client/src/text-scale.ts';
 
 // The website's type scale (0.75 to 2.25 rem) at the app's three text sizes.
 const sizes = [16, 18, 21].flatMap((rem) => [0.75, 0.875, 1, 1.125, 1.25, 1.5, 1.875, 2.25].map((s) => s * rem));
@@ -46,4 +46,14 @@ test('a grid keeps two columns on any phone, and drops to one for much larger te
     const { columns, width } = columnsIn(inner, 16, 122, scale);
     assert.ok(columns * width + 16 * (columns - 1) <= inner);
   }
+});
+
+test('a name shrinks only as far as its longest word needs, and never grows', () => {
+  assert.equal(wholeWords(16, 'Money', 200), 16);
+  for (const name of ['Relationships', 'Opportunities', 'Questionnaires', 'Adult sites']) for (const room of [80, 110, 160]) for (const spacing of [0.01, 0.05]) {
+    const size = wholeWords(30, name, room, spacing);
+    assert.ok(size * longestWord(name, spacing) <= room && size <= 30, `${name} in ${room}: ${size}`);
+  }
+  // Two words can wrap, so only the longer one counts.
+  assert.equal(longestWord('Adult sites'), longestWord('Adult'));
 });

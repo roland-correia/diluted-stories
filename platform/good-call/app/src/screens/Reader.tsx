@@ -395,7 +395,7 @@ function Deck({ entry, file, named }: { entry: LibraryCourse; file: CourseFile; 
           ) : null}
         </Animated.View>
         ) : null}
-        <RoundButton label="Reading settings" text="Aa" onPress={openSettings} />
+        <RoundButton label="Settings" text="Aa" onPress={openSettings} />
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, minHeight: t.size('sm') * 1.4 }}>
         <T size="sm" w={700} color={t.accent} lines={1} style={{ flexShrink: 1 }}>
@@ -760,7 +760,7 @@ function Done({
             </View>
           ))}
       </Disclosure>
-      <Disclosure summary={course.group === 'work' ? 'What employers look for' : 'Key principles'}>
+      <Disclosure summary="Principles">
         <Ticks items={course.rules} />
       </Disclosure>
       <Button kind="secondary" label="Back to the course" onPress={onBack} />

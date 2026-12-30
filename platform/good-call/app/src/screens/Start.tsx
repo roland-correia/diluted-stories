@@ -86,7 +86,7 @@ export function Start() {
         <View style={{ gap: 12, marginTop: t.rem }}>
           <Button label="Start learning" onPress={() => setStep('free')} hint="Free, with no account. Everything stays on this device." />
           <Button label="Join my class" kind="secondary" onPress={() => nav.reset({ name: 'join' })} hint="Uses the code from your teacher" />
-          <TextButton label="Teachers and school staff" onPress={() => nav.reset({ name: 'staff-start' })} hint="Sign in, join your school, or register a school" align="center" />
+          <TextButton label="Staff" onPress={() => nav.reset({ name: 'staff-start' })} hint="Sign in, join your school, or register a school" align="center" />
         </View>
       </View>
     </Screen>

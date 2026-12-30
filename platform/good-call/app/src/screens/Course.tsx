@@ -20,13 +20,14 @@ import { courseFile, useLibrary } from '../library';
 import { useNav } from '../nav';
 import { useSession } from '../session';
 import { useTheme } from '../theme';
-import { Button, Card, COLUMN, Notice, Screen, T } from '../ui';
+import { Button, Card, COLUMN, Notice, Screen, T, useRoom } from '../ui';
 import { useSpaces } from './Spaces';
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 export function Course({ id }: { id: string }) {
   const t = useTheme();
+  const room = useRoom();
   const nav = useNav();
   const { profile } = useSession();
   const library = useLibrary();
@@ -59,7 +60,6 @@ export function Course({ id }: { id: string }) {
   const state = states.get(id) ?? { id, answered: 0, total: entry.ids.length, good: 0, complete: false };
   const percent = state.total ? Math.round((state.answered / state.total) * 100) : 0;
   const saved = record.me.saved.includes(id);
-  const isWork = course.group === 'work';
   const hasStrands = modules.some((m) => m.strand);
   const minutes = Math.max(5, Math.round((entry.ids.length * 1.5) / 5) * 5);
   const unlock = course.unlock;
@@ -108,7 +108,7 @@ export function Course({ id }: { id: string }) {
                   onPress={() => updateMe((me) => ({ ...me, saved: me.saved.includes(id) ? me.saved.filter((s) => s !== id) : [id, ...me.saved] }))}
                 />
               )}
-              <RoundButton label="Reading settings" text="Aa" onPress={openSettings} />
+              <RoundButton label="Settings" text="Aa" onPress={openSettings} />
             </View>
           </View>
           <Animated.View
@@ -141,7 +141,7 @@ export function Course({ id }: { id: string }) {
               {state.answered === 0 ? plural(state.total, 'question') : state.complete ? 'Finished' : `${percent}% done`}
             </T>
           </View>
-          <T size="xl" w={700} lh={1.2} align="center" header>
+          <T size="xl" w={700} lh={1.2} align="center" header fit={room}>
             {course.name}
           </T>
           <AgeLabel age={course.minAge} center />
@@ -170,7 +170,7 @@ export function Course({ id }: { id: string }) {
 
         <View style={{ gap: 12 }}>
           <T size="lg" w={700} lh={1.3} header>
-            About this course
+            About
           </T>
           <T reading>{course.introYounger && library.age < course.introYounger.below ? course.introYounger.text : course.intro}</T>
           {course.note ? <Notice>{course.note}</Notice> : null}
@@ -195,7 +195,7 @@ export function Course({ id }: { id: string }) {
                 <Pressable
                   key={m.id}
                   accessibilityRole="button"
-                  accessibilityLabel={`${m.name}${m.strand ? `, ${catalogue.strands[m.strand].short}` : ''}. ${status}`}
+                  accessibilityLabel={`${m.name}. ${m.name !== course.name ? `${m.blurb}. ` : ''}${m.strand ? `${catalogue.strands[m.strand].short}. ` : ''}${status}`}
                   accessibilityState={{ disabled: !m.open }}
                   disabled={!m.open}
                   onPress={() => {
@@ -217,9 +217,14 @@ export function Course({ id }: { id: string }) {
                     <Scene art={full ? file?.scenes[full.scene] : undefined} cast={record.me.character.cast} size="thumb" flat />
                   </View>
                   <View style={{ gap: 4, paddingHorizontal: 13, paddingTop: 11, paddingBottom: 13 }}>
-                    <T size="sm" w={700} lh={1.3}>
+                    <T size="sm" w={700} lh={1.3} fit={t.rem * 10.5 - 28}>
                       {m.name}
                     </T>
+                    {m.name !== course.name ? (
+                      <T size="xs" lh={1.45} color={t.muted}>
+                        {m.blurb}
+                      </T>
+                    ) : null}
                     {m.strand ? (
                       <View
                         style={{
@@ -249,7 +254,7 @@ export function Course({ id }: { id: string }) {
             <T size="sm" color={t.muted}>
               Each module is marked as relationships or sex education, as the government's RSE guidance defines them. The school decides; these labels are our suggestion.{' '}
               <T size="sm" color={t.accent} w={600} link style={{ textDecorationLine: 'underline' }} onPress={() => openLink(`${WEBSITE}/parents/`)}>
-                For parents and carers
+                Parents
               </T>
             </T>
           ) : null}
@@ -258,7 +263,7 @@ export function Course({ id }: { id: string }) {
         {unlock && catalogue.cast[unlock.id] ? (
           <Card>
             <T size="lg" w={700} lh={1.3} header>
-              Finish it to unlock
+              Unlocks
             </T>
             <View style={{ flexDirection: 'row', gap: t.rem, alignItems: 'center' }}>
               <Portrait character={{ ...record.me.character, cast: unlock.id }} size={t.rem * 4.5} />
@@ -275,7 +280,7 @@ export function Course({ id }: { id: string }) {
         {course.charities.length ? (
           <Card>
             <T size="lg" w={700} lh={1.3} header>
-              Charities connected to this course
+              Charities
             </T>
             <T reading>
               You collect points as you learn. We are working on turning points into real donations to charities like these. That is not switched on yet, so for now your points simply add up.
@@ -301,7 +306,7 @@ export function Course({ id }: { id: string }) {
           </Card>
         ) : null}
 
-        <Disclosure summary={isWork ? 'What employers look for' : 'Key principles'}>
+        <Disclosure summary="Principles">
           <Ticks items={course.rules} />
         </Disclosure>
         {course.help ? <HelpList help={course.help} /> : null}

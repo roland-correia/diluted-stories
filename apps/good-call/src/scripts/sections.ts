@@ -1,4 +1,4 @@
-// "What you see", under Aa: sections of the spaces that can be switched off, such as the
+// "Sections", under Aa: sections of the spaces that can be switched off, such as the
 // community. Kept with the reading settings in gc-settings, as `off`. Base.astro puts the
 // list on <html data-off> before the page paints, and the stylesheet hides them.
 

@@ -79,7 +79,7 @@ export interface ReadingSettings {
   motion: 'gentle' | 'still';
   /** Points, streaks, the daily goal and achievements: shown or hidden. They are counted either way. */
   rewards: 'show' | 'hide';
-  /** Sections switched off under "What you see": their ids, with spaces between, as the website saves them. */
+  /** Sections switched off under "Sections": their ids, with spaces between, as the website saves them. */
   off: string;
 }
 

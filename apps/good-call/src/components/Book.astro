@@ -17,8 +17,6 @@ interface Props {
 const { id, keywords } = Astro.props;
 const set = sets[id];
 const course = courses[id];
-// Parenting courses keep their age range on its own line: 'The early weeks', then '0 to 3 months'.
-const shortName = set.name.split(':')[0];
 // Hidden from visitors younger than this (src/lib/ages.ts).
 const minAge = minAgeOf(id);
 ---
@@ -27,7 +25,7 @@ const minAge = minAgeOf(id);
   set.live ? (
     <a class="book" href={href(`/courses/${id}/`)} data-book={id} data-min-age={minAge} data-category={course.category} data-keywords={keywords}>
       <BookCover id={id} decorative />
-      <b>{shortName}</b>
+      <b>{set.name}</b>
       {course.cover.sub && <small>{course.cover.sub}</small>}
       <small class="age-label">{ageLabel(minAge)}</small>
       <small class="visually-hidden" data-book-status />

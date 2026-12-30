@@ -6,18 +6,21 @@ export const DESCRIPTION =
 // Where sets are listed. 'everyday' sets sit on the home page itself; the others
 // each have their own page, reached from a tile on the home page.
 export const groups = {
-  everyday: { name: 'Relationships and society', path: '/' },
+  everyday: { name: 'Everyday', path: '/' },
   parenting: { name: 'Parenting', path: '/parenting/' },
-  work: { name: 'Work and careers', path: '/work/' },
+  work: { name: 'Career', path: '/work/' },
 } as const;
 
 export type GroupId = keyof typeof groups;
 
 // A "set" is a group of scenarios. `group` decides where it is listed (see `groups`).
 // `live: false` shows as "coming later" and has no page yet.
+// `name` is one word, everywhere it is shown. `full` says exactly what it covers: it is on the
+// parents' and schools' pages, and search finds a course by it.
 export const sets = {
   consent: {
-    name: 'Sex, consent and healthy relationships',
+    name: 'Consent',
+    full: 'Sex, consent and healthy relationships',
     group: 'everyday',
     blurb: 'Consent, sexuality and healthy relationships, in person, online and on screen',
     intro:
@@ -35,15 +38,16 @@ export const sets = {
     live: true,
   },
   'respect-first': {
-    name: 'Respect First',
+    name: 'Respect',
+    full: 'Respect First',
     group: 'everyday',
     blurb: 'For men and boys: swap guessing for asking, and impulse for choice',
     intro:
-      'Respect First helps men and older boys swap guessing for asking, and impulse for choice. Its five short modules cover reading signals honestly, consent as the law defines it, seeing people rather than bodies, how porn differs from real life, and how to change a habit that is not working for you. Every answer comes with its reasoning, and nothing here is meant to shame anyone.',
+      'This course helps men and older boys swap guessing for asking, and impulse for choice. Its five short modules cover reading signals honestly, consent as the law defines it, seeing people rather than bodies, how porn differs from real life, and how to change a habit that is not working for you. Every answer comes with its reasoning, and nothing here is meant to shame anyone.',
     // Under 16, the last two modules are hidden (src/lib/ages.ts), so the intro leaves them out.
     introYounger: {
       below: 16,
-      text: 'Respect First helps men and older boys swap guessing for asking, and impulse for choice. Its three short modules cover reading signals honestly, consent as the law defines it, and seeing people rather than bodies. Every answer comes with its reasoning, and nothing here is meant to shame anyone.',
+      text: 'This course helps men and older boys swap guessing for asking, and impulse for choice. Its three short modules cover reading signals honestly, consent as the law defines it, and seeing people rather than bodies. Every answer comes with its reasoning, and nothing here is meant to shame anyone.',
     },
     note: 'For men and boys aged 13 and over. The last two modules talk about porn directly and are for ages 16 and over. Nothing is described in detail. Where the law is mentioned, it is the law in England and Wales.',
     rules: [
@@ -59,7 +63,8 @@ export const sets = {
     live: true,
   },
   online: {
-    name: 'Dating, apps and online life',
+    name: 'Dating',
+    full: 'Dating, apps and online life',
     group: 'everyday',
     blurb: 'Dating apps, Snapchat, nudes, adult sites and the pressure of the feed',
     intro:
@@ -78,12 +83,13 @@ export const sets = {
     live: true,
   },
   'online-teen': {
-    name: 'Growing up online',
+    name: 'Online',
+    full: 'Growing up online',
     group: 'everyday',
     blurb: 'Group chats, nudes and the law, scams, fakes and AI, for ages 13 and up',
     intro:
-      'Growing up online is written for ages 13 and up. Its short modules follow one group of friends through a term of group chats, nudes and the law, scams and sextortion, deepfakes and AI apps, strangers and location sharing, and the pressure of the feed. It covers what the law says for under-18s, and where to get help without getting into trouble.',
-    note: 'For ages 13 and over. Covers nude images, online blackmail and grooming, without describing anything in detail. Where the law is mentioned, it is the law in England and Wales. For ages 16 and over, Dating, apps and online life goes further.',
+      'This course is written for ages 13 and up. Its short modules follow one group of friends through a term of group chats, nudes and the law, scams and sextortion, deepfakes and AI apps, strangers and location sharing, and the pressure of the feed. It covers what the law says for under-18s, and where to get help without getting into trouble.',
+    note: 'For ages 13 and over. Covers nude images, online blackmail and grooming, without describing anything in detail. Where the law is mentioned, it is the law in England and Wales. For ages 16 and over, the Dating course goes further.',
     rules: [
       'A sexual image of anyone under 18 is illegal to make, keep or forward, even of yourself, and even if it was made by AI.',
       'If an image of you is shared, you will not be in trouble for asking for help. Report Remove can get it taken down.',
@@ -96,7 +102,8 @@ export const sets = {
     live: true,
   },
   racism: {
-    name: 'Race and equality',
+    name: 'Race',
+    full: 'Race and equality',
     group: 'everyday',
     blurb: 'Recognising racism and colourism, and responding with confidence',
     intro:
@@ -113,7 +120,8 @@ export const sets = {
     live: true,
   },
   scams: {
-    name: 'Scams and get-rich-quick schemes',
+    name: 'Scams',
+    full: 'Scams and get-rich-quick schemes',
     group: 'everyday',
     blurb: 'Spot the tricks behind fake deals, jobs, calls and investments, at any age',
     intro:
@@ -131,7 +139,8 @@ export const sets = {
     live: true,
   },
   'parent-newborn': {
-    name: 'The early weeks: 0 to 3 months',
+    name: 'Newborn',
+    full: 'The early weeks: 0 to 3 months',
     group: 'parenting',
     blurb: 'Safety, bonding and recovery in the first months',
     intro:
@@ -148,7 +157,8 @@ export const sets = {
     live: true,
   },
   'parent-baby': {
-    name: 'Infancy: 3 to 12 months',
+    name: 'Baby',
+    full: 'Infancy: 3 to 12 months',
     group: 'parenting',
     blurb: 'Safety, connection and development as your baby grows',
     intro:
@@ -164,7 +174,8 @@ export const sets = {
     live: true,
   },
   'parent-toddler': {
-    name: 'The toddler years: 1 to 3',
+    name: 'Toddler',
+    full: 'The toddler years: 1 to 3',
     group: 'parenting',
     blurb: 'Big emotions, boundaries and early independence',
     intro:
@@ -180,7 +191,8 @@ export const sets = {
     live: true,
   },
   'parent-preschool': {
-    name: 'The pre-school years: 3 to 5',
+    name: 'Pre-school',
+    full: 'The pre-school years: 3 to 5',
     group: 'parenting',
     blurb: 'Curiosity, honesty, body safety and the first big changes',
     intro:
@@ -196,7 +208,8 @@ export const sets = {
     live: true,
   },
   'parent-school': {
-    name: 'The primary years: 5 to 11',
+    name: 'Primary',
+    full: 'The primary years: 5 to 11',
     group: 'parenting',
     blurb: 'Friendships, learning, independence and character',
     intro:
@@ -214,7 +227,8 @@ export const sets = {
     live: true,
   },
   'parent-teen': {
-    name: 'Adolescence: 11 to 18',
+    name: 'Teens',
+    full: 'Adolescence: 11 to 18',
     group: 'parenting',
     blurb: 'Independence, identity, wellbeing and the road to adulthood',
     intro:
@@ -232,7 +246,8 @@ export const sets = {
     live: true,
   },
   'parent-adoption': {
-    name: 'Adoption, fostering and kinship care',
+    name: 'Adoption',
+    full: 'Adoption, fostering and kinship care',
     group: 'parenting',
     blurb: 'Identity, belonging and healing, at any age',
     intro:
@@ -248,7 +263,8 @@ export const sets = {
     live: true,
   },
   'parent-you': {
-    name: 'Parental wellbeing',
+    name: 'Wellbeing',
+    full: 'Parental wellbeing',
     group: 'parenting',
     blurb: 'Support, repair and co-parenting, at any age',
     intro:
@@ -264,7 +280,8 @@ export const sets = {
     live: true,
   },
   interview: {
-    name: 'Interview skills',
+    name: 'Interviews',
+    full: 'Interview skills',
     group: 'work',
     blurb: 'What common questions are really asking, and how to answer well',
     intro:
@@ -281,7 +298,8 @@ export const sets = {
     live: true,
   },
   administrator: {
-    name: 'Office and administration',
+    name: 'Office',
+    full: 'Office and administration',
     group: 'work',
     blurb: 'Confidentiality, prioritising, professionalism and self-advocacy',
     intro:
@@ -298,7 +316,8 @@ export const sets = {
     live: true,
   },
   'customer-service': {
-    name: 'Customer service',
+    name: 'Customers',
+    full: 'Customer service',
     group: 'work',
     blurb: 'Handling complaints, policies and pressure professionally',
     intro:
@@ -314,7 +333,8 @@ export const sets = {
     live: true,
   },
   'work-tests': {
-    name: 'Assessment tests',
+    name: 'Assessments',
+    full: 'Assessment tests',
     group: 'work',
     blurb: 'Work style questionnaires, judgement tests, in-trays and video interviews',
     intro:
@@ -330,8 +350,8 @@ export const sets = {
     ],
     live: true,
   },
-  'care-support': { name: 'Health and social care', group: 'work', blurb: 'Coming later', live: false },
-  'team-leader': { name: 'Leadership and management', group: 'work', blurb: 'Coming later', live: false },
+  'care-support': { name: 'Care', full: 'Health and social care', group: 'work', blurb: 'Coming later', live: false },
+  'team-leader': { name: 'Leadership', full: 'Leadership and management', group: 'work', blurb: 'Coming later', live: false },
 } as const;
 
 export type SetId = keyof typeof sets;
@@ -350,7 +370,10 @@ export const strands = {
 export type Strand = keyof typeof strands;
 
 export interface Category {
+  /** One word where it can be. The line under it says what is inside. */
   name: string;
+  /** The longer name, so search still finds it. */
+  full?: string;
   blurb: string;
   /** Only in courses that follow the RSE guidance: see `strands`. */
   strand?: Strand;
@@ -361,119 +384,119 @@ export interface Category {
 // categories must name one of them (checked in src/content.config.ts).
 export const categories: Partial<Record<SetId, Record<string, Category>>> = {
   consent: {
-    touch: { name: 'Bodily autonomy', blurb: 'Everyone decides who touches them, and how', strand: 'relationships' },
-    privacy: { name: 'Privacy and digital consent', blurb: 'Images, messages and information belong to the person they are about', strand: 'relationships' },
-    texting: { name: 'Dating and digital communication', blurb: 'Interest, rejection and boundaries in modern dating', strand: 'relationships' },
-    pressure: { name: 'Coercion and power', blurb: 'When saying no is made difficult', strand: 'relationships' },
-    nights: { name: 'Alcohol, nightlife and bystander action', blurb: 'Capacity, intoxication and looking out for others', strand: 'relationships' },
-    intimacy: { name: 'Sexual consent', blurb: 'Agreement that is freely given, specific and ongoing', strand: 'sex' },
-    yourself: { name: 'Pornography and personal wellbeing', blurb: 'Habits, expectations, ethics and consent on screen', strand: 'sex' },
-    relationships: { name: 'Pornography in relationships', blurb: 'Communication, trust and shared decisions', strand: 'sex' },
-    family: { name: 'Family pressure', blurb: 'Forced marriage, FGM and honour-based abuse, and where to get help', strand: 'relationships' },
+    touch: { name: 'Touch', full: 'Bodily autonomy', blurb: 'Everyone decides who touches them, and how', strand: 'relationships' },
+    privacy: { name: 'Privacy', full: 'Privacy and digital consent', blurb: 'Images, messages and information belong to the person they are about', strand: 'relationships' },
+    texting: { name: 'Dating', full: 'Dating and digital communication', blurb: 'Interest, rejection and boundaries in modern dating', strand: 'relationships' },
+    pressure: { name: 'Pressure', full: 'Coercion and power', blurb: 'When saying no is made difficult', strand: 'relationships' },
+    nights: { name: 'Alcohol', full: 'Alcohol, nightlife and bystander action', blurb: 'Capacity, intoxication and looking out for others', strand: 'relationships' },
+    intimacy: { name: 'Sex', full: 'Sexual consent', blurb: 'Agreement that is freely given, specific and ongoing', strand: 'sex' },
+    yourself: { name: 'Pornography', full: 'Pornography and personal wellbeing', blurb: 'Habits, expectations, ethics and consent on screen', strand: 'sex' },
+    relationships: { name: 'Couples', full: 'Pornography in relationships', blurb: 'Pornography in a relationship: communication, trust and shared decisions', strand: 'sex' },
+    family: { name: 'Family', full: 'Family pressure', blurb: 'Forced marriage, FGM and honour-based abuse, and where to get help', strand: 'relationships' },
   },
   'respect-first': {
-    signals: { name: "Ask, don't assume", blurb: 'Reading signals honestly, and checking with a simple question', strand: 'relationships' },
-    consent: { name: 'Consent in practice', blurb: 'Choice, freedom and capacity, as the law defines them', strand: 'relationships' },
-    people: { name: 'Seeing people, not bodies', blurb: 'Staring, comments and harassment, and what to do instead', strand: 'relationships' },
-    porn: { name: 'Porn and real life (16+)', blurb: 'What porn shows, and how real sex and consent work', strand: 'sex' },
-    habit: { name: 'Changing the habit (16+)', blurb: 'Practical steps to cut back, and when to get help', strand: 'sex' },
+    signals: { name: 'Asking', full: "Ask, don't assume", blurb: 'Reading signals honestly, and checking with a simple question', strand: 'relationships' },
+    consent: { name: 'Consent', full: 'Consent in practice', blurb: 'Choice, freedom and capacity, as the law defines them', strand: 'relationships' },
+    people: { name: 'Harassment', full: 'Seeing people, not bodies', blurb: 'Staring, comments and harassment, and what to do instead', strand: 'relationships' },
+    porn: { name: 'Porn (16+)', full: 'Porn and real life (16+)', blurb: 'What porn shows, and how real sex and consent work', strand: 'sex' },
+    habit: { name: 'Habits (16+)', full: 'Changing the habit (16+)', blurb: 'Practical steps to cut back on porn, and when to get help', strand: 'sex' },
   },
   online: {
-    apps: { name: 'Dating apps and meeting up', blurb: 'Profiles, catfishing, first dates and getting home safely', strand: 'relationships' },
-    snap: { name: 'Snapchat, streaks and location', blurb: 'Snap Map, streak pressure, strangers and screenshots', strand: 'relationships' },
-    nudes: { name: 'Nudes, sexting and sextortion', blurb: 'Pressure, the law under 18, threats and getting images removed', strand: 'relationships' },
-    'adult-sites': { name: 'Adult sites and age checks', blurb: 'Age checks, scams, and content that should never exist', strand: 'sex' },
-    'hooking-up': { name: 'Hooking up and sexual health', blurb: 'Consent, condoms, STI tests and the morning after', strand: 'sex' },
-    feeds: { name: 'Feeds, influencers and pressure', blurb: 'Comparison, misogyny for clicks, pile-ons and switching off', strand: 'relationships' },
+    apps: { name: 'Dates', full: 'Dating apps and meeting up', blurb: 'Profiles, catfishing, first dates and getting home safely', strand: 'relationships' },
+    snap: { name: 'Snapchat', full: 'Snapchat, streaks and location', blurb: 'Snap Map, streak pressure, strangers and screenshots', strand: 'relationships' },
+    nudes: { name: 'Nudes', full: 'Nudes, sexting and sextortion', blurb: 'Pressure, the law under 18, threats and getting images removed', strand: 'relationships' },
+    'adult-sites': { name: 'Adult sites', full: 'Adult sites and age checks', blurb: 'Age checks, scams, and content that should never exist', strand: 'sex' },
+    'hooking-up': { name: 'Hookups', full: 'Hooking up and sexual health', blurb: 'Sexual health, consent, condoms, STI tests and the morning after', strand: 'sex' },
+    feeds: { name: 'Feeds', full: 'Feeds, influencers and pressure', blurb: 'Comparison, misogyny for clicks, pile-ons and switching off', strand: 'relationships' },
   },
   'online-teen': {
-    chat: { name: 'The group chat', blurb: 'Pile-ons, private messages and what belongs in a big group', strand: 'relationships' },
-    nudes: { name: 'Nudes and the law', blurb: 'Being asked, being sent one, and getting an image taken down', strand: 'relationships' },
-    scams: { name: 'Scams and sextortion', blurb: 'Fake messages, stolen accounts and threats', strand: 'relationships' },
-    ai: { name: 'Fakes and AI', blurb: 'Deepfakes, "nudify" apps and AI companions', strand: 'relationships' },
-    strangers: { name: 'Strangers and location', blurb: 'Who can see where you are, and when a new friend is not what they seem', strand: 'relationships' },
-    feeds: { name: 'Feeds and pressure', blurb: 'Misogyny for clicks, comparison and switching off', strand: 'relationships' },
+    chat: { name: 'Chats', full: 'The group chat', blurb: 'Pile-ons, private messages and what belongs in a big group', strand: 'relationships' },
+    nudes: { name: 'Nudes', full: 'Nudes and the law', blurb: 'Being asked, being sent one, and getting an image taken down', strand: 'relationships' },
+    scams: { name: 'Scams', full: 'Scams and sextortion', blurb: 'Fake messages, stolen accounts and sextortion', strand: 'relationships' },
+    ai: { name: 'Fakes', full: 'Fakes and AI', blurb: 'Deepfakes, "nudify" apps and AI companions', strand: 'relationships' },
+    strangers: { name: 'Strangers', full: 'Strangers and location', blurb: 'Who can see where you are, and when a new friend is not what they seem', strand: 'relationships' },
+    feeds: { name: 'Feeds', full: 'Feeds and pressure', blurb: 'Misogyny for clicks, comparison and switching off', strand: 'relationships' },
     exploitation: { name: 'Exploitation', blurb: 'Easy money, favours and debts that are traps', strand: 'relationships' },
   },
   scams: {
-    tricks: { name: 'How scams work', blurb: 'Hurry, secrecy and borrowed trust: the tricks behind nearly all of them' },
-    rich: { name: 'Get rich quick', blurb: 'Trading courses, guaranteed returns and pyramid schemes' },
-    messages: { name: 'Fake messages and calls', blurb: 'Parcels, banks, tax refunds and "Hi Mum"' },
-    shopping: { name: 'Buying, selling and renting', blurb: 'Fake shops, deposits, tickets and overpayments' },
-    jobs: { name: 'Fake jobs', blurb: 'Upfront fees, easy tasks and offers with no interview' },
-    people: { name: "People who aren't who they say", blurb: 'Romance, famous faces, copied voices and "just share your screen"' },
-    after: { name: 'If it happens', blurb: 'What to do first, and how to help someone else' },
+    tricks: { name: 'Tricks', full: 'How scams work', blurb: 'Hurry, secrecy and borrowed trust: the tricks behind nearly all of them' },
+    rich: { name: 'Riches', full: 'Get rich quick', blurb: 'Trading courses, guaranteed returns and pyramid schemes' },
+    messages: { name: 'Messages', full: 'Fake messages and calls', blurb: 'Parcels, banks, tax refunds and "Hi Mum"' },
+    shopping: { name: 'Shopping', full: 'Buying, selling and renting', blurb: 'Fake shops, deposits, tickets and overpayments' },
+    jobs: { name: 'Jobs', full: 'Fake jobs', blurb: 'Upfront fees, easy tasks and offers with no interview' },
+    people: { name: 'Impostors', full: "People who aren't who they say", blurb: 'Romance, famous faces, copied voices and "just share your screen"' },
+    after: { name: 'Help', full: 'If it happens', blurb: 'What to do first, and how to help someone else' },
   },
   'parent-newborn': {
-    safety: { name: 'Health and safety', blurb: 'Safer sleep, illness and everyday risks in the first weeks' },
-    bonding: { name: 'Bonding and parental wellbeing', blurb: 'How attachment grows, and how both parents are coping' },
-    care: { name: 'Feeding and health checks', blurb: 'Feeding choices, vaccinations and reviews' },
+    safety: { name: 'Safety', full: 'Health and safety', blurb: 'Safer sleep, illness and everyday risks in the first weeks' },
+    bonding: { name: 'Bonding', full: 'Bonding and parental wellbeing', blurb: 'How attachment grows, and how both parents are coping' },
+    care: { name: 'Feeding', full: 'Feeding and health checks', blurb: 'Feeding choices, vaccinations and reviews' },
   },
   'parent-baby': {
-    safety: { name: 'Safety and safeguarding', blurb: 'Preventing the accidents most common in the first year' },
-    connection: { name: 'Attachment and connection', blurb: 'Attention, separation and trust' },
-    growing: { name: 'Development and milestones', blurb: 'Movement, feeding and the wide range of normal' },
+    safety: { name: 'Safety', full: 'Safety and safeguarding', blurb: 'Preventing the accidents most common in the first year' },
+    connection: { name: 'Attachment', full: 'Attachment and connection', blurb: 'Attention, separation and trust' },
+    growing: { name: 'Milestones', full: 'Development and milestones', blurb: 'Movement, feeding and the wide range of normal' },
   },
   'parent-toddler': {
-    safety: { name: 'Safety and safeguarding', blurb: 'Protecting them, and recognising risk early' },
-    feelings: { name: 'Emotional wellbeing', blurb: 'Understanding feelings, and support through hard moments' },
-    growing: { name: 'Development and milestones', blurb: 'Growth, firsts and the gradual steps to independence' },
-    values: { name: 'Behaviour, values and character', blurb: 'Kindness, honesty and responsibility' },
+    safety: { name: 'Safety', full: 'Safety and safeguarding', blurb: 'Protecting them, and recognising risk early' },
+    feelings: { name: 'Feelings', full: 'Emotional wellbeing', blurb: 'Understanding feelings, and support through hard moments' },
+    growing: { name: 'Milestones', full: 'Development and milestones', blurb: 'Growth, firsts and the gradual steps to independence' },
+    values: { name: 'Behaviour', full: 'Behaviour, values and character', blurb: 'Kindness, honesty and responsibility' },
   },
   'parent-preschool': {
-    safety: { name: 'Safety and safeguarding', blurb: 'Protecting them, and recognising risk early' },
-    feelings: { name: 'Emotional wellbeing', blurb: 'Understanding feelings, and support through hard moments' },
-    growing: { name: 'Development and milestones', blurb: 'Growth, firsts and the gradual steps to independence' },
-    values: { name: 'Behaviour, values and character', blurb: 'Kindness, honesty and responsibility' },
+    safety: { name: 'Safety', full: 'Safety and safeguarding', blurb: 'Protecting them, and recognising risk early' },
+    feelings: { name: 'Feelings', full: 'Emotional wellbeing', blurb: 'Understanding feelings, and support through hard moments' },
+    growing: { name: 'Milestones', full: 'Development and milestones', blurb: 'Growth, firsts and the gradual steps to independence' },
+    values: { name: 'Behaviour', full: 'Behaviour, values and character', blurb: 'Kindness, honesty and responsibility' },
   },
   'parent-school': {
-    safety: { name: 'Safety and safeguarding', blurb: 'Protecting them, and recognising risk early' },
-    feelings: { name: 'Emotional wellbeing', blurb: 'Understanding feelings, and support through hard moments' },
-    growing: { name: 'Development and milestones', blurb: 'Growth, firsts and the gradual steps to independence' },
-    values: { name: 'Behaviour, values and character', blurb: 'Kindness, honesty and responsibility' },
+    safety: { name: 'Safety', full: 'Safety and safeguarding', blurb: 'Protecting them, and recognising risk early' },
+    feelings: { name: 'Feelings', full: 'Emotional wellbeing', blurb: 'Understanding feelings, and support through hard moments' },
+    growing: { name: 'Milestones', full: 'Development and milestones', blurb: 'Growth, firsts and the gradual steps to independence' },
+    values: { name: 'Behaviour', full: 'Behaviour, values and character', blurb: 'Kindness, honesty and responsibility' },
   },
   'parent-teen': {
-    safety: { name: 'Safety and safeguarding', blurb: 'Protecting them, and recognising risk early' },
-    feelings: { name: 'Emotional wellbeing', blurb: 'Understanding feelings, and support through hard moments' },
-    growing: { name: 'Development and milestones', blurb: 'Growth, firsts and the gradual steps to independence' },
-    values: { name: 'Behaviour, values and character', blurb: 'Kindness, honesty and responsibility' },
+    safety: { name: 'Safety', full: 'Safety and safeguarding', blurb: 'Protecting them, and recognising risk early' },
+    feelings: { name: 'Feelings', full: 'Emotional wellbeing', blurb: 'Understanding feelings, and support through hard moments' },
+    growing: { name: 'Milestones', full: 'Development and milestones', blurb: 'Growth, firsts and the gradual steps to independence' },
+    values: { name: 'Behaviour', full: 'Behaviour, values and character', blurb: 'Kindness, honesty and responsibility' },
   },
   'parent-adoption': {
-    identity: { name: 'Identity and their story', blurb: 'Telling the truth about where they came from, at every age' },
-    belonging: { name: 'Trauma and belonging', blurb: 'Healing from early harm, and feeling fully part of the family' },
+    identity: { name: 'Identity', full: 'Identity and their story', blurb: 'Telling the truth about where they came from, at every age' },
+    belonging: { name: 'Belonging', full: 'Trauma and belonging', blurb: 'Healing from early harm, and feeling fully part of the family' },
   },
   'parent-you': {
-    support: { name: 'Support and self-care', blurb: 'Accepting help, sharing the load and letting go of comparison' },
-    repair: { name: 'Conflict and repair', blurb: 'Losing your temper, arguing and co-parenting well' },
+    support: { name: 'Support', full: 'Support and self-care', blurb: 'Accepting help, sharing the load and letting go of comparison' },
+    repair: { name: 'Repair', full: 'Conflict and repair', blurb: 'Losing your temper, arguing and co-parenting well' },
   },
   'customer-service': {
-    complaints: { name: 'Complaints and honesty', blurb: 'Policies, exceptions and putting mistakes right' },
-    pressure: { name: 'Pressure and professionalism', blurb: 'Abuse, queues and correcting a colleague' },
+    complaints: { name: 'Complaints', full: 'Complaints and honesty', blurb: 'Policies, exceptions and putting mistakes right' },
+    pressure: { name: 'Pressure', full: 'Pressure and professionalism', blurb: 'Abuse, queues and correcting a colleague' },
   },
   interview: {
-    opening: { name: 'Opening questions', blurb: 'Motivation, self-awareness and first impressions' },
-    examples: { name: 'Competency questions', blurb: 'Evidence from real experience' },
-    tricky: { name: 'Challenging moments', blurb: 'Pressure, gaps and adjustments' },
+    opening: { name: 'Opening', full: 'Opening questions', blurb: 'Motivation, self-awareness and first impressions' },
+    examples: { name: 'Examples', full: 'Competency questions', blurb: 'Evidence from real experience' },
+    tricky: { name: 'Challenges', full: 'Challenging moments', blurb: 'Pressure, gaps and adjustments' },
   },
   'work-tests': {
-    tests: { name: 'Know the tests', blurb: 'The common kinds, adjustments and playing fair' },
-    style: { name: 'Work style questionnaires', blurb: 'Answering honestly and consistently' },
-    warehouse: { name: 'Judgement tests: warehouse and logistics', blurb: 'Safety, targets and shortcuts' },
-    public: { name: 'Judgement tests: public service', blurb: 'Privacy, accuracy and fairness' },
-    'in-tray': { name: 'In-tray exercises', blurb: 'Sorting an inbox under time pressure' },
-    video: { name: 'Video interviews', blurb: 'Recorded answers, notes and when the tech fails' },
+    tests: { name: 'Basics', full: 'Know the tests', blurb: 'The common kinds, adjustments and playing fair' },
+    style: { name: 'Questionnaires', full: 'Work style questionnaires', blurb: 'Answering honestly and consistently' },
+    warehouse: { name: 'Warehouse', full: 'Judgement tests: warehouse and logistics', blurb: 'Judgement tests about safety, targets and shortcuts' },
+    public: { name: 'Public sector', full: 'Judgement tests: public service', blurb: 'Judgement tests about privacy, accuracy and fairness' },
+    'in-tray': { name: 'Inbox', full: 'In-tray exercises', blurb: 'Sorting an inbox under time pressure' },
+    video: { name: 'Video', full: 'Video interviews', blurb: 'Recorded answers, notes and when the tech fails' },
   },
   administrator: {
-    trust: { name: 'Confidentiality and integrity', blurb: 'Information, security and honesty' },
-    priorities: { name: 'Prioritising and planning', blurb: 'Competing demands and unclear instructions' },
-    people: { name: 'Professional relationships', blurb: 'Difficult conversations, discretion and feedback' },
-    asking: { name: 'Self-advocacy and support', blurb: 'Asking for training, capacity and adjustments' },
+    trust: { name: 'Trust', full: 'Confidentiality and integrity', blurb: 'Information, security and honesty' },
+    priorities: { name: 'Priorities', full: 'Prioritising and planning', blurb: 'Competing demands and unclear instructions' },
+    people: { name: 'Colleagues', full: 'Professional relationships', blurb: 'Difficult conversations, discretion and feedback' },
+    asking: { name: 'Support', full: 'Self-advocacy and support', blurb: 'Asking for training, capacity and adjustments' },
   },
   racism: {
-    online: { name: 'Online abuse and digital spaces', blurb: 'Social media, group chats and what you share' },
-    everyday: { name: 'Everyday racism', blurb: 'Public spaces, assumptions and casual remarks' },
-    family: { name: 'Family, children and colourism', blurb: 'Prejudice close to home, and what children learn from it' },
-    work: { name: 'Discrimination at work', blurb: 'Fair treatment of colleagues, customers and candidates' },
+    online: { name: 'Online', full: 'Online abuse and digital spaces', blurb: 'Social media, group chats and what you share' },
+    everyday: { name: 'Everyday', full: 'Everyday racism', blurb: 'Public spaces, assumptions and casual remarks' },
+    family: { name: 'Family', full: 'Family, children and colourism', blurb: 'Prejudice close to home, and what children learn from it' },
+    work: { name: 'Work', full: 'Discrimination at work', blurb: 'Fair treatment of colleagues, customers and candidates' },
   },
 };
 

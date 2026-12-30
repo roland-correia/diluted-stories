@@ -49,7 +49,7 @@ export interface Game {
 export const games: Game[] = [
   {
     id: 'patterns',
-    name: 'What comes next?',
+    name: 'Patterns',
     blurb: 'Spot the rule in a row of shapes, then find the one that follows.',
     why: 'Abstract reasoning tests ask this. They look at how you find a rule, not what you already know.',
     tips: ['Follow one thing at a time: number, shading, shape, direction.', 'Say the rule in words before you look at the answers.', 'If two are left, check which one breaks the rule.'],
@@ -62,7 +62,7 @@ export const games: Game[] = [
   },
   {
     id: 'numbers',
-    name: 'Work it out',
+    name: 'Numbers',
     blurb: 'Pay, discounts, averages and tables: the sums that come up at work.',
     why: 'Numerical reasoning tests use these, and so do rotas, orders and payslips.',
     tips: ['Use a calculator and paper if you like. Many tests allow both.', 'Work out what is being asked before you touch the numbers.', 'Check that the size of your answer makes sense.'],
@@ -75,7 +75,7 @@ export const games: Game[] = [
   },
   {
     id: 'checking',
-    name: 'Spot the slip',
+    name: 'Checking',
     blurb: 'Compare a record with its copy, and find what was typed wrongly.',
     why: 'Error checking tests are common for office and data entry jobs, and one wrong digit can send a payment to the wrong place.',
     tips: ['Check in small chunks, two or three characters at a time.', 'Look at the middle and end of words, not just the start.', 'Slow is smooth: one careful look beats two quick ones.'],
@@ -88,7 +88,7 @@ export const games: Game[] = [
   },
   {
     id: 'reading',
-    name: "True, false or can't tell",
+    name: 'Reading',
     blurb: 'Read a short passage, then decide what it really says.',
     why: 'Verbal reasoning tests use this. It also helps with contracts, policies and long emails.',
     tips: ['Go only by the passage, even if you know better.', '"Can\'t tell" means it does not say, not that you are unsure.', 'Watch for some, most, all, only and unless.'],
@@ -101,7 +101,7 @@ export const games: Game[] = [
   },
   {
     id: 'rota',
-    name: 'The rota',
+    name: 'Rota',
     blurb: 'Work out who covers which day, from a handful of clues.',
     why: 'Planning a real week means fitting people around leave, college and each other. Logic tests ask for the same thinking.',
     tips: ['Start with the clue that rules out the most.', 'Mark the days somebody cannot do. What is left is often the answer.', 'Stuck? Ask for a step. It shows you which clue to use.'],
@@ -114,7 +114,7 @@ export const games: Game[] = [
   },
   {
     id: 'inbox',
-    name: 'First things first',
+    name: 'Priorities',
     blurb: 'Too much to do? Put the jobs in the order you would do them.',
     why: 'In-tray exercises ask this, and so does every busy morning.',
     tips: ['Could anyone be hurt? That goes first.', 'Look for real times, not loud words.', 'Ask who is stuck until you act.'],
@@ -127,7 +127,7 @@ export const games: Game[] = [
   },
   {
     id: 'customers',
-    name: 'Turn it round',
+    name: 'Complaints',
     blurb: 'Someone is unhappy. Choose what to say, and see where it goes.',
     why: 'Judgement tests and interviews both ask how you deal with people who are upset.',
     tips: ['Hear the person before you fix the problem.', 'Say what happens next, and when.', 'You can be kind and still say no.'],
@@ -140,7 +140,7 @@ export const games: Game[] = [
   },
   {
     id: 'interview',
-    name: 'Build the answer',
+    name: 'Answers',
     blurb: 'Put interview answers together, and find what is missing.',
     why: 'The STAR method is a clear way to answer "Tell me about a time when". It gets easier with practice.',
     tips: ['STAR stands for Situation, Task, Action, Result.', 'Say "I", not "we", for what you did.', 'Finish with what changed and what you learned.'],

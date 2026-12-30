@@ -65,7 +65,7 @@ export function Seasons() {
             <View style={{ flex: 1, gap: 4 }}>
               <T w={700}>{season.name}</T>
               <T size="sm" color={t.muted}>
-                {course.name}
+                {course.name} course
               </T>
               <T size="sm">{season.blurb}</T>
             </View>
@@ -199,7 +199,7 @@ export function Season({ id }: { id: string }) {
         <Cover course={course} width={t.rem * 4.5} />
         <View style={{ flex: 1, gap: 5 }}>
           <T size="sm" w={700} color={t.accent} style={{ letterSpacing: 0.6 }}>
-            A season of {course.name}
+            Season
           </T>
           <T size="xl" w={700} lh={1.2} header>
             {season.name}
@@ -284,7 +284,7 @@ export function Season({ id }: { id: string }) {
               ))}
           </View>
           <T size="md" w={700} header>
-            Key-word check
+            Check
           </T>
           <T size="sm" color={t.muted}>
             Five words from the season. Only you see how it went.

@@ -50,7 +50,7 @@ const sectionIds = SECTIONS.map((section) => section.id);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
 
-    <!-- Sections switched off under Aa, "What you see" (src/lib/spaces.ts). -->
+    <!-- Sections switched off under Aa, "Sections" (src/lib/spaces.ts). -->
     <style is:inline set:html={sectionsCss} />
 
     <!-- Runs before the page paints, so saved reading settings never flash the default look. -->
@@ -128,7 +128,7 @@ const sectionIds = SECTIONS.map((section) => section.id);
                 <span data-points>0</span>
                 <span class="visually-hidden">&nbsp;points</span>
               </a>
-              <button type="button" class="iconbtn round" data-open-settings aria-haspopup="dialog" aria-label="Reading settings">
+              <button type="button" class="iconbtn round" data-open-settings aria-haspopup="dialog" aria-label="Settings">
                 Aa
               </button>
             </div>

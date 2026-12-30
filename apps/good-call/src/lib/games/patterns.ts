@@ -1,4 +1,4 @@
-// "What comes next?": figures that change by a rule, as in abstract reasoning tests.
+// "Patterns": figures that change by a rule, as in abstract reasoning tests.
 // Each question follows one rule (warm-up), two at once (steady), or one across and one
 // down a grid (stretch). A wrong option always breaks a rule, and its reason says which.
 

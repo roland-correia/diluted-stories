@@ -1,3 +1,6 @@
+// Out of date: written for the app before it was redesigned to match the website, so most labels below
+// no longer exist. Kept for how reports/screens.md was made.
+//
 // Presses the app's buttons in its web version, many times each, and records what
 // happened. With the API running (DEV_LOGIN=true) and the app's web version open
 // (npx expo start --web), clear the site's storage, reload, paste this into the

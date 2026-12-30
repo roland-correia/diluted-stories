@@ -28,6 +28,20 @@ export function textSize(size: number, lineHeight: number, scale: number, androi
   return { fontSize, lineHeight: android ? Math.max(line, Math.ceil(fontSize * LEXEND_HEIGHT)) : line };
 }
 
+// How wide each small letter is in bold Lexend, as a share of its size. Capitals are up to 0.9.
+const LETTER: Record<string, number> = {
+  a: 0.66, b: 0.66, c: 0.55, d: 0.65, e: 0.59, f: 0.39, g: 0.67, h: 0.64, i: 0.32, j: 0.32, k: 0.63, l: 0.3, m: 0.96,
+  n: 0.64, o: 0.64, p: 0.66, q: 0.66, r: 0.45, s: 0.5, t: 0.4, u: 0.64, v: 0.61, w: 0.83, x: 0.61, y: 0.62, z: 0.55, '-': 0.47,
+};
+
+/** A name's longest word, in widths of its own size. `spacing` is the space added after each letter. */
+export const longestWord = (name: string, spacing = 0) =>
+  Math.max(0, ...name.split(/\s+/).map((word) => [...word].reduce((sum, letter) => sum + (LETTER[letter] ?? 0.9) + spacing, 0)));
+
+/** The size at which every word of a name stays whole in `room` points, with a hair to spare: `size`, or as much less as it takes. */
+export const wholeWords = (size: number, name: string, room: number, spacing = 0) =>
+  Math.min(size, Math.floor(((room * 0.98) / Math.max(0.1, longestWord(name, spacing))) * 10) / 10);
+
 /**
  * Columns in a grid `inner` points wide: as many of at least `min` as fit. Two at the least,
  * as on the website, or one once enlarged text would break words in two.

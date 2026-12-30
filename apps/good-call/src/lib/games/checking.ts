@@ -1,4 +1,4 @@
-// "Spot the slip": a record and a copy of it, some of which was typed wrongly, as in the
+// "Checking": a record and a copy of it, some of which was typed wrongly, as in the
 // error checking tests used for office and data entry jobs. Nothing relies on letters
 // that look alike, such as O and 0: that would test eyesight, not care.
 // Phone numbers are from the ranges Ofcom keeps for made-up ones, and every email is at

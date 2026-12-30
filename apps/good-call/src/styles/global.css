@@ -399,15 +399,17 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 }
 .search input:focus { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-.topics { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; list-style: none; padding: 0; }
+/* Two to a row, or one where large text leaves too little room for a name. */
+.topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8.2rem, 50% - 0.35rem)), 1fr)); gap: 0.7rem; list-style: none; padding: 0; }
+.topics li { container-type: inline-size; }
 .topic {
   position: relative; display: flex; flex-direction: column; justify-content: flex-start; gap: 0.35rem;
-  min-height: 5.6rem; height: 100%; padding: 0.85rem 0.9rem; border-radius: 18px; overflow: hidden; width: 100%;
+  min-height: 5.6rem; height: 100%; padding: 0.85rem 0.7rem 0.85rem 0.8rem; border-radius: 18px; overflow: hidden; width: 100%;
   background: linear-gradient(150deg, var(--c), color-mix(in srgb, var(--c) 40%, #000));
   color: #fff; text-decoration: none; text-align: left; border: 2px solid transparent; cursor: pointer;
 }
-/* Every title takes two lines' room, so the line under it starts at the same height in every tile. */
-.topic b { font-size: var(--t-base); line-height: 1.25; min-height: 2.5em; position: relative; }
+/* The longest name, "Relationships", stays whole on the narrowest phones. */
+.topic b { font-size: min(var(--t-base), 10.4cqi); line-height: 1.25; position: relative; }
 .topic small { font-size: var(--t-xs); opacity: 0.85; line-height: 1.3; position: relative; }
 .topic::after {
   content: ''; position: absolute; right: -1.2rem; bottom: -1.4rem; width: 4.4rem; height: 4.4rem; border-radius: 50%;
@@ -1627,7 +1629,7 @@ dialog.confirm p { color: var(--muted); }
 }
 
 /* ==========================================================================
-   SWITCHES: "What you see", under Aa
+   SWITCHES: "Sections", under Aa
    ========================================================================== */
 .switches { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .switch { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; padding: 0.4rem 0.9rem; cursor: pointer; font-size: var(--t-sm); font-weight: 600; }
@@ -1647,7 +1649,7 @@ dialog.confirm p { color: var(--muted); }
   background: linear-gradient(150deg, var(--c, var(--alpine)), color-mix(in srgb, var(--c, var(--alpine)) 45%, #000));
 }
 .space-icon svg { width: 1.45rem; height: 1.45rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.space-row { display: flex; gap: 0.35rem; overflow-x: auto; scrollbar-width: none; list-style: none; margin: 0 -1.15rem; padding: 0.35rem 1.15rem; }
+.space-row { display: flex; gap: 0.2rem; overflow-x: auto; scrollbar-width: none; list-style: none; margin: 0 -1.15rem; padding: 0.35rem 1.15rem; }
 .space-row::-webkit-scrollbar { display: none; }
-.space-row li { flex: 1 0 5.6rem; }
+.space-row li { flex: 1 0 auto; min-width: 4.2rem; }
 .space-row a { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; padding: 0.35rem 0.2rem; border-radius: 14px; font-size: var(--t-xs); font-weight: 600; line-height: 1.3; text-align: center; text-decoration: none; }

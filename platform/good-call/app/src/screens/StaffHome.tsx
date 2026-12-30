@@ -89,7 +89,7 @@ export function StaffHome({
   const isAdmin = profile.role === 'admin';
 
   return (
-    <Screen header={<StaffBar />} footer={<Button label="Settings" kind="secondary" onPress={onSettings} />}>
+    <Screen header={<StaffBar />} footer={<Button label="Account" kind="secondary" onPress={onSettings} />}>
       <Title>{profile.name ? `${greeting()}, ${profile.name}` : 'Your classes'}</Title>
       {profile.orgName ? <Body muted>{profile.orgName}</Body> : null}
 
@@ -100,7 +100,7 @@ export function StaffHome({
         <Notice role="alert">{newFlags === 1 ? 'A pupil may need help. One new safeguarding flag is waiting for you.' : `Pupils may need help. ${newFlags} new safeguarding flags are waiting for you.`}</Notice>
       ) : null}
       {profile.isDsl ? <Button label="Safeguarding" kind={dslToConfirm || newFlags ? 'primary' : 'secondary'} onPress={onSafeguarding} /> : null}
-      {isAdmin ? <Button label="Run the school" kind="secondary" onPress={onAdmin} hint="Staff, settings, courses and data" /> : null}
+      {isAdmin ? <Button label="School" kind="secondary" onPress={onAdmin} hint="Staff, settings, courses and data" /> : null}
 
       {error ? (
         <>
@@ -109,7 +109,7 @@ export function StaffHome({
         </>
       ) : null}
 
-      <Heading>{isAdmin ? 'Classes' : 'Your classes'}</Heading>
+      <Heading>Classes</Heading>
       {!classes && !error ? <Body muted>Loading…</Body> : null}
       {classes && classes.length === 0 ? <Body muted>No classes yet. Make one below, then give its pupils the code.</Body> : null}
       {classes?.map((c) => (
@@ -126,7 +126,7 @@ export function StaffHome({
       <Field label="Class name" value={newName} onChangeText={setNewName} maxLength={60} placeholder="For example, Year 9 PSHE" onSubmit={() => !busy && create()} />
       <Button label={busy ? 'Making it…' : 'Make the class'} kind="secondary" onPress={create} disabled={busy} />
 
-      <Heading>The courses</Heading>
+      <Heading>Courses</Heading>
       <Body muted>Try any episode as your pupils see it. Your answers aren't saved.</Body>
       <Button label="Preview the courses" kind="secondary" onPress={onPreview} />
     </Screen>

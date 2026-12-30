@@ -174,7 +174,7 @@ export function GameScreen({ id }: { id: GameId | 'mix' }) {
         </T>
       ) : null}
       {phase === 'play' ? <RoundButton label={status === 'idle' ? 'Listen' : 'Stop'} icon={status === 'idle' ? 'play' : 'stop'} pressed={status !== 'idle'} pulse={status === 'preparing'} tone="blue" onPress={listen} /> : null}
-      <RoundButton label="Reading settings" text="Aa" onPress={openSettings} />
+      <RoundButton label="Settings" text="Aa" onPress={openSettings} />
     </View>
   );
 
@@ -286,7 +286,7 @@ function Intro({ id }: { id: GameId | 'mix' }) {
       <GameIcon svg={game?.icon ?? channels.games.icon} colour={game?.colour ?? '#005c4c'} size={t.rem * 4} />
       <View style={{ gap: 6 }}>
         <T size="2xl" w={700} lh={1.2} header style={{ letterSpacing: -0.5 }}>
-          {game?.name ?? "Today's mix"}
+          {game?.name ?? 'Mix'}
         </T>
         <T size="md" color={t.muted} lh={1.5}>
           {game?.blurb ?? 'Five questions from five different games. What you missed before comes first.'}
@@ -303,7 +303,7 @@ function Intro({ id }: { id: GameId | 'mix' }) {
         />
       ) : null}
       <Toggle label="Use a clock" hint="Off unless you want it. If time runs out, you can carry on." value={record.clock} onChange={(clock) => saveGames({ ...record, clock })} />
-      <Titled title="How to do it well">
+      <Titled title="Tips">
         <List items={game?.tips ?? ['Work out which kind of question it is before you start.', 'Read the explanation, even when you were right.', 'A missed day costs nothing. Come back when you can.']} />
       </Titled>
       {courses.map((course) => (
@@ -617,7 +617,7 @@ function Choices({ q, picked, locked, onPick }: { q: ChoiceQuestion; picked: num
   );
 }
 
-/** Spot the slip: a record and its copy, line by line. */
+/** Checking: a record and its copy, line by line. */
 function Rows({ q, marked, locked, onMark }: { q: CheckQuestion; marked: number[]; locked: boolean; onMark: (rows: number[]) => void }) {
   const t = useTheme();
   return (
@@ -707,7 +707,7 @@ function Order({ q, order, locked, onOrder }: { q: OrderQuestion; order: number[
   );
 }
 
-/** The rota: people down the side, days along the top. */
+/** Rota: people down the side, days along the top. */
 function Rota({ q, cells, locked, onCells }: { q: RotaQuestion; cells: Cell[][]; locked: boolean; onCells: (cells: Cell[][]) => void }) {
   const t = useTheme();
   const { fontScale } = useWindowDimensions();

@@ -54,7 +54,7 @@ export const Book = memo(function Book({ course, state, onOpen, width }: { cours
   const age = ageLabel(course.minAge ?? DEFAULT_AGE);
   const label = soon
     ? `${course.name}. Coming soon. ${age}.`
-    : `${course.shortName}${course.cover.sub ? `, ${course.cover.sub}` : ''}. ${age}. ${state ? describe(state) : ''}`;
+    : `${course.name}${course.cover.sub ? `, ${course.cover.sub}` : ''}. ${age}. ${state ? describe(state) : ''}`;
   return (
     <Pressable
       accessibilityRole={soon ? undefined : 'button'}
@@ -66,8 +66,8 @@ export const Book = memo(function Book({ course, state, onOpen, width }: { cours
     >
       <Cover course={course} width={Math.min(w, t.rem * 11)} />
       <View style={{ gap: 2 }}>
-        <T size="sm" w={700} lh={1.3}>
-          {soon ? course.name : course.shortName}
+        <T size="sm" w={700} lh={1.3} fit={w}>
+          {course.name}
         </T>
         {soon ? (
           <T size="xs" color={t.muted} lh={1.3}>

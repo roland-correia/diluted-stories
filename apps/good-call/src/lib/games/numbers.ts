@@ -1,4 +1,4 @@
-// "Work it out": the sums that come up at work and in numerical reasoning tests. Each
+// "Numbers": the sums that come up at work and in numerical reasoning tests. Each
 // wrong option is what a common mistake gives, and its reason names the mistake.
 // Money is worked out in pence, so nothing is ever rounded.
 

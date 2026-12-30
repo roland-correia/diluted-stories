@@ -16,7 +16,8 @@
 .space-rail ul, .channel-list ul { position: relative; display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; margin: 0 -1.15rem; padding: 0.45rem 1.15rem; }
 .space-rail ul::-webkit-scrollbar, .channel-list ul::-webkit-scrollbar { display: none; }
 .space-rail li, .channel-list li { flex: none; }
-.space-rail a { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; width: 5rem; font-size: var(--t-xs); line-height: 1.25; text-align: center; color: var(--muted); border-radius: 14px; }
+.space-rail ul { gap: 0.2rem; }
+.space-rail a { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; min-width: 4.2rem; padding: 0 0.2rem; font-size: var(--t-xs); line-height: 1.25; text-align: center; color: var(--muted); border-radius: 14px; }
 .space-rail a[aria-current] { color: var(--ink); font-weight: 700; }
 .space-rail a[aria-current] .space-icon { box-shadow: 0 0 0 3px var(--ground), 0 0 0 5px var(--accent); }
 .channel-list { border-bottom: 1px solid var(--line); }

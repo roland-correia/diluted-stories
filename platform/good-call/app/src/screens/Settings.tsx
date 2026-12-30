@@ -97,26 +97,26 @@ export function Settings({ profile, onBack, onSignedOut }: { profile: Profile; o
         </>
       }
     >
-      <Title>Settings</Title>
+      <Title>Account</Title>
       {profile.mode === 'staff' ? (
         <>
           <Body>
             Signed in as {profile.name}
             {profile.orgName ? `, ${profile.orgName}` : ''}.
           </Body>
-          <Heading>Change your password</Heading>
+          <Heading>Password</Heading>
           <Field label="Current password" value={current} onChangeText={setCurrent} secureTextEntry autoCapitalize="none" autoComplete="current-password" textContentType="password" />
           <Field label="New password" value={password} onChangeText={setPassword} secureTextEntry autoCapitalize="none" autoComplete="new-password" textContentType="password" onSubmit={() => !busy && current && password && changePassword()} />
           <Small>At least 10 characters.</Small>
           <Button label="Change my password" kind="secondary" onPress={changePassword} disabled={busy || !current || !password} />
-          <Heading>Your account</Heading>
+          <Heading>Leave</Heading>
           <Button label="Sign out" kind="secondary" onPress={leave} disabled={busy} />
           {deletion}
         </>
       ) : (
         <>
           <Body>Signed in as {profile.name}.</Body>
-          <Heading>Your data</Heading>
+          <Heading>Data</Heading>
           <Body muted>Your teacher can see whether you've started, and how many in your class have finished each episode. Your own answers are only shown to them as part of the whole class, unless your school has chosen otherwise.</Body>
           <Button label="Download my data" kind="secondary" onPress={exportData} />
           {/* A pupil has no password: only a code from their teacher lets them back in. */}

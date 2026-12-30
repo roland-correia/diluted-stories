@@ -78,7 +78,7 @@ export function Safeguarding({ profile, onBack }: { profile: Profile; onBack: ()
 
       {toConfirm ? (
         <Card>
-          <Heading>Confirm your role</Heading>
+          <Heading>Role</Heading>
           <Body>You've been named as your school's designated safeguarding lead for Good Call.</Body>
           {coach ? (
             <>
@@ -96,7 +96,7 @@ export function Safeguarding({ profile, onBack }: { profile: Profile; onBack: ()
           )}
           <Button
             label="I'm the safeguarding lead"
-            onPress={() => act(() => send('POST', `/v1/orgs/${orgId}/dsl/confirm`), coach ? 'Confirmed. An admin can now switch the coach on in Run the school.' : 'Confirmed.')}
+            onPress={() => act(() => send('POST', `/v1/orgs/${orgId}/dsl/confirm`), coach ? 'Confirmed. An admin can now switch the coach on under School.' : 'Confirmed.')}
             disabled={busy}
           />
         </Card>

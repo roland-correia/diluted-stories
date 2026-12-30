@@ -75,14 +75,14 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
       <View style={{ alignItems: 'center', gap: t.rem * 0.6 }}>
         <Stage />
         <T size="xl" w={700} lh={1.2} align="center" header>
-          {name || 'Your profile'}
+          {name || 'Profile'}
         </T>
         <Button kind="secondary" label={record.me.customised ? 'Edit your character' : 'Choose your character'} onPress={() => nav.push({ name: 'character' })} style={{ alignSelf: 'center' }} />
       </View>
 
       <View style={{ gap: 12 }} onLayout={place('stats')}>
         <T size="lg" w={700} lh={1.3} header>
-          Your learning
+          Progress
         </T>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.rem * 0.7 }}>
           <Stat
@@ -90,9 +90,9 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
             icon="clock"
             tone={t.accent}
             value={formatDuration(facts.seconds)}
-            label="Total time spent learning"
+            label="Time"
             info={{
-              title: 'Total time',
+              title: 'Time',
               lines: ['Time counts while Good Call is on screen and you are using it.', 'If you leave it open without touching it for three minutes, the clock pauses until you come back.'],
             }}
           />
@@ -103,9 +103,9 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
             icon="flame"
             tone={t.blue}
             value={plural(facts.streak, 'day')}
-            label={facts.bestStreak > facts.streak ? `Day streak. Best: ${plural(facts.bestStreak, 'day')}` : 'Day streak'}
+            label={facts.bestStreak > facts.streak ? `Streak. Best: ${plural(facts.bestStreak, 'day')}` : 'Streak'}
             info={{
-              title: 'Day streak',
+              title: 'Streak',
               lines: ['A day joins your streak when you spend a minute learning or answer a question.', 'After a learning day, you have until the end of the next day to keep your streak going.'],
             }}
           />
@@ -114,7 +114,7 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
             icon="coin"
             tone={t.gold}
             value={String(facts.points)}
-            label="Points collected"
+            label="Points"
             info={{
               title: 'Points',
               lines: [
@@ -130,7 +130,7 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
             icon="check"
             tone={t.ink}
             value={String(facts.goodCalls)}
-            label="Good calls made"
+            label="Good calls"
             info={{ title: 'Good calls', lines: ['A good call is the answer that respects everyone involved and solves the problem.', 'Only your first answer to each scenario counts, so this is your real judgement.'] }}
           />
           <Stat
@@ -138,9 +138,9 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
             icon="books"
             tone={t.ink}
             value={String(facts.coursesCompleted)}
-            label="Courses finished"
+            label="Finished"
             info={{
-              title: 'Courses finished',
+              title: 'Finished',
               lines: ['A course is finished when you have answered every question in it.', `Each one you finish adds ${POINTS.courseComplete} points and unlocks something new for your character.`],
             }}
           />
@@ -150,7 +150,7 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
       {inProgress.length ? (
         <View style={{ gap: 12 }}>
           <T size="lg" w={700} lh={1.3} header>
-            In progress
+            Current
           </T>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: t.rem * 0.9, rowGap: t.rem * 1.1 }}>
             {inProgress.map((c) => (
@@ -163,7 +163,7 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
       {plans.length ? (
         <View style={{ gap: 12 }}>
           <T size="lg" w={700} lh={1.3} header>
-            Your habits
+            Habits
           </T>
           <View style={{ gap: 8 }}>
             {plans.map((plan) => {
@@ -266,7 +266,7 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
         {profile?.mode === 'trial' ? (
           <View style={{ gap: 6 }}>
             <Choice
-              label="Your age group"
+              label="Age"
               options={freeBands}
               value={profile.ageBand}
               onChange={(ageBand) => {
@@ -281,7 +281,7 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
             </T>
           </View>
         ) : null}
-        <Button kind="secondary" label="Reading settings" onPress={openSettings} />
+        <Button kind="secondary" label="Open settings" onPress={openSettings} />
         {profile?.mode === 'trial' ? (
           <>
             <Button kind="secondary" label="Join a class" hint="Uses the code from your teacher" onPress={() => nav.push({ name: 'join' })} />

@@ -17,11 +17,12 @@ const courses = (await getLiveSets())
 ---
 
 <Base
-  title="For parents and carers"
+  title="Parents and carers"
   description="What Good Call teaches, which parts count as sex education, how answers are judged, and questions to talk about at home."
   path="/parents/"
 >
-  <h1>For parents and carers</h1>
+  <h1>Parents</h1>
+  <p class="lead">For parents and carers: what Good Call teaches, and how to talk about it at home.</p>
 
   <OnThisPage
     sections={[
@@ -95,6 +96,7 @@ const courses = (await getLiveSets())
             <h3 id={`course-${course.id}`}>
               <a href={href(`/courses/${course.id}/`)}>{course.set.name}</a>
             </h3>
+            <p>{course.set.full}</p>
             {'note' in course.set && <p class="fine">{course.set.note}</p>}
             <ul class="parent-modules">
               {course.modules.map((module) => (
@@ -103,6 +105,7 @@ const courses = (await getLiveSets())
                     <b>{module.name}</b>
                     <em class={`strand strand-${module.strand}`}>{strands[module.strand!].short}</em>
                   </span>
+                  <small class="fine">{module.blurb}</small>
                   {talkFor(course.id, module.id) && <p>“{talkFor(course.id, module.id)}”</p>}
                 </li>
               ))}
