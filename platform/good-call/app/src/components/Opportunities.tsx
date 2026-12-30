@@ -9,7 +9,7 @@ import { useNav } from '../nav';
 import { useOpportunities } from '../opportunities';
 import { useSpaces } from '../spaces';
 import { useTheme } from '../theme';
-import { Button, T } from '../ui';
+import { Button, spoken, T } from '../ui';
 import { finders, KINDS, type Kind, type Opportunity } from '../website';
 import { Chips, Fine, Group, LinkRow } from './cards';
 import { Chevron, longDate, openLink, useToast } from './shell';
@@ -57,7 +57,7 @@ function OpportunityCard({ item }: { item: Opportunity }) {
     <View style={{ borderRadius: 18, borderWidth: 1, borderColor: open ? t.accent : t.line, backgroundColor: t.surface }}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${item.title}, ${item.org}, ${item.place}. ${KINDS[item.kind]}. ${left.text}`}
+        accessibilityLabel={spoken(`${item.title}, ${item.org}, ${item.place}`, KINDS[item.kind], left.text)}
         accessibilityState={{ expanded: open }}
         aria-expanded={open}
         onPress={() => setOpen(!open)}

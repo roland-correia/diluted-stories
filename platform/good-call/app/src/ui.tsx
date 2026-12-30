@@ -222,6 +222,10 @@ export function Reveal({ children }: { children: ReactNode }) {
   );
 }
 
+/** What a screen reader says for a card: its parts as sentences, "Asking. Just friendly? Not started". */
+export const spoken = (...parts: (string | false | null | undefined)[]) =>
+  parts.filter((part): part is string => Boolean(part)).reduce((said, part) => (said ? `${said}${/[.?!]$/.test(said) ? '' : '.'} ${part}` : part), '');
+
 export function Title({ children }: { children: ReactNode }) {
   return (
     <T size="2xl" w={700} lh={1.2} header>

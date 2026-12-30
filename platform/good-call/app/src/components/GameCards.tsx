@@ -5,7 +5,7 @@ import { Pressable, View } from 'react-native';
 import { useRecord } from '../learner';
 import { useNav } from '../nav';
 import { hue, mix, useTheme } from '../theme';
-import { T } from '../ui';
+import { spoken, T } from '../ui';
 import { channels, dayKey, dueSkills, games, LEVELS, type Game } from '../website';
 import { Tile } from './art';
 import { Fine } from './cards';
@@ -23,7 +23,7 @@ function Card({ title, text, note, icon, strong, onPress }: { title: string; tex
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={[title, text, note].filter(Boolean).join('. ')}
+      accessibilityLabel={spoken(title, text, note)}
       onPress={onPress}
       style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: t.rem * 0.9, padding: t.rem * 0.9, borderRadius: 18, borderWidth: 1, borderColor: pressed ? c : strong ? mix(c, 20, t.line) : t.line, backgroundColor: strong ? mix(c, 9, t.surface) : t.surface })}
     >

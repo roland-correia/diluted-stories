@@ -53,9 +53,13 @@ a CDN in front answers almost all of them and the server sees few.
 each (`RUNS` changes that), against a real server, as different people from
 different addresses. It writes every press to `reports/buttons.csv` and a summary,
 with anything to improve, to `reports/buttons.md`. The coach's buttons run against
-a second server with the coach on. `test/screens/press.js` does the same for the
-app's own screens in its web version, pressing each button and checking what it
-shows; its results are in `reports/screens.md`.
+a second server with the coach on.
+
+`npm run screens` uses the website and the app's web version as a person would, by real taps in
+Chrome: every page, space, tab, module, answer, game, article, opportunity, scam and setting, a
+school with its classes and codes, at 375 and 320 px, in dark and light. It writes the result to
+`reports/screens.md`. It needs the API, the app's web version and the built website running; the top
+of `test/screens/run.mjs` says how.
 
 To run the API on your machine with made-up people:
 

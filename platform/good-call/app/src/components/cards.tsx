@@ -7,7 +7,7 @@ import type { ModuleInfo } from '../content-types';
 import { useNav } from '../nav';
 import { describe, useModuleStates } from '../progress';
 import { hue, mix, useTheme } from '../theme';
-import { T } from '../ui';
+import { spoken, T } from '../ui';
 import { minutesToRead, moduleIcon, spaceOf, type Article, type Space } from '../website';
 import { Icon, Ring, Tile } from './art';
 import { openLink } from './shell';
@@ -120,7 +120,7 @@ export function ModuleCard({ module, where, locked }: { module: ModuleInfo; wher
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={[module.name, where, module.blurb, said].filter(Boolean).join('. ')}
+      accessibilityLabel={spoken(module.name, where, module.blurb, said)}
       accessibilityState={{ disabled: Boolean(locked) }}
       aria-disabled={Boolean(locked)}
       disabled={locked}
@@ -158,7 +158,7 @@ export function ArticleCard({ article, where }: { article: Article; where?: bool
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${article.title}. ${article.summary} ${minutes}`}
+      accessibilityLabel={spoken(article.title, article.summary, minutes)}
       onPress={() => nav.push({ name: 'article', id: article.id })}
       style={({ pressed }) => ({ gap: t.rem * 0.35, padding: t.rem, borderRadius: 18, borderWidth: 1, borderColor: pressed ? t.accent : t.line, backgroundColor: t.surface })}
     >
@@ -186,7 +186,7 @@ export function Feature({ title, text, urgent, onPress }: { title: string; text:
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={/[?.!]$/.test(title) ? `${title} ${text}` : `${title}. ${text}`}
+      accessibilityLabel={spoken(title, text)}
       onPress={onPress}
       style={({ pressed }) => ({ gap: 3, padding: t.rem, borderRadius: 18, borderWidth: 1, borderColor: pressed ? t.accent : urgent ? t.risky.line : t.line, backgroundColor: urgent ? t.risky.bg : t.surface })}
     >

@@ -1,0 +1,74 @@
+// Runs every check in this folder and writes what happened to reports/screens.md.
+//   npm run screens
+// Needs the API (npm start), the app's web version (npx expo start, in app/) and the built website
+// (npm run build, then npm run preview, in apps/good-call; BASE says where it is).
+
+import { spawn } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
+
+const here = new URL('./', import.meta.url).pathname;
+const everything = 'start,spaces,settings,off,search,articles,opps,scams,community,profile,habit';
+const runs = [
+  ['Website: every page, at three sizes', 'pages.mjs'],
+  ['Website: a first visit, a teenager, old addresses', 'website.mjs'],
+  ['App: every space, tab, article, opportunity, scam and setting (375, dark)', 'spaces.mjs', '375', 'd', everything],
+  ['App: every space, tab, article, opportunity, scam and setting (320, light)', 'spaces.mjs', '320', 'l', everything],
+  ...['0/3', '1/3', '2/3'].map((shard) => [`App: every module, start to finish (375, dark, part ${shard})`, 'spaces.mjs', '375', 'd', 'modules', shard]),
+  ...['0/3', '1/3', '2/3'].map((shard) => [`App: every module, start to finish (320, light, part ${shard})`, 'spaces.mjs', '320', 'l', 'modules', shard]),
+  ...['patterns,numbers', 'checking,reading,mix', 'rota,inbox', 'customers,interview'].flatMap((games) => [
+    [`App: games, every level, right and wrong: ${games} (375, dark)`, 'games.mjs', '375', 'dark', games],
+    [`App: games, every level, right and wrong: ${games} (320, light)`, 'games.mjs', '320', 'light', games],
+  ]),
+  ['App: a school, its classes, codes and pupils (375, dark)', 'people.mjs', '375', 'd'],
+  ['App: a school, its classes, codes and pupils (320, light)', 'people.mjs', '320', 'l'],
+];
+
+function run([name, file, width, mode, what, shard]) {
+  return new Promise((done) => {
+    const started = Date.now();
+    const child = spawn(process.execPath, [here + file, ...[width, mode, what].filter(Boolean)], { env: { ...process.env, ...(shard ? { SHARD: shard } : {}) }, stdio: ['ignore', 'pipe', 'inherit'] });
+    let out = '';
+    child.stdout.on('data', (data) => (out += data));
+    child.on('close', () => {
+      const [, passed, failed] = /passed (\d+) failed (\d+)/.exec(out) ?? [null, 0, 1];
+      const result = { name, passed: Number(passed), failed: Number(failed), seconds: Math.round((Date.now() - started) / 1000), out };
+      console.log(`${result.failed ? '✗' : '✓'} ${name}: ${result.passed} passed, ${result.failed} failed (${result.seconds} s)`);
+      if (result.failed) console.log(out);
+      done(result);
+    });
+  });
+}
+
+// A few at a time: each one is its own browser.
+const results = [];
+let next = 0;
+await Promise.all(
+  Array.from({ length: Number(process.env.AT_ONCE ?? 4) }, async () => {
+    while (next < runs.length) {
+      const i = next++;
+      results[i] = await run(runs[i]);
+    }
+  }),
+);
+
+const sum = (key) => results.reduce((total, r) => total + r[key], 0);
+writeFileSync(
+  new URL('../../reports/screens.md', import.meta.url),
+  `# Every screen, by real taps
+
+Made by \`npm run screens\` (\`test/screens/\`), which opens the website and the app's web version in Chrome and
+uses them as a person would: it taps every space, tab, module, answer, game, article, opportunity, scam and
+setting, and checks what shows, what is saved, that nothing is cut off or wider than the screen, that nothing
+is too small to tap, and that there are no errors.
+
+**${sum('passed').toLocaleString('en-GB')} checks passed, ${sum('failed').toLocaleString('en-GB')} failed.**
+
+| What | Passed | Failed |
+| --- | --- | --- |
+${results.map((r) => `| ${r.name} | ${r.passed.toLocaleString('en-GB')} | ${r.failed} |`).join('\n')}
+${results.some((r) => r.failed) ? `\n## Failed\n\n${results.filter((r) => r.failed).map((r) => `**${r.name}**\n\n\`\`\`\n${r.out.trim()}\n\`\`\``).join('\n\n')}\n` : ''}
+It does not cover phones: real taps in Expo Go are listed in the README, under "Not tested".
+`,
+);
+console.log(`${sum('passed')} passed, ${sum('failed')} failed. Written to reports/screens.md.`);
+process.exitCode = sum('failed') ? 1 : 0;

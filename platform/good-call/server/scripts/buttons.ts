@@ -194,14 +194,14 @@ async function main() {
 
   // ---------------- The start: free trial
   const bands = ['under13', '13to15', '16to17', 'adult'];
-  await button('Welcome', 'Try it (loads the courses)', async (i) => {
+  await button('Start', 'Start (loads the modules)', async (i) => {
     const r = status(await call('GET', `/v1/public/catalogue?ageBand=${bands[i % 4]}`), 200);
-    expect(r.data.courses.length > 0 || bands[i % 4] === 'under13', 'no courses');
-    expect(r.data.courses.every((c: any) => c.modules[0].open && c.modules.slice(1).every((m: any) => !m.open)), 'only first episodes open');
+    expect(r.data.courses.length > 0 || bands[i % 4] === 'under13', 'no modules');
+    expect(r.data.courses.every((c: any) => c.modules[0].open && c.modules.slice(1).every((m: any) => !m.open)), 'only first modules open');
     return r;
   });
   const trialCourses = (await call('GET', '/v1/public/catalogue?ageBand=13to15')).data.courses;
-  await button('Home (trial)', 'An open episode', async (i) => {
+  await button('Space (no account)', 'An open module', async (i) => {
     const c = trialCourses[i % trialCourses.length];
     const r = status(await call('GET', `/v1/public/episodes/${c.id}/${c.modules[0].id}?ageBand=13to15`), 200);
     expect(r.data.scenarios.length > 0, 'no questions');
@@ -227,7 +227,7 @@ async function main() {
   });
 
   // ---------------- A pupil
-  await button('Home (pupil)', 'Opening the app (courses, progress, me)', async () => {
+  await button('Home (pupil)', 'Opening the app (modules, progress, me)', async () => {
     const p = await pupil();
     const [c, prog, who] = await Promise.all([call('GET', '/v1/catalogue', { token: p.token }), call('GET', '/v1/me/progress', { token: p.token }), call('GET', '/v1/me', { token: p.token })]);
     status(prog, 200);
@@ -235,7 +235,7 @@ async function main() {
     expect(who.data.org.coachEnabled === false, 'the coach shows');
     return status(c, 200);
   });
-  await button('Home (pupil)', 'An episode', async (i) => {
+  await button('Space (pupil)', 'A module', async (i) => {
     const p = await pupil();
     const c = catalogue[i % catalogue.length];
     const r = status(await call('GET', `/v1/episodes/${c.id}/${c.modules[0].id}`, { token: p.token }), 200);
@@ -243,7 +243,7 @@ async function main() {
     return r;
   });
   const episode = (await call('GET', `/v1/episodes/${course.id}/${course.modules[0].id}`, { token: (await pupil()).token })).data;
-  await button('Episode', 'Make the call', async (i) => {
+  await button('Module', 'Make the call', async (i) => {
     const p = await pupil();
     const sc = episode.scenarios[i % episode.scenarios.length];
     const r = status(await call('POST', '/v1/attempts', { token: p.token, body: { id: randomUUID(), scenarioId: sc.id, optionIndex: sc.options[i % sc.options.length].index, msToAnswer: 4000 } }), 201);
@@ -261,7 +261,7 @@ async function main() {
     expect(mine.length === 1, `${mine.length} answers saved`);
     return a;
   });
-  await button('Episode', 'Back to courses (progress shows it done)', async () => {
+  await button('Module', 'Back to the space (progress shows it done)', async () => {
     const p = await pupil();
     for (const sc of episode.scenarios) await call('POST', '/v1/attempts', { token: p.token, body: { id: randomUUID(), scenarioId: sc.id, optionIndex: sc.options[0].index } });
     const r = status(await call('GET', '/v1/me/progress', { token: p.token }), 200);
@@ -341,7 +341,7 @@ async function main() {
     status(m, 200);
     return status(c, 200);
   });
-  await button('Classes', 'Preview the courses', async () => status(await call('GET', '/v1/catalogue', { token: A }), 200));
+  await button('Classes', 'Open the modules', async () => status(await call('GET', '/v1/catalogue', { token: A }), 200));
   await button('Classes', 'School (loads it)', async () => {
     const all = await Promise.all([
       call('GET', `/v1/dashboards/org?org=${orgId}`, { token: A }),
@@ -365,7 +365,7 @@ async function main() {
     const c = await newClass();
     const r = status(await call('POST', `/v1/classes/${c.id}/codes`, { token: A }), 200);
     expect(r.data.code !== c.code, 'same code');
-    expect((await call('POST', '/v1/auth/class-code', { body: { code: c.code, displayName: 'Old O', ageBand: '13to15' } })).status === 404, 'old code still works');
+    expect((await call('POST', '/v1/auth/class-code', { body: { code: c.code, displayName: 'Old O', ageBand: '13to15' } })).status === 410, 'the old code does not say there is a new one');
     status(await call('POST', '/v1/auth/class-code', { body: { code: r.data.code, displayName: 'New N', ageBand: '13to15' } }), 201);
     return r;
   });
@@ -387,14 +387,14 @@ async function main() {
     const c = await newClass();
     const r = status(await call('POST', `/v1/classes/${c.id}/releases`, { token: A, body: { courseId: releaseCourse.id, moduleId: releaseCourse.modules[0].id, releaseAt: new Date().toISOString() } }), 200, 201);
     const p = await pupil(c.code);
-    expect((await call('GET', `/v1/episodes/${releaseCourse.id}/${releaseCourse.modules[1].id}`, { token: p.token })).status === 403, 'second episode not held back');
+    expect((await call('GET', `/v1/episodes/${releaseCourse.id}/${releaseCourse.modules[1].id}`, { token: p.token })).status === 403, 'second module not held back');
     return r;
   });
   await button('Class', 'Open now', async (i) => {
     const m = releaseCourse.modules[i % releaseCourse.modules.length];
     return status(await call('POST', `/v1/classes/${cls.id}/releases`, { token: A, body: { courseId: releaseCourse.id, moduleId: m.id, releaseAt: new Date().toISOString() } }), 200, 201);
   });
-  await button('Class', 'Open every episode', async () => {
+  await button('Class', 'Open every module', async () => {
     await call('POST', `/v1/classes/${cls.id}/releases`, { token: A, body: { courseId: releaseCourse.id, moduleId: releaseCourse.modules[0].id, releaseAt: new Date().toISOString() } });
     const r = status(await call('DELETE', `/v1/classes/${cls.id}/releases?course=${encodeURIComponent(releaseCourse.id)}`, { token: A }), 204);
     expect((await call('GET', `/v1/classes/${cls.id}`, { token: A })).data.releases.every((x: any) => x.courseId !== releaseCourse.id), 'still held back');
@@ -460,7 +460,7 @@ async function main() {
     return r;
   });
   await call('PATCH', `/v1/orgs/${orgId}/settings`, { token: A, body: { perStudentDetail: false } });
-  await button('School', 'A course switch', async (i) => {
+  await button('School', 'A group switch', async (i) => {
     const hidden = i % 2 ? [course.id] : [];
     const r = status(await call('PATCH', `/v1/orgs/${orgId}/course-visibility`, { token: A, body: { hidden } }), 200);
     const p = await pupil();
