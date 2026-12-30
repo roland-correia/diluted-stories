@@ -1,6 +1,7 @@
 set: work-tests
 category: in-tray
 order: 3
+minAge: 16
 title: "Missing details"
 topic: "Clarifying"
 draft: false

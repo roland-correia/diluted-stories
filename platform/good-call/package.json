@@ -11,14 +11,15 @@
     "import-content": "node server/scripts/import-content.ts",
     "app-content": "node server/scripts/app-content.ts",
     "start": "node server/src/main.ts",
-    "test": "node --test test/",
+    "test": "node --test \"test/*.test.ts\"",
     "typecheck": "app/node_modules/.bin/tsc -p tsconfig.json",
     "load": "node server/scripts/load.ts",
     "start:public": "node server/src/public-main.ts",
     "start:community": "node server/src/community/main.ts",
     "load:public": "node server/scripts/load-public.ts",
     "load:community": "node server/scripts/load-community.ts",
-    "buttons": "node server/scripts/buttons.ts"
+    "buttons": "node server/scripts/buttons.ts",
+    "screens": "node test/screens/run.mjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.3",

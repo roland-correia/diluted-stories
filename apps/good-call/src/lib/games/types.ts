@@ -3,7 +3,7 @@
 
 export type GameId = 'patterns' | 'numbers' | 'checking' | 'reading' | 'rota' | 'inbox' | 'customers' | 'interview';
 
-/** Warm-up, steady, stretch. */
+/** Easy, medium, hard. */
 export type Level = 1 | 2 | 3;
 
 export type Shape = 'circle' | 'square' | 'triangle' | 'arrow';

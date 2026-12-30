@@ -1,6 +1,7 @@
 set: parent-school
 category: values
 order: 4
+minAge: 18
 title: You're so clever
 topic: Praise that helps
 draft: false

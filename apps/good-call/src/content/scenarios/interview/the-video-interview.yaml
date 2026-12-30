@@ -1,10 +1,11 @@
 set: interview
-category: tricky
-order: 5
+category: video
+order: 1
+minAge: 16
 title: "The video interview"
 topic: "Video interviews"
 draft: false
-scene: desk:0
+scene: desk
 situation: "Ten minutes into a video interview, your connection drops. When you get back in, you have missed the end of a question, and you are flustered."
 question: "What is the best call?"
 options:

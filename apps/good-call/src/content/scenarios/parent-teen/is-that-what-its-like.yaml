@@ -1,6 +1,7 @@
 set: parent-teen
 category: growing
 order: 4
+minAge: 18
 title: Is that what it's like?
 topic: An honest question
 draft: false

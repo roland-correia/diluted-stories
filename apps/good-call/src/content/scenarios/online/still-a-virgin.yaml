@@ -1,11 +1,12 @@
-set: online
-category: hooking-up
+set: consent
+category: health
 order: 5
+minAge: 16
 title: "\"Still a virgin?\""
 topic: "Pressure"
 draft: false
-scene: party:2
-situation: "You're nineteen. At pre-drinks, your mates find out you haven't had sex yet and won't let it go."
+scene: party
+situation: "You're at a party, and your mates find out you haven't had sex yet and won't let it go."
 question: "What is the best call?"
 options:
   - text: Hook up with someone tonight, to shut them up and get it over with.

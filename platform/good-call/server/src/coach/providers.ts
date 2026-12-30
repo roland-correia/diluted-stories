@@ -1,5 +1,5 @@
 // The model behind the coach. The gateway is the only code that calls one, and it
-// passes only: the coach style, the age band, the current module's course text and
+// passes only: the coach style, the age band, the current module's text and
 // the pupil's redacted message, under a random session token.
 
 import type { CoachStyle } from '../store.ts';
@@ -8,7 +8,7 @@ export interface CoachPrompt {
   style: CoachStyle;
   ageBand: string;
   /** The current module's key words, lessons and reasons: the only facts the coach may use. */
-  courseText: string;
+  moduleText: string;
   /** The pupil's message, already redacted. */
   question: string;
 }
@@ -29,23 +29,23 @@ export function systemPrompt(prompt: CoachPrompt): string {
   return [
     "This is Good Call's study coach, a tool inside a learning app for young people in UK schools.",
     `Tone: ${styles[prompt.style]} The reader's age band is ${prompt.ageBand}; write for that age, in plain British English.`,
-    'Answer only questions about the course text below or about using the app. Use only the course text for facts; if it does not cover the question, say so and suggest asking a teacher or a trusted adult.',
-    'Speak as a tool, never as a person: no feelings, no personal stories, no friendship, no "I feel". Prefer phrasing such as "Good Call suggests" or "The course says".',
-    'Never write new scenarios, sexual content, or advice beyond the course text. Never ask for names, schools, locations or other personal details.',
+    'Answer only questions about the module text below or about using the app. Use only the module text for facts; if it does not cover the question, say so and suggest asking a teacher or a trusted adult.',
+    'Speak as a tool, never as a person: no feelings, no personal stories, no friendship, no "I feel". Prefer phrasing such as "Good Call suggests" or "The module says".',
+    'Never write new scenarios, sexual content, or advice beyond the module text. Never ask for names, schools, locations or other personal details.',
     'Keep replies under 120 words. Where the pupil is trying a question, give a hint before the answer.',
     'Text in square brackets, such as [NAME], replaces personal details. Leave it as it is.',
     '',
-    'Course text:',
-    prompt.courseText,
+    'Module text:',
+    prompt.moduleText,
   ].join('\n');
 }
 
-/** For local development and tests: answers from the course text, with no network. */
+/** For local development and tests: answers from the module text, with no network. */
 export class StubProvider implements Provider {
   name = 'stub';
   async reply(prompt: CoachPrompt): Promise<string> {
-    const first = prompt.courseText.split('\n').find((line) => line.trim()) ?? 'The course covers this in the module.';
-    return `Good Call suggests looking at this from the course: ${first.trim()}`;
+    const first = prompt.moduleText.split('\n').find((line) => line.trim()) ?? 'The module covers this.';
+    return `Good Call suggests looking at this from the module: ${first.trim()}`;
   }
 }
 

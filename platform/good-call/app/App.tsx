@@ -28,12 +28,12 @@ import { Start } from './src/screens/Start';
 import { Join } from './src/screens/Join';
 import { StaffStart } from './src/screens/StaffStart';
 import { Tabs } from './src/screens/Tabs';
-import { Course } from './src/screens/Course';
 import { Reader } from './src/screens/Reader';
 import { GameScreen } from './src/screens/Games';
-import { ArticleScreen, SpaceScreen } from './src/screens/Spaces';
+import { SpaceScreen } from './src/screens/Space';
+import { ArticleScreen } from './src/screens/Article';
+import { About } from './src/screens/About';
 import { CharacterEditor } from './src/screens/CharacterEditor';
-import { Season, Seasons } from './src/screens/Season';
 import { Settings } from './src/screens/Settings';
 import { StaffHome } from './src/screens/StaffHome';
 import { ClassDetail } from './src/screens/ClassDetail';
@@ -82,7 +82,7 @@ function Root({ fontsDone }: { fontsDone: boolean }) {
   const current = useRef<Profile | null>(null);
   current.current = profile ?? null;
 
-  /** Back to the start. A pupil's class record and course list go with them: the server keeps their answers. */
+  /** Back to the start. A pupil's class record and list of modules go with them: the server keeps their answers. */
   const leave = useCallback(async () => {
     stopSpeaking();
     if (current.current?.mode === 'pupil') {
@@ -168,6 +168,7 @@ function Root({ fontsDone }: { fontsDone: boolean }) {
       replace: (route) => change((s) => [...s.slice(0, -1), route]),
       back: () => change((s) => (s.length > 1 ? s.slice(0, -1) : s)),
       reset: (route) => change(() => [route]),
+      open: (route) => change(() => [{ name: 'tabs', tab: 'home' }, route]),
       canGoBack: stack.length > 1,
     };
   }, [stack]);
@@ -227,7 +228,7 @@ function Root({ fontsDone }: { fontsDone: boolean }) {
 /** The activity clock and celebrations, for a learner whose record is kept. */
 function Learner({ enabled }: { enabled: boolean }) {
   const library = useLibrary();
-  useActivity(enabled, library.courseIds);
+  useActivity(enabled, library.moduleIds);
   return null;
 }
 
@@ -248,27 +249,23 @@ function Screens({ route, profile }: { route: Route; profile: Profile | null }) 
     case 'staff-start':
       return <StaffStart onBack={() => nav.reset({ name: 'start' })} onReady={session.ready} />;
     case 'tabs':
-      return profile ? <Tabs tab={route.tab} focus={route.focus} category={route.category} /> : <Start />;
-    case 'course':
-      return <Course id={route.id} />;
+      return profile ? <Tabs tab={route.tab} focus={route.focus} /> : <Start />;
     case 'reader':
-      return <Reader id={route.id} step={route.step} />;
+      return <Reader id={route.id} />;
     case 'space':
-      return <SpaceScreen id={route.id} channel={route.channel} />;
+      return <SpaceScreen key={`${route.id}/${route.scam ?? ''}`} id={route.id} channel={route.channel} group={route.group} scam={route.scam} />;
     case 'article':
       return <ArticleScreen id={route.id} />;
     case 'game':
       return <GameScreen key={route.id} id={route.id} />;
     case 'character':
       return <CharacterEditor />;
-    case 'seasons':
-      return <Seasons />;
-    case 'season':
-      return <Season id={route.id} />;
+    case 'about':
+      return <About />;
     case 'account':
       return profile ? <Settings profile={profile} onBack={nav.back} onSignedOut={session.signedOut} /> : <Start />;
     case 'coach':
-      return profile ? <Coach profile={profile} course={route.course} onBack={nav.back} /> : <Start />;
+      return profile ? <Coach profile={profile} module={route.module} onBack={nav.back} /> : <Start />;
     case 'staff-home':
       return profile?.mode === 'staff' ? (
         <StaffHome

@@ -7,7 +7,7 @@ and how strong that evidence is. Where evidence is thin, it says so.
 ## Short steps, one screen at a time
 
 **What we do.** Each module runs as short steps: an intro with one idea, a few cards to tap through,
-the questions one at a time, then a wrap-up. One button at the bottom always says what happens next.
+the questions one at a time, then how it went. One button at the bottom always says what happens next.
 
 **Why.** Breaking learning into learner-paced segments (the "segmenting principle") improves both
 retention and transfer. A meta-analysis of 56 investigations found small-to-medium benefits
@@ -21,7 +21,7 @@ ADHD for small immediate rewards (Antrop et al., 2006, *Journal of Child Psychol
 [PubMed 17076754](https://pubmed.ncbi.nlm.nih.gov/17076754/)), though later results are mixed.
 Breaking tasks into milestones with feedback along the way is a common accommodation
 ([Simply Psychology on delay aversion](https://www.simplypsychology.org/?p=82774)). So every step here
-ends in a quick win, such as a flipped card, a verdict or points. Evidence for specific app designs
+ends in something finished, such as a card read, a verdict or a module done. Evidence for specific app designs
 for ADHD is thin, so we have kept to these general principles.
 
 ## Answer first, then the reason
@@ -34,11 +34,10 @@ and is strongest when feedback follows (Adesope, Trevisan and Sundararajan, 2017
 Educational Research* 87(3)). Feedback that explains why, not just right or wrong, supports transfer
 to new situations.
 
-## Little and often: breaks and a daily goal
+## Little and often: a daily goal, and breaks if you want them
 
-**What we do.** A break is offered after every five calls. The daily goal is five questions, about
-five minutes, shown as a ring on Home. Visitors can plan their next five minutes as a calendar
-reminder.
+**What we do.** The daily goal is five questions, about five minutes, shown as a ring on Home. Under Aa,
+anyone can ask for a short break every 15 or 25 minutes. It never comes in the middle of a question.
 
 **Why.** Spacing practice over time beats massing it in one sitting, across hundreds of studies
 (Cepeda et al., 2006, *Psychological Bulletin* 132). A small, fixed goal is easier to start, which
@@ -86,7 +85,7 @@ learning for some, because attention is split. So Listen is a choice, never on b
 ## Calm, not compulsive
 
 **What we do.** No timers, no leaderboards, no countdowns, no loss-framed streak warnings. Points and
-achievements celebrate effort and follow-through, not speed. Under Aa, "Calm and focus", anyone can hide
+achievements celebrate effort and follow-through, not speed. Under Aa, "Focus", anyone can hide
 points, streaks, the daily goal and achievements; they are still counted, so nothing is lost.
 
 **Why.** Learning sticks better when people feel safe. Pressure designs raise engagement in the
@@ -96,7 +95,8 @@ sex and online harm.
 ## One thing at a time
 
 **What we do.**
-- Book covers, shelves and the tab bar stay still. The scene in a lesson moves for about twenty seconds,
+- One way in: choose a space, then a module. Nothing is listed in two places.
+- Characters, cards and the tab bar stay still. The scene in a question moves for about twenty seconds,
   then settles. "Still", under Aa, stops all movement, as the device's own reduced motion setting does.
 - Long lists open as short ones. An opportunity shows what, who, where and how long is left; the scam library
   opens as its seven groups; the profile shows the achievements earned and the next four. The rest is one tap away.
@@ -114,9 +114,6 @@ heavy text, underlining, italics or capitals
 ([GOV.UK](https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/)). These are
 general guidance, not proof that this design suits everyone: it still needs testing with neurodivergent people.
 
-**Where we fall short.** Course covers still set their titles in capitals, as a book jacket would. Each title
-is written again beside its cover in sentence case.
-
 ## Questions that test judgement, not guessing
 
 **What we do.** The good call is not always the longest answer, and it is not always in the same
@@ -130,21 +127,19 @@ writing questions advise keeping options similar in length and balancing where t
 Downing and Rodriguez, 2002, *Applied Measurement in Education* 15(3)). Plausible wrong answers also
 make the feedback matter, because the reason a tempting answer falls short is often the lesson.
 
-## Key words before, lessons after
+## Key words, and what to remember
 
-**What we do.** Before its questions, each module shows four or five key words as cards: you say
-what each one means, then turn it over to check. After the questions, "What you learned" brings back
-three lessons, each tied to one of the questions, with a link back to it.
+**What we do.** Each module's key words are on its first screen, for anyone who wants them. After the questions,
+it brings back what to remember, each point tied to one of the questions just answered.
 
-**Why.** Trying to recall something before checking it, even when the first try is wrong, helps it
-stick better than reading it (Richland, Kornell and Kao, 2009, *Journal of Experimental Psychology:
-Applied* 15(3)). Coming back to the main points after practice is a second, spaced retrieval of the
-same ideas, which strengthens memory (see "Answer first" above).
+**Why.** Knowing the main terms before a lesson makes it easier to follow (the "pre-training principle":
+Mayer, 2009, *Multimedia Learning*). Coming back to the main points after practice returns to the same ideas a
+second time, which helps memory (see "Answer first" above).
 
 ## Learning the trick, not only the example
 
-**What we do.** The scams course starts with the few tricks behind most scams (pressure, authority,
-secrecy, an unlikely reward), then practises them on many different stories. The scam library lists
+**What we do.** The Scams modules start with the few tricks behind most scams (pressure, authority,
+secrecy, an unlikely reward), then practise them on many different stories. The scam library lists
 the known stories, for looking one up.
 
 **Why.** Meeting a weakened form of a trick, with an explanation, helps people recognise it later
@@ -152,7 +147,7 @@ the known stories, for looking one up.
 believable (d = -0.36) and improved telling true from false, but by a small amount (d = 0.20)
 ([JMIR, 2023, 25:e49255](https://www.jmir.org/2023/1/e49255)). Those studies are about false
 information in general, not only scams, so we treat it as a good reason to teach this way and not as proof
-that the course prevents fraud.
+that they prevent fraud.
 
 ## A moment before you post
 
@@ -163,6 +158,14 @@ change to the writer. If someone may be in danger, it shows who can help first.
 posted 6% fewer offensive tweets than people who were not (Katsaros, Yang and Fratamico, 2021,
 [arXiv 2112.00773](https://arxiv.org/abs/2112.00773)). That is a small effect, which is why a person also
 reads every post before it appears.
+
+## Written for your age
+
+**What we do.** The opening screen asks for an age group, and every question, article and game shown suits it.
+Where the right answer changes with age, there are two versions of the question.
+
+**Why.** Practice works best on situations someone could really meet, and some subjects need to wait. The ages are
+our judgement, from the statutory guidance and the law. A specialist has yet to confirm them.
 
 ## You choose what you see
 

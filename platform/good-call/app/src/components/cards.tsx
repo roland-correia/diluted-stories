@@ -1,0 +1,257 @@
+// The cards that lead somewhere, and the small pieces around them, as on the website
+// (components/ModuleCard and ArticleCard.astro, styles/spaces.css).
+
+import type { ReactNode } from 'react';
+import { Pressable, View } from 'react-native';
+import type { ModuleInfo } from '../content-types';
+import { useNav } from '../nav';
+import { describe, useModuleStates } from '../progress';
+import { hue, mix, useTheme } from '../theme';
+import { spoken, T } from '../ui';
+import { minutesToRead, moduleIcon, spaceOf, type Article, type Space } from '../website';
+import { Icon, Ring, Tile } from './art';
+import { openLink } from './shell';
+
+/** A heading and what belongs under it. */
+export function Group({ title, children }: { title: string; children: ReactNode }) {
+  const t = useTheme();
+  return (
+    <View style={{ gap: t.rem * 0.75, marginTop: t.rem * 0.4 }}>
+      <T size="lg" w={700} lh={1.3} header>
+        {title}
+      </T>
+      {children}
+    </View>
+  );
+}
+
+/** Small print, which can end with a link. */
+export function Fine({ children, link, onLink }: { children: string; link?: string; onLink?: () => void }) {
+  const t = useTheme();
+  return (
+    <View>
+      <T size="sm" color={t.muted}>
+        {children}
+      </T>
+      {link && onLink ? (
+        <Pressable accessibilityRole="button" accessibilityLabel={link} onPress={onLink} style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}>
+          <T size="sm" w={600} color={t.accent} style={{ textDecorationLine: 'underline' }}>
+            {link}
+          </T>
+        </Pressable>
+      ) : null}
+    </View>
+  );
+}
+
+/** Pills that narrow a list. One is always chosen. */
+export function Chips<V extends string>({ label, options, value, onChange }: { label: string; options: [V, string][]; value: V; onChange: (value: V) => void }) {
+  const t = useTheme();
+  return (
+    <View accessibilityLabel={label} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 9 }}>
+      {options.map(([id, name]) => {
+        const on = id === value;
+        return (
+          <Pressable
+            key={id}
+            accessibilityRole="button"
+            accessibilityLabel={name}
+            accessibilityState={{ selected: on }}
+            aria-pressed={on}
+            onPress={() => onChange(id)}
+            style={{ minHeight: Math.max(44, t.rem * 2.75), paddingHorizontal: t.rem * 0.86, borderRadius: 999, borderWidth: 1, justifyContent: 'center', borderColor: on ? t.ink : t.line, backgroundColor: on ? t.ink : t.surface }}
+          >
+            <T size="sm" w={600} lh={1.3} color={on ? t.ground : t.ink}>
+              {name}
+            </T>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+export function SpaceTile({ space, size }: { space: Space; size?: number }) {
+  const t = useTheme();
+  const { c, ink } = hue(t, space.id);
+  return <Tile svg={space.icon} color={c} ink={ink} size={size} />;
+}
+
+/** A space, on Home: the first thing to choose. */
+export function SpaceCard({ space }: { space: Space }) {
+  const t = useTheme();
+  const nav = useNav();
+  const states = useModuleStates();
+  const { c } = hue(t, space.id);
+  const finished = [...states.values()].filter((s) => s.space === space.id && s.complete).length;
+  const done = finished ? `${finished} finished` : '';
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={[`${space.name}.`, `${space.blurb}.`, done ? `${done}.` : ''].filter(Boolean).join(' ')}
+      onPress={() => nav.push({ name: 'space', id: space.id })}
+      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: t.rem, padding: t.rem * 1.1, borderRadius: 24, borderWidth: 1, borderColor: pressed ? c : mix(c, 20, t.line), backgroundColor: mix(c, 9, t.surface) })}
+    >
+      <SpaceTile space={space} />
+      <View style={{ flex: 1, gap: 3 }}>
+        <T size="lg" w={700} lh={1.25}>
+          {space.name}
+        </T>
+        <T size="sm" lh={1.45} color={t.muted}>
+          {space.blurb}
+        </T>
+        {done ? (
+          <T size="sm" lh={1.45} w={600} color={c}>
+            {done}
+          </T>
+        ) : null}
+      </View>
+    </Pressable>
+  );
+}
+
+/** A module, in a list. `where` names its space when it is shown outside it. */
+export function ModuleCard({ module, where, locked }: { module: ModuleInfo; where?: string; locked?: boolean }) {
+  const t = useTheme();
+  const nav = useNav();
+  const state = useModuleStates().get(module.key);
+  const { c } = hue(t, module.space);
+  const said = locked ? 'Not open yet' : state ? describe(state) : '';
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={spoken(module.name, where, module.blurb, said)}
+      accessibilityState={{ disabled: Boolean(locked) }}
+      aria-disabled={Boolean(locked)}
+      disabled={locked}
+      onPress={() => nav.push({ name: 'reader', id: module.key })}
+      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: t.rem * 0.9, minHeight: t.rem * 4.5, paddingVertical: t.rem * 0.8, paddingLeft: t.rem * 0.8, paddingRight: t.rem, borderRadius: 18, borderWidth: 1, borderColor: pressed ? c : t.line, backgroundColor: t.surface, opacity: locked ? 0.6 : 1 })}
+    >
+      <Tile svg={moduleIcon(module.group, module.id)} color={mix(c, 13, t.surface)} ink={c} size={t.rem * 2.9} />
+      <View style={{ flex: 1, gap: 2 }}>
+        {where ? (
+          <T size="sm" lh={1.4} w={600} color={c}>
+            {where}
+          </T>
+        ) : null}
+        <T size="md" w={700} lh={1.3}>
+          {module.name}
+        </T>
+        <T size="sm" lh={1.4} color={t.muted}>
+          {module.blurb}
+        </T>
+        {locked ? (
+          <T size="sm" lh={1.4} w={600} color={t.muted}>
+            Not open yet
+          </T>
+        ) : null}
+      </View>
+      {locked ? <Icon name="lock" size={t.rem * 1.2} color={t.muted} /> : <Ring value={state ? state.answered / state.total : 0} color={c} />}
+    </Pressable>
+  );
+}
+
+export function ArticleCard({ article, where }: { article: Article; where?: boolean }) {
+  const t = useTheme();
+  const nav = useNav();
+  const minutes = `${minutesToRead(article)} min read`;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={spoken(article.title, article.summary, minutes)}
+      onPress={() => nav.push({ name: 'article', id: article.id })}
+      style={({ pressed }) => ({ gap: t.rem * 0.35, padding: t.rem, borderRadius: 18, borderWidth: 1, borderColor: pressed ? t.accent : t.line, backgroundColor: t.surface })}
+    >
+      {where ? (
+        <T size="sm" lh={1.4} w={600} color={hue(t, article.spaces[0]).c}>
+          {spaceOf(article.spaces[0]).name}
+        </T>
+      ) : null}
+      <T size="md" w={700} lh={1.3}>
+        {article.title}
+      </T>
+      <T size="sm" color={t.muted} lh={1.55}>
+        {article.summary}
+      </T>
+      <T size="xs" w={600} color={t.muted}>
+        {minutes}
+      </T>
+    </Pressable>
+  );
+}
+
+/** A row that leads somewhere, such as what to do if a scam has just happened. */
+export function Feature({ title, text, urgent, onPress }: { title: string; text: string; urgent?: boolean; onPress: () => void }) {
+  const t = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={spoken(title, text)}
+      onPress={onPress}
+      style={({ pressed }) => ({ gap: 3, padding: t.rem, borderRadius: 18, borderWidth: 1, borderColor: pressed ? t.accent : urgent ? t.risky.line : t.line, backgroundColor: urgent ? t.risky.bg : t.surface })}
+    >
+      <T w={700} lh={1.35} color={urgent ? t.risky.ink : t.ink}>
+        {title}
+      </T>
+      <T size="sm" lh={1.5} color={urgent ? t.risky.ink : t.muted}>
+        {text}
+      </T>
+    </Pressable>
+  );
+}
+
+/** A link out to a source, or to somewhere else to look. */
+export function LinkRow({ name, url, text }: { name: string; url: string; text?: string }) {
+  const t = useTheme();
+  return (
+    <View>
+      <Pressable accessibilityRole="link" accessibilityLabel={`${name}, opens in your browser`} onPress={() => openLink(url)} style={{ minHeight: 44, justifyContent: 'center' }}>
+        <T w={600} color={t.accent} lh={1.4} style={{ textDecorationLine: 'underline' }}>
+          {name}
+        </T>
+      </Pressable>
+      {text ? (
+        <T size="sm" color={t.muted}>
+          {text}
+        </T>
+      ) : null}
+    </View>
+  );
+}
+
+export function Bullets({ items, size = 'base' }: { items: string[]; size?: 'base' | 'sm' }) {
+  const t = useTheme();
+  return (
+    <View style={{ gap: 9 }}>
+      {items.map((item) => (
+        <View key={item} style={{ flexDirection: 'row', gap: 10 }}>
+          <T size={size} color={t.accent} w={800}>
+            •
+          </T>
+          <T size={size} reading style={{ flex: 1 }}>
+            {item}
+          </T>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** A list of short rules or steps, each with its reason, in one card. */
+export function TermList({ items }: { items: { title: string; text: string }[] }) {
+  const t = useTheme();
+  return (
+    <View style={{ borderRadius: 18, backgroundColor: t.surface, borderWidth: 1, borderColor: t.line, paddingHorizontal: t.rem }}>
+      {items.map((item, i) => (
+        <View key={item.title} style={{ gap: 3, paddingVertical: t.rem * 0.8, borderTopWidth: i ? 1 : 0, borderTopColor: t.line }}>
+          <T w={700} lh={1.4}>
+            {item.title}
+          </T>
+          <T size="sm" color={t.muted} lh={1.55}>
+            {item.text}
+          </T>
+        </View>
+      ))}
+    </View>
+  );
+}

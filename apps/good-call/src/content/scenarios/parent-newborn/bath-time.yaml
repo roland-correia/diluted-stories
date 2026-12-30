@@ -1,6 +1,7 @@
 set: parent-newborn
 category: safety
 order: 4
+minAge: 18
 title: The doorbell at bath time
 topic: Water safety
 draft: false

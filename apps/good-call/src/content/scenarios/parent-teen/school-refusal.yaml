@@ -1,6 +1,7 @@
 set: parent-teen
 category: growing
 order: 1
+minAge: 18
 title: I can't go in
 topic: School avoidance
 draft: false

@@ -1,6 +1,7 @@
 set: parent-baby
 category: growing
 order: 1
+minAge: 18
 title: Everyone else's baby
 topic: Comparing milestones
 draft: false

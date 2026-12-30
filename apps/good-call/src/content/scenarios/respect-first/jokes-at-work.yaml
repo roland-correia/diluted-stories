@@ -1,6 +1,7 @@
-set: respect-first
-category: people
-order: 6
+set: respect
+category: mates
+order: 4
+minAge: 16
 title: Jokes at work
 topic: Harassment at work
 draft: false

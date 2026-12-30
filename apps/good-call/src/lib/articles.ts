@@ -27,8 +27,8 @@ export interface Article {
   checked: string;
   parts: Part[];
   sources: { name: string; url: string }[];
-  /** A course to go on to. */
-  course?: string;
+  /** A module to go on to: its key in src/lib/site.ts. */
+  module?: string;
   draft?: boolean;
   /** Also leads to the games (src/lib/games). */
   games?: boolean;
@@ -80,7 +80,7 @@ const all: Article[] = [
       { name: 'GOV.UK: Disability Confident reform launch pack', url: 'https://www.gov.uk/government/publications/disability-confident-reform/disability-confident-reform-launch-pack' },
       { name: 'GOV.UK: Disability Confident employer scheme', url: 'https://www.gov.uk/government/collections/disability-confident-campaign' },
     ],
-    course: 'interview',
+    module: 'interview/tricky',
   },
   {
     id: 'adjustments-and-access-to-work',
@@ -128,7 +128,7 @@ const all: Article[] = [
       { name: 'GOV.UK: Reasonable adjustments for workers with disabilities', url: 'https://www.gov.uk/reasonable-adjustments-for-disabled-workers' },
       { name: 'GOV.UK: Disability rights in employment', url: 'https://www.gov.uk/rights-disabled-person/employment' },
     ],
-    course: 'interview',
+    module: 'interview/tricky',
   },
   {
     id: 'is-this-job-real',
@@ -172,7 +172,7 @@ const all: Article[] = [
       { name: 'JobsAware', url: 'https://www.jobsaware.co.uk/' },
       { name: 'Stop! Think Fraud: how to spot fraud', url: 'https://stopthinkfraud.campaign.gov.uk/how-to-spot-fraud/' },
     ],
-    course: 'scams',
+    module: 'earning/jobs',
   },
 
   {
@@ -231,7 +231,7 @@ const all: Article[] = [
       { name: 'Rohrer and others (2019), a trial of mixed practice in maths', url: 'https://eric.ed.gov/?id=ED595322' },
       { name: 'National Careers Service: Psychometric tests', url: 'https://nationalcareers.service.gov.uk/careers-advice/how-to-prepare-for-psychometric-tests/' },
     ],
-    course: 'work-tests',
+    module: 'work-tests/tests',
     games: true,
   },
 
@@ -261,7 +261,7 @@ const all: Article[] = [
       },
       {
         heading: 'Why learning the tricks helps',
-        text: ['Researchers have tested showing people common tricks before they meet them. A review of 42 studies found a small, steady gain: people got better at telling false information from true, and trusted true information a little more, not less. Those studies looked at false information in general, not only scams, but it is the same idea behind our scams course and the scam library.'],
+        text: ['Researchers have tested showing people common tricks before they meet them. A review of 42 studies found a small, steady gain: people got better at telling false information from true, and trusted true information a little more, not less. Those studies looked at false information in general, not only scams, but it is the same idea behind our Scams modules and the scam library.'],
       },
       {
         heading: 'If someone you know was caught',
@@ -273,7 +273,7 @@ const all: Article[] = [
       { name: 'Stop! Think Fraud: how to spot fraud', url: 'https://stopthinkfraud.campaign.gov.uk/how-to-spot-fraud/' },
       { name: 'Journal of Medical Internet Research, 2023: psychological inoculation, a meta-analysis', url: 'https://www.jmir.org/2023/1/e49255' },
     ],
-    course: 'scams',
+    module: 'scams/tricks',
   },
   {
     id: 'first-hour-after-a-scam',
@@ -324,7 +324,7 @@ const all: Article[] = [
       { name: 'Age UK: AI scams', url: 'https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/ai-scams/' },
       { name: 'Victim Support', url: 'https://www.victimsupport.org.uk/' },
     ],
-    course: 'scams',
+    module: 'scams/help',
   },
   {
     id: 'ai-voices-and-faces',
@@ -360,7 +360,7 @@ const all: Article[] = [
       { name: 'Age UK: AI scams', url: 'https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/ai-scams/' },
       { name: 'Financial Conduct Authority: ScamSmart', url: 'https://www.fca.org.uk/scamsmart' },
     ],
-    course: 'scams',
+    module: 'scams/impostors',
   },
 
   // ------------------------------------------------------------ parenting
@@ -400,7 +400,7 @@ const all: Article[] = [
     sources: [
       { name: 'Education Hub, GOV.UK: advice for parents on screen time for young children', url: 'https://educationhub.blog.gov.uk/2026/03/new-advice-for-parents-on-screen-time-for-young-children/' },
     ],
-    course: 'parent-toddler',
+    module: 'parent-toddler/growing',
   },
   {
     id: 'talking-toys',
@@ -440,7 +440,7 @@ const all: Article[] = [
       },
     ],
     sources: [{ name: 'Parent Zone: AI chatbot toys, what to check before you buy', url: 'https://parentzone.org.uk/article/ai-chatbot-toys-what-check-you-buy' }],
-    course: 'parent-preschool',
+    module: 'parent-preschool/growing',
   },
   {
     id: 'toddler-tantrums',
@@ -480,7 +480,7 @@ const all: Article[] = [
       },
     ],
     sources: [{ name: 'NHS: Temper tantrums', url: 'https://www.nhs.uk/baby/babys-development/behaviour/temper-tantrums/' }],
-    course: 'parent-toddler',
+    module: 'parent-toddler/feelings',
   },
   {
     id: 'baby-monitors',
@@ -511,7 +511,7 @@ const all: Article[] = [
       },
     ],
     sources: [{ name: 'The Lullaby Trust: Baby monitors', url: 'https://www.lullabytrust.org.uk/baby-safety/baby-product-information/baby-monitors/' }],
-    course: 'parent-newborn',
+    module: 'parent-newborn/safety',
   },
 
   // ------------------------------------------------------------ relationships and online life
@@ -559,7 +559,7 @@ const all: Article[] = [
       { name: 'CMS: Under 16s to be banned from social media from May 2027', url: 'https://cms.law/en/gbr/legal-updates/under-16s-to-be-banned-from-social-media-from-may-2027' },
       { name: 'Childline', url: 'https://www.childline.org.uk/' },
     ],
-    course: 'online-teen',
+    module: 'online/feeds',
   },
   {
     id: 'chatbots-as-company',
@@ -609,7 +609,7 @@ const all: Article[] = [
       { name: 'Childline', url: 'https://www.childline.org.uk/' },
       { name: 'Samaritans', url: 'https://www.samaritans.org/' },
     ],
-    course: 'online-teen',
+    module: 'online/fakes',
   },
 
   // ------------------------------------------------------------ fairness and equality
@@ -651,7 +651,7 @@ const all: Article[] = [
       { name: 'True Vision: what is a hate crime?', url: 'https://www.report-it.org.uk/' },
       { name: 'Victim Support', url: 'https://www.victimsupport.org.uk/' },
     ],
-    course: 'racism',
+    module: 'racism/everyday',
   },
 ];
 

@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { categories } from './lib/site';
+import { categories, sets, type SetId } from './lib/site';
 
 // A scenario cannot be built without a reason for every answer.
 // If a field below is missing or the wrong shape, `npm run build` fails and says which one.
@@ -15,33 +15,17 @@ const option = z.object({
 });
 
 const scenario = z.object({
-  // Which set it belongs to. Must match a live set in src/lib/site.ts.
-  set: z.enum([
-    'consent',
-    'respect-first',
-    'online',
-    'online-teen',
-    'racism',
-    'scams',
-    'parent-newborn',
-    'parent-baby',
-    'parent-toddler',
-    'parent-preschool',
-    'parent-school',
-    'parent-teen',
-    'parent-adoption',
-    'parent-you',
-    'interview',
-    'administrator',
-    'customer-service',
-    'work-tests',
-  ]),
-  // The section of the set's page it sits under. Only for sets that have categories in src/lib/site.ts.
-  category: z.string().optional(),
-  // Position within the category (or within the set, if it has no categories), lowest first.
+  // The group and module it is in, as named in src/lib/site.ts.
+  set: z.enum(Object.keys(sets) as [SetId, ...SetId[]]),
+  category: z.string(),
+  // Position within the module, lowest first.
   order: z.number().int().positive(),
+  // The youngest age it is for: 13, 16 or 18.
+  minAge: z.union([z.literal(13), z.literal(16), z.literal(18)]),
+  // Only when another question takes its place for older people: the last age it is for.
+  maxAge: z.union([z.literal(15), z.literal(17)]).optional(),
   title: z.string(),
-  // The skill or theme, shown as a small label: "Touch", "Confidentiality".
+  // What it is about, for search: "Touch", "Confidentiality".
   topic: z.string(),
 
   // What is happening. Leave a blank line between paragraphs.
@@ -59,9 +43,9 @@ const scenario = z.object({
   // The idea to take away, shown once the best answer is found.
   principle: z.string(),
 
-  // Optional. Where it happens, drawn as an illustration: 'setting:cast', such as
-  // 'cafe:1'. Without it, the topic's scene is used (src/lib/scene-map.ts).
-  scene: z.string().regex(/^[a-z]+:(0|1|2|child|baby|teen)$/).optional(),
+  // Optional. Where it happens, drawn as an illustration: 'cafe', or 'living:baby' to add a
+  // baby. Without it, the module's scene is used (src/lib/scene-map.ts).
+  scene: z.string().regex(/^[a-z]+(:baby)?$/).optional(),
 
   // Optional. For a scenario that happens in messages: the conversation, shown on a
   // phone screen in place of the scene. `from` is 'me', 'them' (the person named in
@@ -81,16 +65,15 @@ const scenario = z.object({
 
 const scenarios = defineCollection({
   loader: glob({ pattern: '**/*.yaml', base: './src/content/scenarios' }),
-  schema: scenario.refine(
-    ({ set, category }) => {
-      const allowed = categories[set];
-      return allowed ? category !== undefined && category in allowed : category === undefined;
-    },
-    {
+  schema: scenario
+    .refine(({ set, category }) => category in categories[set], {
       path: ['category'],
-      message: 'Use a category listed for this set in src/lib/site.ts, or leave it out if the set has none',
-    },
-  ),
+      message: 'Use a module listed for this group in src/lib/site.ts',
+    })
+    .refine(({ minAge, maxAge }) => maxAge === undefined || maxAge > minAge, {
+      path: ['maxAge'],
+      message: 'maxAge has to be older than minAge',
+    }),
 });
 
 export const collections = { scenarios };

@@ -1,6 +1,7 @@
 set: work-tests
 category: warehouse
 order: 3
+minAge: 16
 title: "The shortcut"
 topic: "Targets and honesty"
 draft: false

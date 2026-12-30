@@ -1,6 +1,7 @@
 set: consent
-category: nights
-order: 11
+category: alcohol
+order: 9
+minAge: 18
 title: Both had a few
 topic: Alcohol and capacity
 draft: false

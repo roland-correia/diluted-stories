@@ -1,10 +1,11 @@
 set: scams
 category: tricks
 order: 1
+minAge: 13
 title: "Ten minutes left"
 topic: "Pressure"
 draft: false
-scene: desk:0
+scene: desk
 situation: "Marcus, 34, is about to pay for a cheap holiday let. A countdown on the page says the price ends in ten minutes, and a pop-up says six other people are looking at it."
 question: "What is the best call?"
 options:

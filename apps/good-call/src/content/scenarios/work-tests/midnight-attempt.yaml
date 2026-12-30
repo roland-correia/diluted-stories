@@ -1,10 +1,11 @@
 set: work-tests
 category: style
 order: 3
+minAge: 16
 title: "Midnight attempt"
 topic: "Test conditions"
 draft: false
-scene: living:2
+scene: living
 situation: "The questionnaire link runs out in two days. It's midnight, you're tired, and your family are watching TV loudly in the next room. It says it takes about 20 minutes."
 question: "What is the best call?"
 options:

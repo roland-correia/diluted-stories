@@ -1,6 +1,7 @@
 set: parent-you
 category: repair
 order: 1
+minAge: 18
 title: You shouted
 topic: Repair after a bad moment
 draft: false

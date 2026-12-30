@@ -15,13 +15,13 @@ const questions = starters[space.id] ?? [];
 ---
 
 <div class="community" data-community={space.id} data-api={api || undefined}>
-  <div class="too-young" data-below-age={COMMUNITY_AGE}>
+  <div class="too-young" data-ages="13 16">
     <p><b>The community is for people aged {COMMUNITY_AGE} and over.</b></p>
     <p>
       To talk to someone, Childline is free for under-19s on <a href="tel:08001111">0800 1111</a>, day or night.
     </p>
   </div>
-  <div class="community-in" data-min-age={COMMUNITY_AGE}>
+  <div class="community-in" data-ages="18">
     <p class="lead">{space.community}</p>
 
     {
@@ -29,8 +29,8 @@ const questions = starters[space.id] ?? [];
         <div class="notice-card">
           <b>Not open yet</b>
           <p>
-            It will open when there are people to read every post before it appears. Until then, here are the rules, and you can
-            try the filter that will check each post. What you type below stays on this page.
+            It opens when there are people to read every post before it appears. You can try the filter now: what you type stays on
+            this page.
           </p>
         </div>
       )

@@ -1,4 +1,4 @@
-// The visitor's own record: their character, saved courses, habit plans, time
+// The visitor's own record: their character, habit plans, time
 // spent, learning days and questions answered each day. Kept in this browser's localStorage only, under a
 // few keys, and listed on the Diluted Stories cookies page (src/data/storage.ts in the
 // root of this repository). Nothing is sent anywhere.
@@ -17,8 +17,9 @@ import {
   type Character,
   type Facts,
 } from '../lib/game';
-import { cast, type CastId, type CastMember } from '../lib/cast';
-import { ageOf, isAgeBand, type AgeBand } from '../lib/ages';
+import { ageOf, isAgeBand, suits, UNKNOWN_AGE, type AgeBand } from '../lib/ages';
+import { isCharacter } from '../lib/characters';
+import { keyNow } from '../lib/moved';
 import { cleanGames, GAMES_KEY, type GamesRecord } from '../lib/games/record';
 
 const PROFILE_KEY = 'gc-profile';
@@ -31,21 +32,21 @@ export interface Profile {
   character: Character;
   /** True once the visitor has saved their character at least once. */
   customised: boolean;
-  /** Course ids, most recently saved first. */
-  saved: string[];
   /** Achievements already announced, so each is only celebrated once. */
   seen: string[];
-  /** The course opened most recently, for "Continue learning". */
-  lastCourse?: string;
+  /** The module opened most recently, for "Continue" on Home: its key. */
+  lastModule?: string;
   /** Habits planned at the end of modules (src/scripts/habits.ts), newest last. */
   plans: Plan[];
-  /** The visitor's age group, asked with their name, so they only see courses written for their age (src/lib/ages.ts). */
+  /** The group last chosen in Parenting: a child's age, or 'parents'. */
+  parenting?: string;
+  /** The visitor's age group, asked with their name, so they only see what is written for their age (src/lib/ages.ts). */
   age?: AgeBand;
 }
 
 /** A habit the visitor planned to try: "When [cue], I'll try [name]." */
 export interface Plan {
-  /** The module it came from: `${set}/${topic}`. */
+  /** The module it came from: `${set}/${module}`. */
   key: string;
   name: string;
   cue: string;
@@ -71,7 +72,6 @@ export interface Stats {
 const emptyProfile = (): Profile => ({
   character: { ...defaultCharacter },
   customised: false,
-  saved: [],
   seen: [],
   plans: [],
 });
@@ -99,16 +99,16 @@ function write(key: string, value: object) {
 
 export const readProfile = (): Profile => {
   const profile = read(PROFILE_KEY, emptyProfile);
-  // Only what a character is now: who they play, their name and background. Older saves
-  // (a drawn character's skin, hair and clothes) become the default character, keeping
-  // their name and background.
+  // Only what a character is now: which one, a name and a background. Anyone whose saved
+  // character no longer exists gets the default one, and keeps their name and background.
   const saved: Partial<Character> = profile.character ?? {};
   profile.character = {
     name: typeof saved.name === 'string' ? saved.name : '',
-    cast: typeof saved.cast === 'string' ? saved.cast : defaultCharacter.cast,
+    cast: isCharacter(saved.cast) ? saved.cast : defaultCharacter.cast,
     background: saved.background ?? defaultCharacter.background,
   };
   if (!isAgeBand(profile.age)) delete profile.age;
+  profile.plans = profile.plans.map((plan) => ({ ...plan, key: keyNow(plan.key) }));
   return profile;
 };
 export const writeProfile = (profile: Profile) => write(PROFILE_KEY, profile);
@@ -127,67 +127,65 @@ export function updateProfile(change: (profile: Profile) => void) {
 
 // ---------------------------------------------------------------- the catalogue
 
-// Every course and its question ids, written into each page by
-// src/components/Catalogue.astro so the scripts can work out completion and points.
-export interface CatalogueCourse {
-  id: string;
+// Every module and its questions, written into each page by src/components/Catalogue.astro,
+// so the scripts can work out completion and points.
+export interface CatalogueModule {
+  /** `${set}/${module}`. */
+  key: string;
   name: string;
+  /** Its group's name, and its space's: "Porn", "Relationships". */
+  group: string;
+  space: string;
+  spaceName: string;
   path: string;
   ids: string[];
-  charities: string[];
-  /** The youngest age the course is written for (src/lib/ages.ts). */
-  minAge: number;
-  /** Questions in modules written for an older age than the course, and that age. */
-  older: Record<string, number>;
 }
 
-let catalogueCache: CatalogueCourse[] | undefined;
+/** As written in the page: each question is [id, youngest age, oldest age or 0]. */
+type WrittenModule = Omit<CatalogueModule, 'ids'> & { q: [string, number, number][] };
 
-/** The visitor's age group as an age (13, 16 or 18), or null before they have said. */
-export function visitorAge(): number | null {
+let written: WrittenModule[] | undefined;
+
+/** The visitor's age group as an age (13, 16 or 18). Before they have said, they see what adults see. */
+export function visitorAge(): number {
   const age = readProfile().age;
-  return age ? ageOf(age) : null;
+  return age ? ageOf(age) : UNKNOWN_AGE;
 }
 
-/**
- * The courses written for this visitor's age, each with only the questions written for
- * it, so completion, points and achievements count what they can see. Everything,
- * before they have said their age.
- */
-export function catalogue(): CatalogueCourse[] {
-  if (!catalogueCache) {
+/** The modules with something for this visitor's age, each with only the questions written for it. */
+export function catalogue(): CatalogueModule[] {
+  if (!written) {
     try {
-      catalogueCache = JSON.parse(document.getElementById('gc-catalogue')?.textContent ?? '[]');
+      written = JSON.parse(document.getElementById('gc-catalogue')?.textContent ?? '[]') as WrittenModule[];
     } catch {
-      catalogueCache = [];
+      written = [];
     }
   }
   const age = visitorAge();
-  if (age === null) return catalogueCache!;
-  return catalogueCache!
-    .filter((course) => course.minAge <= age)
-    .map((course) => ({ ...course, ids: course.ids.filter((id) => (course.older?.[id] ?? 0) <= age) }));
+  return written
+    .map(({ q, ...module }) => ({ ...module, ids: q.filter(([, minAge, maxAge]) => suits({ minAge, maxAge: maxAge || undefined }, age)).map(([id]) => id) }))
+    .filter((module) => module.ids.length > 0);
 }
 
 // ---------------------------------------------------------------- what has been earned
 
-export interface CourseState {
-  course: CatalogueCourse;
+export interface ModuleState {
+  module: CatalogueModule;
   answered: number;
   total: number;
   good: number;
   complete: boolean;
 }
 
-export function courseStates(progress = readProgress()): CourseState[] {
-  return catalogue().map((course) => {
-    const answers = course.ids.map((id) => progress[id]).filter(Boolean);
+export function moduleStates(progress = readProgress()): ModuleState[] {
+  return catalogue().map((module) => {
+    const answers = module.ids.map((id) => progress[id]).filter(Boolean);
     return {
-      course,
+      module,
       answered: answers.length,
-      total: course.ids.length,
+      total: module.ids.length,
       good: answers.filter((answer) => answer.call === 'best').length,
-      complete: answers.length === course.ids.length && course.ids.length > 0,
+      complete: answers.length === module.ids.length,
     };
   });
 }
@@ -200,13 +198,13 @@ export function learningDays(stats = readStats()): Set<string> {
 }
 
 /**
- * Every point earned: one amount per answer, a bonus for each finished course, and one for
+ * Every point earned: one amount per answer, a bonus for each finished module, and one for
  * each habit tried and each daily mix finished.
  */
 export function pointsEarned(progress = readProgress(), profile = readProfile()): number {
   let points = 0;
   for (const answer of Object.values(progress)) points += POINTS[answer.call];
-  for (const state of courseStates(progress)) if (state.complete) points += POINTS.courseComplete;
+  for (const state of moduleStates(progress)) if (state.complete) points += POINTS.moduleComplete;
   points += habitsDone(profile) * POINTS.followThrough;
   points += readGames().mixes.length * POINTS.dailyMix;
   return points;
@@ -218,14 +216,14 @@ export function facts(): Facts {
   const progress = readProgress();
   const stats = readStats();
   const profile = readProfile();
-  const states = courseStates(progress);
+  const states = moduleStates(progress);
   const days = learningDays(stats);
   const answers = Object.values(progress);
   return {
     answered: answers.length,
     goodCalls: answers.filter((answer) => answer.call === 'best').length,
-    coursesStarted: states.filter((state) => state.answered > 0).length,
-    coursesCompleted: states.filter((state) => state.complete).length,
+    spacesStarted: new Set(states.filter((state) => state.answered > 0).map((state) => state.module.space)).size,
+    modulesCompleted: states.filter((state) => state.complete).length,
     seconds: stats.seconds,
     streak: currentStreak(days),
     bestStreak: longestStreak(days),
@@ -247,14 +245,4 @@ export function markAnsweredToday(count = 1) {
   if (!stats.answeredDays.includes(today)) stats.answeredDays.push(today);
   stats.counts[today] = (stats.counts[today] ?? 0) + count;
   writeStats(stats);
-}
-
-/** The painted characters (src/lib/cast.ts) unlocked by finished courses. */
-export function unlockedCast(states = courseStates()): Set<string> {
-  const done = new Set<string>();
-  for (const state of states) if (state.complete) done.add(state.course.id);
-  return new Set((Object.keys(cast) as CastId[]).filter((id) => {
-    const unlock = (cast[id] as CastMember).unlock;
-    return !unlock || done.has(unlock);
-  }));
 }

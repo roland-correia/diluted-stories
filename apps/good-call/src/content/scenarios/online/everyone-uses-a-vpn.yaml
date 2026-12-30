@@ -1,10 +1,12 @@
-set: online
-category: adult-sites
-order: 5
+set: porn
+category: sites
+order: 4
+minAge: 16
+maxAge: 17
 title: "Everyone uses a VPN"
 topic: "Curiosity"
 draft: false
-scene: school:1
+scene: school
 situation: "You're sixteen. At lunch, your mate Ryan shows you how he uses a VPN to get round the age checks on porn sites. \"Everyone does it,\" he says."
 question: "What is the best call?"
 options:

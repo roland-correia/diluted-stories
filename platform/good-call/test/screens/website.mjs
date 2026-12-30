@@ -1,0 +1,171 @@
+// The website, by real taps: a first visit from the opening screen to a finished module, a teenager, and
+// old addresses. It needs the built site served (npm run preview in apps/good-call); BASE says where.
+import { launch, SHOTS as SP } from './browser.mjs';
+const b = await launch();
+let bad = 0, good = 0;
+const ok = (c, m) => {
+  if (!c) {
+    bad++;
+    console.log('FAIL', m);
+  }
+  else {
+    good++;
+    if (process.env.V)
+      console.log('ok', m);
+  }
+};
+const run = async (label, fn) => {
+  try {
+    await fn();
+  }
+  catch (e) {
+    bad++;
+    console.log('FAIL', label, e.message.split('\n')[0]);
+  }
+};
+const sizes = [[375, 812, true], [320, 640, false]];
+await Promise.all([
+  ...sizes.map(([width, height, dark]) => run('first visit ' + width, async () => {
+    const p = await b.page({ width, height, dark, age: null });
+    await p.go('/');
+    await p.sleep(2200);
+    ok(await p.js(`document.documentElement.classList.contains('splash-ask')`), 'asks');
+    await p.shot(SP + `splash-${width}.png`);
+    const f = await p.js(`[...document.querySelectorAll('.splash input,.splash button,[data-splash] input')].map(e=>e.type+':'+e.name+':'+e.value+':'+e.textContent.trim())`);
+    if (process.env.V)
+      console.log(f);
+    await p.tap({ js: `document.querySelector('.splash input[type=text],[data-splash] input[type=text]')` });
+    await p.type('Priya');
+    await p.tap({ js: `document.querySelector('.splash label:has(input[value=adult])')||document.querySelector('.splash input[value=adult]')` });
+    await p.tap({ js: `document.querySelector('.splash button[type=submit]')` });
+    await p.sleep(1500);
+    ok(/Priya/.test(await p.js(`document.querySelector('.hello').textContent`)), 'greets');
+    ok(await p.js(`document.documentElement.dataset.age==='18'`), 'age set');
+    // Home -> Relationships -> Consent chip -> Touch
+    await p.tap('a.space-card[href$="/spaces/relationships/"]');
+    await p.sleep(700);
+    ok(await p.js(`location.pathname.endsWith('/spaces/relationships/')`), 'space');
+    await p.tap({ js: `[...document.querySelectorAll('.chips .chip')].find(c=>c.textContent.trim()==='Dating')` });
+    ok((await p.js(`[...document.querySelectorAll('.module-card')].filter(e=>e.offsetParent).length`)) === 2, 'chip filters to 2 modules, got ' + await p.js(`[...document.querySelectorAll('.module-card')].filter(e=>e.offsetParent).length`));
+    await p.tap({ js: `[...document.querySelectorAll('.chips .chip')].find(c=>c.textContent.trim()==='All')` });
+    await p.tap('a[data-module="consent/touch"]');
+    await p.sleep(900);
+    ok(await p.js(`location.pathname.endsWith('/consent/touch/')`), 'module opens');
+    let steps = 0, answered = 0;
+    const st = () => p.js(`(()=>{const c=document.querySelector('[data-slide]:not([hidden])');return c.dataset.kind+'|'+document.querySelector('[data-next-label]').textContent})()`);
+    while (steps++ < 30) {
+      const s = await st();
+      if (s.startsWith('finish'))
+        break;
+      if (s.startsWith('question') && !s.endsWith('Continue') && !s.endsWith('again')) {
+        await p.tap({ js: `document.querySelector('[data-slide]:not([hidden]) label:has(input[type=radio])')` });
+        for (let i = 0; i < 60 && await p.js(`document.querySelector('[data-next]').getAttribute('aria-disabled')==='true'`); i++) {
+          await p.sleep(150);
+        }
+      }
+      if (s.endsWith('Continue')) {
+        answered++;
+        ok(await p.js(`!!document.querySelector('[data-slide]:not([hidden]) .verdict-mark,[data-slide]:not([hidden]) .why')`), 'verdict');
+        if (answered === 1)
+          await p.shot(SP + `why-${width}.png`, 1500);
+      }
+      await p.tap('[data-next]');
+      await p.sleep(400);
+    }
+    ok(answered === 4, 'answered ' + answered);
+    await p.shot(SP + `done-${width}.png`, 1600);
+    ok(/Next/.test(await p.js(`document.querySelector('[data-next-label]').textContent`)), 'onward: ' + await p.js(`document.querySelector('[data-next-label]').textContent`));
+    await p.tap('[data-habit] button[type=submit],[data-habit] .btn');
+    await p.sleep(500);
+    await p.shot(SP + `habit-${width}.png`, 1600);
+    await p.tap('[data-next]');
+    await p.sleep(1200);
+    ok(await p.js(`/\\/consent\\/asking\\/$/.test(location.pathname)`), 'next module ' + await p.js('location.pathname'));
+    await p.tap('[data-next]');
+    await p.sleep(400);
+    // answer one, then close
+    for (let i = 0; i < 8 && await p.js(`document.querySelector('[data-slide]:not([hidden])').dataset.kind`) !== 'question'; i++) {
+      await p.tap('[data-next]');
+      await p.sleep(400);
+    }
+    await p.tap({ js: `document.querySelector('[data-slide]:not([hidden]) label:has(input[type=radio])')` });
+    await p.sleep(6000);
+    await p.tap('[data-next]');
+    await p.sleep(400);
+    await p.tap('.reader-bar a');
+    await p.sleep(800);
+    await p.go('/');
+    await p.sleep(500);
+    await p.shot(SP + `home2-${width}.png`, 1400);
+    ok(await p.js(`!document.querySelector('[data-continue-section]').hidden`), 'continue shows');
+    await p.tap('[data-continue]');
+    await p.sleep(900);
+    ok(await p.js(`/consent\\/asking/.test(location.pathname)`), 'continue goes to ' + await p.js('location.pathname'));
+    await p.go('/spaces/relationships/');
+    ok(await p.js(`document.querySelector('a[data-module="consent/touch"] .ring').classList.contains('done')`), 'ring done');
+    // character
+    await p.go('/profile/');
+    await p.tap('.me a.btn');
+    await p.sleep(700);
+    await p.tap({ js: `document.querySelectorAll('.face')[5]` });
+    await p.tap({ js: `document.querySelectorAll('.swatch')[2]` });
+    await p.tap('[data-builder] button[type=submit]');
+    await p.sleep(800);
+    ok(await p.js(`JSON.parse(localStorage.getItem('gc-profile')).character.background===2`), 'character saved');
+    await p.shot(SP + `profile2-${width}.png`, 2600);
+    // settings
+    await p.tap('[data-open-settings]');
+    await p.sleep(300);
+    const g = await p.js(`document.querySelectorAll('.set-group').length`);
+    for (let i = 0; i < g; i++) {
+      const open = await p.js(`document.querySelectorAll('.set-group')[${i}].open`);
+      if (!open)
+        await p.tap({ js: `document.querySelectorAll('.set-group')[${i}].querySelector('summary')` });
+      await p.sleep(300);
+      await p.shot(SP + `set${i}-${width}.png`);
+    }
+    ok(g === 4, 'four groups');
+    await p.go('/profile/');
+    await p.tap('[data-wipe]');
+    await p.sleep(300);
+    await p.tap('#wipe-dialog button.danger');
+    await p.sleep(1200);
+    ok(await p.js(`!localStorage.getItem('gc-progress')`), 'wiped');
+    if (p.errors.length) {
+      bad++;
+      console.log(width, p.errors);
+    }
+  })),
+  run('teen', async () => {
+    const p = await b.page({ age: '13to15', dark: false });
+    await p.go('/spaces/relationships/');
+    ok(await p.js(`![...document.querySelectorAll('.chip,.module-card b,h2')].some(e=>e.offsetParent&&/Porn|^Sex$|Alcohol/.test(e.textContent))`), 'teen sees no adult modules');
+    await p.shot(SP + 'teen.png', 2600);
+    await p.go('/spaces/relationships/porn/habits/');
+    await p.shot(SP + 'gate.png');
+    ok(await p.js(`!!document.querySelector('.age-gate')?.offsetParent&&!document.querySelector('.reader').offsetParent`), 'gate');
+    await p.go('/');
+    await p.shot(SP + 'teen-home.png', 1500);
+    await p.go('/search/');
+    await p.tap('.search input');
+    await p.type('porn');
+    await p.sleep(400);
+    await p.shot(SP + 'teen-search.png');
+    if (p.errors.length) {
+      bad++;
+      console.log(p.errors);
+    }
+  }),
+  run('old links', async () => {
+    const p = await b.page({});
+    for (const [a, z] of [['/practice/consent/#step=hug-hello', '/spaces/relationships/consent/touch/#step=hug-hello'], ['/practice/scams/topics/rich/', '/spaces/money/'], ['/courses/parent-teen/', '/spaces/parenting/'], ['/explore/', '/'], ['/seasons/', '/'], ['/work/', '/spaces/work/'], ['/practice/consent/hug-hello/', '/consent/touch/']]) {
+      await p.go(a);
+      await p.sleep(600);
+      const u = await p.js('location.pathname+location.hash');
+      ok(u.includes(z), a + ' -> ' + u);
+    }
+  }),
+]);
+b.close();
+console.log('passed', good, 'failed', bad);
+setTimeout(() => process.exit(), 300);

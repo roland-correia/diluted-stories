@@ -1,6 +1,7 @@
 set: racism
 category: family
-order: 2
+order: 1
+minAge: 18
 title: Stay out of the sun
 topic: Skin colour
 draft: false

@@ -1,6 +1,7 @@
-set: consent
-category: texting
+set: dating
+category: messages
 order: 1
+minAge: 13
 title: Left on read
 topic: Waiting for a reply
 draft: false

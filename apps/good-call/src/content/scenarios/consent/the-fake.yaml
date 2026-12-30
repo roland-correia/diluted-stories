@@ -1,6 +1,7 @@
-set: consent
-category: yourself
+set: online
+category: fakes
 order: 6
+minAge: 18
 title: It's not even real
 topic: Faked images
 draft: false

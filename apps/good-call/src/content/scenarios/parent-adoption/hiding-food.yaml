@@ -1,6 +1,7 @@
 set: parent-adoption
 category: belonging
 order: 1
+minAge: 18
 title: Food in the wardrobe
 topic: Early trauma
 draft: false

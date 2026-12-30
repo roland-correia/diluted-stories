@@ -1,12 +1,11 @@
 // The learner's own record on this device, kept as the website keeps it in a browser
-// (apps/good-call/src/scripts/progress.ts, store.ts and seasons.ts):
+// (apps/good-call/src/scripts/progress.ts and store.ts):
 //
 //   gc-progress  each question answered: the verdict and which option (its place in the file)
-//   gc-me        their character, saved courses, achievements already announced, the course
-//                to continue and their habit plans (the website's gc-profile; that name is
-//                taken here by the sign-in, see api.ts)
+//   gc-me        their character, achievements already announced, the module to continue
+//                and their habit plans (the website's gc-profile; that name is taken here
+//                by the sign-in, see api.ts)
 //   gc-stats     time spent, learning days and questions answered each day
-//   gc-seasons   each season followed: when it started, episodes opened early, when it ended
 //   gc-games     how the games are going: levels, what is due back, and daily mixes finished
 //
 // Points, streaks and achievements are never stored: they are worked out each time,
@@ -14,13 +13,13 @@
 //
 // The free version and a class each have their own record (a class's keys start
 // "pupil:"), so joining a class starts afresh without losing the free one, and signing
-// out of a class removes only the class's. A member of staff previewing the courses
+// out of a class removes only the class's. A member of staff previewing the modules
 // keeps nothing: their record lives in memory and is gone when they leave.
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
 import type { Call } from './content-types';
-import { achievements, cleanGames, currentStreak, dayKey, defaultCharacter, emptyGames, GAMES_KEY, longestStreak, POINTS, type Character, type Facts, type GamesRecord } from './website';
+import { achievements, cleanGames, currentStreak, dayKey, defaultCharacter, emptyGames, GAMES_KEY, isCharacter, keyNow, longestStreak, POINTS, type Character, type Facts, type GamesRecord, type SpaceId } from './website';
 
 export interface Answer {
   call: Call;
@@ -29,7 +28,7 @@ export interface Answer {
 }
 
 export interface Plan {
-  /** `${course}/${module}` */
+  /** The module it came from: `${group}/${module}`. */
   key: string;
   name: string;
   cue: string;
@@ -41,10 +40,12 @@ export interface Plan {
 export interface Me {
   character: Character;
   customised: boolean;
-  saved: string[];
   seen: string[];
-  lastCourse?: string;
+  /** The module opened most recently, for "Continue" on Home: its key. */
+  lastModule?: string;
   plans: Plan[];
+  /** The group last chosen in Parenting: a child's age, or 'parent-you'. */
+  parenting?: string;
 }
 
 export interface Stats {
@@ -54,25 +55,20 @@ export interface Stats {
   counts: Record<string, number>;
 }
 
-export interface SeasonState {
-  start: string;
-  early: string[];
-  done?: string;
-}
-
 export interface Record_ {
   progress: Record<string, Answer>;
   me: Me;
   stats: Stats;
-  seasons: Record<string, SeasonState>;
   games: GamesRecord;
 }
 
-const KEYS = { progress: 'gc-progress', me: 'gc-me', stats: 'gc-stats', seasons: 'gc-seasons', games: GAMES_KEY } as const;
+const KEYS = { progress: 'gc-progress', me: 'gc-me', stats: 'gc-stats', games: GAMES_KEY } as const;
+/** Kept by older versions of the app, and no longer used. */
+const RETIRED = ['gc-seasons'];
 
-const emptyMe = (): Me => ({ character: { ...defaultCharacter }, customised: false, saved: [], seen: [], plans: [] });
+const emptyMe = (): Me => ({ character: { ...defaultCharacter }, customised: false, seen: [], plans: [] });
 const emptyStats = (): Stats => ({ seconds: 0, days: {}, answeredDays: [], counts: {} });
-const empty = (): Record_ => ({ progress: {}, me: emptyMe(), stats: emptyStats(), seasons: {}, games: emptyGames() });
+const empty = (): Record_ => ({ progress: {}, me: emptyMe(), stats: emptyStats(), games: emptyGames() });
 
 let record: Record_ = empty();
 let ready = false;
@@ -104,22 +100,21 @@ function clean(saved: Partial<Record<keyof Record_, unknown>>): Record_ {
   if (me && typeof me === 'object') {
     const c = (me.character ?? {}) as Partial<Character>;
     out.me = {
-      ...out.me,
-      ...me,
+      // Anyone whose saved character no longer exists gets the default one, and keeps their name and background.
       character: {
         name: typeof c.name === 'string' ? c.name : '',
-        cast: typeof c.cast === 'string' ? c.cast : defaultCharacter.cast,
+        cast: isCharacter(c.cast) ? c.cast : defaultCharacter.cast,
         background: c.background ?? defaultCharacter.background,
       },
-      saved: Array.isArray(me.saved) ? me.saved : [],
+      customised: me.customised === true,
       seen: Array.isArray(me.seen) ? me.seen : [],
-      plans: Array.isArray(me.plans) ? me.plans : [],
+      plans: Array.isArray(me.plans) ? me.plans.map((plan) => ({ ...plan, key: keyNow(plan.key) })) : [],
+      ...(typeof me.lastModule === 'string' ? { lastModule: me.lastModule } : {}),
+      ...(typeof me.parenting === 'string' ? { parenting: me.parenting } : {}),
     };
   }
   const stats = saved.stats as Partial<Stats> | undefined;
   if (stats && typeof stats === 'object') out.stats = { ...out.stats, ...stats };
-  const seasons = saved.seasons;
-  if (seasons && typeof seasons === 'object') out.seasons = seasons as Record<string, SeasonState>;
   out.games = cleanGames(saved.games);
   return out;
 }
@@ -155,12 +150,13 @@ export async function openRecord(mode: 'free' | 'pupil' | 'memory'): Promise<voi
   }
   record = clean(saved);
   ready = true;
+  AsyncStorage.multiRemove(RETIRED.map((key) => prefix + key)).catch(() => undefined);
   emit();
 }
 
 /**
- * Deletes everything this device keeps in a record, as "Delete all my Good Call data"
- * does on the website: the open one, or the one named.
+ * Deletes everything this device keeps in a record, as "Delete my data" does
+ * on the website: the open one, or the one named.
  */
 export async function eraseRecord(which?: 'free' | 'pupil'): Promise<void> {
   const target = which === undefined ? prefix : which === 'pupil' ? 'pupil:' : '';
@@ -168,7 +164,7 @@ export async function eraseRecord(which?: 'free' | 'pupil'): Promise<void> {
     record = empty();
     emit();
   }
-  await AsyncStorage.multiRemove(Object.values(KEYS).map((key) => target + key)).catch(() => undefined);
+  await AsyncStorage.multiRemove([...Object.values(KEYS), ...RETIRED].map((key) => target + key)).catch(() => undefined);
 }
 
 export const getRecord = () => record;
@@ -235,7 +231,7 @@ export function mergeAnswers(answers: Record<string, Answer>) {
   emit();
 }
 
-/** "Clear my answers and start again": every answer in a course. */
+/** "Start again": every answer in a module. */
 export function clearAnswers(ids: string[]) {
   const progress = { ...record.progress };
   for (const id of ids) delete progress[id];
@@ -247,12 +243,6 @@ export function clearAnswers(ids: string[]) {
 export function updateMe(change: (me: Me) => Me) {
   record = { ...record, me: change(record.me) };
   save('me');
-  emit();
-}
-
-export function updateSeasons(change: (all: Record<string, SeasonState>) => Record<string, SeasonState>) {
-  record = { ...record, seasons: change(record.seasons) };
-  save('seasons');
   emit();
 }
 
@@ -270,22 +260,24 @@ export function addSeconds(seconds: number) {
 
 // ---------------------------------------------------------------- what has been earned
 
-export interface CourseState {
-  id: string;
+export interface ModuleState {
+  key: string;
+  space: SpaceId;
   answered: number;
   total: number;
   good: number;
   complete: boolean;
 }
 
-/** Each course's question ids, for the courses this learner can see. */
-export type CourseIds = { id: string; ids: string[] }[];
+/** The modules this learner can see, each with its questions for them. */
+export type ModuleIds = { key: string; space: SpaceId; ids: string[] }[];
 
-export function courseStates(courses: CourseIds, progress = record.progress): CourseState[] {
-  return courses.map(({ id, ids }) => {
+export function moduleStates(modules: ModuleIds, progress = record.progress): ModuleState[] {
+  return modules.map(({ key, space, ids }) => {
     const answers = ids.map((q) => progress[q]).filter(Boolean);
     return {
-      id,
+      key,
+      space,
       answered: answers.length,
       total: ids.length,
       good: answers.filter((a) => a.call === 'best').length,
@@ -303,27 +295,27 @@ export function learningDays(stats = record.stats): Set<string> {
 
 export const habitsDone = (me = record.me) => me.plans.filter((plan) => plan.status === 'done').length;
 
-/** Every point earned: one amount per answer, a bonus for each finished course, and one for each habit tried and daily mix finished. */
-export function pointsEarned(courses: CourseIds, r = record): number {
+/** Every point earned: one amount per answer, a bonus for each finished module, and one for each habit tried and daily mix finished. */
+export function pointsEarned(modules: ModuleIds, r = record): number {
   let points = 0;
   for (const answer of Object.values(r.progress)) points += POINTS[answer.call];
-  for (const state of courseStates(courses, r.progress)) if (state.complete) points += POINTS.courseComplete;
+  for (const state of moduleStates(modules, r.progress)) if (state.complete) points += POINTS.moduleComplete;
   return points + habitsDone(r.me) * POINTS.followThrough + r.games.mixes.length * POINTS.dailyMix;
 }
 
-export function factsOf(courses: CourseIds, r = record): Facts {
-  const states = courseStates(courses, r.progress);
+export function factsOf(modules: ModuleIds, r = record): Facts {
+  const states = moduleStates(modules, r.progress);
   const days = learningDays(r.stats);
   const answers = Object.values(r.progress);
   return {
     answered: answers.length,
     goodCalls: answers.filter((a) => a.call === 'best').length,
-    coursesStarted: states.filter((s) => s.answered > 0).length,
-    coursesCompleted: states.filter((s) => s.complete).length,
+    spacesStarted: new Set(states.filter((s) => s.answered > 0).map((s) => s.space)).size,
+    modulesCompleted: states.filter((s) => s.complete).length,
     seconds: r.stats.seconds,
     streak: currentStreak(days),
     bestStreak: longestStreak(days),
-    points: pointsEarned(courses, r),
+    points: pointsEarned(modules, r),
     customised: r.me.customised,
     habitsDone: habitsDone(r.me),
     mixes: r.games.mixes.length,

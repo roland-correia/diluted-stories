@@ -1,10 +1,11 @@
 set: scams
 category: shopping
 order: 3
+minAge: 13
 title: "Paid too much by mistake"
 topic: "Selling online"
 draft: false
-scene: kitchen:0
+scene: kitchen
 situation: "Nadia, 37, is selling a pushchair for £60. The buyer sends a screenshot showing that he has paid £160 by accident, and asks her to send back the extra £100."
 question: "What is the best call?"
 options:

@@ -1,6 +1,7 @@
 set: administrator
 category: priorities
 order: 2
+minAge: 16
 title: Tidy up the client list
 topic: Asking for clarity
 draft: false

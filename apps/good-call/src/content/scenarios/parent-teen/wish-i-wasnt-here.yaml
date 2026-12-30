@@ -1,6 +1,7 @@
 set: parent-teen
 category: feelings
 order: 4
+minAge: 18
 title: What is the point?
 topic: Suicidal thoughts
 draft: false

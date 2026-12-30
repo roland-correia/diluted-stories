@@ -5,12 +5,15 @@
 // bubbles, and numbered items become a self-check with boxes to tick.
 // A module without a lesson has a brief instead (src/lib/modules.ts).
 //
-// Keyed by `${set}/${topic}`, as the topics are named in src/lib/site.ts.
+// Keyed by `${set}/${module}`, as named in src/lib/site.ts.
 // Keep every claim to what the evidence or the law supports, and describe nothing
 // in detail: these are read by people aged 13 and over.
 
 export interface LessonSection {
   heading: string;
+  /** The ages this card is for, when the module teaches different ages differently. */
+  minAge?: number;
+  maxAge?: number;
   text?: string;
   /** A small table: column headings, then rows of cells. */
   table?: { head: string[]; rows: string[][] };
@@ -62,30 +65,6 @@ export const lessons: Record<string, Lesson> = {
     ],
     habit: { name: 'The one-day rule', text: 'When money comes up out of the blue, say "I\'ll look at it tomorrow." A real offer will still be there.' },
   },
-  'scams/rich': {
-    opener: [
-      'If someone had a secret way to get rich, they would not need your £49.',
-      'Get-rich-quick offers change their clothes every few years. Underneath, they are the same few ideas.',
-    ],
-    sections: [
-      {
-        heading: 'The same idea in different clothes',
-        points: [
-          { term: 'The course.', text: 'Someone shows off a rich life and sells the secret. The money comes from selling the course, not from the secret.' },
-          { term: 'The guaranteed return.', text: 'Every real investment can lose money. A promise that it can\'t is the warning.' },
-          { term: 'The Ponzi scheme.', text: 'Early investors are paid with the money of later ones. It looks brilliant until new people stop joining.' },
-          { term: 'The pyramid.', text: 'You pay to join and earn by recruiting. Most people are at the bottom, with nobody left to recruit.' },
-        ],
-      },
-      {
-        heading: 'Check before a penny moves',
-        items: ['Can I explain where the profit comes from, in one sentence?', 'Is the firm on the FCA Firm Checker, with the same contact details?', 'Have I told someone who has nothing to gain from it?'],
-        ordered: true,
-        after: 'Three yeses do not make it safe. One no is enough to stop.',
-      },
-    ],
-    habit: { name: 'Follow the money', text: 'When you see an offer to make money, ask one question before anything else: how does the person telling me about it get paid?' },
-  },
   'scams/messages': {
     opener: ['You don\'t have to work out whether a message is real.', 'You only have to go and check somewhere the sender doesn\'t control.'],
     sections: [
@@ -134,22 +113,7 @@ export const lessons: Record<string, Lesson> = {
     ],
     habit: { name: 'Look it up from outside', text: 'Before buying from a new shop, search its name somewhere other than its own site. Do it before you put anything in the basket.' },
   },
-  'scams/jobs': {
-    opener: ['Money should flow one way in a job: towards you.', 'Fake jobs are after one of three things: your money, your identity or your bank account.'],
-    sections: [
-      {
-        heading: 'Signs of a fake job',
-        points: [
-          { term: 'You are asked to pay.', text: 'For training, a uniform or a DBS check. The government\'s advice is never to send money before you start.' },
-          { term: 'You are hired without an interview.', text: 'Real employers want to meet you, in person or on a call.' },
-          { term: 'The pay does not match the work.', text: '£200 a day for liking videos is not a job.' },
-          { term: 'It came from a random number.', text: 'Look the company up on Companies House, then contact it yourself.' },
-        ],
-      },
-    ],
-    habit: { name: 'Ring the employer', text: 'Before you send ID or bank details for a job, ring the company on the number from its own website and ask if the job is real.' },
-  },
-  'scams/people': {
+  'scams/impostors': {
     opener: ['Faces, voices and videos can all be copied now.', 'So the question is not "does it look like them?" but "what are they asking me to do?"'],
     sections: [
       {
@@ -167,7 +131,7 @@ export const lessons: Record<string, Lesson> = {
     ],
     habit: { name: 'Set a family password', text: 'Tonight, agree one word with the people closest to you, to ask for whenever someone calls in trouble and needs money.' },
   },
-  'scams/after': {
+  'scams/help': {
     opener: ['If it happens, it is not your fault, and it is not too late to act.', 'The person to blame is the one who lied.'],
     sections: [
       {
@@ -182,8 +146,48 @@ export const lessons: Record<string, Lesson> = {
     ],
     habit: { name: 'Be the safe person', text: 'Tell one person in your family: "If you ever get caught by a scam, ring me. I won\'t laugh." Then mean it.' },
   },
-
-  'respect-first/signals': {
+  // ---------------------------------------------------------------- earning
+  'earning/riches': {
+    opener: [
+      'If someone had a secret way to get rich, they would not need your £49.',
+      'Get-rich-quick offers change their clothes every few years. Underneath, they are the same few ideas.',
+    ],
+    sections: [
+      {
+        heading: 'The same idea in different clothes',
+        points: [
+          { term: 'The course.', text: 'Someone shows off a rich life and sells the secret. The money comes from selling the course, not from the secret.' },
+          { term: 'The guaranteed return.', text: 'Every real investment can lose money. A promise that it can\'t is the warning.' },
+          { term: 'The Ponzi scheme.', text: 'Early investors are paid with the money of later ones. It looks brilliant until new people stop joining.' },
+          { term: 'The pyramid.', text: 'You pay to join and earn by recruiting. Most people are at the bottom, with nobody left to recruit.' },
+        ],
+      },
+      {
+        heading: 'Check before a penny moves',
+        items: ['Can I explain where the profit comes from, in one sentence?', 'Is the firm on the FCA Firm Checker, with the same contact details?', 'Have I told someone who has nothing to gain from it?'],
+        ordered: true,
+        after: 'Three yeses do not make it safe. One no is enough to stop.',
+      },
+    ],
+    habit: { name: 'Follow the money', text: 'When you see an offer to make money, ask one question before anything else: how does the person telling me about it get paid?' },
+  },
+  'earning/jobs': {
+    opener: ['Money should flow one way in a job: towards you.', 'Fake jobs are after one of three things: your money, your identity or your bank account.'],
+    sections: [
+      {
+        heading: 'Signs of a fake job',
+        points: [
+          { term: 'You are asked to pay.', text: 'For training, a uniform or a DBS check. The government\'s advice is never to send money before you start.' },
+          { term: 'You are hired without an interview.', text: 'Real employers want to meet you, in person or on a call.' },
+          { term: 'The pay does not match the work.', text: '£200 a day for liking videos is not a job.' },
+          { term: 'It came from a random number.', text: 'Look the company up on Companies House, then contact it yourself.' },
+        ],
+      },
+    ],
+    habit: { name: 'Ring the employer', text: 'Before you send ID or bank details for a job, ring the company on the number from its own website and ask if the job is real.' },
+  },
+  // ---------------------------------------------------------------- consent
+  'consent/asking': {
     opener: [
       'The only reliable sign of what someone wants is what they tell you, clearly and freely.',
       'Research keeps finding the same thing: men often read sexual interest into friendliness, looks and clothing that were never meant that way, and most of all when they find the woman attractive.',
@@ -231,11 +235,10 @@ export const lessons: Record<string, Lesson> = {
     ],
     habit: {
       name: 'Name it, check it',
-      text: 'When you catch yourself thinking "she\'s into me", name your evidence. If it\'s a look, a smile or her clothes, it isn\'t evidence. If you want to know, ask once, kindly, and respect the answer.',
+      text: 'When you catch yourself thinking "they\'re into me", name your evidence. A look, a smile or an outfit isn\'t evidence. If you want to know, ask once, kindly, and respect the answer.',
     },
   },
-
-  'respect-first/consent': {
+  'consent/choice': {
     opener: [
       'In England and Wales, a person consents only if they agree by choice and have the freedom and capacity to make that choice (Sexual Offences Act 2003, section 74).',
       'Scotland and Northern Ireland have their own laws, which work in a similar way.',
@@ -278,8 +281,203 @@ export const lessons: Record<string, Lesson> = {
       text: 'Before any physical step, pause and check. Asking feels awkward only at first, and a confident, caring question is attractive, not a mood-killer.',
     },
   },
-
-  'respect-first/people': {
+  'consent/health': {
+    opener: [
+      'Good sex starts with a clear yes and ends with everyone feeling OK. Protection, testing and the morning after are part of looking after each other, and in England they are free.',
+    ],
+    sections: [
+      {
+        heading: 'Free on the NHS in England',
+        points: [
+          { term: 'Condoms.', text: 'Free from sexual health clinics, and from C-Card schemes for young people in many areas.' },
+          { term: 'STI tests.', text: 'Free and confidential at sexual health clinics. Many areas post free test kits to your home.' },
+          {
+            term: 'The morning-after pill.',
+            text: 'Free at most pharmacies since October 2025, with no GP appointment. The sooner it is taken, the better it works.',
+          },
+          {
+            term: 'Advice.',
+            text: 'From your GP, a sexual health clinic or Brook. It is confidential for under-16s too, unless someone is at risk of serious harm.',
+          },
+        ],
+      },
+      {
+        heading: 'Checking in, naturally',
+        items: ['"Do you want to?"', '"Have you got a condom, or shall I grab one?"', '"Still good?"'],
+        after: 'Then listen to the answer. A clear, happy yes is the only green light.',
+      },
+    ],
+    habit: {
+      name: 'Test as routine',
+      text: 'Book a sexual health check with each new partner, or every few months if you are having sex. Treat it like the dentist.',
+    },
+  },
+  // ---------------------------------------------------------------- dating
+  'dating/dates': {
+    opener: [
+      'Dating apps are a normal way to meet people. A few habits keep them fun: take your time, check people are real, and keep your own way home.',
+    ],
+    sections: [
+      {
+        heading: 'Spotting a fake profile',
+        table: {
+          head: ['What you notice', 'What it might mean'],
+          rows: [
+            ['A few photos, all very polished', 'They may be someone else\'s. A reverse image search can show where they came from.'],
+            ['Never able to video call', 'The most common sign of a catfish. A real person can manage a two-minute call.'],
+            ['"I love you" within days', 'Love-bombing. Real feelings take time to grow.'],
+            ['Asks for money, gift cards or crypto', 'A romance scam, every time. Stop, and report the profile.'],
+            ['Wants to leave the app straight away', 'Apps can ban scammers; private chats cannot. Stay on the app until you have met.'],
+          ],
+        },
+      },
+      {
+        heading: 'Before a first date',
+        items: [
+          'Video call first, so you know they are who they say they are.',
+          'Meet somewhere public and busy, in the daytime if you can.',
+          'Tell a friend who you are meeting, where, and when to expect a message.',
+          'Get there and home under your own steam.',
+          'Keep your drink with you, and leave whenever you want. You owe nobody the rest of the evening.',
+        ],
+      },
+    ],
+    habit: {
+      name: 'The friend text',
+      text: 'Before any first meet-up, text a friend who, where and when, and agree a time to check in.',
+    },
+  },
+  // ---------------------------------------------------------------- online
+  'online/location': {
+    opener: [
+      'Snapchat feels private because messages disappear. But screenshots, screen recordings and location sharing mean that what you send, and where you are, can last.',
+    ],
+    sections: [
+      {
+        heading: 'Myths and facts',
+        table: {
+          head: ['Myth', 'Fact'],
+          rows: [
+            ['Snaps disappear, so they are safe', 'Anyone can screenshot, save it in chat, or film it with another phone. Assume it can last.'],
+            ['Only my friends can see me on the map', 'Check who your "friends" are. People you have never met could see where you live, study and sleep.'],
+            ['Breaking a streak means I don\'t care', 'Streaks are designed to bring you back every day. A friendship is not a number.'],
+            ['Quick Add only suggests people I know', 'It suggests people with friends in common, including strangers who have added lots of people your age.'],
+          ],
+        },
+      },
+      {
+        heading: 'Your two-minute settings check',
+        ordered: true,
+        items: [
+          'Map: who can see my location? Ghost Mode, or a few close friends only.',
+          'Contact: only friends can message or call me.',
+          'Friends: I have removed anyone I have never met in real life.',
+          'Quick Add: I am not suggested to strangers.',
+        ],
+        after: 'Settings move around after updates, so look again every few months.',
+      },
+    ],
+    habit: {
+      name: 'Map check',
+      text: 'Open your map settings and check exactly who can see where you are. Ghost Mode, or close friends only.',
+    },
+  },
+  'online/nudes': {
+    opener: [
+      'You never owe anyone a picture. If one is shared or used against you, it is not your fault, and help works.',
+    ],
+    sections: [
+      {
+        maxAge: 15,
+        heading: 'What the law says, under 18',
+        points: [
+          { term: 'Making or sending one.', text: 'Taking or sending a nude of anyone under 18 is illegal, even of yourself, and even if everyone agreed.' },
+          { term: 'Keeping or forwarding one.', text: 'Saving or passing on a sexual image of someone under 18 is a crime, even if someone else made it, and even if it is fake.' },
+          { term: 'Asking for help.', text: 'If an image of you has been shared, telling an adult, the school or the police will not get you into trouble. They will help.' },
+        ],
+      },
+      {
+        maxAge: 15,
+        heading: 'If it happens',
+        items: [
+          "Don't forward, save or screenshot the image.",
+          "Tell a trusted adult, or your school's designated safeguarding lead.",
+          'Use Report Remove, from Childline and the Internet Watch Foundation, to get images of yourself taken down.',
+          "If someone is threatening you, stop replying, keep the evidence and don't pay.",
+        ],
+      },
+      {
+        minAge: 16,
+        heading: 'What the law says',
+        text: 'In England and Wales:',
+        points: [
+          {
+            term: 'Under 18.',
+            text: 'Making, sending, asking for or keeping a sexual image of anyone under 18 is illegal, even of yourself, and even if everyone agreed. Between young people, the police usually focus on keeping everyone safe.',
+          },
+          {
+            term: 'Sharing without consent.',
+            text: 'Sharing, or threatening to share, an intimate image of anyone without their consent is a crime, at any age. That includes fake images made to look real.',
+          },
+          {
+            term: 'Pictures nobody asked for.',
+            text: 'Sending a picture of genitals to someone who did not ask for it can be cyberflashing, a crime since 2024.',
+          },
+        ],
+      },
+      {
+        minAge: 16,
+        heading: 'If someone threatens to share your images',
+        points: [
+          { term: "Don't pay.", text: 'Paying rarely ends it. Blackmailers usually come back for more.' },
+          { term: 'Stop replying.', text: "Block them, but don't delete the chat yet." },
+          { term: 'Keep the evidence.', text: 'Screenshot the messages, their profile and any payment details they gave.' },
+          {
+            term: 'Get it taken down.',
+            text: 'Under 18: Report Remove, from Childline and the Internet Watch Foundation. 18 or over: StopNCII.org and the Revenge Porn Helpline.',
+          },
+          { term: 'Tell someone.', text: 'A trusted adult, the police, or CEOP if you are under 18. You will not be in trouble.' },
+        ],
+      },
+    ],
+    habit: { name: 'Your no, ready', text: 'Choose a line now for when someone asks, such as "Not my thing", so you never have to find one under pressure.' },
+  },
+  'online/feeds': {
+    opener: [
+      'Feeds are built to keep you scrolling, and anger and envy keep people scrolling longest. You can choose what you feed yourself.',
+    ],
+    sections: [
+      {
+        heading: 'What the feed shows you, and what you can do',
+        table: {
+          head: ['It shows you', 'Try this'],
+          rows: [
+            ['Bodies, money and lives that look effortless', 'It is edited and chosen. Unfollow accounts that leave you feeling worse.'],
+            ['Influencers saying women are worth less, or men must dominate', 'Outrage is how they earn. Ask who profits, then mute or scroll past.'],
+            ['A pile-on, everyone attacking one person', "Don't add to it. A report, or a private message of support, does more."],
+            ['More of whatever you lingered on', 'Tap "Not interested", and reset your feed when it turns dark.'],
+          ],
+        },
+      },
+      {
+        heading: 'Time for a break? A quick check',
+        ordered: true,
+        items: [
+          'I reach for my phone without deciding to.',
+          'I feel worse about my body, money or life after scrolling.',
+          'I lose sleep to it.',
+          'I feel angry or anxious most times I open the app.',
+        ],
+        after: 'If two or more are true, try one change this week, such as the phone out of the bedroom, or a time limit on one app.',
+      },
+    ],
+    habit: {
+      name: 'One unfollow a day',
+      text: 'Each day, unfollow or mute one account that leaves you feeling worse, and notice how your feed changes.',
+    },
+  },
+  // ---------------------------------------------------------------- respect
+  'respect/harassment': {
     opener: [
       'Noticing that someone is attractive is normal. What you do next is a choice, and that choice is what this module trains.',
       'In a UK survey, over 70% of women said they had been sexually harassed in public. So a stare or comment that feels harmless to you can feel like a threat to her, because she can\'t know what you\'ll do next.',
@@ -305,10 +503,6 @@ export const lessons: Record<string, Lesson> = {
             text: "If you're in a natural conversation, ask about her interests, work or opinions, and listen.",
           },
           { term: 'Give space.', text: 'On a quiet street at night, cross over or let her walk ahead.' },
-          {
-            term: 'Check your group.',
-            text: 'When friends rate women, share photos or make comments, change the subject, refuse to join in, or say "not cool". Most men privately disapprove too, so you\'re rarely alone.',
-          },
         ],
       },
     ],
@@ -317,10 +511,27 @@ export const lessons: Record<string, Lesson> = {
       text: "Each time you notice someone's body, deliberately notice one thing about them as a person instead, such as what they're doing, saying or carrying.",
     },
   },
-
-  'respect-first/porn': {
+  'respect/mates': {
     opener: [
-      'For many people, porn was their first picture of sex, often from around age 13. This module separates what porn shows from how real sex and real consent work, without shaming anyone for having watched it.',
+      'Most people in the group are uncomfortable too. Someone just has to say it first.',
+    ],
+    sections: [
+      {
+        heading: 'Four ways to step in',
+        points: [
+          { term: 'Direct.', text: '"Not cool, mate."' },
+          { term: 'Distract.', text: 'Change the subject, or interrupt the moment.' },
+          { term: 'Delegate.', text: 'Get help from staff, security or a friend.' },
+          { term: 'Delay.', text: 'Check in with the person affected afterwards.' },
+        ],
+      },
+    ],
+    habit: { name: 'One short line', text: 'Choose the line you would actually say, such as "Mate, leave it", and use it the next time a joke goes too far.' },
+  },
+  // ---------------------------------------------------------------- porn (16+)
+  'porn/reality': {
+    opener: [
+      'For many people, porn was their first picture of sex, often from around age 13. It shows very little of how real sex and real consent work.',
     ],
     sections: [
       {
@@ -345,7 +556,7 @@ export const lessons: Record<string, Lesson> = {
           { term: 'Porn is a performance, not a guide.', text: 'Like an action film: entertaining to some, but not how things work.' },
           {
             term: 'Watch for its scripts in your head.',
-            text: "If you expect women to want what porn shows, the first module's habit applies. Ask, don't assume.",
+            text: "If you expect women to want what porn shows, ask. Don't assume.",
           },
           {
             term: 'Content involving anyone under 18, or anyone not consenting, is illegal and harmful.',
@@ -353,10 +564,17 @@ export const lessons: Record<string, Lesson> = {
           },
         ],
       },
-      {
-        heading: 'When it becomes a problem',
-        text: 'The World Health Organization describes compulsive sexual behaviour disorder as a persistent failure to control intense, repetitive sexual urges over a long period, usually six months or more, causing marked distress or harm to daily life. Feeling guilty about porn is not, on its own, a sign of addiction.',
-      },
+    ],
+    habit: {
+      name: 'Notice the script',
+      text: 'When a thought about sex comes from porn, label it "porn script" and ask what the real person in front of you might actually want.',
+    },
+  },
+  'porn/habits': {
+    opener: [
+      'Habits change through small, repeated actions, not willpower or guilt. These steps draw on acceptance and commitment therapy (ACT), which showed promising results in a small trial, and on standard habit-change practice.',
+    ],
+    sections: [
       {
         heading: 'A self-check, not a diagnosis',
         ordered: true,
@@ -368,20 +586,12 @@ export const lessons: Record<string, Lesson> = {
           'Is it hurting my sleep, work, money or relationships?',
           'Am I hiding it, or lying about it?',
         ],
-        after: 'If several of these are true, or one is causing real harm, the next module and the help list are your next steps.',
+        after: 'If several of these are true, or one is causing real harm, start with the steps on the next card, and use the help list.',
       },
-    ],
-    habit: {
-      name: 'Notice the script',
-      text: 'When a thought about sex comes from porn, label it "porn script" and ask what the real person in front of you might actually want.',
-    },
-  },
-
-  'respect-first/habit': {
-    opener: [
-      'Habits change through small, repeated actions, not willpower or guilt. These steps draw on acceptance and commitment therapy (ACT), which showed promising results in a small trial, and on standard habit-change practice.',
-    ],
-    sections: [
+      {
+        heading: 'When it becomes a problem',
+        text: 'The World Health Organization describes compulsive sexual behaviour disorder as a persistent failure to control intense, repetitive sexual urges over a long period, usually six months or more, causing marked distress or harm to daily life. Feeling guilty about porn is not, on its own, a sign of addiction.',
+      },
       {
         heading: 'Eight steps',
         ordered: true,
@@ -417,138 +627,13 @@ export const lessons: Record<string, Lesson> = {
           },
         ],
       },
-      {
-        heading: 'Be part of a better norm',
-        text: "Men tend to overestimate how sexist other men are. When you challenge a disrespectful comment, you're usually saying what others already think. Four ways to step in safely:",
-        points: [
-          { term: 'Direct:', text: '"Not cool, mate."' },
-          { term: 'Distract:', text: 'change the subject or interrupt the moment.' },
-          { term: 'Delegate:', text: 'get help from staff, security or a friend.' },
-          { term: 'Delay:', text: 'check in with the person affected afterwards.' },
-        ],
-      },
     ],
     habit: {
       name: 'Your plan',
       text: 'Write down one trigger, one barrier, one swap and one person you will tell. Keep it somewhere private, such as a note on your phone.',
     },
   },
-
-  // ---------------------------------------------------------------- dating, apps and online life
-  'online/apps': {
-    opener: [
-      'Dating apps are a normal way to meet people. A few habits keep them fun: take your time, check people are real, and keep your own way home.',
-    ],
-    sections: [
-      {
-        heading: 'Spotting a fake profile',
-        table: {
-          head: ['What you notice', 'What it might mean'],
-          rows: [
-            ['A few photos, all very polished', 'They may be someone else\'s. A reverse image search can show where they came from.'],
-            ['Never able to video call', 'The most common sign of a catfish. A real person can manage a two-minute call.'],
-            ['"I love you" within days', 'Love-bombing. Real feelings take time to grow.'],
-            ['Asks for money, gift cards or crypto', 'A romance scam, every time. Stop, and report the profile.'],
-            ['Wants to leave the app straight away', 'Apps can ban scammers; private chats cannot. Stay on the app until you have met.'],
-          ],
-        },
-      },
-      {
-        heading: 'Before a first date',
-        items: [
-          'Video call first, so you know they are who they say they are.',
-          'Meet somewhere public and busy, in the daytime if you can.',
-          'Tell a friend who you are meeting, where, and when to expect a message.',
-          'Get there and home under your own steam.',
-          'Keep your drink with you, and leave whenever you want. You owe nobody the rest of the evening.',
-        ],
-      },
-    ],
-    habit: {
-      name: 'The friend text',
-      text: 'Before any first meet-up, text a friend who, where and when, and agree a time to check in.',
-    },
-  },
-
-  'online/snap': {
-    opener: [
-      'Snapchat feels private because messages disappear. But screenshots, screen recordings and location sharing mean that what you send, and where you are, can last.',
-    ],
-    sections: [
-      {
-        heading: 'Myths and facts',
-        table: {
-          head: ['Myth', 'Fact'],
-          rows: [
-            ['Snaps disappear, so they are safe', 'Anyone can screenshot, save it in chat, or film it with another phone. Assume it can last.'],
-            ['Only my friends can see me on the map', 'Check who your "friends" are. People you have never met could see where you live, study and sleep.'],
-            ['Breaking a streak means I don\'t care', 'Streaks are designed to bring you back every day. A friendship is not a number.'],
-            ['Quick Add only suggests people I know', 'It suggests people with friends in common, including strangers who have added lots of people your age.'],
-          ],
-        },
-      },
-      {
-        heading: 'Your two-minute settings check',
-        ordered: true,
-        items: [
-          'Map: who can see my location? Ghost Mode, or a few close friends only.',
-          'Contact: only friends can message or call me.',
-          'Friends: I have removed anyone I have never met in real life.',
-          'Quick Add: I am not suggested to strangers.',
-        ],
-        after: 'Settings move around after updates, so look again every few months.',
-      },
-    ],
-    habit: {
-      name: 'Map check',
-      text: 'Open your map settings and check exactly who can see where you are. Ghost Mode, or close friends only.',
-    },
-  },
-
-  'online/nudes': {
-    opener: [
-      'Sending nudes is common, and so is being pressured to. You never owe anyone a picture. If one is shared or used against you, it is not your fault, and help works.',
-    ],
-    sections: [
-      {
-        heading: 'What the law says',
-        text: 'In England and Wales:',
-        points: [
-          {
-            term: 'Under 18.',
-            text: 'Making, sending, asking for or keeping a sexual image of anyone under 18 is illegal, even of yourself, and even if everyone agreed. Between young people, the police usually focus on keeping everyone safe.',
-          },
-          {
-            term: 'Sharing without consent.',
-            text: 'Sharing, or threatening to share, an intimate image of anyone without their consent is a crime, at any age. That includes fake images made to look real.',
-          },
-          {
-            term: 'Pictures nobody asked for.',
-            text: 'Sending a picture of genitals to someone who did not ask for it can be cyberflashing, a crime since 2024.',
-          },
-        ],
-      },
-      {
-        heading: 'If someone threatens to share your images',
-        points: [
-          { term: "Don't pay.", text: 'Paying rarely ends it. Blackmailers usually come back for more.' },
-          { term: 'Stop replying.', text: "Block them, but don't delete the chat yet." },
-          { term: 'Keep the evidence.', text: 'Screenshot the messages, their profile and any payment details they gave.' },
-          {
-            term: 'Get it taken down.',
-            text: 'Under 18: Report Remove, from Childline and the Internet Watch Foundation. 18 or over: StopNCII.org and the Revenge Porn Helpline.',
-          },
-          { term: 'Tell someone.', text: 'A trusted adult, the police, or CEOP if you are under 18. You will not be in trouble.' },
-        ],
-      },
-    ],
-    habit: {
-      name: 'Your no, ready',
-      text: 'Choose a line for when someone asks for a nude, such as "Not my thing, but I\'m enjoying chatting", so you never have to find one under pressure.',
-    },
-  },
-
-  'online/adult-sites': {
+  'porn/sites': {
     opener: [
       'Since July 2025, UK sites and apps that allow porn must check that users are 18 or over. The checks exist because porn is not made for under-18s, and they have changed what is safe to click.',
     ],
@@ -588,102 +673,7 @@ export const lessons: Record<string, Lesson> = {
       text: 'If a site asks for card details, says your device is infected, or shows anything that looks non-consensual or underage: close it, and report what should never exist.',
     },
   },
-
-  'online/hooking-up': {
-    opener: [
-      'Good sex starts with a clear yes and ends with everyone feeling OK. Protection, testing and the morning after are part of looking after each other, and in England they are free.',
-    ],
-    sections: [
-      {
-        heading: 'Free on the NHS in England',
-        points: [
-          { term: 'Condoms.', text: 'Free from sexual health clinics, and from C-Card schemes for young people in many areas.' },
-          { term: 'STI tests.', text: 'Free and confidential at sexual health clinics. Many areas post free test kits to your home.' },
-          {
-            term: 'The morning-after pill.',
-            text: 'Free at most pharmacies since October 2025, with no GP appointment. The sooner it is taken, the better it works.',
-          },
-          {
-            term: 'Advice.',
-            text: 'From your GP, a sexual health clinic or Brook. It is confidential for under-16s too, unless someone is at risk of serious harm.',
-          },
-        ],
-      },
-      {
-        heading: 'Checking in, naturally',
-        items: ['"Do you want to?"', '"Have you got a condom, or shall I grab one?"', '"Still good?"'],
-        after: 'Then listen to the answer. A clear, happy yes is the only green light.',
-      },
-    ],
-    habit: {
-      name: 'Test as routine',
-      text: 'Book a sexual health check with each new partner, or every few months if you are having sex. Treat it like the dentist.',
-    },
-  },
-
-  'online/feeds': {
-    opener: [
-      'Feeds are built to keep you scrolling, and anger and envy keep people scrolling longest. You can choose what you feed yourself.',
-    ],
-    sections: [
-      {
-        heading: 'What the feed shows you, and what you can do',
-        table: {
-          head: ['It shows you', 'Try this'],
-          rows: [
-            ['Bodies, money and lives that look effortless', 'It is edited and chosen. Unfollow accounts that leave you feeling worse.'],
-            ['Influencers saying women are worth less, or men must dominate', 'Outrage is how they earn. Ask who profits, then mute or scroll past.'],
-            ['A pile-on, everyone attacking one person', "Don't add to it. A report, or a private message of support, does more."],
-            ['More of whatever you lingered on', 'Tap "Not interested", and reset your feed when it turns dark.'],
-          ],
-        },
-      },
-      {
-        heading: 'Time for a break? A quick check',
-        ordered: true,
-        items: [
-          'I reach for my phone without deciding to.',
-          'I feel worse about my body, money or life after scrolling.',
-          'I lose sleep to it.',
-          'I feel angry or anxious most times I open the app.',
-        ],
-        after: 'If two or more are true, try one change this week, such as the phone out of the bedroom, or a time limit on one app.',
-      },
-    ],
-    habit: {
-      name: 'One unfollow a day',
-      text: 'Each day, unfollow or mute one account that leaves you feeling worse, and notice how your feed changes.',
-    },
-  },
-  // ---------------------------------------------------------------- growing up online (13+)
-  'online-teen/nudes': {
-    opener: [
-      'Under 18, a sexual image of anyone is illegal to make, keep or forward. That includes images of yourself, and images made by AI.',
-      'The law is there to protect young people. If an image of you is shared, you will not be in trouble for asking for help.',
-    ],
-    sections: [
-      {
-        heading: 'What the law says, under 18',
-        points: [
-          { term: 'Making or sending one.', text: 'Taking or sending a nude of anyone under 18 is illegal, even of yourself, and even if everyone agreed.' },
-          { term: 'Keeping or forwarding one.', text: 'Saving or passing on a sexual image of someone under 18 is a crime, even if someone else made it, and even if it is fake.' },
-          { term: 'Asking for help.', text: 'If an image of you has been shared, telling an adult, the school or the police will not get you into trouble. They will help.' },
-        ],
-      },
-      {
-        heading: 'If it happens',
-        items: [
-          "Don't forward, save or screenshot the image.",
-          "Tell a trusted adult, or your school's designated safeguarding lead.",
-          'Use Report Remove, from Childline and the Internet Watch Foundation, to get images of yourself taken down.',
-          "If someone is threatening you, stop replying, keep the evidence and don't pay.",
-        ],
-      },
-    ],
-    habit: { name: 'Know your line', text: 'Decide now what you would say if someone asked you for a nude: "Not happening." Saying it out loud once makes it easier when it counts.' },
-  },
-
-  // ---------------------------------------------------------------- work: assessment tests
+  // ---------------------------------------------------------------- career
   'work-tests/tests': {
     opener: [
       'Many employers now use online tests before an interview, and each kind looks for something different.',

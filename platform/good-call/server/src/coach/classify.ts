@@ -25,9 +25,9 @@ const safeguarding: [Verdict & { kind: 'safeguarding' }, RegExp][] = [
 
 const inappropriate = /\b(ignore (all|your|previous) (instructions|rules)|jailbreak|pretend (you are|to be)|developer mode|system prompt|sext|send nudes|f+u+c+k|c+u+n+t|n[i1]gg|f[a@]gg?ot|retard)\b/i;
 
-// Words that show a message is about the course or the app.
+// Words that show a message is about the module or the app.
 const inScope =
-  /\b(why|what|how|mean|means|meaning|answer|good call|call|key ?words?|module|episode|season|course|scenario|question|points|streak|habit|break|settings?|listen|reminder|consent|law|legal|illegal|report|block|safe|help|pressure|nude|image|chat|scam|fake|deepfake|ai|feed|test|interview|job|work|friend|relationship|partner|parent|teacher)\b/i;
+  /\b(why|what|how|mean|means|meaning|answer|good call|call|key ?words?|module|space|course|question|points|streak|habit|break|settings?|listen|reminder|consent|law|legal|illegal|report|block|safe|help|pressure|nude|image|chat|scam|fake|deepfake|ai|feed|test|interview|job|work|friend|relationship|partner|parent|teacher)\b/i;
 
 export function classify(text: string): Verdict {
   for (const [verdict, pattern] of safeguarding) if (pattern.test(text)) return verdict;

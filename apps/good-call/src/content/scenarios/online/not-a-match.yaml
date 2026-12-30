@@ -1,6 +1,7 @@
-set: online
-category: apps
+set: dating
+category: dates
 order: 5
+minAge: 16
 title: "Not a match"
 topic: "Rejection"
 draft: false

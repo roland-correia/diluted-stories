@@ -1,6 +1,7 @@
 set: consent
 category: pressure
-order: 19
+order: 3
+minAge: 18
 title: A drink with the boss
 topic: Power
 draft: false

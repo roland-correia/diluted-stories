@@ -1,6 +1,7 @@
 set: parent-toddler
 category: feelings
 order: 4
+minAge: 18
 title: Scared of dogs
 topic: Fears
 draft: false

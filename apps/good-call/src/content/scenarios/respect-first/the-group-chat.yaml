@@ -1,12 +1,13 @@
-set: respect-first
-category: people
+set: respect
+category: mates
 order: 1
+minAge: 13
 title: Rate her
-topic: Rating women
+topic: Rating people
 draft: false
 
 situation: |
-  In your group chat, your mate Tom posts a photo of a woman from his work and asks everyone to rate her.
+  In your group chat, your mate Tom posts a photo of someone he knows and asks everyone to rate her.
 
 question: What is the best call?
 

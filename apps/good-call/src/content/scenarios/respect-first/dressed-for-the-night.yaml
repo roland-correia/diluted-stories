@@ -1,12 +1,13 @@
-set: respect-first
-category: signals
+set: consent
+category: asking
 order: 5
+minAge: 13
 title: Dressed for the night
 topic: Clothes are not signals
 draft: false
 
 situation: |
-  At a bar, your friend Kofi nods at a woman in a tight dress and says she "obviously wants the attention".
+  At a party, your friend Kofi nods at someone in a short dress and says she "obviously wants the attention".
 
 question: What is the best call?
 

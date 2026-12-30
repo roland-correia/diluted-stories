@@ -1,6 +1,7 @@
 set: parent-toddler
 category: values
 order: 3
+minAge: 18
 title: A new word
 topic: Swearing
 draft: false

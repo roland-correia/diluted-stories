@@ -1,6 +1,7 @@
 set: parent-baby
 category: safety
 order: 3
+minAge: 18
 title: It's only around the corner
 topic: Car seats
 draft: false

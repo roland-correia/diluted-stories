@@ -1,7 +1,6 @@
 // The frame around the learner's screens, as on the website: the app bar (Good Call,
-// the streak and points chips, "Aa"), the tab bar (Home, Spaces, Explore, Profile and the
-// brand button for About), the reading settings, toasts for anything earned, bottom
-// sheets, and the footer.
+// points, "Aa"), the tab bar (Home, Search, Profile), the settings, toasts for anything
+// earned, bottom sheets, and the footer.
 
 import { longestWord } from '../../../client/src/text-scale';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
@@ -10,9 +9,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { catalogue } from '../content';
 import { useSettings, useTheme, type ReadingSettings } from '../theme';
 import { Button, COLUMN, T } from '../ui';
+import { useNav } from '../nav';
 import { speak, stopSpeaking, useVoiceStatus } from '../voice';
 import { SECTIONS } from '../website';
-import { BrandMark, Coin, Icon, Mark, useLoop, Wordmark, type IconName } from './art';
+import { Icon, Mark, Star, Wordmark, type IconName } from './art';
 
 // ---------------------------------------------------------------- bottom sheets
 
@@ -108,6 +108,9 @@ export function Chevron({ open }: { open: boolean }) {
   return <View style={{ width: 11, height: 11, marginRight: 6, marginTop: open ? 6 : -4, borderColor: t.muted, borderRightWidth: 2.5, borderBottomWidth: 2.5, transform: [{ rotate: open ? '225deg' : '45deg' }] }} />;
 }
 
+/** "30 December 2026". */
+export const longDate = (date: string) => new Date(`${date.slice(0, 10)}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
 /** A heading that opens to show what is under it, so a long list starts as a short one. */
 export function Fold({ title, count, open, onToggle, children, small }: { title: string; count?: number; open: boolean; onToggle: () => void; children: ReactNode; small?: boolean }) {
   const t = useTheme();
@@ -175,24 +178,23 @@ function ReadingSettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
       <Fold {...fold('text', 'Display')}>
       <Segmented legend="Size" value={settings.size} onChange={set('size')} options={[['sm', 'Smaller'], ['md', 'Default'], ['lg', 'Larger']]} />
       <Segmented legend="Spacing" value={settings.space} onChange={set('space')} options={[['normal', 'Default'], ['roomy', 'Roomy']]} />
-      <Segmented legend="Alignment" value={settings.align} onChange={set('align')} options={[['left', 'Left (easier to read)'], ['justify', 'Justified']]} />
+      <Segmented legend="Alignment" value={settings.align} onChange={set('align')} options={[['left', 'Left'], ['justify', 'Justified']]} />
       <Segmented legend="Background" value={settings.bg} onChange={set('bg')} options={[['auto', 'Auto'], ['soft', 'Soft'], ['cream', 'Cream'], ['dark', 'Dark']]} />
       </Fold>
       <Fold {...fold('calm', 'Focus')}>
-      <Segmented legend="Movement" value={settings.motion} onChange={set('motion')} options={[['gentle', 'Gentle'], ['still', 'Still']]} note="Still stops the pictures and buttons moving." />
+      <Segmented legend="Movement" value={settings.motion} onChange={set('motion')} options={[['gentle', 'Gentle'], ['still', 'Still']]} />
       <Segmented
         legend="Points"
         value={settings.rewards}
         onChange={set('rewards')}
         options={[['show', 'Show'], ['hide', 'Hide']]}
-        note="Hide also removes streaks, the daily goal and achievements. Nothing you have earned is lost."
+        note="Hides streaks and achievements too. Nothing is lost."
       />
       <Segmented
         legend="Breaks"
         value={settings.breaks}
         onChange={set('breaks')}
-        options={[['module', 'Each module'], ['15', '15 min'], ['25', '25 min'], ['off', 'Off']]}
-        note="When to offer a short break. Never in the middle of a question."
+        options={[['off', 'Off'], ['15', '15 min'], ['25', '25 min']]}
       />
       </Fold>
       <Fold {...fold('voice', 'Voice')}>
@@ -205,7 +207,6 @@ function ReadingSettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
           set('voice')(v);
         }}
         options={[['natural', 'Natural'], ['device', 'Device']]}
-        note="Natural is a recorded voice, bright and friendly. Device uses your phone's own voice."
       />
       <Button
         kind="secondary"
@@ -235,8 +236,8 @@ function SectionSwitches() {
   const { settings, setSetting } = useSettings();
   const off = settings.off.split(' ').filter(Boolean);
   return (
-    <View style={{ gap: 8 }}>
-      <View style={{ borderWidth: 1, borderColor: t.line, borderRadius: 14, backgroundColor: t.surface }}>
+    <View>
+      <View style={{ borderWidth: 1, borderColor: t.line, borderRadius: 18, backgroundColor: t.surface }}>
         {SECTIONS.map(({ id, name }, i) => {
           const on = !off.includes(id);
           return (
@@ -259,9 +260,6 @@ function SectionSwitches() {
           );
         })}
       </View>
-      <T size="sm" color={t.muted}>
-        Turn off anything you are not interested in. You can turn it back on here.
-      </T>
     </View>
   );
 }
@@ -290,7 +288,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={toast}>
       {children}
-      <View pointerEvents="none" style={{ position: 'absolute', top: insets.top + 8, left: 12, right: 12, alignItems: 'center', gap: 8 }}>
+      <View pointerEvents="none" style={{ position: 'absolute', bottom: insets.bottom + 84, left: 12, right: 12, alignItems: 'center', gap: 8 }}>
         {toasts.map((x) => (
           <ToastView key={x.id} toast={x} />
         ))}
@@ -314,7 +312,7 @@ function ToastView({ toast }: { toast: Toast }) {
     <Animated.View
       style={{
         opacity: shown,
-        transform: [{ translateY: shown.interpolate({ inputRange: [0, 1], outputRange: [-18, 0] }) }, { scale: shown.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1] }) }],
+        transform: [{ translateY: shown.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) }, { scale: shown.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1] }) }],
         flexDirection: 'row',
         alignItems: 'center',
         gap: 12,
@@ -325,9 +323,9 @@ function ToastView({ toast }: { toast: Toast }) {
         borderRadius: 18,
         backgroundColor: t.surface,
         borderWidth: 1,
-        borderColor: t.gold,
+        borderColor: t.line,
         shadowColor: '#000',
-        shadowOpacity: 0.25,
+        shadowOpacity: 0.18,
         shadowRadius: 16,
         shadowOffset: { width: 0, height: 8 },
         elevation: 8,
@@ -382,63 +380,39 @@ function Chip({ children, onPress, label }: { children: ReactNode; onPress: () =
   );
 }
 
-function Flame({ lit }: { lit: boolean }) {
-  const t = useTheme();
-  const flicker = useLoop(2400);
-  const style = lit
-    ? {
-        transformOrigin: 'center bottom',
-        transform: [{ scale: flicker.interpolate({ inputRange: [0, 1], outputRange: [1, 1.08] }) }, { rotate: flicker.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '-4deg'] }) }],
-      }
-    : null;
-  return (
-    <Animated.View style={style}>
-      <Icon name="flame" size={18} color={lit ? '#f08a3a' : t.blue} fill={lit ? '#f08a3a' : 'none'} width={1.8} />
-    </Animated.View>
-  );
-}
-
-export function AppBar({ streak, points, onHome, onStreak, onPoints, extra }: { streak: number; points: number; onHome: () => void; onStreak: () => void; onPoints: () => void; extra?: ReactNode }) {
+export function AppBar({ points, onHome, onPoints, extra }: { points: number; onHome: () => void; onPoints: () => void; extra?: ReactNode }) {
   const t = useTheme();
   const openSettings = useOpenSettings();
-  const rewards = t.settings.rewards === 'show';
   const { width } = useWindowDimensions();
   // On narrow phones, or with larger text, the mark stands alone.
-  const markOnly = width < 360 || t.settings.size === 'lg' || t.scale > 1.2;
+  const markOnly = width < 352 || t.settings.size === 'lg' || t.scale > 1.2;
   return (
     <View style={{ width: '100%', maxWidth: COLUMN + t.rem * 2.3, alignSelf: 'center', paddingHorizontal: t.rem * 1.15 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, minHeight: t.rem * 4 }}>
         <Pressable accessibilityRole="button" accessibilityLabel="Good Call home" onPress={onHome} hitSlop={6} style={{ flexShrink: 1, minWidth: 44, minHeight: 44, justifyContent: 'center' }}>
-          {markOnly ? (
-            <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-              <WordmarkMarkOnly />
-            </View>
-          ) : (
-            <Wordmark compact={width <= 440} />
-          )}
+          {markOnly ? <Mark size={30} /> : <Wordmark compact={width < 352} />}
         </Pressable>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: width <= 440 ? 6 : 8, flexShrink: 0 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 0 }}>
           {extra}
-          {rewards ? (
-          <>
-          <Chip onPress={onStreak} label={`${streak} day streak`}>
-            <Flame lit={streak > 0} />
-            <T size="sm" w={700} max={BAR_SCALE} color={t.blue} style={{ fontVariant: ['tabular-nums'] }}>
-              {streak}
-            </T>
-          </Chip>
-          <Chip onPress={onPoints} label={`${points} points`}>
-            <Coin size={18} />
-            <T size="sm" w={700} max={BAR_SCALE} color={t.gold} style={{ fontVariant: ['tabular-nums'] }}>
-              {points}
-            </T>
-          </Chip>
-          </>
-          ) : null}
+          <PointsChip points={points} onPress={onPoints} />
           <RoundButton label="Settings" onPress={openSettings} text="Aa" />
         </View>
       </View>
     </View>
+  );
+}
+
+/** The points so far. Nothing until there are some, or when they are hidden under Aa. */
+export function PointsChip({ points, onPress }: { points: number; onPress: () => void }) {
+  const t = useTheme();
+  if (points === 0 || t.settings.rewards === 'hide') return null;
+  return (
+    <Chip onPress={onPress} label={`${points} points`}>
+      <Star size={18} />
+      <T size="sm" w={700} max={BAR_SCALE} color={t.gold} style={{ fontVariant: ['tabular-nums'] }}>
+        {points}
+      </T>
+    </Chip>
   );
 }
 
@@ -451,7 +425,7 @@ export function StaffBar() {
     <View style={{ width: '100%', maxWidth: COLUMN + t.rem * 2.3, alignSelf: 'center', paddingHorizontal: t.rem * 1.15 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, minHeight: t.rem * 4 }}>
         <View accessible accessibilityRole="header" accessibilityLabel="Good Call for schools" style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 }}>
-          <Wordmark compact={width <= 440} />
+          <Wordmark compact={width < 352} />
           <View style={{ paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, backgroundColor: t.accentSoft }}>
             <T size="xs" w={700} color={t.accent}>
               Schools
@@ -464,11 +438,7 @@ export function StaffBar() {
   );
 }
 
-function WordmarkMarkOnly() {
-  return <Mark size={28} />;
-}
-
-/** A round button: an icon, or short text such as "Aa". `tone` blue is for Listen; `pulse` while it gets ready. */
+/** A round button: an icon, or short text such as "Aa". `pulse` while Listen gets ready. */
 export function RoundButton({
   label,
   onPress,
@@ -477,7 +447,6 @@ export function RoundButton({
   pressed,
   disabled,
   size,
-  tone,
   pulse,
 }: {
   label: string;
@@ -487,13 +456,10 @@ export function RoundButton({
   pressed?: boolean;
   disabled?: boolean;
   size?: number;
-  tone?: 'blue';
   pulse?: boolean;
 }) {
   const t = useTheme();
   const d = size ?? Math.max(44, t.rem * 2.75);
-  const on = tone === 'blue' ? t.blue : t.accent;
-  const onInk = tone === 'blue' ? '#ffffff' : t.accentInk;
   const glow = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     if (!pulse || t.reduced) {
@@ -514,7 +480,7 @@ export function RoundButton({
       {pulse ? (
         <Animated.View
           pointerEvents="none"
-          style={{ position: 'absolute', inset: -6, borderRadius: d, backgroundColor: on, opacity: glow.interpolate({ inputRange: [0, 1], outputRange: [0, 0.25] }) }}
+          style={{ position: 'absolute', inset: -6, borderRadius: d, backgroundColor: t.accent, opacity: glow.interpolate({ inputRange: [0, 1], outputRange: [0, 0.25] }) }}
         />
       ) : null}
       <Pressable
@@ -530,15 +496,15 @@ export function RoundButton({
           height: d,
           borderRadius: d / 2,
           borderWidth: 1,
-          borderColor: pressed ? on : t.line,
-          backgroundColor: pressed ? on : t.surface,
+          borderColor: pressed ? t.ink : t.line,
+          backgroundColor: pressed ? t.ink : t.surface,
           alignItems: 'center',
           justifyContent: 'center',
           opacity: disabled ? 0.35 : 1,
           transform: [{ scale: down && !disabled && !t.reduced ? 0.93 : 1 }],
         })}
       >
-        {icon ? <Icon name={icon} size={d > 50 ? 23 : 20} color={pressed ? onInk : t.ink} width={2.4} /> : null}
+        {icon ? <Icon name={icon} size={d > 50 ? 23 : 20} color={pressed ? t.ground : t.ink} width={2.4} /> : null}
         {text ? (
           <T size="sm" w={700} lh={1} max={BAR_SCALE}>
             {text}
@@ -551,7 +517,7 @@ export function RoundButton({
 
 // ---------------------------------------------------------------- the tab bar
 
-export type Tab = 'home' | 'spaces' | 'explore' | 'profile' | 'about';
+export type Tab = 'home' | 'search' | 'profile';
 
 /** True while Android's keyboard is up. There the screen shrinks to sit above it, and would take the tab bar along. */
 function useAndroidKeyboard() {
@@ -564,20 +530,19 @@ function useAndroidKeyboard() {
   return up;
 }
 
-export function TabBar({ current, onTab }: { current: Tab; onTab: (tab: Tab) => void }) {
+export function TabBar({ current, onTab }: { current?: Tab; onTab: (tab: Tab) => void }) {
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  // The names grow with the phone's text size as far as the longest, Explore, still fits its tab.
+  // The names grow with the phone's text size as far as the longest, Profile, still fits its tab.
   const tabWidth = (Math.min(width - 24, COLUMN) - 16) / 5;
   const labelScale = Math.max(1, tabWidth / (t.rem * 3.1));
-  // Where larger reading text leaves too little room, all four shrink together.
-  const labelRoom = (label: string) => (tabWidth * longestWord(label)) / longestWord('Explore');
+  // Where larger reading text leaves too little room, all three shrink together.
+  const labelRoom = (label: string) => (tabWidth * longestWord(label)) / longestWord('Search');
   const typing = useAndroidKeyboard();
   const items: { tab: Tab; label: string; icon: IconName }[] = [
     { tab: 'home', label: 'Home', icon: 'home' },
-    { tab: 'spaces', label: 'Spaces', icon: 'spaces' },
-    { tab: 'explore', label: 'Explore', icon: 'explore' },
+    { tab: 'search', label: 'Search', icon: 'search' },
     { tab: 'profile', label: 'Profile', icon: 'profile' },
   ];
   if (typing) return null;
@@ -587,7 +552,7 @@ export function TabBar({ current, onTab }: { current: Tab; onTab: (tab: Tab) => 
       style={{
         borderTopWidth: 1,
         borderTopColor: t.line,
-        backgroundColor: t.ground,
+        backgroundColor: t.surface,
         paddingTop: 7,
         paddingBottom: Math.max(7, insets.bottom),
         paddingHorizontal: 12,
@@ -604,25 +569,15 @@ export function TabBar({ current, onTab }: { current: Tab; onTab: (tab: Tab) => 
               accessibilityState={{ selected: on }}
               aria-selected={on}
               onPress={() => onTab(item.tab)}
-              style={{ flex: 1, minHeight: 56, borderRadius: 16, alignItems: 'center', justifyContent: 'center', gap: 2, backgroundColor: on ? t.surface2 : 'transparent' }}
+              style={{ flex: 1, minHeight: 56, borderRadius: 12, alignItems: 'center', justifyContent: 'center', gap: 2 }}
             >
               <Icon name={item.icon} size={26} color={on ? t.accent : t.muted} width={1.9} />
-              <T size="xs" w={600} lh={1.2} lines={1} max={labelScale} fit={labelRoom(item.label)} color={on ? t.ink : t.muted}>
+              <T size="xs" w={600} lh={1.2} lines={1} max={labelScale} fit={labelRoom(item.label)} color={on ? t.accent : t.muted}>
                 {item.label}
               </T>
             </Pressable>
           );
         })}
-        <Pressable
-          accessibilityRole="tab"
-          accessibilityLabel="About Good Call"
-          accessibilityState={{ selected: current === 'about' }}
-          aria-selected={current === 'about'}
-          onPress={() => onTab('about')}
-          style={{ flex: 1, minHeight: 56, alignItems: 'center', justifyContent: 'center' }}
-        >
-          <BrandMark current={current === 'about'} />
-        </Pressable>
       </View>
     </View>
   );
@@ -635,34 +590,38 @@ export const WEBSITE = 'https://dilutedstories.com/projects/good-call';
 /** Opens a page in the browser. */
 export const openLink = (url: string) => Linking.openURL(url).catch(() => undefined);
 
-/** The website's footer: the copyright line, and its pages for parents, schools and the small print, opened in the browser. */
+/** The website's footer: About opens here, and the other pages in the browser. */
 export function Footer() {
   const t = useTheme();
+  const nav = useNav();
   const links: [string, string][] = [
     ['Parents', `${WEBSITE}/parents/`],
     ['Schools', `${WEBSITE}/schools/`],
     ['Journey', `${WEBSITE}/journey/`],
-    ['Disclaimer', `${WEBSITE}/disclaimer/`],
-    ['Privacy', `${WEBSITE}/privacy/`],
     ['Accessibility', `${WEBSITE}/accessibility/`],
+    ['Privacy', `${WEBSITE}/privacy/`],
+    ['Cookies', 'https://dilutedstories.com/cookies/'],
+    ['Disclaimer', `${WEBSITE}/disclaimer/`],
   ];
+  const link = (label: string, onPress: () => void, hint?: string) => (
+    <Pressable key={label} accessibilityRole="link" accessibilityLabel={hint ? `${label}, ${hint}` : label} onPress={onPress} style={{ minHeight: 44, justifyContent: 'center' }}>
+      <T size="sm" color={t.muted}>
+        {label}
+      </T>
+    </Pressable>
+  );
   return (
     <View style={{ marginTop: t.rem, paddingTop: t.rem, borderTopWidth: 1, borderTopColor: t.line, gap: 6, alignItems: 'center' }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 18 }}>
+        {link('About', () => nav.push({ name: 'about' }))}
+        {links.map(([label, url]) => link(label, () => openLink(url), 'opens in your browser'))}
+      </View>
       <T size="sm" color={t.muted} align="center">
-        © 2026 Good Call. Built by{' '}
-        <T size="sm" color={t.muted} style={{ textDecorationLine: 'underline' }} onPress={() => Linking.openURL('https://dilutedstories.com/')}>
+        © 2026 Good Call, by{' '}
+        <T size="sm" color={t.muted} link style={{ textDecorationLine: 'underline' }} onPress={() => openLink('https://dilutedstories.com/')}>
           Diluted Stories
         </T>
       </T>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 16 }}>
-        {links.map(([label, url]) => (
-          <Pressable key={label} accessibilityRole="link" accessibilityLabel={`${label}, opens in your browser`} onPress={() => Linking.openURL(url)} style={{ minHeight: 44, justifyContent: 'center' }}>
-            <T size="sm" color={t.muted} style={{ textDecorationLine: 'underline' }}>
-              {label}
-            </T>
-          </Pressable>
-        ))}
-      </View>
     </View>
   );
 }
@@ -674,20 +633,18 @@ export function Disclosure({ summary, children, open: initial = false }: { summa
   const t = useTheme();
   const [open, setOpen] = useState(initial);
   return (
-    <View style={{ borderWidth: 1, borderColor: t.line, borderRadius: 16, backgroundColor: t.surface }}>
+    <View style={{ borderWidth: 1, borderColor: t.line, borderRadius: 18, backgroundColor: t.surface }}>
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
         aria-expanded={open}
         onPress={() => setOpen(!open)}
-        style={{ minHeight: 48, paddingVertical: 12, paddingHorizontal: t.rem, flexDirection: 'row', alignItems: 'center', gap: 10 }}
+        style={{ minHeight: t.rem * 3.3, paddingVertical: 11, paddingHorizontal: t.rem, flexDirection: 'row', alignItems: 'center', gap: 12 }}
       >
-        <View style={{ transform: [{ rotate: open ? '90deg' : '0deg' }] }}>
-          <Icon name="next" size={16} color={t.ink} width={2.4} />
-        </View>
-        <T w={600} style={{ flex: 1 }}>
+        <T w={700} style={{ flex: 1 }}>
           {summary}
         </T>
+        <Chevron open={open} />
       </Pressable>
       {open ? <View style={{ paddingHorizontal: t.rem, paddingBottom: t.rem, gap: 12 }}>{children}</View> : null}
     </View>
@@ -713,7 +670,7 @@ export function Ticks({ items }: { items: string[] }) {
   );
 }
 
-/** Where to get help, for courses that can bring things up. */
+/** Where to get help, for modules that can bring things up. */
 export function HelpList({ help }: { help: { summary: string; lead: string; services: { name: string; detail: string; url: string }[] } }) {
   const t = useTheme();
   return (

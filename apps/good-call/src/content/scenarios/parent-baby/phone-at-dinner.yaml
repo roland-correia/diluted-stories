@@ -1,6 +1,7 @@
 set: parent-baby
 category: connection
 order: 1
+minAge: 18
 title: The phone in your hand
 topic: Talking and attention
 draft: false

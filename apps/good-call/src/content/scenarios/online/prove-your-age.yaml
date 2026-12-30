@@ -1,10 +1,11 @@
-set: online
-category: adult-sites
+set: porn
+category: sites
 order: 2
+minAge: 16
 title: "\"Prove your age\""
 topic: "Scams"
 draft: false
-scene: desk:0
+scene: desk
 situation: "A site you've never heard of shows a pop-up: \"To verify you are over 18, enter your card details. You will not be charged.\""
 question: "What is the best call?"
 options:

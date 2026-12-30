@@ -1,12 +1,44 @@
-// The spaces: how long is left on each opportunity, the filters, the scam library's
-// search, "Show it again" for a section that was switched off, and calendar reminders.
+// The spaces: the groups of modules, how long is left on each opportunity, the scam
+// library's search, "Show it again" for a section that was switched off, and reminders.
 // Everything happens on the page; nothing is sent anywhere.
 
 import { addToCalendar } from './ics';
 import { setSection } from './sections';
 import { toast } from './toast';
+import { AGE_EVENT } from './ages';
+import { readProfile, updateProfile, visitorAge } from './store';
 
 const DAY = 24 * 60 * 60 * 1000;
+
+// ------------------------------------------------------------ groups of modules
+
+const chips = document.querySelector<HTMLElement>('[data-groups]');
+if (chips) {
+  const buttons = Array.from(chips.querySelectorAll<HTMLButtonElement>('[data-group-chip]'));
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-group]'));
+  const show = (id: string) => {
+    buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.groupChip === id)));
+    sections.forEach((section) => (section.hidden = id !== '' && section.dataset.group !== id));
+  };
+  // A child's age stays the same from one visit to the next, so Parenting remembers it.
+  const remembers = chips.dataset.groups === 'parenting';
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      const id = button.dataset.groupChip!;
+      show(id);
+      history.replaceState(null, '', location.pathname);
+      if (remembers) {
+        updateProfile((profile) => {
+          profile.parenting = id || undefined;
+        });
+      }
+    }),
+  );
+  // Coming back from a module (#dating) lands on its group, even if another was chosen.
+  const linked = location.hash.slice(1);
+  const chosen = remembers ? readProfile().parenting ?? '' : '';
+  if (chosen && sections.some((section) => section.dataset.group === chosen) && (!linked || linked === chosen)) show(chosen);
+}
 
 // ------------------------------------------------------------ opportunities
 
@@ -29,22 +61,6 @@ function refreshOpportunities() {
     if (opens && opens <= now) card.querySelector('[data-opens-row]')?.remove();
   });
   applyKind();
-  trim();
-}
-
-/** A short list on a front page: the first few that this visitor can see. */
-function trim() {
-  const age = Number(document.documentElement.dataset.age ?? 99);
-  document.querySelectorAll<HTMLElement>('[data-trim]').forEach((section) => {
-    let room = Number(section.dataset.trim);
-    section.querySelectorAll<HTMLElement>('[data-opp]').forEach((card) => {
-      const fits = Number(card.dataset.minAge) <= age && room > 0;
-      if (fits) room -= 1;
-      (card.closest('li') as HTMLElement).hidden = !fits;
-    });
-    section.dataset.trimmed = '';
-    section.hidden = room === Number(section.dataset.trim);
-  });
 }
 
 const kindButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-kind]'));
@@ -52,7 +68,7 @@ let kind = '';
 function applyKind() {
   const list = document.querySelector<HTMLElement>('[data-opp-list]');
   if (!list) return;
-  const age = Number(document.documentElement.dataset.age ?? 99);
+  const age = visitorAge();
   let shown = 0;
   list.querySelectorAll<HTMLElement>('[data-opp]').forEach((card) => {
     const match = !kind || card.dataset.opp === kind;
@@ -60,7 +76,6 @@ function applyKind() {
     if (match && Number(card.dataset.minAge) <= age) shown += 1;
   });
   kindButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.kind === kind)));
-  document.querySelector<HTMLElement>('[data-opp-count]')!.textContent = `${shown} ${shown === 1 ? 'opportunity' : 'opportunities'}, the nearest deadline first`;
   document.querySelector<HTMLElement>('[data-opp-none]')!.hidden = shown > 0;
 }
 kindButtons.forEach((button) =>
@@ -83,10 +98,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-remind]').forEach((button) =
 );
 
 refreshOpportunities();
-document.addEventListener('gc:age', () => {
-  applyKind();
-  trim();
-});
+document.addEventListener(AGE_EVENT, applyKind);
 // A page left open past a deadline catches up when it is looked at again.
 document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && refreshOpportunities());
 
@@ -158,8 +170,8 @@ document.querySelectorAll<HTMLButtonElement>('[data-section-on]').forEach((butto
   }),
 );
 
-// On a phone, bring the current space and channel into view in their rows.
-document.querySelectorAll<HTMLElement>('.space nav [aria-current]').forEach((link) => {
+// Bring the current tab into view in its row.
+document.querySelectorAll<HTMLElement>('.tabs [aria-current]').forEach((link) => {
   const row = link.closest('ul')!;
   row.scrollLeft = link.offsetLeft - row.clientWidth / 2 + link.offsetWidth / 2;
 });

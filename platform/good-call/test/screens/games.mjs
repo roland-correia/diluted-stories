@@ -1,0 +1,145 @@
+// Every work game, at every level, with right and wrong answers. The same round is worked out here from
+// the game's own code, so the check knows what the app should show and save.
+//   node test/screens/games.mjs <width> <dark|light> <game,game>
+const W = new URL('../../../../', import.meta.url).pathname;
+await import(W + 'platform/good-call/server/scripts/website-hooks.ts');
+const L = W + 'apps/good-call/src/lib/';
+const G = await import(L + 'games/practice.ts');
+const D = await import(L + 'game.ts');
+const X = await import(L + 'games/index.ts');
+const { launch, SHOTS: out } = await import('./browser.mjs');
+const [width, mode0, list] = process.argv.slice(2);
+const v = { width: +width, height: +width === 320 ? 690 : 812, dark: mode0 === 'dark' };
+let ok = 0, bad = [];
+const check = (n, c, x = '') => {
+  c ? ok++ : bad.push(n + (x ? ': ' + x : ''));
+};
+const b = await launch();
+const NOW = 1767000000000;
+const wide = `(()=>{const w=innerWidth;const o=[];for(const e of document.querySelectorAll('body *')){const r=e.getBoundingClientRect();if(!r.width||!r.height)continue;if(r.right>w+1||r.left<-1){let q=e.parentElement,s=false;while(q){const c=getComputedStyle(q);if(/(auto|scroll|hidden)/.test(c.overflowX)&&q.getBoundingClientRect().right<=w+1){s=true;break}q=q.parentElement}if(!s)o.push((e.innerText||e.tagName).slice(0,40))}}return [...new Set(o)].slice(0,4)})()`;
+const small = `[...document.querySelectorAll('[role=button],button,[role=radio],[role=checkbox],[role=switch]')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.height&&(r.height<43.5||r.width<42)}).map(e=>(e.getAttribute('aria-label')||e.innerText).slice(0,40)+' '+Math.round(e.getBoundingClientRect().width)+'x'+Math.round(e.getBoundingClientRect().height)).slice(0,3)`;
+const clipped = `[...document.querySelectorAll('div[dir=auto]')].filter(e=>e.scrollWidth>e.clientWidth+2&&e.clientWidth>0&&getComputedStyle(e).display!=='inline').map(e=>e.innerText.slice(0,30)).slice(0,3)`;
+const by = (label, starts) => ({ js: `[...document.querySelectorAll('[role=button],button,[role=radio],[role=checkbox],[role=tab]')].filter(e=>e.getBoundingClientRect().width>0).findLast(e=>{const l=(e.getAttribute('aria-label')||e.innerText||'').trim();return ${starts ? `l.startsWith(${JSON.stringify(label)})` : `l===${JSON.stringify(label)}`}})` });
+for (const g of list.split(',')) {
+  for (const level of g === 'mix' ? [1] : [1, 2, 3]) {
+    for (const mode of ['right', 'wrong']) {
+      const tag = `${g}-${level}-${mode}-${width}`;
+      const p = await b.page({ ...v, age: null });
+      await p.c('Page.addScriptToEvaluateOnNewDocument', { source: `if(location.protocol!=='about:'){if(!localStorage.getItem('gc-profile')){localStorage.setItem('gc-profile',JSON.stringify({mode:'trial',ageBand:'adult'}));${level > 1 ? `localStorage.setItem('gc-games',${JSON.stringify(JSON.stringify(G.setLevel(G.emptyGames(), g, level)))});` : ''}}}` });
+      p.tapSleep = 60;
+      await p.go('http://localhost:8081/');
+      const click = async (s) => {
+        for (let i = 0; i < 40; i++) {
+          try {
+            return await p.tap(s);
+          }
+          catch (e) {
+            if (i === 39)
+              throw e;
+            await p.sleep(100);
+          }
+        }
+      };
+      for (let i = 0; i < 120; i++) {
+        if (await p.js(`(()=>{const e=${by('Settings').js};if(!e)return false;const r=e.getBoundingClientRect();const h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!h&&(e===h||e.contains(h))})()`))
+          break;
+        await p.sleep(150);
+      }
+      await click(by('Career', true));
+      await click(by('Games'));
+      if (g === list.split(',')[0] && level === 1 && mode === 'right') {
+        await p.sleep(300);
+        await p.shot(out + `list-${width}.png`);
+      }
+      await click(by(g === 'mix' ? 'Mix' : X.gameOf(g).name, true));
+      await p.sleep(250);
+      if (level === 1 && mode === 'right') {
+        await p.shot(out + `${g}-${width}-intro.png`);
+        const w = await p.js(wide);
+        check(tag + ' intro fits', !w.length, JSON.stringify(w));
+      }
+      await p.js(`window.__now=Date.now;Date.now=()=>${NOW + level}`);
+      await click(by('Start'));
+      await p.sleep(150);
+      let rec = G.emptyGames();
+      if (level > 1)
+        rec = G.setLevel(rec, g, level);
+      const round = new G.Round(g, rec, D.dayKey(), String(NOW + level));
+      await p.js(`Date.now=window.__now`);
+      let n = 0;
+      for (; n < 12; n++) {
+        const q = round.next(rec);
+        if (!q)
+          break;
+        const shows = await p.js(`document.body.innerText.includes(${JSON.stringify(q.ask)})`);
+        check(tag + ' same question', shows, q.id + ' ' + q.ask);
+        if (!shows)
+          break;
+        for (const [name, js] of [['fits', wide], ['targets', small], ['not cut off', clipped]]) {
+          const r = await p.js(js);
+          check(`${tag} ${q.kind} ${name}`, !r.length, q.id + JSON.stringify(r));
+        }
+        if (n === 0 && level !== 2)
+          await p.shot(out + `${g}-${width}-${level}-ask.png`);
+        const right = mode === 'right';
+        if (q.kind === 'choice') {
+          const best = q.options.findIndex(o => o.call === 'best');
+          const i = right ? best : (best + 1) % q.options.length;
+          await click({ js: `[...document.querySelectorAll('[role=radio]')].filter(e=>e.getBoundingClientRect().width>0)[${i}]` });
+        }
+        if (q.kind === 'check')
+          for (let i = 0; i < q.rows.length; i++) {
+            if (Boolean(q.rows[i].why) === right)
+              await click({ js: `[...document.querySelectorAll('[role=checkbox]')][${i}]` });
+          }
+        if (q.kind === 'order') {
+          const order = q.shown.map((_, i) => i);
+          if (!right)
+            order.reverse();
+          for (const o of order) {
+            await click(by(q.items[o].text));
+          }
+        }
+        if (q.kind === 'rota') {
+          const sol = right ? q.solution : [...q.solution].reverse();
+          for (let i = 0; i < sol.length; i++) {
+            for (let k = 0; k < 2; k++) {
+              await click(by(`${q.people[i]}, ${q.days[sol[i]]}:`, true));
+            }
+          }
+        }
+        const none = q.kind === 'check' && q.level === 3 && q.rows.every(r => Boolean(r.why) !== right);
+        await click(by(none ? 'It all matches' : 'Check'));
+        await p.sleep(200);
+        const f = G.explain(q, q.kind === 'choice' ? { choice: right ? q.options.findIndex(o => o.call === 'best') : (q.options.findIndex(o => o.call === 'best') + 1) % q.options.length } : q.kind === 'check' ? { rows: q.rows.flatMap((r, i) => Boolean(r.why) === right ? [i] : []) } : q.kind === 'order' ? { order: right ? q.items.map((_, i) => i) : q.items.map((_, i) => i).reverse() } : { days: right ? q.solution : [...q.solution].reverse() });
+        check(`${tag} verdict`, await p.js(`document.body.innerText.includes(${JSON.stringify(f.title)})`), f.title);
+        check(`${tag} right`, f.right === right, q.id);
+        check(`${tag} says why`, await p.js(`document.body.innerText.includes(${JSON.stringify([...f.notes, ...f.method][0])})`), [...f.notes, ...f.method][0]);
+        for (const [name, js] of [['fits', wide], ['targets', small], ['not cut off', clipped]]) {
+          const r = await p.js(js);
+          check(`${tag} ${q.kind} answer ${name}`, !r.length, q.id + JSON.stringify(r));
+        }
+        if (n === 0 && level !== 2)
+          await p.shot(out + `${g}-${width}-${level}-${mode}.png`);
+        const m = round.answer(rec, right);
+        rec = m.record;
+        const last = round.results.length >= round.length;
+        await click(by(last ? 'Finish' : 'Next'));
+        await p.sleep(150);
+      }
+      check(tag + ' ends', await p.js(`document.body.innerText.includes(${JSON.stringify(G.roundUp(round.results).title)})`));
+      await p.sleep(100);
+      const saved = await p.js(`localStorage.getItem('gc-games')`);
+      check(tag + ' saved the same', JSON.stringify(G.cleanGames(JSON.parse(saved || 'null'))) === JSON.stringify(rec), `${saved} / ${JSON.stringify(rec)}`.slice(0, 300));
+      check(tag + ' counted', await p.js(`(JSON.parse(localStorage.getItem('gc-stats')||'{}').counts||{})['${D.dayKey()}']`) === n);
+      if (level === 1 && mode === 'wrong')
+        await p.shot(out + `${g}-${width}-end.png`);
+      check(tag + ' errors', p.errors.length === 0, p.errors.slice(0, 2).join(' || '));
+      await p.close();
+    }
+  }
+}
+console.log('passed', ok, 'failed', bad.length);
+bad.slice(0, 14).forEach(x => console.log(' -', x));
+b.close();
+setTimeout(() => process.exit(), 300);

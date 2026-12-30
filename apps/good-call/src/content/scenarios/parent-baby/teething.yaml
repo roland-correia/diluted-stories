@@ -1,6 +1,7 @@
 set: parent-baby
 category: growing
 order: 4
+minAge: 18
 title: The amber necklace
 topic: Teething
 draft: false

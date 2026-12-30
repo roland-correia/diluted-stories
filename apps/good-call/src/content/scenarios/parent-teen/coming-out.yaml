@@ -1,6 +1,7 @@
 set: parent-teen
 category: feelings
 order: 2
+minAge: 18
 title: I need to tell you something
 topic: Identity
 draft: false

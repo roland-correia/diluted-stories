@@ -1,6 +1,7 @@
 set: parent-toddler
 category: values
 order: 1
+minAge: 18
 title: He bit another child
 topic: Biting and hitting
 draft: false

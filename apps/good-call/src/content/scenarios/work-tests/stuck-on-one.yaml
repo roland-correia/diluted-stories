@@ -1,10 +1,11 @@
 set: work-tests
 category: tests
 order: 3
+minAge: 16
 title: "Stuck on one"
 topic: "Pacing"
 draft: false
-scene: desk:0
+scene: desk
 situation: "You're halfway through a timed numerical test. You've spent nearly four minutes on one question with a complicated table, and you still don't have the answer."
 question: "What is the best call?"
 options:

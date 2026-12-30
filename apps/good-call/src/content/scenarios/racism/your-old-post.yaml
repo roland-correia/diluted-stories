@@ -1,6 +1,7 @@
 set: racism
 category: online
 order: 3
+minAge: 13
 title: Something you posted
 topic: Getting it wrong
 draft: false

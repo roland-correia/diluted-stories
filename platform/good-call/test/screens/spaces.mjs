@@ -1,0 +1,539 @@
+// The whole app, by real taps, in its web version: the start, every space, tab, chip, module, article,
+// opportunity and scam, search, the settings, the character and the profile.
+//   node test/screens/spaces.mjs <width> <d|l> [jobs]     SHARD=0/3 plays a third of the modules
+import { readFileSync } from 'node:fs';
+const W = new URL('../../../../', import.meta.url).pathname;
+await import(W + 'platform/good-call/server/scripts/website-hooks.ts');
+const L = W + 'apps/good-call/src/lib/';
+const S = await import(L + 'spaces.ts');
+const A = await import(L + 'articles.ts');
+const O = await import(L + 'opportunities.ts');
+const Lib = await import(L + 'scam-library.ts');
+const G = await import(L + 'games/index.ts');
+const C = await import(L + 'characters.ts');
+const Ages = await import(L + 'ages.ts');
+const site = await import(L + 'site.ts');
+const cat = JSON.parse(readFileSync(W + 'platform/good-call/app/src/content/catalogue.json', 'utf8'));
+const { app, by } = await import('./app.mjs');
+const { SHOTS: out } = await import('./browser.mjs');
+const width = +(process.argv[2] || 375), dark = process.argv[3] !== 'l', only = process.argv[4]?.split(',');
+const tag = width + (dark ? ' dark' : ' light');
+let ok = 0;
+const bad = [];
+const check = (n, v, x = '') => {
+  v ? ok++ : bad.push(n + (x !== '' ? ': ' + String(x).slice(0, 300) : ''));
+};
+const a = await app();
+const opt = { width, dark, store: { 'gc-progress': {} } };
+const small = `[...document.querySelectorAll('[role=button],button,[role=radio],[role=checkbox],[role=switch],[role=tab]')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.height&&(r.height<35.5||r.width<35.5)}).map(e=>(e.getAttribute('aria-label')||e.innerText).slice(0,40)+' '+Math.round(e.getBoundingClientRect().width)+'x'+Math.round(e.getBoundingClientRect().height)).slice(0,3)`;
+const clipped = `[...document.querySelectorAll('div[dir=auto]')].filter(e=>e.scrollWidth>e.clientWidth+2&&e.clientWidth>0&&getComputedStyle(e).display!=='inline').map(e=>e.innerText.slice(0,40)).slice(0,3)`;
+const look = async (p, n) => {
+  const o = await p.over();
+  check(n + ' fits', !o.length, o.join(' | '));
+  const s = await p.js(small);
+  check(n + ' targets', !s.length, s.join(' | '));
+  const c = await p.js(clipped);
+  check(n + ' not cut off', !c.length, c.join(' | '));
+  const w = await p.js(`/\\bepisodes?\\b|the course|undefined|NaN|\\[object/.exec(document.body.innerText)?.[0]||''`);
+  check(n + ' words', !w, w);
+};
+const end = async (p, n) => {
+  check(n + ' no errors', !p.errors.length, p.errors.join(' | '));
+  await p.close();
+};
+const has = async (p, n, t) => check(n, await p.wait(() => p.has(t), 20), t);
+const enter = (space) => S.spaces.find(s => s.id === space);
+const modulesFor = age => cat.modules.map(m => ({ ...m, ids: m.questions.filter(q => Ages.suits(q, age)).map(q => q.id) })).filter(m => m.ids.length);
+const toSpace = async (p, s) => {
+  await p.click('Home');
+  await p.click(`${s.name}. ${s.blurb}`, true).catch(() => p.click(s.name, true));
+};
+const jobs = {
+  async start() {
+    for (const [band, label, spaces] of [['13to15', '13 to 15', null], ['16to17', '16 or 17', null], ['adult', '18 or over', null]]) {
+      const p = await a.open({ ...opt, age: null, name: '' });
+      const n = 'start ' + band;
+      await look(p, n + ' first');
+      if (band === 'adult')
+        await p.shot(out + `start-${width}.png`);
+      await p.click('Start');
+      await p.sleep(200);
+      await look(p, n + ' ask');
+      if (band === 'adult')
+        await p.shot(out + `ask-${width}.png`);
+      await p.click('Start');
+      await has(p, n + ' asks for a name', 'Type your first name or a nickname.');
+      await p.tap('input');
+      await p.type('Jo');
+      await p.click('Start');
+      await has(p, n + ' asks age', 'Choose your age group.');
+      await p.click(label);
+      await p.click('Start');
+      await has(p, n + ' greets', 'Jo');
+      await p.sleep(300);
+      const age = Ages.ageOf(band);
+      const want = S.spaces.filter(s => s.minAge <= age);
+      for (const s of S.spaces) {
+        check(`${n} ${s.name}`, (await p.there(s.name, true)) === want.includes(s));
+      }
+      await look(p, n + ' home');
+      check(n + ' kept', await p.js(`JSON.parse(localStorage.getItem('gc-profile')).ageBand===${JSON.stringify(band)}&&JSON.parse(localStorage.getItem('gc-me')).character.name==='Jo'`));
+      await end(p, n);
+    }
+  },
+  async spaces() {
+    await Promise.all([[13, '13to15'], [16, '16to17'], [18, 'adult']].map(async ([age, band]) => {
+      const p = await a.open({ ...opt, age: band });
+      const mods = modulesFor(age);
+      for (const s of S.spaces.filter(s => s.minAge <= age)) {
+        const n = `${s.id} ${age}`;
+        await p.click('Home');
+        await p.click(s.name, true);
+        await p.sleep(250);
+        const mine = mods.filter(m => m.space === s.id);
+        const labels = await p.labels();
+        for (const m of mine) {
+          check(`${n} lists ${m.key}`, labels.some(l => l.startsWith(m.name)), labels.join('|'));
+        }
+        const shown = labels.filter(l => /^.+\. .+/.test(l) && mods.some(m => l.startsWith(m.name + '.')));
+        check(n + ' only its own', shown.length === mine.length, shown.length + ' of ' + mine.length);
+        await look(p, n);
+        const groups = [...new Set(mine.map(m => m.group))];
+        if (groups.length > 1)
+          for (const g of groups) {
+            const gr = cat.groups.find(x => x.id === g);
+            await p.click(gr.name);
+            await p.sleep(80);
+            const l = await p.labels();
+            const some = l.filter(x => mods.some(m => x.startsWith(m.name + '.')));
+            check(`${n} chip ${gr.name}`, some.length === mine.filter(m => m.group === g).length, some.length);
+          }
+        if (groups.length > 1)
+          await p.click('All');
+        for (const ch of s.channels) {
+          const c = S.channels[ch];
+          const want = ch !== 'community' || age >= 18;
+          check(`${n} tab ${c.name}`, (await p.there(c.name)) === want);
+          if (!want)
+            continue;
+          await p.click(c.name);
+          await p.sleep(250);
+          await look(p, `${n} ${c.name}`);
+          check(`${n} ${c.name} chosen`, await p.js(`${by(c.name).js}.getAttribute('aria-selected')==='true'`));
+        }
+        await p.click('Back');
+        await p.sleep(150);
+        check(n + ' back home', await p.has('Spaces'));
+      }
+      await end(p, 'spaces ' + age);
+    }));
+  },
+  async settings() {
+    const p = await a.open({
+      ...opt, settings: {}, store: { ...opt.store, 'gc-progress': { 'consent/hug-hello': { first: 'best', choice: 0, at: '2026-12-30T10:00:00Z' } } }
+    });
+    await p.click('Settings');
+    await p.sleep(300);
+    await look(p, 'settings');
+    const saved = () => p.js(`JSON.parse(localStorage.getItem('gc-settings')||'{}')`);
+    const parts = { Display: ['Smaller', 'Larger', 'Roomy', 'Justified', 'Soft', 'Cream', 'Dark'], Focus: null, Voice: null, Sections: null };
+    let before = JSON.stringify(await saved());
+    for (const part of Object.keys(parts)) {
+      if (part !== 'Display') {
+        await p.click(part);
+        await p.sleep(150);
+      }
+      check(part + ' opens', await p.js(`${by(part, true).js}?.getAttribute('aria-expanded')==='true'`));
+      await look(p, 'settings ' + part);
+      await p.shot(out + `set-${part}-${width}.png`);
+      const radios = await p.js(`[...document.querySelectorAll('[role=dialog] [role=radio],[role=dialog] [role=switch],[role=dialog] [role=checkbox]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>(e.getAttribute('aria-label')||e.innerText).trim())`);
+      check(part + ' has options', radios.length > 1, radios.length);
+      for (let i = 0; i < radios.length; i++) {
+        await p.click({ js: `[...document.querySelectorAll('[role=dialog] [role=radio],[role=dialog] [role=switch],[role=dialog] [role=checkbox]')].filter(e=>e.getBoundingClientRect().width>0)[${i}]` });
+        await p.sleep(60);
+      }
+      const now = JSON.stringify(await saved());
+      check(part + ' saves', now !== before);
+      before = now;
+      await look(p, 'settings after ' + part);
+    }
+    check('sheet closes', await p.click('Done').then(() => p.sleep(500)).then(async () => !(await p.there('Done'))));
+    await look(p, 'home after settings');
+    await p.boot();
+    check('settings remembered', JSON.stringify(await saved()) === before);
+    await end(p, 'settings');
+  },
+  async off() {
+    const p = await a.open({ ...opt, settings: { off: 'games community articles opportunities library' } });
+    for (const s of S.spaces) {
+      await p.click('Home');
+      await p.click(s.name, true);
+      await p.sleep(200);
+      for (const ch of s.channels) {
+        check(`${s.id} ${ch} hidden`, !(await p.there(S.channels[ch].name)));
+      }
+    }
+    await p.click('Search');
+    await p.tap('input');
+    await p.type('parcel');
+    await p.sleep(400);
+    check('off: search hides scams', !(await p.has('Library')) && !(await p.has('Articles')));
+    await end(p, 'off');
+  },
+  async search() {
+    const p = await a.open(opt);
+    await p.click('Search');
+    await p.sleep(200);
+    await look(p, 'search');
+    for (const chip of ['Interview', 'Scams', 'Friends', 'Consent', 'Racism', 'Toddler']) {
+      await p.click(chip);
+      await p.sleep(300);
+      check('finds ' + chip, !(await p.has('Nothing found')));
+      await look(p, 'search ' + chip);
+      await p.js(`(()=>{const e=document.querySelector('input');const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(e,'');e.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+      await p.sleep(200);
+    }
+    for (const [t, want] of [['growing up online', 'Privacy'], ['hug', 'Touch'], ['zzqx', 'Nothing'], ['parcel', 'Parcel'], ['payslip', 'Numbers']]) {
+      await p.tap('input');
+      await p.js(`document.querySelector('input').select()`);
+      await p.type(t);
+      await p.sleep(350);
+      check(`search ${t}`, (await p.js(`document.body.innerText.toLowerCase()`)).includes(want.toLowerCase()), (await p.js(`document.body.innerText.slice(0,300)`)));
+      await look(p, 'search ' + t);
+    }
+    await p.js(`document.querySelector('input').select()`);
+    await p.type('hug');
+    await p.sleep(300);
+    await p.click('Touch', true);
+    await p.sleep(500);
+    await has(p, 'search opens a module', "Let's go");
+    await end(p, 'search');
+  },
+  async articles() {
+    const list = A.articles;
+    await Promise.all([0, 1].map(async (k) => {
+      const p = await a.open(opt);
+      for (const [i, art] of list.entries()) {
+        if (i % 2 !== k)
+          continue;
+        const s = enter(art.spaces[0]);
+        await p.click('Home');
+        await p.click(s.name, true);
+        await p.click('Articles');
+        await p.click(art.title, true);
+        await p.sleep(250);
+        const n = 'article ' + art.id;
+        await has(p, n, art.summary.slice(0, 60));
+        check(n + ' sources', await p.has('Sources') && art.sources.every(() => true));
+        await look(p, n);
+        if (art.module) {
+          const m = cat.modules.find(m => m.key === art.module);
+          check(n + ' practise', await p.there(m.name + '.', true), m.name);
+        }
+        if (art.games)
+          check(n + ' games', await p.there('Games', true));
+        if (i < 2) {
+          check(n + ' listen', await p.there('Listen'));
+        }
+        await p.click('Back');
+        await p.sleep(150);
+        check(n + ' back', await p.there(art.title, true));
+      }
+      await end(p, 'articles');
+    }));
+  },
+  async opps() {
+    const p = await a.open(opt);
+    await p.click('Career', true);
+    await p.click('Opportunities');
+    await p.sleep(300);
+    const cards = () => p.js(`[...document.querySelectorAll('[role=button][aria-expanded]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.getAttribute('aria-label'))`);
+    const all = await cards();
+    check('opportunities', all.length > 20, all.length);
+    for (const l of all) {
+      await p.click(l);
+      check('opens ' + l, await p.there('See it on their site') && await p.has('Apply by'));
+      await p.click(l);
+      check('closes ' + l, !(await p.there('See it on their site')));
+    }
+    await p.click(all[0]);
+    await look(p, 'opportunity');
+    let sum = 0;
+    await p.click(all[0]);
+    for (const k of Object.values(O.KINDS)) {
+      if (!(await p.there(k)))
+        continue;
+      await p.click(k);
+      await p.sleep(120);
+      const n = (await cards()).length;
+      check('kind ' + k, n > 0);
+      sum += n;
+    }
+    check('kinds add up', sum === all.length, sum + ' of ' + all.length);
+    await end(p, 'opps');
+  },
+  async scams() {
+    const p = await a.open(opt);
+    await p.click('Money', true);
+    await p.click('Library');
+    await p.sleep(300);
+    const cards = () => p.js(`[...document.querySelectorAll('[role=button][aria-expanded]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.getAttribute('aria-label')||e.innerText)`);
+    const groups = await cards();
+    check('seven groups', groups.length === 7, groups.join('|'));
+    let n = 0;
+    for (const g of groups) {
+      await p.click(g);
+      await p.sleep(80);
+      const l = (await cards()).filter(x => !groups.includes(x));
+      n += l.length;
+      if (l[0]) {
+        await p.click(l[0]);
+        await p.sleep(60);
+        await look(p, 'scam ' + l[0]);
+        await p.click(l[0]);
+      }
+      await p.click(g);
+      await p.sleep(60);
+    }
+    check('every scam', n === Lib.scams.length, n + ' of ' + Lib.scams.length);
+    for (const r of ['Teenagers', 'Students', 'Jobseekers', 'Parents', 'Retirees', 'Daters']) {
+      await p.click(r);
+      await p.sleep(100);
+      check('for ' + r, (await cards()).length > 0);
+      await look(p, 'scams for ' + r);
+    }
+    await p.click('Everyone');
+    await p.tap('input');
+    await p.type('parcel');
+    await p.sleep(250);
+    check('finds parcel', (await cards()).length > 0);
+    await end(p, 'scams');
+  },
+  async community() {
+    const p = await a.open(opt);
+    for (const s of S.spaces.filter(s => s.channels.includes('community'))) {
+      await p.click('Home');
+      await p.click(s.name, true);
+      await p.click('Community');
+      await p.sleep(200);
+      await look(p, s.id + ' community');
+      await p.tap('textarea');
+      await p.type('Call me on 07700 900123, you idiot');
+      await p.click('Check my words');
+      await p.sleep(200);
+      check(s.id + ' filter stops a number', !(await p.has('found nothing to change')));
+      await look(p, s.id + ' filtered');
+      await p.js(`document.querySelector('textarea').select()`);
+      await p.type('I felt silly at first, then I told a friend.');
+      await p.click('Check my words');
+      await has(p, s.id + ' filter passes', 'found nothing to change');
+    }
+    await end(p, 'community');
+  },
+  async profile() {
+    const p = await a.open(opt);
+    await p.click('Profile');
+    await p.sleep(300);
+    await look(p, 'profile');
+    for (const l of ['time', 'streak', 'points', 'good calls', 'modules']) {
+      await p.click('About ' + l);
+      await p.sleep(350);
+      check('about ' + l, await p.js(`Boolean(document.querySelector('[role=dialog],[aria-modal]'))`));
+      await p.key('Escape');
+      await p.sleep(350);
+      if (await p.there('Close'))
+        await p.click('Close');
+      await p.sleep(200);
+    }
+    await p.click('Show all');
+    await p.sleep(150);
+    check('all achievements', !(await p.there('Show all')));
+    await look(p, 'achievements');
+    await p.click('13 to 15');
+    await p.sleep(200);
+    await p.click('Home');
+    await p.sleep(200);
+    check('age changes the spaces', !(await p.there('Parenting', true)));
+    await p.click('Profile');
+    await p.click('18 or over');
+    await p.click('Edit');
+    await p.sleep(300);
+    await look(p, 'character');
+    await p.shot(out + `char-${width}.png`);
+    for (const c of C.characters) {
+      await p.click(c.label);
+      check('character ' + c.id, await p.js(`${by(c.label).js}.getAttribute('aria-checked')==='true'`));
+    }
+    for (const b of ['Mint', 'Sky', 'Peach', 'Lavender', 'Sand', 'Mist']) {
+      await p.click(b);
+    }
+    await p.tap('input');
+    await p.js(`document.querySelector('input').select()`);
+    await p.type('Ash');
+    await p.click('Save');
+    await p.sleep(300);
+    await has(p, 'new name', 'Ash');
+    check('saved', await p.js(`(()=>{const c=JSON.parse(localStorage.getItem('gc-me')).character;return c.name==='Ash'&&c.cast===${JSON.stringify(C.characters.at(-1).id)}&&c.background===5})()`));
+    await p.click('Edit');
+    await p.click('Mint');
+    await p.click('Cancel');
+    await p.sleep(200);
+    check('cancel keeps', await p.js(`JSON.parse(localStorage.getItem('gc-me')).character.background===5`));
+    await p.click('About');
+    await p.sleep(300);
+    await look(p, 'about');
+    await has(p, 'about', 'Practice for the moments that matter');
+    await p.click('Back');
+    await p.click('Join a class');
+    await p.sleep(300);
+    await look(p, 'join');
+    await p.click('Join');
+    await has(p, 'join asks', 'Fill in the code, your name and your age.');
+    await p.click("I've joined before");
+    await p.sleep(200);
+    await look(p, 'return');
+    await p.click('Back');
+    await p.click('Back');
+    await p.sleep(200);
+    await p.click('Delete my data');
+    await p.sleep(400);
+    await look(p, 'delete');
+    await p.click('Keep');
+    await p.sleep(500);
+    check('kept', await p.has('Ash'));
+    await p.click('Delete my data');
+    await p.sleep(400);
+    await p.click('Delete');
+    await p.sleep(900);
+    check('deleted', await p.js(`!localStorage.getItem('gc-profile')&&!localStorage.getItem('gc-progress')`));
+    check('back at the start', await p.there('Join my class'));
+    await end(p, 'profile');
+  },
+  async modules() {
+    const [sh, of] = (process.env.SHARD || '0/1').split('/').map(Number);
+    const list = modulesFor(18).filter((_, i) => i % of === sh);
+    let next = 0;
+    const age = 18;
+    await Promise.all([...Array(of > 1 ? 4 : 7)].map(async (_, k) => {
+      const p = await a.open({ ...opt, reduced: true });
+      while (next < list.length) {
+        const i = next++;
+        const m = list[i];
+        const n = 'module ' + m.key;
+        try {
+          const s = enter(m.space);
+          await p.click('Home');
+          await p.click(s.name, true);
+          const g = cat.groups.find(x => x.id === m.group);
+          if (await p.there(g.name))
+            await p.click(g.name);
+          await p.click(m.name + '.', true);
+          await p.wait(() => p.there("Let's go"));
+          await look(p, n + ' intro');
+          await p.click("Let's go");
+          let steps = 0, asked = 0;
+          for (; steps < 40; steps++) {
+            await p.sleep(40);
+            if (await p.there('Next') || await p.there('Try it')) {
+              if (steps < 2)
+                await look(p, n + ' learn');
+              await p.click(await p.there('Next') ? 'Next' : 'Try it');
+              continue;
+            }
+            if (await p.there('Make the call') || await p.there('Take a moment')) {
+              const c = await p.js(`document.querySelectorAll('[role=radio]').length`);
+              const pick = (i + asked) % c;
+              await p.click({ js: `document.querySelectorAll('[role=radio]')[${pick}]` });
+              await p.wait(() => p.there('Make the call'), 120);
+              await p.click('Make the call');
+              await p.sleep(60);
+              if (await p.there('Make the call'))
+                await p.click('Make the call');
+              check(n + ' answered', await p.wait(() => p.there('Continue'), 40));
+              if (asked === 0)
+                await look(p, n + ' answer');
+              if (asked === 0 && await p.there('Compare the other answers')) {
+                await p.click('Compare the other answers');
+                await look(p, n + ' compare');
+              }
+              asked++;
+              await p.click('Continue');
+              continue;
+            }
+            break;
+          }
+          check(n + ' every question', asked === m.ids.length, asked + ' of ' + m.ids.length);
+          await p.sleep(100);
+          check(n + ' finishes', await p.there('Next: ', true) || await p.there('Back to ', true), (await p.labels()).slice(-6).join('|'));
+          await look(p, n + ' finish');
+          if (await p.there("I'll try it")) {
+            await p.click("I'll try it");
+            await p.sleep(80);
+            check(n + ' picks a time', await p.there("I'll try it") || await p.there('Add to calendar'));
+          }
+          await p.click(`Close, and go back to ${s.name}`);
+          await p.sleep(80);
+        }
+        catch (e) {
+          bad.push(n + ' stopped: ' + e.message.slice(0, 200) + ' / ' + (await p.labels()).slice(-8).join('|').slice(0, 300));
+          await p.boot();
+        }
+      }
+      await end(p, 'modules ' + k);
+    }));
+  },
+  async habit() {
+    const p = await a.open(opt);
+    const m = modulesFor(18).find(m => m.key === 'consent/touch');
+    const answers = Object.fromEntries(m.ids.map(id => [id, { first: 'best', call: 'best', choice: 0, at: new Date().toISOString() }]));
+    await p.js(`localStorage.setItem('gc-progress',${JSON.stringify(JSON.stringify(answers))})`);
+    await p.boot();
+    await p.click('Relationships', true);
+    await p.click('Touch.', true);
+    await p.sleep(400);
+    await look(p, 'finish');
+    await p.shot(out + `finish-${width}.png`);
+    const cues = await p.js(`[...document.querySelectorAll('[role=radio]')].map(e=>(e.getAttribute('aria-label')||e.innerText).trim())`);
+    check('cues', cues.length >= 2, cues.length);
+    await p.click(cues[0]);
+    await p.click("I'll try it");
+    await p.sleep(200);
+    await look(p, 'planned');
+    check('planned', await p.js(`JSON.parse(localStorage.getItem('gc-me')).plans.length===1`));
+    await p.js(`(()=>{const me=JSON.parse(localStorage.getItem('gc-me'));me.plans[0].made='2026-12-20';localStorage.setItem('gc-me',JSON.stringify(me))})()`);
+    await p.boot();
+    await p.sleep(300);
+    check('asks how it went', await p.there('I did it'));
+    await look(p, 'habit card');
+    await p.shot(out + `habit-${width}.png`);
+    await p.click('I did it');
+    await p.sleep(200);
+    check('done', await p.js(`JSON.parse(localStorage.getItem('gc-me')).plans[0].status==='done'`));
+    await p.click('Profile');
+    await has(p, 'habit on profile', 'Tried it. +15 points');
+    await p.click('Home');
+    await p.click('Relationships', true);
+    await p.click('Touch.', true);
+    await p.sleep(300);
+    await p.click('Start again');
+    await p.sleep(400);
+    check('starts again', await p.there("Let's go"));
+    await end(p, 'habit');
+  },
+};
+await Promise.all(Object.entries(jobs).filter(([n]) => !only || only.includes(n)).map(async ([n, j], i) => {
+  await new Promise(r => setTimeout(r, i * 120));
+  const t = Date.now();
+  try {
+    await j();
+  }
+  catch (e) {
+    bad.push(n + ' stopped: ' + e.message.slice(0, 400));
+  }
+  if (process.env.V)
+    console.log(n, ((Date.now() - t) / 1000).toFixed(1) + 's');
+}));
+console.log('passed', ok, 'failed', bad.length);
+bad.slice(0, +(process.env.N || 40)).forEach(x => console.log(' -', x));
+process.exitCode = bad.length ? 1 : 0;
+a.close();

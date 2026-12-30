@@ -1,6 +1,7 @@
 set: parent-school
 category: safety
 order: 1
+minAge: 18
 title: A friend from the game
 topic: Online safety
 draft: false

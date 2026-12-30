@@ -1,6 +1,7 @@
 set: parent-preschool
 category: safety
 order: 2
+minAge: 18
 title: If you get lost
 topic: Who to go to
 draft: false

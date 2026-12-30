@@ -90,17 +90,5 @@ function at(days: number, hour: number, now = new Date()): Date {
   return new Date(now.getFullYear(), now.getMonth(), now.getDate() + days, hour, 0, 0);
 }
 
-/** Good moments for the next short session, all still in the future. */
-export function nextMoments(now = new Date()): { label: string; start: Date }[] {
-  const moments = [
-    { label: 'Tonight, 8pm', start: at(0, 20, now) },
-    { label: 'Tomorrow, 8am', start: at(1, 8, now) },
-    { label: 'Tomorrow, 7pm', start: at(1, 19, now) },
-    { label: 'In two days, 7pm', start: at(2, 19, now) },
-  ];
-  // At least half an hour away, so the reminder is not already due.
-  return moments.filter((m) => m.start.getTime() - now.getTime() > 30 * 60000).slice(0, 3);
-}
-
 /** Tomorrow at 7pm, for a habit reminder. */
 export const tomorrowEvening = (now = new Date()) => at(1, 19, now);

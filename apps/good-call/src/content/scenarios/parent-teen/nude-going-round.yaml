@@ -1,6 +1,7 @@
 set: parent-teen
 category: safety
 order: 6
+minAge: 18
 title: The picture going round
 topic: Nudes at school
 draft: false

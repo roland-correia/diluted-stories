@@ -4,7 +4,7 @@ import { Body, Button, Card, Field, Heading, Notice, Screen, Small, Title } from
 import { get, messageFor, saveProfile, send, staffProfile, type Me, type Profile } from '../api';
 import { useTheme } from '../theme';
 import { StaffBar } from '../components/shell';
-import { greeting } from '../components/books';
+import { greeting } from '../progress';
 
 export interface ClassSummary {
   id: string;
@@ -100,7 +100,7 @@ export function StaffHome({
         <Notice role="alert">{newFlags === 1 ? 'A pupil may need help. One new safeguarding flag is waiting for you.' : `Pupils may need help. ${newFlags} new safeguarding flags are waiting for you.`}</Notice>
       ) : null}
       {profile.isDsl ? <Button label="Safeguarding" kind={dslToConfirm || newFlags ? 'primary' : 'secondary'} onPress={onSafeguarding} /> : null}
-      {isAdmin ? <Button label="School" kind="secondary" onPress={onAdmin} hint="Staff, settings, courses and data" /> : null}
+      {isAdmin ? <Button label="School" kind="secondary" onPress={onAdmin} hint="Staff, settings, modules and data" /> : null}
 
       {error ? (
         <>
@@ -126,9 +126,9 @@ export function StaffHome({
       <Field label="Class name" value={newName} onChangeText={setNewName} maxLength={60} placeholder="For example, Year 9 PSHE" onSubmit={() => !busy && create()} />
       <Button label={busy ? 'Making it…' : 'Make the class'} kind="secondary" onPress={create} disabled={busy} />
 
-      <Heading>Courses</Heading>
-      <Body muted>Try any episode as your pupils see it. Your answers aren't saved.</Body>
-      <Button label="Preview the courses" kind="secondary" onPress={onPreview} />
+      <Heading>Preview</Heading>
+      <Body muted>See every module as pupils do. Your answers aren't sent anywhere.</Body>
+      <Button label="Open the modules" kind="secondary" onPress={onPreview} />
     </Screen>
   );
 }

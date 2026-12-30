@@ -1,9 +1,8 @@
 ---
-// The bar along the bottom of the screen, within thumb reach: Home, Spaces, Explore and
-// Profile, then the Good Call mark on its own, which opens the About page.
+// The bar along the bottom of the screen, within thumb reach. Home is where the spaces are.
 import { href } from '../lib/paths';
 
-export type Tab = 'home' | 'spaces' | 'explore' | 'profile' | 'about';
+export type Tab = 'home' | 'search' | 'profile';
 
 interface Props {
   current?: Tab;
@@ -12,8 +11,7 @@ interface Props {
 const { current } = Astro.props;
 const items: { tab: Tab; label: string; path: string; icon: string }[] = [
   { tab: 'home', label: 'Home', path: '/', icon: '<path d="M4 11.5L12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>' },
-  { tab: 'spaces', label: 'Spaces', path: '/spaces/', icon: '<rect x="4" y="4.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4.5" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><path d="M16.75 13.6v6.3M13.6 16.75h6.3"/>' },
-  { tab: 'explore', label: 'Explore', path: '/explore/', icon: '<circle cx="11" cy="11" r="6.2"/><path d="M15.6 15.6L20 20"/>' },
+  { tab: 'search', label: 'Search', path: '/search/', icon: '<circle cx="11" cy="11" r="6.2"/><path d="M15.6 15.6L20 20"/>' },
   { tab: 'profile', label: 'Profile', path: '/profile/', icon: '<circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c0-4 3.2-6.5 7-6.5s7 2.5 7 6.5"/>' },
 ];
 ---
@@ -30,15 +28,5 @@ const items: { tab: Tab; label: string; path: string; icon: string }[] = [
         </li>
       ))
     }
-    <li class="tab-brand">
-      <a href={href('/about/')} aria-current={current === 'about' ? 'page' : undefined} aria-label="About Good Call">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 64 64">
-            <path d="M18 10H46A10 10 0 0 1 56 20V36A10 10 0 0 1 46 46H28L18 55V46A10 10 0 0 1 8 36V20A10 10 0 0 1 18 10Z"></path>
-            <path class="tick" d="M21 28.5L28.5 36L43 21"></path>
-          </svg>
-        </span>
-      </a>
-    </li>
   </ul>
 </nav>

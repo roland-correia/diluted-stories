@@ -1,6 +1,7 @@
 set: racism
 category: everyday
 order: 1
+minAge: 13
 title: On the bus
 topic: Seeing it happen
 draft: false

@@ -1,10 +1,11 @@
 set: online
-category: snap
-order: 4
+category: location
+order: 6
+minAge: 16
 title: "Posting the party"
 topic: "Location and stories"
 draft: false
-scene: party:2
+scene: party
 situation: "You're at a house party and it's a great night. You film a quick video of everyone dancing and are about to post it to your public story, location tag and all."
 question: "What is the best call?"
 options:

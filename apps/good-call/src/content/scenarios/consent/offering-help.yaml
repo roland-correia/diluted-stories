@@ -1,6 +1,7 @@
 set: consent
 category: touch
-order: 4
+order: 3
+minAge: 13
 title: A helping hand
 topic: Help and touch
 draft: false

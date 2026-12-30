@@ -1,6 +1,7 @@
 set: parent-adoption
 category: belonging
 order: 2
+minAge: 18
 title: Why can't I live with Mum?
 topic: Kinship care
 draft: false

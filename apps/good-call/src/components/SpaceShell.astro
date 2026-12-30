@@ -1,11 +1,12 @@
 ---
-// The frame around every page of a space (src/pages/spaces/[space]/): the spaces down
-// the side, then this space's channels, then the page. On a phone the spaces and the
-// channels are two rows along the top. Sections a visitor has switched off are left out
-// of the lists before the page paints (src/lib/spaces.ts, sectionsCss).
+// The frame around every page of a space (src/pages/spaces/[space]/): its name, its tabs,
+// then the page. On a wide screen the other spaces are down the side. Sections a visitor
+// has switched off are left out before the page paints (src/lib/spaces.ts, sectionsCss).
 import '../styles/spaces.css';
 import AgeGate from './AgeGate.astro';
 import SectionOff from './SectionOff.astro';
+import SpaceIcon from './SpaceIcon.astro';
+import { agesOf, agesText } from '../lib/ages';
 import { channels, spaces, isSection, type ChannelId, type Space } from '../lib/spaces';
 import { href } from '../lib/paths';
 
@@ -18,52 +19,45 @@ const { space, channel } = Astro.props;
 const off = channel && isSection(channel) ? channel : undefined;
 ---
 
-<AgeGate age={space.minAge} what="space" />
-<div class="space" data-min-age={space.minAge} style={`--c: ${space.colour}`}>
+<AgeGate ages={agesOf([space])} />
+<div class:list={['space', `hue-${space.id}`]} data-ages={agesText([space])}>
   <nav class="space-rail" aria-label="Spaces">
     <ul>
       {
         spaces.map((item) => (
-          <li>
-            <a
-              href={href(`/spaces/${item.id}/`)}
-              data-min-age={item.minAge}
-              style={`--c: ${item.colour}`}
-              aria-current={item.id === space.id ? (channel ? 'true' : 'page') : undefined}
-            >
-              <span class="space-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" set:html={item.icon} />
-              </span>
-              <span class="space-label">{item.name}</span>
+          <li data-ages={agesText([item])}>
+            <a href={href(`/spaces/${item.id}/`)} aria-current={item.id === space.id ? 'true' : undefined}>
+              <SpaceIcon id={item.id} />
+              <span>{item.name}</span>
             </a>
           </li>
         ))
       }
     </ul>
   </nav>
-  <nav class="channel-list" aria-label={`${space.name} sections`}>
-    <ul>
-      <li>
-        <a href={href(`/spaces/${space.id}/`)} aria-current={channel ? undefined : 'page'}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14M5 12h14M5 17.5h9"></path></svg>
-          <span>Latest</span>
-        </a>
-      </li>
-      {
-        space.channels.map((id) => (
-          <li>
-            <a href={href(`/spaces/${space.id}/${id}/`)} data-section={isSection(id) ? id : undefined} data-min-age={id === 'community' ? 18 : undefined} aria-current={channel === id ? 'page' : undefined}>
-              <svg viewBox="0 0 24 24" aria-hidden="true" set:html={channels[id].icon} />
-              <span>{channels[id].name}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
-  <div class="space-body">
+  <div class="space-main">
+    <header class="space-head">
+      <a class="iconbtn round" href={href('/')} aria-label="Back to Home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+      </a>
+      <h1>{space.name}{channel && <span class="visually-hidden">: {channels[channel].name}</span>}</h1>
+    </header>
+    <nav class="tabs" aria-label={space.name}>
+      <ul>
+        <li><a href={href(`/spaces/${space.id}/`)} aria-current={channel ? undefined : 'page'}>Modules</a></li>
+        {
+          space.channels.map((id) => (
+            <li data-section={isSection(id) ? id : undefined} data-ages={id === 'community' ? '18' : undefined}>
+              <a href={href(`/spaces/${space.id}/${id}/`)} aria-current={channel === id ? 'page' : undefined}>
+                {channels[id].name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
     {off && <SectionOff id={off} name={channels[off].name} />}
-    <div class="space-content" data-section={off}>
+    <div class="space-content" data-section={off} tabindex="-1">
       <slot />
     </div>
   </div>

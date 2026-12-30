@@ -11,7 +11,7 @@ interface Props {
 const { game } = Astro.props;
 ---
 
-<a class="game-card" href={href(`/games/${game.id}/`)} data-game-card={game.id} style={`--c: ${game.colour}`}>
+<a class="game-card hue-work" href={href(`/games/${game.id}/`)} data-game-card={game.id}>
   <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={game.icon} /></span>
   <span class="game-card-text">
     <b>{game.name}</b>

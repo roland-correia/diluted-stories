@@ -1,6 +1,7 @@
 set: consent
-category: nights
+category: alcohol
 order: 3
+minAge: 18
 title: Down it
 topic: Drinking pressure
 draft: false

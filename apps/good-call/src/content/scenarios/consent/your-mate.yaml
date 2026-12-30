@@ -1,6 +1,7 @@
 set: consent
-category: nights
+category: alcohol
 order: 6
+minAge: 18
 title: Your mate
 topic: Calling out a friend
 draft: false

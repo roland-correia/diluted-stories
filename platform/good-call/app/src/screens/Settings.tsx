@@ -117,7 +117,7 @@ export function Settings({ profile, onBack, onSignedOut }: { profile: Profile; o
         <>
           <Body>Signed in as {profile.name}.</Body>
           <Heading>Data</Heading>
-          <Body muted>Your teacher can see whether you've started, and how many in your class have finished each episode. Your own answers are only shown to them as part of the whole class, unless your school has chosen otherwise.</Body>
+          <Body muted>Your teacher can see whether you've started, and how many in your class have finished each module. Your own answers are only shown to them as part of the whole class, unless your school has chosen otherwise.</Body>
           <Button label="Download my data" kind="secondary" onPress={exportData} />
           {/* A pupil has no password: only a code from their teacher lets them back in. */}
           {confirmLeave ? (
@@ -128,7 +128,7 @@ export function Settings({ profile, onBack, onSignedOut }: { profile: Profile; o
                   {unsent === 1 ? 'it will' : 'they will'} be lost. Connect to the internet and come back here first: {unsent === 1 ? 'it' : 'they'} will be sent.
                 </Notice>
               ) : null}
-              <Notice role="alert">To come back to this account, you'll need a return code from your teacher. Your answers stay saved for you. Your character, habits, saved courses, streak and time spent learning are only on this device, and will be removed.</Notice>
+              <Notice role="alert">To come back to this account, you'll need a return code from your teacher. Your answers stay saved for you. Your character, habits, points, streak and time spent learning are only on this device, and will be removed.</Notice>
               <Button label="Sign out" kind="danger" onPress={leave} disabled={busy} />
               <Button label="Stay signed in" kind="secondary" onPress={() => setConfirmLeave(false)} />
             </Reveal>

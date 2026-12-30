@@ -1,6 +1,7 @@
 set: administrator
 category: asking
 order: 3
+minAge: 16
 title: The open-plan office
 topic: Reasonable adjustments
 draft: false

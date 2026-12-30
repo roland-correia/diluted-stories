@@ -1,6 +1,7 @@
 set: administrator
 category: priorities
 order: 1
+minAge: 16
 title: Two things by three o'clock
 topic: Prioritising
 draft: false

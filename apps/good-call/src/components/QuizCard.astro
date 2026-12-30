@@ -1,10 +1,8 @@
 ---
-// One scenario as a question: where it happens (an illustrated scene, or the
-// conversation on a phone screen), the situation, the choices, and the reason for
-// each. Used as a step in a course's reader, and on a scenario's own page.
-// src/scripts/scenario.ts makes it work, src/scripts/scene.ts draws the scene with
-// the visitor's own character in it, and src/scripts/cast.ts puts their name in
-// the question.
+// One question, as a step in a module's reader: where it happens (an illustrated scene, or
+// the conversation on a phone screen), the situation, the choices, and the reason for each.
+// src/scripts/scenario.ts makes it work, src/scripts/scene.ts draws the scene with the
+// visitor's own character in it, and src/scripts/names.ts puts their name in the question.
 import Scene from './Scene.astro';
 import Chat from './Chat.astro';
 import { slugOf, type Scenario } from '../lib/scenarios';
@@ -16,18 +14,12 @@ import { say } from '../lib/voice-clips';
 
 interface Props {
   entry: Scenario;
-  /** The small line above the title, such as the module's name. */
-  label: string;
-  /** 'page' when the scenario has a page to itself, so its title is the page heading. */
-  as?: 'page' | 'card';
 }
 
-const { entry, label, as = 'card' } = Astro.props;
+const { entry } = Astro.props;
 const scenario = entry.data;
 const slug = slugOf(entry);
 const paragraphs = scenario.situation.trim().split(/\n\s*\n/);
-const Title = as === 'page' ? 'h1' : 'h2';
-const Takeaway = as === 'page' ? 'h2' : 'h3';
 const scene = sceneFor(entry.id, scenario.set, scenario.category, scenario.scene);
 // What Listen says, as clips made in advance: before the call, and after it for each answer.
 const narration = questionNarration(entry);
@@ -42,12 +34,9 @@ const narration = questionNarration(entry);
   data-say-good={say(narration.good) || undefined}
   data-say-takeaway={say(narration.takeaway) || undefined}
 >
-  <header class="quiz-head">
-    <p class="kicker">{label}</p>
-    <Title class="quiz-title" tabindex="-1">{scenario.title}</Title>
-  </header>
+  <h2 class="quiz-title" tabindex="-1">{scenario.title}</h2>
 
-  {scenario.chat ? <Chat chat={scenario.chat} /> : <Scene spec={scene} seed={entry.id} />}
+  {scenario.chat ? <Chat chat={scenario.chat} /> : <Scene spec={scene} />}
 
   <div class="prose situation">
     {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
@@ -80,7 +69,7 @@ const narration = questionNarration(entry);
               <b class="why-head">
                 <span class="why-mark" aria-hidden="true">{calls[option.call].mark}</span>
                 <span>{calls[option.call].label}</span>
-                <small class="why-points" data-why-points hidden></small>
+                <small class="why-points" role="img" data-why-points hidden></small>
               </b>
               <p>{option.why}</p>
             </div>
@@ -90,7 +79,6 @@ const narration = questionNarration(entry);
     </fieldset>
 
     <p class="hint" data-hint role="alert" hidden>Pick the answer closest to what you would do.</p>
-    <p class="hint" data-slow role="status" hidden>Take a moment: have you read them all? Tap again when you're sure.</p>
     <button class="btn block" data-check hidden>Make the call</button>
     <button type="button" class="btn ghost block" data-show-all hidden>Compare the other answers</button>
   </form>
@@ -99,10 +87,9 @@ const narration = questionNarration(entry);
 
   <div data-after>
     <section class="principle">
-      <Takeaway>Key takeaway</Takeaway>
-      <p><mark class="hl">{scenario.principle}</mark></p>
+      <h3>Key takeaway</h3>
+      <p>{scenario.principle}</p>
     </section>
-    <slot name="after" />
   </div>
 
   <button type="button" class="textbtn skip" data-skip hidden>Skip for now</button>

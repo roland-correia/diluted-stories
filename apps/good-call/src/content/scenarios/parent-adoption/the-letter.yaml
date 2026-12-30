@@ -1,6 +1,7 @@
 set: parent-adoption
 category: identity
 order: 4
+minAge: 18
 title: The yearly letter
 topic: Letterbox contact
 draft: false

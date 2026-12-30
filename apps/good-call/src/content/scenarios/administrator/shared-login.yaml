@@ -1,6 +1,7 @@
 set: administrator
 category: trust
 order: 3
+minAge: 16
 title: Can I borrow your login?
 topic: Security and saying no
 draft: false

@@ -1,6 +1,7 @@
 set: consent
-category: nights
+category: alcohol
 order: 2
+minAge: 18
 title: You bought the drink
 topic: Bars and expectations
 draft: false

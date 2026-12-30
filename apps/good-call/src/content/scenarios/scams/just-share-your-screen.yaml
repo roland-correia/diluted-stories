@@ -1,10 +1,11 @@
 set: scams
-category: people
+category: impostors
 order: 4
+minAge: 13
 title: "Just share your screen"
 topic: "Remote access"
 draft: false
-scene: desk:0
+scene: desk
 situation: "A pop-up says Mr Khan's laptop has a virus, and gives a helpline. The person who answers is patient and kind, and asks him to install an app so they can \"see the problem\"."
 question: "What is the best call?"
 options:

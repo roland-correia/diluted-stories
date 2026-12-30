@@ -1,10 +1,11 @@
 set: online
 category: feeds
-order: 3
+order: 6
+minAge: 16
 title: "The pile-on"
 topic: "Online cruelty"
 draft: false
-scene: desk:0
+scene: desk
 situation: "Someone in your year posted a video of themselves singing. The comments have turned nasty, and your mates want you to add one."
 question: "What is the best call?"
 options:

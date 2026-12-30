@@ -1,0 +1,66 @@
+[
+  {
+    "id": "braids",
+    "label": "Long braids, gold earrings and a yellow cardigan"
+  },
+  {
+    "id": "hijab",
+    "label": "Teal hijab and a striped top"
+  },
+  {
+    "id": "afro",
+    "label": "Afro and a green hoodie"
+  },
+  {
+    "id": "ginger",
+    "label": "Wavy red hair, freckles and dungarees"
+  },
+  {
+    "id": "turban",
+    "label": "Blue turban, full beard and a cream shirt"
+  },
+  {
+    "id": "bob",
+    "label": "Black bob, glasses and a pink polo neck"
+  },
+  {
+    "id": "curls",
+    "label": "Long brown curls and an orange T-shirt"
+  },
+  {
+    "id": "silver",
+    "label": "Short grey hair, glasses and a purple knitted vest"
+  },
+  {
+    "id": "fade",
+    "label": "Short fade and a red varsity jacket"
+  },
+  {
+    "id": "long",
+    "label": "Long dark hair and a blue top"
+  },
+  {
+    "id": "blond",
+    "label": "Blond hair and a navy jumper"
+  },
+  {
+    "id": "puffs",
+    "label": "Hair in two puffs, vitiligo and a purple top"
+  },
+  {
+    "id": "curtains",
+    "label": "Brown curtains, a blue hearing aid and a green top"
+  },
+  {
+    "id": "locs",
+    "label": "Locs, a goatee and a striped blue shirt"
+  },
+  {
+    "id": "beanie",
+    "label": "Mustard beanie and a grey jumper"
+  },
+  {
+    "id": "moustache",
+    "label": "Bald, with a grey moustache and a red bow tie"
+  }
+]

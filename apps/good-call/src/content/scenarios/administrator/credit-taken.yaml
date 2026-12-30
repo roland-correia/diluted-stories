@@ -1,6 +1,7 @@
 set: administrator
 category: people
 order: 4
+minAge: 16
 title: That was my idea
 topic: Credit for your work
 draft: false

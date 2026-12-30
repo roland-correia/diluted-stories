@@ -1,6 +1,7 @@
 set: parent-toddler
 category: growing
 order: 2
+minAge: 18
 title: Only a few words
 topic: Speech and language
 draft: false

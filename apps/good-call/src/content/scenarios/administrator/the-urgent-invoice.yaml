@@ -1,10 +1,11 @@
 set: administrator
 category: trust
 order: 5
+minAge: 16
 title: "The urgent invoice"
 topic: "Phishing"
 draft: false
-scene: office:0
+scene: office
 situation: "An email from your director's name says: \"Urgent. I'm in meetings all day. Please pay this supplier invoice today and don't call, just email me back.\" The bank details are new."
 question: "What is the best call?"
 options:

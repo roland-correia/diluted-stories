@@ -12,7 +12,8 @@ interface Pupil {
   withdrawnFromSexEducation: boolean;
 }
 
-interface CourseModules {
+/** A group of modules, as the server sends it. */
+interface ModuleGroup {
   id: string;
   name: string;
   modules: { id: string; name: string; sexEducation: boolean }[];
@@ -28,7 +29,7 @@ interface ClassData {
   class: { id: string; name: string; code: string; teacher: string | null };
   students: Pupil[];
   releases: Release[];
-  courses: CourseModules[];
+  courses: ModuleGroup[];
   now: string;
 }
 
@@ -163,10 +164,10 @@ export function ClassDetail({ classId, onBack }: { classId: string; onBack: () =
           <Small>{p.started ? 'Started' : 'Not started yet'}</Small>
           <Toggle
             label="Withdrawn from sex education"
-            hint="At a parent's request. Hides those episodes for this pupil."
+            hint="At a parent's request. Hides those modules from this pupil."
             value={p.withdrawnFromSexEducation}
             disabled={busy}
-            onChange={(v) => act(() => send('PATCH', `/v1/classes/${classId}/students/${p.id}`, { withdrawnFromSexEducation: v }), v ? `${p.name} won't see sex education episodes.` : `${p.name} will see every episode.`)}
+            onChange={(v) => act(() => send('PATCH', `/v1/classes/${classId}/students/${p.id}`, { withdrawnFromSexEducation: v }), v ? `${p.name} won't see sex education modules.` : `${p.name} will see every module.`)}
           />
           {returning?.id === p.id ? (
             <Reveal>
@@ -197,17 +198,17 @@ export function ClassDetail({ classId, onBack }: { classId: string; onBack: () =
       <Heading>Results</Heading>
       <ResultsView results={results} />
 
-      <Heading>Episodes</Heading>
-      <Body muted>Every episode is open unless you choose to release a course one episode at a time.</Body>
-      {data.courses.map((course) => (
-        <CourseReleases
-          key={course.id}
-          course={course}
-          releases={data.releases.filter((r) => r.courseId === course.id)}
+      <Heading>Modules</Heading>
+      <Body muted>Every module is open, unless you open a group one module at a time.</Body>
+      {data.courses.map((group) => (
+        <GroupReleases
+          key={group.id}
+          group={group}
+          releases={data.releases.filter((r) => r.courseId === group.id)}
           now={data.now}
           busy={busy}
-          onOpen={(moduleId) => act(() => send('POST', `/v1/classes/${classId}/releases`, { courseId: course.id, moduleId, releaseAt: new Date().toISOString() }), 'Opened.')}
-          onOpenAll={() => act(() => send('DELETE', `/v1/classes/${classId}/releases?course=${encodeURIComponent(course.id)}`), `Every episode of ${course.name} is open.`)}
+          onOpen={(moduleId) => act(() => send('POST', `/v1/classes/${classId}/releases`, { courseId: group.id, moduleId, releaseAt: new Date().toISOString() }), 'Opened.')}
+          onOpenAll={() => act(() => send('DELETE', `/v1/classes/${classId}/releases?course=${encodeURIComponent(group.id)}`), `Every module in ${group.name} is open.`)}
         />
       ))}
 
@@ -271,15 +272,15 @@ function ResultsView({ results }: { results: Results | null }) {
   );
 }
 
-function CourseReleases({
-  course,
+function GroupReleases({
+  group,
   releases,
   now,
   busy,
   onOpen,
   onOpenAll,
 }: {
-  course: CourseModules;
+  group: ModuleGroup;
   releases: Release[];
   now: string;
   busy: boolean;
@@ -297,9 +298,9 @@ function CourseReleases({
   };
   return (
     <Card>
-      <Text allowFontScaling={false} style={{ ...t.font(700), color: t.ink, ...t.text(18) }}>{course.name}</Text>
-      <Small>{held ? 'Released one episode at a time.' : 'Every episode is open.'}</Small>
-      {course.modules.map((m) => {
+      <Text allowFontScaling={false} style={{ ...t.font(700), color: t.ink, ...t.text(18) }}>{group.name}</Text>
+      <Small>{held ? 'Opened one at a time.' : 'Every module is open.'}</Small>
+      {group.modules.map((m) => {
         const s = status(m.id);
         return (
           <View key={m.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap', paddingVertical: 4 }}>
@@ -315,9 +316,9 @@ function CourseReleases({
         );
       })}
       {held ? (
-        <Button label="Open every episode" kind="secondary" onPress={onOpenAll} disabled={busy} />
-      ) : course.modules[0] ? (
-        <Button label="Release one at a time" kind="secondary" onPress={() => onOpen(course.modules[0].id)} disabled={busy} hint="Opens the first episode and holds back the rest until you open them" />
+        <Button label="Open every module" kind="secondary" onPress={onOpenAll} disabled={busy} />
+      ) : group.modules[0] ? (
+        <Button label="Open one at a time" kind="secondary" onPress={() => onOpen(group.modules[0].id)} disabled={busy} hint="Opens the first, and holds back the rest until you open them" />
       ) : null}
     </Card>
   );

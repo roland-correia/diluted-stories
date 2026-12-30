@@ -1,10 +1,12 @@
-set: online-teen
-category: ai
-order: 2
+set: online
+category: fakes
+order: 4
+minAge: 13
+maxAge: 15
 title: "\"Want me to do anyone?\""
 topic: "\"Nudify\" apps"
 draft: false
-scene: school:teen
+scene: school
 situation: "At lunch, a boy in your year shows you an app that turns any photo into a fake nude. \"Want me to do anyone?\" he asks, scrolling through a classmate's photos."
 question: "What is the best call?"
 options:

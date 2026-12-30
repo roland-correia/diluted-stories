@@ -1,6 +1,7 @@
 set: consent
-category: nights
+category: alcohol
 order: 4
+minAge: 18
 title: Make it a double
 topic: Drinks and spiking
 draft: false

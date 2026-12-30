@@ -1,6 +1,7 @@
-set: consent
-category: texting
+set: dating
+category: messages
 order: 8
+minAge: 16
 title: The 1am text
 topic: Alcohol and messages
 draft: false

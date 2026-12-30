@@ -1,10 +1,11 @@
 set: scams
 category: shopping
 order: 2
+minAge: 13
 title: "A deposit to hold it"
 topic: "Renting"
 draft: false
-scene: desk:0
+scene: desk
 situation: "Sam, 19, is looking for a room near college. One is lovely and cheap. The landlord is abroad, so there can't be a viewing, but £400 today will hold it."
 question: "What is the best call?"
 options:

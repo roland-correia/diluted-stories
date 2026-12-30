@@ -1,6 +1,7 @@
 set: parent-preschool
 category: feelings
 order: 3
+minAge: 18
 title: He hit his sister
 topic: Anger
 draft: false

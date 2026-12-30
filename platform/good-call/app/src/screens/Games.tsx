@@ -6,14 +6,17 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, AppState, Pressable, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
 import { SvgXml } from 'react-native-svg';
-import { GameIcon } from '../components/GameCards';
+import { Bullets, Group, ModuleCard } from '../components/cards';
+import { GameTile } from '../components/GameCards';
 import { Disclosure, RoundButton, Segmented, useOpenSettings } from '../components/shell';
 import { countAnswer, getRecord, saveGames, useRecord } from '../learner';
 import { useLibrary } from '../library';
 import { useNav } from '../nav';
+import { useSpaces } from '../spaces';
 import { useTheme } from '../theme';
 import { Button, COLUMN, Kicker, Notice, Reveal, Screen, T, Toggle } from '../ui';
 import { speak, stopSpeaking, useVoiceStatus } from '../voice';
+import { NotForYou, SectionOff } from './Space';
 import {
   channels,
   dayKey,
@@ -150,7 +153,9 @@ export function GameScreen({ id }: { id: GameId | 'mix' }) {
     void speak([{ clips: null, text }], 'device');
   }
 
-  const back = () => (nav.canGoBack ? nav.back() : nav.reset({ name: 'tabs', tab: 'spaces' }));
+  const { open, shows } = useSpaces();
+  const allowed = open.some((s) => s.id === 'work');
+  const back = () => (nav.canGoBack ? nav.back() : nav.open({ name: 'space', id: 'work', channel: 'games' }));
   const filled = phase === 'play' && round.current ? round.current.results.length / round.current.length : 0;
   const bar = (
     <View style={{ width: '100%', maxWidth: COLUMN + t.rem * 2.3, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: t.rem * 4, paddingHorizontal: t.rem * 1.15 }}>
@@ -173,11 +178,12 @@ export function GameScreen({ id }: { id: GameId | 'mix' }) {
           {left ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : "Time's up"}
         </T>
       ) : null}
-      {phase === 'play' ? <RoundButton label={status === 'idle' ? 'Listen' : 'Stop'} icon={status === 'idle' ? 'play' : 'stop'} pressed={status !== 'idle'} pulse={status === 'preparing'} tone="blue" onPress={listen} /> : null}
+      {phase === 'play' ? <RoundButton label={status === 'idle' ? 'Listen' : 'Stop listening'} icon={status === 'idle' ? 'play' : 'stop'} pressed={status !== 'idle'} pulse={status === 'preparing'} onPress={listen} /> : null}
       <RoundButton label="Settings" text="Aa" onPress={openSettings} />
     </View>
   );
 
+  if (!allowed || !shows('games')) return <Screen header={bar}>{allowed ? <SectionOff id="games" /> : <NotForYou free={false} />}</Screen>;
   if (phase === 'intro')
     return (
       <Screen key="intro" header={bar} footer={<Button label="Start" onPress={start} />}>
@@ -232,7 +238,7 @@ export function GameScreen({ id }: { id: GameId | 'mix' }) {
       {q.table ? <TableView table={q.table} /> : null}
       {q.chat ? <Talk chat={q.chat} /> : null}
       {q.figures ? <Figures figures={q.figures} /> : null}
-      {q.kind === 'rota' ? <List items={q.clues.map((c) => c.text)} /> : null}
+      {q.kind === 'rota' ? <Bullets items={q.clues.map((c) => c.text)} /> : null}
       <View style={{ gap: t.rem * 0.65 }}>
         <T size="lg" w={700} lh={1.3} header>
           {q.ask}
@@ -250,7 +256,7 @@ export function GameScreen({ id }: { id: GameId | 'mix' }) {
       {q.kind === 'rota' && !done
         ? q.steps.slice(0, draft.steps).map((s, i) => (
             <Reveal key={i}>
-              <View style={{ padding: t.rem * 0.8, borderRadius: 14, backgroundColor: t.accentSoft }}>
+              <View style={{ padding: t.rem * 0.8, borderRadius: 12, backgroundColor: t.accentSoft }}>
                 <T size="sm" lh={1.55}>
                   {s.why}
                 </T>
@@ -276,21 +282,18 @@ export function GameScreen({ id }: { id: GameId | 'mix' }) {
 
 function Intro({ id }: { id: GameId | 'mix' }) {
   const t = useTheme();
-  const nav = useNav();
-  const library = useLibrary();
+  const { byKey } = useLibrary();
   const record = useRecord().games;
   const game = id === 'mix' ? undefined : gameOf(id);
-  const courses = (game?.courses ?? []).map((c) => library.byId(c)?.course).filter((c) => c !== undefined);
+  const practise = game ? byKey(game.module) : undefined;
   return (
     <>
-      <GameIcon svg={game?.icon ?? channels.games.icon} colour={game?.colour ?? '#005c4c'} size={t.rem * 4} />
+      <GameTile svg={game?.icon ?? channels.games.icon} size={t.rem * 4} solid />
       <View style={{ gap: 6 }}>
-        <T size="2xl" w={700} lh={1.2} header style={{ letterSpacing: -0.5 }}>
+        <T size="2xl" w={700} lh={1.2} header>
           {game?.name ?? 'Mix'}
         </T>
-        <T size="md" color={t.muted} lh={1.5}>
-          {game?.blurb ?? 'Five questions from five different games. What you missed before comes first.'}
-        </T>
+        <T color={t.muted}>{game?.blurb ?? 'Five questions from five different games. What you missed before comes first.'}</T>
       </View>
       <T reading>{game?.why ?? `Mixing the kinds is harder than doing one at a time, and it helps you remember for longer.${t.settings.rewards === 'hide' ? '' : ` Finish a mix to collect ${POINTS.dailyMix} points, once a day.`}`}</T>
       {game ? (
@@ -302,26 +305,15 @@ function Intro({ id }: { id: GameId | 'mix' }) {
           note="It moves up after three right in a row, and down after two misses."
         />
       ) : null}
-      <Toggle label="Use a clock" hint="Off unless you want it. If time runs out, you can carry on." value={record.clock} onChange={(clock) => saveGames({ ...record, clock })} />
-      <Titled title="Tips">
-        <List items={game?.tips ?? ['Work out which kind of question it is before you start.', 'Read the explanation, even when you were right.', 'A missed day costs nothing. Come back when you can.']} />
-      </Titled>
-      {courses.map((course) => (
-        <Pressable
-          key={course.id}
-          accessibilityRole="button"
-          accessibilityLabel={`${course.name}. The course this goes with`}
-          onPress={() => nav.push({ name: 'course', id: course.id })}
-          style={({ pressed }) => ({ gap: 3, padding: t.rem, borderRadius: 20, borderWidth: 1, borderColor: pressed ? t.accent : t.line, backgroundColor: t.surface })}
-        >
-          <T w={700} lh={1.35}>
-            {course.name}
-          </T>
-          <T size="sm" color={t.muted}>
-            The course this goes with
-          </T>
-        </Pressable>
-      ))}
+      <Toggle label="Use a clock" hint="You can carry on if time runs out." value={record.clock} onChange={(clock) => saveGames({ ...record, clock })} />
+      <Group title="Tips">
+        <Bullets items={game?.tips ?? ['Work out which kind of question it is before you start.', 'Read the explanation, even when you were right.', 'A missed day costs nothing. Come back when you can.']} />
+      </Group>
+      {practise?.open ? (
+        <Group title="Module">
+          <ModuleCard module={practise} />
+        </Group>
+      ) : null}
     </>
   );
 }
@@ -333,7 +325,7 @@ function End({ id, round, inTime }: { id: GameId | 'mix'; round: Round; inTime: 
   return (
     <>
       <View style={{ gap: 6 }}>
-        <T size="2xl" w={700} lh={1.2} header style={{ letterSpacing: -0.5 }}>
+        <T size="2xl" w={700} lh={1.2} header>
           {title}
         </T>
         <T size="md" color={t.muted} lh={1.5}>
@@ -342,14 +334,14 @@ function End({ id, round, inTime }: { id: GameId | 'mix'; round: Round; inTime: 
       </View>
       {id === 'mix' ? <Notice>{`Today's mix is done.${t.settings.rewards === 'hide' ? '' : ` It earns ${POINTS.dailyMix} points, once a day.`}`}</Notice> : null}
       {strong.length ? (
-        <Titled title="Going well">
-          <List items={strong} />
-        </Titled>
+        <Group title="Going well">
+          <Bullets items={strong} />
+        </Group>
       ) : null}
       {again.length ? (
-        <Titled title="Coming back tomorrow">
-          <List items={again} />
-        </Titled>
+        <Group title="Coming back tomorrow">
+          <Bullets items={again} />
+        </Group>
       ) : null}
       {inTime !== null ? (
         <T size="sm" color={t.muted}>
@@ -364,7 +356,7 @@ function Explained({ done: { feedback: f, notes } }: { done: Done }) {
   const t = useTheme();
   const c = t[f.call];
   return (
-    <View style={{ borderRadius: 20, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface, overflow: 'hidden' }}>
+    <View style={{ borderRadius: 18, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface, overflow: 'hidden' }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: t.rem * 0.85, paddingHorizontal: t.rem, backgroundColor: c.bg }}>
         <View style={{ width: t.rem * 1.75, height: t.rem * 1.75, borderRadius: t.rem, backgroundColor: c.ink, alignItems: 'center', justifyContent: 'center' }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
           <T size="sm" w={800} lh={1.2} color={c.bg}>
@@ -391,7 +383,7 @@ function Explained({ done: { feedback: f, notes } }: { done: Done }) {
         {f.method.length ? (
           <View style={{ gap: 6 }}>
             <T w={700}>How to get there</T>
-            <List items={f.method} />
+            <Bullets items={f.method} />
           </View>
         ) : null}
         {f.others.length ? (
@@ -421,36 +413,6 @@ function Explained({ done: { feedback: f, notes } }: { done: Done }) {
 
 // ---------------------------------------------------------------- what is asked
 
-function Titled({ title, children }: { title: string; children: ReactNode }) {
-  const t = useTheme();
-  return (
-    <View style={{ gap: t.rem * 0.6 }}>
-      <T size="lg" w={700} lh={1.2} header>
-        {title}
-      </T>
-      {children}
-    </View>
-  );
-}
-
-function List({ items }: { items: string[] }) {
-  const t = useTheme();
-  return (
-    <View style={{ gap: 8 }}>
-      {items.map((item, i) => (
-        <View key={i} style={{ flexDirection: 'row', gap: 10 }} accessible accessibilityLabel={item}>
-          <T color={t.accent} w={800}>
-            •
-          </T>
-          <T reading style={{ flex: 1 }}>
-            {item}
-          </T>
-        </View>
-      ))}
-    </View>
-  );
-}
-
 function Drawing({ figure, size, color }: { figure: Figure; size?: number; color?: string }) {
   const t = useTheme();
   const ink = color ?? t.ink;
@@ -464,7 +426,7 @@ function Drawing({ figure, size, color }: { figure: Figure; size?: number; color
 
 function Figures({ figures: { items } }: { figures: { items: Figure[]; grid: boolean } }) {
   const t = useTheme();
-  const box = { width: '31%', aspectRatio: 1, borderRadius: 14, alignItems: 'center', justifyContent: 'center' } as const;
+  const box = { width: '31%', aspectRatio: 1, borderRadius: 12, alignItems: 'center', justifyContent: 'center' } as const;
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: '3.5%', rowGap: t.rem * 0.6, width: '100%', maxWidth: t.rem * 20, alignSelf: 'center' }}>
       {items.map((f, i) => (
@@ -484,7 +446,7 @@ function Figures({ figures: { items } }: { figures: { items: Figure[]; grid: boo
 function TableView({ table }: { table: NonNullable<GameQuestion['table']> }) {
   const t = useTheme();
   return (
-    <View style={{ borderRadius: 16, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface, paddingHorizontal: t.rem * 0.9, paddingBottom: 6 }}>
+    <View style={{ borderRadius: 18, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface, paddingHorizontal: t.rem * 0.9, paddingBottom: 6 }}>
       <T size="sm" w={700} style={{ paddingTop: 12, paddingBottom: 4 }}>
         {table.caption}
       </T>
@@ -513,7 +475,7 @@ function Talk({ chat }: { chat: NonNullable<GameQuestion['chat']> }) {
   const name = chat.with.split(',')[0];
   const dark = t.scheme === 'dark';
   return (
-    <View style={{ alignSelf: 'center', width: '100%', maxWidth: t.rem * 24, gap: 8, padding: 12, borderRadius: 28, borderWidth: 1, borderColor: t.line, backgroundColor: t.ground }}>
+    <View style={{ alignSelf: 'center', width: '100%', maxWidth: t.rem * 24, gap: 8, padding: 12, borderRadius: 24, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface }}>
       {chat.lines.map((line, i) => {
         const mine = line.from === 'me';
         return (
@@ -521,9 +483,9 @@ function Talk({ chat }: { chat: NonNullable<GameQuestion['chat']> }) {
             key={i}
             accessible
             accessibilityLabel={`${mine ? 'You' : name}: ${line.text}`}
-            style={{ alignSelf: mine ? 'flex-end' : 'flex-start', maxWidth: '84%', paddingVertical: 8, paddingHorizontal: 14, borderRadius: 18, borderBottomRightRadius: mine ? 6 : 18, borderBottomLeftRadius: mine ? 18 : 6, backgroundColor: mine ? '#2f6690' : dark ? '#233029' : '#e7ebee' }}
+            style={{ alignSelf: mine ? 'flex-end' : 'flex-start', maxWidth: '84%', paddingVertical: 8, paddingHorizontal: 14, borderRadius: 18, borderBottomRightRadius: mine ? 6 : 18, borderBottomLeftRadius: mine ? 18 : 6, backgroundColor: mine ? '#2f6690' : dark ? '#2a3331' : '#e7ebee' }}
           >
-            <T lh={1.4} color={mine ? '#ffffff' : dark ? '#eef3ec' : '#16202a'}>
+            <T lh={1.4} color={mine ? '#ffffff' : dark ? '#f2f5f3' : '#16202a'}>
               {line.text}
             </T>
           </View>

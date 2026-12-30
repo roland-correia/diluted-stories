@@ -1,6 +1,7 @@
 set: racism
 category: family
-order: 3
+order: 2
+minAge: 18
 title: A word he used at school
 topic: Children
 draft: false

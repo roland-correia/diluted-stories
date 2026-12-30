@@ -1,6 +1,7 @@
 set: racism
 category: online
-order: 4
+order: 5
+minAge: 16
 title: In your inbox
 topic: When it is aimed at you
 draft: false

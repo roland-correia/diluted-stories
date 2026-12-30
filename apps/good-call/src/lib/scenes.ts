@@ -1,21 +1,13 @@
-// Illustrated scenes: a drawing of where a scenario happens, with the
-// visitor's own character in it and, often, someone else. They replace stock
-// photos, so every scenario looks like part of the same story.
+// Illustrated scenes: a drawing of where a situation happens, with the visitor's own
+// character in it. They replace stock photos, so every module looks like part of the same
+// story, and nobody else's face stands for the people in it.
 //
-// - A scene is a setting (a café, a bus stop, a bedroom at night...) and a cast.
-// - Drawn in the browser by src/scripts/scene.ts from a short description in the
-//   page (data-scene="cafe", data-cast="1", data-seed="consent/hug-hello"), so the
-//   pages stay small and the visitor's own character can be put in.
-// - The other people come from the painted cast (src/lib/cast.ts), picked by the seed,
-//   so the same scenario always shows the same faces. They appear once enough of the cast
-//   is painted; until then, the visitor's character is on their own.
+// - Drawn in the browser by src/scripts/scene.ts from a short description in the page
+//   (data-scene="cafe"), so the pages stay small and the visitor's character can be put in.
+//   The app draws the same scenes from the same description.
 // - Decorative: everything a scene shows is also said in the text.
 //
 // Every scene is drawn in a 360 x 200 box, with the floor at y = 195.
-
-import { characterSvg } from '../scripts/avatar';
-import { castOfAge, type CastId } from './cast';
-import { defaultCharacter } from './game';
 
 export const settings = [
   'cafe', 'bar', 'party', 'club', 'street', 'busstop', 'train', 'bedroom', 'living', 'kitchen',
@@ -23,109 +15,27 @@ export const settings = [
 ] as const;
 export type Setting = (typeof settings)[number];
 
-/**
- * Who is in the scene, besides the visitor:
- * '0' nobody, '1' one person, '2' two people, 'child' a child, 'baby' a baby,
- * 'teen' a teenager (drawn a little smaller than an adult).
- */
-export const casts = ['0', '1', '2', 'child', 'baby', 'teen'] as const;
-export type Cast = (typeof casts)[number];
-
 export interface SceneSpec {
   setting: Setting;
-  cast: Cast;
+  /** With a baby: in the cot in the nursery, and on a play mat anywhere else. */
+  baby?: boolean;
 }
 
-// ---------------------------------------------------------------- a seeded random
+/** How tall the character stands in a scene, from the chest up. */
+const TALL = 152;
 
-function hash(text: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < text.length; i++) {
-    h ^= text.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-
-function random(seed: string) {
-  let state = hash(seed) || 1;
-  return () => {
-    // xorshift32: small, fast and good enough for picking hair colours.
-    state ^= state << 13;
-    state ^= state >>> 17;
-    state ^= state << 5;
-    return (state >>> 0) / 4294967296;
-  };
-}
-
-const oneOf = <T>(rand: () => number, list: readonly T[]): T => list[Math.floor(rand() * list.length)];
-
-// ---------------------------------------------------------------- people
-
-const FLOOR = 195;
-
-/** A full-length character standing with their feet on the floor, centred on x. */
-function figure(cast: CastId | string, x: number, height: number, extra = ''): string {
-  const width = (height * 120) / 222;
-  const drawn = characterSvg({ cast }, { poses: ['idle', 'blink'] });
-  const inner = drawn.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
-  // Keep the drawing's own classes (a painted character is "char char-art").
-  const classes = /^<svg[^>]*\sclass="([^"]*)"/.exec(drawn)?.[1] ?? 'char';
-  // The drawing's feet are at y 214 of 222.
-  const top = FLOOR - (height * 214) / 222;
-  return `<svg class="${classes} ${extra}" x="${(x - width / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${width.toFixed(1)}" height="${height.toFixed(1)}" viewBox="0 0 120 222" overflow="visible">${inner}</svg>`;
-}
+/** The visitor's character, from the chest up at the bottom of the scene, centred on x. */
+const person = (x: number, drawing: string) =>
+  `<svg data-scene-me="" x="${x - TALL / 2}" y="${200 - TALL}" width="${TALL}" height="${TALL}" viewBox="0 0 200 200">${drawing}</svg>`;
 
 /** A baby, wrapped in a blanket. */
-function baby(x: number, y: number, seed: string): string {
-  const rand = random(`${seed}:baby`);
-  const skin = oneOf(rand, ['#f6d3b3', '#e8b48a', '#c98e5f', '#a26a42', '#7a4b2a', '#4e2f1a']);
-  const wrap = oneOf(rand, ['#f4c7c3', '#c7dcf4', '#f6e3a6', '#cfe8d6']);
-  return `<g class="baby" transform="translate(${x} ${y})">
-    <ellipse cx="0" cy="10" rx="20" ry="13" fill="${wrap}"/>
+const baby = (x: number, y: number, scale = 1) => `<g class="baby" transform="translate(${x} ${y}) scale(${scale})">
+    <ellipse cx="0" cy="10" rx="20" ry="13" fill="#f6e3a6"/>
     <path d="M-16 6c6 6 26 6 32 0" stroke="#fff" stroke-opacity="0.6" stroke-width="2" fill="none"/>
-    <circle cx="-14" cy="-2" r="11" fill="${skin}"/>
-    <path d="M-24 -6c3-8 16-10 20-2" fill="${wrap}"/>
+    <circle cx="-14" cy="-2" r="11" fill="#c98e5f"/>
+    <path d="M-24 -6c3-8 16-10 20-2" fill="#f6e3a6"/>
     <circle cx="-17" cy="-2" r="1.3" fill="#1d1d1f"/><circle cx="-10" cy="-2" r="1.3" fill="#1d1d1f"/>
   </g>`;
-}
-
-// How many painted people of an age there must be before the scenes use them, so the
-// same face does not turn up in every scene while the cast is still being painted.
-const ENOUGH: Record<'grown' | 'teen' | 'child', number> = { grown: 4, teen: 2, child: 2 };
-
-/**
- * Someone from the painted cast of the right age, picked by the seed, once enough of them
- * are painted; until then, no one. `not` lists who is already in the scene (the visitor's
- * own character, and anyone else), so no one meets their double.
- */
-function someone(seed: string, group: keyof typeof ENOUGH, not: (string | undefined)[]): CastId | undefined {
-  const all = group === 'grown' ? castOfAge('adult', 'older') : castOfAge(group);
-  if (all.length < ENOUGH[group]) return undefined;
-  const pool = all.filter((id) => !not.includes(id));
-  return pool.length ? pool[hash(`${seed}:cast`) % pool.length] : undefined;
-}
-
-/** Where the visitor stands, and who is with them. `mine` is the visitor's own character. */
-function castOf(cast: Cast, seed: string, layout: { me: number; others: number[] }, mine?: string): { me: string; others: string } {
-  const me = `<g data-scene-me="">${figure(defaultCharacter.cast, layout.me, 150, 'is-me')}</g>`;
-  const [a, b] = layout.others;
-  const at = (who: CastId | undefined, x: number, height: number) => (who ? figure(who, x, height) : '');
-  switch (cast) {
-    case '1':
-      return { me, others: at(someone(`${seed}:1`, 'grown', [mine]), a, 146) };
-    case '2': {
-      const first = someone(`${seed}:1`, 'grown', [mine]);
-      return { me, others: at(first, a, 146) + at(someone(`${seed}:2`, 'grown', [mine, first]), b, 140) };
-    }
-    case 'teen':
-      return { me, others: at(someone(`${seed}:1`, 'teen', [mine]), a, 128) };
-    case 'child':
-      return { me, others: at(someone(`${seed}:1`, 'child', [mine]), a, 100) };
-    default:
-      return { me, others: '' };
-  }
-}
 
 // ---------------------------------------------------------------- drawing helpers
 
@@ -165,9 +75,9 @@ const lamp = (x: number, y: number, glow: string) =>
 
 // ---------------------------------------------------------------- the settings
 
-type Drawn = { back: string; front?: string; me: number; others: number[]; night?: boolean };
+type Drawn = { back: string; front?: string; me: number; night?: boolean };
 
-const draw: Record<Setting, (seed: string) => Drawn> = {
+const draw: Record<Setting, () => Drawn> = {
   cafe: () => ({
     back:
       room('#f3e6d3', '#c79f7a') +
@@ -183,7 +93,6 @@ const draw: Record<Setting, (seed: string) => Drawn> = {
       plant(56, 154, '#b9644a'),
     front: r(18, 150, 70, 7, '#6b4329', 3) + r(48, 157, 8, 38, '#6b4329') + r(30, 140, 14, 10, '#fff', 3),
     me: 150,
-    others: [222, 82],
   }),
 
   bar: () => ({
@@ -195,9 +104,8 @@ const draw: Record<Setting, (seed: string) => Drawn> = {
       ).join('') +
       lamp(90, 0, '#f6c26b') +
       lamp(270, 0, '#f6c26b'),
-    front: r(0, 150, 360, 8, '#7a4b33', 2) + r(0, 158, 360, 42, '#5b3a29'),
+    front: r(0, 180, 360, 6, '#7a4b33', 2) + r(0, 186, 360, 14, '#5b3a29'),
     me: 150,
-    others: [230, 76],
     night: true,
   }),
 
@@ -215,7 +123,6 @@ const draw: Record<Setting, (seed: string) => Drawn> = {
       c(335, 136, 8, '#3a345c') +
       c(335, 158, 6, '#3a345c'),
     me: 160,
-    others: [236, 74],
     night: true,
   }),
 
@@ -230,7 +137,6 @@ const draw: Record<Setting, (seed: string) => Drawn> = {
         r(i * 30, 172, 30, 28, ['#3a2b63', '#2a2050', '#4b2f6b'][i % 3], 0, `class="tile" style="animation-delay:${(i % 4) * 0.5}s"`),
       ).join(''),
     me: 150,
-    others: [222, 80],
     night: true,
   }),
 
@@ -248,7 +154,6 @@ const draw: Record<Setting, (seed: string) => Drawn> = {
       c(318, 68, 7, '#f6d68a') +
       p('M318 70L290 168H346z', '#f6d68a', 'opacity="0.14" class="glow"'),
     me: 150,
-    others: [226, 80],
     night: true,
   }),
 
@@ -268,7 +173,6 @@ const draw: Record<Setting, (seed: string) => Drawn> = {
       c(302, 52, 13, '#2f6690') +
       r(292, 48, 20, 8, '#fff', 2, 'opacity="0.85"'),
     me: 190,
-    others: [262, 80],
   }),
 
   train: () => ({
@@ -285,7 +189,6 @@ const draw: Record<Setting, (seed: string) => Drawn> = {
       r(118, 0, 4, 172, '#a9b2b8') +
       r(238, 0, 4, 172, '#a9b2b8'),
     me: 160,
-    others: [222, 72],
   }),
 
   bedroom: () => ({
@@ -300,7 +203,6 @@ const draw: Record<Setting, (seed: string) => Drawn> = {
       c(153, 120, 22, '#f6d68a', 'opacity="0.2" class="glow"') +
       p('M144 132h18l-4-14h-10z', '#f6d68a'),
     me: 200,
-    others: [270, 84],
     night: true,
   }),
 
@@ -320,7 +222,6 @@ const draw: Record<Setting, (seed: string) => Drawn> = {
       plant(250, 154) +
       r(60, 186, 220, 9, '#d9c6ae', 4, 'opacity="0.7"'),
     me: 170,
-    others: [236, 82],
   }),
 
   kitchen: () => ({
@@ -334,10 +235,9 @@ const draw: Record<Setting, (seed: string) => Drawn> = {
       r(300, 70, 50, 46, '#e5e7ea', 4) +
       window_(140, 72, 70, 38, '#cfe6ee') +
       `<g class="steam">${p('M60 104c-4-6 4-8 0-14', 'none', 'stroke="#fff" stroke-width="2" stroke-linecap="round"')}</g>` +
-      r(48, 104, 26, 12, '#3d4a44', 4),
-    front: r(30, 156, 300, 8, '#8a6a4f', 3) + r(48, 164, 8, 31, '#8a6a4f') + r(304, 164, 8, 31, '#8a6a4f') + c(110, 152, 7, '#fff') + c(240, 152, 7, '#fff'),
+      r(48, 104, 26, 12, '#3d4a44', 4) +
+      r(30, 156, 300, 8, '#8a6a4f', 3) + r(48, 164, 8, 31, '#8a6a4f') + r(304, 164, 8, 31, '#8a6a4f') + c(110, 152, 7, '#fff') + c(240, 152, 7, '#fff'),
     me: 140,
-    others: [226, 70],
   }),
 
   office: () => ({
@@ -360,7 +260,6 @@ const draw: Record<Setting, (seed: string) => Drawn> = {
       r(266, 118, 40, 26, '#2b3a55', 4) +
       r(270, 122, 32, 18, '#9fe0d0', 2, 'class="screen"'),
     me: 175,
-    others: [226, 290],
   }),
 
   meeting: () => ({
@@ -369,8 +268,7 @@ const draw: Record<Setting, (seed: string) => Drawn> = {
       window_(110, 24, 140, 78, '#cfe2ee') +
       r(24, 40, 46, 34, '#fff', 3) +
       r(28, 44, 38, 26, '#c9b7e0', 2) +
-      plant(330, 154, '#8a6a9f'),
-    front:
+      plant(330, 154, '#8a6a9f') +
       r(20, 150, 320, 10, '#7a6a8c', 4) +
       r(40, 160, 10, 35, '#5f5170') +
       r(310, 160, 10, 35, '#5f5170') +
@@ -378,7 +276,6 @@ const draw: Record<Setting, (seed: string) => Drawn> = {
       r(110, 140, 40, 10, '#fff', 1) +
       r(114, 138, 32, 2, '#c9b7e0'),
     me: 130,
-    others: [240, 70],
   }),
 
   shop: () => ({
@@ -391,7 +288,6 @@ const draw: Record<Setting, (seed: string) => Drawn> = {
       r(250, 40, 90, 22, '#2f6690', 4),
     front: r(232, 132, 128, 42, '#5b6670', 4) + r(232, 126, 128, 8, '#3d4a44', 3) + r(300, 104, 34, 22, '#2b2b33', 3) + r(304, 108, 26, 12, '#9fe0d0', 2),
     me: 150,
-    others: [286, 76],
   }),
 
   school: () => ({
@@ -406,7 +302,6 @@ const draw: Record<Setting, (seed: string) => Drawn> = {
       r(322, 40, 18, 16, '#f4a3b8') +
       r(272, 64, 30, 22, '#cfe8df'),
     me: 170,
-    others: [236, 92],
   }),
 
   park: () => ({
@@ -426,7 +321,6 @@ const draw: Record<Setting, (seed: string) => Drawn> = {
       r(74, 166, 4, 14, '#6b5039') +
       r(116, 166, 4, 14, '#6b5039'),
     me: 170,
-    others: [240, 110],
   }),
 
   gym: () => ({
@@ -441,7 +335,6 @@ const draw: Record<Setting, (seed: string) => Drawn> = {
       r(254, 126, 4, 46, '#3d4a44') +
       r(342, 126, 4, 46, '#3d4a44'),
     me: 160,
-    others: [224, 80],
   }),
 
   nursery: () => ({
@@ -455,7 +348,6 @@ const draw: Record<Setting, (seed: string) => Drawn> = {
       Array.from({ length: 9 }, (_, i) => r(26 + i * 13, 114, 4, 52, '#d9b9a4', 2)).join('') +
       r(18, 164, 124, 8, '#d9b9a4', 3),
     me: 196,
-    others: [262, 90],
   }),
 
   road: () => ({
@@ -474,7 +366,6 @@ const draw: Record<Setting, (seed: string) => Drawn> = {
       c(262, 176, 4, '#9aa1a8') +
       c(330, 176, 4, '#9aa1a8'),
     me: 130,
-    others: [190, 70],
   }),
 
   clinic: () => ({
@@ -492,7 +383,6 @@ const draw: Record<Setting, (seed: string) => Drawn> = {
       r(250, 128, 100, 44, '#cfe3e5', 3),
     front: r(10, 150, 110, 8, '#9fb8bb', 3) + r(20, 158, 6, 37, '#7f9a9d') + r(104, 158, 6, 37, '#7f9a9d'),
     me: 170,
-    others: [234, 90],
   }),
 
   desk: () => ({
@@ -509,7 +399,6 @@ const draw: Record<Setting, (seed: string) => Drawn> = {
       c(340, 130, 14, '#f6d68a', 'opacity="0.18" class="glow"') +
       p('M334 146h12l-3-12h-6z', '#f6d68a'),
     me: 150,
-    others: [90, 60],
     night: true,
   }),
 };
@@ -536,20 +425,25 @@ function lighting(night: boolean): string {
 
 // ---------------------------------------------------------------- the whole scene
 
-/** The scene as an SVG string. `seed` keeps the people the same on every visit. */
-export function sceneSvg(spec: SceneSpec, seed: string, mine?: string): string {
-  const scene = draw[spec.setting](seed);
-  const people = castOf(spec.cast, seed, scene, mine);
-  // A baby lies in the cot in the nursery; anywhere else, on a play mat beside the visitor.
-  let babyAt = '';
-  if (spec.cast === 'baby') {
-    babyAt =
+/**
+ * The scene as an SVG string. `character` is the visitor's character, as markup drawn in a
+ * 200 x 200 box: an <image> on the website, the drawing itself in the app.
+ */
+export function sceneSvg(spec: SceneSpec, character: string): string {
+  const scene = draw[spec.setting]();
+  let small = '';
+  if (spec.baby) {
+    small =
       spec.setting === 'nursery'
-        ? baby(84, 146, seed)
-        : `<ellipse cx="${scene.me + 66}" cy="188" rx="34" ry="7" fill="#f4c7c3" opacity="0.8"/>` + baby(scene.me + 70, 172, seed);
+        ? baby(84, 146)
+        : `<ellipse cx="${scene.me + 118}" cy="184" rx="50" ry="10" fill="#f4c7c3" opacity="0.85"/>` + baby(scene.me + 122, 164, 1.35);
   }
-  return `<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMax slice" class="scene-art${scene.night ? ' night' : ''}" aria-hidden="true" focusable="false">${scene.back}${people.others}${people.me}${babyAt}${scene.front ?? ''}${lighting(scene.night ?? false)}</svg>`;
+  return `<svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMax slice" class="scene-art${scene.night ? ' night' : ''}" aria-hidden="true" focusable="false">${scene.back}${person(scene.me, character)}${small}${scene.front ?? ''}${lighting(scene.night ?? false)}</svg>`;
 }
 
-export const isSetting = (value: string): value is Setting => (settings as readonly string[]).includes(value);
-export const isCast = (value: string): value is Cast => (casts as readonly string[]).includes(value);
+/** Reads a description: 'cafe', or 'living:baby'. */
+export function readSpec(text: string): SceneSpec | undefined {
+  const [setting, extra] = text.split(':');
+  if (!(settings as readonly string[]).includes(setting) || (extra !== undefined && extra !== 'baby')) return undefined;
+  return { setting: setting as Setting, baby: extra === 'baby' };
+}

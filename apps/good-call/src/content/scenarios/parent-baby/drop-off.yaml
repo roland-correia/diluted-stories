@@ -1,6 +1,7 @@
 set: parent-baby
 category: connection
 order: 2
+minAge: 18
 title: The first nursery morning
 topic: Separation
 draft: false

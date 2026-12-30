@@ -1,5 +1,5 @@
 // A load test: starts a real API process, with its own data file, and acts out a busy
-// lesson. Every pupil joins at once, reads the courses, answers an episode (sending each
+// lesson. Every pupil joins at once, reads the modules, answers one (sending each
 // answer twice, as a phone on a poor connection does), checks their progress and renews
 // their sign-in twice at the same moment, and asks the coach two questions. A staffroom
 // signs in at once, and teachers and the admin read the dashboards throughout.

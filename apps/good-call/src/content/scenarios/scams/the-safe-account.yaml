@@ -1,10 +1,11 @@
 set: scams
 category: messages
-order: 3
+order: 5
+minAge: 13
 title: "The safe account"
 topic: "Bank impersonation"
 draft: false
-scene: living:0
+scene: living
 situation: "A calm voice says she is from the fraud team at Imran's bank. Someone is emptying his account right now, she says. He must move everything into a \"safe account\" while she stays on the line."
 question: "What is the best call?"
 options:

@@ -27,7 +27,7 @@ export class FakeProvider implements Provider {
   }
 }
 
-export function setup() {
+export function setup(options: { content?: typeof content } = {}) {
   let now = new Date('2026-12-10T09:00:00Z');
   const clock = {
     now: () => now,
@@ -37,7 +37,7 @@ export function setup() {
   const tokens = new Tokens('test-secret', () => clock.now().getTime());
   const provider = new FakeProvider();
   // The coach is off in the product for now; the tests switch it on to keep it working for later.
-  const router = createApp({ store, content, tokens, provider, devLogin: true, coachAvailable: true });
+  const router = createApp({ store, content: options.content ?? content, tokens, provider, devLogin: true, coachAvailable: true });
   const s = seedSync(store);
   const call = async (method: string, path: string, opts: { as?: string; token?: string; body?: unknown } = {}) => {
     const token = opts.token ?? (opts.as ? tokens.sign(opts.as, 'user') : undefined);

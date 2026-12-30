@@ -1,6 +1,7 @@
 set: parent-newborn
 category: safety
 order: 5
+minAge: 18
 title: Everyone wants a cuddle
 topic: Visitors and germs
 draft: false

@@ -1,6 +1,7 @@
 set: parent-newborn
 category: bonding
 order: 3
+minAge: 18
 title: What do I do?
 topic: The other parent
 draft: false

@@ -1,10 +1,11 @@
 set: online
-category: snap
-order: 1
+category: location
+order: 4
+minAge: 16
 title: "On the map"
 topic: "Snap Map"
 draft: false
-scene: bedroom:0
+scene: bedroom
 situation: "You open the map and see a friend's avatar outside your house. Then you realise: if you can see them, they can see you. Some of your Snapchat friends are people you met once, at a party last year."
 question: "What is the best call?"
 options:

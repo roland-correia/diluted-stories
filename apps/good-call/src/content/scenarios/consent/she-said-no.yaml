@@ -1,6 +1,7 @@
-set: consent
-category: texting
+set: dating
+category: messages
 order: 2
+minAge: 13
 title: The reply you did not want
 topic: Taking a no
 draft: false

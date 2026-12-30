@@ -1,6 +1,7 @@
 set: parent-school
 category: growing
 order: 2
+minAge: 18
 title: Already?
 topic: Puberty
 draft: false

@@ -1,0 +1,21 @@
+set: online
+category: fakes
+order: 3
+minAge: 18
+title: "The night before the vote"
+topic: "Deepfakes"
+draft: false
+scene: kitchen
+situation: "It's the night before a local election. A video lands in your street's group chat, and in it one of the candidates calls residents \"idiots\". It looks real. Nobody can say where it came from."
+question: "What is the best call?"
+options:
+  - text: "Share it with your other groups. People should see it before they vote."
+    call: risky
+    why: "If it's fake, you've helped it spread at the moment it can do the most harm. A clip that turns up the night before a vote is a reason to slow down."
+  - text: "Ask where it came from, look for a news report, and share nothing until you know."
+    call: best
+    why: "A fake often has no source. Finding out who posted it first, and whether a newsroom has checked it, tells you more than studying the face does."
+  - text: "Reply that it must be fake."
+    call: okay
+    why: "You're right to doubt it, but you don't know yet either. \"Does anyone know where this came from?\" slows it down without guessing."
+principle: "Fakes are getting hard to spot by looking. Before you pass a clip on, ask where it came from."

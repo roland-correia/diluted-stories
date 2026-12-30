@@ -1,6 +1,7 @@
-set: respect-first
-category: signals
+set: consent
+category: asking
 order: 1
+minAge: 13
 title: The friendly barista
 topic: Friendliness at work
 draft: false

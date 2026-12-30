@@ -9,17 +9,17 @@ export type Route =
   | { name: 'start' }
   | { name: 'join' }
   | { name: 'staff-start' }
-  | { name: 'tabs'; tab: Tab; focus?: 'stats' | 'points' | 'settings'; category?: string }
-  | { name: 'course'; id: string }
-  | { name: 'reader'; id: string; step?: string }
-  | { name: 'space'; id: SpaceId; channel?: ChannelId }
+  | { name: 'tabs'; tab: Tab; focus?: 'stats' | 'settings' }
+  // One of a space's channels, or its modules; `group` shows one group of them, and `scam` opens one in the library.
+  | { name: 'space'; id: SpaceId; channel?: ChannelId; group?: string; scam?: string }
+  // One module, by its key.
+  | { name: 'reader'; id: string }
   | { name: 'article'; id: string }
   | { name: 'game'; id: GameId | 'mix' }
+  | { name: 'about' }
   | { name: 'character' }
-  | { name: 'seasons' }
-  | { name: 'season'; id: string }
   | { name: 'account' }
-  | { name: 'coach'; course?: { courseId: string; moduleId: string; name: string } }
+  | { name: 'coach'; module?: { key: string; name: string } }
   // Staff
   | { name: 'staff-home' }
   | { name: 'class'; id: string }
@@ -36,6 +36,8 @@ export interface Nav {
   back: () => void;
   /** Starts again from this screen. */
   reset: (route: Route) => void;
+  /** Goes to this screen with the learner's Home behind it, whatever was open before. */
+  open: (route: Route) => void;
   canGoBack: boolean;
 }
 

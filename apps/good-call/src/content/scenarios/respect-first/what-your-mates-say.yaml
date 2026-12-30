@@ -1,6 +1,8 @@
-set: respect-first
-category: consent
-order: 3
+set: consent
+category: choice
+order: 4
+minAge: 13
+maxAge: 17
 title: What your mates say
 topic: Pressure from friends
 draft: false

@@ -1,10 +1,12 @@
-set: online-teen
-category: strangers
+set: online
+category: location
 order: 1
+minAge: 13
+maxAge: 15
 title: "\"Nice house 👀\""
 topic: "Location sharing"
 draft: false
-scene: bedroom:0
+scene: bedroom
 situation: "You've just realised the map in a social app has been showing your exact location, your house, to everyone you've added. Someone you've never met has commented: \"nice house 👀\"."
 question: "What is the best call?"
 options:

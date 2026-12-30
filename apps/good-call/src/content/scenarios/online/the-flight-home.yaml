@@ -1,6 +1,7 @@
-set: online
-category: apps
+set: dating
+category: dates
 order: 2
+minAge: 16
 title: "The flight home"
 topic: "Romance scams"
 draft: false

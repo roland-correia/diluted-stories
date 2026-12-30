@@ -1,6 +1,7 @@
 set: consent
-category: nights
+category: alcohol
 order: 7
+minAge: 18
 title: Someone else walks in
 topic: More people, new question
 draft: false

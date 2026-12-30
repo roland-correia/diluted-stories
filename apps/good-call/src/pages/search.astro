@@ -1,0 +1,129 @@
+---
+// Search: every module, article, scam and game, found by its words. A module is also found
+// by its questions' titles, so "hug" finds Touch and "tantrum" finds a toddler's Feelings;
+// only the titles written for the visitor's age count. It runs in the browser
+// (src/scripts/search.ts); nothing is sent anywhere.
+import Base from '../layouts/Base.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import GameCard from '../components/GameCard.astro';
+import ModuleCard from '../components/ModuleCard.astro';
+import '../styles/spaces.css';
+import { AGE_BANDS, suits } from '../lib/ages';
+import { articles } from '../lib/articles';
+import { games } from '../lib/games/index';
+import { href } from '../lib/paths';
+import { SCAM_GROUPS, scams } from '../lib/scam-library';
+import { getModules, type Module } from '../lib/scenarios';
+import { sets } from '../lib/site';
+import { spaceOf } from '../lib/spaces';
+
+const modules = await getModules();
+// The titles and topics of a module's questions, for each age.
+const titles = (module: Module) =>
+  Object.fromEntries(
+    AGE_BANDS.map(({ age }) => [
+      `data-words-${age}`,
+      module.scenarios
+        .filter((entry) => suits(entry.data, age))
+        .map((entry) => `${entry.data.title} ${entry.data.topic}`)
+        .join(' '),
+    ]),
+  );
+const suggestions = [
+  { word: 'interview' },
+  { word: 'scams' },
+  { word: 'friends' },
+  { word: 'consent' },
+  { word: 'racism' },
+  { word: 'toddler', ages: '18' },
+];
+---
+
+<Base title="Search" description="Search every Good Call module, article, scam and game." path="/search/" tab="search">
+  <h1>Search</h1>
+
+  <form class="search" role="search" action="" method="get" data-search-form>
+    <label for="search-input" class="visually-hidden">Search Good Call</label>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.2"></circle><path d="M15.6 15.6L20 20"></path></svg>
+    <input id="search-input" type="search" name="q" placeholder="Try hug, parcel or CV" autocomplete="off" enterkeyhint="search" data-search />
+  </form>
+
+  <div class="chips" role="group" aria-label="Suggestions" data-suggestions>
+    {
+      suggestions.map(({ word, ages }) => (
+        <button type="button" class="chip" data-suggest={word} data-ages={ages}>
+          {word[0].toUpperCase() + word.slice(1)}
+        </button>
+      ))
+    }
+  </div>
+
+  <p class="visually-hidden" data-search-count role="status"></p>
+
+  <div class="results" data-results>
+    <section class="group" aria-labelledby="r-modules" data-result-group hidden>
+      <h2 id="r-modules">Modules</h2>
+      <ul class="module-list">
+        {
+          modules.map((module) => (
+            <li
+              data-ages={module.ages.join(' ')}
+              data-words={[module.name, module.full, module.blurb, sets[module.set].name, sets[module.set].full, spaceOf(module.space).name].join(' ')}
+              {...titles(module)}
+              hidden
+            >
+              <ModuleCard module={module} where={module.space === 'parenting' ? sets[module.set].name : spaceOf(module.space).name} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="group" aria-labelledby="r-articles" data-result-group data-section="articles" hidden>
+      <h2 id="r-articles">Articles</h2>
+      <ul class="article-list">
+        {
+          articles.map((article) => (
+            <li data-min-age={article.minAge} data-words={[article.title, article.summary, ...article.spaces.map((id) => spaceOf(id).name)].join(' ')} hidden>
+              <ArticleCard article={article} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="group" aria-labelledby="r-scams" data-result-group data-section="library" hidden>
+      <h2 id="r-scams">Scams</h2>
+      <ul class="link-list">
+        {
+          scams.map((scam) => (
+            <li data-words={[scam.name, scam.also ?? '', SCAM_GROUPS[scam.group], 'scam scams'].join(' ')} hidden>
+              <a href={href(`/spaces/money/library/#${scam.id}`)}>{scam.name}</a>
+              <span>{SCAM_GROUPS[scam.group]}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="group" aria-labelledby="r-games" data-result-group data-section="games" hidden>
+      <h2 id="r-games">Games</h2>
+      <ul class="game-list">
+        {
+          games.map((game) => (
+            <li data-words={[game.name, game.blurb, game.why, 'game games practice test tests'].join(' ')} hidden>
+              <GameCard game={game} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+
+  <p class="no-results" data-no-results hidden>Nothing found. Try another word.</p>
+
+  <script>
+    import '../scripts/mine.ts';
+    import '../scripts/search.ts';
+  </script>
+</Base>

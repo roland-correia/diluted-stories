@@ -1,7 +1,7 @@
 // A load test for the free trial's public content (public.ts, served by public-main.ts).
 //
 // Starts the public server with WORKERS processes, then several client processes send
-// requests as fast as the server answers for SECONDS: the catalogue and first episodes
+// requests as fast as the server answers for SECONDS: the catalogue and first modules
 // for every age, a third of them as a phone or CDN checking whether what it has is
 // still current (If-None-Match, answered 304 with no body). It reports requests per
 // second, timings and every status, and what that means for people trying the app at
@@ -159,7 +159,7 @@ async function main() {
   console.log(`Statuses: ${Object.entries(total.statuses).map(([k, v]) => `${k}×${v.toLocaleString('en-GB')}`).join(', ')}`);
   console.log(`Timings: p50 ${percentile(total.histogram, total.count, 0.5)} ms, p95 ${percentile(total.histogram, total.count, 0.95)} ms, p99 ${percentile(total.histogram, total.count, 0.99)} ms`);
   console.log(`Sent: ${(total.bytes / 1e6 / SECONDS).toFixed(0)} MB a second`);
-  // Someone trying the app loads the courses once, then an episode every minute or two:
+  // Someone trying the app loads the modules once, then opens one every minute or two:
   // about one request a minute each, before anything a CDN or the phone keeps.
   // Measured with the clients on the same machine, so it is a floor, not a ceiling.
   console.log(`\nAt one request a minute per person, ${WORKERS === 1 ? 'this one process alone keeps' : `these ${WORKERS} processes alone keep`} up with about ${Math.round(perSecond * 60).toLocaleString('en-GB')} people at once, with no CDN.`);

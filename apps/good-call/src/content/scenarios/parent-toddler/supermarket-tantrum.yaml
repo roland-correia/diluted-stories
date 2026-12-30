@@ -1,6 +1,7 @@
 set: parent-toddler
 category: feelings
 order: 1
+minAge: 18
 title: The supermarket meltdown
 topic: Tantrums
 draft: false

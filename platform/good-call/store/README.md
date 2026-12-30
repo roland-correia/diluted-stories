@@ -2,7 +2,7 @@
 
 What the App Store and Google Play need for the Good Call app, and what is still
 missing. The app's settings are in `app/app.json` and `app/eas.json`. The icons are
-made from `app/assets/source/` by `app/scripts/icons.sh`.
+drawn from the logo by `apps/good-call/tools/icons/make.mjs`.
 
 ## Listing
 
@@ -22,25 +22,24 @@ Short, realistic scenarios for school, made for pupils, with no ads and no track
 
 **Description** (both stores):
 
-> Good Call is short, realistic scenarios on consent, respect, online life, race
-> and judgement at work. Read what happens, take a moment, then make your call.
-> Every choice shows whether it helps or harms, and why.
+> Good Call is short, realistic scenarios on relationships, money, work, parenting
+> and equality. Choose a space, then a module. Read what happens, take a moment,
+> and make your call. Every choice shows whether it helps or harms, and why.
 >
 > Made for schools. Your teacher gives you a class code, and you join with your
 > first name and the first letter of your surname. Your teacher sees whether
-> you've started and how many in your class have finished each episode. Your own
+> you've started and how many in your class have finished each module. Your own
 > answers are only shown to them as part of the whole class, unless your school
 > has chosen otherwise.
 >
-> Or start on your own, with no account. Choose your age group and every course for
-> your age is open. Your answers and progress stay on your phone.
+> Or start on your own, with no account. Choose your age group and everything
+> written for it is open. Your answers and progress stay on your phone.
 >
-> Teachers sign in to make classes, release episodes when they're ready and see
-> how their class is doing. School admins manage staff and choose which courses
-> show.
+> Teachers sign in to make classes, open modules when they're ready and see how
+> their class is doing. School admins manage staff and choose what shows.
 >
 > - No ads and no tracking.
-> - Courses depend on your age, so you only see the ones written for it.
+> - Everything you see is written for your age.
 > - Answers made offline wait on your phone and are sent when you're back online.
 > - Download your data, or delete your account, at any time in Settings.
 
@@ -65,10 +64,10 @@ consent,respect,PSHE,RSHE,relationships,online safety,scenarios,school,choices,r
   code, so the target audience includes children. That brings in Google Play's
   Families policy. In the App Store, don't choose the Kids category: it has its
   own rules (a parental gate, among others) and is for under-11s.
-- **The age rating.** Both stores ask a questionnaire. The courses discuss sex,
+- **The age rating.** Both stores ask a questionnaire. The modules discuss sex,
   consent, pornography, alcohol and racism without describing anything in detail;
-  the porn modules are for 16 and over, and the adult courses for 18 and over. The
-  rating covers what the app can show to anyone, including the courses for adults.
+  the porn modules are for 16 and over, and Parenting is for 18 and over. The
+  rating covers what the app can show to anyone, including adults.
 - **iPad.** `supportsTablet` is on, because schools use iPads. The App Store then
   needs iPad screenshots too. On the iPad simulator the app keeps a readable
   column in both orientations.
@@ -81,7 +80,7 @@ come from the server code (`server/src/store.ts` and `server/src/app.ts`).
 | Data | Kept | Linked to the pupil | Why |
 | --- | --- | --- | --- |
 | First name and initial | Yes | Yes | So the teacher knows who has started |
-| Age band (under 13, 13 to 15, 16 or 17) | Yes | Yes | To show the right courses |
+| Age band (under 13, 13 to 15, 16 or 17) | Yes | Yes | To show what suits their age |
 | Class membership | Yes | Yes | App functionality |
 | Whether the school has withdrawn the pupil from sex education | Yes | Yes | Set by the school only, to hide those modules |
 | First answer to each scenario, the time it took and when | Yes | Yes | Progress, and class totals for the teacher |

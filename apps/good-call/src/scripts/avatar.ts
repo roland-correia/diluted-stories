@@ -1,19 +1,12 @@
-// The visitor's character, drawn as a member of the painted cast (src/lib/cast.ts):
-// the full-length figure (on the stage and in scenes) and the round portrait (on the
-// shelves, the profile and course pages). Anyone whose saved character has no art,
-// from an old save or a damaged one, is shown as the default character.
-//
-// The figure is 120 x 222 units, feet on the ground at y 214 (src/scripts/cast-art.ts).
+// The visitor's character (src/lib/characters.ts): the round portrait, with the eyes at its
+// centre, and the larger drawing that stands in the scenes.
 
-import { backgrounds, bonusBackgrounds, DEFAULT_CAST, type Character } from '../lib/game';
-import { hasArt, type CastId, type Pose } from '../lib/cast';
-import { castAvatarSvg, castSvg } from './cast-art';
+import { backgrounds, bonusBackgrounds, type Character } from '../lib/game';
+import { DEFAULT_CHARACTER, isCharacter, PORTRAIT } from '../lib/characters';
+import { href } from '../lib/paths';
 
-let drawn = 0;
-
-/** Who a character plays: their chosen cast member, if their art is here, or the default. */
-export const castOf = (character: Partial<Character> | undefined): CastId =>
-  hasArt(character?.cast) ? character.cast : (DEFAULT_CAST as CastId);
+/** Which character someone has: the one they chose, or the default if it no longer exists. */
+export const artOf = (id: unknown): string => href(`/characters/${isCharacter(id) ? id : DEFAULT_CHARACTER}.svg`);
 
 /** The character's background colour. */
 export function backgroundColour(character: Partial<Character>): string {
@@ -23,12 +16,5 @@ export function backgroundColour(character: Partial<Character>): string {
 }
 
 /** The round portrait, on the character's background colour. */
-export function avatarSvg(character: Partial<Character>, size = 96): string {
-  drawn += 1;
-  return castAvatarSvg(castOf(character), backgroundColour(character), size, `gc-clip-${drawn.toString(36)}`);
-}
-
-/** The full-length figure. `poses` limits the pictures loaded (scenes need only a few). */
-export function characterSvg(character: Partial<Character>, options: { poses?: readonly Pose[] } = {}): string {
-  return castSvg(castOf(character), options.poses);
-}
+export const avatarSvg = (character: Partial<Character>): string =>
+  `<svg viewBox="${PORTRAIT.join(' ')}" aria-hidden="true" focusable="false" style="background:${backgroundColour(character)}"><image href="${artOf(character.cast)}" width="200" height="200"/></svg>`;

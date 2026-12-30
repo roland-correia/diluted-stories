@@ -1,6 +1,7 @@
 set: consent
-category: nights
-order: 12
+category: alcohol
+order: 10
+minAge: 18
 title: Heading for the spare room
 topic: Looking out for others
 draft: false

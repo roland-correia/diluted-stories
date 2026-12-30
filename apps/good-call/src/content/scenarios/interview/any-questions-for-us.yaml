@@ -1,6 +1,7 @@
 set: interview
 category: tricky
 order: 4
+minAge: 13
 title: Any questions for us?
 topic: The last question
 draft: false

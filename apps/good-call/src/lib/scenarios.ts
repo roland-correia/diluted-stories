@@ -1,5 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { sets, categories, type SetId, type Strand } from './site';
+import { sets, categories, modulePath, type SetId, type Strand } from './site';
+import { agesOf } from './ages';
+import type { SpaceId } from './spaces';
 
 export type Scenario = CollectionEntry<'scenarios'>;
 export type ChatSpec = NonNullable<Scenario['data']['chat']>;
@@ -8,41 +10,70 @@ export type ChatSpec = NonNullable<Scenario['data']['chat']>;
 // PUBLIC_SHOW_DRAFTS=true. A normal build for the live site leaves them out.
 const showDrafts = import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_DRAFTS === 'true';
 
-export async function getScenarios(set: SetId): Promise<Scenario[]> {
-  const all = await getCollection('scenarios', ({ data }) => data.set === set && (showDrafts || !data.draft));
-  // Category first, in the order the categories are written, then `order` within it.
-  const categoryIds = Object.keys(categories[set] ?? {});
-  const rank = (scenario: Scenario) => categoryIds.indexOf(scenario.data.category ?? '');
-  return all.sort((a, b) => rank(a) - rank(b) || a.data.order - b.data.order);
-}
-
-export interface Section {
+/** A module, with every question in it, for every age. */
+export interface Module {
+  /** `${set}/${id}`: what plans, lessons and class schedules are filed under. */
+  key: string;
+  set: SetId;
   id: string;
+  space: SpaceId;
   name: string;
-  /** The longer name, for search. */
-  full?: string;
+  full: string;
   blurb: string;
-  /** Relationships or sex education, in courses that follow the RSE guidance. */
   strand?: Strand;
+  /** Its reader: '/spaces/relationships/consent/touch/'. */
+  path: string;
   scenarios: Scenario[];
+  /** The age groups with something in it: 13, 16, 18. */
+  ages: number[];
 }
 
-// The set's scenarios split into its categories, leaving out any that are empty.
-// Returns an empty list for a set without categories, which is shown as one list.
-export function sectionsOf(set: SetId, scenarios: Scenario[]): Section[] {
-  return Object.entries(categories[set] ?? {})
-    .map(([id, category]) => ({ id, ...category, scenarios: scenarios.filter((s) => s.data.category === id) }))
-    .filter((section) => section.scenarios.length > 0);
+let cache: Promise<Module[]> | undefined;
+
+/** Every module with a question to show, group by group, in the order they are listed in src/lib/site.ts. */
+export function getModules(): Promise<Module[]> {
+  cache ??= load();
+  return showDrafts ? load() : cache;
 }
 
-// The sets that have a page: marked live and with at least one scenario to show.
-export async function getLiveSets(): Promise<{ id: SetId; scenarios: Scenario[] }[]> {
-  const ids = (Object.keys(sets) as SetId[]).filter((id) => sets[id].live);
-  const loaded = await Promise.all(ids.map(async (id) => ({ id, scenarios: await getScenarios(id) })));
-  return loaded.filter((set) => set.scenarios.length > 0);
+async function load(): Promise<Module[]> {
+  const all = await getCollection('scenarios', ({ data }) => showDrafts || !data.draft);
+  const out: Module[] = [];
+  for (const set of Object.keys(sets) as SetId[]) {
+    for (const [id, category] of Object.entries(categories[set])) {
+      const scenarios = all.filter((s) => s.data.set === set && s.data.category === id).sort((a, b) => a.data.order - b.data.order);
+      if (scenarios.length === 0) continue;
+      out.push({
+        key: `${set}/${id}`,
+        set,
+        id,
+        space: sets[set].space,
+        name: category.name,
+        full: category.full ?? category.name,
+        blurb: category.blurb,
+        strand: category.strand,
+        path: modulePath(set, id),
+        scenarios,
+        ages: agesOf(scenarios.map((s) => s.data)),
+      });
+    }
+  }
+  return out;
+}
+
+/** A space's modules under their group headings. */
+export async function groupsIn(space: SpaceId): Promise<{ set: SetId; name: string; full: string; modules: Module[] }[]> {
+  const modules = await getModules();
+  return (Object.keys(sets) as SetId[])
+    .filter((set) => sets[set].space === space)
+    .map((set) => ({ set, name: sets[set].name, full: sets[set].full, modules: modules.filter((module) => module.set === set) }))
+    .filter((group) => group.modules.length > 0);
 }
 
 // The file name without its folder: 'consent/hug-hello' becomes 'hug-hello'.
+// The folder is where a question was first filed. It never changes, because saved
+// answers, recordings and old links use it; the module it is in is `set` and `category`.
 export const slugOf = (scenario: Scenario) => scenario.id.split('/').pop()!;
 
-export const pathOf = (scenario: Scenario) => `/practice/${scenario.data.set}/${slugOf(scenario)}/`;
+/** How long a module takes, in minutes: about 45 seconds a question, and a minute to start and finish. */
+export const minutesFor = (questions: number) => Math.max(2, Math.round(questions * 0.75) + 1);

@@ -1,6 +1,7 @@
 set: parent-teen
 category: safety
 order: 3
+minAge: 18
 title: A lift from a new driver
 topic: Cars and friends
 draft: false

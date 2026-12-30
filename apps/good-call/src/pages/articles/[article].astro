@@ -7,8 +7,9 @@ import ArticleCard from '../../components/ArticleCard.astro';
 import '../../styles/spaces.css';
 import { articles, articlesIn, minutesToRead, type Article } from '../../lib/articles';
 import { spaceOf } from '../../lib/spaces';
-import { sets, type SetId } from '../../lib/site';
-import { minAgeOf } from '../../lib/ages';
+import ModuleCard from '../../components/ModuleCard.astro';
+import { agesOf } from '../../lib/ages';
+import { getModules } from '../../lib/scenarios';
 import { href } from '../../lib/paths';
 
 export function getStaticPaths() {
@@ -17,18 +18,18 @@ export function getStaticPaths() {
 const { article } = Astro.props as { article: Article };
 const space = spaceOf(article.spaces[0]);
 const day = (date: string) => new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const course = article.course as SetId | undefined;
+const practise = (await getModules()).find((module) => module.key === article.module);
 const more = articlesIn(space.id).filter((a) => a.id !== article.id).slice(0, 2);
 ---
 
-<Base title={article.title} description={article.summary} path={`/articles/${article.id}/`} tab="spaces">
-  <AgeGate age={article.minAge} what="article" />
+<Base title={article.title} description={article.summary} path={`/articles/${article.id}/`} tab="home">
+  <AgeGate ages={agesOf([article])} />
   <SectionOff id="articles" name="Articles" />
-  <div class="article" data-section="articles" data-min-age={article.minAge} style={`--c: ${space.colour}`}>
+  <div class:list={['article', `hue-${space.id}`]} data-section="articles" data-min-age={article.minAge}>
     <a class="back-link" href={href(`/spaces/${space.id}/articles/`)}>{space.name}</a>
     <article data-article>
       <h1>{article.title}</h1>
-      <p class="meta">{minutesToRead(article)} min read. Facts checked on {day(article.checked)}.</p>
+      <p class="meta">{minutesToRead(article)} min read. Checked {day(article.checked)}.</p>
       <button type="button" class="btn ghost" data-article-listen hidden><span data-label>Listen</span></button>
       <p class="article-summary">{article.summary}</p>
       {
@@ -72,32 +73,30 @@ const more = articlesIn(space.id).filter((a) => a.id !== article.id).slice(0, 2)
           </li>
         ))}
       </ul>
-      <p class="fine">Written in our own words from the sources above. It is general information, not advice about your situation.</p>
+      <p class="fine">General information, not advice about your situation.</p>
     </section>
     {
       article.games && (
         <a class="feature" href={href('/spaces/work/games/')} data-section="games">
           <span>
-            <b>Play the games</b>
-            <small>Eight kinds of practice, with every answer explained.</small>
+            <b>Games</b>
+            <small>Practice for each kind of test</small>
           </span>
         </a>
       )
     }
     {
-      course && (
-        <a class="feature" href={href(`/courses/${course}/`)} data-min-age={minAgeOf(course)}>
-          <span>
-            <b>Course</b>
-            <small>{sets[course].name}</small>
-          </span>
-        </a>
+      practise && (
+        <section class="group" aria-labelledby="practise" data-ages={practise.ages.join(' ')}>
+          <h2 id="practise">Practise</h2>
+          <ModuleCard module={practise} />
+        </section>
       )
     }
     {
       more.length > 0 && (
         <section class="group" aria-labelledby="more">
-          <h2 id="more">More in {space.name}</h2>
+          <h2 id="more">More</h2>
           <ul class="article-list">
             {more.map((a) => (
               <li>
@@ -111,6 +110,7 @@ const more = articlesIn(space.id).filter((a) => a.id !== article.id).slice(0, 2)
   </div>
   <script>
     import '../../scripts/spaces.ts';
+    import '../../scripts/mine.ts';
     import { canSpeak, onVoiceState, speak, stopSpeaking, unlockAudio, voiceState } from '../../scripts/voice';
 
     // Articles have no recorded clips, so Listen uses the device's own voice.

@@ -1,6 +1,7 @@
 set: parent-baby
 category: growing
 order: 2
+minAge: 18
 title: Baby rice at four months
 topic: Starting solids
 draft: false

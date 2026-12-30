@@ -1,10 +1,12 @@
-set: online-teen
+set: online
 category: nudes
-order: 2
+order: 4
+minAge: 13
+maxAge: 17
 title: "Pass it on"
 topic: "Someone else's nude"
 draft: false
-scene: school:teen
+scene: school
 situation: "A girl in Year 9 sent a nude to someone she was seeing. Now it's going round, and someone has just sent it to you with \"🔥 pass it on\"."
 question: "What is the best call?"
 options:

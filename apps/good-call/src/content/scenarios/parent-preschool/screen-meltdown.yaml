@@ -1,6 +1,7 @@
 set: parent-preschool
 category: growing
 order: 1
+minAge: 18
 title: Five more minutes
 topic: Screens
 draft: false

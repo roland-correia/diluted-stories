@@ -1,6 +1,7 @@
 set: parent-newborn
 category: bonding
 order: 4
+minAge: 18
 title: He goes quiet
 topic: The other parent's mood
 draft: false

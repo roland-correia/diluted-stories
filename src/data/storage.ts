@@ -7,7 +7,7 @@
 // below. Setting a cookie or adding analytics also means asking for permission
 // first, so it needs a consent banner as well as a line here.
 //
-// Keys come from: src/scripts/settings.ts, apps/good-call/src/scripts/{settings,sections,progress,store,deck,seasons,community}.ts,
+// Keys come from: src/scripts/settings.ts, apps/good-call/src/scripts/{settings,sections,progress,store,deck,activity,community}.ts,
 // apps/good-call/src/lib/games/record.ts,
 // apps/5-minute-mandarin/src/scripts/{settings,progress}.ts and apps/5-minute-mandarin/src/app/store.ts.
 export const STORAGE_UPDATED = '30 December 2026';
@@ -25,17 +25,17 @@ export const storage = [
   },
   {
     key: 'gc-progress',
-    what: 'Which scenarios you have answered and the option you chose. Saved each time you answer.',
+    what: 'Which questions you have answered and the option you chose. Saved each time you answer.',
     where: 'Good Call',
   },
   {
     key: 'gc-profile',
-    what: 'The name you gave and your age group (so you only see courses written for your age), your character (its name, who you play and its background colour), the courses you saved, the course you read last, the habits you planned at the end of modules and how they went, and which achievements and new characters you have already been shown.',
+    what: 'The name you gave and your age group (so you see what is written for your age), your character and its background colour, the module you opened last, the age of child you chose in Parenting, the habits you planned at the end of modules and how they went, and which achievements you have already been shown.',
     where: 'Good Call',
   },
   {
     key: 'gc-seasons',
-    what: 'The seasons you follow: the day you started each one, any episodes you opened early, and the day you finished it.',
+    what: 'No longer used. An earlier version kept the seasons you followed here. It is removed on your next visit to Good Call.',
     where: 'Good Call',
   },
   {

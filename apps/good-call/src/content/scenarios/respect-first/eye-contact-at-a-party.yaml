@@ -1,6 +1,7 @@
-set: respect-first
-category: signals
+set: consent
+category: asking
 order: 2
+minAge: 13
 title: Eye contact at a party
 topic: Reading looks
 draft: false

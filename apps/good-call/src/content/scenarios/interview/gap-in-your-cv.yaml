@@ -1,6 +1,7 @@
 set: interview
 category: tricky
-order: 2
+order: 3
+minAge: 16
 title: The gap in your CV
 topic: Time out of work
 draft: false

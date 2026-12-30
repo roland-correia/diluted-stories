@@ -1,10 +1,11 @@
-set: scams
-category: rich
+set: earning
+category: riches
 order: 3
+minAge: 13
 title: "Bring two friends"
 topic: "Pyramid schemes"
 draft: false
-scene: cafe:1
+scene: cafe
 situation: "An old school friend invites Aisha, 23, to \"a business opportunity\". It costs £200 to join. She earns it back by bringing in two friends, and more when they each bring in two of theirs."
 question: "What is the best call?"
 options:

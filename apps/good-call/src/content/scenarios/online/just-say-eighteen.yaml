@@ -1,10 +1,12 @@
-set: online
-category: apps
+set: dating
+category: dates
 order: 6
+minAge: 16
+maxAge: 17
 title: "Just say eighteen"
 topic: "Age and apps"
 draft: false
-scene: school:2
+scene: school
 situation: "You're seventeen. Your friends are on dating apps and say you should be too: \"Just put eighteen. Nobody checks.\""
 question: "What is the best call?"
 options:

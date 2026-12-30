@@ -1,6 +1,7 @@
 set: administrator
 category: asking
 order: 4
+minAge: 16
 title: The new nursery times
 topic: Flexible working
 draft: false

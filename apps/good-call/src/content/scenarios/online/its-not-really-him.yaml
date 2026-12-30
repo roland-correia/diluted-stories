@@ -1,10 +1,12 @@
 set: online
-category: feeds
-order: 8
+category: fakes
+order: 2
+minAge: 16
+maxAge: 17
 title: "It's not really him"
 topic: "Deepfakes"
 draft: false
-scene: school:2
+scene: school
 situation: "A video is going round of your teacher, Mr Okafor, swearing about his students. It looks real, but someone in your year says they made it with an AI app \"as a joke\". It already has hundreds of views."
 question: "What is the best call?"
 options:

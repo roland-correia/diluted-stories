@@ -1,6 +1,7 @@
 set: parent-you
 category: support
 order: 1
+minAge: 18
 title: "Let me know if you need anything"
 topic: Accepting help
 draft: false

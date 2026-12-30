@@ -1,6 +1,7 @@
 set: parent-school
 category: safety
 order: 4
+minAge: 18
 title: The first phone
 topic: Before they see it
 draft: false

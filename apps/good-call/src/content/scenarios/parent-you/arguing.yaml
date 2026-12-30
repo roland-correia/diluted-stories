@@ -1,6 +1,7 @@
 set: parent-you
 category: repair
 order: 2
+minAge: 18
 title: In front of the children
 topic: Conflict between adults
 draft: false

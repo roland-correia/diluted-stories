@@ -1,6 +1,7 @@
-set: respect-first
-category: people
-order: 4
+set: respect
+category: harassment
+order: 3
+minAge: 13
 title: On the train
 topic: Compliments from strangers
 draft: false

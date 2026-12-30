@@ -1,6 +1,7 @@
 set: parent-preschool
 category: growing
 order: 3
+minAge: 18
 title: Time for the dummy to go
 topic: Dummies
 draft: false

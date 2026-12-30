@@ -1,6 +1,7 @@
 set: parent-newborn
 category: care
 order: 3
+minAge: 18
 title: Breast milk has everything
 topic: Vitamins
 draft: false

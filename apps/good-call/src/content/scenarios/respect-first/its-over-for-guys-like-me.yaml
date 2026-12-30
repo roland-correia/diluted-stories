@@ -1,10 +1,12 @@
-set: respect-first
-category: people
-order: 7
+set: respect
+category: mates
+order: 3
+minAge: 13
+maxAge: 17
 title: "\"It's over for guys like me\""
 topic: "Incel forums"
 draft: false
-scene: bedroom:0
+scene: bedroom
 situation: "You're sixteen. You've been spending a lot of time on a forum where guys say looks decide everything, women only want a few men, and guys like you have no chance. Part of it feels true, and you've been feeling worse every week."
 question: "What is the best call?"
 options:

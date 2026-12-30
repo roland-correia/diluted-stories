@@ -1,6 +1,7 @@
 set: parent-preschool
 category: values
 order: 2
+minAge: 18
 title: The dog did it
 topic: Fibs and honesty
 draft: false

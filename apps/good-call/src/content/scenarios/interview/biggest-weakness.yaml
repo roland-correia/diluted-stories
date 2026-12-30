@@ -1,6 +1,7 @@
 set: interview
 category: opening
 order: 3
+minAge: 13
 title: What is your biggest weakness?
 topic: Self-awareness
 draft: false

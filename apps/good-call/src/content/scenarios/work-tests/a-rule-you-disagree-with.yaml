@@ -1,6 +1,7 @@
 set: work-tests
 category: public
 order: 3
+minAge: 16
 title: "A rule you disagree with"
 topic: "Fairness"
 draft: false

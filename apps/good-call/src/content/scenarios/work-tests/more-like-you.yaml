@@ -1,6 +1,7 @@
 set: work-tests
 category: style
 order: 1
+minAge: 16
 title: "Which is more like you?"
 topic: "Honest answers"
 draft: false

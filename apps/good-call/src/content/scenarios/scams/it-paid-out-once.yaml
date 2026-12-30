@@ -1,10 +1,11 @@
-set: scams
-category: rich
+set: earning
+category: riches
 order: 4
+minAge: 13
 title: "It paid out once"
 topic: "Building trust"
 draft: false
-scene: desk:0
+scene: desk
 situation: "Tom, 41, put £50 into a trading app a friend sent him. A week later it showed £80, and he withdrew it. The app now says he can unlock \"gold level\" with £2,000."
 question: "What is the best call?"
 options:

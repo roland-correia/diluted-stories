@@ -8,7 +8,7 @@
 
 import { still } from './motion';
 import { readProfile, updateProfile } from './store';
-import { ageOf, isAgeBand } from '../lib/ages';
+import { isAgeBand } from '../lib/ages';
 
 export const SPLASH_DONE = 'gc:splash-done';
 
@@ -75,12 +75,12 @@ if (splash && root.classList.contains('splash-on')) {
     }
     const age = new FormData(form).get('age');
     if (!isAgeBand(age)) {
-      error.textContent = 'Choose your age group, so we only show courses written for your age.';
+      error.textContent = 'Choose your age group.';
       error.hidden = false;
       form.querySelector<HTMLInputElement>('input[name="age"]')!.focus();
       return;
     }
-    root.setAttribute('data-age', String(ageOf(age)));
+    // src/scripts/ages.ts hears this, and shows what is written for their age.
     updateProfile((profile) => {
       profile.character.name = name;
       profile.age = age;

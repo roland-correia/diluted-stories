@@ -1,10 +1,11 @@
-set: online
-category: adult-sites
+set: porn
+category: sites
 order: 3
+minAge: 16
 title: "\"Your device is infected\""
 topic: "Scareware"
 draft: false
-scene: desk:0
+scene: desk
 situation: "A page suddenly fills the screen with flashing red warnings and a loud alarm: \"Viruses detected from adult content! Call Support now.\" It won't close."
 question: "What is the best call?"
 options:

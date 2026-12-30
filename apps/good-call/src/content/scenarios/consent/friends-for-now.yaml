@@ -1,6 +1,7 @@
-set: consent
-category: texting
-order: 4
+set: dating
+category: messages
+order: 3
+minAge: 13
 title: Friends for now
 topic: Mixed signals
 draft: false

@@ -12,7 +12,7 @@ const lib = (file: string) => import(pathToFileURL(resolve(import.meta.dirname, 
 const g = await lib('games/index.ts');
 const p = await lib('games/practice.ts');
 const { sameFigure } = await lib('games/patterns.ts');
-const { sets } = await lib('site.ts');
+const { sets, categories } = await lib('site.ts');
 
 const SEEDS = 400;
 const LEVELS = [1, 2, 3];
@@ -179,9 +179,12 @@ test('written questions: ids are unique, one best answer, and every option has a
   assert.ok(Math.min(...at) > 5, `best answers by place: ${at}`);
 });
 
-test('every game goes with real courses', () => {
-  for (const game of g.games) for (const c of game.courses) assert.ok(sets[c]?.live, `${game.id}: ${c}`);
-  for (const c of ['interview', 'work-tests', 'administrator', 'customer-service']) assert.ok(g.gamesFor(c).length, c);
+test('every game goes with a real module', () => {
+  for (const game of g.games) {
+    const [group, module] = game.module.split('/');
+    assert.ok(categories[group]?.[module], `${game.id}: ${game.module}`);
+    assert.equal(sets[group].space, 'work', `${game.id}: ${game.module}`);
+  }
 });
 
 test('it gets harder after three in a row, and easier after two misses', () => {

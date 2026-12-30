@@ -1,6 +1,7 @@
 set: parent-baby
 category: growing
 order: 3
+minAge: 18
 title: She hates tummy time
 topic: Tummy time
 draft: false

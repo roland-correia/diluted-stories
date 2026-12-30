@@ -18,7 +18,7 @@ interface OrgDashboard {
   perStudentDetail: boolean;
   sessionLimitMinutes: number;
   org: { id: string; name: string };
-  courses: { id: string; name: string; minAge: number }[];
+  courses: { id: string; name: string; space: string; minAge: number }[];
 }
 
 interface StaffMember {
@@ -62,14 +62,14 @@ const actions: Record<string, string> = {
   'class-renamed': 'renamed a class',
   'class-deleted': 'deleted a class',
   'class-code-changed': 'made a new class code',
-  'episode-released': 'opened an episode',
-  'course-opened': 'opened a whole course',
+  'episode-released': 'opened a module',
+  'course-opened': 'opened a whole group of modules',
   'withdrawal-changed': "changed a pupil's withdrawal",
   'pupil-removed': 'removed a pupil',
   'return-code-created': 'made a return code for a pupil',
   'pupil-returned': 'came back with a return code',
   'settings-changed': 'changed settings',
-  'course-visibility': 'changed which courses show',
+  'course-visibility': 'changed which modules show',
   'flag-acknowledged': 'acknowledged a safeguarding flag',
   'school-exported': "downloaded the school's data",
   'coach-paused': 'had the coach paused, after misusing it',
@@ -93,14 +93,14 @@ const counted: Record<string, (n: number) => string> = {
   'class-renamed': (n) => `${pl(n, 'class', 'classes')} renamed`,
   'class-deleted': (n) => `${pl(n, 'class', 'classes')} deleted`,
   'class-code-changed': (n) => `${pl(n, 'new class code', 'new class codes')}`,
-  'episode-released': (n) => `${pl(n, 'episode', 'episodes')} opened`,
-  'course-opened': (n) => `${pl(n, 'course', 'courses')} opened in full`,
+  'episode-released': (n) => `${pl(n, 'module', 'modules')} opened`,
+  'course-opened': (n) => `${pl(n, 'group', 'groups')} of modules opened in full`,
   'withdrawal-changed': (n) => `${pl(n, 'change', 'changes')} to pupils' withdrawals`,
   'pupil-removed': (n) => `${pl(n, 'pupil', 'pupils')} removed`,
   'return-code-created': (n) => `${pl(n, 'return code', 'return codes')} made for pupils`,
   'pupil-returned': (n) => `${pl(n, 'pupil', 'pupils')} came back with a return code`,
   'settings-changed': (n) => `${pl(n, 'change', 'changes')} to settings`,
-  'course-visibility': (n) => `${pl(n, 'change', 'changes')} to which courses show`,
+  'course-visibility': (n) => `${pl(n, 'change', 'changes')} to which modules show`,
   'flag-acknowledged': (n) => `${pl(n, 'safeguarding flag', 'safeguarding flags')} acknowledged`,
   'school-exported': (n) => `the school's data downloaded ${n === 1 ? 'once' : `${n} times`}`,
   'activity-downloaded': (n) => `the activity history downloaded ${n === 1 ? 'once' : `${n} times`}`,
@@ -410,7 +410,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
       {dash.coachAvailable ? (
         <Toggle
           label="The coach"
-          hint={dash.dsl?.confirmed ? 'An AI that answers questions about the course. Off unless you switch it on.' : 'Needs a confirmed safeguarding lead first.'}
+          hint={dash.dsl?.confirmed ? 'An AI that answers questions about the module. Off unless you switch it on.' : 'Needs a confirmed safeguarding lead first.'}
           value={dash.coachEnabled}
           disabled={busy || (!dash.dsl?.confirmed && !dash.coachEnabled)}
           onChange={(v) => settings({ coachEnabled: v }, v ? 'The coach is on.' : 'The coach is off.')}
@@ -425,8 +425,8 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
         />
       ) : null}
 
-      <Heading>Courses</Heading>
-      <Body muted>Switch off a course to hide it from everyone in the school.</Body>
+      <Heading>Modules</Heading>
+      <Body muted>Switch off a group to hide it from everyone in the school.</Body>
       {dash.courses
         .filter((c) => c.minAge <= schoolAge[dash.ageBand])
         .map((c) => {
@@ -435,17 +435,14 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
             <Toggle
               key={c.id}
               label={c.name}
-              hint={`From age ${c.minAge}`}
+              hint={`${c.space}. From age ${c.minAge}.`}
               value={shown}
               disabled={busy}
-              onChange={(v) => {
-                const hidden = v ? dash.hiddenCourses.filter((id) => id !== c.id) : [...dash.hiddenCourses, c.id];
-                act(() => send('PATCH', `/v1/orgs/${orgId}/course-visibility`, { hidden }), v ? `${c.name} is shown.` : `${c.name} is hidden.`);
-              }}
+              onChange={(v) => act(() => send('PATCH', `/v1/orgs/${orgId}/course-visibility`, { course: c.id, shown: v }), v ? `${c.name} is shown.` : `${c.name} is hidden.`)}
             />
           );
         })}
-      {/* Courses for older people than the school's setting are never shown, whatever a switch would say. */}
+      {/* Groups for older people than the school's setting are never shown, whatever a switch would say. */}
       {dash.courses.some((c) => c.minAge > schoolAge[dash.ageBand]) ? (
         <Card>
           <Small strong>Not shown while the school is set to {bandLabel[dash.ageBand]}</Small>

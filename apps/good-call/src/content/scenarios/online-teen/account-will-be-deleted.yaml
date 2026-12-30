@@ -1,6 +1,8 @@
-set: online-teen
-category: scams
+set: scams
+category: messages
 order: 1
+minAge: 13
+maxAge: 17
 title: "Your account will be deleted"
 topic: "Phishing"
 draft: false

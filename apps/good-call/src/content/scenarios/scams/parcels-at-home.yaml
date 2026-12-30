@@ -1,10 +1,11 @@
-set: scams
+set: earning
 category: jobs
 order: 4
+minAge: 13
 title: "Parcels at home"
 topic: "Parcel mules"
 draft: true
-scene: living:0
+scene: living
 situation: "Mel, 33, is offered £30 for each parcel she receives at home, relabels and posts on. The sender says it saves on warehouse space."
 question: "What is the best call?"
 options:

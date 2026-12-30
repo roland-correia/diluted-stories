@@ -6,7 +6,7 @@
 
 import { HttpError, type Request, type Router } from './http.ts';
 import type { Class, Membership, MemoryStore, User } from './store.ts';
-import { type Content, type OrgAgeBand, orgAgeOf, visibleCourses } from './content.ts';
+import { type Content, type OrgAgeBand, moduleOf, orgAgeOf, visibleCourses } from './content.ts';
 import { hashPassword, passwordProblem, verifyNothing, verifyPassword } from './passwords.ts';
 
 export interface SchoolContext {
@@ -281,18 +281,17 @@ export function addSchoolRoutes(router: Router, ctx: SchoolContext) {
 
   // ------------------------------------------------------------ classes (teachers and admins)
 
-  /** The courses a school's pupils can be given, with each episode's youngest age. */
+  /** The modules a school's pupils can be given, group by group, with each one's youngest age. */
   function coursesFor(orgId: string) {
     const settings = store.settingsOf(orgId);
     const courses = visibleCourses(content, { hiddenCourses: settings.hiddenCourses, orgAge: orgAgeOf(settings.ageBand), userAge: 18, withdrawnFromSexEducation: false });
-    return courses.map((c) => {
-      const season = content.seasons.find((s) => s.course === c.id);
-      // Where the course has a season, its episodes come in the season's order.
-      const ordered = season ? [...c.modules].sort((a, b) => rank(season.episodes, a.id) - rank(season.episodes, b.id)) : c.modules;
-      return { id: c.id, name: c.name, season: season?.name ?? null, modules: ordered.map((m) => ({ id: m.id, name: m.name, minAge: m.minAge, sexEducation: m.sexEducation })) };
-    });
+    return courses.map((c) => ({
+      id: c.id,
+      name: c.name,
+      space: c.spaceName,
+      modules: c.modules.map((m) => ({ id: m.id, name: m.name, full: m.full, minAge: m.minAge, sexEducation: m.sexEducation })),
+    }));
   }
-  const rank = (list: string[], id: string) => (list.includes(id) ? list.indexOf(id) : list.length);
 
   router.add('GET', '/v1/classes', (req) => {
     const user = userOf(req);
@@ -321,7 +320,8 @@ export function addSchoolRoutes(router: Router, ctx: SchoolContext) {
       body: {
         class: { id: cls.id, name: cls.name, code: cls.code, orgId: cls.orgId, teacher: store.users.get(cls.teacherId)?.displayName ?? null },
         students: students.map((s) => ({ id: s.id, name: s.displayName, ageBand: s.ageBand, started: store.firstAnswers(s.id).size > 0, withdrawnFromSexEducation: s.withdrawnFromSexEducation })),
-        releases: store.releases.filter((r) => r.classId === cls.id),
+        // Only those whose module still exists: one that has moved or gone holds nothing back.
+        releases: store.releases.filter((r) => r.classId === cls.id && moduleOf(content, r.courseId, r.moduleId)),
         courses: coursesFor(cls.orgId),
         now: store.stamp(),
       },
@@ -344,7 +344,7 @@ export function addSchoolRoutes(router: Router, ctx: SchoolContext) {
     return { status: 204 };
   });
 
-  // Opens every episode of a course again: the course goes back to having no releases.
+  // Opens every module in a group again: the group goes back to having no releases.
   router.add('DELETE', '/v1/classes/:id/releases', (req) => {
     const user = userOf(req);
     const cls = classFor(user, req.params.id);

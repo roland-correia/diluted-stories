@@ -1,6 +1,7 @@
 set: work-tests
 category: in-tray
 order: 1
+minAge: 16
 title: "Ten emails, one hour"
 topic: "Prioritising"
 draft: false

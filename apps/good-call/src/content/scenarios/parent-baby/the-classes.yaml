@@ -1,6 +1,7 @@
 set: parent-baby
 category: connection
 order: 4
+minAge: 18
 title: Is play enough?
 topic: Play and learning
 draft: false

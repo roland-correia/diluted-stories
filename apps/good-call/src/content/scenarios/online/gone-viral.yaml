@@ -1,6 +1,7 @@
 set: online
 category: feeds
-order: 5
+order: 8
+minAge: 16
 title: "Gone viral"
 topic: "Online abuse"
 draft: false

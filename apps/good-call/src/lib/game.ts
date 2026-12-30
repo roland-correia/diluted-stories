@@ -3,24 +3,23 @@
 // what each visitor has earned). Everything is worked out from what is saved in
 // the visitor's own browser; nothing is sent anywhere.
 
+import { DEFAULT_CHARACTER } from './characters';
+
 // ---------------------------------------------------------------- character
 
-// The visitor plays one of the painted cast (src/lib/cast.ts), shown against a background
-// colour of their choice.
-export const backgrounds = ['#cfe8df', '#cddcf0', '#f3d9c6', '#e5d8f2', '#f0e6c4', '#d7dcd9'] as const;
+// The visitor picks one of the characters (src/lib/characters.ts), shown against a
+// background colour of their choice.
+export const backgrounds = ['#bfe6d5', '#c6d9f3', '#f8d3c2', '#ddd0f2', '#f6e2a8', '#d9dedb'] as const;
 
-// Extra backgrounds earned through achievements, not courses.
+// Extra backgrounds earned through achievements.
 export const bonusBackgrounds = {
   gold: { colour: '#d9b44a', achievement: 'deep-learner' },
   racing: { colour: '#004225', achievement: 'week-strong' },
 } as const;
 
-/** The character everyone starts as. */
-export const DEFAULT_CAST = 'amara';
-
 export interface Character {
   name: string;
-  /** Who they play: a member of the painted cast (src/lib/cast.ts). */
+  /** Which character: an id from src/lib/characters.ts. */
   cast: string;
   /** An index into `backgrounds`, or a key of `bonusBackgrounds`. */
   background: number | keyof typeof bonusBackgrounds;
@@ -28,7 +27,7 @@ export interface Character {
 
 export const defaultCharacter: Character = {
   name: '',
-  cast: DEFAULT_CAST,
+  cast: DEFAULT_CHARACTER,
   background: 0,
 };
 
@@ -37,10 +36,10 @@ export const FALLBACK_NAME = 'You';
 
 // ---------------------------------------------------------------- points
 
-// Points are earned by answering and by finishing courses, and for now they are
+// Points are earned by answering and by finishing modules, and for now they are
 // simply collected. Turning them into real donations to charities is planned but
 // not released: until it is, nothing on the site may suggest that points are donated.
-export const POINTS = { best: 10, okay: 5, risky: 2, courseComplete: 50, followThrough: 15, dailyMix: 10 } as const;
+export const POINTS = { best: 10, okay: 5, risky: 2, moduleComplete: 20, followThrough: 15, dailyMix: 10 } as const;
 
 /** Questions a day that count as a good session: about five minutes. */
 export const DAILY_GOAL = 5;
@@ -50,8 +49,9 @@ export const DAILY_GOAL = 5;
 export interface Facts {
   answered: number;
   goodCalls: number;
-  coursesStarted: number;
-  coursesCompleted: number;
+  /** Spaces with at least one question answered. */
+  spacesStarted: number;
+  modulesCompleted: number;
   seconds: number;
   streak: number;
   /** The longest streak there has ever been, so a broken streak keeps its achievement. */
@@ -82,7 +82,7 @@ export const achievements: Achievement[] = [
     id: 'first-call',
     name: 'Starter',
     goal: 'Answer your first question.',
-    praise: 'Every course starts with one.',
+    praise: 'One down. That is how it starts.',
     icon: 'spark',
     test: (f) => f.answered >= 1,
   },
@@ -105,26 +105,26 @@ export const achievements: Achievement[] = [
   {
     id: 'explorer',
     name: 'Explorer',
-    goal: 'Start 3 different courses.',
+    goal: 'Start a module in 3 spaces.',
     praise: 'Curious about more than one corner of life.',
     icon: 'compass',
-    test: (f) => f.coursesStarted >= 3,
+    test: (f) => f.spacesStarted >= 3,
   },
   {
     id: 'first-book',
     name: 'Finisher',
-    goal: 'Finish every question in a course.',
-    praise: 'A whole course, start to finish.',
+    goal: 'Finish a module.',
+    praise: 'A whole module, start to finish.',
     icon: 'book',
-    test: (f) => f.coursesCompleted >= 1,
+    test: (f) => f.modulesCompleted >= 1,
   },
   {
     id: 'bookworm',
-    name: 'Bookworm',
-    goal: 'Finish 3 courses.',
-    praise: 'Three books on your shelf.',
+    name: 'Scholar',
+    goal: 'Finish 10 modules.',
+    praise: 'Ten modules, and it shows.',
     icon: 'books',
-    test: (f) => f.coursesCompleted >= 3,
+    test: (f) => f.modulesCompleted >= 10,
   },
   {
     id: 'time-well-spent',
@@ -185,8 +185,8 @@ export const achievements: Achievement[] = [
   {
     id: 'make-it-yours',
     name: 'Original',
-    goal: 'Name and style your character.',
-    praise: 'Your character is ready for the scenarios.',
+    goal: 'Choose your character.',
+    praise: 'You look ready.',
     icon: 'person',
     test: (f) => f.customised,
   },

@@ -3,21 +3,19 @@
 //   visitor has done something (scrolled, tapped, typed) in the last three minutes,
 //   so a tab left open overnight does not count.
 // - Marks today as a learning day when a question is answered.
-// - Keeps the streak and points counters in the header up to date.
-// - Announces each newly earned achievement and character item, once.
+// - Keeps the points in the header up to date.
+// - Announces each newly earned achievement, once.
 
 import { toast } from './toast';
 import { PROGRESS_EVENT } from './progress';
 import {
   pointsEarned,
-  courseStates,
   facts,
   markAnsweredToday,
   PROFILE_EVENT,
   readProfile,
   readStats,
   unlockedAchievements,
-  unlockedCast,
   writeProfile,
   writeStats,
 } from './store';
@@ -26,7 +24,13 @@ import { achievements, dayKey } from '../lib/game';
 
 /** Send this on `document` to announce anything newly earned straight away. */
 export const CELEBRATE_EVENT = 'gc:celebrate';
-import { cast, hasArt, type CastId, type CastMember } from '../lib/cast';
+
+// Seasons are gone; so is what this browser kept about them.
+try {
+  localStorage.removeItem('gc-seasons');
+} catch {
+  // Storage blocked: there is nothing to remove.
+}
 
 // ---------------------------------------------------------------- time spent
 
@@ -74,11 +78,10 @@ addEventListener('pagehide', () => flush(false));
 // ---------------------------------------------------------------- header counters
 
 function renderCounters() {
-  const f = facts();
-  document.querySelectorAll<HTMLElement>('[data-streak]').forEach((el) => (el.textContent = String(f.streak)));
-  document.querySelectorAll<HTMLElement>('[data-streak-chip]').forEach((el) => el.classList.toggle('lit', f.streak > 0));
   const points = pointsEarned();
   document.querySelectorAll<HTMLElement>('[data-points]').forEach((el) => (el.textContent = String(points)));
+  // Nothing to show until there is something to show.
+  document.querySelectorAll<HTMLElement>('[data-points-chip]').forEach((el) => (el.hidden = points === 0));
 }
 
 // ---------------------------------------------------------------- celebrations
@@ -93,13 +96,6 @@ function celebrate() {
     const a = achievements.find((x) => x.id === id);
     if (a && document.documentElement.dataset.rewards !== 'hide') toast(`Achievement unlocked: ${a.name}`, a.praise, '★');
     fresh.push(id);
-  }
-  // A character unlocked by a course (not those open from the start), once their art is here.
-  for (const id of unlockedCast(courseStates())) {
-    const key = `cast:${id}`;
-    if (seen.has(key) || !(cast[id as CastId] as CastMember).unlock || !hasArt(id)) continue;
-    toast(`New character: ${cast[id as CastId].name}`, 'Choose them in your profile.', '★');
-    fresh.push(key);
   }
 
   if (fresh.length > 0) {

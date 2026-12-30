@@ -30,9 +30,7 @@ export const callLabels: Record<Call, string> = {
   risky: 'Not the best call',
 };
 
-// Scenarios that moved from the consent course to the parenting course for the
-// child's age (see astro.config.mjs). Saved answers move with them.
-const movedFromConsent: Record<string, string> = {
+const foldersMoved: Record<string, string> = {
   'consent/first-phone': 'parent-school/first-phone',
   'consent/shown-at-school': 'parent-school/shown-at-school',
   'consent/goodbye-hug': 'parent-school/goodbye-hug',
@@ -51,9 +49,10 @@ export function readProgress(): Progress {
 
   const progress: Progress = {};
   for (const [savedId, value] of Object.entries(saved)) {
-    // The pornography module was merged into the consent module, so its answers move with it.
+    // Questions that changed folder take their answers with them. The folders are those of
+    // the two early moves; since then a question's id has stayed the same wherever it is filed.
     const merged = savedId.replace(/^adult-content\//, 'consent/');
-    const id = movedFromConsent[merged] ?? merged;
+    const id = foldersMoved[merged] ?? merged;
     progress[id] = typeof value === 'string' ? { call: value, choice: -1 } : value;
   }
   return progress;
@@ -75,10 +74,9 @@ export function recordAnswer(id: string, answer: Answer) {
   write({ ...progress, [id]: answer });
 }
 
-export function clearSet(set: string) {
+/** Forgets the answers to these questions, to start a module again. */
+export function clearAnswers(ids: string[]) {
   const progress = readProgress();
-  for (const id of Object.keys(progress)) {
-    if (id.startsWith(`${set}/`)) delete progress[id];
-  }
+  for (const id of ids) delete progress[id];
   write(progress);
 }

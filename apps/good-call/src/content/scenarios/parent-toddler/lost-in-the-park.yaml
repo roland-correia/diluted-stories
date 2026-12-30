@@ -1,6 +1,7 @@
 set: parent-toddler
 category: safety
 order: 2
+minAge: 18
 title: Gone in a second
 topic: Crowds and wandering
 draft: false

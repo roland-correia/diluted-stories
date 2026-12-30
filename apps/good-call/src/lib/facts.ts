@@ -1,4 +1,4 @@
-// One short fact for a module, shown under "What you learned", always with a source
+// One short fact for a module, shown on its last screen, always with a source
 // a teacher could check. Only modules with a checked fact have one.
 //
 // Rules: one or two sentences, tied to the module, no fear statistics, no brand
@@ -29,15 +29,14 @@ const strangulation: Fact = {
 
 const facts: Record<string, Fact> = {
   'consent/pressure': strangulation,
-  'respect-first/porn': strangulation,
+  'porn/reality': strangulation,
   'consent/family': {
     text: 'Forced marriage, and marrying before the age of 18, are both illegal in England.',
     source: RSHE,
   },
   'online/nudes': reportRemove,
-  'online-teen/nudes': reportRemove,
-  'online-teen/ai': deepfakes,
-  'scams/rich': {
+  'online/fakes': deepfakes,
+  'earning/riches': {
     text: 'The name comes from Charles Ponzi, who promised people in 1920s America a 50% return. Most of the money went to pay earlier investors, until it ran out.',
     source: { name: 'Financial Conduct Authority', url: 'https://www.fca.org.uk/consumers/get-rich-quick-ponzi-and-pyramid-schemes' },
   },
@@ -45,11 +44,11 @@ const facts: Record<string, Fact> = {
     text: 'The number 159 connects customers of almost all UK banks to their own bank. Unlike an ordinary number, it can\'t be faked by a caller.',
     source: { name: 'Stop Scams UK', url: 'https://stopscamsuk.org.uk/159' },
   },
-  'scams/jobs': {
+  'earning/jobs': {
     text: 'The Disclosure and Barring Service advises never sending money before starting a job, including for training, uniforms or a DBS check.',
     source: { name: 'GOV.UK, 7 signs of job scams', url: 'https://www.gov.uk/government/news/new-year-jobseekers-urged-to-watch-out-for-7-signs-of-job-scams' },
   },
-  'scams/after': {
+  'scams/help': {
     text: 'Since October 2024, UK banks have had to refund many people who were tricked into making a bank transfer. Tell your bank as soon as you can, and within 13 months.',
     source: { name: 'Payment Systems Regulator', url: 'https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections/' },
   },

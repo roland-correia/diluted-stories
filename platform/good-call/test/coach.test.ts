@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { redact } from '../server/src/coach/redact.ts';
 import { classify, checkReply } from '../server/src/coach/classify.ts';
 import { systemPrompt } from '../server/src/coach/providers.ts';
-import { courseText } from '../server/src/coach/gateway.ts';
+import { moduleOf } from '../server/src/content.ts';
+import { moduleText } from '../server/src/coach/gateway.ts';
 import { content, setup } from './helpers.ts';
 
 test('redaction takes out names, the school, contact details, handles and links', () => {
@@ -64,13 +65,13 @@ test('replies that sound like a person are blocked', () => {
 });
 
 test('the model is told the rules and given only the module text', () => {
-  const text = courseText(content, 'respect-first', 'signals');
+  const text = moduleText(content, moduleOf(content, 'respect-first', 'signals'));
   assert.match(text, /Key word\. Consent:/);
   assert.match(text, /A quiet no is still a no/);
   assert.match(text, /The good call: Stop and ask\./);
-  const prompt = systemPrompt({ style: 'calm', ageBand: '13to15', courseText: text, question: 'x' });
+  const prompt = systemPrompt({ style: 'calm', ageBand: '13to15', moduleText: text, question: 'x' });
   assert.match(prompt, /never as a person/);
-  assert.match(prompt, /Course text:\n/);
+  assert.match(prompt, /Module text:\n/);
   assert.ok(prompt.endsWith(text));
 });
 
@@ -222,17 +223,17 @@ test('sessions end at the school limit, belong to one pupil, and replies can be 
   assert.equal((await call('POST', '/v1/coach/sessions', { as, body: { courseId: 'consent', moduleId: 'touch' } })).status, 404);
 });
 
-test('the ready-made questions fit the session: about the episode, or about Good Call', async () => {
+test('the ready-made questions fit the session: about the module, or about Good Call', async () => {
   const { call, ask, pupils } = await coachReady();
   const as = pupils[0].id;
-  const withEpisode = await call('POST', '/v1/coach/sessions', { as, body: { courseId: 'respect-first', moduleId: 'signals' } });
-  assert.deepEqual(Object.keys((withEpisode.body as any).prompts), ['why-good-call', 'key-words', 'recap', 'how-to']);
-  assert.match((withEpisode.body as any).prompts.recap, /this episode/);
+  const withModule = await call('POST', '/v1/coach/sessions', { as, body: { courseId: 'respect-first', moduleId: 'signals' } });
+  assert.deepEqual(Object.keys((withModule.body as any).prompts), ['why-good-call', 'key-words', 'recap', 'how-to']);
+  assert.match((withModule.body as any).prompts.recap, /this module/);
 
   const general = await call('POST', '/v1/coach/sessions', { as, body: {} });
   const prompts = (general.body as any).prompts;
   assert.deepEqual(Object.keys(prompts), ['what-is-a-good-call', 'how-to']);
-  assert.ok(!Object.values(prompts).some((q) => /this (episode|module)/.test(q as string)), 'nothing refers to an episode that isn’t there');
+  assert.ok(!Object.values(prompts).some((q) => /this module/.test(q as string)), 'nothing refers to a module that isn’t there');
   const token = (general.body as any).sessionToken;
   assert.equal((await ask(as, token, { promptId: 'recap' })).status, 400, 'only the questions offered');
   assert.equal(((await ask(as, token, { promptId: 'what-is-a-good-call' })).body as any).status, 'answered');

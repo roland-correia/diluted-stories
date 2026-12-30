@@ -1,6 +1,7 @@
 set: parent-school
 category: values
 order: 3
+minAge: 18
 title: Jobs and pocket money
 topic: Responsibility
 draft: false

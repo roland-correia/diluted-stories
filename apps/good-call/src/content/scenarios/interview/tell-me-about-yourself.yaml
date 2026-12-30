@@ -1,6 +1,7 @@
 set: interview
 category: opening
 order: 1
+minAge: 13
 title: Tell me about yourself
 topic: The opening question
 draft: false

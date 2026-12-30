@@ -1,0 +1,14 @@
+---
+// The Good Call mark (src/lib/logo.ts): the bubble in the text colour, the tick in the
+// accent. Decoration: the name is always beside it, or on the link around it.
+import { BUBBLE, MARK_BOX, TICK } from '../lib/logo';
+
+interface Props {
+  class?: string;
+}
+---
+
+<svg class:list={['mark', Astro.props.class]} viewBox={`0 0 ${MARK_BOX} ${MARK_BOX}`} aria-hidden="true" focusable="false">
+  <path class="mark-bubble" d={BUBBLE}></path>
+  <path class="mark-tick" d={TICK}></path>
+</svg>

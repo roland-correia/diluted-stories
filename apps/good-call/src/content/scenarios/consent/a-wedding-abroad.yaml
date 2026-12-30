@@ -1,10 +1,11 @@
 set: consent
 category: family
 order: 1
+minAge: 18
 title: "A wedding abroad"
 topic: "Forced marriage"
 draft: true
-scene: school:teen
+scene: school
 situation: "Your friend Amira is seventeen. She tells you her family are taking her abroad in the summer holidays, and she's overheard them planning her wedding. She doesn't want to get married. She's scared, and asks you not to tell anyone."
 question: "What is the best call?"
 options:

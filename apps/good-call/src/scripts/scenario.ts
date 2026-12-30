@@ -3,14 +3,11 @@
 // The first answer is the one that counts, so the result is the visitor's real
 // judgement: once made, a call cannot be changed, on this visit or a later one.
 // There is no timer, but there is a short pause to think: when the choices first
-// come into view, "Make the call" waits a few seconds (THINK_MS) before it works,
-// and a call made very quickly after that (TOO_FAST_MS) gets a gentle "Take a
-// moment" first, with no penalty. A second tap makes the call.
+// come into view, "Make the call" waits a few seconds (THINK_MS) before it works.
 //
 // After the call:
 // - the reason for their answer opens, headed by the verdict (Good call, Could be
-//   better, Not the best call) and the points it earned, and the visitor's
-//   character reacts in the scene,
+//   better, Not the best call) and the points it earned,
 // - the good call's reason opens too, if it was another answer,
 // - the other reasons are one tap away ("Compare the other answers"),
 // - the key takeaway appears underneath.
@@ -25,9 +22,8 @@ import { POINTS } from '../lib/game';
 const labels: Record<Call, string> = { best: 'Good call', okay: 'Could be better', risky: 'Not the best call' };
 
 const THINK_MS = 3000;
-const TOO_FAST_MS = 2000;
 
-// A course's reader holds every scenario in it, so each one is set up on its own.
+// A module's reader holds every question in it, so each one is set up on its own.
 document.querySelectorAll<HTMLElement>('[data-scenario]').forEach(setUp);
 
 function setUp(root: HTMLElement) {
@@ -39,14 +35,12 @@ function setUp(root: HTMLElement) {
   const hint = root.querySelector<HTMLElement>('[data-hint]')!;
   const after = root.querySelector<HTMLElement>('[data-after]')!;
   const verdict = root.querySelector<HTMLElement>('[data-verdict]')!;
-  const slow = root.querySelector<HTMLElement>('[data-slow]')!;
   const fieldset = form.querySelector('fieldset')!;
   const checkLabel = check.textContent!.trim();
 
   // The pause to think: starts when the choices are first on screen.
-  // `readyAt` is when "Make the call" works; `nudged` is set once "Take a moment" has shown.
+  // `readyAt` is when "Make the call" works.
   let readyAt = Infinity;
-  let nudged = false;
   let thinking: ReturnType<typeof setTimeout> | undefined;
   // The reader's own big button reads `data-thinking` too (src/scripts/deck.ts).
   function setThinking(on: boolean) {
@@ -94,7 +88,8 @@ function setUp(root: HTMLElement) {
     if (!chosen || !call) return;
     const points = chosen.querySelector<HTMLElement>('[data-why-points]')!;
     points.hidden = false;
-    points.textContent = `+${POINTS[call]} points`;
+    points.textContent = `+${POINTS[call]}`;
+    points.setAttribute('aria-label', `${POINTS[call]} points`);
     whyOf(chosen).classList.toggle('fresh', fresh);
     if (fresh) verdict.textContent = `${labels[call]}. ${POINTS[call]} points.`;
   }
@@ -121,10 +116,9 @@ function setUp(root: HTMLElement) {
       options.forEach(reveal);
     }
 
-    check.hidden = hint.hidden = slow.hidden = true;
+    check.hidden = hint.hidden = true;
     clearTimeout(thinking);
     if (root.dataset.thinking) setThinking(false);
-    delete root.dataset.nudged;
     seen.disconnect();
     after.hidden = false;
     showAll.hidden = options.every((option) => !whyOf(option).hidden);
@@ -139,23 +133,14 @@ function setUp(root: HTMLElement) {
     const picked = options.find((option) => inputOf(option).checked);
     hint.hidden = Boolean(picked);
     if (!picked) {
-      slow.hidden = true;
       if (!hint.hidden) hint.animate?.([{ transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'none' }], 240);
       return;
     }
 
-    // Still in the pause to think: nothing happens yet. Just after it: one gentle nudge.
+    // Still in the pause to think: nothing happens yet.
     const now = Date.now();
     if (readyAt === Infinity) startThinking();
     if (now < readyAt) return;
-    if (!nudged && now - readyAt < TOO_FAST_MS) {
-      nudged = true;
-      slow.hidden = false;
-      root.dataset.nudged = 'true';
-      root.dispatchEvent(new CustomEvent(THINK_EVENT, { bubbles: true }));
-      slow.scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' });
-      return;
-    }
 
     const call = picked.dataset.call as Call;
     const choice = sourceOf(picked);

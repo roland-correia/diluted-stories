@@ -1,6 +1,8 @@
-set: online-teen
-category: ai
-order: 3
+set: online
+category: fakes
+order: 7
+minAge: 13
+maxAge: 15
 title: "Always there for you"
 topic: "AI companions"
 draft: false

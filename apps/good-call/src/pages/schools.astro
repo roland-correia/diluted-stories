@@ -1,5 +1,5 @@
 ---
-// For schools: what the courses cover against the RSHE statutory guidance, which
+// For schools: what the modules cover against the RSHE statutory guidance, which
 // modules are relationships or sex education, what Good Call does not cover, and
 // what is still being reviewed. Linked from the footer and the parents page.
 //
@@ -8,22 +8,29 @@
 import Base from '../layouts/Base.astro';
 import OnThisPage from '../components/OnThisPage.astro';
 import { href } from '../lib/paths';
-import { getLiveSets, sectionsOf } from '../lib/scenarios';
-import { sets, strands } from '../lib/site';
+import { ageLabel } from '../lib/ages';
+import { getModules } from '../lib/scenarios';
+import { groupSlug, sets, strands } from '../lib/site';
 
 const GUIDANCE =
   'https://assets.publishing.service.gov.uk/media/6970e7e67e827090d02d42e0/Relationships_education_relationships_and_sex_education__RSE__and_health_education__for_intro_1_September_2026_.pdf';
 
-const courses = (await getLiveSets())
-  .map(({ id, scenarios }) => ({ id, set: sets[id], modules: sectionsOf(id, scenarios).filter((section) => section.strand) }))
-  .filter((course) => course.modules.length > 0);
+// The modules that follow the RSE guidance: those that carry a strand.
+const labelled = (await getModules()).filter((module) => module.strand);
+const groups = [...new Set(labelled.map((module) => module.set))].map((set) => ({
+  set,
+  name: sets[set].name,
+  full: sets[set].full,
+  path: `/spaces/${sets[set].space}/#${groupSlug(set)}`,
+  modules: labelled.filter((module) => module.set === set),
+}));
 
-// What the courses cover, with the secondary content they support.
+// What the modules cover, with the secondary content they support.
 const covered: [string, string][] = [
   ['Consent, pressure, capacity and stepping in as a bystander', 'Being safe 1 to 5'],
-  ['Coercive control and stalking, named as crimes', 'Being safe 9 and 10'],
-  ['Strangulation: an offence whether or not it causes injury', 'Being safe 14'],
-  ['How porn can distort expectations of sex and consent', 'Respectful relationships 11; Online safety 11; Being safe 15'],
+  ['Coercive control and stalking, named as crimes (from 16)', 'Being safe 9 and 10'],
+  ['Strangulation: an offence whether or not it causes injury (from 16)', 'Being safe 14'],
+  ['How porn can distort expectations of sex and consent (from 16)', 'Respectful relationships 11; Online safety 11; Being safe 15'],
   ['Misogynistic influencers and incel communities, with a way out that does not shame', 'Respectful relationships 12'],
   ['The law on sexual images of under-18s, including AI-made images, and Report Remove', 'Online safety 5 and 6'],
   ['Deepfakes: how they are made and spread, and the harm they do', 'Online safety 7'],
@@ -35,7 +42,7 @@ const covered: [string, string][] = [
 
 <Base
   title="Schools"
-  description="How Good Call's courses map to the RSHE statutory guidance: what is covered, which modules are sex education, and what is not covered."
+  description="How Good Call's modules map to the RSHE statutory guidance: what is covered, which modules are sex education, and what is not covered."
   path="/schools/"
 >
   <h1>Schools</h1>
@@ -43,9 +50,9 @@ const covered: [string, string][] = [
   <OnThisPage
     sections={[
       { id: 'fit-title', name: 'Where Good Call fits' },
-      { id: 'covered-title', name: 'What the courses cover' },
+      { id: 'covered-title', name: 'What it covers' },
       { id: 'strand-title', name: 'Relationships or sex education' },
-      { id: 'not-title', name: 'What Good Call does not cover' },
+      { id: 'not-title', name: 'What it does not cover' },
       { id: 'review-title', name: 'Still being reviewed' },
     ]}
   />
@@ -59,17 +66,15 @@ const covered: [string, string][] = [
         against the Department for Education's statutory guidance in force from 1 September 2026.
       </p>
       <ul class="ticks">
-        <li><span><b>Online</b> (growing up online) and <b>Respect</b>: from age 13 (the porn modules in Respect from 16).</span></li>
-        <li><span><b>Dating</b> (dating, apps and online life): from age 16.</span></li>
-        <li><span><b>Consent</b> (sex, consent and healthy relationships): written for adults. Read it before choosing parts for older pupils.</span></li>
-        <li>Every scenario, answer and reason is public, so parents can see all of it, as paragraphs 56 to 60 of the guidance expect.</li>
+        <li>Pupils see the questions written for their age: 13 to 15, 16 or 17, or 18 and over. The ages are beside each module below.</li>
+        <li>Every question, answer and reason is public, so parents can see all of it, as paragraphs 56 to 60 of the guidance expect.</li>
         <li>No accounts, no tracking and no advertising. Answers stay on the pupil's device.</li>
       </ul>
     </section>
 
     <section class="page-section prose" aria-labelledby="covered-title">
-      <h2 id="covered-title">What the courses cover</h2>
-      <p>The secondary content each topic supports, as numbered in the guidance's content boxes.</p>
+      <h2 id="covered-title">What it covers</h2>
+      <p>The secondary content each topic supports, as numbered in the guidance's content boxes. All of it starts at 13, unless it says 16.</p>
       <ul class="parent-modules">
         {
           covered.map(([topic, ref]) => (
@@ -91,20 +96,20 @@ const covered: [string, string][] = [
         marked as relationships education so a withdrawn pupil still learns them.
       </p>
       {
-        courses.map((course) => (
-          <section class="parent-course" aria-labelledby={`school-${course.id}`}>
-            <h3 id={`school-${course.id}`}>
-              <a href={href(`/courses/${course.id}/`)}>{course.set.name}</a>
+        groups.map((group) => (
+          <section class="parent-group" aria-labelledby={`group-${group.set}`}>
+            <h3 id={`group-${group.set}`}>
+              <a href={href(group.path)}>{group.name}</a>
             </h3>
-            <p>{course.set.full}</p>
+            <p>{group.full}</p>
             <ul class="parent-modules">
-              {course.modules.map((module) => (
+              {group.modules.map((module) => (
                 <li>
                   <span class="parent-module-head">
                     <b>{module.name}</b>
                     <em class={`strand strand-${module.strand}`}>{strands[module.strand!].short}</em>
                   </span>
-                  <small class="fine">{module.blurb}</small>
+                  <small class="fine">{ageLabel(module.scenarios.map((entry) => entry.data))}. {module.blurb}</small>
                 </li>
               ))}
             </ul>
@@ -114,16 +119,16 @@ const covered: [string, string][] = [
     </section>
 
     <section class="page-section prose" aria-labelledby="not-title">
-      <h2 id="not-title">What Good Call does not cover</h2>
-      <ul class="ticks">
+      <h2 id="not-title">What it does not cover</h2>
+      <ul class="ticks plain">
         <li>
-          Contraception, sexually transmitted infections, PrEP and PEP, and pregnancy choices. These come up only
-          briefly, in the 16+ course, with NHS services to turn to. Teach them in your own sexual health lessons.
+          Contraception, sexually transmitted infections, PrEP and PEP, and pregnancy choices. These come up only briefly, in{' '}
+          <b>Health</b>, from age 16, with NHS services to turn to. Teach them in your own sexual health lessons.
         </li>
         <li>Health education, such as mental wellbeing, drugs, alcohol and physical health, beyond where it meets a relationships scenario.</li>
         <li>
           Most of the law list in paragraph 63: gambling, knives and weapons, extremism and radicalisation, the age of
-          criminal responsibility and Gillick competence. Hate crime is covered in part by the racism course.
+          criminal responsibility and Gillick competence. Hate crime is covered in part by the Racism modules.
         </li>
         <li>The law on biological sex and gender reassignment.</li>
       </ul>
@@ -132,13 +137,12 @@ const covered: [string, string][] = [
     <section class="page-section prose" aria-labelledby="review-title">
       <h2 id="review-title">Still being reviewed</h2>
       <p>
-        Two modules are written but not yet published: <b>Family</b>, in the adult Consent course (forced
-        marriage, female genital mutilation and virginity testing; Families 5, Being safe 12 and 13), and
-        {' '}<b>Exploitation</b>, in the Online course (grooming, county lines and money mules; Being safe 11). They follow official guidance, and will be published once a specialist
+        Two modules are written but not yet published: <b>Family</b>, in Consent, for adults (forced marriage, female genital mutilation and virginity testing; Families 5, Being safe 12 and 13), and
+        {' '}<b>Exploitation</b>, in Earning (grooming, county lines and money mules; Being safe 11). They follow official guidance, and will be published once a specialist
         charity has reviewed them.
       </p>
       <p>
-        None of Good Call's scenarios have yet been reviewed by a subject specialist. Please read a module before
+        Nothing on Good Call has yet been reviewed by a subject specialist, and that includes the ages. Please read a module before
         using it with a class, as the guidance asks you to do with any outside resource.
       </p>
       <p class="fine">
@@ -147,6 +151,6 @@ const covered: [string, string][] = [
       </p>
     </section>
 
-    <p class="fine">For families, see the <a href={href('/parents/')}>parents and carers page</a>.</p>
+    <p class="fine">For families, see <a href={href('/parents/')}>Parents</a>.</p>
   </div>
 </Base>

@@ -19,7 +19,7 @@ interface Turn {
 
 const HELP_LINE = 'Need to talk to someone? Childline is free and confidential: 0800 1111. In danger, call 999.';
 
-export function Coach({ profile, course, onBack }: { profile: Profile; course?: { courseId: string; moduleId: string; name: string }; onBack: () => void }) {
+export function Coach({ profile, module, onBack }: { profile: Profile; module?: { key: string; name: string }; onBack: () => void }) {
   const t = useTheme();
   const [token, setToken] = useState<string | null>(null);
   const [prompts, setPrompts] = useState<Record<string, string>>({});
@@ -35,13 +35,13 @@ export function Coach({ profile, course, onBack }: { profile: Profile; course?: 
   useEffect(() => {
     if (started.current) return;
     started.current = true;
-    send<{ sessionToken: string; prompts: Record<string, string> }>('POST', '/v1/coach/sessions', course ? { courseId: course.courseId, moduleId: course.moduleId } : {})
+    send<{ sessionToken: string; prompts: Record<string, string> }>('POST', '/v1/coach/sessions', module ? { courseId: module.key.split('/')[0], moduleId: module.key.split('/')[1] } : {})
       .then((s) => {
         setToken(s.sessionToken);
         setPrompts(s.prompts);
       })
       .catch((e) => setError(messageFor(e, "The coach isn't available right now.")));
-  }, [course]);
+  }, [module]);
 
   async function ask(question: string, body: object) {
     if (!token || busy || stopped) return;
@@ -78,7 +78,7 @@ export function Coach({ profile, course, onBack }: { profile: Profile; course?: 
       footer={
         !tapOnly && token && !stopped ? (
           <View style={{ gap: 8 }}>
-            <Field label="Your question" value={text} onChangeText={setText} maxLength={500} placeholder="Ask about the course" returnKeyType="send" onSubmit={() => !busy && text.trim() && ask(text.trim(), { text: text.trim() })} />
+            <Field label="Your question" value={text} onChangeText={setText} maxLength={500} placeholder="Ask about the module" returnKeyType="send" onSubmit={() => !busy && text.trim() && ask(text.trim(), { text: text.trim() })} />
             <Button label={busy ? 'Asking…' : 'Ask'} onPress={() => ask(text.trim(), { text: text.trim() })} disabled={busy || !text.trim()} />
           </View>
         ) : undefined
@@ -86,7 +86,7 @@ export function Coach({ profile, course, onBack }: { profile: Profile; course?: 
     >
       <TextButton label="‹ Back" onPress={onBack} />
       <Title>Coach</Title>
-      {course ? <Body muted>About {course.name}</Body> : null}
+      {module ? <Body muted>About {module.name}</Body> : null}
       <Notice>The coach is an AI, not a person. It can get things wrong. Don't tell it your full name, where you live, or anything private.</Notice>
       {error ? <Notice role="alert">{error}</Notice> : null}
 

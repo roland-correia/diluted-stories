@@ -1,10 +1,11 @@
-set: online
-category: hooking-up
+set: consent
+category: health
 order: 4
+minAge: 16
 title: "Something not right"
 topic: "Symptoms"
 draft: false
-scene: clinic:1
+scene: clinic
 situation: "You've noticed it stings when you pee, and you've had sex with two people in the last month. You feel embarrassed."
 question: "What is the best call?"
 options:

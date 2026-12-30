@@ -1,6 +1,7 @@
 set: interview
 category: tricky
 order: 1
+minAge: 13
 title: Your mind goes blank
 topic: Buying time
 draft: false

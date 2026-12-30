@@ -1,6 +1,7 @@
 set: online
-category: feeds
-order: 7
+category: fakes
+order: 8
+minAge: 16
 title: "Always there for me"
 topic: "AI companions"
 draft: false

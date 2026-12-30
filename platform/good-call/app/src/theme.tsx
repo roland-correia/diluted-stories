@@ -7,53 +7,50 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Platform, useColorScheme, useWindowDimensions } from 'react-native';
 import { textScale, textSize } from '../../client/src/text-scale';
-import { isSection } from './website';
+import { isSection, spaceOf, type SpaceId } from './website';
 
 const ANDROID = Platform.OS === 'android';
 
 // ---------------------------------------------------------------- colours
 
 const light = {
-  ground: '#f4f1e8',
+  ground: '#f6f7f4',
   surface: '#ffffff',
-  surface2: '#ebe7da',
-  ink: '#0d1a12',
-  muted: '#46564c',
-  line: '#d3d8ca',
-  accent: '#005c4c',
+  surface2: '#e9ede8',
+  ink: '#14201b',
+  muted: '#52605a',
+  line: '#dce2dc',
+  accent: '#0a7a57',
   accentInk: '#ffffff',
-  blue: '#2b5f88',
-  gold: '#75560b',
-  goldSoft: '#f3e6bf',
-  glow: 'rgba(0, 92, 76, 0.16)',
-  best: { bg: '#e1f3e8', ink: '#0f4a2c', line: '#8fcba6' },
-  okay: { bg: '#fff1d6', ink: '#6b3f00', line: '#e4c87f' },
-  risky: { bg: '#fde8e4', ink: '#7a1d12', line: '#e6a79e' },
+  gold: '#7a5800',
+  goldSoft: '#f7ebc8',
+  best: { bg: '#e2f4ea', ink: '#0d4a30', line: '#8fcdaa' },
+  okay: { bg: '#fff2d9', ink: '#6b3f00', line: '#e6cb88' },
+  risky: { bg: '#fdeae6', ink: '#7a1d12', line: '#e8ada4' },
 };
 
 type Palette = typeof light;
 
 const dark: Palette = {
-  ground: '#08100b',
-  surface: '#111c15',
-  surface2: '#19271f',
-  ink: '#eef3ec',
-  muted: '#a9b8ad',
-  line: '#263a2d',
-  accent: '#58c9a8',
-  accentInk: '#04140f',
-  blue: '#8fb8e3',
-  gold: '#e2c068',
-  goldSoft: '#2c2410',
-  glow: 'rgba(0, 66, 37, 0.55)',
-  best: { bg: '#12301f', ink: '#a3e2bb', line: '#245c3d' },
-  okay: { bg: '#2a2110', ink: '#f3c77a', line: '#57431c' },
-  risky: { bg: '#371714', ink: '#f6b5ac', line: '#6d2c25' },
+  ground: '#0f1413',
+  surface: '#181e1d',
+  surface2: '#222a28',
+  ink: '#f2f5f3',
+  muted: '#a7b3ae',
+  line: '#2e3836',
+  accent: '#5fddb0',
+  accentInk: '#06231a',
+  gold: '#f2c94c',
+  goldSoft: '#332a10',
+  best: { bg: '#14301f', ink: '#a3e6c1', line: '#2a6446' },
+  okay: { bg: '#2d2410', ink: '#f5cc80', line: '#5c481e' },
+  risky: { bg: '#3a1916', ink: '#f8b9b0', line: '#71312a' },
 };
 
 /** Cream: always light, on warm paper. */
-const cream: Palette = { ...light, ground: '#f7f0df', surface: '#fffbf0', surface2: '#efe5cc', ink: '#1d1b16', muted: '#4a4636', line: '#dbd1b5' };
-/** Soft: always light, on a calm blue-grey. */
+const cream: Palette = { ...light, ground: '#f8f1e1', surface: '#fffcf3', surface2: '#efe6cf', ink: '#1d1b16', muted: '#575140', line: '#ddd3b9' };
+
+/** Soft: always light, on a cool grey that glares less than white. */
 const soft: Palette = { ...light, ground: '#edf2f3', surface: '#fbfdfd', surface2: '#dfe8ea', line: '#ccd8db' };
 
 /** `a` mixed into `b`, as CSS's color-mix(in srgb, a pct%, b). Both as #rrggbb. */
@@ -63,9 +60,6 @@ export function mix(a: string, pct: number, b: string): string {
   return `#${x.map((v, i) => Math.round(v * (pct / 100) + y[i] * (1 - pct / 100)).toString(16).padStart(2, '0')).join('')}`;
 }
 
-/** The brand's greens, the same in every background. */
-export const brand = { brg4: '#050602', brg: '#004225', alpine: '#005c4c' };
-
 // ---------------------------------------------------------------- reading settings
 
 export interface ReadingSettings {
@@ -74,7 +68,8 @@ export interface ReadingSettings {
   align: 'left' | 'justify';
   bg: 'auto' | 'soft' | 'cream' | 'dark';
   voice: 'natural' | 'device';
-  breaks: 'module' | '15' | '25' | 'off';
+  /** Minutes between offers of a break. */
+  breaks: 'off' | '15' | '25';
   /** Still stops movement, as the device's own reduced motion setting does. */
   motion: 'gentle' | 'still';
   /** Points, streaks, the daily goal and achievements: shown or hidden. They are counted either way. */
@@ -89,12 +84,12 @@ const allowed: { [K in Exclude<keyof ReadingSettings, 'off'>]: ReadingSettings[K
   align: ['left', 'justify'],
   bg: ['auto', 'soft', 'cream', 'dark'],
   voice: ['natural', 'device'],
-  breaks: ['module', '15', '25', 'off'],
+  breaks: ['off', '15', '25'],
   motion: ['gentle', 'still'],
   rewards: ['show', 'hide'],
 };
 
-export const defaultSettings: ReadingSettings = { size: 'md', space: 'normal', align: 'left', bg: 'auto', voice: 'natural', breaks: 'module', motion: 'gentle', rewards: 'show', off: '' };
+export const defaultSettings: ReadingSettings = { size: 'md', space: 'normal', align: 'left', bg: 'auto', voice: 'natural', breaks: 'off', motion: 'gentle', rewards: 'show', off: '' };
 
 export const SETTINGS_KEY = 'gc-settings';
 
@@ -190,7 +185,7 @@ export function ThemeProvider({ children, fonts }: { children: ReactNode; fonts:
     return {
       ...palette,
       scheme: isDark ? 'dark' : 'light',
-      accentSoft: mix(palette.accent, 14, palette.ground),
+      accentSoft: mix(palette.accent, 12, palette.ground),
       settings,
       rem,
       lh: settings.space === 'roomy' ? 2 : 1.65,
@@ -215,7 +210,7 @@ export function useTheme(): Theme {
   return {
     ...light,
     scheme: 'light',
-    accentSoft: mix(light.accent, 14, light.ground),
+    accentSoft: mix(light.accent, 12, light.ground),
     settings: defaultSettings,
     rem: 18,
     lh: 1.65,
@@ -233,6 +228,12 @@ export function useSettings() {
   const state = useContext(ThemeContext);
   if (!state) throw new Error('useSettings needs the ThemeProvider');
   return { settings: state.settings, setSetting: state.setSetting };
+}
+
+/** A space's colour on the current background, and what reads on top of it. Without a space, the accent. */
+export function hue(t: Theme, space?: SpaceId): { c: string; ink: string } {
+  if (!space) return { c: t.accent, ink: t.accentInk };
+  return { c: spaceOf(space).colour[t.scheme], ink: t.scheme === 'dark' ? '#10171a' : '#ffffff' };
 }
 
 export const calls = {

@@ -1,6 +1,7 @@
-set: respect-first
-category: consent
-order: 5
+set: consent
+category: choice
+order: 6
+minAge: 13
 title: She's fifteen
 topic: Age of consent
 draft: false

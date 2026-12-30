@@ -1,6 +1,7 @@
 set: scams
 category: tricks
 order: 2
+minAge: 13
 title: "Keep this between us"
 topic: "Secrecy"
 draft: false

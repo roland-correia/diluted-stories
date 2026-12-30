@@ -1,6 +1,7 @@
 set: parent-baby
 category: safety
 order: 1
+minAge: 18
 title: Just a few grapes
 topic: Choking
 draft: false

@@ -1,10 +1,12 @@
-set: online-teen
-category: ai
+set: online
+category: fakes
 order: 1
+minAge: 13
+maxAge: 15
 title: "That's not her voice"
 topic: "Deepfakes"
 draft: false
-scene: school:2
+scene: school
 situation: "A voice note is going round your year. It sounds exactly like Maya, saying horrible things about Jas and Ruby. Maya swears she never said it, and someone says there's an app that can copy anyone's voice from a few videos."
 question: "What is the best call?"
 options:

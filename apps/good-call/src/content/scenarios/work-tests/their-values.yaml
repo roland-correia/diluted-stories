@@ -1,10 +1,11 @@
 set: work-tests
 category: style
 order: 2
+minAge: 16
 title: "Their values"
 topic: "Preparing"
 draft: false
-scene: desk:0
+scene: desk
 situation: "The employer's website lists its values, such as \"Own it\" and \"Customers first\". Your questionnaire is tomorrow."
 question: "What is the best call?"
 options:

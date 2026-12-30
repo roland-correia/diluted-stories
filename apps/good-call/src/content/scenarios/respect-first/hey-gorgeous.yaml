@@ -1,6 +1,7 @@
-set: respect-first
-category: people
-order: 3
+set: respect
+category: harassment
+order: 2
+minAge: 13
 title: Hey gorgeous
 topic: Calling out
 draft: false

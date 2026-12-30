@@ -1,10 +1,11 @@
-set: online
-category: hooking-up
+set: consent
+category: health
 order: 2
+minAge: 16
 title: "No symptoms"
 topic: "STI testing"
 draft: false
-scene: clinic:1
+scene: clinic
 situation: "You have a new partner and you're both thinking about not using condoms. Neither of you has any symptoms."
 question: "What is the best call?"
 options:

@@ -1,6 +1,7 @@
 set: parent-toddler
 category: growing
 order: 1
+minAge: 18
 title: Still in nappies?
 topic: Potty training
 draft: false

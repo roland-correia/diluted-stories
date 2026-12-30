@@ -1,6 +1,7 @@
 set: parent-preschool
 category: safety
 order: 1
+minAge: 18
 title: The right words
 topic: Body safety
 draft: false

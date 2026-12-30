@@ -1,6 +1,7 @@
 set: work-tests
 category: warehouse
 order: 1
+minAge: 16
 title: "The blocked fire exit"
 topic: "Safety first"
 draft: false

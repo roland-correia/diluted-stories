@@ -1,10 +1,11 @@
 set: parent-teen
 category: values
 order: 3
+minAge: 18
 title: "The influencer"
 topic: "Misogyny online"
 draft: false
-scene: kitchen:teen
+scene: kitchen
 situation: "Your daughter tells you her brother Kian, thirteen, has started saying girls are \"worth less\" and quoting an influencer he watches every night."
 question: "What is the best call?"
 options:

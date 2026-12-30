@@ -1,10 +1,11 @@
-set: scams
-category: rich
+set: earning
+category: riches
 order: 1
-title: "The screenshot"
+minAge: 13
+title: "The sports car"
 topic: "Trading courses"
 draft: false
-scene: bedroom:0
+scene: bedroom
 situation: "Theo, 17, follows someone who posts screenshots of big trading profits from a sports car. Today there is an offer: his trading course, £49 instead of £499, and \"you'll make it back in a day\"."
 question: "What is the best call?"
 options:

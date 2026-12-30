@@ -1,6 +1,7 @@
 set: interview
 category: tricky
-order: 3
+order: 2
+minAge: 13
 title: Asking for adjustments
 topic: Before the interview
 draft: false

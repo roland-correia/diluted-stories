@@ -1,5 +1,5 @@
 // Shared building blocks, in the website's look (apps/good-call/src/styles/global.css):
-// Lexend, pill buttons, soft cards, and text that follows the reading settings.
+// Lexend, soft-cornered buttons and cards, and text that follows the reading settings.
 
 import { createContext, useCallback, useContext, useEffect, useRef, type ReactNode } from 'react';
 import {
@@ -222,6 +222,10 @@ export function Reveal({ children }: { children: ReactNode }) {
   );
 }
 
+/** What a screen reader says for a card: its parts as sentences, "Asking. Just friendly? Not started". */
+export const spoken = (...parts: (string | false | null | undefined)[]) =>
+  parts.filter((part): part is string => Boolean(part)).reduce((said, part) => (said ? `${said}${/[.?!]$/.test(said) ? '' : '.'} ${part}` : part), '');
+
 export function Title({ children }: { children: ReactNode }) {
   return (
     <T size="2xl" w={700} lh={1.2} header>
@@ -250,7 +254,7 @@ export function Body({ children, muted }: { children: ReactNode; muted?: boolean
 export function Kicker({ children, color }: { children: ReactNode; color?: string }) {
   const t = useTheme();
   return (
-    <T size="sm" w={700} color={color ?? t.accent} style={{ letterSpacing: t.size('sm') * 0.04 }}>
+    <T size="sm" w={600} color={color ?? t.muted} lh={1.4}>
       {children}
     </T>
   );
@@ -291,7 +295,7 @@ export function Button({
   label: string;
   onPress: () => void;
   /** `secondary` is the website's ghost button. `danger` is for the last press before something is deleted for good. */
-  kind?: 'primary' | 'secondary' | 'danger' | 'gold';
+  kind?: 'primary' | 'secondary' | 'danger';
   disabled?: boolean;
   hint?: string;
   icon?: ReactNode;
@@ -299,7 +303,7 @@ export function Button({
 }) {
   const t = useTheme();
   const filled =
-    kind === 'primary' ? { bg: t.accent, ink: t.accentInk } : kind === 'danger' ? { bg: t.risky.ink, ink: t.risky.bg } : kind === 'gold' ? { bg: t.gold, ink: '#1c1503' } : null;
+    kind === 'primary' ? { bg: t.accent, ink: t.accentInk } : kind === 'danger' ? { bg: t.risky.ink, ink: t.risky.bg } : null;
   // The press may run after the keyboard has gone: by then this is the newest onPress.
   const latest = useRef(onPress);
   latest.current = onPress;
@@ -315,9 +319,9 @@ export function Button({
       style={({ pressed }) => [
         styles.button,
         {
-          minHeight: Math.max(48, t.rem * 3.1),
-          paddingHorizontal: t.rem * 1.3,
-          backgroundColor: filled ? filled.bg : 'transparent',
+          minHeight: Math.max(48, t.rem * 3.2),
+          paddingHorizontal: t.rem * 1.2,
+          backgroundColor: filled ? filled.bg : t.surface,
           borderColor: filled ? filled.bg : t.line,
           opacity: disabled ? 0.45 : 1,
           transform: [{ scale: pressed && !disabled && !t.reduced ? 0.97 : 1 }],
@@ -583,13 +587,13 @@ export const styles = StyleSheet.create({
   stack: { gap: 14 },
   column: { width: '100%', maxWidth: COLUMN, alignSelf: 'center' },
   footer: { borderTopWidth: StyleSheet.hairlineWidth, paddingVertical: 10 },
-  button: { borderRadius: 999, borderWidth: 2, paddingVertical: 8, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
-  card: { borderRadius: 20 },
+  button: { borderRadius: 18, borderWidth: 2, paddingVertical: 8, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
+  card: { borderRadius: 24 },
   field: { gap: 6 },
   input: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 14 },
   choices: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   choice: { flexGrow: 1, borderWidth: 2, borderRadius: 12, paddingHorizontal: 12, justifyContent: 'center' },
   notice: { borderWidth: 1, borderRadius: 12, paddingVertical: 11, paddingHorizontal: 15 },
-  toggle: { minHeight: 56, borderWidth: 1, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  toggle: { minHeight: 56, borderWidth: 1, borderRadius: 18, paddingHorizontal: 14, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 12 },
   pill: { minWidth: 52, minHeight: 32, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 10 },
 });

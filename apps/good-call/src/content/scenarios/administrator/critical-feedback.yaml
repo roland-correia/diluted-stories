@@ -1,6 +1,7 @@
 set: administrator
 category: people
 order: 3
+minAge: 16
 title: The feedback you did not expect
 topic: Taking criticism
 draft: false

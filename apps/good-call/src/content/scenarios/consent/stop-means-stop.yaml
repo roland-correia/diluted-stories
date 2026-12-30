@@ -1,12 +1,13 @@
 set: consent
 category: touch
 order: 2
+minAge: 13
 title: Only messing about
 topic: Play and "stop"
 draft: false
 
 situation: |
-  You and your flatmate Ben are play-fighting on the sofa, and you start tickling him. He is laughing so hard he can hardly breathe.
+  You and your friend Ben are play-fighting on the sofa, and you start tickling him. He is laughing so hard he can hardly breathe.
 
   Between laughs he gasps: "Stop, stop!"
 

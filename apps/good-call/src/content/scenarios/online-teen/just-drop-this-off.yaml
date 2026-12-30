@@ -1,10 +1,12 @@
-set: online-teen
+set: earning
 category: exploitation
 order: 2
+minAge: 13
+maxAge: 17
 title: "\"Just drop this off\""
 topic: "County lines"
 draft: true
-scene: park:1
+scene: park
 situation: "An older lad from the park has been buying you food and new trainers for weeks. Now he asks you to take a package across town on the bus: \"No questions, £100.\""
 question: "What is the best call?"
 options:

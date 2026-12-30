@@ -1,6 +1,7 @@
-set: work-tests
+set: interview
 category: video
-order: 3
+order: 2
+minAge: 16
 title: "The practice question"
 topic: "Checking your setup"
 draft: false

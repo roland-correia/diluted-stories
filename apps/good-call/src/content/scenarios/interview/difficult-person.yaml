@@ -1,6 +1,7 @@
 set: interview
 category: examples
 order: 2
+minAge: 16
 title: A difficult person
 topic: Handling conflict
 draft: false

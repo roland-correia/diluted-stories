@@ -7,8 +7,8 @@ import '../../styles/spaces.css';
 import '../../styles/games.css';
 import { games, LEVELS, levels, type Game } from '../../lib/games/index';
 import { channels } from '../../lib/spaces';
-import { sets, type SetId } from '../../lib/site';
-import { minAgeOf } from '../../lib/ages';
+import ModuleCard from '../../components/ModuleCard.astro';
+import { getModules } from '../../lib/scenarios';
 import { POINTS } from '../../lib/game';
 import { href } from '../../lib/paths';
 
@@ -19,14 +19,15 @@ export function getStaticPaths() {
   ];
 }
 const { game } = Astro.props as { game?: Game };
+const practise = (await getModules()).find((module) => module.key === game?.module);
 const name = game?.name ?? 'Mix';
 const blurb = game?.blurb ?? 'Five questions from five different games. What you missed before comes first.';
 const tips = game?.tips ?? ['Work out which kind of question it is before you start.', 'Read the explanation, even when you were right.', 'A missed day costs nothing. Come back when you can.'];
 ---
 
-<Base title={name} description={`${blurb} ${game?.why ?? ''}`.trim()} path={`/games/${game?.id ?? 'mix'}/`} tab="spaces">
+<Base title={name} description={`${blurb} ${game?.why ?? ''}`.trim()} path={`/games/${game?.id ?? 'mix'}/`} tab="home">
   <SectionOff id="games" name="Games" />
-  <div class="game" data-section="games" data-game={game?.id ?? 'mix'} style={`--c: ${game?.colour ?? '#005c4c'}`}>
+  <div class="game hue-work" data-section="games" data-game={game?.id ?? 'mix'}>
     <a class="back-link" href={href('/spaces/work/games/')}>Games</a>
 
     <section class="game-intro" data-game-intro>
@@ -52,7 +53,7 @@ const tips = game?.tips ?? ['Work out which kind of question it is before you st
             </fieldset>
           )
         }
-        <label class="game-clock"><input type="checkbox" name="clock" /><span><b>Use a clock</b><small>Off unless you want it. If time runs out, you can carry on.</small></span></label>
+        <label class="game-clock"><input type="checkbox" name="clock" /><span><b>Use a clock</b><small>You can carry on if time runs out.</small></span></label>
         <button class="btn block">Start</button>
       </form>
       <div class="game-tips">
@@ -60,19 +61,11 @@ const tips = game?.tips ?? ['Work out which kind of question it is before you st
         <ul class="signs">{tips.map((tip) => <li>{tip}</li>)}</ul>
       </div>
       {
-        game && (
-          <ul class="game-courses">
-            {game.courses.map((id) => (
-              <li>
-                <a class="feature" href={href(`/courses/${id}/`)} data-min-age={minAgeOf(id as SetId)}>
-                  <span>
-                    <b>{sets[id as SetId].name}</b>
-                    <small>The course this goes with</small>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+        practise && (
+          <section class="group" aria-labelledby="practise" data-ages={practise.ages.join(' ')}>
+            <h2 id="practise">Module</h2>
+            <ModuleCard module={practise} />
+          </section>
         )
       }
     </section>
@@ -81,6 +74,7 @@ const tips = game?.tips ?? ['Work out which kind of question it is before you st
   </div>
   <script>
     import '../../scripts/spaces.ts';
+    import '../../scripts/mine.ts';
     import '../../scripts/games.ts';
   </script>
 </Base>

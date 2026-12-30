@@ -1,6 +1,7 @@
-set: respect-first
-category: people
-order: 5
+set: respect
+category: harassment
+order: 4
+minAge: 13
 title: At the bus stop
 topic: Taking the hint
 draft: false

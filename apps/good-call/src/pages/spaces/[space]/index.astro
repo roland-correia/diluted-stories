@@ -1,103 +1,60 @@
 ---
-// A space's front page: the latest from each of its channels.
+// A space's front page: its modules, group by group. Where there is more than one group, a
+// row of chips narrows the list to one of them (src/scripts/spaces.ts).
 import Base from '../../../layouts/Base.astro';
+import ModuleCard from '../../../components/ModuleCard.astro';
 import SpaceShell from '../../../components/SpaceShell.astro';
-import OpportunityCard from '../../../components/OpportunityCard.astro';
-import ArticleCard from '../../../components/ArticleCard.astro';
-import Book from '../../../components/Book.astro';
-import GameFeature from '../../../components/GameFeature.astro';
-import { channels, spaces, type Space } from '../../../lib/spaces';
-import { articlesIn } from '../../../lib/articles';
-import { current } from '../../../lib/opportunities';
-import { scams } from '../../../lib/scam-library';
-import { href } from '../../../lib/paths';
+import { agesText } from '../../../lib/ages';
+import { groupsIn } from '../../../lib/scenarios';
+import { groupSlug } from '../../../lib/site';
+import { spaces, type Space } from '../../../lib/spaces';
 
 export function getStaticPaths() {
   return spaces.map((space) => ({ params: { space: space.id }, props: { space } }));
 }
 const { space } = Astro.props as { space: Space };
-const base = `/spaces/${space.id}/`;
-const has = (id: (typeof space.channels)[number]) => space.channels.includes(id);
-const reads = articlesIn(space.id);
+const groups = (await groupsIn(space.id)).map((group) => ({
+  ...group,
+  id: groupSlug(group.set),
+  ages: agesText(group.modules.flatMap((module) => module.scenarios.map((entry) => entry.data))),
+}));
 ---
 
-<Base title={space.name} description={space.blurb} path={base} tab="spaces">
+<Base title={space.name} description={space.blurb} path={`/spaces/${space.id}/`} tab="home">
   <SpaceShell space={space}>
-    <div class="space-intro">
-      <h1>{space.name}</h1>
-      <p class="lead">{space.blurb}</p>
+    {
+      groups.length > 1 && (
+        <div class="chips" role="group" aria-label="Show" data-groups={space.id}>
+          <button type="button" class="chip" data-group-chip="" aria-pressed="true">
+            All
+          </button>
+          {groups.map((group) => (
+            <button type="button" class="chip" data-group-chip={group.id} data-ages={group.ages} aria-pressed="false">
+              {group.name}
+            </button>
+          ))}
+        </div>
+      )
+    }
+    <div class="module-groups">
+      {
+        groups.map((group) => (
+          <section class="group" id={group.id} aria-labelledby={`${group.id}-title`} data-group={group.id} data-ages={group.ages}>
+            <h2 id={`${group.id}-title`}>{group.name}</h2>
+            <ul class="module-list">
+              {group.modules.map((module) => (
+                <li data-ages={module.ages.join(' ')}>
+                  <ModuleCard module={module} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
     </div>
-
-    {
-      has('opportunities') && (
-        <section class="group" aria-labelledby="opps" data-section="opportunities" data-trim="3">
-          <h2 id="opps">Deadlines</h2>
-          <ul class="opp-list">
-            {current().map((item) => (
-              <li>
-                <OpportunityCard item={item} />
-              </li>
-            ))}
-          </ul>
-          <a class="btn ghost block" href={href(`${base}opportunities/`)}>See every opportunity</a>
-        </section>
-      )
-    }
-
-    {has('games') && <GameFeature />}
-
-    <section class="group" aria-labelledby="courses" data-age-shelf>
-      <h2 id="courses">Courses</h2>
-      <ul class="shelf-row">
-        {space.sets.map((id) => (
-          <li>
-            <Book id={id} />
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    {
-      has('library') && (
-        <a class="feature" href={href(`${base}library/`)} data-section="library">
-          <span class="space-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" set:html={channels.library.icon} />
-          </span>
-          <span>
-            <b>Library</b>
-            <small>{scams.length} scams, in plain words. Search for the one you were sent.</small>
-          </span>
-        </a>
-      )
-    }
-
-    <section class="group" aria-labelledby="reads" data-section="articles">
-      <h2 id="reads">Articles</h2>
-      <ul class="article-list">
-        {reads.slice(0, 3).map((article) => (
-          <li>
-            <ArticleCard article={article} />
-          </li>
-        ))}
-      </ul>
-      {reads.length > 3 && <a class="btn ghost block" href={href(`${base}articles/`)}>See every article</a>}
-    </section>
-
-    {
-      has('community') && (
-        <a class="feature" href={href(`${base}community/`)} data-section="community" data-min-age="18">
-          <span class="space-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" set:html={channels.community.icon} />
-          </span>
-          <span>
-            <b>Community</b>
-            <small>{space.community}</small>
-          </span>
-        </a>
-      )
-    }
+    {space.note && <p class="fine">{space.note}</p>}
   </SpaceShell>
   <script>
-    import '../../../scripts/books.ts';
+    import '../../../scripts/mine.ts';
   </script>
 </Base>

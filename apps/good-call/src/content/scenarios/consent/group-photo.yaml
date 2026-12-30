@@ -1,6 +1,7 @@
-set: consent
+set: online
 category: privacy
-order: 3
+order: 5
+minAge: 16
 title: The group photo
 topic: Photos and sharing
 draft: false
