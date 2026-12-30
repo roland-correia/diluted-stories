@@ -6,6 +6,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, useColorScheme } from 'react-native';
+import { isSection } from './website';
 
 // ---------------------------------------------------------------- colours
 
@@ -71,9 +72,11 @@ export interface ReadingSettings {
   bg: 'auto' | 'soft' | 'cream' | 'dark';
   voice: 'natural' | 'device';
   breaks: 'module' | '15' | '25' | 'off';
+  /** Sections switched off under "What you see": their ids, with spaces between, as the website saves them. */
+  off: string;
 }
 
-const allowed: { [K in keyof ReadingSettings]: ReadingSettings[K][] } = {
+const allowed: { [K in Exclude<keyof ReadingSettings, 'off'>]: ReadingSettings[K][] } = {
   size: ['sm', 'md', 'lg'],
   space: ['normal', 'roomy'],
   align: ['left', 'justify'],
@@ -82,7 +85,7 @@ const allowed: { [K in keyof ReadingSettings]: ReadingSettings[K][] } = {
   breaks: ['module', '15', '25', 'off'],
 };
 
-export const defaultSettings: ReadingSettings = { size: 'md', space: 'normal', align: 'left', bg: 'auto', voice: 'natural', breaks: 'module' };
+export const defaultSettings: ReadingSettings = { size: 'md', space: 'normal', align: 'left', bg: 'auto', voice: 'natural', breaks: 'module', off: '' };
 
 export const SETTINGS_KEY = 'gc-settings';
 
@@ -90,10 +93,11 @@ export const SETTINGS_KEY = 'gc-settings';
 export function cleanSettings(saved: unknown): ReadingSettings {
   const out = { ...defaultSettings };
   if (saved && typeof saved === 'object') {
-    for (const key of Object.keys(allowed) as (keyof ReadingSettings)[]) {
+    for (const key of Object.keys(allowed) as (keyof typeof allowed)[]) {
       const value = (saved as Record<string, unknown>)[key];
       if ((allowed[key] as unknown[]).includes(value)) (out as Record<string, unknown>)[key] = value;
     }
+    out.off = String((saved as Record<string, unknown>).off ?? '').split(' ').filter(isSection).join(' ');
   }
   return out;
 }

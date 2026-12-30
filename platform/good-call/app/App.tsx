@@ -29,6 +29,7 @@ import { StaffStart } from './src/screens/StaffStart';
 import { Tabs } from './src/screens/Tabs';
 import { Course } from './src/screens/Course';
 import { Reader } from './src/screens/Reader';
+import { ArticleScreen, SpaceScreen } from './src/screens/Spaces';
 import { CharacterEditor } from './src/screens/CharacterEditor';
 import { Season, Seasons } from './src/screens/Season';
 import { Settings } from './src/screens/Settings';
@@ -235,6 +236,10 @@ function Screens({ route, profile }: { route: Route; profile: Profile | null }) 
       return <Course id={route.id} />;
     case 'reader':
       return <Reader id={route.id} step={route.step} />;
+    case 'space':
+      return <SpaceScreen id={route.id} channel={route.channel} />;
+    case 'article':
+      return <ArticleScreen id={route.id} />;
     case 'character':
       return <CharacterEditor />;
     case 'seasons':

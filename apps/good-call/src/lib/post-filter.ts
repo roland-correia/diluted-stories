@@ -167,6 +167,12 @@ export function checkPost(raw: string): FilterResult {
     if (!NOT_PEOPLE.has(match[1].toLowerCase()) && !NOT_PEOPLE.has(match[2].toLowerCase())) add('name', match[0]);
   }
 
+  // "Sarah" says nothing more once "Sarah Jones" is listed.
+  const names = problems.filter((p) => p.kind === 'name');
+  for (const { found } of names) {
+    if (names.some((p) => p.found !== found && p.found.split(/\s+/).includes(found))) problems.splice(problems.findIndex((p) => p.kind === 'name' && p.found === found), 1);
+  }
+
   if (hasFoulLanguage(text)) problems.push({ kind: 'language', found: '', message: MESSAGES.language });
 
   return { ok: problems.length === 0, problems, needsHelp: HELP.some((pattern) => pattern.test(text)) };

@@ -52,7 +52,7 @@ const off = channel && isSection(channel) ? channel : undefined;
       {
         space.channels.map((id) => (
           <li>
-            <a href={href(`/spaces/${space.id}/${id}/`)} data-section={isSection(id) ? id : undefined} aria-current={channel === id ? 'page' : undefined}>
+            <a href={href(`/spaces/${space.id}/${id}/`)} data-section={isSection(id) ? id : undefined} data-min-age={id === 'community' ? 18 : undefined} aria-current={channel === id ? 'page' : undefined}>
               <svg viewBox="0 0 24 24" aria-hidden="true" set:html={channels[id].icon} />
               <span>{channels[id].name}</span>
             </a>

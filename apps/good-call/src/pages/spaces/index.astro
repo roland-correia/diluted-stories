@@ -42,7 +42,7 @@ const reads = spaces.map((space) => articles.find((a) => a.spaces[0] === space.i
             <ul class="space-links">
               {space.channels.map((id) => (
                 <li>
-                  <a href={href(`/spaces/${space.id}/${id}/`)} data-section={isSection(id) ? id : undefined}>
+                  <a href={href(`/spaces/${space.id}/${id}/`)} data-section={isSection(id) ? id : undefined} data-min-age={id === 'community' ? 18 : undefined}>
                     <span class="visually-hidden">{space.name}: </span>
                     {channels[id].name}
                   </a>

@@ -31,6 +31,13 @@ from dilutedstories.com, as the website does. Like any website, that server sees
 your phone's internet address when it sends them. With the phone's own voice
 instead, nothing is fetched.
 
+The app reads its list of opportunities (jobs, training and volunteering) from
+dilutedstories.com, at most twice a day while you use it, so it stays current. The
+request says nothing about you, but that server sees your phone's internet
+address, as any website does. What you look at, search for or hide in Spaces stays
+on your phone. Links to an employer or a source open in your browser, on their own
+site.
+
 When you add a reminder to your calendar, the app hands a calendar file to your
 phone's share sheet. Where it goes from there is up to you.
 
@@ -40,11 +47,12 @@ The app uses your phone's own app storage, which works like the website's browse
 storage. It uses no cookies, no analytics, no advertising and no tracking, so
 there is nothing to agree to. Each item only remembers something you chose or did:
 
-- **Your settings:** text size, light or dark, the Listen voice, breaks and
-  reduced motion.
+- **Your settings:** text size, light or dark, the Listen voice, breaks, reduced
+  motion and the sections you have hidden.
 - **Your profile:** the name you chose, your age group and your character.
 - **Your progress:** your answers, points, streak, time spent, seasons and habits.
 - **The course list:** a copy of the courses, so the app opens without waiting.
+- **The opportunities list:** the last copy read, the same for everyone.
 - **If you joined a class:** your sign-in, and any answers waiting to be sent
   when you are back online.
 

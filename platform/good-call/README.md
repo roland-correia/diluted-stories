@@ -136,6 +136,12 @@ What the app does:
 - **Episodes:** the same scenarios and fixed answer order as the website. There's
   a 3-second pause to read every answer before the call can be made, then every
   answer's call and reason, the takeaway, and at the end the key words and lessons.
+- **Spaces:** the website's spaces, from the same files: courses, articles,
+  opportunities, the scam library and the community (not open yet, adults only).
+  Sections can be hidden under Aa. A pupil sees a space only if their school shows
+  them a course in it. The opportunities list is read from the website's
+  `data/opportunities.json` at most twice a day, so it stays current without an app
+  update; offline, the last copy stands.
 - **Answers:** saved on the device first and sent when there's a connection. A
   trial's answers are never sent.
 - **The coach** is switched off for now, and nothing in the app mentions it. With
