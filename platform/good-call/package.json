@@ -15,7 +15,9 @@
     "typecheck": "app/node_modules/.bin/tsc -p tsconfig.json",
     "load": "node server/scripts/load.ts",
     "start:public": "node server/src/public-main.ts",
+    "start:community": "node server/src/community/main.ts",
     "load:public": "node server/scripts/load-public.ts",
+    "load:community": "node server/scripts/load-community.ts",
     "buttons": "node server/scripts/buttons.ts"
   },
   "devDependencies": {

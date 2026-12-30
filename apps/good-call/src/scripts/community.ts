@@ -13,6 +13,9 @@ interface Post {
   at: string;
   mine: boolean;
   status: 'live' | 'waiting' | 'declined';
+  /** The rule it broke, for its writer, when declined. */
+  rule?: string;
+  appealed?: boolean;
   replies?: Post[];
 }
 
@@ -88,6 +91,7 @@ if (root && form) {
     if (token) return;
     const made = await call<{ token: string }>('POST', '/members', { adult: true });
     token = made.token;
+    root!.querySelector<HTMLElement>('[data-community-leave]')!.hidden = false;
     try {
       localStorage.setItem(KEY, token);
     } catch {}
@@ -123,7 +127,7 @@ if (root && form) {
     const name = document.createElement('b');
     name.textContent = post.mine ? `${post.alias} (you)` : post.alias;
     const when = document.createElement('small');
-    when.textContent = post.status === 'waiting' ? 'Waiting for a person to read it' : post.status === 'declined' ? 'Not posted: it broke a rule' : ago(post.at);
+    when.textContent = post.status === 'waiting' ? 'Waiting for a person to read it' : post.status === 'declined' ? 'Not posted' : ago(post.at);
     head.append(name, when);
     const words = document.createElement('p');
     words.className = 'post-text';
@@ -131,6 +135,25 @@ if (root && form) {
     const actions = document.createElement('div');
     actions.className = 'post-actions';
     item.append(head, words, actions);
+    if (post.status === 'declined') {
+      const why = document.createElement('p');
+      why.className = 'post-why';
+      why.textContent = `The rule it broke: ${post.rule}.${post.appealed ? ' Someone has looked at it twice.' : ''}`;
+      item.insertBefore(why, actions);
+      if (!post.appealed) {
+        actions.append(
+          textButton('Ask for another look', async () => {
+            try {
+              await call('POST', `/posts/${post.id}/appeal`);
+              toast('Sent.', 'Someone will read it again.');
+              await load();
+            } catch {
+              toast("That didn't send. Try again in a moment.", '', '!');
+            }
+          }),
+        );
+      }
+    }
 
     if (!reply && post.status === 'live') {
       actions.append(
@@ -205,7 +228,12 @@ if (root && form) {
     } catch (error) {
       const { status: code, body } = error as { status?: number; body?: { problems?: FilterResult['problems'] } };
       if (code === 422 && body?.problems) show(said, { ok: false, needsHelp: false, problems: body.problems });
-      else said.textContent = code === 429 ? 'You have sent a lot in a short time. Take a break and try again later.' : "That didn't send. Your words are still here, so try again in a moment.";
+      else said.textContent =
+        code === 429
+          ? 'You have sent a lot in a short time. Take a break and try again later.'
+          : code === 403
+            ? 'You can no longer post here, because posts broke the rules. You can still read, and delete what you wrote.'
+            : "That didn't send. Your words are still here, so try again in a moment.";
       return false;
     } finally {
       button.disabled = false;
@@ -241,6 +269,26 @@ if (root && form) {
     }
     reporting = null;
   });
+
+  const leave = root.querySelector<HTMLButtonElement>('[data-community-leave]');
+  if (leave) {
+    leave.hidden = !token;
+    leave.addEventListener('click', async () => {
+      if (!window.confirm('Delete your made-up name and everything you have posted? This cannot be undone.')) return;
+      try {
+        await call('DELETE', '/members/me');
+        token = null;
+        try {
+          localStorage.removeItem(KEY);
+        } catch {}
+        leave.hidden = true;
+        toast('Everything you posted is gone.');
+        await load();
+      } catch {
+        toast("That didn't work. Try again in a moment.", '', '!');
+      }
+    });
+  }
 
   // ---------------------------------------------------------- the form
 

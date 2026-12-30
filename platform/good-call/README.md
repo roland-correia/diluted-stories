@@ -253,6 +253,53 @@ school's time limit. Each pupil gets 20 answers from the model in ten minutes, s
 each costs money; the safety check still runs on every message after that, and in a
 paused session, so a disclosure always gets the help links and a flag.
 
+## The community
+
+The website's spaces have a community page: anonymous, text only, for adults, and about the course's
+subject. **It is off.** The page shows its rules and lets people try the filter, and says it isn't open.
+
+The server for it is `server/src/community/`. It runs on its own (`npm run start:community`), with its own
+data file, so nothing links a post to a school account. To try it on your computer, with a key you make up:
+
+```bash
+COMMUNITY=on COMMUNITY_MODERATORS=yourname:a-key-of-24-characters-or-more CORS_ORIGINS=http://localhost:4321 npm run start:community
+```
+
+Then start the website with `PUBLIC_COMMUNITY_API=http://localhost:8789`. Moderators read posts at `/moderate`.
+
+- **Nothing appears until a moderator has read it.** The filter (names, contact details, places, links and
+  foul language) runs on the page and again on the server, and refuses anything but text.
+- **Anonymous.** A member is a random id, a made-up name and the hash of a token kept in their browser. No
+  name, email, age, device or address is stored. Moderators see the made-up name only.
+- **A report hides a post at once**, until a moderator has looked. One they have kept isn't hidden by later
+  reports alone, so reports can't be used to silence someone, but it is read again.
+- **Declined posts say which rule**, and the writer can ask for one more look. They are deleted after 30 days.
+- **People can delete a post, or everything**, at any time. One under a report goes off show at once, and is
+  deleted when the report is closed.
+- **Posts that suggest someone is in danger** show helplines to the writer and go to the top of the list. They
+  still wait for a person: **this is not a crisis service**, and the page must never suggest that it is.
+- Limits: 6 posts an hour and 30 a day each.
+
+`npm run load:community` has 1,000 people join, write and read at once while two moderators work. It checks
+that nothing unread is ever shown and that nothing is lost, including over a restart.
+
+### Before opening it to anyone
+
+This is a list to take to a professional, not legal advice.
+
+- **People to moderate**, with cover for evenings, weekends and holidays, a time you promise to read posts
+  within, and support for them: some posts will be distressing.
+- **The Online Safety Act.** A forum is a user-to-user service, whatever its size. That means a written
+  illegal content risk assessment, a children's access assessment, a way to report and complain, clear terms
+  and a named person responsible. Ofcom publishes the guidance and a free toolkit.
+- **Age.** Asking people to say they are 18 does not count as an age check: Ofcom's guidance says self-declared
+  age is not age assurance. So either add a check that does count, or do the children's risk assessment and
+  meet the duties that follow from it.
+- **What to do when someone is at risk**, or a post looks illegal: who is told, how fast, and what is kept.
+- **A data protection impact assessment.** Posts about health, children and abuse are sensitive even without a name.
+- **Update the privacy notice**, the Cookies page (`gc-community` is one more saved item) and the store listings.
+  App stores also have their own rules for apps where people post.
+
 ## Connecting real services
 
 Each of these needs an account in your name, so none has been made:
@@ -293,6 +340,7 @@ Each of these needs an account in your name, so none has been made:
   that figure is an assumption.
 - Decide whether a school keeps safeguarding flags after a pupil deletes their
   account. At the moment the flag stays but loses its link to the pupil.
+- The community stays off until everything under "Before opening it to anyone" is done.
 - Decide how a pupil gets back in after signing out or on a new phone. Pupils have
   no password, so today they join their class again as a new pupil.
 

@@ -1,13 +1,13 @@
 // The community: what it is for, its rules, and how it is looked after. Shared by the
-// website, the app and the server (platform/good-call/server/src/community.ts).
+// website, the app and the server (platform/good-call/server/src/community/).
 //
 // Adults only for now. It is text only: no photos, links, files or private messages.
 // The public website shows the rules and the filter, and says plainly that it is not
 // open yet, until PUBLIC_COMMUNITY_API points at a server with people to look after it.
 
-import type { SpaceId } from './spaces';
-
 export const COMMUNITY_AGE = 18;
+/** The spaces with a community: the same ones that list the channel in src/lib/spaces.ts. */
+export const COMMUNITY_SPACES = ['money', 'work', 'parenting'] as const;
 
 export const rules: { title: string; text: string }[] = [
   { title: 'Tell your own story', text: 'Talk about what happened to you and how it felt. For anyone else, say "my son" or "my manager", never a name.' },
@@ -27,7 +27,7 @@ export const care: { title: string; text: string }[] = [
 ];
 
 /** Something to start with, for each community. */
-export const starters: Partial<Record<SpaceId, string[]>> = {
+export const starters: Partial<Record<string, string[]>> = {
   money: ['What made you believe it at the time?', 'Who did you tell first, and what did they say?', 'What do you do differently now?'],
   work: ['What helped after being turned down?', 'How did you ask for an adjustment?', 'What do you wish you had known in your first week?'],
   parenting: ['What was the hardest part of this week?', 'What is something nobody warned you about?', 'What small thing made a bad day better?'],

@@ -153,6 +153,7 @@
 .post-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 0.75rem; font-size: var(--t-sm); }
 .post-head small { color: var(--muted); font-size: var(--t-xs); }
 .post-text { white-space: pre-line; overflow-wrap: anywhere; margin-top: 0.3rem; }
-.post-actions { display: flex; gap: 1.2rem; }
+.post-why { margin-top: 0.4rem; font-size: var(--t-sm); color: var(--muted); }
+.post-actions { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
 .post-actions .textbtn { font-size: var(--t-sm); min-height: 2.75rem; }
 .report-reasons { display: flex; flex-direction: column; gap: 0.45rem; }
