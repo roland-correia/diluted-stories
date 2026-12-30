@@ -20,7 +20,57 @@ const messages: Record<string, string> = {
   invalid_field: 'Check the code, your name and your age.',
 };
 
+/** Joining a class for the first time, or coming back to an account with a code from the teacher. */
 export function Join() {
+  const [returning, setReturning] = useState(false);
+  return returning ? <Return onBack={() => setReturning(false)} /> : <JoinClass onReturn={() => setReturning(true)} />;
+}
+
+function Return({ onBack }: { onBack: () => void }) {
+  const t = useTheme();
+  const session = useSession();
+  const [code, setCode] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  async function comeBack() {
+    if (!code.trim()) return setError('Fill in your return code.');
+    setBusy(true);
+    setError('');
+    try {
+      const me = await client.signIn('/v1/auth/return', { code: code.trim() });
+      const profile: Profile = { mode: 'pupil', ageBand: me.ageBand, name: me.displayName };
+      await saveProfile(profile);
+      await session.ready(profile);
+      nameCharacter(me.displayName);
+    } catch (e) {
+      setError(messageFor(e, "Couldn't connect. Check your connection and try again."));
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Screen>
+      <View style={{ alignItems: 'flex-start' }}>
+        <Mark size={40} />
+      </View>
+      <Title>Welcome back</Title>
+      <Body muted>Ask your teacher for a return code. It opens the account you had before, with your answers.</Body>
+      <Field label="Return code" value={code} onChangeText={(v) => setCode(v.toUpperCase())} autoCapitalize="characters" autoCorrect={false} maxLength={20} onSubmit={() => !busy && comeBack()} />
+      {error ? <Notice role="alert">{error}</Notice> : null}
+      <Button label={busy ? 'Opening…' : 'Open my account'} onPress={comeBack} disabled={busy} />
+      <TextButton label="Back" onPress={onBack} />
+      <View style={{ height: t.rem }} />
+    </Screen>
+  );
+}
+
+/** The class's own record: Good Call talks to them by their first name. */
+function nameCharacter(name: string) {
+  if (!getRecord().me.character.name) updateMe((me) => ({ ...me, character: { ...me.character, name: name.trim().split(/\s+/)[0].slice(0, 20) } }));
+}
+
+function JoinClass({ onReturn }: { onReturn: () => void }) {
   const t = useTheme();
   const nav = useNav();
   const session = useSession();
@@ -39,8 +89,7 @@ export function Join() {
       const profile: Profile = { mode: 'pupil', ageBand: band, name: name.trim() };
       await saveProfile(profile);
       await session.ready(profile);
-      // The class's own record: Good Call talks to them by their first name.
-      if (!getRecord().me.character.name) updateMe((me) => ({ ...me, character: { ...me.character, name: name.trim().split(/\s+/)[0].slice(0, 20) } }));
+      nameCharacter(name);
     } catch (e) {
       const c = e instanceof Error ? e.message : '';
       setError(messages[c] ?? messageFor(e, "Couldn't connect. Check your connection and try again."));
@@ -60,6 +109,7 @@ export function Join() {
       <Choice label="How old are you?" options={bands} value={band} onChange={setBand} />
       {error ? <Notice role="alert">{error}</Notice> : null}
       <Button label={busy ? 'Joining…' : 'Join'} onPress={join} disabled={busy} />
+      <TextButton label="I've joined before" hint="Open your account again with a code from your teacher" onPress={onReturn} />
       <TextButton label="Back" onPress={() => (nav.canGoBack ? nav.back() : nav.reset({ name: 'start' }))} />
       <View style={{ height: t.rem }} />
     </Screen>

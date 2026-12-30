@@ -366,6 +366,17 @@ export function addSchoolRoutes(router: Router, ctx: SchoolContext) {
     return { body: { student: { id: pupil.id, withdrawnFromSexEducation: pupil.withdrawnFromSexEducation } } };
   });
 
+  // Pupils have no password. This makes a code, for the teacher to pass on, that lets
+  // one pupil back into their own account once (POST /v1/auth/return in app.ts).
+  router.add('POST', '/v1/classes/:id/students/:userId/return-code', (req) => {
+    const user = userOf(req);
+    const cls = classFor(user, req.params.id);
+    const pupil = pupilIn(cls, req.params.userId);
+    const made = store.createReturnCode(pupil.id);
+    store.log(user.id, cls.orgId, 'return-code-created', pupil.id);
+    return { status: 201, body: made };
+  });
+
   // A pupil's account exists only for their class, so removing them deletes it.
   router.add('DELETE', '/v1/classes/:id/students/:userId', (req) => {
     const user = userOf(req);

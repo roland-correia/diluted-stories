@@ -127,23 +127,23 @@ rebuilds its PNGs from `app/assets/source/` (on a Mac). The store listing, the
 privacy answers and the steps to publish are in [`store/`](store/README.md).
 
 What the app does:
-- **Starting:** try it with no account (pick an age band; the first episode of each
-  course opens, read from the public catalogue, and nothing about the person is
-  sent or stored), or join a class with its code, a first name and initial, and an
-  age band.
+- **Starting:** use it with no account (choose a name and an age group; every course
+  for that age is open, and everything stays on the phone), or join a class with its
+  code, a first name and initial, and an age band. A pupil who signed out or changed
+  phone gets a return code from their teacher, which opens their own account again.
 - **Courses:** only what the pupil's age, school and class allow. Episodes not yet
   released say so.
 - **Episodes:** the same scenarios and fixed answer order as the website. There's
   a 3-second pause to read every answer before the call can be made, then every
   answer's call and reason, the takeaway, and at the end the key words and lessons.
-- **Answers:** saved on the device first and sent when there's a connection. A
-  trial's answers are never sent.
+- **Answers:** saved on the device first and sent when there's a connection.
+  Without an account they are never sent.
 - **The coach** is switched off for now, and nothing in the app mentions it. With
   `COACH=on` on the server, a school can switch it on: questions about the current
   episode, and under-13s pick from a fixed list instead of typing.
-- **Settings:** download my data, sign out (a pupil is asked first, because a
-  pupil has no password to sign back in with), and delete my account (asked
-  twice). Leaving a trial forgets it.
+- **Settings:** download my data, sign out (a pupil is asked first, because
+  coming back needs a return code from their teacher), and delete my account (asked
+  twice).
 
 For staff, under **Teachers and school staff**:
 - **Getting in:** register a new school (its first admin), sign in with email and
@@ -185,6 +185,7 @@ website's, in light and dark. The UI shows no numbering.
 | `db/migrations/0002_refresh_tokens.sql` | Refresh tokens, kept only as hashes, each usable once. |
 | `db/migrations/0003_staff_accounts.sql` | Staff email sign-in, invitations, password reset codes and the safeguarding lead's confirmation. |
 | `db/migrations/0004_class_codes.sql` | Class codes typed any way; a new code keeps every pupil, and replaced codes are never reused. |
+| `db/migrations/0005_return_codes.sql` | One-time codes a teacher makes to let a pupil back into their account; a replaced sign-in token works for a minute. |
 | `server/src/school.ts` | Staff and school routes: registering a school, email sign-in, invitations, password resets, staff, classes and pupils, and exporting or deleting a whole school. |
 | `server/src/passwords.ts` | Staff passwords, hashed with scrypt from Node's own crypto. |
 | `server/src/ratelimit.ts` | Limits wrong tries: class codes, passwords, invitations and reset codes. A school shares one address, so right answers aren't what's limited. In memory, so for one server. |
@@ -193,14 +194,14 @@ website's, in light and dark. The UI shows no numbering.
 | `client/src/sync.ts` | The app's link to the API. Answers are saved on the device and sent when there is a connection. Expired sign-ins are renewed. |
 | `app/` | The Expo app (iPhone, Android, web), with its EAS build profiles in `app/eas.json`. |
 | `store/` | The store listing, privacy answers, a draft privacy notice for the app, and what's left before submitting. |
-| `test/` | 62 tests on Node's own test runner, including the SQL migrations and their row-level security, run in PGlite, and 200 pupils at once over real HTTP. |
+| `test/` | 91 tests on Node's own test runner, including the SQL migrations and their row-level security, run in PGlite, and 200 pupils at once over real HTTP. |
 
 ## How it keeps people safe
 
 **Privacy.** A pupil gives a first name and initial and picks an age band. No date
-of birth, email or phone number is ever asked for. The trial needs no account at
+of birth, email or phone number is ever asked for. Using it alone needs no account at
 all. Staff give a name, an email address and a password; the password is kept only
-as a scrypt hash, and invitation and reset codes only as hashes. Anyone can
+as a scrypt hash, and invitation, reset and return codes only as hashes. Anyone can
 download or delete their own data (`GET /v1/me/export`, `DELETE /v1/me`), and an
 admin can download or delete the whole school's.
 

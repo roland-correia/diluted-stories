@@ -197,3 +197,50 @@ test('class codes: typed any way; a new code keeps every pupil and retires the o
   await fails(join('DEF567', 'Gone'), /unknown_class_code/);
   await fails(as(a.user_id, "insert into classes (org_id, teacher_id, name, code) values ($1, $2, 'New', 'DEF567')", [a.org_id, a.user_id]), /class_code_retired/);
 });
+
+test('return codes: made by the class teacher or an admin; open the pupil once and sign out other devices', async () => {
+  const { db, as, fails } = await database();
+  const a = await school(as, 'Hillside', 'head@hillside.example');
+  const b = await school(as, 'Riverside', 'head@riverside.example');
+  await db.query("insert into invites (org_id, code_hash, role) values ($1, 'i1', 'teacher'), ($1, 'i2', 'teacher')", [a.org_id]);
+  const [{ accept_invite: teacher }] = await as(null, 'select accept_invite($1, $2, $3, $4)', ['i1', 'Teach', 'teach@hillside.example', HASH]);
+  const [{ accept_invite: other }] = await as(null, 'select accept_invite($1, $2, $3, $4)', ['i2', 'Other', 'other@hillside.example', HASH]);
+  const [cls] = await as(teacher, "insert into classes (org_id, teacher_id, name, code) values ($1, $2, 'Year 9', 'ABC234') returning id", [a.org_id, teacher]);
+  const [{ join_class: sam }] = await as(null, "select join_class('ABC234', 'Sam', '13to15')");
+  await as(sam, "insert into refresh_tokens (token_hash, user_id, expires_at) values ('old-phone', $1, now() + interval '1 day')", [sam]);
+
+  const make = (user: string | null, hash: string, pupil = sam) => as(user, 'select create_return_code($1, $2, $3)', [cls.id, pupil, hash]);
+  const use = async (hash: string) => (await as(null, 'select use_return_code($1)', [hash]))[0].use_return_code;
+  for (const who of [other, b.user_id, sam, null]) await fails(make(who, 'no'), /forbidden/);
+  await fails(make(a.user_id, 'no', teacher), /not_in_class/, 'never for staff');
+
+  await make(a.user_id, 'by-admin');
+  await make(teacher, 'by-teacher');
+  assert.equal(await use('by-admin'), null, 'a newer code replaces it');
+  assert.equal(await use('by-teacher'), sam);
+  assert.equal(await use('by-teacher'), null, 'once only');
+  assert.equal((await db.query('select * from refresh_tokens where user_id = $1', [sam])).rows.length, 0, 'the old phone is signed out');
+
+  await make(teacher, 'late');
+  await db.query("update return_codes set expires_at = now() - interval '1 minute'");
+  assert.equal(await use('late'), null);
+  await db.query('select purge_codes()');
+  assert.equal((await db.query('select * from return_codes')).rows.length, 0);
+  await fails(as(teacher, 'select * from return_codes'), /permission denied/);
+  const log = (await db.query<any>("select action from audit_log where target = $1 order by action", [sam])).rows.map((r) => r.action);
+  assert.deepEqual(log, ['pupil-returned', 'return-code-created', 'return-code-created', 'return-code-created']);
+});
+
+test('a replaced refresh token keeps working for a minute, so a lost reply never signs a pupil out', async () => {
+  const { db, as } = await database();
+  const a = await school(as, 'Hillside', 'head@hillside.example');
+  await as(a.user_id, "insert into refresh_tokens (token_hash, user_id, expires_at) values ('t1', $1, now() + interval '60 days')", [a.user_id]);
+  const rotate = async (from: string, to: string) => (await as(null, 'select rotate_refresh_token($1, $2)', [from, to]))[0].rotate_refresh_token;
+  assert.equal(await rotate('t1', 't2'), a.user_id);
+  assert.equal(await rotate('t1', 't3'), a.user_id, 'again within the minute');
+  const [{ left }] = (await db.query<any>("select extract(epoch from expires_at - now())::int as left from refresh_tokens where token_hash = 't1'")).rows;
+  assert.ok(left > 0 && left <= 60, `${left}s left`);
+  await db.query("update refresh_tokens set expires_at = now() where token_hash = 't1'");
+  assert.equal(await rotate('t1', 't4'), null, 'after it, no');
+  assert.equal(await rotate('t2', 't5'), a.user_id);
+});

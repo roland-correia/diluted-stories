@@ -6,8 +6,8 @@ made from `app/assets/source/` by `app/scripts/icons.sh`.
 
 ## Listing
 
-Written for the app as it is now: pupils who join with a class code, a trial with
-no account, and staff who sign in to run their classes and school. The coach is
+Written for the app as it is now: pupils who join with a class code, people who use it
+with no account, and staff who sign in to run their classes and school. The coach is
 built but off until a school switches it on, so the listing doesn't promise it.
 
 **Name:** Good Call
@@ -32,8 +32,8 @@ Short, realistic scenarios for school, made for pupils, with no ads and no track
 > answers are only shown to them as part of the whole class, unless your school
 > has chosen otherwise.
 >
-> Or try it first. The first episode of each course is open, with no account, and
-> nothing about you is saved.
+> Or start on your own, with no account. Choose your age group and every course for
+> your age is open. Your answers and progress stay on your phone.
 >
 > Teachers sign in to make classes, release episodes when they're ready and see
 > how their class is doing. School admins manage staff and choose which courses
@@ -68,7 +68,7 @@ consent,respect,PSHE,RSHE,relationships,online safety,scenarios,school,choices,r
 - **The age rating.** Both stores ask a questionnaire. The courses discuss sex,
   consent, pornography, alcohol and racism without describing anything in detail;
   the porn modules are for 16 and over, and the adult courses for 18 and over. The
-  rating covers what the app can show to anyone, including the trial for adults.
+  rating covers what the app can show to anyone, including the courses for adults.
 - **iPad.** `supportsTablet` is on, because schools use iPads. The App Store then
   needs iPad screenshots too. On the iPad simulator the app keeps a readable
   column in both orientations.
@@ -91,8 +91,8 @@ come from the server code (`server/src/store.ts` and `server/src/app.ts`).
 | Staff name and email address | Yes | Yes | Sign-in, and so colleagues know who is who |
 | Staff password | Only as a scrypt hash | Yes | Sign-in |
 | What staff change in the school (the activity log) | Yes | Yes | So admins can see who changed what |
-| A trial's random id and start time | Yes | No | To sign the trial in for a day |
-| A trial's answers | No: they never leave the screen | | |
+| Return code, made by a teacher or admin to let a pupil back in | Only as a hash, for up to a day | Yes | Sign-in |
+| Anything from someone using the app with no account | No: it stays on their phone | | |
 
 - **Tracking:** none. No advertising id, no analytics, no ads, no third-party SDKs
   that collect data.
@@ -103,6 +103,10 @@ come from the server code (`server/src/store.ts` and `server/src/app.ts`).
   provider as sharing; Apple asks about data collected by third-party partners.
 - **Encrypted in transit:** yes. A release build refuses any API address that
   isn't HTTPS.
+- **Permissions:** none that ask the person. The app doesn't use the microphone,
+  camera, location, contacts or shared storage, and `app/app.json` keeps those that
+  packages would add out of the build. On Android, the app's data isn't copied to the
+  phone's cloud backup.
 - **Deletion:** in the app, under Settings, "Delete my account". It removes the
   account, its answers, its coach messages and its sign-ins. An admin can delete
   the whole school, with everyone in it.

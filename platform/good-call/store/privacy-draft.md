@@ -70,6 +70,12 @@ Your character, the habits you plan, your time spent learning and your reading
 settings stay on your phone and are not sent. Signing out removes them, and the
 class's course list, from the phone.
 
+If you sign out or change phone, your teacher, or an admin at your school, can make
+a return code that opens your account again. It works once, within a day, and signs
+out any other device you were using. Anyone who has the code could open your
+account, so only take it from your teacher and don't share it. We keep a record of
+who made it and when it was used, so your school's admins can check.
+
 ### The study coach
 
 The study coach is switched off in this version of the app. This section is kept
@@ -126,6 +132,7 @@ Everything sent between the app and the server is encrypted (HTTPS).
 
 Your account and answers are kept until you delete your account, or your school
 removes it. A sign-in on your phone lasts up to 60 days without being used.
+A return code lasts up to a day.
 
 **To decide:** how long accounts are kept after a pupil leaves the school.
 

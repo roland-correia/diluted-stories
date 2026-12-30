@@ -141,7 +141,7 @@ const randomCode = (length: number) => Array.from({ length }, () => CODE_ALPHABE
 export const newClassCode = () => randomCode(6);
 
 /**
- * A one-time code for a staff invitation or a password reset: ten characters, shown
+ * A one-time code for a staff invitation, a password reset or a pupil's return: ten characters, shown
  * as two groups of five. Only its hash is kept. Typing it with or without the dash,
  * in any case, works.
  */
@@ -154,6 +154,8 @@ export const hashCode = (code: string) => hashToken(normaliseCode(code));
 
 export const INVITE_DAYS = 14;
 export const RESET_HOURS = 24;
+/** How long a pupil has to use a return code. */
+export const RETURN_HOURS = 24;
 /** Coach messages are deleted after this many days (db/migrations/0001_schema.sql). */
 export const COACH_MESSAGE_DAYS = 90;
 const DAY = 86_400_000;
@@ -181,6 +183,8 @@ export class MemoryStore {
   invites = new Map<string, Invite>();
   /** Password reset codes, by the hash of the code. */
   resetCodes = new Map<string, { userId: string; expiresAt: number }>();
+  /** Codes that let a pupil back into their own account, by the hash of the code. */
+  returnCodes = new Map<string, { userId: string; expiresAt: number }>();
   /**
    * Class codes that have been replaced, and the class each belonged to. They never
    * let anyone in again, and are never given to another class, so an old code still
@@ -379,6 +383,31 @@ export class MemoryStore {
     return found.userId;
   }
 
+  /**
+   * A code that lets a pupil back into their own account, on a new phone or after
+   * signing out: pupils have no password. Works once. A new one replaces any earlier one.
+   */
+  createReturnCode(userId: string): { code: string; expiresAt: string } {
+    this.dropReturnCodes(userId);
+    const code = newOneTimeCode();
+    const expiresAt = this.now().getTime() + RETURN_HOURS * 3_600_000;
+    this.returnCodes.set(hashCode(code), { userId, expiresAt });
+    return { code, expiresAt: new Date(expiresAt).toISOString() };
+  }
+
+  /** Uses up a return code. Returns whose it was, or nothing if it is unknown or expired. */
+  takeReturnCode(code: string): string | undefined {
+    const key = hashCode(code);
+    const found = this.returnCodes.get(key);
+    this.returnCodes.delete(key);
+    if (!found || found.expiresAt <= this.now().getTime() || !this.users.has(found.userId)) return undefined;
+    return found.userId;
+  }
+
+  private dropReturnCodes(userId: string) {
+    for (const [key, r] of this.returnCodes) if (r.userId === userId) this.returnCodes.delete(key);
+  }
+
   /** Removes a person and everything that belongs to them (account deletion). */
   deleteUser(userId: string) {
     // If they were a school's safeguarding lead, the school has none until another is chosen.
@@ -393,6 +422,7 @@ export class MemoryStore {
     this.credentials.delete(userId);
     this.revokeAllRefreshTokens(userId);
     for (const [key, r] of this.resetCodes) if (r.userId === userId) this.resetCodes.delete(key);
+    this.dropReturnCodes(userId);
     if (this.byUser.memberships.has(userId)) this.memberships = this.memberships.filter((m) => m.userId !== userId);
     this.byUser.memberships.delete(userId);
     const classIds = this.byUser.classes.get(userId);
@@ -552,6 +582,7 @@ export class MemoryStore {
       credentials: [...this.credentials.values()],
       invites: [...this.invites.values()],
       resetCodes: [...this.resetCodes.entries()],
+      returnCodes: [...this.returnCodes.entries()],
       retiredCodes: [...this.retiredCodes.entries()],
     };
   }
@@ -578,7 +609,8 @@ export class MemoryStore {
     this.credentials = byKey(s.credentials, (c) => c.userId);
     this.invites = byKey(s.invites, (i) => i.id);
     this.resetCodes = new Map(s.resetCodes);
-    // Files saved before codes were kept aside have none.
+    // Files saved before these existed have none.
+    this.returnCodes = new Map(s.returnCodes ?? []);
     this.retiredCodes = new Map(s.retiredCodes ?? []);
     this.reindex();
   }
@@ -591,6 +623,7 @@ export class MemoryStore {
     const now = this.now().getTime();
     for (const [key, t] of this.refreshTokens) if (t.expiresAt <= now) this.refreshTokens.delete(key);
     for (const [key, r] of this.resetCodes) if (r.expiresAt <= now) this.resetCodes.delete(key);
+    for (const [key, r] of this.returnCodes) if (r.expiresAt <= now) this.returnCodes.delete(key);
     for (const [id, t] of this.trialSessions) if (new Date(t.createdAt).getTime() <= now - DAY) this.trialSessions.delete(id);
     for (const [id, i] of this.invites) if (i.usedBy || new Date(i.expiresAt).getTime() <= now) this.invites.delete(id);
     const oldest = now - COACH_MESSAGE_DAYS * DAY;
@@ -622,5 +655,6 @@ export interface Snapshot {
   credentials: Credential[];
   invites: Invite[];
   resetCodes: [string, { userId: string; expiresAt: number }][];
+  returnCodes?: [string, { userId: string; expiresAt: number }][];
   retiredCodes?: [string, string][];
 }

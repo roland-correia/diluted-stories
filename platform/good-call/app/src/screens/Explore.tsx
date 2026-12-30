@@ -6,6 +6,7 @@ import { Pressable, ScrollView, TextInput, View, useWindowDimensions } from 'rea
 import Svg, { Circle, Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { Book, useCourseStates } from '../components/books';
 import { Icon } from '../components/art';
+import { LibraryNotice } from '../components/LibraryNotice';
 import { Footer, RoundButton, Sheet } from '../components/shell';
 import { catalogue } from '../content';
 import type { CourseSummary } from '../content-types';
@@ -51,6 +52,9 @@ export function Explore({ category: initial }: { category?: string }) {
   const shown = index.filter(({ course, words, squashed }) => terms.every((term) => words.includes(term) || squashed.includes(term)) && (!category || course.category === category));
   const scope = category ? catalogue.categories[category].name : '';
   const title = trimmed ? `Results for “${trimmed}”${scope ? ` in ${scope}` : ''}` : scope || 'All courses';
+
+  // Until some courses are here, LibraryNotice says why, instead of "0 courses".
+  const here = library.courses.length > 0 || library.status === 'ready';
 
   const open = (course: CourseSummary) => (course.live ? () => nav.push({ name: 'course', id: course.id }) : undefined);
 
@@ -98,8 +102,10 @@ export function Explore({ category: initial }: { category?: string }) {
         />
       </View>
 
+      <LibraryNotice />
+
       {/* While searching, the results come straight after the search box. A chosen category stays on show. */}
-      {!trimmed || category ? (
+      {here && (!trimmed || category) ? (
         <View style={{ gap: 12 }}>
           <T size="lg" w={700} lh={1.2} header>
             Browse by topic
@@ -123,35 +129,37 @@ export function Explore({ category: initial }: { category?: string }) {
         </View>
       ) : null}
 
-      <View style={{ gap: 12 }}>
-        <T size="lg" w={700} lh={1.2} header>
-          {title}
-        </T>
-        <T size="sm" color={t.muted} accessibilityLabel={`${shown.length} ${shown.length === 1 ? 'course' : 'courses'}`}>
-          {shown.length} {shown.length === 1 ? 'course' : 'courses'}
-        </T>
-        {shown.length ? (
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: gap, rowGap: t.rem * 1.1 }}>
-            {shown.map(({ course }) => (
-              <Book key={course.id} course={course} state={states.get(course.id)} onOpen={open(course)} width={bookWidth} />
-            ))}
-          </View>
-        ) : (
-          <View style={{ padding: t.rem * 1.2, borderRadius: 16, backgroundColor: t.surface, borderWidth: 1, borderStyle: 'dashed', borderColor: t.line, alignItems: 'center', gap: 4 }}>
-            <T color={t.muted} align="center">
-              No courses match that yet.
-            </T>
-            <TextButton
-              label="Show every course"
-              align="center"
-              onPress={() => {
-                setQuery('');
-                setCategory(null);
-              }}
-            />
-          </View>
-        )}
-      </View>
+      {here ? (
+        <View style={{ gap: 12 }}>
+          <T size="lg" w={700} lh={1.2} header>
+            {title}
+          </T>
+          <T size="sm" color={t.muted} accessibilityLabel={`${shown.length} ${shown.length === 1 ? 'course' : 'courses'}`}>
+            {shown.length} {shown.length === 1 ? 'course' : 'courses'}
+          </T>
+          {shown.length ? (
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: gap, rowGap: t.rem * 1.1 }}>
+              {shown.map(({ course }) => (
+                <Book key={course.id} course={course} state={states.get(course.id)} onOpen={open(course)} width={bookWidth} />
+              ))}
+            </View>
+          ) : (
+            <View style={{ padding: t.rem * 1.2, borderRadius: 16, backgroundColor: t.surface, borderWidth: 1, borderStyle: 'dashed', borderColor: t.line, alignItems: 'center', gap: 4 }}>
+              <T color={t.muted} align="center">
+                No courses match that yet.
+              </T>
+              <TextButton
+                label="Show every course"
+                align="center"
+                onPress={() => {
+                  setQuery('');
+                  setCategory(null);
+                }}
+              />
+            </View>
+          )}
+        </View>
+      ) : null}
       <Footer />
 
       <Sheet open={savedOpen} onClose={() => setSavedOpen(false)} title="Saved courses">

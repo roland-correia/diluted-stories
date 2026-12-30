@@ -16,9 +16,8 @@ Open **Settings** and choose **Delete my account**, then confirm. This deletes
 your account, your answers, your coach messages and your sign-ins straight away.
 It can't be undone.
 
-If you only tried Good Call without an account, there is nothing to delete:
-nothing about you was saved. **Leave the trial** in Settings clears it from your
-phone.
+If you use Good Call without an account, everything is on your phone and we hold
+nothing about you. **Delete all my Good Call data** on your profile removes it.
 
 ### Without the app
 

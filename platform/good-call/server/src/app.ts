@@ -186,6 +186,21 @@ export function createApp(deps: AppDeps): Router {
     return { status: 201, body: { ...session(user.id), userId: user.id } };
   });
 
+  // A pupil back on a new phone, or after signing out, with a code from their teacher
+  // (POST /v1/classes/:id/students/:userId/return-code). It opens the same account, so
+  // their answers are there. Any other device still signed in as them is signed out.
+  router.add('POST', '/v1/auth/return', (req) => {
+    limit(req, 'return', 5000, 10);
+    const worked = tries(req, 'return-wrong', 30, 10);
+    const userId = store.takeReturnCode(text(req.body?.code, 'code', 20));
+    const user = userId ? store.users.get(userId) : undefined;
+    if (!user) throw new HttpError(404, 'unknown_return_code');
+    worked();
+    store.revokeAllRefreshTokens(user.id);
+    for (const m of store.membershipsOf(user.id)) store.log(user.id, m.orgId, 'pupil-returned', user.id);
+    return { body: { ...session(user.id), userId: user.id, displayName: user.displayName, ageBand: user.ageBand } };
+  });
+
   // A new access token for a refresh token. The refresh token is replaced each time,
   // so a copied one stops working as soon as either copy is used.
   router.add('POST', '/v1/auth/refresh', (req) => {
