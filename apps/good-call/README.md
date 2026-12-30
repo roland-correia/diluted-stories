@@ -22,6 +22,7 @@ Stop it with `Ctrl+C`. `npm run dev` also shows **draft** scenarios.
 | `npm run dev` | Live preview while you write. Drafts are visible. |
 | `npm run check` | Type-checks the code. Run it before you commit. |
 | `npm run build` | Builds the real site into `dist/`. Drafts are left out. |
+| `npm run check-opportunities` | Reads every opportunity, article and scam-library link again, and says what has closed, broken or changed. |
 | `npm run preview` | Serves what `build` produced. |
 
 ## Add a scenario
@@ -136,6 +137,38 @@ recap, a five-word key-word check and a certificate kept on the device. Its page
 (`src/pages/seasons/[season].astro`, with `src/scripts/seasons.ts`) shows each episode's date, and
 "Open it early". Every module stays open in the course itself; a season only plans the weeks. A
 module still in review (all its scenarios drafts) is left out of a season automatically.
+
+## Spaces
+
+`/spaces/` gathers everything on one subject: courses, articles, opportunities, the scam library and
+the community. The spaces and which channels each has are in `src/lib/spaces.ts`. On a computer the
+spaces and channels stand beside the page; on a phone they are two rows along the top.
+
+- **Hiding sections.** "What you see", under Aa, switches off articles, opportunities, the scam library,
+  the community or seasons everywhere. The choice is `off` in `gc-settings`. `Base.astro` puts it on
+  `<html data-off>` before the page paints, and anything marked `data-section="<id>"` is hidden. A link
+  that leads to a hidden section says so, and offers to show it again.
+- **Articles** (`src/lib/articles.ts`): in our own words, with every source linked and the date the facts
+  were checked. `draft: true` keeps one off the site while a specialist reviews it.
+- **Opportunities** (`src/lib/opportunities.ts`): each one is read on the organisation's own page, with its
+  deadline. The organisation is also searched for on LinkedIn, and a listing found there is left out. The page
+  hides anything past its deadline by itself, but **new ones are added by hand**: run
+  `npm run check-opportunities` at least once a week, and remove what it says has closed.
+- **The scam library** (`src/lib/scam-library.ts`): every entry names its source. No list can hold every scam,
+  and the page says so.
+- **The community** (`src/lib/community.ts`, `src/lib/post-filter.ts`): the rules, and the filter that looks
+  for names, contact details, links and foul language. The website, the app and the server all use the same filter.
+  **It is not open.** Without `PUBLIC_COMMUNITY_API` the page shows the rules and lets people try the
+  filter, and nothing they type leaves the page. Before setting it, read "The community" in
+  [the platform's README](../../platform/good-call/README.md): it needs people to check posts, and the
+  risk assessments that UK law asks for.
+
+## Our journey
+
+`/journey/` shows how the site has changed, with a screenshot of each version and the reason for each
+decision (`src/lib/journey.ts`, pictures in `public/journey/`). After a big change, add a stage: a
+540 x 1169 phone screenshot with a made-up visitor, what changed and why. Take the reasons from the
+commit or `docs/learning-science.md`. Leave out plans, costs, partners and how things are made.
 
 ## Scenes
 

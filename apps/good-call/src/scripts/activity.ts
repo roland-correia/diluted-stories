@@ -6,6 +6,7 @@
 // - Keeps the streak and points counters in the header up to date.
 // - Announces each newly earned achievement and character item, once.
 
+import { toast } from './toast';
 import { PROGRESS_EVENT } from './progress';
 import {
   pointsEarned,
@@ -82,20 +83,6 @@ function renderCounters() {
 
 // ---------------------------------------------------------------- celebrations
 
-const toasts = document.querySelector<HTMLElement>('[data-toasts]');
-
-function toast(title: string, detail: string) {
-  if (!toasts) return;
-  const item = document.createElement('div');
-  item.className = 'toast';
-  item.innerHTML = `<span class="toast-icon" aria-hidden="true">★</span><span><b></b><small></small></span>`;
-  item.querySelector('b')!.textContent = title;
-  item.querySelector('small')!.textContent = detail;
-  toasts.append(item);
-  setTimeout(() => item.classList.add('leaving'), 4200);
-  setTimeout(() => item.remove(), 4800);
-}
-
 function celebrate() {
   const profile = readProfile();
   const seen = new Set(profile.seen);
@@ -104,14 +91,14 @@ function celebrate() {
   for (const id of unlockedAchievements()) {
     if (seen.has(id)) continue;
     const a = achievements.find((x) => x.id === id);
-    if (a) toast(`Achievement unlocked: ${a.name}`, a.praise);
+    if (a) toast(`Achievement unlocked: ${a.name}`, a.praise, '★');
     fresh.push(id);
   }
   // A character unlocked by a course (not those open from the start), once their art is here.
   for (const id of unlockedCast(courseStates())) {
     const key = `cast:${id}`;
     if (seen.has(key) || !(cast[id as CastId] as CastMember).unlock || !hasArt(id)) continue;
-    toast(`New character: ${cast[id as CastId].name}`, 'Choose them in your profile.');
+    toast(`New character: ${cast[id as CastId].name}`, 'Choose them in your profile.', '★');
     fresh.push(key);
   }
 

@@ -1,0 +1,117 @@
+---
+// One channel of a space: its courses, articles, opportunities, scam library or community.
+import Base from '../../../layouts/Base.astro';
+import SpaceShell from '../../../components/SpaceShell.astro';
+import OpportunityCard from '../../../components/OpportunityCard.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
+import Book from '../../../components/Book.astro';
+import ScamLibrary from '../../../components/ScamLibrary.astro';
+import Community from '../../../components/Community.astro';
+import { channels, spaces, type ChannelId, type Space } from '../../../lib/spaces';
+import { articlesIn } from '../../../lib/articles';
+import { KINDS, current, finders, type Kind } from '../../../lib/opportunities';
+import { href } from '../../../lib/paths';
+
+export function getStaticPaths() {
+  return spaces.flatMap((space) => space.channels.map((channel) => ({ params: { space: space.id, channel }, props: { space, channel } })));
+}
+const { space, channel } = Astro.props as { space: Space; channel: ChannelId };
+const { name, blurb } = channels[channel];
+const opportunities = current();
+// The oldest check among them, so the page never claims a later one.
+const checkedOn = new Date(opportunities.map((o) => o.checked).sort()[0] ?? Date.now()).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const kinds = (Object.keys(KINDS) as Kind[]).filter((kind) => opportunities.some((o) => o.kind === kind));
+---
+
+<Base title={`${name}: ${space.name}`} description={`${space.name}. ${blurb}`} path={`/spaces/${space.id}/${channel}/`} tab="spaces">
+  <SpaceShell space={space} channel={channel}>
+    <div class="space-intro">
+      <p class="kicker">{space.name}</p>
+      <h1>{name}</h1>
+      {channel !== 'community' && <p class="lead">{blurb}</p>}
+    </div>
+
+    {
+      channel === 'courses' && (
+        <ul class="book-grid">
+          {space.sets.map((id) => (
+            <li>
+              <Book id={id} />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      channel === 'articles' && (
+        <ul class="article-list">
+          {articlesIn(space.id).map((article) => (
+            <li>
+              <ArticleCard article={article} />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      channel === 'opportunities' && (
+        <>
+          <div class="chips" role="group" aria-label="Show">
+            <button type="button" class="chip" data-kind="" aria-pressed="true">Everything</button>
+            {kinds.map((kind) => (
+              <button type="button" class="chip" data-kind={kind} aria-pressed="false">
+                {KINDS[kind]}
+              </button>
+            ))}
+          </div>
+          <p class="meta" data-opp-count aria-live="polite" />
+          <ul class="opp-list" data-opp-list>
+            {opportunities.map((item) => (
+              <li>
+                <OpportunityCard item={item} level="h2" />
+              </li>
+            ))}
+          </ul>
+          <p class="no-results" data-opp-none hidden>
+            Nothing open here for your age group today. Try another kind, or the places below.
+          </p>
+          <section class="group" aria-labelledby="finders">
+            <h2 id="finders">Keep looking</h2>
+            <ul class="link-list">
+              {finders.map((finder) => (
+                <li>
+                  <a href={finder.url} target="_blank" rel="noopener noreferrer">
+                    {finder.name}
+                  </a>
+                  <span>{finder.text}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section class="group prose" aria-labelledby="how-chosen">
+            <h2 id="how-chosen">How we choose these</h2>
+            <p>
+              We read each one on the organisation's own page, and link straight to it. We also search LinkedIn, and leave out
+              anything we find there. That means we looked, not that it can never appear there.
+            </p>
+            <p>
+              Details can change after we check, so read their page before you apply. All of these were checked on or after{' '}
+              {checkedOn}. Good Call is not paid to list anything.
+            </p>
+            <p>
+              A real employer never asks you to pay to get a job. <a href={href('/articles/is-this-job-real/')}>Check if a job is real</a>
+            </p>
+          </section>
+        </>
+      )
+    }
+
+    {channel === 'library' && <ScamLibrary />}
+    {channel === 'community' && <Community space={space} />}
+  </SpaceShell>
+  <script>
+    import '../../../scripts/books.ts';
+  </script>
+</Base>

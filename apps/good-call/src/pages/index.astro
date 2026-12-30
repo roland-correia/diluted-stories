@@ -5,6 +5,7 @@
 // - "Did you try it?", asking about a habit planned on an earlier day (src/scripts/habits.ts),
 // - a card leading straight back into the course the visitor was last reading, with
 //   its progress module by module and the next module named (src/scripts/books.ts).
+// - the spaces (src/pages/spaces/), as a row of buttons.
 // Under the shelves, seasons: a course one module a week (src/pages/seasons/).
 import Base from '../layouts/Base.astro';
 import Book from '../components/Book.astro';
@@ -14,6 +15,7 @@ import { sets, groups, type SetId } from '../lib/site';
 import { href } from '../lib/paths';
 import { DAILY_GOAL } from '../lib/game';
 import { moduleMinAge } from '../lib/ages';
+import { spaces } from '../lib/spaces';
 
 const liveSets = await getLiveSets();
 const all = Object.keys(sets) as SetId[];
@@ -80,6 +82,24 @@ const shelves = [
     }
   </section>
 
+  <section class="group" aria-labelledby="spaces-title">
+    <h2 id="spaces-title">Spaces</h2>
+    <ul class="space-row">
+      {
+        spaces.map((space) => (
+          <li>
+            <a href={href(`/spaces/${space.id}/`)} data-min-age={space.minAge} style={`--c: ${space.colour}`}>
+              <span class="space-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" set:html={space.icon} />
+              </span>
+              <span>{space.name}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
   {
     shelves.map((group) => (
       <section class="shelf" id={group.id} aria-labelledby={`${group.id}-title`} data-age-shelf>
@@ -97,7 +117,7 @@ const shelves = [
     ))
   }
 
-  <a class="season-card" href={href('/seasons/')}>
+  <a class="season-card" data-section="seasons" href={href('/seasons/')}>
     <span>
       <b>Try a season</b>
       <span>One module a week for six weeks, with a finale at the end.</span>

@@ -1,0 +1,83 @@
+---
+// Spaces: everything by subject, with what is closing soon and what is new to read.
+import Base from '../../layouts/Base.astro';
+import OpportunityCard from '../../components/OpportunityCard.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import '../../styles/spaces.css';
+import { channels, isSection, spaces } from '../../lib/spaces';
+import { articles } from '../../lib/articles';
+import { current } from '../../lib/opportunities';
+import { href } from '../../lib/paths';
+
+const soon = current();
+// One from each space first, so the page shows the range.
+const reads = spaces.map((space) => articles.find((a) => a.spaces[0] === space.id)).filter((a) => a !== undefined);
+---
+
+<Base
+  title="Spaces"
+  description="Courses, articles, opportunities, a scam library and a community, gathered by subject: money, work, parenting, relationships and fairness."
+  path="/spaces/"
+  tab="spaces"
+>
+  <div class="space-intro">
+    <h1>Spaces</h1>
+    <p class="lead">Everything on one subject, in one place. Hide what you don't need under <b>Aa</b>.</p>
+  </div>
+
+  <ul class="space-cards">
+    {
+      spaces.map((space) => (
+        <li>
+          <article class="space-card" data-min-age={space.minAge} style={`--c: ${space.colour}`}>
+            <a class="space-card-main" href={href(`/spaces/${space.id}/`)}>
+              <span class="space-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" set:html={space.icon} />
+              </span>
+              <span>
+                <b>{space.name}</b>
+                <small>{space.blurb}</small>
+              </span>
+            </a>
+            <ul class="space-links">
+              {space.channels.map((id) => (
+                <li>
+                  <a href={href(`/spaces/${space.id}/${id}/`)} data-section={isSection(id) ? id : undefined}>
+                    <span class="visually-hidden">{space.name}: </span>
+                    {channels[id].name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+
+  <section class="group" aria-labelledby="soon-title" data-section="opportunities" data-trim="3">
+    <h2 id="soon-title">Closing soon</h2>
+    <ul class="opp-list">
+      {soon.map((item) => (
+        <li>
+          <OpportunityCard item={item} />
+        </li>
+      ))}
+    </ul>
+    <a class="btn ghost block" href={href('/spaces/work/opportunities/')}>See every opportunity</a>
+  </section>
+
+  <section class="group" aria-labelledby="reads-title" data-section="articles">
+    <h2 id="reads-title">Good to read</h2>
+    <ul class="article-list">
+      {reads.map((article) => (
+        <li>
+          <ArticleCard article={article} />
+        </li>
+      ))}
+    </ul>
+  </section>
+  <script>
+    import '../../scripts/spaces.ts';
+  </script>
+</Base>

@@ -1,0 +1,120 @@
+// Our journey: how the site has changed, with a screenshot of each version as it really
+// was (rebuilt from that version's code) and the reason for each decision.
+// Shown at /journey/. Everything in it was already public. Leave out anything private:
+// plans, costs, partners, how things are built behind the scenes.
+// Screenshots: public/journey/<name>.webp, 540 x 1169, phone size, a made-up visitor.
+
+export interface Stage {
+  date: string;
+  title: string;
+  shots: { file: string; alt: string }[];
+  /** What changed. */
+  changed: string;
+  /** Why. */
+  why: string;
+}
+
+export const stages: Stage[] = [
+  {
+    date: '2026-11-12',
+    title: 'A plain start',
+    shots: [
+      { file: 'm01-home', alt: 'The first home page: a heading, a short introduction and courses as text boxes with progress bars.' },
+      { file: 'm01-question', alt: 'The first question page: a situation in plain text with answers underneath.' },
+    ],
+    changed: 'This record starts with a plain version: real situations, a choice, and a reason for every answer.',
+    why: 'The decision comes first and the reason comes straight after, for every answer. Trying to answer, then finding out why, helps people remember better than reading alone.',
+  },
+  {
+    date: '2026-11-14',
+    title: 'Courses become books',
+    shots: [
+      { file: 'm02-home', alt: 'The home page with illustrated course covers on shelves and a bar of tabs along the bottom.' },
+      { file: 'm02-course', alt: "A course's own page, with a large cover and a Start reading button." },
+    ],
+    changed: 'Covers, shelves, a profile and tabs within reach of your thumb.',
+    why: 'Text boxes made every course look the same. A cover gives each one its own look, shelves put related courses together, and tabs mean less scrolling to find your place.',
+  },
+  {
+    date: '2026-11-14',
+    title: 'It asks your name',
+    shots: [{ file: 'm03-opening', alt: 'The opening screen, asking: What should we call you?' }],
+    changed: 'An opening screen, and one set of text sizes used everywhere.',
+    why: 'The subjects are personal, so the site speaks to you by name. A nickname is fine, there is no account, and the name stays on your device. One set of sizes made headings and text consistent from page to page.',
+  },
+  {
+    date: '2026-11-15',
+    title: 'Someone to learn with',
+    shots: [{ file: 'm04-profile', alt: 'The profile page with a drawn, full-length character on a small stage.' }],
+    changed: 'A character that moves, and your own learning in one place.',
+    why: 'The character gives you company while you learn. Explanations that used to sit under every number moved behind small "i" buttons, so the page is calmer and the detail is still there.',
+  },
+  {
+    date: '2026-11-27',
+    title: 'One small step at a time',
+    shots: [
+      { file: 'm05-course', alt: 'A course page for online life, with its number of modules and minutes.' },
+      { file: 'm05-reader', alt: 'A question with an illustrated office scene above the situation.' },
+    ],
+    changed: 'Short steps, a drawn scene for each question, and one habit to try at the end of each module.',
+    why: 'People learn better from short pieces taken at their own pace than from one long page. And deciding when you will do something makes it more likely that you will.',
+  },
+  {
+    date: '2026-11-28',
+    title: 'Fairer questions, read aloud',
+    shots: [{ file: 'm06-reader', alt: 'The same question with new characters, a Listen button, and the answers in a different order.' }],
+    changed: 'A Listen button, key words for every module, and rewritten answers in a mixed order.',
+    why: 'We checked our own questions and found the best answer was usually the longest one, so people could guess it without reading. We rewrote the answers so that length gives nothing away.',
+  },
+  {
+    date: '2026-11-28',
+    title: 'A face you remember',
+    shots: [{ file: 'm07-profile', alt: 'The profile page with Amara, a painted character with curly hair and a yellow cardigan.' }],
+    changed: 'Amara, our first painted character.',
+    why: 'We swapped a set of simple figures and outfits for one character with more care in the detail. Taking the extras away also made the profile simpler.',
+  },
+  {
+    date: '2026-12-01',
+    title: 'Saying plainly who we are',
+    shots: [{ file: 'm08-about', alt: 'The About page, with Amara waving above the words: Practice for the moments that matter.' }],
+    changed: 'A new About page in the same style as everything else.',
+    why: 'The old page was long, plain text, unlike the rest of the site. Now what we stand for, how answers are judged and how points work each have their own clear section.',
+  },
+  {
+    date: '2026-12-09',
+    title: 'Time to think',
+    shots: [{ file: 'm09-seasons', alt: 'The Seasons page, listing courses to follow one module a week.' }],
+    changed: 'A short pause before you answer, breaks between modules, and seasons: one module a week.',
+    why: 'Learning spread over time lasts longer than learning crammed into one sitting, and a pause gives you room to decide before you tap. Pages for parents, schools and accessibility arrived the same week.',
+  },
+  {
+    date: '2026-12-11',
+    title: 'The right course for your age',
+    shots: [{ file: 'm10-home', alt: 'The home page with an age rating on every cover and under every title.' }],
+    changed: 'An age rating on every cover, and only the courses written for your age.',
+    why: 'Some subjects need to wait. Showing the age in words as well as on the cover means nobody has to guess, and you can change your age group at any time.',
+  },
+  {
+    date: '2026-12-30',
+    title: 'More than courses',
+    shots: [
+      { file: 'm11-spaces', alt: 'The Spaces page, with a card for each subject and links to its courses, articles and opportunities.' },
+      { file: 'm11-library', alt: 'The scam library, with a search box and a list of known scams.' },
+    ],
+    changed: 'Spaces bring together courses, articles, opportunities and a scam library, and you can hide what you do not want. We also added a course on scams.',
+    why: 'Practice helps you decide, but life also needs a deadline, a phone number or a straight answer today. Every fact shows its source, and every opportunity links to the organisation itself.',
+  },
+];
+
+export const lessons: { title: string; text: string }[] = [
+  { title: 'Look at the real thing', text: 'We check pages on small screens, in dark and light, by using them. Many of our fixes started with something we saw while tapping through.' },
+  { title: 'Say what is missing', text: 'If something is not ready or not tested, we say so. A subject that could do harm waits for a specialist.' },
+  { title: 'Take things away', text: 'Several versions got better by losing something: extra explanations, extra outfits, extra backgrounds.' },
+];
+
+export const nextSteps: string[] = [
+  'Have specialists review the most sensitive subjects before they are published.',
+  'Open the community only when there are people to look after it.',
+  'Ask people who use it what helped, and publish what we change because of it.',
+  'Check every fact and link again on a set date, and show when we did.',
+];
