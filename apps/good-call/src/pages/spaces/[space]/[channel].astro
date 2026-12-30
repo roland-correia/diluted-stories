@@ -1,5 +1,5 @@
 ---
-// One channel of a space: its courses, articles, opportunities, scam library or community.
+// One channel of a space: its courses, games, articles, opportunities, scam library or community.
 import Base from '../../../layouts/Base.astro';
 import SpaceShell from '../../../components/SpaceShell.astro';
 import OpportunityCard from '../../../components/OpportunityCard.astro';
@@ -7,6 +7,7 @@ import ArticleCard from '../../../components/ArticleCard.astro';
 import Book from '../../../components/Book.astro';
 import ScamLibrary from '../../../components/ScamLibrary.astro';
 import Community from '../../../components/Community.astro';
+import GameList from '../../../components/GameList.astro';
 import { channels, spaces, type ChannelId, type Space } from '../../../lib/spaces';
 import { articlesIn } from '../../../lib/articles';
 import { KINDS, current, finders, type Kind } from '../../../lib/opportunities';
@@ -108,6 +109,7 @@ const kinds = (Object.keys(KINDS) as Kind[]).filter((kind) => opportunities.some
       )
     }
 
+    {channel === 'games' && <GameList />}
     {channel === 'library' && <ScamLibrary />}
     {channel === 'community' && <Community space={space} />}
   </SpaceShell>

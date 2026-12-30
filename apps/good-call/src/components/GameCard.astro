@@ -1,0 +1,24 @@
+---
+// A game in a list. src/scripts/game-cards.ts adds the visitor's level, and whether
+// something is due to come back.
+import '../styles/games.css';
+import type { Game } from '../lib/games/index';
+import { href } from '../lib/paths';
+
+interface Props {
+  game: Game;
+}
+const { game } = Astro.props;
+---
+
+<a class="game-card" href={href(`/games/${game.id}/`)} data-game-card={game.id} style={`--c: ${game.colour}`}>
+  <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={game.icon} /></span>
+  <span class="game-card-text">
+    <b>{game.name}</b>
+    <span>{game.blurb}</span>
+    <small data-game-state></small>
+  </span>
+</a>
+<script>
+  import '../scripts/game-cards.ts';
+</script>

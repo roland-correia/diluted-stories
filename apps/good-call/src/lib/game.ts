@@ -40,7 +40,7 @@ export const FALLBACK_NAME = 'You';
 // Points are earned by answering and by finishing courses, and for now they are
 // simply collected. Turning them into real donations to charities is planned but
 // not released: until it is, nothing on the site may suggest that points are donated.
-export const POINTS = { best: 10, okay: 5, risky: 2, courseComplete: 50, followThrough: 15 } as const;
+export const POINTS = { best: 10, okay: 5, risky: 2, courseComplete: 50, followThrough: 15, dailyMix: 10 } as const;
 
 /** Questions a day that count as a good session: about five minutes. */
 export const DAILY_GOAL = 5;
@@ -61,6 +61,8 @@ export interface Facts {
   customised: boolean;
   /** Habits the visitor planned and then said they tried. */
   habitsDone: number;
+  /** Days on which the daily mix of games was finished (src/lib/games/practice.ts). */
+  mixes: number;
 }
 
 export interface Achievement {
@@ -71,7 +73,7 @@ export interface Achievement {
   /** Shown once it is unlocked. */
   praise: string;
   /** A small picture, drawn in the badge. */
-  icon: 'spark' | 'target' | 'eye' | 'book' | 'books' | 'clock' | 'hourglass' | 'flame' | 'fire' | 'heart' | 'person' | 'compass' | 'check';
+  icon: 'spark' | 'target' | 'eye' | 'book' | 'books' | 'clock' | 'hourglass' | 'flame' | 'fire' | 'heart' | 'person' | 'compass' | 'check' | 'grid';
   test: (facts: Facts) => boolean;
 }
 
@@ -171,6 +173,14 @@ export const achievements: Achievement[] = [
     praise: 'You turned a good call into something you did.',
     icon: 'check',
     test: (f) => f.habitsDone >= 1,
+  },
+  {
+    id: 'warmed-up',
+    name: 'Warmed up',
+    goal: 'Finish the daily mix of games on 5 different days.',
+    praise: 'Five short sessions. Little and often is what makes it stick.',
+    icon: 'grid',
+    test: (f) => f.mixes >= 5,
   },
   {
     id: 'make-it-yours',

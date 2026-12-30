@@ -168,7 +168,7 @@ For staff, under **Teachers and school staff**:
 
 ### Spaces in the app
 
-The app has the website's spaces, from the same files: courses, articles,
+The app has the website's spaces, from the same files: courses, games, articles,
 opportunities, the scam library and the community (not open yet, adults only).
 Sections can be hidden under Aa. A pupil sees a space only if their school shows
 them a course in it. The opportunities list is read from the website's

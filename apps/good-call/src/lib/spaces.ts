@@ -1,4 +1,4 @@
-// Spaces: courses, articles, opportunities, the scam library and the community,
+// Spaces: courses, games, articles, opportunities, the scam library and the community,
 // gathered by subject. Each space has channels, listed down the side on a wide screen
 // and along the top on a phone (src/pages/spaces/). The app shows the same spaces.
 //
@@ -8,7 +8,7 @@
 import type { SetId } from './site';
 
 export type SpaceId = 'money' | 'work' | 'parenting' | 'relationships' | 'equality';
-export type ChannelId = 'courses' | 'articles' | 'opportunities' | 'library' | 'community';
+export type ChannelId = 'courses' | 'games' | 'articles' | 'opportunities' | 'library' | 'community';
 
 export interface Channel {
   name: string;
@@ -23,6 +23,11 @@ export const channels: Record<ChannelId, Channel> = {
     name: 'Courses',
     blurb: 'Short modules with questions to practise on.',
     icon: '<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/>',
+  },
+  games: {
+    name: 'Games',
+    blurb: "Practice for employers' tests, interviews and the first weeks of a job, with every answer explained.",
+    icon: '<rect x="4" y="4" width="7" height="7" rx="1.6"/><circle cx="16.5" cy="7.5" r="3.5"/><path d="M7.5 13.6l3.6 6.2H3.9z"/><path d="M14 16.8l2 2 3.6-4.2"/>',
   },
   articles: {
     name: 'Articles',
@@ -80,7 +85,7 @@ export const spaces: Space[] = [
     icon: channels.opportunities.icon,
     minAge: 13,
     sets: ['interview', 'work-tests', 'administrator', 'customer-service'],
-    channels: ['opportunities', 'courses', 'articles', 'community'],
+    channels: ['opportunities', 'games', 'courses', 'articles', 'community'],
     community: 'Applying, being turned down, starting again and settling in.',
   },
   {
@@ -120,6 +125,7 @@ export const spaceOf = (id: SpaceId): Space => spaces.find((space) => space.id =
 
 /** What a visitor can switch off. The labels are the ones shown under Aa. */
 export const SECTIONS: { id: string; name: string }[] = [
+  { id: 'games', name: channels.games.name },
   { id: 'articles', name: channels.articles.name },
   { id: 'opportunities', name: channels.opportunities.name },
   { id: 'library', name: channels.library.name },

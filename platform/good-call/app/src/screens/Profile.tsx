@@ -111,7 +111,7 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
             info={{
               title: 'Points',
               lines: [
-                `You collect points as you learn: ${POINTS.best} for a good call, ${POINTS.okay} for one that could be better, ${POINTS.risky} for trying, and ${POINTS.courseComplete} for finishing a course.`,
+                `You collect points as you learn: ${POINTS.best} for a good call, ${POINTS.okay} for one that could be better, ${POINTS.risky} for trying, ${POINTS.courseComplete} for finishing a course and ${POINTS.dailyMix} for finishing a daily mix of games.`,
                 'We are working on turning points into real donations to charities connected to each course. That is not switched on yet, so for now your points simply add up.',
               ],
             }}
@@ -285,7 +285,7 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
 
       <Sheet open={wipeOpen} onClose={() => setWipeOpen(false)} title="Delete all your Good Call data?">
         <T reading>
-          Your name, age group, character, answers, saved courses, seasons, time, streak, points and settings are saved on this device only. Nothing is sent to Good Call or anyone else, and there is no account.
+          Your name, age group, character, answers, saved courses, seasons, games, time, streak, points and settings are saved on this device only. Nothing is sent to Good Call or anyone else, and there is no account.
         </T>
         <T reading>Deleting removes all of it from this device, and it cannot be undone. Your reading settings stay as they are.</T>
         <Button kind="danger" label="Yes, delete everything" onPress={wipe} />

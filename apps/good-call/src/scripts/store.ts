@@ -1,6 +1,6 @@
 // The visitor's own record: their character, saved courses, habit plans, time
-// spent, learning days and questions answered each day. Kept in this browser's localStorage only, under two
-// keys, and listed on the Diluted Stories cookies page (src/data/storage.ts in the
+// spent, learning days and questions answered each day. Kept in this browser's localStorage only, under a
+// few keys, and listed on the Diluted Stories cookies page (src/data/storage.ts in the
 // root of this repository). Nothing is sent anywhere.
 //
 // Points, streaks and achievements are not stored. They are worked out each time
@@ -19,6 +19,7 @@ import {
 } from '../lib/game';
 import { cast, type CastId, type CastMember } from '../lib/cast';
 import { ageOf, isAgeBand, type AgeBand } from '../lib/ages';
+import { cleanGames, GAMES_KEY, type GamesRecord } from '../lib/games/record';
 
 const PROFILE_KEY = 'gc-profile';
 const STATS_KEY = 'gc-stats';
@@ -114,6 +115,10 @@ export const writeProfile = (profile: Profile) => write(PROFILE_KEY, profile);
 export const readStats = (): Stats => read(STATS_KEY, emptyStats);
 export const writeStats = (stats: Stats) => write(STATS_KEY, stats);
 
+/** How the games are going (src/lib/games/practice.ts): levels, what is due back, and daily mixes finished. */
+export const readGames = (): GamesRecord => cleanGames(read(GAMES_KEY, () => ({})));
+export const writeGames = (record: GamesRecord) => write(GAMES_KEY, record);
+
 export function updateProfile(change: (profile: Profile) => void) {
   const profile = readProfile();
   change(profile);
@@ -194,12 +199,16 @@ export function learningDays(stats = readStats()): Set<string> {
   return days;
 }
 
-/** Every point earned: one amount per answer, a bonus for each finished course, and one for each habit tried. */
+/**
+ * Every point earned: one amount per answer, a bonus for each finished course, and one for
+ * each habit tried and each daily mix finished.
+ */
 export function pointsEarned(progress = readProgress(), profile = readProfile()): number {
   let points = 0;
   for (const answer of Object.values(progress)) points += POINTS[answer.call];
   for (const state of courseStates(progress)) if (state.complete) points += POINTS.courseComplete;
   points += habitsDone(profile) * POINTS.followThrough;
+  points += readGames().mixes.length * POINTS.dailyMix;
   return points;
 }
 
@@ -223,6 +232,7 @@ export function facts(): Facts {
     points: pointsEarned(progress, profile),
     customised: profile.customised,
     habitsDone: habitsDone(profile),
+    mixes: readGames().mixes.length,
   };
 }
 

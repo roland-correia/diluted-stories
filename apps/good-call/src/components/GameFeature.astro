@@ -1,0 +1,17 @@
+---
+// The day's mix of games, as one card. src/scripts/game-cards.ts says when it is done.
+import '../styles/games.css';
+import { channels } from '../lib/spaces';
+import { href } from '../lib/paths';
+---
+
+<a class="mix-card" href={href('/games/mix/')} data-section="games">
+  <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={channels.games.icon} /></span>
+  <span class="game-card-text">
+    <b>Today's mix</b>
+    <span data-mix-state>Five short questions from five different games.</span>
+  </span>
+</a>
+<script>
+  import '../scripts/game-cards.ts';
+</script>

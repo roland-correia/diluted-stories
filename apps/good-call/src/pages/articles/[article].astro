@@ -75,6 +75,16 @@ const more = articlesIn(space.id).filter((a) => a.id !== article.id).slice(0, 2)
       <p class="fine">Written in our own words from the sources above. It is general information, not advice about your situation.</p>
     </section>
     {
+      article.games && (
+        <a class="feature" href={href('/spaces/work/games/')} data-section="games">
+          <span>
+            <b>Play the games</b>
+            <small>Eight kinds of practice, with every answer explained.</small>
+          </span>
+        </a>
+      )
+    }
+    {
       course && (
         <a class="feature" href={href(`/courses/${course}/`)} data-min-age={minAgeOf(course)}>
           <span>

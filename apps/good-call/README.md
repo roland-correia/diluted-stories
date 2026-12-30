@@ -140,12 +140,12 @@ module still in review (all its scenarios drafts) is left out of a season automa
 
 ## Spaces
 
-`/spaces/` gathers everything on one subject: courses, articles, opportunities, the scam library and
-the community. The spaces and which channels each has are in `src/lib/spaces.ts`. On a computer the
+`/spaces/` gathers everything on one subject: courses, games, articles, opportunities, the scam library
+and the community. The spaces and which channels each has are in `src/lib/spaces.ts`. On a computer the
 spaces and channels stand beside the page; on a phone they are two rows along the top.
 
-- **Hiding sections.** "What you see", under Aa, switches off articles, opportunities, the scam library,
-  the community or seasons everywhere. The choice is `off` in `gc-settings`. `Base.astro` puts it on
+- **Hiding sections.** "What you see", under Aa, switches off articles, opportunities, games, the scam
+  library, the community or seasons everywhere. The choice is `off` in `gc-settings`. `Base.astro` puts it on
   `<html data-off>` before the page paints, and anything marked `data-section="<id>"` is hidden. A link
   that leads to a hidden section says so, and offers to show it again.
 - **Articles** (`src/lib/articles.ts`): in our own words, with every source linked and the date the facts
@@ -162,6 +162,23 @@ spaces and channels stand beside the page; on a phone they are two rows along th
   filter, and nothing they type leaves the page. Before setting it, read "The community" in
   [the platform's README](../../platform/good-call/README.md): it needs people to check posts, and the
   risk assessments that UK law asks for.
+
+## Games
+
+`/games/<id>/` holds eight games for work and applications, and `/games/mix/` a daily mix of five. They are
+listed in the Work space, on the courses they go with and on Home. The app runs the same files.
+
+- **The questions** are in `src/lib/games/`. Patterns, numbers, checking and the rota are made fresh each time
+  (`patterns.ts`, `numbers.ts`, `checking.ts`, `rota.ts`), from a seed, so a test can make the same one again.
+  Reading, the inbox, customers and interview questions are written by hand (`reading.ts`, `inbox.ts`,
+  `customers.ts`, `interview.ts`). Each needs one best answer that can be defended, and a reason for every option.
+- **What comes next** is in `practice.ts`: something missed comes back in the same round, then the next day, then
+  after longer gaps. Three right in a row moves the level up, and two misses move it down.
+- **The research** behind this is in the article `practice-for-tests`. Don't claim that a game makes anyone
+  cleverer: people get better at the kind of question they practise.
+- **Nothing is ranked**, a missed day costs nothing, and the clock is off unless it is asked for. A mix earns points
+  once a day; single answers count towards the daily goal but earn none.
+- **Tests:** `platform/good-call/test/games.test.ts` works out hundreds of made questions again by another method.
 
 ## Our journey
 
@@ -242,7 +259,7 @@ as the British Dyslexia Association recommends; "Justified" is an option in the 
 ## Character, points, streaks and achievements
 
 All of it lives in the visitor's browser, under `gc-profile` and `gc-stats` (`src/scripts/store.ts`),
-beside `gc-progress` (answers) and `gc-settings` (reading settings). The cookies page of the root
+beside `gc-progress` (answers), `gc-games` (levels and what comes back) and `gc-settings` (reading settings). The cookies page of the root
 site lists every key (`src/data/storage.ts` in the repository root); keep it in step.
 
 - **Points, streaks and achievements are worked out, not stored**, from the answers, the time spent

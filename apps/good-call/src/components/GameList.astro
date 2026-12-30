@@ -1,0 +1,27 @@
+---
+// Every game, with the day's mix first and why it works the way it does.
+import GameCard from './GameCard.astro';
+import GameFeature from './GameFeature.astro';
+import { games } from '../lib/games/index';
+import { href } from '../lib/paths';
+---
+
+<GameFeature />
+<ul class="game-list">
+  {games.map((game) => (
+    <li>
+      <GameCard game={game} />
+    </li>
+  ))}
+</ul>
+<section class="group prose" aria-labelledby="games-why">
+  <h2 id="games-why">Why these games</h2>
+  <p>
+    People get better at what they practise, so each game copies a real task: a kind of test question, or something you
+    would do at work. Every answer is explained, and what you miss comes back until it sticks.
+  </p>
+  <p>
+    There is no ranking, and no clock unless you want one. A good score means you are good at this kind of question. It does
+    not measure how clever you are. <a href={href('/articles/practice-for-tests/')}>What the research says</a>
+  </p>
+</section>

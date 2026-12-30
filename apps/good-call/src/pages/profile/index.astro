@@ -59,7 +59,8 @@ const liveSets = await getLiveSets();
           <InfoTip id="info-points" label="About points" title="Points">
             <p>
               You collect points as you learn: {POINTS.best} for a good call, {POINTS.okay} for one that could be
-              better,{' '}{POINTS.risky} for trying, and {POINTS.courseComplete} for finishing a course.
+              better,{' '}{POINTS.risky} for trying, {POINTS.courseComplete} for finishing a course and{' '}
+              {POINTS.dailyMix} for finishing a daily mix of games.
             </p>
             <p>
               We are working on turning points into real donations to charities connected to each course. That is not
@@ -162,7 +163,7 @@ const liveSets = await getLiveSets();
     <form method="dialog">
       <h2 id="wipe-title">Delete all your Good Call data?</h2>
       <p>
-        Your name, character, answers, saved courses, seasons, time, streak and points are saved in this browser only. Nothing is sent to Good
+        Your name, character, answers, saved courses, seasons, games, time, streak and points are saved in this browser only. Nothing is sent to Good
         Call or anyone else, and there is no account.
       </p>
       <p>

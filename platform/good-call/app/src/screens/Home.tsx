@@ -15,6 +15,7 @@ import { client } from '../api';
 import { dueCheckIn, updateMe, useRecord, type Plan } from '../learner';
 import { useLibrary } from '../library';
 import { useNav } from '../nav';
+import { MixCard } from '../components/GameCards';
 import { SpaceRow, useSpaces } from './Spaces';
 import { useSession } from '../session';
 import { mix, useTheme } from '../theme';
@@ -29,7 +30,8 @@ export function Home() {
   const { profile, coach } = useSession();
   const library = useLibrary();
   const record = useRecord();
-  const { shows } = useSpaces();
+  const { shows, open } = useSpaces();
+  const work = open.some((s) => s.id === 'work');
   const states = useCourseStates();
   const { width } = useWindowDimensions();
   const [waiting, setWaiting] = useState(0);
@@ -185,6 +187,8 @@ export function Home() {
           </ScrollView>
         </View>
       ))}
+
+      {shows('games') && work ? <MixCard /> : null}
 
       {seasons.length && shows('seasons') ? (
         <Pressable

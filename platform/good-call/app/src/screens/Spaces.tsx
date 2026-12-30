@@ -1,5 +1,5 @@
 // Spaces, as on the website (pages/spaces/ and pages/articles/): everything on one
-// subject in one place. Courses, articles, opportunities, the scam library and the
+// subject in one place. Courses, games, articles, opportunities, the scam library and the
 // community, which isn't open yet. The words all come from the website's own files.
 
 import { columnsIn, grown } from '../../../client/src/text-scale';
@@ -9,6 +9,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { Book, useCourseStates } from '../components/books';
 import { Icon } from '../components/art';
+import { GameList, MixCard } from '../components/GameCards';
 import { Disclosure, Footer, openLink, RoundButton, TabBar, useOpenSettings, useToast } from '../components/shell';
 import { catalogue } from '../content';
 import { addToCalendar } from '../files';
@@ -400,7 +401,7 @@ export function SpaceScreen({ id, channel }: { id: SpaceId; channel?: ChannelId 
   const nav = useNav();
   const openSettings = useOpenSettings();
   const { width } = useWindowDimensions();
-  const { open, channelsOf } = useSpaces();
+  const { open, channelsOf, read, shows } = useSpaces();
   const space = open.find((s) => s.id === id);
   const wide = width >= 900;
   const back = () => (nav.canGoBack ? nav.back() : nav.reset({ name: 'tabs', tab: 'spaces' }));
@@ -426,7 +427,8 @@ export function SpaceScreen({ id, channel }: { id: SpaceId; channel?: ChannelId 
     );
   }
 
-  const page = current === 'courses' ? <Courses space={space} grid /> : current === 'articles' ? <Articles space={space} /> : current === 'opportunities' ? <Opportunities /> : current === 'library' ? <ScamLibrary /> : current === 'community' ? <Community space={space} /> : <Latest space={space} onChannel={(ch) => go(space.id, ch)} />;
+  const research = read(articles).find((a) => a.games);
+  const page = current === 'games' ? <GameList onResearch={research && shows('articles') ? () => nav.push({ name: 'article', id: research.id }) : undefined} /> : current === 'courses' ? <Courses space={space} grid /> : current === 'articles' ? <Articles space={space} /> : current === 'opportunities' ? <Opportunities /> : current === 'library' ? <ScamLibrary /> : current === 'community' ? <Community space={space} /> : <Latest space={space} onChannel={(ch) => go(space.id, ch)} />;
   const intro = (
     <View style={{ gap: 6 }}>
       {current ? <Kicker>{space.name}</Kicker> : null}
@@ -577,6 +579,7 @@ function Latest({ space, onChannel }: { space: Space; onChannel: (id: ChannelId)
           <Button kind="secondary" label="See every opportunity" onPress={() => onChannel('opportunities')} />
         </Group>
       ) : null}
+      {list.includes('games') ? <MixCard /> : null}
       <Courses space={space} />
       {list.includes('library') ? <Feature title="The scam library" text={`${scams.length} scams, in plain words. Search for the one you were sent.`} icon={channels.library.icon} colour={space.colour} onPress={() => onChannel('library')} /> : null}
       {list.includes('articles') && reads.length ? (
@@ -996,6 +999,7 @@ export function ArticleScreen({ id }: { id: string }) {
           Written in our own words from the sources above. It is general information, not advice about your situation.
         </T>
       </Group>
+      {article.games && shows('games') && open.some((s) => s.id === 'work') ? <Feature title="Play the games" text="Eight kinds of practice, with every answer explained." onPress={() => nav.push({ name: 'space', id: 'work', channel: 'games' })} /> : null}
       {course ? <Feature title="Practise it" text={course.name} onPress={() => nav.push({ name: 'course', id: course.id })} /> : null}
       {more.length && space ? (
         <Group title={`More in ${space.name}`}>

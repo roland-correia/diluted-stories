@@ -3,7 +3,7 @@
 
 import { createContext, useContext } from 'react';
 import type { Tab } from './components/shell';
-import type { ChannelId, SpaceId } from './website';
+import type { ChannelId, GameId, SpaceId } from './website';
 
 export type Route =
   | { name: 'start' }
@@ -14,6 +14,7 @@ export type Route =
   | { name: 'reader'; id: string; step?: string }
   | { name: 'space'; id: SpaceId; channel?: ChannelId }
   | { name: 'article'; id: string }
+  | { name: 'game'; id: GameId | 'mix' }
   | { name: 'character' }
   | { name: 'seasons' }
   | { name: 'season'; id: string }

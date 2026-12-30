@@ -30,6 +30,8 @@ export interface Article {
   /** A course to go on to. */
   course?: string;
   draft?: boolean;
+  /** Also leads to the games (src/lib/games). */
+  games?: boolean;
 }
 
 const today = '2026-12-30';
@@ -171,6 +173,66 @@ const all: Article[] = [
       { name: 'Stop! Think Fraud: how to spot fraud', url: 'https://stopthinkfraud.campaign.gov.uk/how-to-spot-fraud/' },
     ],
     course: 'scams',
+  },
+
+  {
+    id: 'practice-for-tests',
+    title: "What practice can do for employers' tests, and what it can't",
+    summary: 'Practising the real kind of question helps. General brain training mostly makes you better at brain training. Here is what the research supports, and how our games use it.',
+    spaces: ['work'],
+    minAge: 13,
+    published: today,
+    checked: today,
+    parts: [
+      {
+        heading: 'Practise the real thing',
+        text: [
+          'A large review of brain-training studies found that people get better at the exercises they practise. There was less evidence that they improve at similar tasks, and very little that it helps in everyday life.',
+          "So our games copy the real tasks: the questions in employers' tests, checking records, planning a rota, sorting an inbox, answering a customer and building an interview answer. A better score here means you are better at this kind of question. It does not mean you are cleverer, and it does not predict how you will do at work.",
+        ],
+      },
+      {
+        heading: 'You do not need hundreds of tests',
+        text: ['Researchers put together 122 studies of people who took the same kind of ability test more than once. Scores went up with practice, but there were no more gains after the third time. Getting used to the questions is useful. After that, spend the time on what you keep getting wrong.'],
+      },
+      {
+        heading: 'What helps it stick',
+        list: [
+          'Test yourself, and spread it out. A review of ten ways to study rated these two the most useful.',
+          'Read the explanation. Across 40 studies of learning on a computer, explaining the answer helped more than giving the right answer. Only being told "right" or "wrong" made almost no difference.',
+          'Mix the types. In a trial with 54 maths classes, pupils whose practice mixed different kinds of question scored 61% in a surprise test a month later. Those who did one kind at a time scored 38%.',
+        ],
+      },
+      {
+        heading: 'How the games use this',
+        list: [
+          'Every answer is explained, including the wrong ones.',
+          'Something you miss comes back the next day. Something you know comes back after a longer and longer gap.',
+          'The daily mix is five questions of different kinds. A missed day costs nothing.',
+          'The clock is off unless you turn it on. Nobody is ranked, and your results stay on your device.',
+        ],
+      },
+      {
+        heading: 'Before a real test',
+        dos: [
+          "Do the employer's own practice questions first. They show you the format.",
+          'Check whether you can use a calculator, and whether you can go back to a question.',
+          'Ask for adjustments, such as extra time, as soon as you are invited. Disabled candidates can ask for these.',
+          'If you are stuck on a question, make your best guess and move on.',
+        ],
+        donts: ['Do not leave it all to the night before.', 'Do not use leaked questions, or ask someone else to take the test for you.'],
+      },
+    ],
+    sources: [
+      { name: 'Simons and others (2016), a review of brain training: summary by the Association for Psychological Science', url: 'https://www.psychologicalscience.org/publications/brain-training.html' },
+      { name: 'Scharfen, Peters and Holling (2018), Retest effects in cognitive ability tests', url: 'https://ideas.repec.org/a/eee/intell/v67y2018icp44-66.html' },
+      { name: 'Dunlosky and others (2013), a review of ten learning techniques', url: 'https://scholars.duke.edu/publication/954654' },
+      { name: 'Van der Kleij, Feskens and Eggen (2015), Effects of feedback in computer-based learning', url: 'https://eric.ed.gov/?id=EJ1081708' },
+      { name: 'Rohrer and others (2019), a trial of mixed practice in maths', url: 'https://eric.ed.gov/?id=ED595322' },
+      { name: 'National Careers Service: Psychometric tests', url: 'https://nationalcareers.service.gov.uk/careers-advice/how-to-prepare-for-psychometric-tests/' },
+    ],
+    course: 'work-tests',
+    games: true,
   },
 
   // ------------------------------------------------------------ money
