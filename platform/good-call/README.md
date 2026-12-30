@@ -116,9 +116,9 @@ npx expo start
 
 Press `i` for the iPhone simulator, `a` for an Android emulator or `w` for the web
 version. The app looks for the API at `http://localhost:8787`; set
-`EXPO_PUBLIC_API_URL` to change that. An Android emulator reaches your computer at
-`http://10.0.2.2:8787`, and a real phone needs your computer's address on the same
-network. The web version also needs `CORS_ORIGINS=http://localhost:8081` in `.env`.
+`EXPO_PUBLIC_API_URL` to change that. An Android emulator reaches it after
+`adb reverse tcp:8787 tcp:8787` (or at `http://10.0.2.2:8787`), and a real phone needs
+your computer's address on the same network. The web version also needs `CORS_ORIGINS=http://localhost:8081` in `.env`.
 A release build has no default: it needs `EXPO_PUBLIC_API_URL` set to an HTTPS
 address, and stops on opening without one.
 
@@ -202,6 +202,9 @@ website's, in light and dark. The UI shows no numbering.
 | `server/src/persist.ts` | Keeps the local store in one JSON file, saved in the background. For local use and a pilot, until the Postgres store exists. |
 | `server/scripts/load.ts` | The load test (`npm run load`). |
 | `client/src/sync.ts` | The app's link to the API. Answers are saved on the device and sent when there is a connection. Expired sign-ins are renewed. |
+| `client/src/resend.ts` | Sends answers made offline once the connection is back, waiting longer after each failure, and never all phones at once. |
+| `client/src/secure-storage.ts` | Keeps sign-ins in the iPhone's Keychain or Android's Keystore, and everything else in ordinary storage. |
+| `client/src/text-scale.ts` | How text and grids grow with the phone's text size setting: one rule for both phones. |
 | `app/` | The Expo app (iPhone, Android, web), with its EAS build profiles in `app/eas.json`. |
 | `store/` | The store listing, privacy answers, a draft privacy notice for the app, and what's left before submitting. |
 | `test/` | 94 tests on Node's own test runner, including the SQL migrations and their row-level security, run in PGlite, and 200 pupils at once over real HTTP. |
@@ -368,9 +371,8 @@ Each of these needs an account in your name, so none has been made:
 
 ## Not built yet
 
-Habits, real-time progress for teachers, seasons in the app, push notifications,
-emails (reset codes, invitations, new flags), and Google, Microsoft or Apple
-sign-in. Rate limits are kept in memory, which suits one server only.
+Real-time progress for teachers, push notifications, emails (reset codes,
+invitations, new flags), and Google, Microsoft or Apple sign-in. Rate limits are kept in memory, which suits one server only.
 
 ## Not tested
 
@@ -384,8 +386,13 @@ sign-in. Rate limits are kept in memory, which suits one server only.
   taps. On the iPhone, the pupil and staff flows, light and dark, including
   joining, the coach, classes, Run the school, Safeguarding, and registering and
   deleting a school. On the iPad, the start screen, the course
-  list in both orientations and an episode. It hasn't run on an Android emulator
-  or a real phone, or as an EAS build, yet.
+  list in both orientations and an episode. On an Android 16 emulator (a Pixel 8),
+  joining a class, the course page, the reader and Listen, answering offline, signing
+  out, staff sign-in, classes, spaces, the scam search, the community filter, the Back
+  button, dark mode, twice the text size, and a 320-wide screen. It hasn't run on a
+  real phone, or as an EAS build, yet.
+- On Android, "Remind me" opens a share sheet that calendar apps don't appear in: they
+  only take a file that is opened, which needs `expo-intent-launcher`.
 - "Millions at once" for the free version is worked out from the public server's
   speed on one Mac (above), not tested with millions of devices. It relies on a CDN
   in front, which isn't set up yet.
