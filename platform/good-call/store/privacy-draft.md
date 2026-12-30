@@ -21,6 +21,7 @@ Everything stays on your phone, as it does on the website. The app keeps there:
 - your first answer to each question,
 - your points, streak, time spent learning, achievements and character,
 - the habits you plan, and how they went,
+- how the practice games are going: your level in each, what should come back and when,
 - your reading settings.
 
 None of it is sent to us or to anyone else, and there is no account. "Delete all
@@ -50,7 +51,7 @@ there is nothing to agree to. Each item only remembers something you chose or di
 - **Your settings:** text size, light or dark, the Listen voice, breaks, reduced
   motion and the sections you have hidden.
 - **Your profile:** the name you chose, your age group and your character.
-- **Your progress:** your answers, points, streak, time spent, seasons and habits.
+- **Your progress:** your answers, points, streak, time spent, seasons, games and habits.
 - **The course list:** a copy of the courses, so the app opens without waiting.
 - **The opportunities list:** the last copy read, the same for everyone.
 - **If you joined a class:** your sign-in, and any answers waiting to be sent
@@ -74,8 +75,8 @@ If your school has withdrawn you from sex education, we keep that too, so those
 episodes are hidden. Only your school can set it.
 
 Your phone keeps your sign-in, and any answers made offline until they are sent.
-Your character, the habits you plan, your time spent learning and your reading
-settings stay on your phone and are not sent. Signing out removes them, and the
+Your character, the habits you plan, how your games are going, your time spent
+learning and your reading settings stay on your phone and are not sent. Signing out removes them, and the
 class's course list, from the phone.
 
 If you sign out or change phone, your teacher, or an admin at your school, can make

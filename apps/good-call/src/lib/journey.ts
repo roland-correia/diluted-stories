@@ -104,6 +104,16 @@ export const stages: Stage[] = [
     changed: 'Spaces bring together courses, articles, opportunities and a scam library, and you can hide what you do not want. We also added a course on scams.',
     why: 'Practice helps you decide, but life also needs a deadline, a phone number or a straight answer today. Every fact shows its source, and every opportunity links to the organisation itself.',
   },
+  {
+    date: '2026-12-30',
+    title: 'Practice that feels like the job',
+    shots: [
+      { file: 'm12-games', alt: "The Games page, with today's mix at the top and a list of games below it." },
+      { file: 'm12-answer', alt: 'A game after an answer, showing why it was right and how to get there.' },
+    ],
+    changed: "Eight games for work: patterns, numbers, checking details, careful reading, planning a rota, putting jobs in order, talking to customers and interviews. A daily mix takes five of them.",
+    why: 'Research suggests people mostly get better at the task they practise, not at thinking in general. So each game copies a real kind of question, explains every answer and brings back what you missed. There is no ranking.',
+  },
 ];
 
 export const lessons: { title: string; text: string }[] = [

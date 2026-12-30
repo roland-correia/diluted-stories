@@ -29,6 +29,7 @@ import { StaffStart } from './src/screens/StaffStart';
 import { Tabs } from './src/screens/Tabs';
 import { Course } from './src/screens/Course';
 import { Reader } from './src/screens/Reader';
+import { GameScreen } from './src/screens/Games';
 import { ArticleScreen, SpaceScreen } from './src/screens/Spaces';
 import { CharacterEditor } from './src/screens/CharacterEditor';
 import { Season, Seasons } from './src/screens/Season';
@@ -240,6 +241,8 @@ function Screens({ route, profile }: { route: Route; profile: Profile | null }) 
       return <SpaceScreen id={route.id} channel={route.channel} />;
     case 'article':
       return <ArticleScreen id={route.id} />;
+    case 'game':
+      return <GameScreen key={route.id} id={route.id} />;
     case 'character':
       return <CharacterEditor />;
     case 'seasons':

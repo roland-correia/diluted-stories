@@ -9,6 +9,7 @@ import { Animated, Easing, Pressable, ScrollView, View, useWindowDimensions } fr
 import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { AgeLabel, useCourseStates } from '../components/books';
 import { Portrait } from '../components/Character';
+import { CourseGames } from '../components/GameCards';
 import { Cover } from '../components/Cover';
 import { Scene } from '../components/Scene';
 import { Disclosure, Footer, HelpList, openLink, RoundButton, Ticks, useOpenSettings, WEBSITE } from '../components/shell';
@@ -20,6 +21,7 @@ import { useNav } from '../nav';
 import { useSession } from '../session';
 import { useTheme } from '../theme';
 import { Button, Card, COLUMN, Notice, Screen, T } from '../ui';
+import { useSpaces } from './Spaces';
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -28,6 +30,7 @@ export function Course({ id }: { id: string }) {
   const nav = useNav();
   const { profile } = useSession();
   const library = useLibrary();
+  const { shows } = useSpaces();
   const record = useRecord();
   const states = useCourseStates();
   const openSettings = useOpenSettings();
@@ -265,6 +268,8 @@ export function Course({ id }: { id: string }) {
             </View>
           </Card>
         ) : null}
+
+        {shows('games') ? <CourseGames course={course.id} /> : null}
 
         {course.charities.length ? (
           <Card>

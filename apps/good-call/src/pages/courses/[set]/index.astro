@@ -17,6 +17,8 @@ import { href } from '../../../lib/paths';
 import { cast, castUnlockedBy, hasArt } from '../../../lib/cast';
 import AgeGate from '../../../components/AgeGate.astro';
 import { ageLabel, minAgeOf, moduleMinAge } from '../../../lib/ages';
+import GameCard from '../../../components/GameCard.astro';
+import { gamesFor } from '../../../lib/games/index';
 
 export async function getStaticPaths() {
   const liveSets = await getLiveSets();
@@ -40,6 +42,7 @@ const isWork = set.group === 'work';
 const hasStrands = topics.some((topic) => topic.strand);
 // Who it is written for (src/lib/ages.ts): the whole course, and any module for older ages.
 const minAge = minAgeOf(id);
+const practice = gamesFor(id);
 ---
 
 <Base title={set.name} description={`${course.tagline}. ${set.intro}`} path={`/courses/${id}/`} chrome="bare">
@@ -118,6 +121,21 @@ const minAge = minAgeOf(id);
         )
       }
     </section>
+
+    {
+      practice.length > 0 && (
+        <section class="group" aria-labelledby="games-title" data-section="games">
+          <h2 id="games-title">Practise with a game</h2>
+          <ul class="game-list">
+            {practice.map((game) => (
+              <li>
+                <GameCard game={game} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
 
     {
       joinsName && (

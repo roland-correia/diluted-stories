@@ -5,6 +5,7 @@ import SpaceShell from '../../../components/SpaceShell.astro';
 import OpportunityCard from '../../../components/OpportunityCard.astro';
 import ArticleCard from '../../../components/ArticleCard.astro';
 import Book from '../../../components/Book.astro';
+import GameFeature from '../../../components/GameFeature.astro';
 import { channels, spaces, type Space } from '../../../lib/spaces';
 import { articlesIn } from '../../../lib/articles';
 import { current } from '../../../lib/opportunities';
@@ -42,6 +43,8 @@ const reads = articlesIn(space.id);
         </section>
       )
     }
+
+    {has('games') && <GameFeature />}
 
     <section class="group" aria-labelledby="courses" data-age-shelf>
       <h2 id="courses">{space.sets.length === 1 ? 'The course' : 'Courses'}</h2>

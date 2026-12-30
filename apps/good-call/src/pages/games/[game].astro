@@ -1,0 +1,86 @@
+---
+// One game, or the day's mix. The page holds what it is and how to do it well;
+// src/scripts/games.ts makes the questions and marks them, all on the device.
+import Base from '../../layouts/Base.astro';
+import SectionOff from '../../components/SectionOff.astro';
+import '../../styles/spaces.css';
+import '../../styles/games.css';
+import { games, LEVELS, levels, type Game } from '../../lib/games/index';
+import { channels } from '../../lib/spaces';
+import { sets, type SetId } from '../../lib/site';
+import { minAgeOf } from '../../lib/ages';
+import { POINTS } from '../../lib/game';
+import { href } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return [
+    ...games.map((game) => ({ params: { game: game.id }, props: { game } })),
+    { params: { game: 'mix' }, props: { game: undefined } },
+  ];
+}
+const { game } = Astro.props as { game?: Game };
+const name = game?.name ?? "Today's mix";
+const blurb = game?.blurb ?? 'Five questions from five different games. What you missed before comes first.';
+const tips = game?.tips ?? ['Work out which kind of question it is before you start.', 'Read the explanation, even when you were right.', 'A missed day costs nothing. Come back when you can.'];
+---
+
+<Base title={name} description={`${blurb} ${game?.why ?? ''}`.trim()} path={`/games/${game?.id ?? 'mix'}/`} tab="spaces">
+  <SectionOff id="games" name="Games" />
+  <div class="game" data-section="games" data-game={game?.id ?? 'mix'} style={`--c: ${game?.colour ?? '#005c4c'}`}>
+    <a class="back-link" href={href('/spaces/work/games/')}>Games</a>
+
+    <section class="game-intro" data-game-intro>
+      <span class="game-icon large" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={game?.icon ?? channels.games.icon} /></span>
+      <h1>{name}</h1>
+      <p class="lead">{blurb}</p>
+      <p>{game?.why ?? `Mixing the kinds is harder than doing one at a time, and it helps you remember for longer. Finish a mix to collect ${POINTS.dailyMix} points, once a day.`}</p>
+      <noscript><p class="notice">The games need JavaScript, because each question is made fresh on your device.</p></noscript>
+      <form class="game-setup" data-game-setup hidden>
+        {
+          game && (
+            <fieldset>
+              <legend>Level</legend>
+              <div class="seg">
+                {levels.map((level) => (
+                  <label>
+                    <input type="radio" name="level" value={level} />
+                    <span>{LEVELS[level]}</span>
+                  </label>
+                ))}
+              </div>
+              <p class="fine">It moves up after three right in a row, and down after two misses.</p>
+            </fieldset>
+          )
+        }
+        <label class="game-clock"><input type="checkbox" name="clock" /><span><b>Use a clock</b><small>Off unless you want it. If time runs out, you can carry on.</small></span></label>
+        <button class="btn block">Start</button>
+      </form>
+      <div class="game-tips">
+        <h2>How to do it well</h2>
+        <ul class="signs">{tips.map((tip) => <li>{tip}</li>)}</ul>
+      </div>
+      {
+        game && (
+          <ul class="game-courses">
+            {game.courses.map((id) => (
+              <li>
+                <a class="feature" href={href(`/courses/${id}/`)} data-min-age={minAgeOf(id as SetId)}>
+                  <span>
+                    <b>{sets[id as SetId].name}</b>
+                    <small>The course this goes with</small>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </section>
+
+    <div class="game-play" data-game-play hidden></div>
+  </div>
+  <script>
+    import '../../scripts/spaces.ts';
+    import '../../scripts/games.ts';
+  </script>
+</Base>

@@ -1,0 +1,421 @@
+// Plays a game (src/pages/games/): draws each question, takes the answer, explains it, and
+// saves how it went (gc-games). The questions, the marking and what comes back are in
+// src/lib/games, which the app runs too. Nothing is sent anywhere.
+
+import { describe, gameOf, LEVELS, spoken, type Figure, type Level, type OrderQuestion, type Question, type RotaQuestion } from '../lib/games/index';
+import { explain, howTo, levelOf, Round, roundUp, setLevel, wraps, type Answer, type Feedback } from '../lib/games/practice';
+import { isGame } from '../lib/games/record';
+import { figureSvg } from '../lib/games/figures';
+import { dayKey, POINTS } from '../lib/game';
+import { href } from '../lib/paths';
+import { markAnsweredToday, PROFILE_EVENT, readGames, writeGames } from './store';
+import { CELEBRATE_EVENT } from './activity';
+import { canSpeak, onVoiceState, speak, stopSpeaking, unlockAudio, voiceState } from './voice';
+
+type Child = Node | string | false | undefined | null;
+type Props = Record<string, string | boolean | number | undefined | ((event: Event) => void)>;
+
+/** A small element maker. Text is always set as text, never as HTML. */
+function h<K extends keyof HTMLElementTagNameMap>(tag: K, props: Props = {}, ...children: Child[]): HTMLElementTagNameMap[K] {
+  const el = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (typeof value === 'function') el.addEventListener(key.slice(2), value);
+    else if (value === true) el.setAttribute(key, '');
+    else if (value !== undefined && value !== false) el.setAttribute(key, String(value));
+  }
+  el.append(...children.filter((c): c is Node | string => Boolean(c)));
+  return el;
+}
+function drawing(f: Figure, className = 'figure') {
+  const el = h('span', { class: className, 'aria-hidden': 'true' });
+  el.innerHTML = figureSvg(f); // our own drawing, from numbers
+  return el;
+}
+const hidden = (text: string) => h('span', { class: 'visually-hidden' }, text);
+const MARK = { best: '✓', okay: '~', risky: '✕' };
+
+const root = document.querySelector<HTMLElement>('[data-game]');
+if (root) setUp(root);
+
+function setUp(root: HTMLElement) {
+  const id = root.dataset.game!;
+  const game = isGame(id) ? id : 'mix';
+  const intro = root.querySelector<HTMLElement>('[data-game-intro]')!;
+  const play = root.querySelector<HTMLElement>('[data-game-play]')!;
+  const form = root.querySelector<HTMLFormElement>('[data-game-setup]')!;
+  const clockBox = form.elements.namedItem('clock') as HTMLInputElement;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let round: Round;
+  let inTime = 0;
+  let stopClock = () => {};
+
+  form.hidden = false;
+  const showSetup = () => {
+    const record = readGames();
+    clockBox.checked = record.clock;
+    if (game !== 'mix') form.querySelectorAll<HTMLInputElement>('[name=level]').forEach((input) => (input.checked = Number(input.value) === levelOf(record, game)));
+  };
+  showSetup();
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    start();
+  });
+
+  const save = (record: ReturnType<typeof readGames>) => {
+    writeGames(record);
+    document.dispatchEvent(new CustomEvent(PROFILE_EVENT));
+  };
+
+  function start() {
+    let record = { ...readGames(), clock: clockBox.checked };
+    const chosen = Number(new FormData(form).get('level')) as Level;
+    if (game !== 'mix' && chosen && chosen !== levelOf(record, game)) record = setLevel(record, game, chosen);
+    save(record);
+    round = new Round(game, record, dayKey(), String(Date.now()));
+    inTime = 0;
+    intro.hidden = true;
+    play.hidden = false;
+    next();
+  }
+
+  const bar = h('i');
+  const progress = h('div', { class: 'game-bar', role: 'progressbar', 'aria-label': 'How far through', 'aria-valuemin': 0, 'aria-valuemax': 100 }, bar);
+  function fill() {
+    const done = Math.round((round.results.length / round.length) * 100);
+    bar.style.width = `${done}%`;
+    progress.setAttribute('aria-valuenow', String(done));
+  }
+
+  /** Moves to the top of what is new, and tells a screen reader where it is. */
+  function goTo(el: HTMLElement, block: ScrollLogicalPosition = 'start') {
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block });
+  }
+
+  function listenButton(text: () => string[]) {
+    if (!canSpeak()) return null;
+    const label = h('span', {}, 'Listen');
+    const button = h('button', { type: 'button', class: 'iconbtn', onclick: () => {
+      if (voiceState().status !== 'idle') return stopSpeaking();
+      unlockAudio();
+      void speak({ clips: undefined, text });
+    } }, label);
+    stopListening();
+    stopListening = onVoiceState((state) => (label.textContent = state.status === 'idle' ? 'Listen' : 'Stop'));
+    return button;
+  }
+  let stopListening = () => {};
+  addEventListener('pagehide', stopSpeaking);
+
+  function next() {
+    stopSpeaking();
+    const q = round.next(readGames());
+    if (!q) return finish();
+    const g = gameOf(q.game);
+    const card = h('section', { class: 'game-q', tabindex: '-1', 'aria-label': g.name });
+    const after = h('div', { class: 'game-after' });
+    const said = { text: () => spoken(q) };
+    let left = g.seconds;
+    let answered = false;
+    const clock = h('span', { class: 'game-time' });
+    const late = h('p', { class: 'fine', role: 'status' });
+    stopClock();
+    if (readGames().clock) {
+      const show = () => (clock.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`);
+      show();
+      const timer = setInterval(() => {
+        if (document.visibilityState === 'hidden') return;
+        left -= 1;
+        if (left > 0) return show();
+        clock.textContent = "Time's up";
+        late.textContent = "That's the time. Carry on if you like: your answer still counts.";
+        clearInterval(timer);
+      }, 1000);
+      stopClock = () => clearInterval(timer);
+    }
+
+    const done = (answer: Answer, helped = false) => {
+      if (answered) return;
+      answered = true;
+      stopClock();
+      stopSpeaking();
+      late.remove();
+      const f = explain(q, answer);
+      const right = f.right && !helped;
+      if (left > 0 && right) inTime += 1;
+      const marked = round.answer(readGames(), right);
+      markAnsweredToday();
+      save(marked.record);
+      card.classList.add('locked');
+      fill();
+      const notes = [
+        helped && f.right ? 'You used a step, so this kind will come back tomorrow.' : '',
+        marked.moved ? (right ? `That's three in a row. You're moving up to ${LEVELS[marked.moved]}.` : `Let's take it back to ${LEVELS[marked.moved]} for a while.`) : '',
+        marked.back ? 'One more like this will come up before the end.' : '',
+      ].filter(Boolean);
+      const head = h('h2', { class: 'game-verdict', tabindex: '-1' }, h('span', { class: 'why-mark', 'aria-hidden': 'true' }, MARK[f.call]), h('span', {}, f.title));
+      after.replaceChildren(
+        feedback(head, f, notes),
+        h('button', { type: 'button', class: 'btn block', onclick: next }, round.results.length < round.length ? 'Next' : 'Finish'),
+      );
+      said.text = () => [`${f.title}.`, ...f.notes, ...(f.answer ? [`The answer: ${f.answer.option.text ?? describe(f.answer.option.figure!)}.`, f.answer.why] : []), ...f.method, ...notes];
+      goTo(head, 'center');
+    };
+
+    card.append(
+      ...[
+        h('p', { class: 'kicker' }, g.name),
+        ...(q.scene ?? []).map((text) => h('p', { class: 'game-scene' }, text)),
+        q.table && table(q),
+        q.chat && chat(q),
+        q.figures && figures(q),
+        q.kind === 'rota' && h('ul', { class: 'signs game-clues' }, ...q.clues.map((c) => h('li', {}, c.text))),
+        body(q, done),
+        late,
+      ].filter((x): x is HTMLElement => Boolean(x)),
+      after,
+    );
+    play.replaceChildren(h('div', { class: 'game-top' }, progress, clock, listenButton(() => said.text())), card);
+    fill();
+    goTo(card);
+  }
+
+  // ---------------------------------------------------------- what is asked
+
+  function table(q: Question) {
+    const t = q.table!;
+    return h('div', { class: 'game-table' }, h('table', {},
+      h('caption', {}, t.caption),
+      h('thead', {}, h('tr', {}, ...t.head.map((cell) => h('th', { scope: 'col' }, cell)))),
+      h('tbody', {}, ...t.rows.map((row) => h('tr', {}, ...row.map((cell, i) => (i ? h('td', {}, cell) : h('th', { scope: 'row' }, cell)))))),
+    ));
+  }
+
+  function chat(q: Question) {
+    const { with: who, lines } = q.chat!;
+    const name = who.split(',')[0];
+    return h('figure', { class: 'chat', 'aria-label': `Talking with ${name}` }, h('ol', { class: 'chat-thread' },
+      ...lines.map((line) => h('li', { class: `chat-msg ${line.from === 'me' ? 'mine' : 'theirs'}` }, hidden(line.from === 'me' ? 'You: ' : `${name}: `), line.text)),
+    ));
+  }
+
+  function figures(q: Question) {
+    const { items, grid } = q.figures!;
+    return h('ol', { class: grid ? 'figure-grid' : 'figure-row' },
+      ...items.map((f) => h('li', {}, drawing(f), hidden(`${describe(f)}.`))),
+      h('li', { class: 'gap' }, h('span', { 'aria-hidden': 'true' }, '?'), hidden('The missing one.')),
+    );
+  }
+
+  function ask(q: Question) {
+    const how = howTo(q);
+    return [h('legend', {}, q.ask), how && h('p', { class: 'fine' }, how)];
+  }
+
+  function body(q: Question, done: (answer: Answer, helped?: boolean) => void): HTMLElement {
+    if (q.kind === 'rota') return rota(q, done);
+    if (q.kind === 'order') return order(q, done);
+    const check = h('button', { class: 'btn block' }, 'Check');
+    const form = h('form', { class: 'game-form' });
+    const set = h('fieldset', {}, ...ask(q));
+    form.append(set, check);
+
+    if (q.kind === 'choice') {
+      const drawn = Boolean(q.options[0].figure);
+      check.disabled = true;
+      const list = h('div', { class: drawn ? 'figure-options' : 'game-options' }, ...q.options.map((o, i) =>
+        h('div', { class: drawn ? 'opt figure-opt' : 'opt' }, h('label', {},
+          h('input', { type: 'radio', name: 'answer', value: i, onchange: () => (check.disabled = false) }),
+          o.figure ? drawing(o.figure) : h('span', {}, o.text),
+          o.figure && hidden(describe(o.figure)),
+        )),
+      ));
+      set.append(list);
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const choice = Number(new FormData(form).get('answer'));
+        lock(form);
+        const cards = Array.from(list.children) as HTMLElement[];
+        cards[choice].classList.add('chosen');
+        cards.forEach((card, i) => {
+          const best = q.options[i].call === 'best';
+          if (!best && i !== choice) return;
+          card.dataset.call = best ? 'best' : q.options[i].call;
+          card.querySelector('label')!.append(h('em', { class: 'game-tag' }, best ? (i === choice ? 'Your answer: right' : 'The answer') : 'Your answer'));
+        });
+        done({ choice });
+      });
+      return form;
+    }
+
+    // Spot the slip: a record and its copy, line by line.
+    const maybeNone = q.level === 3;
+    const boxes = q.rows.map((_, i) => h('input', { type: 'checkbox', value: i, onchange: () => update() }));
+    const update = () => {
+      const some = boxes.some((box) => box.checked);
+      check.disabled = !some && !maybeNone;
+      check.textContent = some || !maybeNone ? 'Check' : 'It all matches';
+    };
+    const rows = q.rows.map((row, i) => h('div', { class: 'opt check-row' }, h('label', {}, boxes[i], h('span', {},
+      h('small', {}, row.label),
+      h('span', { class: 'check-pair' }, hidden('Original: '), h('b', {}, wraps(row.original)), hidden('. Copy: '), h('b', {}, wraps(row.copy))),
+    ))));
+    set.append(h('p', { class: 'fine' }, 'The original is above, and the copy is below it.'), ...rows);
+    update();
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const chosen = boxes.flatMap((box, i) => (box.checked ? [i] : []));
+      lock(form);
+      q.rows.forEach((row, i) => {
+        const marked = boxes[i].checked;
+        if (!row.why && !marked) return;
+        rows[i].classList.add('chosen');
+        rows[i].dataset.call = row.why && marked ? 'best' : 'risky';
+        rows[i].querySelector('label > span')!.append(h('em', { class: 'game-tag' }, row.why ? (marked ? 'You found it' : 'This one got through') : 'This one matches'));
+      });
+      done({ rows: chosen });
+    });
+    return form;
+  }
+
+  function lock(form: HTMLFormElement) {
+    form.querySelectorAll('input').forEach((input) => (input.disabled = true));
+    form.querySelectorAll<HTMLElement>(':scope > .btn').forEach((button) => button.remove());
+  }
+
+  // Put things in order: each one chosen takes the next free place.
+  function order(q: OrderQuestion, done: (answer: Answer) => void) {
+    const picked: number[] = [];
+    const check = h('button', { type: 'button', class: 'btn block', disabled: true, onclick: () => {
+      set.querySelector('.order-list')!.replaceWith(h('ol', { class: 'order-list' }, ...q.items.map((item, i) => {
+        const same = picked[i] === i;
+        return h('li', { class: 'order-item', 'data-call': same ? 'best' : 'risky' }, h('b', { class: 'order-place' }, q.slots[i]), h('span', {}, item.text), h('small', {}, item.why), !same && h('em', { class: 'game-tag' }, `You had it as "${q.slots[picked.indexOf(i)]}"`));
+      })));
+      set.querySelector('p.fine')?.remove();
+      check.remove();
+      done({ order: picked });
+    } }, 'Check');
+    const buttons = q.shown.map((item) => h('button', { type: 'button', class: 'order-item', 'aria-pressed': 'false', onclick: () => {
+      const at = picked.indexOf(item);
+      if (at >= 0) picked.splice(at, 1);
+      else picked.push(item);
+      draw();
+    } }, h('b', { class: 'order-place' }), h('span', {}, q.items[item].text)));
+    const draw = () => {
+      buttons.forEach((button, i) => {
+        const at = picked.indexOf(q.shown[i]);
+        button.setAttribute('aria-pressed', String(at >= 0));
+        button.firstElementChild!.textContent = at >= 0 ? q.slots[at] : '';
+      });
+      check.disabled = picked.length < q.items.length;
+    };
+    const set = h('fieldset', {}, ...ask(q), h('div', { class: 'order-list' }, ...buttons));
+    return h('div', { class: 'game-form' }, set, check);
+  }
+
+  // The rota: people down the side, days along the top.
+  function rota(q: RotaQuestion, done: (answer: Answer, helped?: boolean) => void) {
+    type Cell = '' | 'no' | 'yes';
+    const cells: Cell[][] = q.people.map(() => q.days.map(() => ''));
+    let step = 0;
+    let helped = false;
+    const steps = h('ol', { class: 'rota-steps', 'aria-live': 'polite' });
+    const buttons = q.people.map((_, p) => q.days.map((_, d) => h('button', { type: 'button', class: 'rota-cell', onclick: () => {
+      const now = cells[p][d];
+      set(p, d, now === '' ? 'no' : now === 'no' ? 'yes' : '');
+      draw();
+    } })));
+    const place = (p: number) => cells[p].indexOf('yes');
+    function set(p: number, d: number, to: Cell) {
+      // One day each, and one person a day.
+      if (to === 'yes') {
+        cells[p] = cells[p].map((c) => (c === 'yes' ? '' : c));
+        cells.forEach((row) => row[d] === 'yes' && (row[d] = ''));
+      }
+      cells[p][d] = to;
+    }
+    const check = h('button', { type: 'button', class: 'btn block', disabled: true, onclick: () => {
+      const days = q.people.map((_, p) => place(p));
+      buttons.flat().forEach((button) => (button.disabled = true));
+      q.people.forEach((_, p) => q.days.forEach((_, d) => {
+        cells[p][d] = q.solution[p] === d ? 'yes' : '';
+        buttons[p][d].dataset.was = days[p] === d && q.solution[p] !== d ? 'wrong' : '';
+      }));
+      draw();
+      actions.remove();
+      steps.remove();
+      done({ days }, helped);
+    } }, 'Check');
+    const hint = h('button', { type: 'button', class: 'btn ghost block', onclick: () => {
+      const s = q.steps[step++];
+      if (s.person >= 0) {
+        set(s.person, s.day, 'yes');
+        helped = true;
+      }
+      steps.append(h('li', {}, s.why));
+      hint.hidden = step >= q.steps.length;
+      draw();
+    } }, 'Show me a step');
+    function draw() {
+      q.people.forEach((person, p) => q.days.forEach((day, d) => {
+        const c = cells[p][d];
+        // A day that is taken is out for everybody else.
+        const out = !c && (place(p) >= 0 || cells.some((row) => row[d] === 'yes'));
+        const button = buttons[p][d];
+        button.dataset.state = c || (out ? 'out' : '');
+        button.textContent = c === 'yes' ? '✓' : c === 'no' ? '✕' : out ? '·' : '';
+        button.setAttribute('aria-label', `${person}, ${day}: ${c === 'yes' ? 'works' : c === 'no' ? "can't" : out ? 'taken' : 'not marked'}${button.dataset.was === 'wrong' ? '. You chose this day' : ''}`);
+      }));
+      check.disabled = q.people.some((_, p) => place(p) < 0);
+    }
+    const actions = h('div', { class: 'game-actions' }, hint, check);
+    const box = h('fieldset', {}, ...ask(q), h('table', { class: 'rota', style: `--days: ${q.days.length}` },
+      h('thead', {}, h('tr', {}, h('td', {}), ...q.days.map((day) => h('th', { scope: 'col' }, h('abbr', { title: day }, day.slice(0, 3)))))),
+      h('tbody', {}, ...q.people.map((person, p) => h('tr', {}, h('th', { scope: 'row' }, person), ...buttons[p].map((button) => h('td', {}, button))))),
+    ));
+    draw();
+    return h('div', { class: 'game-form' }, box, steps, actions);
+  }
+
+  // ---------------------------------------------------------- after the answer
+
+  function feedback(head: HTMLElement, f: Feedback, extra: string[]) {
+    return h('div', { class: 'why game-why', 'data-call': f.call },
+      head,
+      ...f.notes.map((note) => h('p', {}, note)),
+      f.answer && h('div', { class: 'game-answer' },
+        h('b', {}, 'The answer'),
+        f.answer.option.figure ? drawing(f.answer.option.figure) : h('p', {}, f.answer.option.text),
+        f.answer.option.figure && hidden(describe(f.answer.option.figure)),
+        h('p', {}, f.answer.why)),
+      f.method.length > 0 && h('div', { class: 'game-method' }, h('b', {}, 'How to get there'), h('ul', { class: 'signs' }, ...f.method.map((line) => h('li', {}, line)))),
+      f.others.length > 0 && h('details', {}, h('summary', {}, f.others.length > 1 ? 'Why not the others?' : 'Why not the other one?'),
+        h('ul', {}, ...f.others.map((o) => h('li', {}, o.figure ? drawing(o.figure, 'figure small') : h('b', {}, o.text), o.figure && hidden(`${describe(o.figure)}. `), h('span', {}, o.why))))),
+      h('p', { class: 'game-skill' }, `This practised: ${f.skill}`),
+      ...extra.map((note) => h('p', { class: 'game-note' }, note)),
+    );
+  }
+
+  function finish() {
+    stopClock();
+    const { title, text, strong, again } = roundUp(round.results);
+    const record = readGames();
+    const list = (name: string, items: string[]) => items.length > 0 && h('div', { class: 'group' }, h('h3', {}, name), h('ul', { class: 'signs' }, ...items.map((item) => h('li', {}, item))));
+    const head = h('h2', { tabindex: '-1' }, title);
+    play.replaceChildren(h('section', { class: 'game-end' },
+      head,
+      h('p', { class: 'lead' }, text),
+      game === 'mix' && h('p', { class: 'notice' }, `Today's mix is done. It earns ${POINTS.dailyMix} points, once a day.`),
+      list('Going well', strong),
+      list('Coming back tomorrow', again),
+      record.clock && h('p', { class: 'fine' }, `Right and inside the time: ${inTime} of ${round.results.length}.`),
+      h('button', { type: 'button', class: 'btn block', onclick: () => {
+        showSetup();
+        start();
+      } }, 'Play again'),
+      h('a', { class: 'btn ghost block', href: href('/spaces/work/games/') }, 'Choose another game'),
+    ));
+    goTo(head, 'center');
+    document.dispatchEvent(new CustomEvent(CELEBRATE_EVENT));
+  }
+}

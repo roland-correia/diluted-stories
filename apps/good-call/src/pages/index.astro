@@ -6,10 +6,11 @@
 // - a card leading straight back into the course the visitor was last reading, with
 //   its progress module by module and the next module named (src/scripts/books.ts).
 // - the spaces (src/pages/spaces/), as a row of buttons.
-// Under the shelves, seasons: a course one module a week (src/pages/seasons/).
+// Under the shelves, the day's mix of games (src/pages/games/) and seasons: a course one module a week (src/pages/seasons/).
 import Base from '../layouts/Base.astro';
 import Book from '../components/Book.astro';
 import BookCover from '../components/BookCover.astro';
+import GameFeature from '../components/GameFeature.astro';
 import { getLiveSets, sectionsOf } from '../lib/scenarios';
 import { sets, groups, type SetId } from '../lib/site';
 import { href } from '../lib/paths';
@@ -116,6 +117,8 @@ const shelves = [
       </section>
     ))
   }
+
+  <GameFeature />
 
   <a class="season-card" data-section="seasons" href={href('/seasons/')}>
     <span>
