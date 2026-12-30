@@ -316,8 +316,10 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 }
 
 .ticks { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
-.ticks li { display: flex; gap: 0.7rem; }
-.ticks li::before { content: '\2713'; color: var(--accent); font-weight: 800; flex: none; }
+.ticks li { position: relative; padding-left: 1.75rem; }
+.ticks li::before { content: '\2713'; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+/* For what is not so, not covered or still to come, where a tick would say the opposite. */
+.ticks.plain li::before { content: '\2022'; left: 0.3rem; color: var(--muted); }
 
 .support { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
 .support summary { display: flex; align-items: center; justify-content: space-between; min-height: 3.3rem; padding: 0.65rem 0.9rem; font-weight: 700; cursor: pointer; list-style: none; }

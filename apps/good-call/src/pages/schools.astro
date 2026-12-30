@@ -28,9 +28,9 @@ const groups = [...new Set(labelled.map((module) => module.set))].map((set) => (
 // What the modules cover, with the secondary content they support.
 const covered: [string, string][] = [
   ['Consent, pressure, capacity and stepping in as a bystander', 'Being safe 1 to 5'],
-  ['Coercive control and stalking, named as crimes', 'Being safe 9 and 10'],
-  ['Strangulation: an offence whether or not it causes injury', 'Being safe 14'],
-  ['How porn can distort expectations of sex and consent', 'Respectful relationships 11; Online safety 11; Being safe 15'],
+  ['Coercive control and stalking, named as crimes (from 16)', 'Being safe 9 and 10'],
+  ['Strangulation: an offence whether or not it causes injury (from 16)', 'Being safe 14'],
+  ['How porn can distort expectations of sex and consent (from 16)', 'Respectful relationships 11; Online safety 11; Being safe 15'],
   ['Misogynistic influencers and incel communities, with a way out that does not shame', 'Respectful relationships 12'],
   ['The law on sexual images of under-18s, including AI-made images, and Report Remove', 'Online safety 5 and 6'],
   ['Deepfakes: how they are made and spread, and the harm they do', 'Online safety 7'],
@@ -74,7 +74,7 @@ const covered: [string, string][] = [
 
     <section class="page-section prose" aria-labelledby="covered-title">
       <h2 id="covered-title">What it covers</h2>
-      <p>The secondary content each topic supports, as numbered in the guidance's content boxes.</p>
+      <p>The secondary content each topic supports, as numbered in the guidance's content boxes. All of it starts at 13, unless it says 16.</p>
       <ul class="parent-modules">
         {
           covered.map(([topic, ref]) => (
@@ -120,9 +120,9 @@ const covered: [string, string][] = [
 
     <section class="page-section prose" aria-labelledby="not-title">
       <h2 id="not-title">What it does not cover</h2>
-      <ul class="ticks">
+      <ul class="ticks plain">
         <li>
-          Contraception, sexually transmitted infections, PrEP and PEP, and pregnancy choices. These come up only briefly, in
+          Contraception, sexually transmitted infections, PrEP and PEP, and pregnancy choices. These come up only briefly, in{' '}
           <b>Health</b>, from age 16, with NHS services to turn to. Teach them in your own sexual health lessons.
         </li>
         <li>Health education, such as mental wellbeing, drugs, alcohol and physical health, beyond where it meets a relationships scenario.</li>

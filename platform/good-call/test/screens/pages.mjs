@@ -1,5 +1,5 @@
 // Every page of the built website, at three sizes, in light and dark and with the largest text: no errors,
-// nothing wider than the screen and nothing cut off.
+// nothing wider than the screen, nothing cut off and no words run together.
 import { launch } from './browser.mjs';
 import { readdirSync, statSync, readFileSync } from 'node:fs';
 const dist = new URL('../../../../apps/good-call/dist', import.meta.url).pathname;
@@ -20,6 +20,8 @@ const modes = [{ width: 320, dark: false, settings: { size: 'lg', space: 'roomy'
 const probe = `(()=>{const out=[];const w=innerWidth;if(document.documentElement.scrollWidth>w)out.push('page wider by '+(document.documentElement.scrollWidth-w));
 for(const e of document.querySelectorAll('h1,h2,h3,a,button,b,small,label,p,li')){const r=e.getBoundingClientRect();if(!r.width||!r.height||!e.checkVisibility({checkOpacity:true}))continue;const s=getComputedStyle(e);if(s.position==='absolute'&&r.width<=1)continue;if(e.closest('.visually-hidden,.tabs,.wm,[aria-hidden=true]'))continue;
 if(r.right>w+1&&!e.closest('.tabs,.scroll-x,table'))out.push('off right: '+e.tagName+' '+e.textContent.trim().slice(0,30));if(e.scrollWidth>e.clientWidth+2&&s.overflow!=='visible'&&s.display!=='inline')out.push('clipped: '+e.tagName+' '+e.textContent.trim().slice(0,30))}
+for(const e of document.querySelectorAll('main b,main a,main strong,main em')){const t=e.previousSibling;if(t&&t.nodeType===3&&/[\\w,;:]$/.test(t.data)&&/^\\w/.test(e.textContent)&&getComputedStyle(e).display==='inline')out.push('words run together: '+t.data.slice(-12)+e.textContent.slice(0,12))}
+for(const e of document.querySelectorAll('main li,main p,main dd')){const s=getComputedStyle(e);if(!/flex/.test(s.display)||s.flexDirection!=='row')continue;const text=[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim());const inner=[...e.children].some(c=>c.textContent.trim()&&!c.matches('svg,[aria-hidden=true],.visually-hidden'));if(text&&inner)out.push('a sentence split into columns: '+e.textContent.trim().slice(0,40))}
 return [...new Set(out)].slice(0,4)})()`;
 await Promise.all(modes.map(async (m) => {
   const lanes = 2;
