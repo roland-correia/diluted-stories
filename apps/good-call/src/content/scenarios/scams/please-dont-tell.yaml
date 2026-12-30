@@ -1,10 +1,11 @@
 set: scams
-category: after
+category: help
 order: 3
+minAge: 13
 title: "Please don't tell anyone"
 topic: "Supporting someone"
 draft: false
-scene: living:1
+scene: living
 situation: "Your friend finally says it. She sent £600 to someone she met online, three weeks ago. \"I'm so stupid. Please don't tell anyone.\""
 question: "What is the best thing to say?"
 options:

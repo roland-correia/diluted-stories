@@ -1,6 +1,7 @@
-set: consent
-category: texting
-order: 6
+set: dating
+category: messages
+order: 5
+minAge: 13
 title: The screenshot
 topic: Private messages
 draft: false

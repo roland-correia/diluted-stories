@@ -1,6 +1,7 @@
 set: parent-school
 category: growing
 order: 4
+minAge: 18
 title: Squinting at the board
 topic: Eyesight
 draft: false

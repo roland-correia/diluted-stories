@@ -1,10 +1,11 @@
 set: scams
 category: tricks
 order: 3
+minAge: 13
 title: "They know my address"
 topic: "Trust"
 draft: false
-scene: kitchen:0
+scene: kitchen
 situation: "A caller says they are from Dev's energy company. They know his full name, his address and the supplier he uses. They say he is owed a refund and just need his card number to send it."
 question: "What is the best call?"
 options:

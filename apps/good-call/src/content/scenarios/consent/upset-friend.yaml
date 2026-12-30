@@ -1,6 +1,7 @@
 set: consent
 category: touch
-order: 5
+order: 4
+minAge: 13
 title: Bad news
 topic: Comfort and touch
 draft: false

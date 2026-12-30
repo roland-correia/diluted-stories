@@ -1,6 +1,7 @@
-set: respect-first
-category: consent
-order: 2
+set: consent
+category: choice
+order: 3
+minAge: 13
 title: Yes earlier, drunk now
 topic: Capacity
 draft: false

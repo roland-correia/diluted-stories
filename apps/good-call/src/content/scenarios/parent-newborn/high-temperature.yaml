@@ -1,6 +1,7 @@
 set: parent-newborn
 category: safety
 order: 3
+minAge: 18
 title: A high temperature
 topic: When a baby is unwell
 draft: false

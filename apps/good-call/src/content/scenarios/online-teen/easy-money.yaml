@@ -1,10 +1,12 @@
-set: online-teen
+set: earning
 category: exploitation
 order: 1
+minAge: 13
+maxAge: 17
 title: "Easy money"
 topic: "Money muling"
 draft: true
-scene: street:1
+scene: street
 situation: "You're sixteen. An account on social media is offering £500 to anyone who lets \"a business\" use their bank account for a few days. A boy in the year above says he's done it twice and it's easy money."
 question: "What is the best call?"
 options:

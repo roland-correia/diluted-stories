@@ -1,6 +1,7 @@
 set: parent-toddler
 category: safety
 order: 1
+minAge: 18
 title: The missing battery
 topic: Hidden dangers at home
 draft: false

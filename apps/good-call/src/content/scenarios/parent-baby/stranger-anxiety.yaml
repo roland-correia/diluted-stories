@@ -1,6 +1,7 @@
 set: parent-baby
 category: connection
 order: 3
+minAge: 18
 title: She won't go to Grandma
 topic: Wariness of strangers
 draft: false

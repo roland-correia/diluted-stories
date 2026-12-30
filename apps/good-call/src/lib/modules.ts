@@ -1,18 +1,18 @@
-// What each module (a topic of a course) teaches around its questions, in the
-// reader's order:
-// - its intro: one idea to carry through it (the lesson's opener, or the brief's idea),
+// What each module teaches around its questions, in the reader's order:
+// - its first screen: one idea to carry through it (the lesson's opener, or the brief's idea),
 // - its lesson, if it has one (src/lib/lessons.ts): short cards to tap through,
-// - then its questions,
-// - then its wrap-up: one habit to try, planned as "When ..., I will ...".
+// - its questions,
+// - its last screen: what to remember (src/lib/takeaways.ts), and one habit to try,
+//   planned as "When ..., I will ...".
 //
 // The habit is the point. Planning when and where to act on an intention
 // ("implementation intentions") makes people much more likely to follow through
 // (Gollwitzer and Sheeran, 2006). See docs/learning-science.md.
 //
-// Keyed by `${set}/${topic}`, as the topics are named in src/lib/site.ts.
+// Keyed by `${set}/${module}`, as named in src/lib/site.ts.
 
 import { lessonOf, type LessonSection } from './lessons';
-import { sets, type SetId, type GroupId } from './site';
+import type { SetId } from './site';
 
 export interface Habit {
   /** A short name: "Ask before you post". */
@@ -28,67 +28,46 @@ export interface Brief {
 }
 
 export const briefs: Record<string, Brief> = {
-  // ---------------------------------------------------------------- consent
+  // ---------------------------------------------------------------- relationships
   'consent/touch': {
     idea: 'Everyone decides who touches them and how, even for a hug.',
     habit: { name: "Offer, don't assume", text: 'Before a hug or a friendly touch, offer it and let them choose. A wave or a high five is just as warm.' },
-  },
-  'consent/privacy': {
-    idea: 'A photo, a message or a secret belongs to the person it is about. Sharing it is their call.',
-    habit: { name: 'Ask before you share', text: "Before you post, forward or screenshot anything about someone else, ask them. If you can't ask, don't share." },
-  },
-  'consent/texting': {
-    idea: 'Interest shows up as effort. Short replies, long gaps and "maybe" are answers too.',
-    habit: { name: 'Once, then leave it', text: 'Ask once. If the answer is no, vague or silence, send one friendly line and stop. No double texts.' },
   },
   'consent/pressure': {
     idea: "When saying no costs something, a yes isn't free. Pressure, guilt and power gaps cancel consent.",
     habit: { name: 'Make no easy', text: 'When you ask anyone for anything, add an easy way out, such as "No worries if not", and mean it.' },
   },
-  'consent/nights': {
+  'consent/alcohol': {
     idea: 'Drink changes what people can agree to, and looking out for each other is part of a good night.',
     habit: { name: 'The buddy check', text: 'On a night out, agree with a mate to check in with each other, and to step in if someone looks too drunk or uneasy.' },
   },
-  'consent/intimacy': {
+  'consent/sex': {
     idea: 'Consent is a clear, free yes to this, now, with you. It can change at any point.',
     habit: { name: 'Check in, out loud', text: 'Make one simple question part of every intimate moment: "Is this OK?" Then listen to the answer.' },
   },
-  'consent/yourself': {
-    idea: 'Porn is a performance made to be watched. Noticing how it shapes you is the first step to choosing.',
-    habit: { name: 'Notice the after-feeling', text: 'After watching anything sexual, take ten seconds to notice how you feel. If it is often worse, that is worth knowing.' },
-  },
-  'consent/relationships': {
-    idea: 'Couples do best when porn is something they can talk about calmly, without shame or secrets.',
-    habit: { name: "Talk, don't test", text: 'If porn is affecting your relationship, raise it at a calm moment. Say how you feel, then ask how they feel.' },
-  },
-
   'consent/family': {
     idea: 'No one can be forced into marriage, FGM or virginity testing. All are illegal in the UK, and specialist help is there, before anyone is taken abroad.',
     habit: { name: 'Know where to turn', text: 'Save two numbers: the Forced Marriage Unit, 020 7008 0151, and the NSPCC FGM helpline, 0800 028 3550.' },
   },
-
-  // ---------------------------------------------------------------- growing up online (13+)
-  'online-teen/chat': {
-    idea: 'A big group chat is a public place. What you post, react to and pass on there is seen by everyone in it.',
-    habit: { name: 'Think before you react', text: 'Before you react to anything about someone in a group chat, ask: would I say this to their face? If not, check on them instead.' },
+  'dating/messages': {
+    idea: 'Interest shows up as effort. Short replies, long gaps and "maybe" are answers too.',
+    habit: { name: 'Once, then leave it', text: 'Ask once. If the answer is no, vague or silence, send one friendly line and stop. No double texts.' },
   },
-  'online-teen/scams': {
-    idea: 'Scams run on panic: deadlines, threats and offers that are too good to be true. Slow down, and check inside the real app.',
-    habit: { name: 'Turn on two-step', text: 'Turn on two-step verification for one account you use every day.' },
+  'online/privacy': {
+    idea: 'A photo, a message or a secret belongs to the person it is about. Sharing it is their call.',
+    habit: { name: 'Ask before you share', text: "Before you post, forward or screenshot anything about someone else, ask them. If you can't ask, don't share." },
   },
-  'online-teen/ai': {
+  'online/fakes': {
     idea: 'AI can fake faces, voices and feelings. Question what you see, and remember a chatbot cannot care about you.',
     habit: { name: 'Pause before you share', text: 'Before you share a shocking video or voice note, ask where it came from and whether it could be fake.' },
   },
-  'online-teen/strangers': {
-    idea: 'Online, anyone can be anyone. Gifts, secrets and pressure to meet are warning signs, however nice someone seems.',
-    habit: { name: 'Check your map', text: "Open your apps' location settings, and make sure only people you know in real life can see where you are." },
+  'porn/couples': {
+    idea: 'Couples do best when porn is something they can talk about calmly, without shame or secrets.',
+    habit: { name: "Talk, don't test", text: 'If porn is affecting your relationship, raise it at a calm moment. Say how you feel, then ask how they feel.' },
   },
-  'online-teen/feeds': {
-    idea: 'Feeds are designed to keep you watching. You decide who you follow, what you share and when you stop.',
-    habit: { name: 'Phone out at night', text: 'Tonight, charge your phone outside your bedroom.' },
-  },
-  'online-teen/exploitation': {
+
+  // ---------------------------------------------------------------- money
+  'earning/exploitation': {
     idea: 'Easy money, gifts and favours can be traps. If someone is pulling you into crime, you are the victim, and help is there.',
     habit: { name: 'Name your adult', text: 'Think of one adult you could tell if someone offered you easy money or asked you to carry something.' },
   },
@@ -230,6 +209,10 @@ export const briefs: Record<string, Brief> = {
     idea: 'Pausing, asking for the question again and asking for adjustments all show good judgement.',
     habit: { name: 'Practise the pause', text: 'Answer one hard question out loud, starting with a breath: "Let me think about that for a second."' },
   },
+  'interview/video': {
+    idea: 'A video interview is still a conversation. Check your setup, keep short notes, and speak to the camera.',
+    habit: { name: 'Record a practice answer', text: 'Record yourself answering one interview question on your phone, then watch it back once.' },
+  },
   'administrator/trust': {
     idea: 'Confidentiality and honesty are the heart of office work. When in doubt, check before you share.',
     habit: { name: 'Verify first', text: 'Before you share personal information, check who is asking and whether they are allowed to know.' },
@@ -262,10 +245,6 @@ export const briefs: Record<string, Brief> = {
     idea: 'An in-tray tests how you prioritise: read everything, sort it by deadline and impact, and hand on what others should do.',
     habit: { name: 'Skim, sort, start', text: 'Next time your inbox is busy, skim everything first, sort it by deadline and impact, then start.' },
   },
-  'work-tests/video': {
-    idea: 'A recorded interview is still a conversation. Check your setup, keep short notes, and speak to the camera.',
-    habit: { name: 'Record a practice answer', text: 'Record yourself answering one interview question on your phone, then watch it back once.' },
-  },
   'customer-service/complaints': {
     idea: 'Listen first, never guess, and say what you can do.',
     habit: { name: 'Heard, then helped', text: "With your next complaint, repeat back what the customer needs before you offer a fix." },
@@ -276,27 +255,103 @@ export const briefs: Record<string, Brief> = {
   },
 };
 
-/** Moments to tie a habit to, by shelf. The visitor can also write their own. */
-export const cues: Record<GroupId, string[]> = {
-  everyday: ["Next time I'm out", "Next time I'm on my phone", 'Next time it comes up with friends'],
-  parenting: ['At bedtime tonight', 'At our next meal together', 'Next time it comes up'],
-  work: ['At work tomorrow', 'Before my next interview', 'Next time it comes up'],
+/** Two moments to tie each module's habit to: planning the moment makes following through more likely. */
+export const cues: Record<string, [string, string]> = {
+  'consent/touch': ['Next time I greet a friend', 'Next time I offer help'],
+  'consent/asking': ['Next time I talk to someone I like', 'Next time I start to wonder'],
+  'consent/choice': ['Next time I want to get closer', 'Next time I am not sure'],
+  'consent/pressure': ['Next time I ask for a favour', 'Next time I invite someone'],
+  'consent/alcohol': ['On my next night out', 'Before the next party'],
+  'consent/sex': ['Next time we are together', 'Next time I am with someone new'],
+  'consent/health': ['This week', 'Before I sleep with someone new'],
+  'consent/family': ['Right now', 'Tonight'],
+  'dating/messages': ['Next time I ask someone out', 'Next time I get no reply'],
+  'dating/dates': ['Before my next date', 'Before I meet someone from online'],
+  'online/privacy': ['Next time I post', 'Next time I take a screenshot'],
+  'online/location': ['Right now', 'Tonight'],
+  'online/nudes': ['Right now', 'Tonight'],
+  'online/feeds': ['Next time I scroll', 'Every evening this week'],
+  'online/fakes': ['Next time a video shocks me', 'Next time I forward something'],
+  'respect/harassment': ['Next time I catch myself looking', 'Next time I am out'],
+  'respect/mates': ['Next time a joke goes too far', 'Next time I am with my mates'],
+  'porn/reality': ['Next time I notice the thought', 'Next time I am with someone'],
+  'porn/habits': ['Tonight', 'This weekend'],
+  'porn/sites': ['Next time a site asks for my card', 'Next time something looks wrong'],
+  'porn/couples': ['At a calm moment this week', 'This weekend'],
+  'scams/tricks': ['Next time money comes up', 'Next time someone rushes me'],
+  'scams/messages': ['Right now', 'Tonight'],
+  'scams/shopping': ['Next time I buy online', 'Before I use a new shop'],
+  'scams/impostors': ['Tonight', 'This weekend'],
+  'scams/help': ['Tonight', 'Next time we talk'],
+  'earning/riches': ['Next time I see an offer', 'Next time a friend shares one'],
+  'earning/jobs': ['Before I next apply', 'Next time I get an offer'],
+  'earning/exploitation': ['Right now', 'Tonight'],
+  'interview/opening': ['Tonight', 'Before my next interview'],
+  'interview/examples': ['Tonight', 'Before my next interview'],
+  'interview/tricky': ['Tonight', 'Before my next interview'],
+  'interview/video': ['Tonight', 'Before my next interview'],
+  'work-tests/tests': ['Tonight', 'Before my next test'],
+  'work-tests/style': ['Tonight', 'Before my next test'],
+  'work-tests/warehouse': ['In my next practice test', 'In my next real test'],
+  'work-tests/public': ['In my next practice test', 'In my next real test'],
+  'work-tests/in-tray': ['Tomorrow morning', 'Next time my inbox is full'],
+  'administrator/trust': ['At work tomorrow', 'Next time someone asks for details'],
+  'administrator/priorities': ['At work tomorrow', 'Next time something runs late'],
+  'administrator/people': ['Next time someone is upset', 'Next time I get feedback'],
+  'administrator/asking': ['Tonight', 'Before my next catch-up'],
+  'customer-service/complaints': ['On my next shift', 'With my next complaint'],
+  'customer-service/pressure': ['Tonight', 'Before my next shift'],
+  'parent-newborn/safety': ['At the next sleep', 'Tonight'],
+  'parent-newborn/bonding': ['Tonight', 'Tomorrow morning'],
+  'parent-newborn/care': ['Right now', 'At the next feed'],
+  'parent-baby/safety': ['Right now', 'This weekend'],
+  'parent-baby/connection': ['At the next feed', 'At bath time'],
+  'parent-baby/growing': ['Tonight', 'This weekend'],
+  'parent-toddler/safety': ['Right now', 'After bedtime tonight'],
+  'parent-toddler/feelings': ['At the next meltdown', 'Next time we have to leave'],
+  'parent-toddler/growing': ['While we get dressed', 'On our next walk'],
+  'parent-toddler/values': ['Next time they snatch', 'At the next playdate'],
+  'parent-preschool/safety': ['This weekend', 'Before our next day out'],
+  'parent-preschool/feelings': ['At bedtime tonight', 'At bedtime all week'],
+  'parent-preschool/growing': ['Next time a screen goes off', 'Next time we leave the park'],
+  'parent-preschool/values': ['Next time they own up', 'Next time I spot a fib'],
+  'parent-school/safety': ['Tonight', 'On the way to school'],
+  'parent-school/feelings': ['At bedtime tonight', 'Next time they are worried'],
+  'parent-school/growing': ['On our next walk', 'In the car this week'],
+  'parent-school/values': ['At homework time', 'After their next club'],
+  'parent-teen/safety': ['Tonight', 'Before they next go out'],
+  'parent-teen/feelings': ['While we cook', 'In the car this week'],
+  'parent-teen/growing': ['At our next meal', 'In the car this week'],
+  'parent-teen/values': ['Next time I am worried', 'Next time I step in'],
+  'parent-adoption/identity': ['On a quiet evening', 'Next time they ask'],
+  'parent-adoption/belonging': ['Tonight', 'Next time it gets hard'],
+  'parent-you/support': ['Tonight', 'Next time someone offers'],
+  'parent-you/repair': ['Tonight', 'After the next hard moment'],
+  'racism/everyday': ['Next time I hear one', 'Next time a joke goes too far'],
+  'racism/online': ['Next time I see it', 'Next time a friend is targeted'],
+  'racism/work': ['At my next decision', 'Before I next choose a team'],
+  'racism/family': ['Next time we are all together', 'Next time I hear one'],
 };
 
-export interface Module {
-  /** The intro's lines: the first is the big one. */
+export interface Teaching {
+  /** The first screen's lines: the first is the big one. */
   lead: string[];
   /** Cards to tap through before the questions. Empty when there is no lesson. */
   sections: LessonSection[];
   habit: Habit;
 }
 
-export function moduleOf(set: SetId, topic: string): Module | undefined {
-  const lesson = lessonOf(set, topic);
+/** What a module teaches around its questions. Throws at build time if it has nothing. */
+export function teachingOf(set: SetId, module: string): Teaching {
+  const lesson = lessonOf(set, module);
   if (lesson) return { lead: lesson.opener, sections: lesson.sections, habit: lesson.habit };
-  const brief = briefs[`${set}/${topic}`];
+  const brief = briefs[`${set}/${module}`];
   if (brief) return { lead: [brief.idea], sections: [], habit: brief.habit };
-  return undefined;
+  throw new Error(`No lesson or brief for ${set}/${module} (src/lib/lessons.ts, src/lib/modules.ts)`);
 }
 
-export const cuesFor = (set: SetId) => cues[sets[set].group as GroupId];
+export function cuesFor(set: SetId, module: string): [string, string] {
+  const found = cues[`${set}/${module}`];
+  if (!found) throw new Error(`No moments for ${set}/${module}'s habit (cues in src/lib/modules.ts)`);
+  return found;
+}

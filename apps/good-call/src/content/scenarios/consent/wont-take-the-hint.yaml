@@ -1,6 +1,7 @@
-set: consent
-category: texting
-order: 5
+set: dating
+category: messages
+order: 4
+minAge: 13
 title: Goodnight x
 topic: Your own boundaries
 draft: false

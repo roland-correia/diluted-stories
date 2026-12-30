@@ -1,6 +1,7 @@
 set: customer-service
 category: pressure
 order: 1
+minAge: 16
 title: When it turns personal
 topic: Abuse and limits
 draft: false

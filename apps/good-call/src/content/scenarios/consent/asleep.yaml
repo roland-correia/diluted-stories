@@ -1,6 +1,7 @@
 set: consent
-category: intimacy
-order: 14
+category: sex
+order: 2
+minAge: 18
 title: Still asleep
 topic: Sleep
 draft: false

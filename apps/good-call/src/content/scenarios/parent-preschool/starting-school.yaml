@@ -1,6 +1,7 @@
 set: parent-preschool
 category: feelings
 order: 2
+minAge: 18
 title: I don't want to go to school
 topic: Starting school
 draft: false

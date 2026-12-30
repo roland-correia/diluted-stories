@@ -1,6 +1,7 @@
 set: parent-toddler
 category: safety
 order: 3
+minAge: 18
 title: The paddling pool
 topic: Water and garden safety
 draft: false

@@ -1,6 +1,7 @@
 set: parent-preschool
 category: safety
 order: 4
+minAge: 18
 title: A day at the beach
 topic: Sun safety
 draft: false

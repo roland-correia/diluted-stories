@@ -1,6 +1,7 @@
 set: parent-school
 category: safety
 order: 6
+minAge: 18
 title: Give your uncle a hug
 topic: Children and affection
 draft: false

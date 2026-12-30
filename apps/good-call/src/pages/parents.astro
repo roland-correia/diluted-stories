@@ -1,19 +1,24 @@
 ---
 // For parents and carers: everything is public, how answers are judged, what counts
 // as sex education (so parents know what a withdrawal request would cover), and a
-// question to talk about at home for each module. Linked from the footer and from
-// the course pages that label their modules.
+// question to talk about at home for each module. Linked from the footer.
 import Base from '../layouts/Base.astro';
 import OnThisPage from '../components/OnThisPage.astro';
 import { href } from '../lib/paths';
-import { getLiveSets, sectionsOf } from '../lib/scenarios';
-import { sets, strands, calls } from '../lib/site';
+import { ageLabel } from '../lib/ages';
+import { getModules } from '../lib/scenarios';
+import { calls, groupSlug, sets, strands } from '../lib/site';
 import { talkFor } from '../lib/talk';
 
-// The courses that follow the RSE guidance: those whose modules carry a strand.
-const courses = (await getLiveSets())
-  .map(({ id, scenarios }) => ({ id, set: sets[id], modules: sectionsOf(id, scenarios).filter((section) => section.strand) }))
-  .filter((course) => course.modules.length > 0);
+// The modules that follow the RSE guidance: those that carry a strand.
+const labelled = (await getModules()).filter((module) => module.strand);
+const groups = [...new Set(labelled.map((module) => module.set))].map((set) => ({
+  set,
+  name: sets[set].name,
+  full: sets[set].full,
+  path: `/spaces/${sets[set].space}/#${groupSlug(set)}`,
+  modules: labelled.filter((module) => module.set === set),
+}));
 ---
 
 <Base
@@ -22,26 +27,23 @@ const courses = (await getLiveSets())
   path="/parents/"
 >
   <h1>Parents</h1>
-  <p class="lead">For parents and carers: what Good Call teaches, and how to talk about it at home.</p>
-
   <OnThisPage
     sections={[
-      { id: 'see-title', name: 'You can see everything' },
+      { id: 'see-title', name: 'See it yourself' },
       { id: 'judged-title', name: 'How answers are judged' },
-      { id: 'withdraw-title', name: 'Relationships, sex education and withdrawal' },
-      { id: 'talk-title', name: 'Module by module, with something to talk about' },
+      { id: 'withdraw-title', name: 'Sex education and withdrawal' },
+      { id: 'talk-title', name: 'Something to talk about' },
       { id: 'help-title', name: 'If you are worried about a child' },
     ]}
   />
 
   <div class="longform">
     <section class="page-section prose" aria-labelledby="see-title">
-      <h2 id="see-title">You can see everything</h2>
+      <h2 id="see-title">See it yourself</h2>
       <p>
-        Every scenario, answer, reason and key word on Good Call is public. You do not need an account to read them, and
-        nothing is hidden from parents. Try a module yourself: it is the same as your child sees.
+        Every question, answer and reason is public, with no account. What each person sees depends on their age: 13 to 15, 16
+        or 17, or 18 and over. To see what your child sees, <a href={href('/profile/#your-age')}>choose their age group</a>.
       </p>
-      <p><a href={href('/explore/')}>Browse every course</a></p>
     </section>
 
     <section class="page-section prose" aria-labelledby="judged-title">
@@ -52,15 +54,14 @@ const courses = (await getLiveSets())
         chosen, and the reasons talk about the choice, never the person.
       </p>
       <ul class="ticks">
-        <li>The first answer is the one that counts, so it reflects real judgement, not trial and error.</li>
-        <li>There are no leaderboards and no class rankings. Answers stay on the device.</li>
+        <li>The first answer is the one that counts.</li>
+        <li>There are no leaderboards or rankings. Answers stay on the device.</li>
         <li>Nobody is shamed. Where something has gone wrong, the message is that it is never the victim's fault, and where to get help.</li>
       </ul>
-      <p><a href={href('/about/')}>More about how Good Call works</a></p>
     </section>
 
     <section class="page-section prose" aria-labelledby="withdraw-title">
-      <h2 id="withdraw-title">Relationships, sex education and withdrawal</h2>
+      <h2 id="withdraw-title">Sex education and withdrawal</h2>
       <p>
         In England, schools teach relationships and sex education (RSE) and health education, following the
         Department for Education's statutory guidance. What a parent can and cannot withdraw a child from is set out
@@ -74,7 +75,7 @@ const courses = (await getLiveSets())
         <li>Parents can ask to see all the materials a school uses.</li>
       </ul>
       <p>
-        Good Call marks each module in these courses as <b>{strands.relationships.name.toLowerCase()}</b> or{' '}
+        Below, each module in Relationships is marked as <b>{strands.relationships.name.toLowerCase()}</b> or{' '}
         <b>{strands.sex.name.toLowerCase()}</b>. The labels are our suggestion: the school decides, and its RSE policy
         says how. Topics about staying safe and the law, such as consent, image law and strangulation, are marked as
         relationships education so every young person can learn them.
@@ -85,28 +86,27 @@ const courses = (await getLiveSets())
     </section>
 
     <section class="page-section prose" aria-labelledby="talk-title">
-      <h2 id="talk-title">Module by module, with something to talk about</h2>
+      <h2 id="talk-title">Something to talk about</h2>
       <p>
         One open question for each module, to start a conversation at home. Ask for their view, not a confession, and
         listen more than you talk.
       </p>
       {
-        courses.map((course) => (
-          <section class="parent-course" aria-labelledby={`course-${course.id}`}>
-            <h3 id={`course-${course.id}`}>
-              <a href={href(`/courses/${course.id}/`)}>{course.set.name}</a>
+        groups.map((group) => (
+          <section class="parent-group" aria-labelledby={`group-${group.set}`}>
+            <h3 id={`group-${group.set}`}>
+              <a href={href(group.path)}>{group.name}</a>
             </h3>
-            <p>{course.set.full}</p>
-            {'note' in course.set && <p class="fine">{course.set.note}</p>}
+            <p>{group.full}</p>
             <ul class="parent-modules">
-              {course.modules.map((module) => (
+              {group.modules.map((module) => (
                 <li>
                   <span class="parent-module-head">
                     <b>{module.name}</b>
                     <em class={`strand strand-${module.strand}`}>{strands[module.strand!].short}</em>
                   </span>
-                  <small class="fine">{module.blurb}</small>
-                  {talkFor(course.id, module.id) && <p>“{talkFor(course.id, module.id)}”</p>}
+                  <small class="fine">{ageLabel(module.scenarios.map((entry) => entry.data))}. {module.blurb}</small>
+                  {talkFor(group.set, module.id) && <p>“{talkFor(group.set, module.id)}”</p>}
                 </li>
               ))}
             </ul>
@@ -125,7 +125,7 @@ const courses = (await getLiveSets())
     </section>
 
     <p class="fine">
-      For teachers, what each course covers against the guidance is on the <a href={href('/schools/')}>schools page</a>.
+      For teachers, see <a href={href('/schools/')}>Schools</a>.
     </p>
   </div>
 </Base>

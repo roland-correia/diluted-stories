@@ -1,6 +1,7 @@
 set: consent
-category: intimacy
-order: 13
+category: sex
+order: 1
+minAge: 18
 title: A reluctant yes
 topic: Wanting, not just agreeing
 draft: false

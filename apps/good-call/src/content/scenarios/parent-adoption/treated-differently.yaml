@@ -1,6 +1,7 @@
 set: parent-adoption
 category: belonging
 order: 3
+minAge: 18
 title: The presents under the tree
 topic: Belonging
 draft: false

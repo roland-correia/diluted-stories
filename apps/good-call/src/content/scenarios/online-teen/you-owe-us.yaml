@@ -1,10 +1,12 @@
-set: online-teen
+set: earning
 category: exploitation
 order: 3
+minAge: 13
+maxAge: 17
 title: "\"You owe us\""
 topic: "Debt bondage"
 draft: true
-scene: street:2
+scene: street
 situation: "A few weeks ago, a group gave you a phone and some cash. Now they say you owe them £400, and the only way to pay it off is to sell for them after school."
 question: "What is the best call?"
 options:

@@ -13,8 +13,7 @@ const text = (el: Element | null | undefined) => (el?.textContent ?? '').replace
 const all = (root: ParentNode, selector: string) => Array.from(root.querySelectorAll<HTMLElement>(selector));
 type Call = 'best' | 'okay' | 'risky';
 
-/** The scenario in a step, or the step itself if it is one. */
-const scenarioIn = (root: HTMLElement) => (root.matches('[data-scenario]') ? root : root.querySelector<HTMLElement>('[data-scenario]'));
+const scenarioIn = (root: HTMLElement) => root.querySelector<HTMLElement>('[data-scenario]');
 
 // ---------------------------------------------------------------- the recorded clips
 
@@ -24,15 +23,22 @@ function join(...parts: (string | undefined)[]): string[][] | undefined {
   return parts.flatMap((part) => parseSay(part));
 }
 
+/** The lines to remember that are on screen: the reader has already taken out other ages'. */
+const learnedLines = (root: HTMLElement) => all(root, '[data-learned] li');
+const isPlanned = (root: HTMLElement) => !root.querySelector<HTMLElement>('[data-planned]')?.hidden;
+const isComplete = (root: HTMLElement) => text(root.querySelector('[data-finish-kicker]')) === 'Module complete';
+
 export function clipsFor(root: HTMLElement): string[][] | undefined {
   const kind = root.dataset.kind;
-  if (kind === 'intro' || kind === 'learn' || kind === 'words' || kind === 'recap') return join(root.dataset.say);
-  if (kind === 'wrap') {
-    const complete = text(root.querySelector('[data-wrap-kicker]')) === 'Module complete';
-    const planned = !root.querySelector<HTMLElement>('[data-planned]')?.hidden;
-    return join(complete ? root.dataset.sayDone : root.dataset.sayWrap, planned ? root.dataset.sayPlanned : root.dataset.sayPlan);
+  if (kind === 'intro' || kind === 'learn') return join(root.dataset.say);
+  if (kind === 'finish') {
+    return join(
+      isComplete(root) ? root.dataset.sayComplete : root.dataset.sayPartial,
+      ...learnedLines(root).map((line) => line.dataset.say),
+      root.dataset.sayHabit,
+      isPlanned(root) ? root.dataset.sayPlanned : root.dataset.sayPlan,
+    );
   }
-  if (kind === 'done') return join(root.querySelector('[data-done-badge]:not([hidden])') ? root.dataset.sayComplete : root.dataset.sayProgress);
 
   const scenario = scenarioIn(root);
   if (!scenario) return undefined;
@@ -54,15 +60,11 @@ export function clipsFor(root: HTMLElement): string[][] | undefined {
 
 // ---------------------------------------------------------------- the same, as words
 
+const keyOf = () => (document.querySelector<HTMLElement>('[data-deck]')?.dataset.module ?? '').replace('/', '-');
+
 function intro(slide: HTMLElement): string[] {
-  const key = slide.dataset.key ?? '';
-  const out = [`${pick(lines.intro, key)} ${sentence(text(slide.querySelector('.display')))}`];
-  out.push(...all(slide, '.lead-big, .lead-more').map(text));
-  const facts = all(slide, '.facts li').map(text);
-  if (facts.length === 2) out.push(`${facts[0]}, about ${facts[1].replace(/min$/, 'minutes')}.`);
-  if (slide.querySelector('.how')) out.push("There's no timer, your first answer is the one that counts, and every answer is explained.");
-  out.push(pick(lines.ready, key));
-  return out;
+  const lead = all(slide, '.lead-big, .lead-more:not([hidden])').map(text);
+  return [`${pick(lines.intro, keyOf())} ${sentence(text(slide.querySelector('.display')))}`, ...lead, pick(lines.ready, keyOf())];
 }
 
 function learn(slide: HTMLElement): string[] {
@@ -148,41 +150,14 @@ function question(root: HTMLElement): string[] {
   return out;
 }
 
-function words(slide: HTMLElement): string[] {
-  const out = [`Key words. ${sentence(text(slide.querySelector('h2')))}`, 'Say what each one means, then tap to check.'];
-  for (const card of all(slide, '.word-card')) {
-    const term = text(card.querySelector('.word-term'));
-    const back = card.querySelector('p')!.cloneNode(true) as HTMLElement;
-    back.querySelector('small')?.remove();
-    out.push(`${sentence(term)} ${text(back)}`);
-  }
-  return out;
-}
-
-function recap(slide: HTMLElement): string[] {
-  const out = [`What you learned. ${sentence(text(slide.querySelector('h2')))}`];
-  for (const item of all(slide, '.recap-item')) {
-    out.push(`From ${sentence(text(item.querySelector('.recap-from b')))} ${text(item.querySelector('p'))}`);
-  }
-  return out;
-}
-
-function wrap(slide: HTMLElement): string[] {
-  const key = slide.dataset.key ?? '';
-  const complete = text(slide.querySelector('[data-wrap-kicker]')) === 'Module complete';
-  const out = [complete ? pick(lines.done, key) : 'Module wrap-up. A few questions are still waiting for you.'];
-  out.push(`Here's one to try: ${sentence(text(slide.querySelector('.habit-card h3')))}`, text(slide.querySelector('.habit-card h3 + p')));
-  const planned = slide.querySelector<HTMLElement>('[data-planned]');
-  out.push(planned && !planned.hidden ? "You've made your plan. Nice!" : "When will you try it? Pick a moment, then tap: I'll try it.");
-  return out;
-}
-
-function summary(slide: HTMLElement): string[] {
-  const complete = Boolean(slide.querySelector('[data-done-badge]:not([hidden])'));
-  const course = text(slide.querySelector('h2'));
-  return complete
-    ? [`Course complete! ${sentence(course)}`, text(slide.querySelector('[data-done-score]')), ...all(slide, '[data-done-reward] span:not([hidden])').filter((span) => span.getClientRects().length > 0).map(text)]
-    : [`Your progress: ${sentence(course)}`, text(slide.querySelector('[data-done-score]'))];
+function finish(slide: HTMLElement): string[] {
+  return [
+    isComplete(slide) ? pick(lines.done, keyOf()) : 'A few questions are still waiting for you.',
+    ...learnedLines(slide).map(text),
+    `Here's one to try: ${sentence(text(slide.querySelector('[data-habit] h3')))}`,
+    text(slide.querySelector('[data-habit-text]')),
+    isPlanned(slide) ? "You've made your plan. Nice!" : "When will you try it? Pick a moment, then tap: I'll try it.",
+  ];
 }
 
 export function textFor(root: HTMLElement): string[] {
@@ -190,10 +165,7 @@ export function textFor(root: HTMLElement): string[] {
   let out: string[];
   if (kind === 'intro') out = intro(root);
   else if (kind === 'learn') out = learn(root);
-  else if (kind === 'words') out = words(root);
-  else if (kind === 'recap') out = recap(root);
-  else if (kind === 'wrap') out = wrap(root);
-  else if (kind === 'done') out = summary(root);
+  else if (kind === 'finish') out = finish(root);
   else {
     const scenario = scenarioIn(root);
     out = scenario ? question(scenario) : [text(root)];

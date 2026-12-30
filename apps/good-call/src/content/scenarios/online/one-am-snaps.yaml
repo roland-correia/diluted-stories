@@ -1,10 +1,11 @@
 set: online
-category: snap
-order: 6
+category: feeds
+order: 11
+minAge: 16
 title: "1am snaps"
 topic: "Sleep"
 draft: false
-scene: bedroom:0
+scene: bedroom
 situation: "It's 1am and you have a test at nine. Your phone keeps lighting up with snaps from the group, and every time you put it down, another one comes in."
 question: "What is the best call?"
 options:

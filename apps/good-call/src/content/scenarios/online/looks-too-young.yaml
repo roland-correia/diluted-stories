@@ -1,10 +1,11 @@
-set: online
-category: adult-sites
-order: 4
+set: porn
+category: sites
+order: 6
+minAge: 18
 title: "Looks too young"
 topic: "Illegal content"
 draft: false
-scene: desk:0
+scene: desk
 situation: "You're on an adult site and a video starts playing. The person in it looks under 18, even though the site says everyone is an adult."
 question: "What is the best call?"
 options:

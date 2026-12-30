@@ -1,6 +1,7 @@
 set: parent-teen
 category: safety
 order: 1
+minAge: 18
 title: Everyone's going
 topic: Parties and alcohol
 draft: false

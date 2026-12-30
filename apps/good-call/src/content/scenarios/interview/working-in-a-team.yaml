@@ -1,6 +1,7 @@
 set: interview
 category: examples
 order: 4
+minAge: 16
 title: Working in a team
 topic: Teamwork
 draft: false

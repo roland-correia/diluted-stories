@@ -1,10 +1,11 @@
-set: scams
+set: earning
 category: jobs
 order: 1
+minAge: 13
 title: "Pay for your background check"
 topic: "Upfront fees"
 draft: false
-scene: kitchen:0
+scene: kitchen
 situation: "Chloe, 18, has been offered a job in a nursery after a short phone call. Before she starts, the recruiter needs £65 by bank transfer for her DBS check."
 question: "What is the best call?"
 options:

@@ -1,6 +1,7 @@
-set: respect-first
-category: signals
+set: consent
+category: asking
 order: 6
+minAge: 13
 title: Her friend steps in
 topic: Noticing no
 draft: false

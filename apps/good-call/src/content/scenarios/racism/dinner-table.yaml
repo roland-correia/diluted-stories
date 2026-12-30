@@ -1,6 +1,7 @@
 set: racism
-category: family
-order: 1
+category: everyday
+order: 4
+minAge: 13
 title: At the dinner table
 topic: Relatives
 draft: false

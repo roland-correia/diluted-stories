@@ -1,6 +1,7 @@
 set: parent-adoption
 category: identity
 order: 1
+minAge: 18
 title: When do we tell her?
 topic: Their story
 draft: false

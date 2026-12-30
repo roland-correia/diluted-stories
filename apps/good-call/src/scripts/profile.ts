@@ -1,11 +1,9 @@
-// The Profile tab: the character on its stage, the stats, unfinished courses, the
-// habits planned at the end of modules, and achievements, all from this browser's storage (see src/scripts/store.ts), and
-// the "Delete all my Good Call data" confirmation.
+// The Profile tab: the stats, the habits planned at the end of modules, and achievements, all
+// from this browser's storage (see src/scripts/store.ts), the age setting, and the "Delete
+// my data" confirmation. The character is drawn by src/scripts/mine.ts.
 
 import { PROGRESS_EVENT } from './progress';
-import { pointsEarned, courseStates, facts, PROFILE_EVENT, readProfile, unlockedAchievements, updateProfile } from './store';
-import { backgroundColour } from './avatar';
-import { mountStage, type Stage } from './stage';
+import { pointsEarned, facts, PROFILE_EVENT, readProfile, unlockedAchievements, updateProfile } from './store';
 import { formatDuration, POINTS } from '../lib/game';
 import { isAgeBand } from '../lib/ages';
 
@@ -16,41 +14,19 @@ function set(name: string, text: string) {
   if (el) el.textContent = text;
 }
 
-const stageEl = document.querySelector<HTMLElement>('[data-stage]');
-let stage: Stage | undefined;
-let drawnLook = '';
-
 function render() {
   const f = facts();
   const profile = readProfile();
   const name = profile.character.name.trim();
 
   document.querySelector<HTMLElement>('[data-profile-name]')!.textContent = name || 'Profile';
-  document.querySelector<HTMLElement>('[data-character-link]')!.textContent = profile.customised
-    ? 'Edit your character'
-    : 'Choose your character';
-
-  // The character: drawn once, and again only if its look has changed.
-  if (stageEl) {
-    const look = JSON.stringify(profile.character);
-    stageEl.style.setProperty('--char-bg', backgroundColour(profile.character));
-    stageEl.setAttribute('aria-label', `${name || 'Your character'}. Tap for a move.`);
-    if (!stage) stage = mountStage(stageEl, profile.character);
-    else if (look !== drawnLook) stage.draw(profile.character);
-    drawnLook = look;
-  }
 
   set('time', formatDuration(f.seconds));
   set('streak', plural(f.streak, 'day'));
   set('best', f.bestStreak > f.streak ? `Streak. Best: ${plural(f.bestStreak, 'day')}` : 'Streak');
   set('points', String(pointsEarned()));
   set('good', String(f.goodCalls));
-  set('finished', String(f.coursesCompleted));
-
-  // Started but unfinished.
-  const reading = new Set(courseStates().filter((s) => s.answered > 0 && !s.complete).map((s) => s.course.id));
-  document.querySelectorAll<HTMLElement>('[data-reading]').forEach((item) => (item.hidden = !reading.has(item.dataset.reading!)));
-  document.querySelector<HTMLElement>('[data-reading-section]')!.hidden = reading.size === 0;
+  set('finished', String(f.modulesCompleted));
 
   // Habits planned at the end of modules, newest first, and how each went.
   const habitList = document.querySelector<HTMLElement>('[data-habit-list]');
@@ -126,28 +102,22 @@ wipe?.addEventListener('click', (event) => {
 wipe?.addEventListener('close', () => {
   if (wipe.returnValue !== 'delete') return;
   try {
-    for (const key of ['gc-progress', 'gc-profile', 'gc-stats', 'gc-seasons', 'gc-games']) localStorage.removeItem(key);
+    for (const key of ['gc-progress', 'gc-profile', 'gc-stats', 'gc-games']) localStorage.removeItem(key);
   } catch {
     // Storage blocked: there was nothing saved to delete.
   }
   location.reload();
 });
 
-// The age group, which decides which courses show (src/lib/ages.ts). Changing it applies
-// straight away: src/scripts/ages.ts hears the profile change.
+// The age group, which decides what is shown. src/scripts/ages.ts hears the change.
 const ageSetting = document.querySelector<HTMLFieldSetElement>('[data-age-setting]');
 if (ageSetting) {
   ageSetting.hidden = false;
-  const shows = ageSetting.querySelector<HTMLElement>('[data-age-shows]')!;
   const showAge = () => {
     const band = readProfile().age;
     ageSetting.querySelectorAll<HTMLInputElement>('input[name="profile-age"]').forEach((input) => {
       input.checked = input.value === band;
     });
-    const count = courseStates().length;
-    shows.textContent = band
-      ? `Showing ${plural(count, 'course')} written for your age group.`
-      : 'Choose one to see only the courses written for your age.';
   };
   ageSetting.addEventListener('change', (event) => {
     const value = (event.target as HTMLInputElement).value;

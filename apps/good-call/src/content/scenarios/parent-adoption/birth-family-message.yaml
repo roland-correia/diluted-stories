@@ -1,6 +1,7 @@
 set: parent-adoption
 category: identity
 order: 3
+minAge: 18
 title: A message from her birth mum
 topic: Birth family contact
 draft: false

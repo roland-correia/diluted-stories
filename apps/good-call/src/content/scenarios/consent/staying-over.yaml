@@ -1,6 +1,7 @@
 set: consent
-category: nights
-order: 10
+category: alcohol
+order: 8
+minAge: 18
 title: Staying over
 topic: Sleepovers
 draft: false

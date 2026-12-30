@@ -1,6 +1,7 @@
 set: consent
-category: intimacy
-order: 15
+category: sex
+order: 3
+minAge: 18
 title: You changed your mind
 topic: Your own boundaries
 draft: false

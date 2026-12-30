@@ -1,6 +1,7 @@
 set: parent-baby
 category: safety
 order: 5
+minAge: 18
 title: A cup of tea and a cuddle
 topic: Burns and scalds
 draft: false

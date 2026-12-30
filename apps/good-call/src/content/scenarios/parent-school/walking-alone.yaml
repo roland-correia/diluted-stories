@@ -1,6 +1,7 @@
 set: parent-school
 category: safety
 order: 3
+minAge: 18
 title: Can I walk to school on my own?
 topic: Growing independence
 draft: false

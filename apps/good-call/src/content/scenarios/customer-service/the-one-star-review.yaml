@@ -1,10 +1,11 @@
 set: customer-service
 category: complaints
 order: 4
+minAge: 16
 title: "The one-star review"
 topic: "Public complaints"
 draft: false
-scene: shop:1
+scene: shop
 situation: "A customer has posted a one-star review on your shop's social media page, saying a member of staff was rude to them. Your manager asks you to reply."
 question: "What is the best call?"
 options:

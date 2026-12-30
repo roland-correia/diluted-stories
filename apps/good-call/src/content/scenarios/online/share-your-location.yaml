@@ -1,10 +1,11 @@
 set: online
-category: snap
-order: 5
+category: location
+order: 7
+minAge: 16
 title: "Share your location"
 topic: "Control"
 draft: false
-scene: living:1
+scene: living
 situation: "Your boyfriend, Kai, wants you both to share live locations all the time, \"so I know you're safe\". When you switched it off last weekend, he messaged you twenty times."
 question: "What is the best call?"
 options:

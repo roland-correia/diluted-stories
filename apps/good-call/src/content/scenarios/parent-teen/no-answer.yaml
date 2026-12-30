@@ -1,6 +1,7 @@
 set: parent-teen
 category: safety
 order: 4
+minAge: 18
 title: Not answering
 topic: When they are late
 draft: false

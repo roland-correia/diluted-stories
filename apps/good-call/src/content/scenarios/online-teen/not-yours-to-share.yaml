@@ -1,6 +1,8 @@
-set: online-teen
-category: chat
-order: 3
+set: online
+category: privacy
+order: 2
+minAge: 13
+maxAge: 17
 title: "Not yours to share"
 topic: "Private messages"
 draft: false

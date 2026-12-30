@@ -1,10 +1,11 @@
 set: scams
-category: people
+category: impostors
 order: 3
+minAge: 13
 title: "It was her voice"
 topic: "Voice cloning"
 draft: false
-scene: kitchen:0
+scene: kitchen
 situation: "Rose, 78, picks up the phone and hears her granddaughter crying. There has been an accident, she needs £1,500 for a solicitor, and please don't tell Dad."
 question: "What is the best call?"
 options:

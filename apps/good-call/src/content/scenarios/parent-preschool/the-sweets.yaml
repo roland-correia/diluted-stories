@@ -1,6 +1,7 @@
 set: parent-preschool
 category: values
 order: 3
+minAge: 18
 title: The sweets in his pocket
 topic: Taking things
 draft: false

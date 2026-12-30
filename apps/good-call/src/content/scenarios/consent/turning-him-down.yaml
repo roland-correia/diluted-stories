@@ -1,6 +1,7 @@
-set: consent
-category: texting
-order: 3
+set: dating
+category: messages
+order: 6
+minAge: 16
 title: Turning him down
 topic: Giving a no
 draft: false

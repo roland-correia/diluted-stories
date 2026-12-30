@@ -1,0 +1,9 @@
+---
+import { spaceOf, type SpaceId } from '../lib/spaces';
+
+interface Props {
+  id: SpaceId;
+}
+---
+
+<span class:list={['space-icon', `hue-${Astro.props.id}`]} aria-hidden="true"><svg viewBox="0 0 24 24" set:html={spaceOf(Astro.props.id).icon} /></span>

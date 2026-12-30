@@ -1,10 +1,11 @@
 set: online
 category: feeds
-order: 2
+order: 5
+minAge: 16
 title: "The shred stack"
 topic: "Body image"
 draft: false
-scene: gym:1
+scene: gym
 situation: "Your feed is full of gym influencers with perfect bodies. One is selling a \"shred stack\" of supplements. After a week of watching, you feel worse about how you look than ever."
 question: "What is the best call?"
 options:

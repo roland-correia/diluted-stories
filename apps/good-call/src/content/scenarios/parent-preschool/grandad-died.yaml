@@ -1,6 +1,7 @@
 set: parent-preschool
 category: feelings
 order: 1
+minAge: 18
 title: Where is Grandad?
 topic: Death and grief
 draft: false

@@ -1,6 +1,7 @@
 set: parent-newborn
 category: safety
 order: 2
+minAge: 18
 title: Asleep on you
 topic: Safer sleep
 draft: false

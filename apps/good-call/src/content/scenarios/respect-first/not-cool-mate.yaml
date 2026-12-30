@@ -1,6 +1,7 @@
-set: respect-first
-category: habit
-order: 6
+set: respect
+category: mates
+order: 2
+minAge: 13
 title: Not cool, mate
 topic: A better norm
 draft: false

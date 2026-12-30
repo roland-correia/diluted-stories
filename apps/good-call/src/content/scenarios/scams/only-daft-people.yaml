@@ -1,10 +1,11 @@
 set: scams
 category: tricks
 order: 4
+minAge: 13
 title: "Only daft people fall for it"
 topic: "Anyone can be caught"
 draft: false
-scene: cafe:2
+scene: cafe
 situation: "At lunch, a colleague reads out a news story about a teacher who lost her savings. \"How daft do you have to be?\" he laughs. You notice that Jo, across the table, has gone quiet."
 question: "What is the best thing to say?"
 options:

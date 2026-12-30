@@ -1,6 +1,7 @@
 set: parent-toddler
 category: growing
 order: 4
+minAge: 18
 title: The toothbrush battle
 topic: Teeth
 draft: false

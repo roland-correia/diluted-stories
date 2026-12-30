@@ -1,10 +1,11 @@
-set: online
-category: hooking-up
+set: consent
+category: health
 order: 6
+minAge: 16
 title: "Undetectable"
 topic: "HIV and trust"
 draft: false
-scene: cafe:1
+scene: cafe
 situation: "You've been seeing Femi for a few weeks. Before things go further, Femi tells you they're living with HIV, take daily treatment and have an undetectable viral load."
 question: "What is the best call?"
 options:

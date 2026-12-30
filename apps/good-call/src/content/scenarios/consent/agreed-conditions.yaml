@@ -1,6 +1,7 @@
 set: consent
-category: intimacy
-order: 16
+category: sex
+order: 4
+minAge: 18
 title: What you agreed
 topic: Conditions
 draft: false

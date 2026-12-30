@@ -1,10 +1,11 @@
 set: scams
-category: after
+category: help
 order: 2
+minAge: 13
 title: "We can get your money back"
 topic: "Recovery scams"
 draft: false
-scene: living:0
+scene: living
 situation: "Six weeks after losing £3,000 to a fake investment, Greg, 49, gets a call. A \"recovery agent\" has traced his money and can release it for a £250 fee."
 question: "What is the best call?"
 options:

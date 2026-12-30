@@ -1,6 +1,7 @@
 set: parent-school
 category: safety
 order: 5
+minAge: 18
 title: Shown at school
 topic: A child who has seen it
 draft: false

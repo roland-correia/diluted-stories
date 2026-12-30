@@ -1,10 +1,11 @@
 set: racism
 category: online
-order: 5
+order: 4
+minAge: 13
 title: "In the lobby"
 topic: "Gaming"
 draft: false
-scene: desk:0
+scene: desk
 situation: "You're playing an online game with voice chat. A player on your team starts using racist slurs at another player, who goes quiet."
 question: "What is the best call?"
 options:

@@ -1,6 +1,7 @@
 set: parent-school
 category: feelings
 order: 1
+minAge: 18
 title: Nobody would play with me
 topic: Friendships and bullying
 draft: false

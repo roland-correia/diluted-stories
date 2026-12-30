@@ -1,6 +1,7 @@
 set: parent-teen
 category: values
 order: 2
+minAge: 18
 title: The call from the shop
 topic: Getting in trouble
 draft: false

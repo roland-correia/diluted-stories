@@ -17,7 +17,7 @@ function draw() {
     card.querySelector('[data-game-state]')!.textContent = level ? [`Level: ${LEVEL[level]}`, due ? 'something to go over' : ''].filter(Boolean).join(', ') : '';
   });
   const done = record.mixes.includes(today);
-  document.querySelectorAll('[data-mix-state]').forEach((el) => (el.textContent = done ? "Done for today. There's a new one tomorrow, or play again now." : 'Five short questions from five different games.'));
+  document.querySelectorAll('[data-mix-state]').forEach((el) => (el.textContent = done ? 'Done for today' : 'Five questions from five games'));
 }
 draw();
 document.addEventListener(PROFILE_EVENT, draw);

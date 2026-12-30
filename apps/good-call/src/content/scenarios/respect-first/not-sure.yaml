@@ -1,6 +1,7 @@
-set: respect-first
-category: consent
-order: 6
+set: consent
+category: choice
+order: 7
+minAge: 13
 title: Not sure
 topic: If unsure, ask
 draft: false

@@ -1,6 +1,7 @@
 set: parent-toddler
 category: values
 order: 4
+minAge: 18
 title: Say sorry!
 topic: Saying sorry
 draft: false

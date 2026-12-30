@@ -1,6 +1,7 @@
-set: online
-category: apps
+set: dating
+category: dates
 order: 1
+minAge: 16
 title: "The perfect match"
 topic: "Catfishing"
 draft: false

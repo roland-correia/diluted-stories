@@ -1,6 +1,7 @@
 set: racism
 category: online
 order: 2
+minAge: 13
 title: The comments underneath
 topic: Abuse of a stranger
 draft: false

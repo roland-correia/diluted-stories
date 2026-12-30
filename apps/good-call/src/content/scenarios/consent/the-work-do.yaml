@@ -1,6 +1,7 @@
 set: consent
-category: nights
+category: alcohol
 order: 5
+minAge: 18
 title: The work do
 topic: Social events
 draft: false

@@ -1,6 +1,7 @@
 set: administrator
 category: asking
 order: 1
+minAge: 16
 title: The system you were not shown
 topic: Asking for help
 draft: false

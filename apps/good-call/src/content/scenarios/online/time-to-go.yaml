@@ -1,10 +1,11 @@
-set: online
-category: apps
+set: dating
+category: dates
 order: 4
+minAge: 16
 title: "Time to go"
 topic: "Leaving a date"
 draft: false
-scene: bar:1
+scene: bar
 situation: "You are on a first date in a bar. It's not going well: your date keeps topping up your drink and is getting closer than you'd like. They say, \"Let's go back to mine, it's quieter.\""
 question: "What is the best call?"
 options:

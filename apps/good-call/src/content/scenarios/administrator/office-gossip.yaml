@@ -1,6 +1,7 @@
 set: administrator
 category: people
 order: 2
+minAge: 16
 title: Did you hear about Priya?
 topic: Gossip and confidentiality
 draft: false

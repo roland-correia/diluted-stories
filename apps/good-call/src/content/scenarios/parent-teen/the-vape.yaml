@@ -1,6 +1,7 @@
 set: parent-teen
 category: safety
 order: 2
+minAge: 18
 title: You find a vape
 topic: Vaping and drugs
 draft: false

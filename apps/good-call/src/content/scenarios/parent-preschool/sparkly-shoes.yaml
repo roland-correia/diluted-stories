@@ -1,6 +1,7 @@
 set: parent-preschool
 category: values
 order: 4
+minAge: 18
 title: The sparkly shoes
 topic: Being yourself
 draft: false

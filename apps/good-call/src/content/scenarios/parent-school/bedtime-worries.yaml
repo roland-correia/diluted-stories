@@ -1,6 +1,7 @@
 set: parent-school
 category: feelings
 order: 2
+minAge: 18
 title: Worrying at bedtime
 topic: Anxiety
 draft: false

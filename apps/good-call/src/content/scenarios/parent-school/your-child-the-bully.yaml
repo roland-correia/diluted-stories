@@ -1,6 +1,7 @@
 set: parent-school
 category: values
 order: 1
+minAge: 18
 title: It was your son
 topic: When your child is unkind
 draft: false

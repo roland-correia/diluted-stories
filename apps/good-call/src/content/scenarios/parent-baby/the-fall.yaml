@@ -1,6 +1,7 @@
 set: parent-baby
 category: safety
 order: 2
+minAge: 18
 title: Off the bed
 topic: Falls and head bumps
 draft: false

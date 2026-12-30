@@ -1,6 +1,7 @@
 set: parent-toddler
 category: feelings
 order: 3
+minAge: 18
 title: There's a monster
 topic: Fears
 draft: false

@@ -1,6 +1,8 @@
-set: online-teen
+set: online
 category: feeds
 order: 1
+minAge: 13
+maxAge: 15
 title: "Alpha talk"
 topic: "Misogyny online"
 draft: false

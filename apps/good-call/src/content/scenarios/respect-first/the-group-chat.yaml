@@ -1,6 +1,7 @@
-set: respect-first
-category: people
+set: respect
+category: mates
 order: 1
+minAge: 13
 title: Rate her
 topic: Rating women
 draft: false

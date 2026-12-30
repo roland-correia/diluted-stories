@@ -1,10 +1,11 @@
 set: scams
 category: shopping
 order: 1
+minAge: 13
 title: "Seventy percent off"
 topic: "Fake shops"
 draft: false
-scene: bedroom:0
+scene: bedroom
 situation: "Ruby, 14, finds the trainers she wants at 70% off, on a site she has never heard of. The reviews on the page are all five stars, and it only takes bank transfer."
 question: "What is the best call?"
 options:

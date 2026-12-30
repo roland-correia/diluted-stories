@@ -1,10 +1,11 @@
 set: online
 category: feeds
-order: 4
+order: 7
+minAge: 16
 title: "Rage bait"
 topic: "Anger online"
 draft: false
-scene: bedroom:0
+scene: bedroom
 situation: "A video pops up mocking something you care about. You're furious, and you've half typed an angry reply."
 question: "What is the best call?"
 options:

@@ -5,21 +5,17 @@
 import type { APIRoute } from 'astro';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { getLiveSets } from '../../lib/scenarios';
-import { courseNarration } from '../../lib/course-narration';
+import { getModules } from '../../lib/scenarios';
+import { moduleNarration } from '../../lib/module-narration';
 import { questionNarration, SAMPLE } from '../../lib/narration';
 import { clipsOf, VOICE } from '../../lib/voice-clips';
 
 export const GET: APIRoute = async () => {
   const pieces: string[] = [SAMPLE];
-  for (const { id, scenarios } of await getLiveSets()) {
-    const course = courseNarration(id, scenarios);
-    for (const step of course.steps.values()) {
-      if (step.say) pieces.push(...step.say);
-      if (step.wrap) pieces.push(...step.wrap.complete, ...step.wrap.partial, ...step.wrap.planned, ...step.wrap.plan);
-    }
-    pieces.push(...course.done.complete, ...course.done.progress);
-    for (const entry of scenarios) {
+  for (const module of await getModules()) {
+    const said = moduleNarration(module);
+    pieces.push(...said.intro, ...said.learn.flat(), ...[...said.learned.values()].flat(), ...Object.values(said.finish).flat());
+    for (const entry of module.scenarios) {
       const q = questionNarration(entry);
       pieces.push(...q.base, ...q.options, ...q.chosen.flat(), ...q.good, ...q.other.flat(), ...q.takeaway);
     }

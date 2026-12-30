@@ -1,6 +1,7 @@
 set: administrator
 category: people
 order: 1
+minAge: 16
 title: The cancelled appointment
 topic: Staying calm
 draft: false

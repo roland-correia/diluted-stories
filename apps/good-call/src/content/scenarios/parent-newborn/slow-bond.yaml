@@ -1,6 +1,7 @@
 set: parent-newborn
 category: bonding
 order: 2
+minAge: 18
 title: Not feeling it yet
 topic: Bonding
 draft: false

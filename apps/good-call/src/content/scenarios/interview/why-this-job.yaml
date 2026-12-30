@@ -1,6 +1,7 @@
 set: interview
 category: opening
 order: 2
+minAge: 13
 title: Why do you want this job?
 topic: Motivation
 draft: false

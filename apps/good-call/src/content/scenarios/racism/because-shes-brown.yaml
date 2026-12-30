@@ -1,6 +1,7 @@
 set: racism
 category: family
-order: 4
+order: 3
+minAge: 18
 title: Because she is brown
 topic: Young children
 draft: false

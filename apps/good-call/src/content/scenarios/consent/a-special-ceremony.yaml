@@ -1,10 +1,11 @@
 set: consent
 category: family
 order: 2
+minAge: 18
 title: "A special ceremony"
 topic: "FGM"
 draft: true
-scene: living:child
+scene: living
 situation: "Your little cousin Hani is nine. She tells you excitedly that this summer, on a trip to see family abroad, she'll have \"a special ceremony to become a big girl\", like the older girls did. Her mum says it's tradition, and not to talk about it."
 question: "What is the best call?"
 options:

@@ -14,7 +14,7 @@ const allowed = {
   align: ['left', 'justify'],
   bg: ['auto', 'soft', 'cream', 'dark'],
   voice: ['natural', 'device'],
-  breaks: ['module', '15', '25', 'off'],
+  breaks: ['off', '15', '25'],
   motion: ['gentle', 'still'],
   rewards: ['show', 'hide'],
 } as const;

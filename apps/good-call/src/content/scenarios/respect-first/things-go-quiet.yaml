@@ -1,6 +1,7 @@
-set: respect-first
-category: consent
-order: 1
+set: consent
+category: choice
+order: 2
+minAge: 13
 title: Things go quiet
 topic: Silence is not yes
 draft: false

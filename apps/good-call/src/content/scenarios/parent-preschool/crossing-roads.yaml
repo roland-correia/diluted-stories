@@ -1,6 +1,7 @@
 set: parent-preschool
 category: safety
 order: 3
+minAge: 18
 title: Running ahead
 topic: Roads
 draft: false

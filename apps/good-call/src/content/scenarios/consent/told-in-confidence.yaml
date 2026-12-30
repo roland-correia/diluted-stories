@@ -1,6 +1,7 @@
-set: consent
+set: online
 category: privacy
-order: 6
+order: 1
+minAge: 13
 title: Told in confidence
 topic: Private information
 draft: false

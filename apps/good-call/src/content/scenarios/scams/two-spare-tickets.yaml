@@ -1,10 +1,11 @@
 set: scams
 category: shopping
 order: 4
+minAge: 13
 title: "Two spare tickets"
 topic: "Tickets"
 draft: false
-scene: bedroom:0
+scene: bedroom
 situation: "The gig sold out in minutes. In the comments, someone has two spare at face value: \"Bank transfer only, first to pay gets them.\" Kofi, 22, has wanted to see this band for years."
 question: "What is the best call?"
 options:

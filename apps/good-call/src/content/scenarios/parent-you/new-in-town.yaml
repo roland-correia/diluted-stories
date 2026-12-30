@@ -1,6 +1,7 @@
 set: parent-you
 category: support
 order: 4
+minAge: 18
 title: New in town
 topic: Loneliness
 draft: false

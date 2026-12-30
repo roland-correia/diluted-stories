@@ -1,6 +1,7 @@
 set: parent-teen
 category: feelings
 order: 1
+minAge: 18
 title: The marks on her arm
 topic: Self-harm
 draft: false

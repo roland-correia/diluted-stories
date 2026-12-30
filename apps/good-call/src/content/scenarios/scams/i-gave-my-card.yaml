@@ -1,10 +1,11 @@
 set: scams
-category: after
+category: help
 order: 1
+minAge: 13
 title: "I gave them my card details"
 topic: "Act fast"
 draft: false
-scene: kitchen:0
+scene: kitchen
 situation: "Two minutes after typing her card number into a delivery page, Zara, 31, realises that it was fake. Nothing has left her account."
 question: "What is the best call?"
 options:

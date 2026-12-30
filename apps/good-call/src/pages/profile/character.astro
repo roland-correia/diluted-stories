@@ -1,65 +1,48 @@
 ---
-// The character page. Visitors name their character, choose who they play from the
-// painted cast (src/lib/cast.ts), and pick a background colour; finishing a course
-// brings a new character to choose, and some achievements unlock a background. The
-// character is saved in this browser only (src/scripts/character.ts) and appears on the
-// Profile tab and in every scenario.
+// The character page: a name, one of the characters (src/lib/characters.ts) and a background
+// colour, two of which come with an achievement. Saved in this browser only
+// (src/scripts/character.ts), and shown on Home, on Profile and in every scene.
 import Base from '../../layouts/Base.astro';
-import InfoTip from '../../components/InfoTip.astro';
 import { achievements, backgrounds, bonusBackgrounds } from '../../lib/game';
-import { sets, type SetId } from '../../lib/site';
+import { characters, PORTRAIT } from '../../lib/characters';
 import { href } from '../../lib/paths';
-import { cast, choosable } from '../../lib/cast';
-import { poseUrl } from '../../scripts/cast-art';
 
 const backgroundNames = ['Mint', 'Sky', 'Peach', 'Lavender', 'Sand', 'Mist'];
-const achievementName = (id: string) => achievements.find((a) => a.id === id)?.name ?? id;
+const bonus = (Object.keys(bonusBackgrounds) as (keyof typeof bonusBackgrounds)[]).map((id) => ({
+  id,
+  name: id === 'gold' ? 'Gold' : 'Racing green',
+  ...bonusBackgrounds[id],
+  goal: achievements.find((a) => a.id === bonusBackgrounds[id].achievement)!.goal,
+}));
 ---
 
-<Base
-  title="Your character"
-  description="Name your Good Call character, choose who you play, and pick their background."
-  path="/profile/character/"
-  tab="profile"
->
-  <div class="with-info">
-    <h1>Character</h1>
-    <InfoTip id="info-character" label="About your character" title="Character">
-      <p>Your character plays the main part in every scenario, and appears on your profile.</p>
-      <p>Finishing a course brings a new character to choose, as they join the cast.</p>
-    </InfoTip>
-  </div>
+<Base title="Your character" description="Your name, character and background." path="/profile/character/" tab="profile">
+  <h1>Character</h1>
 
   <form class="builder" data-builder>
-    <button type="button" class="stage" data-preview aria-label="Your character. Tap for a move."></button>
+    <span class="avatar-slot" data-preview aria-hidden="true"></span>
 
     <label class="name">
       Name
-      <input type="text" name="name" maxlength="20" autocomplete="nickname" placeholder="What should we call you?" />
+      <input type="text" name="name" maxlength="20" autocomplete="nickname" />
     </label>
 
-    <fieldset class="cast-pick">
-      <legend>Choose your character</legend>
-      <div class="cast-grid">
+    <fieldset>
+      <legend>Character</legend>
+      <div class="faces">
         {
-          choosable.map((id) => {
-            const unlock = (cast[id] as { unlock?: SetId }).unlock;
-            return (
-              <label class="cast-option">
-                <input type="radio" name="cast" value={id} data-cast-course={unlock} disabled={Boolean(unlock)} />
-                <span class="cast-face">
-                  <img src={poseUrl(id, 'portrait')} alt="" width="160" height="160" loading="lazy" decoding="async" />
-                </span>
-                <span class="cast-name">
-                  {cast[id].name}
-                  {unlock && <small data-lock-note>Finish {sets[unlock].name}</small>}
-                </span>
-              </label>
-            );
-          })
+          characters.map(({ id, label }) => (
+            <label class="face">
+              <input type="radio" name="cast" value={id} aria-label={label} />
+              <span>
+                <svg viewBox={PORTRAIT.join(' ')} aria-hidden="true">
+                  <image href={href(`/characters/${id}.svg`)} width="200" height="200" />
+                </svg>
+              </span>
+            </label>
+          ))
         }
       </div>
-      <p class="fine">More characters are on their way. Finishing a course will bring a new one to choose.</p>
     </fieldset>
 
     <fieldset>
@@ -68,31 +51,23 @@ const achievementName = (id: string) => achievements.find((a) => a.id === id)?.n
         {
           backgrounds.map((colour, i) => (
             <label class="swatch">
-              <input type="radio" name="background" value={i} />
-              <span style={`--sw: ${colour}`}>
-                <span class="visually-hidden">{backgroundNames[i]}</span>
-              </span>
+              <input type="radio" name="background" value={i} aria-label={backgroundNames[i]} />
+              <span style={`--sw: ${colour}`} />
             </label>
           ))
         }
         {
-          (Object.keys(bonusBackgrounds) as (keyof typeof bonusBackgrounds)[]).map((key) => (
-            <label class="swatch" title={`Unlocked by the ${achievementName(bonusBackgrounds[key].achievement)} achievement`}>
-              <input type="radio" name="background" value={key} data-needs-achievement={bonusBackgrounds[key].achievement} disabled />
-              <span style={`--sw: ${bonusBackgrounds[key].colour}`}>
-                <span class="visually-hidden">
-                  {key === 'gold' ? 'Gold' : 'Racing green'}, unlocked by the {achievementName(bonusBackgrounds[key].achievement)}{' '}
-                  achievement
-                </span>
-              </span>
+          bonus.map((item) => (
+            <label class="swatch" title={item.goal}>
+              <input type="radio" name="background" value={item.id} aria-label={`${item.name}. To unlock: ${item.goal}`} data-needs-achievement={item.achievement} data-name={item.name} disabled />
+              <span style={`--sw: ${item.colour}`} />
             </label>
           ))
         }
       </div>
-      <p class="fine">Two more backgrounds unlock with the Deep learner and Week strong achievements.</p>
     </fieldset>
 
-    <button class="btn block" type="submit">Save my character</button>
+    <button class="btn block" type="submit">Save</button>
     <a class="btn ghost block" href={href('/profile/')}>Cancel</a>
   </form>
 

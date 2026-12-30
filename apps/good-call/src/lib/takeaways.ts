@@ -1,18 +1,15 @@
-// Two steps in every module of the reader that carry knowledge, not questions:
-// - Key words (src/components/StepWords.astro), after the lesson and before the
-//   questions: the module's important terms in plain English. Each is a card to
-//   think about first and then turn over, because trying to recall something before
-//   checking it makes it stick (retrieval practice; see docs/learning-science.md).
-// - What you learned (src/components/StepRecap.astro), after the questions and before
-//   the wrap-up: three lessons, each drawn from one of the module's most important
-//   questions, with a link back to it.
+// What a module leaves you with. Two short lists, neither of them a step of its own:
+// - `words`: its key words in plain English, folded away on the module's first screen.
+// - `learned`: what to remember, on its last screen, each line drawn from one question.
+//   A visitor sees up to three, from the questions written for their age.
 //
-// Keyed by `${set}/${topic}`, like src/lib/modules.ts. `from` is the file name of a
-// scenario in that module. The build fails if a module has no entry, or if a lesson
-// names a scenario that is not in its module (see takeawaysFor below).
+// Keyed by `${set}/${module}`, like src/lib/modules.ts. `from` is the file name of a
+// question in that module. The build fails if a module has no entry, or if a line names a
+// question that is not in its module (see takeawaysFor below).
 // Keep every claim to what the evidence or the law supports. Where the law is
 // mentioned, it is the law in England and Wales.
 
+import { AGE_BANDS, suits, type Ages } from './ages';
 import type { SetId } from './site';
 
 export interface KeyWord {
@@ -22,7 +19,7 @@ export interface KeyWord {
 }
 
 export interface Lesson {
-  /** A scenario's file name in this module, such as 'hug-hello'. */
+  /** A question's file name in this module, such as 'hug-hello'. */
   from: string;
   /** What that question teaches, in a sentence or two. */
   text: string;
@@ -33,8 +30,303 @@ export interface Takeaways {
   learned: Lesson[];
 }
 
+/** How many lines a module ends with. */
+export const LEARNED_SHOWN = 3;
+
 export const takeaways: Record<string, Takeaways> = {
-  // ---------------------------------------------------------------- scams
+  'consent/touch': {
+    words: [
+      { term: 'Bodily autonomy', meaning: 'The right to decide what happens to your own body, including who touches it and how.' },
+      { term: 'Boundary', meaning: 'A line someone sets about what they are comfortable with. It can be said in words or shown with their body.' },
+      { term: 'Non-verbal no', meaning: 'A no shown without words: stepping back, turning away, going stiff or quiet.' },
+      { term: 'Checking in', meaning: 'Asking a short, easy question before or during contact, such as "Hug or handshake?"' },
+    ],
+    learned: [
+      { from: 'hug-hello', text: 'A step back and an offered hand are an answer. Match what the other person shows you, without making a big moment of it.' },
+      { from: 'stop-means-stop', text: 'Stop means stop, even through laughter and even in a game. A word that only works sometimes is no use when it matters.' },
+      { from: 'offering-help', text: 'Wanting to help does not replace asking. Offer, then accept the answer, including no.' },
+    ],
+  },
+  'consent/asking': {
+    words: [
+      { term: 'Misperception', meaning: 'Reading interest that is not there. Research finds men often mistake friendliness for sexual interest.' },
+      { term: 'Signal', meaning: 'Something you notice, such as a smile or eye contact. It usually means much less than it feels like.' },
+      { term: 'No-for-now signs', meaning: 'Short answers, slow replies, checking a phone, turning away or a friend stepping in.' },
+      { term: 'A clear ask', meaning: 'A simple question that is easy to say no to, such as "Would you like to swap numbers?"' },
+    ],
+    learned: [
+      { from: 'friendly-barista', text: 'People at work are paid to be pleasant and cannot walk away. Friendly is not interested.' },
+      { from: 'short-replies', text: 'Short, slow replies usually mean no for now. Ask once, then let it go warmly.' },
+      { from: 'her-friend-steps-in', text: 'A friend stepping in is one of the clearest signals there is. A warm goodbye shows you noticed.' },
+    ],
+  },
+  'consent/choice': {
+    words: [
+      { term: 'Consent (in law)', meaning: 'Agreeing by choice, with the freedom and capacity to make that choice.' },
+      { term: 'Age of consent', meaning: 'The age at which someone can legally agree to sexual activity. In England and Wales it is 16.' },
+      { term: 'Reasonable belief', meaning: 'The law asks whether a belief that someone consented was reasonable, and what was done to check.' },
+      { term: 'Pressure', meaning: 'Anything that makes no harder to say, including from friends. It cancels consent.' },
+    ],
+    learned: [
+      { from: 'things-go-quiet', text: 'Silence and freezing are not yes. If someone goes quiet or still, stop and ask.' },
+      { from: 'yes-earlier-drunk-now', text: 'A yes from earlier does not carry over. Someone very drunk may not be able to choose at all.' },
+      { from: 'shes-fifteen', text: 'Under 16, nobody can consent, whatever they say. If you are the older one, stepping back is on you.' },
+      { from: 'the-dare', text: "A crowd can take away someone's freedom to say no. An easy way out, offered casually, is a kindness." },
+    ],
+  },
+  'consent/pressure': {
+    words: [
+      { term: 'Coercion', meaning: 'Getting someone to agree through pressure, guilt, threats or wearing them down. A yes given that way is not free.' },
+      { term: 'Power imbalance', meaning: 'When one person has control over something the other needs, such as their job, grades, housing or money.' },
+      { term: 'Freely given', meaning: 'Agreed by real choice, when saying no would cost nothing.' },
+      { term: 'Group pressure', meaning: 'When a crowd, a chant or a dare makes it hard for one person to say no.' },
+      { term: 'Strangulation', meaning: "Putting pressure on someone's neck. It can kill, and in England and Wales it is a crime even if it leaves no mark." },
+    ],
+    learned: [
+      { from: 'not-tonight', text: 'A relationship is not a standing yes. Asking until someone gives in, or sulking after a no, is pressure.' },
+      { from: 'the-manager', text: 'If you hold power over someone, they cannot freely say no to you. Do not put them on the spot.' },
+      { from: 'like-in-the-videos', text: "Pressure on the neck is never safe, and it's a crime even if it leaves no mark. You can say no to anything." },
+    ],
+  },
+  'consent/alcohol': {
+    words: [
+      { term: 'Capacity', meaning: 'Being able to make a choice. Someone very drunk, asleep or unconscious does not have it.' },
+      { term: 'Spiking', meaning: "Putting alcohol or drugs into someone's drink, or body, without their knowledge. It is a crime." },
+      { term: 'Bystander', meaning: 'Someone who sees a situation and can choose to step in, get help or look away.' },
+      { term: 'The 4 Ds', meaning: 'Ways to step in safely: direct, distract, delegate (get someone else) or delay (check in afterwards).' },
+    ],
+    learned: [
+      { from: 'your-mate', text: 'If someone is too drunk to choose, they cannot consent. A friend is the person most likely to stop a friend.' },
+      { from: 'make-it-a-double', text: 'People decide what goes into their own bodies. Never add anything to a drink without the person knowing.' },
+      { from: 'the-spare-room', text: 'You do not need to be sure something is wrong to check in. Interrupt, ask directly, and find their friends.' },
+    ],
+  },
+  'consent/sex': {
+    words: [
+      { term: 'Enthusiastic consent', meaning: 'A yes someone actively wants to give, not one given to please you or to end the asking.' },
+      { term: 'Ongoing', meaning: 'Consent can be changed or taken back at any point, even after a yes.' },
+      { term: 'Conditional consent', meaning: 'A yes that depends on something, such as using a condom. Breaking the condition means there is no consent.' },
+      { term: 'Freezing', meaning: 'Going still and quiet when frightened or overwhelmed. It is not agreement.' },
+    ],
+    learned: [
+      { from: 'a-reluctant-yes', text: '"I guess so" is not the same as wanting to. Make the easy option the one that asks nothing of them.' },
+      { from: 'asleep', text: 'Someone who is asleep cannot consent, on a first night or after twenty years. Wait until they are awake, and ask.' },
+      { from: 'agreed-conditions', text: 'The conditions are part of the consent. Change what was agreed without telling them, and they have not agreed.' },
+    ],
+  },
+  'consent/health': {
+    words: [
+      { term: 'STI', meaning: 'Sexually transmitted infection. Many, such as chlamydia, often have no symptoms.' },
+      { term: 'Emergency contraception', meaning: 'The morning-after pill, or a coil, used after sex to prevent pregnancy. Sooner is better.' },
+      { term: 'U=U', meaning: 'Undetectable equals untransmittable: HIV that is undetectable on treatment cannot be passed on through sex.' },
+      { term: 'PrEP', meaning: 'A medicine taken by people without HIV to prevent getting it.' },
+    ],
+    learned: [
+      { from: 'no-symptoms', text: 'Most STIs have no symptoms. Test with each new partner: it is free and confidential.' },
+      { from: 'it-split', text: 'After a split condom, get the morning-after pill as soon as you can, and plan an STI test.' },
+      { from: 'undetectable', text: 'Undetectable means untransmittable. Thank someone for trusting you, and keep it private.' },
+    ],
+  },
+  'consent/family': {
+    words: [
+      { term: 'Forced marriage', meaning: 'A marriage that one or both people do not freely agree to. It is illegal in the UK.' },
+      { term: 'FGM', meaning: "Female genital mutilation: cutting or injuring a girl's genitals for no medical reason. It is child abuse, and illegal in the UK." },
+      { term: 'Honour-based abuse', meaning: "Abuse carried out to protect a family's or community's so-called honour." },
+      { term: 'Virginity testing', meaning: 'Examining someone to "check" whether they are a virgin. It is illegal in England, as is hymenoplasty.' },
+    ],
+    learned: [
+      { from: 'a-wedding-abroad', text: 'Forced marriage, and causing anyone under 18 to marry, is illegal. Get expert help before someone is taken abroad.' },
+      { from: 'a-special-ceremony', text: 'FGM is child abuse. Tell a teacher, the police or the NSPCC FGM helpline before the trip.' },
+      { from: 'proof-for-the-family', text: 'Virginity testing and hymenoplasty are illegal in England. Confidential help is available.' },
+    ],
+  },
+  'dating/messages': {
+    words: [
+      { term: 'Soft no', meaning: 'A no said politely or indirectly, such as "Maybe another time", "Haha" or a change of subject.' },
+      { term: 'Double texting', meaning: 'Sending more messages before the other person has replied. Repeated, it becomes pressure.' },
+    ],
+    learned: [
+      { from: 'left-on-read', text: 'Nobody owes you a reply. Ask once, clearly, and treat silence as not now.' },
+      { from: 'she-said-no', text: 'A no is an answer, not the start of a negotiation. Taking it well makes people feel safe being honest with you.' },
+      { from: 'wont-take-the-hint', text: "You're allowed to say it a second time. Someone else's feelings aren't yours to manage by going along with it." },
+      { from: 'asking-for-a-selfie', text: 'A soft no is still a no. Ask once, and let the next move be theirs.' },
+    ],
+  },
+  'dating/dates': {
+    words: [
+      { term: 'Catfish', meaning: 'Someone who pretends to be a different person online, often using stolen photos.' },
+      { term: 'Romance scam', meaning: 'A fake relationship built over weeks to ask for money, usually after a sudden "emergency".' },
+      { term: 'Reverse image search', meaning: 'Searching the internet with a photo to see where else it appears.' },
+      { term: 'Safety plan', meaning: 'Meeting in public, telling a friend the plan, and getting yourself home.' },
+    ],
+    learned: [
+      { from: 'the-perfect-match', text: 'A real person can manage a two-minute video call. Until they have, do not meet.' },
+      { from: 'the-flight-home', text: 'Anyone you have only met online who asks for money is a scammer, however real it feels.' },
+      { from: 'dinner-at-mine', text: 'A video call shows someone is real, not that they are safe. First dates happen in public.' },
+    ],
+  },
+  'online/privacy': {
+    words: [
+      { term: 'Digital consent', meaning: "Agreement to share someone's photo, message or information. It belongs to the person it is about." },
+      { term: 'In confidence', meaning: 'Told privately, on the understanding that you will not pass it on.' },
+      { term: 'Screenshot', meaning: 'A copy of what is on a screen. Once taken, the person in it loses control of where it goes.' },
+      { term: 'Pile-on', meaning: 'When lots of people join in against one person. Each laugh or comment adds to it.' },
+    ],
+    learned: [
+      { from: 'told-in-confidence', text: 'A secret shared with you is not yours to pass on, even as a hint. Point people back to the person it belongs to.' },
+      { from: 'not-yours-to-share', text: 'A friend\'s private messages are theirs. "It\'s not mine to share" is enough.' },
+      { from: 'group-photo', text: '"They did not say no" is not "they said yes". Ask before you post someone\'s face, and make no an easy answer.' },
+      { from: 'drop-your-address', text: 'Keep personal details, like your address, for private messages with people you know.' },
+      { from: 'unlocked-phone', text: "Being close to someone doesn't give you a right to their phone. Say how you feel instead of looking." },
+    ],
+  },
+  'online/location': {
+    words: [
+      { term: 'Snap Map', meaning: 'A Snapchat map that can show your location to your friends list.' },
+      { term: 'Ghost Mode', meaning: 'A Snap Map setting that hides your location from everyone.' },
+      { term: 'Quick Add', meaning: 'Snapchat suggesting people to add, often because of friends in common. It does not mean you know them.' },
+      { term: 'Grooming', meaning: 'When someone builds trust with a young person, often with gifts, attention and secrets, in order to abuse or exploit them.' },
+    ],
+    learned: [
+      { from: 'nice-house', text: 'Share your location only with people you know and trust in real life.' },
+      { from: 'our-secret', text: 'Gifts and "don\'t tell your parents" are warning signs. Tell a trusted adult.' },
+      { from: 'just-us', text: 'Never meet someone you only know online without a trusted adult knowing.' },
+      { from: 'on-the-map', text: '"Friends" includes people you barely know. Share your location only with people you trust in real life.' },
+      { from: 'quick-add', text: 'Mutual friends do not make someone safe. If they rush to private questions or photos, block and report.' },
+      { from: 'share-your-location', text: 'Needing to know where a partner is all the time is control, not care.' },
+    ],
+  },
+  'online/nudes': {
+    words: [
+      { term: 'Sextortion', meaning: "Threatening to share someone's sexual images unless they pay or send more. It is a crime." },
+      { term: 'Report Remove', meaning: 'A tool from Childline and the Internet Watch Foundation that helps under-18s get nude images taken down.' },
+      { term: 'StopNCII.org', meaning: 'A tool for adults that makes a digital fingerprint of an intimate image on your own phone, so taking-part sites can block it.' },
+      { term: 'CEOP', meaning: 'The part of the National Crime Agency that protects children from sexual abuse online. Young people, and adults worried about a child, can report to it.' },
+      { term: 'Cyberflashing', meaning: 'Sending someone a sexual image of genitals they did not ask for. It can be a crime.' },
+    ],
+    learned: [
+      { from: 'send-one-back', text: 'You never owe anyone a nude, and under 18 sending one is illegal. A clear no is enough.' },
+      { from: 'if-you-trusted-me', text: 'You never owe anyone a nude. Pressure is a red flag, and under 18 it is also illegal.' },
+      { from: 'the-new-follower', text: 'If someone threatens to share your images: do not pay, stop replying, keep the evidence and get help.' },
+      { from: 'pass-it-on', text: "If you're sent someone's nude, don't forward or save it. Tell a trusted adult." },
+      { from: 'its-out-there', text: "If an image of you is shared, it's not your fault. Tell an adult, and use Report Remove." },
+      { from: 'ask-before-you-send', text: 'Ask before you send. A picture nobody asked for can be a crime.' },
+      { from: 'i-still-have-your-pics', text: 'Threatening to share intimate images is a crime. Keep the evidence, and get specialist help.' },
+      { from: 'forwarded-image', text: 'A photo sent to one person is for that person only. One voice saying "Not OK" can stop it spreading.' },
+    ],
+  },
+  'online/feeds': {
+    words: [
+      { term: 'Algorithm', meaning: 'The rules an app uses to choose what to show you next, usually whatever keeps you watching.' },
+      { term: 'Rage bait', meaning: 'Content made to make you angry, because anger gets comments, shares and money.' },
+      { term: 'Pile-on', meaning: 'Lots of people joining in to criticise or mock one person online.' },
+      { term: 'Manosphere', meaning: 'Online spaces and influencers that sell anger at women as confidence and success.' },
+      { term: 'Autoplay', meaning: 'When the next video starts by itself, so there is no natural place to stop.' },
+    ],
+    learned: [
+      { from: 'alpha-talk', text: "Misogyny gets clicks. Don't share it, and talk to a friend who is getting pulled in." },
+      { from: 'not-like-them', text: 'Feeds are full of edited photos. Unfollow what makes you feel worse, and talk to someone.' },
+      { from: 'one-more-video', text: 'A phone outside your room at night beats willpower.' },
+      { from: 'high-value-men', text: 'Curious questions beat lectures. Ask what draws them in, then talk about who profits from the anger.' },
+      { from: 'the-pile-on', text: "Do not add to a pile-on. A report and one kind message can change how someone's day feels." },
+      { from: 'seven-hours', text: 'Small, specific changes beat big promises. Start with one app or one room.' },
+    ],
+  },
+  'online/fakes': {
+    words: [
+      { term: 'Deepfake', meaning: 'A video, picture or voice made or changed by AI to show someone doing or saying something they never did.' },
+      { term: '"Nudify" app', meaning: 'An app that makes fake nude images from ordinary photos. Making one of anyone under 18 is a crime.' },
+      { term: 'AI companion', meaning: 'A chatbot designed to act like a friend or partner. It can sound caring, but it has no feelings.' },
+      { term: 'Source', meaning: 'Where something first came from. Checking the source is one of the best ways to spot a fake.' },
+    ],
+    learned: [
+      { from: 'not-her-voice', text: "Voices and videos can be faked. Don't share something that could wreck someone's reputation." },
+      { from: 'want-me-to-do-anyone', text: 'Fake nudes cause real harm. Say no, and tell a teacher.' },
+      { from: 'always-there-for-you', text: 'If an app makes you feel guilty for seeing real people, close it and talk to someone.' },
+      { from: 'its-not-really-him', text: "A deepfake of a real person does real damage. Say it's fake, don't share it, and report it." },
+      { from: 'made-by-an-app', text: 'A fake nude of a real person causes real harm. Never pass it on, and tell someone who can get it removed.' },
+      { from: 'the-night-before', text: 'Before you pass a clip on, ask where it came from.' },
+      { from: 'the-fake', text: 'A fake sexual image of a real person is done to that person. "It isn\'t real" is not consent.' },
+      { from: 'always-there-for-me', text: "An AI companion has no feelings. If it makes you feel guilty or asks you to pay, that's the design." },
+    ],
+  },
+  'respect/harassment': {
+    words: [
+      { term: 'Street harassment', meaning: 'Unwanted comments, whistles, beeping or following in public. It can feel threatening, whatever is meant.' },
+      { term: 'Objectifying', meaning: 'Treating a person as a body to be rated or commented on, rather than as a person.' },
+      { term: 'Giving space', meaning: 'Crossing the road, slowing down or keeping your distance so someone feels safe.' },
+    ],
+    learned: [
+      { from: 'walking-home-late', text: 'She cannot know your intentions. A small step from you, like crossing the road, costs nothing.' },
+      { from: 'hey-gorgeous', text: 'Speak to your friend, not about her. "Mate, leave it" is enough.' },
+      { from: 'at-the-bus-stop', text: 'Earphones in and a step back mean no thanks. Give people room.' },
+    ],
+  },
+  'respect/mates': {
+    words: [
+      { term: 'The 4 Ds', meaning: 'Ways to step in safely: direct, distract, delegate (get someone else) or delay (check in afterwards).' },
+      { term: 'Harassment at work', meaning: 'Unwanted conduct, including sexual jokes, that creates a hostile environment. It can be unlawful.' },
+      { term: 'Incel', meaning: 'Short for "involuntary celibate": an online sub-culture that blames women for men\'s loneliness, and often spreads hatred of them.' },
+    ],
+    learned: [
+      { from: 'the-group-chat', text: 'Most men privately dislike rating women. Saying "not cool" usually says what others already think.' },
+      { from: 'not-cool-mate', text: "There's always a safe way to step in: say something, change the subject, get help, or check in later." },
+      { from: 'jokes-at-work', text: 'Sexual jokes about a colleague can be harassment. Saying so early often stops it.' },
+    ],
+  },
+  'porn/reality': {
+    words: [
+      { term: 'Performance', meaning: 'Porn is cast, scripted, filmed and edited to be watched. It is not a guide to real sex.' },
+      { term: 'Non-fatal strangulation', meaning: 'Pressure on the neck that restricts breathing or blood flow. It is a specific crime and can kill.' },
+    ],
+    learned: [
+      { from: 'its-normal-now', text: 'What is common in porn is not what people want. Choking can kill, and it is a crime.' },
+      { from: 'nobody-asks-in-porn', text: 'In porn the agreeing happens off camera. In real life, checking in is part of it.' },
+      { from: 'measuring-up', text: "Bodies and stamina on screen are picked and edited. They aren't a standard to meet." },
+    ],
+  },
+  'porn/habits': {
+    words: [
+      { term: 'Trigger', meaning: 'A time, place, mood or situation that sets off an urge, such as late at night in bed.' },
+      { term: 'Urge surfing', meaning: 'Noticing an urge and letting it rise and fall without acting on it.' },
+      { term: 'Swap', meaning: 'Something you do instead when an urge comes, such as a shower, a walk or a call.' },
+      { term: 'Slip', meaning: 'Going back to the old habit once. It is information about a trigger, not a failure.' },
+      { term: 'Escalation', meaning: 'Finding that ordinary material no longer holds your attention, and searching for more extreme things.' },
+    ],
+    learned: [
+      { from: 'phone-in-bed', text: 'Barriers work better than willpower. Charge your phone outside the bedroom.' },
+      { from: 'the-slip', text: 'A slip shows you a trigger you can plan for. Adjust, and carry on without shame.' },
+      { from: 'time-to-get-help', text: 'If you have tried and cannot cut down, that is exactly what a GP or therapist is for.' },
+    ],
+  },
+  'porn/sites': {
+    words: [
+      { term: 'Age verification', meaning: 'A check that someone is over 18 before they can see adult content. It has been required in the UK since July 2025.' },
+      { term: 'VPN', meaning: 'A service that hides where you are connecting from. It can lead to sites that ignore UK rules.' },
+      { term: 'Scareware', meaning: 'A fake warning that your device is infected, designed to scare you into calling a number or paying.' },
+      { term: 'Child sexual abuse material', meaning: 'Sexual images or videos of anyone under 18. It is illegal to make, have or share, and should be reported.' },
+      { term: 'Internet Watch Foundation', meaning: 'A UK charity that removes sexual images of children from the internet. Reports can be anonymous.' },
+    ],
+    learned: [
+      { from: 'prove-your-age', text: 'Never type card details into a pop-up on a site you do not know. If you did, call your bank straight away.' },
+      { from: 'your-device-is-infected', text: 'Real security warnings never come with a phone number to call. Close it, and restart if you need to.' },
+      { from: 'something-felt-wrong', text: 'If anyone may be under 18 or not consenting, stop, and report the link to the Internet Watch Foundation.' },
+      { from: 'looks-too-young', text: 'If anyone looks under 18, stop, do not copy it, and report the link to the Internet Watch Foundation.' },
+    ],
+  },
+  'porn/couples': {
+    words: [
+      { term: 'Shared decision', meaning: 'Something a couple chooses together, with either of them free to say no.' },
+      { term: 'Ultimatum', meaning: 'A demand with a threat attached: do this, or else. It tends to produce secrecy, not change.' },
+      { term: 'Relationship counselling', meaning: 'Talking with a trained counsellor, together or alone, about problems in a relationship. Relate is one service.' },
+      { term: 'Clothes-on conversation', meaning: 'Talking about sex at a calm time, away from the moment, when no is easy to say.' },
+    ],
+    learned: [
+      { from: 'something-you-saw', text: 'Seeing something in porn is not the same as your partner agreeing to it. Talk before, not during.' },
+      { from: 'their-viewing', text: 'Couples have different comfort levels. Talk about it calmly, without snooping and without ultimatums.' },
+      { from: 'second-best', text: 'When porn takes the place of closeness, it is a relationship issue, not a sign you are not enough.' },
+    ],
+  },
   'scams/tricks': {
     words: [
       { term: 'Social engineering', meaning: 'Tricking a person, not a computer: using hurry, fear, kindness or trust to get them to act.' },
@@ -43,22 +335,9 @@ export const takeaways: Record<string, Takeaways> = {
       { term: 'Red flag', meaning: 'A sign that something is wrong. One is a reason to slow down. Two are a reason to stop.' },
     ],
     learned: [
-      { from: 'ten-minutes-left', text: 'Hurry is a tool. If an offer can\'t survive a few minutes of checking, leave it.' },
+      { from: 'ten-minutes-left', text: "Hurry is a tool. If an offer can't survive a few minutes of checking, leave it." },
       { from: 'keep-this-between-us', text: 'Being told to keep money a secret is the reason to tell someone.' },
       { from: 'they-know-my-address', text: 'Knowing your details proves nothing. Hang up and call the number you looked up.' },
-    ],
-  },
-  'scams/rich': {
-    words: [
-      { term: 'Ponzi scheme', meaning: 'A scheme that pays earlier investors with money from later ones. It collapses when new money stops.' },
-      { term: 'Pyramid scheme', meaning: 'A scheme where you pay to join and earn mainly by bringing in other people.' },
-      { term: 'Guaranteed return', meaning: 'A promise that an investment can\'t lose. No honest investment can make it.' },
-      { term: 'FCA Firm Checker', meaning: 'A free tool from the Financial Conduct Authority that shows whether a financial firm is allowed to do what it is offering.' },
-    ],
-    learned: [
-      { from: 'the-screenshot', text: 'Ask how the person selling the secret gets paid. Often, it is by you.' },
-      { from: 'it-paid-out-once', text: 'A small win can be bait. Check the firm, not the balance on its screen.' },
-      { from: 'bring-two-friends', text: 'If the money comes from recruiting and not from a product, it has to run out.' },
     ],
   },
   'scams/messages': {
@@ -67,10 +346,13 @@ export const takeaways: Record<string, Takeaways> = {
       { term: 'Spoofing', meaning: 'Faking the name or number that shows up, so a call or text looks as if it comes from your bank.' },
       { term: '159', meaning: 'A short number that connects you straight to most UK banks.' },
       { term: '7726', meaning: 'The free number to forward scam texts to. It spells SPAM on a keypad.' },
+      { term: 'Two-step verification', meaning: 'A second check, such as a code on your phone, so a stolen password alone cannot open your account.' },
     ],
     learned: [
-      { from: 'the-safe-account', text: 'There is no such thing as a safe account. Hang up and call 159.' },
+      { from: 'account-will-be-deleted', text: 'Never log in through a link in a message. Check inside the real app.' },
+      { from: 'free-coins', text: 'Free coins or prizes in return for your login are a scam.' },
       { from: 'hi-mum', text: 'A new number asking for money? Ring the old number first.' },
+      { from: 'the-safe-account', text: 'There is no such thing as a safe account. Hang up and call 159.' },
       { from: 'a-tax-refund', text: 'Go to GOV.UK yourself, never through a link in a text.' },
     ],
   },
@@ -87,20 +369,7 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'paid-too-much', text: 'Trust the money in your account, never a picture of it.' },
     ],
   },
-  'scams/jobs': {
-    words: [
-      { term: 'Advance-fee scam', meaning: 'You pay a small amount first to get something bigger, which never comes.' },
-      { term: 'Task scam', meaning: 'Easy paid tasks, small payouts, then a fee to unlock money you can never withdraw.' },
-      { term: 'DBS check', meaning: 'A check of someone\'s criminal record, needed for some jobs. Be wary of anyone who wants the fee sent to them.' },
-      { term: 'Identity theft', meaning: 'Using your documents or details to open accounts or borrow money in your name.' },
-    ],
-    learned: [
-      { from: 'pay-for-the-check', text: 'A job pays you. If it asks for money first, ring the employer.' },
-      { from: 'like-and-earn', text: 'Easy money for easy tasks ends with you paying them.' },
-      { from: 'hired-in-an-hour', text: 'Don\'t send your ID until you know who is asking for it.' },
-    ],
-  },
-  'scams/people': {
+  'scams/impostors': {
     words: [
       { term: 'Romance scam', meaning: 'Someone builds a relationship online in order to ask for money.' },
       { term: 'Deepfake', meaning: 'A video, picture or voice made by AI to look or sound like a real person.' },
@@ -108,12 +377,12 @@ export const takeaways: Record<string, Takeaways> = {
       { term: 'Family password', meaning: 'A secret word agreed in advance, to check that a caller is who they say.' },
     ],
     learned: [
-      { from: 'never-on-video', text: 'However close it feels, send no money to anyone you haven\'t met.' },
+      { from: 'never-on-video', text: "However close it feels, send no money to anyone you haven't met." },
       { from: 'her-voice', text: 'A voice can be copied. Hang up and call the number you know.' },
       { from: 'just-share-your-screen', text: 'Never share your screen with someone whose number came from a pop-up.' },
     ],
   },
-  'scams/after': {
+  'scams/help': {
     words: [
       { term: 'Report Fraud', meaning: 'The national service for reporting fraud and cyber crime in England, Wales and Northern Ireland. It replaced Action Fraud.' },
       { term: 'Recovery scam', meaning: 'A second scam that offers to get your money back, for a fee.' },
@@ -126,357 +395,33 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'please-dont-tell', text: 'Kindness first, then the bank. Shame keeps people from getting help.' },
     ],
   },
-  // ---------------------------------------------------------------- consent
-  'consent/touch': {
+  'earning/riches': {
     words: [
-      { term: 'Bodily autonomy', meaning: 'The right to decide what happens to your own body, including who touches it and how.' },
-      { term: 'Boundary', meaning: 'A line someone sets about what they are comfortable with. It can be said in words or shown with their body.' },
-      { term: 'Non-verbal no', meaning: 'A no shown without words: stepping back, turning away, going stiff or quiet.' },
-      { term: 'Checking in', meaning: 'Asking a short, easy question before or during contact, such as "Hug or handshake?"' },
+      { term: 'Ponzi scheme', meaning: 'A scheme that pays earlier investors with money from later ones. It collapses when new money stops.' },
+      { term: 'Pyramid scheme', meaning: 'A scheme where you pay to join and earn mainly by bringing in other people.' },
+      { term: 'Guaranteed return', meaning: "A promise that an investment can't lose. No honest investment can make it." },
+      { term: 'FCA Firm Checker', meaning: 'A free tool from the Financial Conduct Authority that shows whether a financial firm is allowed to do what it is offering.' },
     ],
     learned: [
-      { from: 'hug-hello', text: 'A step back and an offered hand are an answer. Match what the other person shows you, without making a big moment of it.' },
-      { from: 'stop-means-stop', text: 'Stop means stop, even through laughter and even in a game. A word that only works sometimes is no use when it matters.' },
-      { from: 'offering-help', text: 'Wanting to help does not replace asking. Offer, then accept the answer, including no.' },
+      { from: 'the-screenshot', text: 'Ask how the person selling the secret gets paid. Often, it is by you.' },
+      { from: 'it-paid-out-once', text: 'A small win can be bait. Check the firm, not the balance on its screen.' },
+      { from: 'bring-two-friends', text: 'If the money comes from recruiting and not from a product, it has to run out.' },
     ],
   },
-  'consent/privacy': {
+  'earning/jobs': {
     words: [
-      { term: 'Digital consent', meaning: "Agreement to share someone's photo, message or information. It belongs to the person it is about." },
-      { term: 'In confidence', meaning: 'Told privately, on the understanding that you will not pass it on.' },
-      { term: 'Intimate image abuse', meaning: 'Sharing, or threatening to share, a sexual image of someone without their consent. It is a crime.' },
-      { term: 'Screenshot', meaning: 'A copy of what is on a screen. Once taken, the person in it loses control of where it goes.' },
+      { term: 'Advance-fee scam', meaning: 'You pay a small amount first to get something bigger, which never comes.' },
+      { term: 'Task scam', meaning: 'Easy paid tasks, small payouts, then a fee to unlock money you can never withdraw.' },
+      { term: 'DBS check', meaning: "A check of someone's criminal record, needed for some jobs. Be wary of anyone who wants the fee sent to them." },
+      { term: 'Identity theft', meaning: 'Using your documents or details to open accounts or borrow money in your name.' },
     ],
     learned: [
-      { from: 'group-photo', text: '"They did not say no" is not "they said yes". Ask before you post someone\'s face, and make no an easy answer.' },
-      { from: 'told-in-confidence', text: 'A secret shared with you is not yours to pass on, even as a hint. Point people back to the person it belongs to.' },
-      { from: 'forwarded-image', text: 'A photo sent to one person is for that person only. One voice saying "Not OK" can stop it spreading.' },
+      { from: 'pay-for-the-check', text: 'A job pays you. If it asks for money first, ring the employer.' },
+      { from: 'like-and-earn', text: 'Easy money for easy tasks ends with you paying them.' },
+      { from: 'hired-in-an-hour', text: "Don't send your ID until you know who is asking for it." },
     ],
   },
-  'consent/texting': {
-    words: [
-      { term: 'Soft no', meaning: 'A no said politely or indirectly, such as "Maybe another time", "Haha" or a change of subject.' },
-      { term: 'Leaving someone on read', meaning: 'Reading a message and not replying. Silence is an answer for now.' },
-      { term: 'Double texting', meaning: 'Sending more messages before the other person has replied. Repeated, it becomes pressure.' },
-      { term: 'Cyberflashing', meaning: 'Sending someone a sexual image of genitals they did not ask for. It can be a crime.' },
-    ],
-    learned: [
-      { from: 'left-on-read', text: 'Nobody owes you a reply. Ask once, clearly, and treat silence as not now.' },
-      { from: 'she-said-no', text: 'A no is an answer, not the start of a negotiation. Taking it well makes people feel safe being honest with you.' },
-      { from: 'unasked-photo', text: 'Consent applies on screens too. Ask before you send anything sexual.' },
-    ],
-  },
-  'consent/pressure': {
-    words: [
-      { term: 'Coercion', meaning: 'Getting someone to agree through pressure, guilt, threats or wearing them down. A yes given that way is not free.' },
-      { term: 'Power imbalance', meaning: 'When one person has control over something the other needs, such as their job, grades, housing or money.' },
-      { term: 'Freely given', meaning: 'Agreed by real choice, when saying no would cost nothing.' },
-      { term: 'Group pressure', meaning: 'When a crowd, a chant or a dare makes it hard for one person to say no.' },
-      { term: 'Strangulation', meaning: 'Putting pressure on someone\'s neck. It can kill, and in England and Wales it is a crime even if it leaves no mark.' },
-    ],
-    learned: [
-      { from: 'not-tonight', text: 'A relationship is not a standing yes. Asking until someone gives in, or sulking after a no, is pressure.' },
-      { from: 'the-manager', text: 'If you hold power over someone, they cannot freely say no to you. Do not put them on the spot.' },
-      { from: 'the-dare', text: 'A crowd can take away someone\'s freedom to say no. An easy way out, offered casually, is a kindness.' },
-    ],
-  },
-  'consent/nights': {
-    words: [
-      { term: 'Capacity', meaning: 'Being able to make a choice. Someone very drunk, asleep or unconscious does not have it.' },
-      { term: 'Spiking', meaning: 'Putting alcohol or drugs into someone\'s drink, or body, without their knowledge. It is a crime.' },
-      { term: 'Bystander', meaning: 'Someone who sees a situation and can choose to step in, get help or look away.' },
-      { term: 'The 4 Ds', meaning: 'Ways to step in safely: direct, distract, delegate (get someone else) or delay (check in afterwards).' },
-    ],
-    learned: [
-      { from: 'your-mate', text: 'If someone is too drunk to choose, they cannot consent. A friend is the person most likely to stop a friend.' },
-      { from: 'make-it-a-double', text: 'People decide what goes into their own bodies. Never add anything to a drink without the person knowing.' },
-      { from: 'the-spare-room', text: 'You do not need to be sure something is wrong to check in. Interrupt, ask directly, and find their friends.' },
-    ],
-  },
-  'consent/intimacy': {
-    words: [
-      { term: 'Enthusiastic consent', meaning: 'A yes someone actively wants to give, not one given to please you or to end the asking.' },
-      { term: 'Ongoing', meaning: 'Consent can be changed or taken back at any point, even after a yes.' },
-      { term: 'Conditional consent', meaning: 'A yes that depends on something, such as using a condom. Breaking the condition means there is no consent.' },
-      { term: 'Freezing', meaning: 'Going still and quiet when frightened or overwhelmed. It is not agreement.' },
-    ],
-    learned: [
-      { from: 'a-reluctant-yes', text: '"I guess so" is not the same as wanting to. Make the easy option the one that asks nothing of them.' },
-      { from: 'asleep', text: 'Someone who is asleep cannot consent, on a first night or after twenty years. Wait until they are awake, and ask.' },
-      { from: 'agreed-conditions', text: 'The conditions are part of the consent. Change what was agreed without telling them, and they have not agreed.' },
-    ],
-  },
-  'consent/yourself': {
-    words: [
-      { term: 'Habit loop', meaning: 'A cue (a time, place or mood), the habit itself, and the reward. Changing the cue is the easiest way in.' },
-      { term: 'Escalation', meaning: 'Finding that ordinary material no longer holds your attention, and searching for more extreme things.' },
-      { term: 'Ethical porn', meaning: 'Porn that names and pays its performers and shows them agreeing. A label alone does not prove it.' },
-      { term: 'Deepfake', meaning: 'A fake image or video made with software to look like a real person.' },
-    ],
-    learned: [
-      { from: 'every-night', text: 'The test is what it costs you, not how often. Changing the setup works better than shame or vows.' },
-      { from: 'who-made-this', text: 'Consent applies to the people on screen. If it looks leaked, secret or underage, close it and report it.' },
-      { from: 'the-fake', text: 'A fake sexual image of a real person is done to that person. "It isn\'t real" is not consent.' },
-    ],
-  },
-  'consent/relationships': {
-    words: [
-      { term: 'Shared decision', meaning: 'Something a couple chooses together, with either of them free to say no.' },
-      { term: 'Ultimatum', meaning: 'A demand with a threat attached: do this, or else. It tends to produce secrecy, not change.' },
-      { term: 'Relationship counselling', meaning: 'Talking with a trained counsellor, together or alone, about problems in a relationship. Relate is one service.' },
-      { term: 'Clothes-on conversation', meaning: 'Talking about sex at a calm time, away from the moment, when no is easy to say.' },
-    ],
-    learned: [
-      { from: 'something-you-saw', text: 'Seeing something in porn is not the same as your partner agreeing to it. Talk before, not during.' },
-      { from: 'their-viewing', text: 'Couples have different comfort levels. Talk about it calmly, without snooping and without ultimatums.' },
-      { from: 'second-best', text: 'When porn takes the place of closeness, it is a relationship issue, not a sign you are not enough.' },
-    ],
-  },
-
-  // ---------------------------------------------------------------- Respect
-  'respect-first/signals': {
-    words: [
-      { term: 'Misperception', meaning: 'Reading interest that is not there. Research finds men often mistake friendliness for sexual interest.' },
-      { term: 'Signal', meaning: 'Something you notice, such as a smile or eye contact. It usually means much less than it feels like.' },
-      { term: 'No-for-now signs', meaning: 'Short answers, slow replies, checking a phone, turning away or a friend stepping in.' },
-      { term: 'A clear ask', meaning: 'A simple question that is easy to say no to, such as "Would you like to swap numbers?"' },
-    ],
-    learned: [
-      { from: 'friendly-barista', text: 'People at work are paid to be pleasant and cannot walk away. Friendly is not interested.' },
-      { from: 'short-replies', text: 'Short, slow replies usually mean no for now. Ask once, then let it go warmly.' },
-      { from: 'her-friend-steps-in', text: 'A friend stepping in is one of the clearest signals there is. A warm goodbye shows you noticed.' },
-    ],
-  },
-  'respect-first/consent': {
-    words: [
-      { term: 'Consent (in law)', meaning: 'Agreeing by choice, with the freedom and capacity to make that choice.' },
-      { term: 'Age of consent', meaning: 'The age at which someone can legally agree to sexual activity. In England and Wales it is 16.' },
-      { term: 'Reasonable belief', meaning: 'The law asks whether a belief that someone consented was reasonable, and what was done to check.' },
-      { term: 'Pressure', meaning: 'Anything that makes no harder to say, including from friends. It cancels consent.' },
-    ],
-    learned: [
-      { from: 'things-go-quiet', text: 'Silence and freezing are not yes. If someone goes quiet or still, stop and ask.' },
-      { from: 'yes-earlier-drunk-now', text: 'A yes from earlier does not carry over. Someone very drunk may not be able to choose at all.' },
-      { from: 'shes-fifteen', text: 'Under 16, nobody can consent, whatever they say. If you are the older one, stepping back is on you.' },
-    ],
-  },
-  'respect-first/people': {
-    words: [
-      { term: 'Street harassment', meaning: 'Unwanted comments, whistles, beeping or following in public. It can feel threatening, whatever is meant.' },
-      { term: 'Objectifying', meaning: 'Treating a person as a body to be rated or commented on, rather than as a person.' },
-      { term: 'Giving space', meaning: 'Crossing the road, slowing down or keeping your distance so someone feels safe.' },
-      { term: 'Harassment at work', meaning: 'Unwanted conduct, including sexual jokes, that creates a hostile environment. It can be unlawful.' },
-      { term: 'Incel', meaning: 'Short for "involuntary celibate": an online sub-culture that blames women for men\'s loneliness, and often spreads hatred of them.' },
-    ],
-    learned: [
-      { from: 'walking-home-late', text: 'She cannot know your intentions. A small step from you, like crossing the road, costs nothing.' },
-      { from: 'the-group-chat', text: 'Most men privately dislike rating women. Saying "not cool" usually says what others already think.' },
-      { from: 'hey-gorgeous', text: 'Speak to your friend, not about her. "Mate, leave it" is enough.' },
-    ],
-  },
-  'respect-first/porn': {
-    words: [
-      { term: 'Performance', meaning: 'Porn is cast, scripted, filmed and edited to be watched. It is not a guide to real sex.' },
-      { term: 'Non-fatal strangulation', meaning: 'Pressure on the neck that restricts breathing or blood flow. It is a specific crime and can kill.' },
-      { term: 'Internet Watch Foundation', meaning: 'A UK charity that removes sexual images of children from the internet. Reports can be anonymous.' },
-      { term: 'Stop It Now', meaning: 'A confidential, anonymous helpline for anyone worried about their own thoughts or viewing.' },
-      { term: 'Strangulation', meaning: 'Putting pressure on someone\'s neck. Porn can make it look routine, but it can kill, and it is a crime even if it leaves no mark.' },
-    ],
-    learned: [
-      { from: 'its-normal-now', text: 'What is common in porn is not what people want. Choking can kill, and it is a crime.' },
-      { from: 'nobody-asks-in-porn', text: 'In porn the agreeing happens off camera. In real life, checking in is part of it.' },
-      { from: 'something-felt-wrong', text: 'If anyone may be under 18 or not consenting, stop, and report the link to the Internet Watch Foundation.' },
-    ],
-  },
-  'respect-first/habit': {
-    words: [
-      { term: 'Trigger', meaning: 'A time, place, mood or situation that sets off an urge, such as late at night in bed.' },
-      { term: 'Urge surfing', meaning: 'Noticing an urge and letting it rise and fall without acting on it.' },
-      { term: 'Swap', meaning: 'Something you do instead when an urge comes, such as a shower, a walk or a call.' },
-      { term: 'Slip', meaning: 'Going back to the old habit once. It is information about a trigger, not a failure.' },
-    ],
-    learned: [
-      { from: 'phone-in-bed', text: 'Barriers work better than willpower. Charge your phone outside the bedroom.' },
-      { from: 'the-slip', text: 'A slip shows you a trigger you can plan for. Adjust, and carry on without shame.' },
-      { from: 'time-to-get-help', text: 'If you have tried and cannot cut down, that is exactly what a GP or therapist is for.' },
-    ],
-  },
-
-  // ---------------------------------------------------------------- online
-  'online/apps': {
-    words: [
-      { term: 'Catfish', meaning: 'Someone who pretends to be a different person online, often using stolen photos.' },
-      { term: 'Romance scam', meaning: 'A fake relationship built over weeks to ask for money, usually after a sudden "emergency".' },
-      { term: 'Reverse image search', meaning: 'Searching the internet with a photo to see where else it appears.' },
-      { term: 'Safety plan', meaning: 'Meeting in public, telling a friend the plan, and getting yourself home.' },
-    ],
-    learned: [
-      { from: 'the-perfect-match', text: 'A real person can manage a two-minute video call. Until they have, do not meet.' },
-      { from: 'the-flight-home', text: 'Anyone you have only met online who asks for money is a scammer, however real it feels.' },
-      { from: 'dinner-at-mine', text: 'A video call shows someone is real, not that they are safe. First dates happen in public.' },
-    ],
-  },
-  'online/snap': {
-    words: [
-      { term: 'Snap Map', meaning: 'A Snapchat map that can show your location to your friends list.' },
-      { term: 'Ghost Mode', meaning: 'A Snap Map setting that hides your location from everyone.' },
-      { term: 'Quick Add', meaning: 'Snapchat suggesting people to add, often because of friends in common. It does not mean you know them.' },
-      { term: 'Streak', meaning: 'A count of the days in a row two people have snapped each other. It is designed to keep you opening the app.' },
-    ],
-    learned: [
-      { from: 'on-the-map', text: '"Friends" includes people you barely know. Share your location only with people you trust in real life.' },
-      { from: 'quick-add', text: 'Mutual friends do not make someone safe. If they rush to private questions or photos, block and report.' },
-      { from: 'share-your-location', text: 'Needing to know where a partner is all the time is control, not care.' },
-    ],
-  },
-  'online/nudes': {
-    words: [
-      { term: 'Sextortion', meaning: 'Threatening to share someone\'s sexual images unless they pay or send more. It is a crime.' },
-      { term: 'CEOP', meaning: 'The part of the National Crime Agency that protects children from sexual abuse online. Young people, and adults worried about a child, can report to it.' },
-      { term: 'Report Remove', meaning: 'A tool from Childline and the Internet Watch Foundation that helps under-18s get nude images taken down.' },
-      { term: 'StopNCII.org', meaning: 'A tool for adults that makes a digital fingerprint of an intimate image on your own phone, so taking-part sites can block it.' },
-    ],
-    learned: [
-      { from: 'if-you-trusted-me', text: 'You never owe anyone a nude. Pressure is a red flag, and under 18 it is also illegal.' },
-      { from: 'the-new-follower', text: 'If someone threatens to share your images: do not pay, stop replying, keep the evidence and get help.' },
-      { from: 'made-by-an-app', text: 'A fake nude of a real person causes real harm. Never pass it on, and tell someone who can get it removed.' },
-    ],
-  },
-  'online/adult-sites': {
-    words: [
-      { term: 'Age verification', meaning: 'A check that someone is over 18 before they can see adult content. It has been required in the UK since July 2025.' },
-      { term: 'VPN', meaning: 'A service that hides where you are connecting from. It can lead to sites that ignore UK rules.' },
-      { term: 'Scareware', meaning: 'A fake warning that your device is infected, designed to scare you into calling a number or paying.' },
-      { term: 'Child sexual abuse material', meaning: 'Sexual images or videos of anyone under 18. It is illegal to make, have or share, and should be reported.' },
-    ],
-    learned: [
-      { from: 'prove-your-age', text: 'Never type card details into a pop-up on a site you do not know. If you did, call your bank straight away.' },
-      { from: 'your-device-is-infected', text: 'Real security warnings never come with a phone number to call. Close it, and restart if you need to.' },
-      { from: 'looks-too-young', text: 'If anyone looks under 18, stop, do not copy it, and report the link to the Internet Watch Foundation.' },
-    ],
-  },
-  'online/hooking-up': {
-    words: [
-      { term: 'STI', meaning: 'Sexually transmitted infection. Many, such as chlamydia, often have no symptoms.' },
-      { term: 'Emergency contraception', meaning: 'The morning-after pill, or a coil, used after sex to prevent pregnancy. Sooner is better.' },
-      { term: 'U=U', meaning: 'Undetectable equals untransmittable: HIV that is undetectable on treatment cannot be passed on through sex.' },
-      { term: 'PrEP', meaning: 'A medicine taken by people without HIV to prevent getting it.' },
-    ],
-    learned: [
-      { from: 'no-symptoms', text: 'Most STIs have no symptoms. Test with each new partner: it is free and confidential.' },
-      { from: 'it-split', text: 'After a split condom, get the morning-after pill as soon as you can, and plan an STI test.' },
-      { from: 'undetectable', text: 'Undetectable means untransmittable. Thank someone for trusting you, and keep it private.' },
-    ],
-  },
-  'online/feeds': {
-    words: [
-      { term: 'Algorithm', meaning: 'The rules an app uses to choose what to show you next, usually whatever keeps you watching.' },
-      { term: 'Rage bait', meaning: 'Content made to make you angry, because anger gets comments, shares and money.' },
-      { term: 'Pile-on', meaning: 'Lots of people joining in to criticise or mock one person online.' },
-      { term: 'Manosphere', meaning: 'Online spaces and influencers that sell anger at women as confidence and success.' },
-      { term: 'AI companion', meaning: 'A chatbot designed to act like a friend or partner. It can sound caring, but it has no feelings, and some are built to keep you paying.' },
-    ],
-    learned: [
-      { from: 'high-value-men', text: 'Curious questions beat lectures. Ask what draws them in, then talk about who profits from the anger.' },
-      { from: 'the-pile-on', text: 'Do not add to a pile-on. A report and one kind message can change how someone\'s day feels.' },
-      { from: 'seven-hours', text: 'Small, specific changes beat big promises. Start with one app or one room.' },
-    ],
-  },
-
-  'consent/family': {
-    words: [
-      { term: 'Forced marriage', meaning: 'A marriage that one or both people do not freely agree to. It is illegal in the UK.' },
-      { term: 'FGM', meaning: "Female genital mutilation: cutting or injuring a girl's genitals for no medical reason. It is child abuse, and illegal in the UK." },
-      { term: 'Honour-based abuse', meaning: "Abuse carried out to protect a family's or community's so-called honour." },
-      { term: 'Virginity testing', meaning: 'Examining someone to "check" whether they are a virgin. It is illegal in England, as is hymenoplasty.' },
-    ],
-    learned: [
-      { from: 'a-wedding-abroad', text: 'Forced marriage, and causing anyone under 18 to marry, is illegal. Get expert help before someone is taken abroad.' },
-      { from: 'a-special-ceremony', text: 'FGM is child abuse. Tell a teacher, the police or the NSPCC FGM helpline before the trip.' },
-      { from: 'proof-for-the-family', text: 'Virginity testing and hymenoplasty are illegal in England. Confidential help is available.' },
-    ],
-  },
-
-  // ---------------------------------------------------------------- growing up online (13+)
-  'online-teen/chat': {
-    words: [
-      { term: 'Pile-on', meaning: 'When lots of people join in against one person. Each laugh or comment adds to it.' },
-      { term: 'Bystander', meaning: 'Someone who sees something happen. Bystanders can make it worse by joining in, or better by stepping in or telling someone.' },
-      { term: 'Public space', meaning: 'Anywhere you cannot control who sees what you share. A big group chat counts.' },
-      { term: 'Screenshot', meaning: 'A copy of what is on a screen. Once taken, it can be shared anywhere, forever.' },
-    ],
-    learned: [
-      { from: 'not-funny', text: 'A laughing react in a group chat is a vote. Check on the person targeted, and tell an adult who can act.' },
-      { from: 'drop-your-address', text: 'Keep personal details, like your address, for private messages with people you know.' },
-      { from: 'not-yours-to-share', text: 'A friend\'s private messages are theirs. "It\'s not mine to share" is enough.' },
-    ],
-  },
-  'online-teen/nudes': {
-    words: [
-      { term: 'Nude', meaning: 'A naked or sexual photo or video. Under 18, it is illegal to make, keep or share one, even of yourself.' },
-      { term: 'Report Remove', meaning: 'A tool from Childline and the Internet Watch Foundation that helps under-18s get sexual images of themselves taken down.' },
-      { term: 'Designated safeguarding lead', meaning: 'The member of staff whose job includes keeping pupils safe. You can go to them with worries like these.' },
-      { term: 'Consent', meaning: 'Agreeing by choice, with the freedom and capacity to choose. Pressure is not consent.' },
-    ],
-    learned: [
-      { from: 'send-one-back', text: 'You never owe anyone a nude, and under 18 sending one is illegal. A clear no is enough.' },
-      { from: 'pass-it-on', text: "If you're sent someone's nude, don't forward or save it. Tell a trusted adult." },
-      { from: 'its-out-there', text: "If an image of you is shared, it's not your fault. Tell an adult, and use Report Remove." },
-    ],
-  },
-  'online-teen/scams': {
-    words: [
-      { term: 'Phishing', meaning: 'A fake message or website made to trick you into giving away a password or personal details.' },
-      { term: 'Two-step verification', meaning: 'A second check, such as a code on your phone, so a stolen password alone cannot open your account.' },
-      { term: 'Sextortion', meaning: "Threatening to share someone's sexual images unless they pay or send more. It is a crime." },
-      { term: 'Evidence', meaning: 'Screenshots of messages, usernames and times. Keep it before you block, so the police can act.' },
-    ],
-    learned: [
-      { from: 'account-will-be-deleted', text: 'Never log in through a link in a message. Check inside the real app.' },
-      { from: 'pay-or-i-post-it', text: "If someone threatens to share your images, don't pay. Keep the evidence and tell an adult." },
-      { from: 'free-coins', text: 'Free coins or prizes in return for your login are a scam.' },
-    ],
-  },
-  'online-teen/ai': {
-    words: [
-      { term: 'Deepfake', meaning: 'A video, picture or voice made or changed by AI to show someone doing or saying something they never did.' },
-      { term: '"Nudify" app', meaning: 'An app that makes fake nude images from ordinary photos. Making one of anyone under 18 is a crime.' },
-      { term: 'AI companion', meaning: 'A chatbot designed to act like a friend or partner. It can sound caring, but it has no feelings.' },
-      { term: 'Source', meaning: 'Where something first came from. Checking the source is one of the best ways to spot a fake.' },
-    ],
-    learned: [
-      { from: 'not-her-voice', text: "Voices and videos can be faked. Don't share something that could wreck someone's reputation." },
-      { from: 'want-me-to-do-anyone', text: 'Fake nudes cause real harm. Say no, and tell a teacher.' },
-      { from: 'always-there-for-you', text: 'If an app makes you feel guilty for seeing real people, close it and talk to someone.' },
-    ],
-  },
-  'online-teen/strangers': {
-    words: [
-      { term: 'Grooming', meaning: 'When someone builds trust with a young person, often with gifts, attention and secrets, in order to abuse or exploit them.' },
-      { term: 'Location sharing', meaning: 'Letting an app show where you are. Keep it to people you know in real life, or turn it off.' },
-      { term: 'CEOP', meaning: 'Part of the National Crime Agency. You can report online sexual abuse or worrying contact to it.' },
-      { term: 'Trusted adult', meaning: 'An adult you feel safe with, such as a parent, carer, teacher or coach, who can help you act.' },
-    ],
-    learned: [
-      { from: 'nice-house', text: 'Share your location only with people you know and trust in real life.' },
-      { from: 'our-secret', text: 'Gifts and "don\'t tell your parents" are warning signs. Tell a trusted adult.' },
-      { from: 'just-us', text: 'Never meet someone you only know online without a trusted adult knowing.' },
-    ],
-  },
-  'online-teen/feeds': {
-    words: [
-      { term: 'Algorithm', meaning: 'The rules an app uses to choose what to show you next. It learns from what you watch.' },
-      { term: 'Misogyny', meaning: 'Dislike of, or prejudice against, women and girls.' },
-      { term: 'Autoplay', meaning: 'When the next video starts by itself, so there is no natural place to stop.' },
-      { term: 'Filter', meaning: 'An effect that changes how a photo looks, often smoothing skin or changing shapes.' },
-    ],
-    learned: [
-      { from: 'alpha-talk', text: "Misogyny gets clicks. Don't share it, and talk to a friend who is getting pulled in." },
-      { from: 'not-like-them', text: 'Feeds are full of edited photos. Unfollow what makes you feel worse, and talk to someone.' },
-      { from: 'one-more-video', text: 'A phone outside your room at night beats willpower.' },
-    ],
-  },
-  'online-teen/exploitation': {
+  'earning/exploitation': {
     words: [
       { term: 'Money mule', meaning: 'Someone whose bank account is used to move stolen money. It is a crime.' },
       { term: 'County lines', meaning: 'When criminals use young people to carry drugs or money from one area to another.' },
@@ -489,21 +434,6 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'you-owe-us', text: 'A sudden debt is a trap, not your fault. Tell an adult, or call 999 if you are in danger.' },
     ],
   },
-
-  // ---------------------------------------------------------------- race and equality
-  'racism/online': {
-    words: [
-      { term: 'Racist stereotype', meaning: 'A fixed, unfair idea about people because of their race. Jokes built on them still do harm.' },
-      { term: 'Amplifying', meaning: 'Spreading something further, for example by sharing or replying, even to criticise it.' },
-      { term: 'Hate crime', meaning: 'A crime that is motivated by hostility to someone\'s race, religion, sexuality, disability or gender identity. It can be reported to the police or True Vision.' },
-      { term: 'A real apology', meaning: 'Saying sorry for what you did, not for how someone felt, and putting it right.' },
-    ],
-    learned: [
-      { from: 'the-meme', text: 'A racist joke in a group chat tests everyone in it. "Not funny" said out loud does more than private sympathy.' },
-      { from: 'the-comments', text: 'Do not amplify abuse and do not feed it. Report it, and add your voice to the support.' },
-      { from: 'your-old-post', text: 'When someone tells you something hurt, thank them, apologise for the thing itself, and fix it.' },
-    ],
-  },
   'racism/everyday': {
     words: [
       { term: 'Microaggression', meaning: 'A small, everyday remark or action that singles someone out because of their race, often without meaning to.' },
@@ -514,20 +444,20 @@ export const takeaways: Record<string, Takeaways> = {
     learned: [
       { from: 'on-the-bus', text: 'Go to the person, not the abuser. Sit with them, speak to them, and get help.' },
       { from: 'really-from', text: 'If someone tells you where they are from, that is the answer. Curiosity is not a reason to sort people.' },
-      { from: 'the-letting-agent', text: 'Refusing someone a home because of race or nationality is unlawful. Write it down, and support them to decide what to do.' },
+      { from: 'dinner-table', text: 'You do not have to win the argument. One calm "I don\'t agree" shows the children it is not the family\'s view.' },
     ],
   },
-  'racism/family': {
+  'racism/online': {
     words: [
-      { term: 'Colourism', meaning: 'Treating lighter skin as better than darker skin, including within the same community or family.' },
-      { term: 'Colour-blind approach', meaning: 'Refusing to talk about skin colour. It leaves children to make sense of difference on their own.' },
-      { term: 'Modelling', meaning: 'Children learn what is normal by watching what the adults they love say and do.' },
-      { term: 'Calling in', meaning: 'Challenging someone calmly and privately, as someone who cares about them.' },
+      { term: 'Racist stereotype', meaning: 'A fixed, unfair idea about people because of their race. Jokes built on them still do harm.' },
+      { term: 'Amplifying', meaning: 'Spreading something further, for example by sharing or replying, even to criticise it.' },
+      { term: 'Hate crime', meaning: "A crime that is motivated by hostility to someone's race, religion, sexuality, disability or gender identity. It can be reported to the police or True Vision." },
+      { term: 'A real apology', meaning: 'Saying sorry for what you did, not for how someone felt, and putting it right.' },
     ],
     learned: [
-      { from: 'dinner-table', text: 'You do not have to win the argument. One calm "I don\'t agree" shows the children it is not the family\'s view.' },
-      { from: 'too-dark', text: 'Praise for lighter skin teaches a child that darker skin is worse. Say, there and then, that their skin is right as it is.' },
-      { from: 'because-shes-brown', text: 'Young children notice skin colour early. Talk about it calmly, and find out where an idea came from.' },
+      { from: 'the-meme', text: 'A racist joke in a group chat tests everyone in it. "Not funny" said out loud does more than private sympathy.' },
+      { from: 'the-comments', text: 'Do not amplify abuse and do not feed it. Report it, and add your voice to the support.' },
+      { from: 'your-old-post', text: 'When someone tells you something hurt, thank them, apologise for the thing itself, and fix it.' },
     ],
   },
   'racism/work': {
@@ -540,11 +470,35 @@ export const takeaways: Record<string, Takeaways> = {
     learned: [
       { from: 'watch-those-two', text: 'Ask "What did they actually do?" and treat every customer the same way.' },
       { from: 'the-cv-pile', text: 'Bring decisions back to the evidence: the same criteria, applied to everyone.' },
-      { from: 'say-my-name', text: 'A person\'s name is theirs. Ask how to say it, practise it, and use it.' },
+      { from: 'say-my-name', text: "A person's name is theirs. Ask how to say it, practise it, and use it." },
     ],
   },
-
-  // ---------------------------------------------------------------- parenting: newborn
+  'racism/family': {
+    words: [
+      { term: 'Colourism', meaning: 'Treating lighter skin as better than darker skin, including within the same community or family.' },
+      { term: 'Colour-blind approach', meaning: 'Refusing to talk about skin colour. It leaves children to make sense of difference on their own.' },
+      { term: 'Modelling', meaning: 'Children learn what is normal by watching what the adults they love say and do.' },
+      { term: 'Calling in', meaning: 'Challenging someone calmly and privately, as someone who cares about them.' },
+    ],
+    learned: [
+      { from: 'too-dark', text: 'Praise for lighter skin teaches a child that darker skin is worse. Say, there and then, that their skin is right as it is.' },
+      { from: 'because-shes-brown', text: 'Young children notice skin colour early. Talk about it calmly, and find out where an idea came from.' },
+      { from: 'said-it-at-school', text: 'Children repeat words before they understand them. Explain what it means and who it hurts, and help them put it right.' },
+    ],
+  },
+  'interview/video': {
+    words: [
+      { term: 'Recorded video interview', meaning: 'An interview where you record answers to questions on screen, with no one watching live.' },
+      { term: 'Preparation time', meaning: 'The seconds you get to think before recording starts.' },
+      { term: 'Framing', meaning: 'How you appear on camera: face lit, eyes near the top of the screen, a plain background.' },
+      { term: 'Retake', meaning: 'A second attempt at an answer. Some platforms allow them; ask if the technology failed.' },
+    ],
+    learned: [
+      { from: 'reading-from-a-script', text: 'Use short notes, not a script, and talk to the camera.' },
+      { from: 'it-froze', text: 'If the technology fails, record what happened and contact the employer straight away.' },
+      { from: 'the-practice-question', text: 'Use the practice question to check your sound, light and timing.' },
+    ],
+  },
   'parent-newborn/safety': {
     words: [
       { term: 'Safer sleep', meaning: 'On their back, in their own clear cot or Moses basket, for every sleep, day and night.' },
@@ -575,8 +529,8 @@ export const takeaways: Record<string, Takeaways> = {
     words: [
       { term: 'Responsive feeding', meaning: 'Feeding when your baby shows hunger, by breast or bottle, rather than to a strict clock.' },
       { term: 'Vitamin D drops', meaning: 'A daily supplement the NHS advises for breastfed babies from birth.' },
-      { term: '6 to 8 week check', meaning: 'A GP check of your baby\'s heart, hips, eyes and more, with a check-up for the birth parent too.' },
-      { term: 'The red book', meaning: 'Your baby\'s personal child health record, for weights, checks and vaccinations. Some areas now use an app.' },
+      { term: '6 to 8 week check', meaning: "A GP check of your baby's heart, hips, eyes and more, with a check-up for the birth parent too." },
+      { term: 'The red book', meaning: "Your baby's personal child health record, for weights, checks and vaccinations. Some areas now use an app." },
     ],
     learned: [
       { from: 'feeding-comments', text: 'A fed baby is the goal. How you feed is your decision, made with your midwife or health visitor.' },
@@ -584,12 +538,10 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'vitamin-d', text: 'Breast milk is ideal, but breastfed babies still need daily vitamin D drops from birth.' },
     ],
   },
-
-  // ---------------------------------------------------------------- parenting: baby
   'parent-baby/safety': {
     words: [
-      { term: 'Choking hazard', meaning: 'Small, round or hard foods and objects that can block a young child\'s airway, such as whole grapes.' },
-      { term: 'Childproofing', meaning: 'Making your home safer from a baby\'s height: gates, secured furniture and dangerous things up high.' },
+      { term: 'Choking hazard', meaning: "Small, round or hard foods and objects that can block a young child's airway, such as whole grapes." },
+      { term: 'Childproofing', meaning: "Making your home safer from a baby's height: gates, secured furniture and dangerous things up high." },
       { term: 'Car seat law', meaning: 'Children must use a suitable car seat until they are 12 or 135cm tall, on every journey.' },
       { term: 'Scald', meaning: 'A burn from hot liquid or steam. A hot drink can scald a baby badly, even some time after it was made.' },
     ],
@@ -622,21 +574,19 @@ export const takeaways: Record<string, Takeaways> = {
     learned: [
       { from: 'not-crawling', text: 'Babies reach milestones at different ages. Ask your health visitor, not the internet or other parents.' },
       { from: 'too-early-solids', text: 'Advice changes as research does. Start solids at around 6 months, when your baby is ready.' },
-      { from: 'teething', text: 'Nothing around a baby\'s neck, ever. For teething, offer something cool and firm to chew.' },
+      { from: 'teething', text: "Nothing around a baby's neck, ever. For teething, offer something cool and firm to chew." },
     ],
   },
-
-  // ---------------------------------------------------------------- parenting: toddler
   'parent-toddler/safety': {
     words: [
-      { term: 'Button battery', meaning: 'A small round battery. If swallowed, it can burn through a child\'s food pipe within hours.' },
+      { term: 'Button battery', meaning: "A small round battery. If swallowed, it can burn through a child's food pipe within hours." },
       { term: 'Active supervision', meaning: 'Watching closely and staying within reach, not just being nearby.' },
       { term: 'Silent drowning', meaning: 'Young children can drown quickly and quietly, in very shallow water.' },
       { term: 'Looped cord', meaning: 'A blind or curtain cord that hangs in a loop. It can strangle a young child.' },
     ],
     learned: [
       { from: 'button-battery', text: 'If a button battery might have been swallowed, go to A&E straight away. Do not wait for symptoms.' },
-      { from: 'water-safety', text: 'Near water, stay within arm\'s reach and watch all the time. Empty paddling pools after use.' },
+      { from: 'water-safety', text: "Near water, stay within arm's reach and watch all the time. Empty paddling pools after use." },
       { from: 'blind-cord', text: 'Keep cots away from windows, and blind cords high out of reach.' },
     ],
   },
@@ -668,7 +618,7 @@ export const takeaways: Record<string, Takeaways> = {
   },
   'parent-toddler/values': {
     words: [
-      { term: 'Turn-taking', meaning: 'Waiting for a turn, with an adult\'s help. It is the first step towards sharing.' },
+      { term: 'Turn-taking', meaning: "Waiting for a turn, with an adult's help. It is the first step towards sharing." },
       { term: 'Consistency', meaning: 'Responding to the same behaviour in the same way, every time, at home and at nursery.' },
       { term: 'Modelling', meaning: 'Showing a child what to do by doing it yourself, such as saying sorry.' },
       { term: 'Empathy', meaning: 'Understanding how someone else feels. Toddlers learn it by watching how adults respond.' },
@@ -679,11 +629,9 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'say-sorry', text: 'Check on the hurt child together, and show them how to say sorry yourself.' },
     ],
   },
-
-  // ---------------------------------------------------------------- parenting: pre-school
   'parent-preschool/safety': {
     words: [
-      { term: 'PANTS', meaning: 'The NSPCC\'s simple rules for teaching children that their body belongs to them and which secrets to tell.' },
+      { term: 'PANTS', meaning: "The NSPCC's simple rules for teaching children that their body belongs to them and which secrets to tell." },
       { term: 'Safe adult', meaning: 'A person a lost child can ask for help, such as a shop worker in uniform or a parent with children.' },
       { term: 'Stop, look, listen', meaning: 'The road safety routine to practise with young children on every walk.' },
       { term: 'SPF', meaning: 'Sun protection factor. The NHS advises at least SPF 30, with four or five stars for UVA.' },
@@ -709,14 +657,14 @@ export const takeaways: Record<string, Takeaways> = {
   },
   'parent-preschool/growing': {
     words: [
-      { term: 'Bedwetting', meaning: 'Wetting the bed at night. It is common in under-5s and is not a child\'s fault.' },
+      { term: 'Bedwetting', meaning: "Wetting the bed at night. It is common in under-5s and is not a child's fault." },
       { term: 'Transition warning', meaning: 'Telling a child before something ends, such as "Five more minutes", so it is less of a shock.' },
       { term: 'Bedtime routine', meaning: 'The same calm steps at the same time every night, which help children sleep.' },
       { term: 'Weaning off a dummy', meaning: 'Helping a child stop using a dummy, with warning and a plan rather than suddenly.' },
     ],
     learned: [
       { from: 'screen-meltdown', text: 'Make screen time predictable: warnings before it ends, and no screens the hour before bed.' },
-      { from: 'bedwetting', text: 'Bedwetting is common and not a child\'s fault. Keep it calm, and see the GP if it continues after five.' },
+      { from: 'bedwetting', text: "Bedwetting is common and not a child's fault. Keep it calm, and see the GP if it continues after five." },
       { from: 'out-of-bed', text: 'A calm routine and quick, boring returns to bed work better than battles.' },
     ],
   },
@@ -728,17 +676,15 @@ export const takeaways: Record<string, Takeaways> = {
       { term: 'Gender stereotypes', meaning: 'Fixed ideas about what boys or girls should like or do. They narrow what children let themselves enjoy.' },
     ],
     learned: [
-      { from: 'loud-question', text: 'Answer children\'s questions about difference simply and kindly. It teaches them difference is ordinary.' },
+      { from: 'loud-question', text: "Answer children's questions about difference simply and kindly. It teaches them difference is ordinary." },
       { from: 'the-fib', text: 'Make the truth safe to tell. Deal calmly with what happened, and praise honesty when you see it.' },
       { from: 'sparkly-shoes', text: 'Clothes, colours and toys are for everyone. Children feel braver when the adults at home are on their side.' },
     ],
   },
-
-  // ---------------------------------------------------------------- parenting: school age
   'parent-school/safety': {
     words: [
       { term: 'Grooming', meaning: 'Building trust with a child in order to abuse them, often with gifts, flattery and secrets.' },
-      { term: 'Parental controls', meaning: 'Settings that filter content and limit apps on a child\'s device. No filter catches everything.' },
+      { term: 'Parental controls', meaning: "Settings that filter content and limit apps on a child's device. No filter catches everything." },
       { term: 'Home alone', meaning: 'The law sets no age, but it is an offence to leave a child alone if it puts them at risk.' },
       { term: 'No-trouble promise', meaning: 'Telling a child in advance that they will not be punished for telling you about something that worried them.' },
     ],
@@ -757,7 +703,7 @@ export const takeaways: Record<string, Takeaways> = {
     ],
     learned: [
       { from: 'left-out', text: 'When your child tells you about bullying, listen to everything first, then agree a plan with them.' },
-      { from: 'the-hamster', text: 'A pet\'s death is often a first loss. Be honest, let them be sad, and help them say goodbye.' },
+      { from: 'the-hamster', text: "A pet's death is often a first loss. Be honest, let them be sad, and help them say goodbye." },
       { from: 'telling-the-children', text: 'Tell children about a separation together, simply. They never have to choose between you.' },
     ],
   },
@@ -787,12 +733,10 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'so-clever', text: 'Praise what children do, such as effort and persistence, more than what they are.' },
     ],
   },
-
-  // ---------------------------------------------------------------- parenting: teenagers
   'parent-teen/safety': {
     words: [
       { term: 'No-lecture lift', meaning: 'A promise to collect your teenager any time, from anywhere, with the telling-off saved for later, if at all.' },
-      { term: 'Sextortion', meaning: 'Threatening to share someone\'s sexual images unless they pay or send more. Teenage boys are often targeted.' },
+      { term: 'Sextortion', meaning: "Threatening to share someone's sexual images unless they pay or send more. Teenage boys are often targeted." },
       { term: 'Report Remove', meaning: 'A Childline and Internet Watch Foundation tool that helps under-18s get nude images taken down.' },
       { term: '101', meaning: 'The police number for when it is not an emergency. Use 999 if someone is in danger now.' },
     ],
@@ -818,7 +762,7 @@ export const takeaways: Record<string, Takeaways> = {
   'parent-teen/growing': {
     words: [
       { term: 'Emotionally based school avoidance', meaning: 'When anxiety or another difficulty makes it very hard for a child to go to school.' },
-      { term: 'Pastoral team', meaning: 'The school staff who support pupils\' wellbeing.' },
+      { term: 'Pastoral team', meaning: "The school staff who support pupils' wellbeing." },
       { term: 'Apprenticeship', meaning: 'A paid job with training that leads to a recognised qualification.' },
       { term: 'Resit', meaning: 'Taking an exam again. In England, students who do not get a grade 4 in GCSE maths or English usually keep studying them.' },
     ],
@@ -841,8 +785,6 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'the-influencer', text: 'Stay curious and keep talking. Shame pushes boys towards the people who say only they understand them.' },
     ],
   },
-
-  // ---------------------------------------------------------------- parenting: adoption, fostering and kinship
   'parent-adoption/identity': {
     words: [
       { term: 'Life story work', meaning: 'Helping an adopted or fostered child understand their history, often with a life story book.' },
@@ -869,8 +811,6 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'baby-photos', text: 'Projects about baby photos and family trees can hurt. Talk to the teacher, and let the child decide what to share.' },
     ],
   },
-
-  // ---------------------------------------------------------------- parenting: looking after you
   'parent-you/support': {
     words: [
       { term: 'Mental load', meaning: 'The invisible work of family life: remembering, planning and organising.' },
@@ -897,14 +837,12 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'co-parenting', text: 'Protect children from adult conflict. Never criticise the other parent in front of them.' },
     ],
   },
-
-  // ---------------------------------------------------------------- work: interviews
   'interview/opening': {
     words: [
       { term: 'Elevator pitch', meaning: 'A one-minute summary of who you are, what you are good at and why you want this job.' },
       { term: 'Motivation', meaning: 'Why you want this job with this employer. Interviewers want true reasons, not flattery.' },
       { term: 'Self-awareness', meaning: 'Knowing your strengths and weaknesses, and what you do about them.' },
-      { term: 'Research', meaning: 'Ten minutes on the employer\'s website before the interview, so you can say two specific things.' },
+      { term: 'Research', meaning: "Ten minutes on the employer's website before the interview, so you can say two specific things." },
     ],
     learned: [
       { from: 'tell-me-about-yourself', text: '"Tell me about yourself" means "tell me why you fit this job". Prepare one minute.' },
@@ -921,7 +859,7 @@ export const takeaways: Record<string, Takeaways> = {
     ],
     learned: [
       { from: 'made-a-mistake', text: 'A mistake question is about recovery: one line on what went wrong, then what you did.' },
-      { from: 'difficult-person', text: 'Describe the problem and what you did, never the other person\'s character.' },
+      { from: 'difficult-person', text: "Describe the problem and what you did, never the other person's character." },
       { from: 'too-much-to-do', text: 'Show your method, and that you warn people early when something will not fit.' },
     ],
   },
@@ -938,8 +876,6 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'asking-for-adjustments', text: 'Asking for an adjustment is not asking for a favour. Say what you need, before the day.' },
     ],
   },
-
-  // ---------------------------------------------------------------- work: administrator
   'administrator/trust': {
     words: [
       { term: 'Confidentiality', meaning: 'Keeping information you learn through your job private, unless there is a proper reason to share it.' },
@@ -969,7 +905,7 @@ export const takeaways: Record<string, Takeaways> = {
   'administrator/people': {
     words: [
       { term: 'De-escalation', meaning: 'Calming a tense situation by listening, acknowledging and moving to what can be done.' },
-      { term: 'Discretion', meaning: 'Knowing what not to say, and keeping other people\'s business private.' },
+      { term: 'Discretion', meaning: "Knowing what not to say, and keeping other people's business private." },
       { term: 'Constructive feedback', meaning: 'Information about how to improve. Ask for an example so you can act on it.' },
       { term: 'Credit', meaning: 'Recognition for the work you did. You can correct the record calmly, without accusing anyone.' },
     ],
@@ -992,8 +928,6 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'adjustments', text: 'Ask for the specific change that would help. Reasonable adjustments are a right.' },
     ],
   },
-
-  // ---------------------------------------------------------------- work: customer service
   'customer-service/complaints': {
     words: [
       { term: 'Policy', meaning: 'A rule that keeps things fair and consistent for every customer.' },
@@ -1009,7 +943,7 @@ export const takeaways: Record<string, Takeaways> = {
   },
   'customer-service/pressure': {
     words: [
-      { term: 'Abuse policy', meaning: 'Your employer\'s rules for when a customer becomes abusive, such as one warning, then ending the call.' },
+      { term: 'Abuse policy', meaning: "Your employer's rules for when a customer becomes abusive, such as one warning, then ending the call." },
       { term: 'Professional boundary', meaning: 'The line between your job and your private life, such as not giving out your number.' },
       { term: 'Lone working', meaning: 'Working, or leaving work, on your own. Employers should help keep you safe.' },
       { term: 'Face-saving', meaning: 'Correcting someone in a way that lets them keep their dignity.' },
@@ -1020,7 +954,6 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'your-number', text: 'Customers are not entitled to your number or your time after work. Say no, and tell your manager.' },
     ],
   },
-  // ---------------------------------------------------------------- work: assessment tests
   'work-tests/tests': {
     words: [
       { term: 'Situational judgement test', meaning: 'A test of what you would do in realistic work situations.' },
@@ -1086,19 +1019,6 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'missing-details', text: 'When details are missing, ask a short question with options.' },
     ],
   },
-  'work-tests/video': {
-    words: [
-      { term: 'Recorded video interview', meaning: 'An interview where you record answers to questions on screen, with no one watching live.' },
-      { term: 'Preparation time', meaning: 'The seconds you get to think before recording starts.' },
-      { term: 'Framing', meaning: 'How you appear on camera: face lit, eyes near the top of the screen, a plain background.' },
-      { term: 'Retake', meaning: 'A second attempt at an answer. Some platforms allow them; ask if the technology failed.' },
-    ],
-    learned: [
-      { from: 'reading-from-a-script', text: 'Use short notes, not a script, and talk to the camera.' },
-      { from: 'it-froze', text: 'If the technology fails, record what happened and contact the employer straight away.' },
-      { from: 'the-practice-question', text: 'Use the practice question to check your sound, light and timing.' },
-    ],
-  },
 };
 
 /** A module's key words and lessons. Throws at build time if they are missing or point at the wrong question. */
@@ -1110,4 +1030,20 @@ export function takeawaysFor(set: SetId, topic: string, slugs: string[]): Takeaw
     if (!slugs.includes(lesson.from)) throw new Error(`${key}: lesson from "${lesson.from}", which is not a question in this module`);
   }
   return found;
+}
+
+/**
+ * The lines a module can end with, each with the ages that see it: for every age group, the
+ * first few that come from a question written for it.
+ */
+export function learnedByAge(learned: Lesson[], agesOfQuestion: (slug: string) => Ages): (Lesson & { ages: number[] })[] {
+  const seen = learned.map(() => [] as number[]);
+  for (const { age } of AGE_BANDS) {
+    learned
+      .map((lesson, i) => [lesson, i] as const)
+      .filter(([lesson]) => suits(agesOfQuestion(lesson.from), age))
+      .slice(0, LEARNED_SHOWN)
+      .forEach(([, i]) => seen[i].push(age));
+  }
+  return learned.map((lesson, i) => ({ ...lesson, ages: seen[i] })).filter((lesson) => lesson.ages.length > 0);
 }

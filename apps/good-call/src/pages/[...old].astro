@@ -1,0 +1,69 @@
+---
+// Old addresses. Good Call used to have course pages, a page for every question and pages of
+// topics; each of those leads to where its content is now (src/lib/moved.ts).
+import { href, absolute } from '../lib/paths';
+import { movedCourses, movedModules, movedQuestions, pathOfKey } from '../lib/moved';
+import { getModules, slugOf } from '../lib/scenarios';
+import { groupSlug, sets, type SetId } from '../lib/site';
+import { spaces } from '../lib/spaces';
+
+export async function getStaticPaths() {
+  const modules = await getModules();
+  // Where each question is read now, by its id: 'consent/hug-hello'.
+  const questionAt = new Map(modules.flatMap((module) => module.scenarios.map((entry) => [entry.id, `${module.path}#step=${slugOf(entry)}`] as const)));
+  const live = new Set(modules.map((module) => module.key));
+  const old = new Map<string, { to: string; steps?: Record<string, string> }>();
+
+  for (const [course, space] of Object.entries(movedCourses)) {
+    // To its own group, where it is still one.
+    const to = `/spaces/${space}/${course in sets ? `#${groupSlug(course as SetId)}` : ''}`;
+    // A course's reader kept its step in the address: #step=hug-hello.
+    const steps = Object.fromEntries([...questionAt].filter(([id]) => id.startsWith(`${course}/`)).map(([id, path]) => [id.split('/')[1], path]));
+    old.set(`courses/${course}`, { to });
+    old.set(`practice/${course}`, { to, steps });
+  }
+  for (const [id, to] of questionAt) old.set(`practice/${id}`, { to });
+  for (const [id, now] of Object.entries(movedQuestions)) if (questionAt.has(now)) old.set(`practice/${id}`, { to: questionAt.get(now)! });
+  for (const key of [...live, ...Object.keys(movedModules)]) {
+    const [course, topic] = key.split('/');
+    const now = movedModules[key] ?? key;
+    old.set(`practice/${course}/topics/${topic}`, { to: live.has(now) ? pathOfKey(now) : `/spaces/${movedCourses[course] ?? ''}/` });
+  }
+  old.set('practice/consent/topics/children', { to: '/spaces/parenting/' });
+  for (const space of spaces) old.set(`spaces/${space.id}/courses`, { to: `/spaces/${space.id}/` });
+  old.set('explore', { to: '/search/' });
+  old.set('spaces', { to: '/' });
+  old.set('parenting', { to: '/spaces/parenting/' });
+  old.set('work', { to: '/spaces/work/' });
+  for (const season of ['seasons', 'seasons/group-chat', 'seasons/test-ready']) old.set(season, { to: '/' });
+
+  return [...old].map(([path, props]) => ({ params: { old: path }, props }));
+}
+
+const { to, steps } = Astro.props as { to: string; steps?: Record<string, string> };
+const target = href(to);
+const stepTargets = steps && Object.fromEntries(Object.entries(steps).map(([slug, path]) => [slug, href(path)]));
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Moved | Good Call</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={absolute(to.split('#')[0])} />
+    {
+      stepTargets && (
+        <script is:inline define:vars={{ stepTargets }}>
+          var step = decodeURIComponent(location.hash).replace(/^#step=/, '');
+          if (Object.prototype.hasOwnProperty.call(stepTargets, step)) location.replace(stepTargets[step]);
+        </script>
+      )
+    }
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+  </head>
+  <body>
+    <a href={target}>This page has moved</a>
+  </body>
+</html>

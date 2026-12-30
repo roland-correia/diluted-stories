@@ -1,6 +1,7 @@
 set: online
-category: snap
-order: 3
+category: location
+order: 5
+minAge: 16
 title: "Quick Add"
 topic: "Strangers"
 draft: false

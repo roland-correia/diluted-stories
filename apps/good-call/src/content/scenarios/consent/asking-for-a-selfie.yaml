@@ -1,6 +1,7 @@
-set: consent
-category: texting
+set: dating
+category: messages
 order: 7
+minAge: 16
 title: Maybe another time
 topic: Asking for photos
 draft: false

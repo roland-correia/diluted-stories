@@ -1,6 +1,7 @@
 set: parent-toddler
 category: safety
 order: 4
+minAge: 18
 title: The cord by the cot
 topic: Blind cords
 draft: false

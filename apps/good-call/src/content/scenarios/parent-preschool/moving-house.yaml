@@ -1,6 +1,7 @@
 set: parent-preschool
 category: feelings
 order: 4
+minAge: 18
 title: Moving day
 topic: Big changes
 draft: false

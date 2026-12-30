@@ -1,6 +1,7 @@
 set: consent
-category: pressure
-order: 8
+category: choice
+order: 1
+minAge: 13
 title: The dare
 topic: Group pressure
 draft: false

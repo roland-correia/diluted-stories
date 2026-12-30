@@ -1,10 +1,11 @@
 set: scams
-category: people
+category: impostors
 order: 2
+minAge: 13
 title: "A famous face"
 topic: "Fake adverts"
 draft: false
-scene: living:0
+scene: living
 situation: "A video shows a presenter you have watched for years, telling people about an investment app that \"the banks don't want you to know about\". It looks and sounds just like them."
 question: "What is the best call?"
 options:

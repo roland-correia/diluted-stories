@@ -1,6 +1,7 @@
 set: parent-school
 category: growing
 order: 3
+minAge: 18
 title: The first sleepover
 topic: Milestones
 draft: false

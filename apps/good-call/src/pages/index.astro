@@ -1,51 +1,33 @@
 ---
-// Home: every course as a book, on three shelves. Parenting courses are listed by
-// age right here, with nothing to click through first. Above the shelves:
-// - today's goal, five questions (src/scripts/books.ts),
-// - "Did you try it?", asking about a habit planned on an earlier day (src/scripts/habits.ts),
-// - a card leading straight back into the course the visitor was last reading, with
-//   its progress module by module and the next module named (src/scripts/books.ts).
-// - the spaces (src/pages/spaces/), as a row of buttons.
-// Under the shelves, the day's mix of games (src/pages/games/) and seasons: a course one module a week (src/pages/seasons/).
+// Home: the spaces, to choose from. Above them, today's goal, "Did you try it?" about a
+// habit planned on an earlier day (src/scripts/habits.ts), and the way back into the
+// module the visitor was last reading (src/scripts/mine.ts).
 import Base from '../layouts/Base.astro';
-import Book from '../components/Book.astro';
-import BookCover from '../components/BookCover.astro';
-import GameFeature from '../components/GameFeature.astro';
-import { getLiveSets, sectionsOf } from '../lib/scenarios';
-import { sets, groups, type SetId } from '../lib/site';
-import { href } from '../lib/paths';
+import Ring from '../components/Ring.astro';
+import SpaceIcon from '../components/SpaceIcon.astro';
+import '../styles/spaces.css';
+import { agesText } from '../lib/ages';
 import { DAILY_GOAL } from '../lib/game';
-import { moduleMinAge } from '../lib/ages';
+import { href } from '../lib/paths';
 import { spaces } from '../lib/spaces';
-
-const liveSets = await getLiveSets();
-const all = Object.keys(sets) as SetId[];
-const shelf = (group: keyof typeof groups) => all.filter((id) => sets[id].group === group);
-const shelves = [
-  { id: 'everyday', name: groups.everyday.name, books: shelf('everyday') },
-  { id: 'parenting', name: groups.parenting.name, books: shelf('parenting') },
-  { id: 'work', name: groups.work.name, books: shelf('work') },
-];
 ---
 
 <Base title="Good Call" path="/" tab="home">
   <div class="hello">
     <span class="avatar-slot" data-avatar aria-hidden="true"></span>
     <div class="hello-text">
-      <h1 data-hello>Welcome to Good Call</h1>
+      <h1><small data-greeting>Welcome</small> <span data-hello></span></h1>
       <a class="today" href={href('/profile/#stats')} data-today hidden>
-        <span class="today-ring" data-today-ring aria-hidden="true">
-          <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"></circle><circle class="fill" cx="22" cy="22" r="18" pathLength="100"></circle></svg>
-        </span>
-        <span><b data-today-count>0 of {DAILY_GOAL}</b> <small>today</small></span>
+        <Ring />
+        <span data-today-count>0 of {DAILY_GOAL} today</span>
       </a>
     </div>
   </div>
 
   <section class="checkin" aria-labelledby="checkin-title" data-checkin hidden>
-    <p class="kicker" id="checkin-title">Did you try it?</p>
-    <p class="checkin-habit"><b data-checkin-name></b></p>
-    <p class="checkin-cue">Your plan: <span data-checkin-cue></span></p>
+    <h2 id="checkin-title">Did you try it?</h2>
+    <p class="checkin-habit" data-checkin-name></p>
+    <p class="meta" data-checkin-cue></p>
     <div class="checkin-ask" data-checkin-ask>
       <button type="button" class="btn" data-checkin-done>I did it</button>
       <button type="button" class="btn ghost" data-checkin-later>Not yet</button>
@@ -56,44 +38,35 @@ const shelves = [
 
   <section class="group" aria-labelledby="continue-title" data-continue-section hidden>
     <h2 id="continue-title">Continue</h2>
-    {
-      liveSets.map(({ id, scenarios }) => {
-        const modules = sectionsOf(id, scenarios);
-        const parts = modules.length > 0 ? modules : [{ id, name: sets[id].name, scenarios }];
-        return (
-          <a class="continue" href={href(`/practice/${id}/`)} data-continue={id} hidden>
-            <BookCover id={id} decorative />
-            <span>
-              <b>{sets[id].name}</b>
-              <small data-continue-detail />
-              <span class="mod-progress">
-                <ol class="mod-bar" aria-hidden="true">
-                  {parts.map((part) => (
-                    <li data-mod-ids={part.scenarios.map((s) => s.id).join(',')} data-mod-name={part.name} data-min-age={moduleMinAge(id, part.id)}>
-                      <i />
-                    </li>
-                  ))}
-                </ol>
-                <span data-continue-percent>0%</span>
-              </span>
-            </span>
-          </a>
-        );
-      })
-    }
+    <a class="continue" href="#" data-continue>
+      {
+        spaces.map((space) => (
+          <span data-continue-icon={space.id} hidden>
+            <SpaceIcon id={space.id} />
+          </span>
+        ))
+      }
+      <span class="continue-text">
+        <b data-continue-name></b>
+        <small data-continue-where></small>
+      </span>
+      <Ring />
+    </a>
   </section>
 
   <section class="group" aria-labelledby="spaces-title">
     <h2 id="spaces-title">Spaces</h2>
-    <ul class="space-row">
+    <ul class="space-cards">
       {
         spaces.map((space) => (
-          <li>
-            <a href={href(`/spaces/${space.id}/`)} data-min-age={space.minAge} style={`--c: ${space.colour}`}>
-              <span class="space-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" set:html={space.icon} />
+          <li data-ages={agesText([space])}>
+            <a class:list={['space-card', `hue-${space.id}`]} href={href(`/spaces/${space.id}/`)}>
+              <SpaceIcon id={space.id} />
+              <span>
+                <b>{space.name}</b>
+                <small>{space.blurb}</small>
+                <small class="space-done" data-space-done={space.id} />
               </span>
-              <span>{space.name}</span>
             </a>
           </li>
         ))
@@ -101,36 +74,8 @@ const shelves = [
     </ul>
   </section>
 
-  {
-    shelves.map((group) => (
-      <section class="shelf" id={group.id} aria-labelledby={`${group.id}-title`} data-age-shelf>
-        <div class="shelf-head">
-          <h2 id={`${group.id}-title`}>{group.name}</h2>
-        </div>
-        <ul class="shelf-row">
-          {group.books.map((id) => (
-            <li>
-              <Book id={id} />
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))
-  }
-
-  <GameFeature />
-
-  <a class="season-card" data-section="seasons" href={href('/seasons/')}>
-    <span>
-      <b>Seasons</b>
-      <span>One module a week for six weeks, with a finale at the end.</span>
-    </span>
-  </a>
-
-  <a class="btn ghost block" href={href('/explore/')}>Search every course</a>
-
   <script>
-    import '../scripts/books.ts';
+    import '../scripts/mine.ts';
     import '../scripts/habits.ts';
   </script>
 </Base>

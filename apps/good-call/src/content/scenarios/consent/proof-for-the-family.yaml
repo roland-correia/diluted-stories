@@ -1,10 +1,11 @@
 set: consent
 category: family
 order: 3
+minAge: 18
 title: "Proof for the family"
 topic: "Virginity testing"
 draft: true
-scene: cafe:1
+scene: cafe
 situation: "Your friend Sara is nineteen and engaged. Her fiancé's family want proof she's a virgin before the wedding, and her mum has booked a private clinic for a \"check\". There's talk of an operation \"to make sure\"."
 question: "What is the best call?"
 options:

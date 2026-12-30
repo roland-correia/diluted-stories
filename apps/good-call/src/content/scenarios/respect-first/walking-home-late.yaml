@@ -1,6 +1,7 @@
-set: respect-first
-category: people
-order: 2
+set: respect
+category: harassment
+order: 1
+minAge: 13
 title: Walking home late
 topic: Giving space
 draft: false

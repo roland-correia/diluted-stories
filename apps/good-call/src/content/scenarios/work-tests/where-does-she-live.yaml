@@ -1,6 +1,7 @@
 set: work-tests
 category: public
 order: 1
+minAge: 16
 title: "Where does she live?"
 topic: "Personal information"
 draft: false

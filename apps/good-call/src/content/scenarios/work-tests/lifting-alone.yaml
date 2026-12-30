@@ -1,6 +1,7 @@
 set: work-tests
 category: warehouse
 order: 2
+minAge: 16
 title: "Lifting alone"
 topic: "Looking out for others"
 draft: false

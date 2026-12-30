@@ -1,6 +1,7 @@
 set: work-tests
 category: tests
 order: 1
+minAge: 16
 title: "Extra time"
 topic: "Reasonable adjustments"
 draft: false

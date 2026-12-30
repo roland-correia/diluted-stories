@@ -1,6 +1,7 @@
 set: parent-school
 category: safety
 order: 2
+minAge: 18
 title: Just ten minutes
 topic: Being home alone
 draft: false

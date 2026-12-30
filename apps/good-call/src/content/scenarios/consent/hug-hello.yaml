@@ -1,6 +1,7 @@
 set: consent
 category: touch
 order: 1
+minAge: 13
 title: The hug hello
 topic: Touch
 draft: false

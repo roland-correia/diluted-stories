@@ -1,6 +1,7 @@
-set: work-tests
+set: interview
 category: video
-order: 1
+order: 3
+minAge: 16
 title: "Reading from a script"
 topic: "Notes, not scripts"
 draft: false

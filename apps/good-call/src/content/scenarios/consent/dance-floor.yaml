@@ -1,6 +1,7 @@
 set: consent
-category: nights
+category: alcohol
 order: 1
+minAge: 18
 title: On the dance floor
 topic: Clubs and dancing
 draft: false

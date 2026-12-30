@@ -1,6 +1,7 @@
-set: work-tests
+set: interview
 category: video
-order: 2
+order: 4
+minAge: 16
 title: "It froze"
 topic: "When the tech fails"
 draft: false

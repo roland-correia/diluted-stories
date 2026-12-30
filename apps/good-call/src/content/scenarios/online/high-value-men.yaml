@@ -1,10 +1,11 @@
 set: online
 category: feeds
-order: 1
+order: 4
+minAge: 16
 title: "High-value men"
 topic: "Misogyny online"
 draft: false
-scene: living:teen
+scene: living
 situation: "Your younger brother, fourteen, keeps quoting an influencer: women should obey men, and \"high-value men\" don't do housework."
 question: "What is the best call?"
 options:

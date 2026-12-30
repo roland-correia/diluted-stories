@@ -1,6 +1,7 @@
 set: parent-newborn
 category: safety
 order: 1
+minAge: 18
 title: Three hours of crying
 topic: Coping with crying
 draft: false

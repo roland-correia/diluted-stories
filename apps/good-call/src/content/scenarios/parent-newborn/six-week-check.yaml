@@ -1,6 +1,7 @@
 set: parent-newborn
 category: care
 order: 4
+minAge: 18
 title: She seems fine
 topic: Health checks
 draft: false

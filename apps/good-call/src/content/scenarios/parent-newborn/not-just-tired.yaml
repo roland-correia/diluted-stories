@@ -1,6 +1,7 @@
 set: parent-newborn
 category: bonding
 order: 1
+minAge: 18
 title: Not just tired
 topic: Your mental health
 draft: false

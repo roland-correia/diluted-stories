@@ -1,33 +1,29 @@
-// Spaces: courses, games, articles, opportunities, the scam library and the community,
-// gathered by subject. Each space has channels, listed down the side on a wide screen
-// and along the top on a phone (src/pages/spaces/). The app shows the same spaces.
+// Spaces: the first thing a visitor chooses. Each holds its modules, and beside them, as
+// tabs, whatever else belongs to the subject: games, articles, opportunities, the scam
+// library and the community (src/pages/spaces/). The app shows the same spaces.
 //
 // Anyone can switch off a section they are not interested in (under Aa, "Sections").
 // The choice is kept in gc-settings as `off`, a list of section ids.
 
-import type { SetId } from './site';
-
 export type SpaceId = 'money' | 'work' | 'parenting' | 'relationships' | 'equality';
-export type ChannelId = 'courses' | 'games' | 'articles' | 'opportunities' | 'library' | 'community';
+export type ChannelId = 'games' | 'articles' | 'opportunities' | 'library' | 'community';
 
 export interface Channel {
   /** One word, like every name a visitor sees. The blurb says what it is. */
   name: string;
-  /** What is in it, in a few words. */
+  /** What is in it, in a few words: for search engines, and for the app's screen reader hints. */
   blurb: string;
   /** A 24 x 24 line icon. */
   icon: string;
 }
 
+/** A space's front page: its modules. */
+export const MODULES_ICON = '<path d="M5 6.5h14M5 12h14M5 17.5h9"/>';
+
 export const channels: Record<ChannelId, Channel> = {
-  courses: {
-    name: 'Courses',
-    blurb: 'Short modules with questions to practise on.',
-    icon: '<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/>',
-  },
   games: {
     name: 'Games',
-    blurb: "Practice for employers' tests, interviews and the first weeks of a job, with every answer explained.",
+    blurb: "Practice for employers' tests and the first weeks of a job.",
     icon: '<rect x="4" y="4" width="7" height="7" rx="1.6"/><circle cx="16.5" cy="7.5" r="3.5"/><path d="M7.5 13.6l3.6 6.2H3.9z"/><path d="M14 16.8l2 2 3.6-4.2"/>',
   },
   articles: {
@@ -37,7 +33,7 @@ export const channels: Record<ChannelId, Channel> = {
   },
   opportunities: {
     name: 'Opportunities',
-    blurb: "Jobs, training, volunteering and work experience, each with its deadline and a link to the organisation's own page.",
+    blurb: 'Jobs, training, volunteering and work experience.',
     icon: '<rect x="4" y="7.5" width="16" height="11.5" rx="2"/><path d="M9 7.5V6c0-.8.7-1.5 1.5-1.5h3c.8 0 1.5.7 1.5 1.5v1.5M4 12.5h16"/>',
   },
   library: {
@@ -55,70 +51,73 @@ export const channels: Record<ChannelId, Channel> = {
 export interface Space {
   id: SpaceId;
   name: string;
+  /** What is inside, in a few words: the line under its name. */
   blurb: string;
-  /** Its colour, as on the course covers. */
-  colour: string;
+  /** Its colour, on a light and on a dark background. Both pass AA as text and icons. */
+  colour: { light: string; dark: string };
   icon: string;
   minAge: number;
-  sets: SetId[];
+  /** Its tabs, after its modules. */
   channels: ChannelId[];
+  /** One line under its modules, where the subject needs it. */
+  note?: string;
   /** What the community is for, once it opens. Adults only. */
   community?: string;
 }
 
 export const spaces: Space[] = [
   {
+    id: 'relationships',
+    name: 'Relationships',
+    blurb: 'Consent, dating, respect and life online',
+    colour: { light: '#b2375c', dark: '#f79ab3' },
+    icon: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    minAge: 13,
+    channels: ['articles'],
+    note: 'Nothing is described in detail. Where the law is mentioned, it is the law in England and Wales.',
+  },
+  {
     id: 'money',
     name: 'Money',
-    blurb: 'Spot the trick, keep your money, and know what to do if it has already happened.',
-    colour: '#c98a2b',
+    blurb: 'Scams, fake jobs and get-rich-quick schemes',
+    colour: { light: '#8a5a00', dark: '#f2bd57' },
     icon: '<path d="M12 3.5l7 2.8v5.2c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6.3z"/><path d="M14.2 9.3c-.4-.8-1.2-1.2-2.1-1.2-1.3 0-2.2.9-2.2 2.2v4.5M8.8 12h4M8.8 14.8h5.6"/>',
     minAge: 13,
-    sets: ['scams'],
-    channels: ['courses', 'library', 'articles', 'community'],
+    channels: ['library', 'articles', 'community'],
+    note: 'General information, not financial advice.',
     community: 'Scams people have seen, and how they felt about it afterwards.',
   },
   {
     id: 'work',
     name: 'Career',
-    blurb: 'Find something worth applying for, and handle the job once you have it.',
-    colour: '#2f6690',
+    blurb: 'Interviews, employers\' tests, games and openings',
+    colour: { light: '#1f5fa8', dark: '#8fbef8' },
     icon: channels.opportunities.icon,
     minAge: 13,
-    sets: ['interview', 'work-tests', 'administrator', 'customer-service'],
-    channels: ['opportunities', 'games', 'courses', 'articles', 'community'],
+    channels: ['games', 'opportunities', 'articles', 'community'],
+    note: 'Every employer decides in its own way, so use the reasons as a guide, not a mark scheme.',
     community: 'Applying, being turned down, starting again and settling in.',
   },
   {
     id: 'parenting',
     name: 'Parenting',
-    blurb: 'Every age, from the first weeks to the teenage years, and looking after yourself too.',
-    colour: '#b5532a',
+    blurb: 'Newborn to teens, and looking after yourself',
+    colour: { light: '#a8461f', dark: '#f7a27c' },
     icon: '<circle cx="9" cy="7.5" r="3"/><path d="M3.5 19c.3-3.6 2.5-5.7 5.5-5.7 1.3 0 2.5.4 3.4 1.2"/><circle cx="16.5" cy="13" r="2.2"/><path d="M12.8 20c.3-2.2 1.7-3.4 3.7-3.4s3.4 1.2 3.7 3.4"/>',
     minAge: 18,
-    sets: ['parent-newborn', 'parent-baby', 'parent-toddler', 'parent-preschool', 'parent-school', 'parent-teen', 'parent-adoption', 'parent-you'],
-    channels: ['courses', 'articles', 'community'],
+    channels: ['articles', 'community'],
+    note: "General guidance, not medical advice. If you are worried about your child's health, call NHS 111. In an emergency, call 999.",
     community: 'The hard parts of raising children, with people who know them.',
-  },
-  {
-    id: 'relationships',
-    name: 'Relationships',
-    blurb: 'Respect, consent, dating and everything that happens on a screen.',
-    colour: '#6b3fa0',
-    icon: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
-    minAge: 13,
-    sets: ['consent', 'respect-first', 'online', 'online-teen'],
-    channels: ['courses', 'articles'],
   },
   {
     id: 'equality',
     name: 'Equality',
-    blurb: 'Racism, disability and your rights, and what to do when something is not fair.',
-    colour: '#8a6a1f',
+    blurb: 'Racism, disability and your rights',
+    colour: { light: '#6846b0', dark: '#c0aaf5' },
     icon: '<path d="M12 4.5v15M7 19.5h10M5 8h14M5 8l-2.3 5.5a2.7 2.7 0 0 0 4.6 0zM19 8l-2.3 5.5a2.7 2.7 0 0 0 4.6 0z"/>',
     minAge: 13,
-    sets: ['racism'],
-    channels: ['courses', 'articles'],
+    channels: ['articles'],
+    note: 'Describes racist remarks and behaviour. No slurs are repeated.',
   },
 ];
 
@@ -131,7 +130,6 @@ export const SECTIONS: { id: string; name: string }[] = [
   { id: 'opportunities', name: channels.opportunities.name },
   { id: 'library', name: channels.library.name },
   { id: 'community', name: channels.community.name },
-  { id: 'seasons', name: 'Seasons' },
 ];
 export const isSection = (id: string): boolean => SECTIONS.some((section) => section.id === id);
 
@@ -141,3 +139,9 @@ export const sectionsCss = SECTIONS.map(
     `html[data-off~='${id}'] [data-section='${id}'],html[data-off~='${id}'] li:has(> [data-section='${id}']){display:none!important}` +
     `html[data-off~='${id}'] [data-section-off='${id}']{display:flex}`,
 ).join('');
+
+// A space's colour is a class, hue-money, so it can differ in light and dark: --c is the
+// colour, and --c-ink what reads on top of it.
+const hueRules = (before: string, mode: 'light' | 'dark') =>
+  spaces.map(({ id, colour }) => `${before}.hue-${id}{--c:${colour[mode]};--c-ink:${mode === 'light' ? '#fff' : '#10171a'}}`).join('');
+export const huesCss = `${hueRules('', 'light')}${hueRules("html[data-bg='dark'] ", 'dark')}@media (prefers-color-scheme:dark){${hueRules("html[data-bg='auto'] ", 'dark')}}`;

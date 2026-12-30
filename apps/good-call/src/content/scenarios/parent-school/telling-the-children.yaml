@@ -1,6 +1,7 @@
 set: parent-school
 category: feelings
 order: 4
+minAge: 18
 title: We are separating
 topic: Separation
 draft: false

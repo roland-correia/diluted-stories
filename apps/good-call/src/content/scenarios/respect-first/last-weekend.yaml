@@ -1,6 +1,7 @@
-set: respect-first
-category: consent
-order: 4
+set: consent
+category: choice
+order: 5
+minAge: 13
 title: Last weekend
 topic: Yes once is not yes always
 draft: false

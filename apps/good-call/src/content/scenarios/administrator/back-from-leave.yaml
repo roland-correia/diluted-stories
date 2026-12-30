@@ -1,6 +1,7 @@
 set: administrator
 category: priorities
 order: 4
+minAge: 16
 title: 300 emails
 topic: Catching up
 draft: false

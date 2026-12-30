@@ -1,6 +1,7 @@
 set: interview
 category: opening
 order: 4
+minAge: 13
 title: What do you know about us?
 topic: Preparation
 draft: false

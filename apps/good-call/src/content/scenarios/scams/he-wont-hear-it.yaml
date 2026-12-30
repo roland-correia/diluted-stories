@@ -1,10 +1,11 @@
 set: scams
-category: after
+category: help
 order: 4
+minAge: 13
 title: "He won't hear it"
 topic: "Still caught up in it"
 draft: false
-scene: living:1
+scene: living
 situation: "Your grandad has sent money to an \"investment manager\" three times. When you say it's a scam, he snaps that you're jealous and don't understand business."
 question: "What is the best call?"
 options:

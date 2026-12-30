@@ -1,6 +1,7 @@
 set: parent-baby
 category: safety
 order: 4
+minAge: 18
 title: Suddenly crawling
 topic: Seeing danger first
 draft: false

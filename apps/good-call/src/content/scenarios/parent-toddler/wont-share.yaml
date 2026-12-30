@@ -1,6 +1,7 @@
 set: parent-toddler
 category: values
 order: 2
+minAge: 18
 title: Mine!
 topic: Sharing and turns
 draft: false

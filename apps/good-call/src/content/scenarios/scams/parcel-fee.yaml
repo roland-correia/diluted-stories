@@ -1,6 +1,7 @@
 set: scams
 category: messages
-order: 1
+order: 3
+minAge: 13
 title: "Your parcel is waiting"
 topic: "Text messages"
 draft: false

@@ -1,10 +1,11 @@
 set: online
 category: feeds
-order: 6
+order: 9
+minAge: 16
 title: "Seven hours"
 topic: "Screen time"
 draft: false
-scene: bedroom:0
+scene: bedroom
 situation: "Your phone's weekly report says you averaged seven hours of screen time a day. You'd like it to be less."
 question: "What is the best call?"
 options:

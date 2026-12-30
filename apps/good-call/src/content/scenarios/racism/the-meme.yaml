@@ -1,6 +1,7 @@
 set: racism
 category: online
 order: 1
+minAge: 13
 title: The meme
 topic: Group chats
 draft: false

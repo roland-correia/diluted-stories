@@ -1,10 +1,11 @@
-set: online
-category: apps
+set: dating
+category: dates
 order: 3
+minAge: 16
 title: "Dinner at mine"
 topic: "First dates"
 draft: false
-scene: cafe:1
+scene: cafe
 situation: "Your match, Sam, has had a video call with you and seems lovely. Sam suggests a first date: \"I'll cook for you at my flat. Saturday at eight?\""
 question: "What is the best call?"
 options:

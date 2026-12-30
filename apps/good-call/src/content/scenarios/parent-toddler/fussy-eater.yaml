@@ -1,6 +1,7 @@
 set: parent-toddler
 category: growing
 order: 3
+minAge: 18
 title: Not the green bits
 topic: Fussy eating
 draft: false

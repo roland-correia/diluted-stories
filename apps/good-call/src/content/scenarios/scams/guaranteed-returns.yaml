@@ -1,6 +1,7 @@
-set: scams
-category: rich
+set: earning
+category: riches
 order: 2
+minAge: 13
 title: "Guaranteed returns"
 topic: "Investment groups"
 draft: false

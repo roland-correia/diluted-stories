@@ -1,6 +1,7 @@
 set: work-tests
 category: tests
 order: 2
+minAge: 16
 title: "\"The real questions\""
 topic: "Playing fair"
 draft: false

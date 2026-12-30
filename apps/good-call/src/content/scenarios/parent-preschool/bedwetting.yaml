@@ -1,6 +1,7 @@
 set: parent-preschool
 category: growing
 order: 2
+minAge: 18
 title: Wet again
 topic: Bedwetting
 draft: false

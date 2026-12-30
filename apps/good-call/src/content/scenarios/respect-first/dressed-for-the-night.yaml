@@ -1,6 +1,7 @@
-set: respect-first
-category: signals
+set: consent
+category: asking
 order: 5
+minAge: 13
 title: Dressed for the night
 topic: Clothes are not signals
 draft: false

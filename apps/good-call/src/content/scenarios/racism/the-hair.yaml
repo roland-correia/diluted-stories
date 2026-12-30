@@ -1,6 +1,7 @@
 set: racism
 category: everyday
 order: 3
+minAge: 13
 title: Can I touch it?
 topic: Bodies and curiosity
 draft: false

@@ -1,6 +1,7 @@
 set: parent-teen
 category: values
 order: 4
+minAge: 18
 title: The meme about Mr Hill
 topic: Online cruelty
 draft: false

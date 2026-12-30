@@ -1,6 +1,7 @@
 set: consent
 category: pressure
-order: 9
+order: 1
+minAge: 18
 title: Not tonight
 topic: Pressure
 draft: false

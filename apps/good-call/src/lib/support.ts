@@ -1,8 +1,9 @@
-// Where to get help, shown with the courses that can bring things up for the reader:
+// Where to get help, shown with the modules that can bring things up for the reader:
 // on the website (src/components/Support.astro) and in the app (platform/good-call),
 // from this one list. Links only: each service keeps its own contact details current.
-// A set with no entry here shows its group's entry, if there is one, or nothing.
-import { sets, type SetId, type GroupId } from './site';
+// A group with no entry here shows its space's entry, if there is one, or nothing.
+import { sets, type SetId } from './site';
+import type { SpaceId } from './spaces';
 
 export interface Service {
   name: string;
@@ -19,11 +20,11 @@ export interface Help {
 const support: Partial<Record<SetId, Help>> = {
   consent: {
     summary: 'Help',
-    lead: 'You can stop at any time. These UK services are free and confidential. In an emergency, call 999.',
+    lead: 'These UK services are free and confidential. If you or anyone else is in immediate danger, call 999.',
     services: [
       {
-        name: 'Rape Crisis England & Wales',
-        detail: 'Free 24/7 support line and online chat for anyone aged 16 or over.',
+        name: '24/7 Rape & Sexual Abuse Support Line',
+        detail: 'Run by Rape Crisis England & Wales, for anyone 16+ affected by sexual violence at any time in their life. 0808 500 2222, or online chat, day or night.',
         url: 'https://247sexualabusesupport.org.uk/',
       },
       {
@@ -37,44 +38,19 @@ const support: Partial<Record<SetId, Help>> = {
         url: 'https://galop.org.uk/',
       },
       {
-        name: 'Revenge Porn Helpline',
-        detail: 'For adults whose intimate images have been shared, or threatened to be.',
-        url: 'https://revengepornhelpline.org.uk/',
-      },
-      {
         name: 'Childline',
-        detail: 'For anyone under 19, about anything, including things they have seen online.',
+        detail: 'For children and young people, about anything. 0800 1111.',
         url: 'https://www.childline.org.uk/',
       },
       {
-        name: 'NSPCC',
-        detail: 'Advice for parents and carers on talking to children about porn and online safety.',
-        url: 'https://www.nspcc.org.uk/',
-      },
-      {
-        name: 'Internet Watch Foundation',
-        detail: 'Report sexual images or videos of anyone under 18. You can do it anonymously.',
-        url: 'https://www.iwf.org.uk/report/',
+        name: 'NHS sexual health services',
+        detail: 'Free, confidential STI testing, condoms and contraception. Find your nearest clinic.',
+        url: 'https://www.nhs.uk/nhs-services/sexual-health-services/',
       },
       {
         name: 'Brook',
-        detail: 'Honest information about sex and relationships for young people.',
+        detail: 'Sexual health and wellbeing for under-25s, including free services in many areas.',
         url: 'https://www.brook.org.uk/',
-      },
-      {
-        name: 'Relate',
-        detail: 'Relationship and sex therapy, including when porn is causing problems.',
-        url: 'https://www.relate.org.uk/',
-      },
-      {
-        name: 'Stop It Now',
-        detail: 'Confidential, anonymous help if you are worried about what you are looking at online.',
-        url: 'https://www.stopitnow.org.uk/',
-      },
-      {
-        name: 'Samaritans',
-        detail: 'Someone to talk to, day or night, about anything.',
-        url: 'https://www.samaritans.org/',
       },
       {
         name: 'Forced Marriage Unit',
@@ -86,87 +62,41 @@ const support: Partial<Record<SetId, Help>> = {
         detail: 'If you are worried a girl is at risk of, or has had, female genital mutilation. 0800 028 3550.',
         url: 'https://www.nspcc.org.uk/',
       },
-    ],
-  },
-  scams: {
-    summary: 'Help',
-    lead: 'Tell your bank first: call 159, or the number on your card. Then report it. It is not your fault. If you are in danger, call 999.',
-    services: [
-      {
-        name: 'Report Fraud',
-        detail: 'The national service for reporting fraud and cyber crime in England, Wales and Northern Ireland. Online, or on 0300 123 2040. In Scotland, call the police on 101.',
-        url: 'https://www.reportfraud.police.uk/',
-      },
-      {
-        name: 'Victim Support',
-        detail: 'Free, confidential support after a crime, including fraud, whether or not you report it.',
-        url: 'https://www.victimsupport.org.uk/',
-      },
-      {
-        name: 'Citizens Advice',
-        detail: 'What to do after a scam, step by step, and how to try to get your money back.',
-        url: 'https://www.citizensadvice.org.uk/consumer/scams/what-to-do-if-youve-been-scammed/',
-      },
-      {
-        name: 'FCA Firm Checker',
-        detail: 'Check whether a financial firm is allowed to offer what it is offering.',
-        url: 'https://www.fca.org.uk/consumers/fca-firm-checker',
-      },
-      {
-        name: 'JobsAware',
-        detail: 'Free help with fake jobs and unfair treatment at work.',
-        url: 'https://www.jobsaware.co.uk/',
-      },
-      {
-        name: 'Childline',
-        detail: 'For anyone under 19, about anything, including money and online threats.',
-        url: 'https://www.childline.org.uk/',
-      },
       {
         name: 'Samaritans',
-        detail: 'Someone to talk to, day or night, about anything. Being scammed can hit hard.',
+        detail: 'Someone to talk to, day or night, about anything. 116 123.',
         url: 'https://www.samaritans.org/',
       },
     ],
   },
-  'respect-first': {
+  dating: {
     summary: 'Help',
     lead: 'These UK services are free and confidential. If you or anyone else is in immediate danger, call 999.',
     services: [
-      {
-        name: '24/7 Rape & Sexual Abuse Support Line',
-        detail: 'Run by Rape Crisis England & Wales, for anyone 16+ affected by sexual violence at any time in their life. 0808 500 2222, or online chat, day or night.',
-        url: 'https://247sexualabusesupport.org.uk/',
-      },
       {
         name: 'Childline',
         detail: 'For children and young people, about anything. 0800 1111.',
         url: 'https://www.childline.org.uk/',
       },
       {
-        name: 'Stop It Now',
-        detail: 'For anyone worried about their own or someone else\'s sexual thoughts or behaviour towards under-18s, including online. Confidential and anonymous: 0808 1000 900.',
-        url: 'https://www.stopitnow.org.uk/',
+        name: '24/7 Rape & Sexual Abuse Support Line',
+        detail: 'Run by Rape Crisis England & Wales, for anyone 16+ affected by sexual violence at any time in their life. 0808 500 2222, or online chat, day or night.',
+        url: 'https://247sexualabusesupport.org.uk/',
       },
       {
-        name: 'Respect Phoneline',
-        detail: 'For anyone worried about their own abusive behaviour towards a partner. 0808 802 4040.',
-        url: 'https://respectphoneline.org.uk/',
+        name: 'National Stalking Helpline',
+        detail: 'Run by Suzy Lamplugh Trust, for anyone being stalked or harassed, including online. 0808 802 0300.',
+        url: 'https://www.suzylamplugh.org/pages/category/national-stalking-helpline',
+      },
+      {
+        name: 'Report Fraud',
+        detail: 'Report scams, including fake age-check sites and online blackmail of adults.',
+        url: 'https://www.reportfraud.police.uk/',
       },
       {
         name: 'Samaritans',
         detail: 'Someone to talk to, day or night, about anything. 116 123.',
         url: 'https://www.samaritans.org/',
-      },
-      {
-        name: 'College of Sexual and Relationship Therapists',
-        detail: 'Find a trained therapist for compulsive sexual behaviour, including porn.',
-        url: 'https://www.cosrt.org.uk/',
-      },
-      {
-        name: 'NHS Talking Therapies',
-        detail: 'For low mood, anxiety or stress, including when it is linked to porn. Refer yourself in England, or see your GP.',
-        url: 'https://www.nhs.uk/mental-health/talking-therapies-medicine-treatments/talking-therapies-and-counselling/nhs-talking-therapies/',
       },
     ],
   },
@@ -195,16 +125,6 @@ const support: Partial<Record<SetId, Help>> = {
         url: 'https://stopncii.org/',
       },
       {
-        name: 'NHS sexual health services',
-        detail: 'Free, confidential STI testing, condoms and contraception. Find your nearest clinic.',
-        url: 'https://www.nhs.uk/nhs-services/sexual-health-services/',
-      },
-      {
-        name: 'Brook',
-        detail: 'Sexual health and wellbeing for under-25s, including free services in many areas.',
-        url: 'https://www.brook.org.uk/',
-      },
-      {
         name: 'National Stalking Helpline',
         detail: 'Run by Suzy Lamplugh Trust, for anyone being stalked or harassed, including online. 0808 802 0300.',
         url: 'https://www.suzylamplugh.org/pages/category/national-stalking-helpline',
@@ -221,19 +141,65 @@ const support: Partial<Record<SetId, Help>> = {
       },
     ],
   },
-  'online-teen': {
+  respect: {
     summary: 'Help',
     lead: 'These UK services are free and confidential. If you or anyone else is in immediate danger, call 999.',
     services: [
       {
+        name: '24/7 Rape & Sexual Abuse Support Line',
+        detail: 'Run by Rape Crisis England & Wales, for anyone 16+ affected by sexual violence at any time in their life. 0808 500 2222, or online chat, day or night.',
+        url: 'https://247sexualabusesupport.org.uk/',
+      },
+      {
         name: 'Childline',
-        detail: 'For anyone under 19, about anything. 0800 1111. With the Internet Watch Foundation, its Report Remove tool gets nude images of under-18s taken down.',
+        detail: 'For children and young people, about anything. 0800 1111.',
         url: 'https://www.childline.org.uk/',
       },
       {
-        name: 'CEOP Safety Centre',
-        detail: 'Report online sexual abuse or blackmail of anyone under 18, including sextortion, to specialist police.',
-        url: 'https://www.ceop.police.uk/Safety-Centre/',
+        name: 'Respect Phoneline',
+        detail: 'For anyone worried about their own abusive behaviour towards a partner. 0808 802 4040.',
+        url: 'https://respectphoneline.org.uk/',
+      },
+      {
+        name: 'Samaritans',
+        detail: 'Someone to talk to, day or night, about anything. 116 123.',
+        url: 'https://www.samaritans.org/',
+      },
+    ],
+  },
+  porn: {
+    summary: 'Help',
+    lead: 'These UK services are free and confidential. If you or anyone else is in immediate danger, call 999.',
+    services: [
+      {
+        name: 'Stop It Now',
+        detail: 'For anyone worried about their own or someone else\'s sexual thoughts or behaviour towards under-18s, including online. Confidential and anonymous: 0808 1000 900.',
+        url: 'https://www.stopitnow.org.uk/',
+      },
+      {
+        name: 'Internet Watch Foundation',
+        detail: 'Report sexual images or videos of anyone under 18. You can do it anonymously.',
+        url: 'https://www.iwf.org.uk/report/',
+      },
+      {
+        name: 'College of Sexual and Relationship Therapists',
+        detail: 'Find a trained therapist for compulsive sexual behaviour, including porn.',
+        url: 'https://www.cosrt.org.uk/',
+      },
+      {
+        name: 'NHS Talking Therapies',
+        detail: 'For low mood, anxiety or stress, including when it is linked to porn. Refer yourself in England, or see your GP.',
+        url: 'https://www.nhs.uk/mental-health/talking-therapies-medicine-treatments/talking-therapies-and-counselling/nhs-talking-therapies/',
+      },
+      {
+        name: 'Relate',
+        detail: 'Relationship and sex therapy, including when porn is causing problems.',
+        url: 'https://www.relate.org.uk/',
+      },
+      {
+        name: 'Childline',
+        detail: 'For children and young people, about anything. 0800 1111.',
+        url: 'https://www.childline.org.uk/',
       },
       {
         name: 'Samaritans',
@@ -283,11 +249,51 @@ const support: Partial<Record<SetId, Help>> = {
       },
     ],
   },
-
 };
 
-// Every parenting module shares one list.
-const groupSupport: Partial<Record<GroupId, Help>> = {
+// Every module in these spaces shares one list.
+const spaceSupport: Partial<Record<SpaceId, Help>> = {
+  money: {
+    summary: 'Help',
+    lead: 'Tell your bank first: call 159, or the number on your card. Then report it. It is not your fault. If you are in danger, call 999.',
+    services: [
+      {
+        name: 'Report Fraud',
+        detail: 'The national service for reporting fraud and cyber crime in England, Wales and Northern Ireland. Online, or on 0300 123 2040. In Scotland, call the police on 101.',
+        url: 'https://www.reportfraud.police.uk/',
+      },
+      {
+        name: 'Victim Support',
+        detail: 'Free, confidential support after a crime, including fraud, whether or not you report it.',
+        url: 'https://www.victimsupport.org.uk/',
+      },
+      {
+        name: 'Citizens Advice',
+        detail: 'What to do after a scam, step by step, and how to try to get your money back.',
+        url: 'https://www.citizensadvice.org.uk/consumer/scams/what-to-do-if-youve-been-scammed/',
+      },
+      {
+        name: 'FCA Firm Checker',
+        detail: 'Check whether a financial firm is allowed to offer what it is offering.',
+        url: 'https://www.fca.org.uk/consumers/fca-firm-checker',
+      },
+      {
+        name: 'JobsAware',
+        detail: 'Free help with fake jobs and unfair treatment at work.',
+        url: 'https://www.jobsaware.co.uk/',
+      },
+      {
+        name: 'Childline',
+        detail: 'For anyone under 19, about anything, including money and online threats.',
+        url: 'https://www.childline.org.uk/',
+      },
+      {
+        name: 'Samaritans',
+        detail: 'Someone to talk to, day or night, about anything. Being scammed can hit hard.',
+        url: 'https://www.samaritans.org/',
+      },
+    ],
+  },
   parenting: {
     summary: 'Help',
     lead: 'These UK services are free to use. For health worries call NHS 111. In an emergency, call 999.',
@@ -356,5 +362,5 @@ const groupSupport: Partial<Record<GroupId, Help>> = {
   },
 };
 
-/** The help list for a course: its own, or its group's, or none. */
-export const helpFor = (set: SetId): Help | undefined => support[set] ?? groupSupport[sets[set].group as GroupId];
+/** The help list for a group's modules: its own, or its space's, or none. */
+export const helpFor = (set: SetId): Help | undefined => support[set] ?? spaceSupport[sets[set].space];

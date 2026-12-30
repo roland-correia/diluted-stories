@@ -1,6 +1,7 @@
 set: parent-school
 category: growing
 order: 1
+minAge: 18
 title: Struggling to read
 topic: Learning differences
 draft: false

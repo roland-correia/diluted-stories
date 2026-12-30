@@ -1,6 +1,7 @@
 set: parent-school
 category: values
 order: 2
+minAge: 18
 title: You said you'd done it
 topic: Trust and consequences
 draft: false

@@ -1,6 +1,7 @@
 set: online
-category: snap
-order: 2
+category: feeds
+order: 10
+minAge: 16
 title: "The streak"
 topic: "Streak pressure"
 draft: false

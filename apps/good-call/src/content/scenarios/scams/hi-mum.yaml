@@ -1,6 +1,7 @@
 set: scams
 category: messages
-order: 2
+order: 4
+minAge: 13
 title: "Hi Mum, new number"
 topic: "Family impersonation"
 draft: false

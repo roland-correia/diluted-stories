@@ -1,6 +1,7 @@
 set: parent-teen
 category: values
 order: 1
+minAge: 18
 title: Their phone is right there
 topic: Privacy and trust
 draft: false

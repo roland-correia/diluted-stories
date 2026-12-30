@@ -1,10 +1,11 @@
 set: parent-teen
 category: safety
 order: 7
+minAge: 18
 title: "The blackmail"
 topic: "Sextortion"
 draft: false
-scene: kitchen:teen
+scene: kitchen
 situation: "Your son Theo is fifteen. Late at night he comes to you, shaking. Someone he met online has a picture he sent, and is demanding £300 or they will send it to his friends."
 question: "What is the best call?"
 options:

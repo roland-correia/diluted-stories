@@ -34,11 +34,10 @@ export interface Game {
   why: string;
   /** How to do it well: shown before the first question. */
   tips: string[];
-  /** The courses it goes with. */
-  courses: string[];
+  /** The module it goes with: its key in src/lib/site.ts. */
+  module: string;
   /** A 24 x 24 line icon. */
   icon: string;
-  colour: string;
   skills: Record<string, string>;
   /** Questions in a round. */
   round: number;
@@ -53,9 +52,8 @@ export const games: Game[] = [
     blurb: 'Spot the rule in a row of shapes, then find the one that follows.',
     why: 'Abstract reasoning tests ask this. They look at how you find a rule, not what you already know.',
     tips: ['Follow one thing at a time: number, shading, shape, direction.', 'Say the rule in words before you look at the answers.', 'If two are left, check which one breaks the rule.'],
-    courses: ['work-tests'],
+    module: 'work-tests/tests',
     icon: '<circle cx="5.5" cy="12" r="2.5"/><rect x="10" y="9.5" width="5" height="5" rx="0.8"/><path d="M19.5 9.2l2.6 5h-5.2z"/>',
-    colour: '#6b3fa0',
     skills: patternSkills,
     round: 5,
     seconds: 60,
@@ -66,9 +64,8 @@ export const games: Game[] = [
     blurb: 'Pay, discounts, averages and tables: the sums that come up at work.',
     why: 'Numerical reasoning tests use these, and so do rotas, orders and payslips.',
     tips: ['Use a calculator and paper if you like. Many tests allow both.', 'Work out what is being asked before you touch the numbers.', 'Check that the size of your answer makes sense.'],
-    courses: ['work-tests', 'administrator'],
+    module: 'work-tests/tests',
     icon: '<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 7.5h7M8.7 12h.1M12 12h.1M15.3 12h.1M8.7 16h.1M12 16h.1M15.3 16h.1"/>',
-    colour: '#2f6690',
     skills: numberSkills,
     round: 5,
     seconds: 90,
@@ -79,9 +76,8 @@ export const games: Game[] = [
     blurb: 'Compare a record with its copy, and find what was typed wrongly.',
     why: 'Error checking tests are common for office and data entry jobs, and one wrong digit can send a payment to the wrong place.',
     tips: ['Check in small chunks, two or three characters at a time.', 'Look at the middle and end of words, not just the start.', 'Slow is smooth: one careful look beats two quick ones.'],
-    courses: ['administrator', 'work-tests'],
+    module: 'work-tests/public',
     icon: '<rect x="4" y="4" width="11" height="14" rx="2"/><path d="M7 8h5M7 11.5h3"/><circle cx="15.5" cy="14.5" r="3.6"/><path d="M18.2 17.2L21 20"/>',
-    colour: '#8a6a1f',
     skills: checkSkills,
     round: 5,
     seconds: 50,
@@ -92,9 +88,8 @@ export const games: Game[] = [
     blurb: 'Read a short passage, then decide what it really says.',
     why: 'Verbal reasoning tests use this. It also helps with contracts, policies and long emails.',
     tips: ['Go only by the passage, even if you know better.', '"Can\'t tell" means it does not say, not that you are unsure.', 'Watch for some, most, all, only and unless.'],
-    courses: ['work-tests'],
+    module: 'work-tests/tests',
     icon: '<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/><path d="M15 9.5l1.2 1.2 2-2.4"/>',
-    colour: '#004225',
     skills: readingSkills,
     round: 5,
     seconds: 45,
@@ -105,9 +100,8 @@ export const games: Game[] = [
     blurb: 'Work out who covers which day, from a handful of clues.',
     why: 'Planning a real week means fitting people around leave, college and each other. Logic tests ask for the same thinking.',
     tips: ['Start with the clue that rules out the most.', 'Mark the days somebody cannot do. What is left is often the answer.', 'Stuck? Ask for a step. It shows you which clue to use.'],
-    courses: ['administrator', 'work-tests'],
+    module: 'administrator/priorities',
     icon: '<rect x="3.5" y="5" width="17" height="15" rx="2.2"/><path d="M3.5 10h17M9.2 10v10M14.9 10v10M8 3.2v3M16 3.2v3"/>',
-    colour: '#b5532a',
     skills: rotaSkills,
     round: 3,
     seconds: 180,
@@ -118,9 +112,8 @@ export const games: Game[] = [
     blurb: 'Too much to do? Put the jobs in the order you would do them.',
     why: 'In-tray exercises ask this, and so does every busy morning.',
     tips: ['Could anyone be hurt? That goes first.', 'Look for real times, not loud words.', 'Ask who is stuck until you act.'],
-    courses: ['administrator', 'work-tests'],
+    module: 'work-tests/in-tray',
     icon: '<path d="M4 13.5l2.6-8c.2-.6.8-1 1.4-1h8c.6 0 1.2.4 1.4 1l2.6 8v4.7c0 .7-.6 1.3-1.3 1.3H5.3c-.7 0-1.3-.6-1.3-1.3z"/><path d="M4 13.5h4.5l1.2 2.3h4.6l1.2-2.3H20"/>',
-    colour: '#9b2f52',
     skills: inboxSkills,
     round: 4,
     seconds: 60,
@@ -131,9 +124,8 @@ export const games: Game[] = [
     blurb: 'Someone is unhappy. Choose what to say, and see where it goes.',
     why: 'Judgement tests and interviews both ask how you deal with people who are upset.',
     tips: ['Hear the person before you fix the problem.', 'Say what happens next, and when.', 'You can be kind and still say no.'],
-    courses: ['customer-service'],
+    module: 'customer-service/complaints',
     icon: '<path d="M4 6.2C4 5 5 4 6.2 4h11.6C19 4 20 5 20 6.2v7.6c0 1.2-1 2.2-2.2 2.2H11l-4.5 4v-4h-.3C5 16 4 15 4 13.8z"/><path d="M9 11.3c.8.9 1.8 1.4 3 1.4s2.2-.5 3-1.4M9.3 8h.1M14.7 8h.1"/>',
-    colour: '#005c4c',
     skills: customerSkills,
     round: 6,
     seconds: 45,
@@ -144,9 +136,8 @@ export const games: Game[] = [
     blurb: 'Put interview answers together, and find what is missing.',
     why: 'The STAR method is a clear way to answer "Tell me about a time when". It gets easier with practice.',
     tips: ['STAR stands for Situation, Task, Action, Result.', 'Say "I", not "we", for what you did.', 'Finish with what changed and what you learned.'],
-    courses: ['interview'],
+    module: 'interview/opening',
     icon: '<path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.6l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>',
-    colour: '#c98a2b',
     skills: interviewSkills,
     round: 5,
     seconds: 45,
@@ -154,7 +145,6 @@ export const games: Game[] = [
 ];
 
 export const gameOf = (id: GameId): Game => games.find((g) => g.id === id)!;
-export const gamesFor = (course: string): Game[] => games.filter((g) => g.courses.includes(course));
 
 export const LEVELS: Record<Level, string> = { 1: 'Warm-up', 2: 'Steady', 3: 'Stretch' };
 export const levels: Level[] = [1, 2, 3];

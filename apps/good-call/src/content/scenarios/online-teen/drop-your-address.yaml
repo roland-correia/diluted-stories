@@ -1,6 +1,8 @@
-set: online-teen
-category: chat
-order: 2
+set: online
+category: privacy
+order: 3
+minAge: 13
+maxAge: 17
 title: "Drop your address"
 topic: "Privacy"
 draft: false

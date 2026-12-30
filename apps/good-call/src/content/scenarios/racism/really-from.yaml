@@ -1,6 +1,7 @@
 set: racism
 category: everyday
 order: 2
+minAge: 13
 title: Where are you really from?
 topic: Questions that single people out
 draft: false

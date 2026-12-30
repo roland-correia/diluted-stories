@@ -1,10 +1,11 @@
 set: consent
 category: pressure
-order: 10
+order: 2
+minAge: 18
 title: "Like in the videos"
 topic: "Strangulation"
 draft: false
-scene: bedroom:1
+scene: bedroom
 situation: "You've been seeing Sam for a few months. Things are getting heated when Sam asks, \"Can I put my hand on your neck? Just a bit, like in the videos.\""
 question: "What is the best call?"
 options:

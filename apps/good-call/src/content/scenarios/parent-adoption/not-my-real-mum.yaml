@@ -1,6 +1,7 @@
 set: parent-adoption
 category: identity
 order: 2
+minAge: 18
 title: "You're not my real mum!"
 topic: In the middle of a row
 draft: false

@@ -1,6 +1,7 @@
 set: parent-teen
 category: feelings
 order: 3
+minAge: 18
 title: Heartbroken
 topic: First relationships
 draft: false

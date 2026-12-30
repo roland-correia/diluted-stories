@@ -1,6 +1,7 @@
-set: respect-first
-category: signals
+set: consent
+category: asking
 order: 4
+minAge: 13
 title: Short replies
 topic: Reading messages
 draft: false

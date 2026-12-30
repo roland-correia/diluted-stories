@@ -1,6 +1,7 @@
 set: parent-newborn
 category: care
 order: 2
+minAge: 18
 title: The first vaccinations
 topic: Health checks
 draft: false

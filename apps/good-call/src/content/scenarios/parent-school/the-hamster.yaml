@@ -1,6 +1,7 @@
 set: parent-school
 category: feelings
 order: 3
+minAge: 18
 title: Peanut has died
 topic: Loss
 draft: false

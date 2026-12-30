@@ -1,10 +1,12 @@
-set: online-teen
+set: online
 category: feeds
 order: 3
+minAge: 13
+maxAge: 15
 title: "One more video"
 topic: "Sleep and screens"
 draft: false
-scene: bedroom:0
+scene: bedroom
 situation: "It's half past one in the morning and you have a test tomorrow. Every time you try to stop, another video starts by itself."
 question: "What is the best call?"
 options:

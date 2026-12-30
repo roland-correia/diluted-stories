@@ -1,6 +1,7 @@
 set: parent-newborn
 category: care
 order: 1
+minAge: 18
 title: "Breast is best, you know"
 topic: Feeding choices
 draft: false

@@ -1,6 +1,8 @@
-set: online-teen
-category: strangers
+set: online
+category: location
 order: 3
+minAge: 13
+maxAge: 17
 title: "\"Just us\""
 topic: "Meeting up"
 draft: false

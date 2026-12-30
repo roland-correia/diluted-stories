@@ -1,6 +1,7 @@
 set: consent
 category: pressure
-order: 20
+order: 4
+minAge: 18
 title: Your personal trainer
 topic: Power and money
 draft: false

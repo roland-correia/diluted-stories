@@ -1,6 +1,7 @@
 set: administrator
 category: trust
 order: 2
+minAge: 16
 title: The wrong John
 topic: Owning a mistake
 draft: false

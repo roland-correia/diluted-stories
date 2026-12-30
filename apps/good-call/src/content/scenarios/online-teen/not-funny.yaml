@@ -1,6 +1,8 @@
-set: online-teen
-category: chat
-order: 1
+set: online
+category: privacy
+order: 4
+minAge: 13
+maxAge: 15
 title: "Not funny"
 topic: "Group chats"
 draft: false

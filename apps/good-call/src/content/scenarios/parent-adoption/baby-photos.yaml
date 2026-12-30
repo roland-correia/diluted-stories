@@ -1,6 +1,7 @@
 set: parent-adoption
 category: belonging
 order: 4
+minAge: 18
 title: Bring in a baby photo
 topic: School projects
 draft: false

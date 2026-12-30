@@ -1,6 +1,7 @@
 set: consent
 category: touch
 order: 2
+minAge: 13
 title: Only messing about
 topic: Play and "stop"
 draft: false

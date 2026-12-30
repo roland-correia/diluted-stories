@@ -1,0 +1,25 @@
+---
+// A module, in a list: its icon, its name, what is inside, and how far through it the
+// visitor is (src/scripts/mine.ts). `where` names its space when it is shown outside it.
+import Ring from './Ring.astro';
+import { moduleIcon } from '../lib/module-icons';
+import { href } from '../lib/paths';
+import type { Module } from '../lib/scenarios';
+
+interface Props {
+  module: Module;
+  where?: string;
+}
+const { module, where } = Astro.props;
+---
+
+<a class:list={['module-card', `hue-${module.space}`]} href={href(module.path)} data-module={module.key}>
+  <span class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={moduleIcon(module.set, module.id)} /></span>
+  <span class="module-text">
+    <b>{module.name}</b>
+    <small>{module.blurb}</small>
+    {where && <small class="module-where">{where}</small>}
+    <span class="visually-hidden" data-module-state></span>
+  </span>
+  <Ring />
+</a>

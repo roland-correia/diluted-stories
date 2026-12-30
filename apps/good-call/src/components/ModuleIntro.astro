@@ -1,0 +1,58 @@
+---
+// A module's first screen: its scene, its name, how long it takes, and the one idea to carry
+// through it. Key words are there for anyone who wants them first.
+import Scene from './Scene.astro';
+import { AGE_BANDS, suits } from '../lib/ages';
+import { teachingOf } from '../lib/modules';
+import { minutesFor, slugOf, type Module } from '../lib/scenarios';
+import { sceneForModule } from '../lib/scene-map';
+import { sets } from '../lib/site';
+import { takeawaysFor } from '../lib/takeaways';
+
+interface Props {
+  module: Module;
+}
+
+const { module } = Astro.props;
+const [big, ...rest] = teachingOf(module.set, module.id).lead;
+const { words } = takeawaysFor(module.set, module.id, module.scenarios.map(slugOf));
+
+// How long it is, for each age: one line, unless different ages get a different number of questions.
+const counts = new Map<number, number[]>();
+for (const { age } of AGE_BANDS) {
+  const count = module.scenarios.filter((entry) => suits(entry.data, age)).length;
+  if (count > 0) counts.set(count, [...(counts.get(count) ?? []), age]);
+}
+const lengths = [...counts].map(([questions, ages]) => ({ questions, ages: counts.size > 1 ? ages.join(' ') : undefined }));
+---
+
+<div class="step-intro">
+  <Scene spec={sceneForModule(module.set, module.id)} />
+  <div class="intro-head">
+    <p class="kicker">{sets[module.set].name}</p>
+    <h2 class="display" tabindex="-1">{module.name}</h2>
+    {
+      lengths.map(({ questions, ages }) => (
+        <p class="meta" data-length data-ages={ages}>
+          {questions} {questions === 1 ? 'question' : 'questions'} · {minutesFor(questions)} min
+        </p>
+      ))
+    }
+  </div>
+  <p class="lead-big">{big}</p>
+  {rest.map((line) => <p class="lead-more">{line}</p>)}
+  <p class="lead-more" data-first-time hidden>Your first answer counts. Every answer is explained.</p>
+  <details class="open-card words">
+    <summary>Key words</summary>
+    <dl>
+      {
+        words.map((word) => (
+          <div>
+            <dt>{word.term}</dt>
+            <dd>{word.meaning}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </details>
+</div>

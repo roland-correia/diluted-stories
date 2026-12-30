@@ -1,10 +1,11 @@
-set: online
-category: adult-sites
+set: porn
+category: sites
 order: 1
+minAge: 18
 title: "The age check"
 topic: "Age verification"
 draft: false
-scene: desk:0
+scene: desk
 situation: "You're nineteen. A well-known adult site now asks you to prove your age before it lets you in. It offers a face scan or an ID upload through a separate age-check company."
 question: "What is the best call?"
 options:

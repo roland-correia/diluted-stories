@@ -1,6 +1,7 @@
 set: parent-preschool
 category: values
 order: 1
+minAge: 18
 title: Why is that man like that?
 topic: Questions in public
 draft: false

@@ -1,6 +1,7 @@
 set: parent-toddler
 category: feelings
 order: 2
+minAge: 18
 title: The new baby
 topic: Siblings
 draft: false

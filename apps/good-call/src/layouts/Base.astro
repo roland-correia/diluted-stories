@@ -1,9 +1,8 @@
 ---
 // The shell of every page. Two kinds:
-// - 'app' pages (Home, Explore, Profile, About) have the header with the streak and
-//   points counters, a footer, and the tab bar along the bottom.
-// - 'bare' pages (a course's book page and its reader) fill the screen like an
-//   open book, and draw their own top bar with a way back.
+// - 'app' pages have the header with the points, a footer, and the tab bar.
+// - 'bare' pages (a module's reader) fill the screen, and draw their own top bar with a
+//   way back.
 import '@fontsource-variable/lexend';
 import '../styles/global.css';
 import Wordmark from '../components/Wordmark.astro';
@@ -14,12 +13,12 @@ import Footer from '../components/Footer.astro';
 import Splash from '../components/Splash.astro';
 import { SITE_NAME, DESCRIPTION } from '../lib/site';
 import { href, absolute } from '../lib/paths';
-import { SECTIONS, sectionsCss } from '../lib/spaces';
+import { huesCss, SECTIONS, sectionsCss } from '../lib/spaces';
 
 interface Props {
   title: string;
   description?: string;
-  /** The page's own path, e.g. '/explore/', used for the canonical and share URLs. */
+  /** The page's own path, e.g. '/search/', used for the canonical and share URLs. */
   path: string;
   chrome?: 'app' | 'bare';
   /** On 'app' pages, which tab to mark as the current one. */
@@ -33,13 +32,14 @@ const sectionIds = SECTIONS.map((section) => section.id);
 ---
 
 <!doctype html>
-<html lang="en-GB" data-size="md" data-space="normal" data-align="left" data-bg="auto" data-motion="gentle" data-rewards="show" data-chrome={chrome}>
+<html lang="en-GB" data-size="md" data-space="normal" data-align="left" data-bg="auto" data-motion="gentle" data-breaks="off" data-rewards="show" data-chrome={chrome}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0b140f" />
+    <meta name="theme-color" content="#f6f7f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1413" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
     <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
@@ -50,8 +50,8 @@ const sectionIds = SECTIONS.map((section) => section.id);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
 
-    <!-- Sections switched off under Aa, "Sections" (src/lib/spaces.ts). -->
-    <style is:inline set:html={sectionsCss} />
+    <!-- Each space's colour, and the sections switched off under Aa (src/lib/spaces.ts). -->
+    <style is:inline set:html={huesCss + sectionsCss} />
 
     <!-- Runs before the page paints, so saved reading settings never flash the default look. -->
     <script is:inline define:vars={{ sectionIds }}>
@@ -63,7 +63,7 @@ const sectionIds = SECTIONS.map((section) => section.id);
           align: ['left', 'justify'],
           bg: ['auto', 'soft', 'cream', 'dark'],
           voice: ['natural', 'device'],
-          breaks: ['module', '15', '25', 'off'],
+          breaks: ['off', '15', '25'],
           motion: ['gentle', 'still'],
           rewards: ['show', 'hide'],
         };
@@ -83,8 +83,8 @@ const sectionIds = SECTIONS.map((section) => section.id);
         but not when moving between its own pages;
       - and always, with a question, until the visitor has told us their name and age.
       If this browser blocks storage, the name could never be saved, so it does not ask.
-      The age group also goes on <html> as data-age (13, 16 or 18), so courses written
-      for older ages are hidden before anything paints (src/lib/ages.ts).
+      The age group also goes on <html> as data-age (13, 16 or 18), so only what is written
+      for it is shown, from the first paint (src/lib/ages.ts).
     -->
     <script is:inline define:vars={{ base: import.meta.env.BASE_URL.replace(/\/$/, '') }}>
       try {
@@ -113,14 +113,7 @@ const sectionIds = SECTIONS.map((section) => section.id);
               <Wordmark />
             </a>
             <div class="appbar-tools">
-              <a class="chip chip-streak" href={href('/profile/#stats')} data-streak-chip>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.6 1.2 2.6 2.3 2.8C10.8 8.6 11.4 5.6 12 3z" />
-                </svg>
-                <span data-streak>0</span>
-                <span class="visually-hidden">&nbsp;day streak</span>
-              </a>
-              <a class="chip chip-points" href={href('/profile/#points')}>
+              <a class="chip chip-points" href={href('/profile/#points')} data-points-chip hidden>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <circle cx="12" cy="12" r="8" />
                   <path d="M12 8v8M9.5 10.2c0-1.2 1.1-2 2.5-2s2.5.8 2.5 1.9c0 2.6-5 1.5-5 4 0 1.1 1.1 1.9 2.5 1.9s2.5-.8 2.5-2" />
