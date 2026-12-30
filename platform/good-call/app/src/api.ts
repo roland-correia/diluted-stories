@@ -68,6 +68,9 @@ export interface Episode {
 export interface Profile {
   mode: 'trial' | 'pupil' | 'staff';
   ageBand: AgeBand;
+  /** A trial only, from their date of birth: the day they move up a group, and the day they last moved themselves up (src/age.ts). */
+  until?: string;
+  raised?: string;
   name?: string;
   /** Staff only. */
   role?: 'teacher' | 'admin';

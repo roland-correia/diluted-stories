@@ -2,11 +2,11 @@
 // they planned, the module to carry on with, and the spaces to choose from.
 
 import { useEffect, useState } from 'react';
-import { Pressable, View, useWindowDimensions } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { client } from '../api';
-import { Ring } from '../components/art';
-import { Group, SpaceCard, SpaceTile } from '../components/cards';
-import { Portrait } from '../components/Character';
+import { Banner, Bar, bannerOf, ownBanner, Stage, trackOn } from '../components/banners';
+import { Group, SpaceCard } from '../components/cards';
+import { backgroundColour } from '../components/Character';
 import { LibraryNotice } from '../components/LibraryNotice';
 import { Footer } from '../components/shell';
 import { dueCheckIn, updateMe, useRecord, type Plan } from '../learner';
@@ -15,9 +15,9 @@ import { useNav } from '../nav';
 import { describe, greeting, toContinue, useFacts, useModuleStates } from '../progress';
 import { useSession } from '../session';
 import { useSpaces } from '../spaces';
-import { hue, useTheme } from '../theme';
-import { Button, Notice, T, TextButton } from '../ui';
-import { DAILY_GOAL, dayKey, POINTS, spaceOf } from '../website';
+import { useTheme } from '../theme';
+import { Button, Notice, T, TextButton, useRoom } from '../ui';
+import { DAILY_GOAL, dayKey, pictureOf, POINTS, type SetId } from '../website';
 
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
@@ -45,11 +45,7 @@ export function Home() {
       <Hello />
       <CheckIn />
 
-      {pick ? (
-        <Group title="Continue">
-          <Continue moduleKey={pick.key} />
-        </Group>
-      ) : null}
+      {pick ? <Continue moduleKey={pick.key} /> : null}
 
       {coach ? <Button kind="secondary" label="Ask the coach" onPress={() => nav.push({ name: 'coach' })} /> : null}
 
@@ -86,71 +82,56 @@ function useWaiting(pupil: boolean, progress: unknown): number {
   return pupil ? waiting : 0;
 }
 
-/** "Good morning", "Sam", with today's goal under it. */
+/** "Good morning", "Sam", with today's goal under it, on the learner's own colour beside their character. */
 function Hello() {
   const t = useTheme();
   const nav = useNav();
+  const room = useRoom();
   const record = useRecord();
   const { streak } = useFacts();
   const { open } = useSpaces();
-  const { width } = useWindowDimensions();
-  const small = width <= 352;
-  const name = record.me.character.name.trim();
+  const { character } = record.me;
+  const name = character.name.trim();
   const today = record.stats.counts[dayKey()] ?? 0;
   const line = (today >= DAILY_GOAL ? `${today} today` : `${today} of ${DAILY_GOAL} today`) + (streak > 1 ? ` · ${streak} days in a row` : '');
+  const colours = ownBanner(backgroundColour(character.background));
+  const { ink } = colours;
+  const size = Math.min(t.rem * 9, room * 0.46);
+  const padding = t.rem * 1.15;
+  const words = t.scale > 1.3 ? room - padding * 2 : room - padding - size * 0.92;
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.rem }}>
-      <Portrait character={record.me.character} size={t.rem * (small ? 4.25 : 5)} />
-      <View style={{ flex: 1, alignItems: 'flex-start', gap: 4 }}>
+    <Stage colours={colours} face={character.cast} size={size} ring={false}>
+      <View style={{ width: padding + words, minHeight: t.rem * 9.2, justifyContent: 'center', gap: 2, paddingLeft: padding, paddingVertical: t.rem }}>
         <View accessible accessibilityRole="header" accessibilityLabel={name ? `${greeting()}, ${name}` : greeting()}>
-          <T w={600} color={t.muted} lh={1.3}>
+          <T size={name ? 'base' : 'xl'} w={name ? 600 : 800} lh={1.3} color={ink}>
             {greeting()}
           </T>
           {name ? (
-            <T size={small ? 'lg' : 'xl'} w={700} lh={1.2}>
+            <T size="2xl" w={800} lh={1.15} color={ink} fit={words} style={{ letterSpacing: -0.4 }}>
               {name}
             </T>
           ) : null}
         </View>
         {t.settings.rewards === 'show' && open.length > 0 ? (
-          <Pressable accessibilityRole="button" accessibilityLabel={line} onPress={() => nav.reset({ name: 'tabs', tab: 'profile', focus: 'stats' })} hitSlop={{ top: 4, bottom: 4 }} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 36 }}>
-            <Ring value={today / DAILY_GOAL} size={t.rem * 1.35} />
-            <T size="sm" w={600} color={t.muted} lh={1.3} style={{ flexShrink: 1, fontVariant: ['tabular-nums'] }}>
+          <Pressable accessibilityRole="button" accessibilityLabel={line} onPress={() => nav.reset({ name: 'tabs', tab: 'profile', focus: 'stats' })} hitSlop={{ top: 4, bottom: 4 }} style={{ gap: 5, marginTop: t.rem * 0.5, minHeight: 40, justifyContent: 'center' }}>
+            <Bar value={today / DAILY_GOAL} colour={ink === '#ffffff' ? ink : '#0a7a57'} track={ink === '#ffffff' ? trackOn(ink) : 'rgba(255, 255, 255, 0.75)'} width={t.rem * 8} />
+            <T size="sm" w={600} color={ink} lh={1.35} style={{ fontVariant: ['tabular-nums'] }}>
               {line}
             </T>
           </Pressable>
         ) : null}
       </View>
-    </View>
+    </Stage>
   );
 }
 
 function Continue({ moduleKey }: { moduleKey: string }) {
-  const t = useTheme();
   const nav = useNav();
   const module = useLibrary().byKey(moduleKey);
   const state = useModuleStates().get(moduleKey);
   if (!module || !state) return null;
-  const space = spaceOf(module.space);
-  const where = `${space.name}. ${describe(state)}`;
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${module.name}. ${where}`}
-      onPress={() => nav.push({ name: 'reader', id: module.key })}
-      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: t.rem * 0.9, paddingVertical: t.rem * 0.9, paddingHorizontal: t.rem, borderRadius: 24, borderWidth: 1, borderColor: pressed ? hue(t, space.id).c : t.line, backgroundColor: t.surface })}
-    >
-      <SpaceTile space={space} />
-      <View style={{ flex: 1, gap: 2 }}>
-        <T size="md" w={700} lh={1.3}>
-          {module.name}
-        </T>
-        <T size="sm" color={t.muted} lh={1.4}>
-          {where}
-        </T>
-      </View>
-      <Ring value={state.answered / state.total} color={hue(t, space.id).c} />
-    </Pressable>
+    <Banner small colours={bannerOf(module.space)} {...pictureOf(module.group as SetId)} kicker="Continue" title={module.name} value={state.answered / state.total} note={describe(state)} onPress={() => nav.push({ name: 'reader', id: module.key })} />
   );
 }
 

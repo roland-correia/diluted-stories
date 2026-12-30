@@ -12,7 +12,7 @@
 // Run: npm run app-content (after npm ci in apps/good-call).
 
 import './website-hooks.ts';
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -38,6 +38,7 @@ const { sentences, speakable } = await lib('speech.ts');
 const { optionOrder } = await lib('option-order.ts');
 const { helpFor } = await lib('support.ts');
 const { badgeIcons } = await lib('icons.ts');
+const { stages } = await lib('journey.ts');
 
 // ---------------------------------------------------------------- read aloud
 
@@ -204,6 +205,21 @@ export const catalogue = require('./catalogue.json') as Catalogue;
 /** Each group's full content, loaded the first time one of its modules is opened. */
 export const groupFiles: Record<string, () => GroupFile> = {
 ${ids.map((id) => `  ${JSON.stringify(id)}: () => require(${JSON.stringify(`./groups/${id}.json`)}),`).join('\n')}
+};
+`,
+);
+
+// The pictures on the Journey page (app/src/screens/Journey.tsx), in the app so they show offline.
+const pictures: string[] = stages.flatMap((stage: { shots: { file: string }[] }) => stage.shots.map((shot) => shot.file));
+mkdirSync(join(out, 'journey'));
+for (const file of pictures) copyFileSync(join(web, 'public/journey', `${file}.webp`), join(out, 'journey', `${file}.webp`));
+writeFileSync(
+  join(out, 'journey.ts'),
+  `// Made by server/scripts/app-content.ts from the website's pictures. Do not edit.
+import type { ImageSourcePropType } from 'react-native';
+
+export const pictures: Record<string, ImageSourcePropType> = {
+${pictures.map((file) => `  ${JSON.stringify(file)}: require(${JSON.stringify(`./journey/${file}.webp`)}),`).join('\n')}
 };
 `,
 );

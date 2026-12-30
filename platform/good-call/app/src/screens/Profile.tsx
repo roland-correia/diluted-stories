@@ -3,10 +3,12 @@
 
 import { useRef, useState, type RefObject } from 'react';
 import { Pressable, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
-import { client, clearProfile, saveProfile } from '../api';
+import { client, clearProfile } from '../api';
 import { Icon } from '../components/art';
+import { ownBanner, Stage } from '../components/banners';
+import { AgeSheet } from '../components/Birth';
 import { Group } from '../components/cards';
-import { Portrait } from '../components/Character';
+import { backgroundColour } from '../components/Character';
 import { Footer, Sheet } from '../components/shell';
 import { catalogue } from '../content';
 import { columnsIn } from '../../../client/src/text-scale';
@@ -15,8 +17,8 @@ import { freeBands } from '../library';
 import { useNav } from '../nav';
 import { useFacts } from '../progress';
 import { useSession } from '../session';
-import { useTheme } from '../theme';
-import { Button, Choice, COLUMN, T } from '../ui';
+import { hue, mix, useTheme } from '../theme';
+import { Button, COLUMN, T } from '../ui';
 import { achievements, formatDuration, POINTS } from '../website';
 
 const days = (n: number) => `${n} ${n === 1 ? 'day' : 'days'}`;
@@ -30,6 +32,7 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'settings'; scrol
   const facts = useFacts();
   const { width } = useWindowDimensions();
   const [wipeOpen, setWipeOpen] = useState(false);
+  const [ageOpen, setAgeOpen] = useState(false);
   const [every, setEvery] = useState(false);
   const name = record.me.character.name.trim();
   const plans = [...record.me.plans].reverse();
@@ -63,8 +66,8 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'settings'; scrol
 
   return (
     <>
-      <View style={{ alignItems: 'center', gap: t.rem * 0.75 }}>
-        <Portrait character={record.me.character} size={t.rem * 9} />
+      <View style={{ gap: t.rem * 0.75 }}>
+        <Stage colours={ownBanner(backgroundColour(record.me.character.background))} face={record.me.character.cast} size={t.rem * 11} centred radius={28} style={{ height: t.rem * 11.8 }} />
         <T size="2xl" w={700} lh={1.2} align="center" header>
           {name || 'Profile'}
         </T>
@@ -74,14 +77,14 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'settings'; scrol
       <View onLayout={place('stats')}>
         <Group title="Progress">
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
-            <Stat width={inner} icon="clock" value={formatDuration(facts.seconds)} label="Time" about={['Counts while you are using Good Call. It pauses after three minutes without a touch.']} />
+            <Stat width={inner} icon="clock" colour={hue(t, 'work').c} value={formatDuration(facts.seconds)} label="Time" about={['Counts while you are using Good Call. It pauses after three minutes without a touch.']} />
             {rewards ? (
               <>
-                <Stat width={half} icon="flame" value={days(facts.streak)} label={facts.bestStreak > facts.streak ? `Streak. Best: ${days(facts.bestStreak)}` : 'Streak'} title="Streak" about={['Answer a question, or spend a minute learning, to add a day.']} />
+                <Stat width={half} icon="flame" colour={hue(t, 'parenting').c} value={days(facts.streak)} label={facts.bestStreak > facts.streak ? `Streak. Best: ${days(facts.bestStreak)}` : 'Streak'} title="Streak" about={['Answer a question, or spend a minute learning, to add a day.']} />
                 <Stat
                   width={half}
                   icon="star"
-                  gold
+                  colour={t.gold}
                   value={String(facts.points)}
                   label="Points"
                   about={[
@@ -91,8 +94,8 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'settings'; scrol
                 />
               </>
             ) : null}
-            <Stat width={half} icon="check" value={String(facts.goodCalls)} label="Good calls" about={['The answer that respects everyone involved and solves the problem. Only your first answer counts.']} />
-            <Stat width={half} icon="books" value={String(facts.modulesCompleted)} label="Modules" about={['Finished when you have answered every question.']} />
+            <Stat width={half} icon="check" colour={t.accent} value={String(facts.goodCalls)} label="Good calls" about={['The answer that respects everyone involved and solves the problem. Only your first answer counts.']} />
+            <Stat width={half} icon="books" colour={hue(t, 'equality').c} value={String(facts.modulesCompleted)} label="Modules" about={['Finished when you have answered every question.']} />
           </View>
         </Group>
       </View>
@@ -140,10 +143,10 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'settings'; scrol
                   key={a.id}
                   accessible
                   accessibilityLabel={`${a.name}. ${text} ${done ? 'Unlocked.' : 'Locked.'}`}
-                  style={{ width: badgeWidth, alignItems: 'center', gap: 8, paddingVertical: t.rem, paddingHorizontal: t.rem * 0.7, borderRadius: 18, backgroundColor: done ? t.surface : 'transparent', borderWidth: 1, borderColor: t.line }}
+                  style={{ width: badgeWidth, alignItems: 'center', gap: 8, paddingVertical: t.rem, paddingHorizontal: t.rem * 0.7, borderRadius: 18, backgroundColor: done ? mix('#ffc845', t.scheme === 'dark' ? 14 : 22, t.surface) : 'transparent', borderWidth: 1, borderColor: done ? mix('#ffc845', 45, t.surface) : t.line }}
                 >
-                  <View style={{ width: t.rem * 3.4, height: t.rem * 3.4, borderRadius: t.rem * 1.7, alignItems: 'center', justifyContent: 'center', backgroundColor: done ? t.goldSoft : t.surface2 }}>
-                    <Icon svg={catalogue.badges[a.icon] ?? ''} size={t.rem * 1.7} color={done ? t.gold : t.muted} width={2} />
+                  <View style={{ width: t.rem * 3.4, height: t.rem * 3.4, borderRadius: t.rem * 1.7, alignItems: 'center', justifyContent: 'center', backgroundColor: done ? '#ffc845' : t.surface2 }}>
+                    <Icon svg={catalogue.badges[a.icon] ?? ''} size={t.rem * 1.7} color={done ? '#2b1d00' : t.muted} width={2} />
                   </View>
                   <T size="sm" w={700} lh={1.25} align="center" color={done ? t.ink : t.muted}>
                     {a.name}
@@ -163,17 +166,18 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'settings'; scrol
         <Group title="Settings">
           {profile?.mode === 'trial' ? (
             <>
-              <Choice
-                label="Age"
-                options={freeBands}
-                value={profile.ageBand}
-                onChange={(ageBand) => {
-                  if (ageBand === profile.ageBand) return;
-                  const next = { ...profile, ageBand };
-                  saveProfile(next).catch(() => undefined);
-                  session.setProfile(next);
-                }}
-              />
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.rem, minHeight: t.rem * 4.2, paddingVertical: t.rem * 0.5, paddingLeft: t.rem, paddingRight: t.rem * 0.6, borderRadius: 18, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface }}>
+                <View style={{ flex: 1 }} accessible accessibilityLabel={`Age: ${freeBands.find((b) => b.value === profile.ageBand)?.label}`}>
+                  <T size="sm" lh={1.35} color={t.muted}>
+                    Age
+                  </T>
+                  <T w={700} lh={1.35}>
+                    {freeBands.find((b) => b.value === profile.ageBand)?.label}
+                  </T>
+                </View>
+                <Button kind="secondary" label="Change" hint="Asks for your date of birth" onPress={() => setAgeOpen(true)} />
+              </View>
+              <AgeSheet open={ageOpen} onClose={() => setAgeOpen(false)} profile={profile} />
               <Button kind="secondary" label="Join a class" onPress={() => nav.push({ name: 'join' })} />
               <Button kind="secondary" label="Delete my data" onPress={() => setWipeOpen(true)} />
             </>
@@ -206,18 +210,20 @@ const statIcons = {
 };
 
 /** One number, with a small "i" that says what counts towards it. */
-function Stat({ width, icon, gold, value, label, title = label, about }: { width: number; icon: keyof typeof statIcons; gold?: boolean; value: string; label: string; title?: string; about: string[] }) {
+function Stat({ width, icon, colour, value, label, title = label, about }: { width: number; icon: keyof typeof statIcons; colour: string; value: string; label: string; title?: string; about: string[] }) {
   const t = useTheme();
   const [open, setOpen] = useState(false);
   return (
-    <View style={{ width, gap: 3, paddingVertical: t.rem * 0.9, paddingHorizontal: t.rem, borderRadius: 18, backgroundColor: t.surface, borderWidth: 1, borderColor: t.line }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Icon svg={statIcons[icon]} size={t.rem * 1.4} color={gold ? t.gold : t.accent} width={1.9} />
+    <View style={{ width, gap: 3, paddingVertical: t.rem * 0.9, paddingHorizontal: t.rem, borderRadius: 20, backgroundColor: mix(colour, 13, t.surface), borderWidth: 1, borderColor: mix(colour, 26, t.surface) }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
+        <View style={{ width: t.rem * 2.3, height: t.rem * 2.3, borderRadius: t.rem * 0.75, alignItems: 'center', justifyContent: 'center', backgroundColor: colour }}>
+          <Icon svg={statIcons[icon]} size={t.rem * 1.35} color={t.scheme === 'dark' ? '#10171a' : '#ffffff'} width={2} />
+        </View>
         <Pressable accessibilityRole="button" accessibilityLabel={`About ${title.toLowerCase()}`} onPress={() => setOpen(true)} hitSlop={8} style={{ width: 36, height: 36, marginRight: -8, alignItems: 'center', justifyContent: 'center' }}>
           <Icon svg='<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r="1.3" fill="currentColor" stroke="none"/>' size={20} color={t.muted} width={2} />
         </Pressable>
       </View>
-      <T size="lg" w={700} lh={1.2} style={{ fontVariant: ['tabular-nums'] }}>
+      <T size="xl" w={800} lh={1.2} style={{ fontVariant: ['tabular-nums'] }}>
         {value}
       </T>
       <T size="sm" color={t.muted}>

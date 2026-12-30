@@ -4,7 +4,7 @@
 import { View } from 'react-native';
 import { Icon, Mark } from '../components/art';
 import { Group } from '../components/cards';
-import { Footer, openLink, RoundButton, useOpenSettings, WEBSITE } from '../components/shell';
+import { Footer, openLink, RoundButton, TabBar, useOpenSettings } from '../components/shell';
 import { useNav } from '../nav';
 import { useSession } from '../session';
 import { calls, mix, useTheme } from '../theme';
@@ -61,6 +61,8 @@ export function About() {
           <RoundButton label="Settings" text="Aa" onPress={openSettings} />
         </View>
       }
+      edges={['top', 'left', 'right']}
+      bottom={<TabBar onTab={(tab) => nav.reset({ name: 'tabs', tab })} />}
     >
       <View style={{ alignItems: 'center', gap: t.rem * 0.75 }}>
         <Mark size={t.rem * 5.5} />
@@ -133,7 +135,7 @@ export function About() {
         </T>
       </Group>
 
-      <Button kind="secondary" label="See how far we've come" hint="Opens in your browser" onPress={() => openLink(`${WEBSITE}/journey/`)} />
+      <Button kind="secondary" label="See how far we've come" onPress={() => nav.push({ name: 'journey' })} />
       <T size="xs" color={t.muted} lh={1.6}>
         Characters by {link('DiceBear', 'https://www.dicebear.com/styles/jonna/')}, in the Jonna style (CC0 1.0). Scenes and icons are drawn for Good Call. The read-aloud voice was recorded with {link('Kokoro', 'https://huggingface.co/hexgrad/Kokoro-82M')}, an open voice model (Apache 2.0).
       </T>

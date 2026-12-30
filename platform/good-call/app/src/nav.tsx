@@ -17,6 +17,7 @@ export type Route =
   | { name: 'article'; id: string }
   | { name: 'game'; id: GameId | 'mix' }
   | { name: 'about' }
+  | { name: 'journey' }
   | { name: 'character' }
   | { name: 'account' }
   | { name: 'coach'; module?: { key: string; name: string } }

@@ -19,32 +19,37 @@ export interface Group {
   name: string;
   full: string;
   space: SpaceId;
+  /**
+   * Who is on its banner (src/lib/characters.ts). Left out for Porn and Racism, which
+   * have a picture instead: no one's face should stand for either.
+   */
+  face?: string;
 }
 
 export const sets = {
   // Relationships
-  consent: { name: 'Consent', full: 'Consent, sex and sexual health', space: 'relationships' },
-  dating: { name: 'Dating', full: 'Dating, apps and meeting up', space: 'relationships' },
-  online: { name: 'Online', full: 'Privacy, nudes, feeds and fakes', space: 'relationships' },
-  respect: { name: 'Respect', full: 'Harassment, and speaking up among friends', space: 'relationships' },
+  consent: { name: 'Consent', full: 'Consent, sex and sexual health', space: 'relationships', face: 'puffs' },
+  dating: { name: 'Dating', full: 'Dating, apps and meeting up', space: 'relationships', face: 'quiff' },
+  online: { name: 'Online', full: 'Privacy, nudes, feeds and fakes', space: 'relationships', face: 'cap' },
+  respect: { name: 'Respect', full: 'Harassment, and speaking up among friends', space: 'relationships', face: 'cornrows' },
   porn: { name: 'Porn', full: 'Pornography, habits and relationships', space: 'relationships' },
   // Money
-  scams: { name: 'Scams', full: 'Scams, and what to do if it happens', space: 'money' },
-  earning: { name: 'Earning', full: 'Get-rich-quick schemes, fake jobs and exploitation', space: 'money' },
+  scams: { name: 'Scams', full: 'Scams, and what to do if it happens', space: 'money', face: 'blond' },
+  earning: { name: 'Earning', full: 'Get-rich-quick schemes, fake jobs and exploitation', space: 'money', face: 'topknot' },
   // Career
-  interview: { name: 'Interviews', full: 'Interview skills', space: 'work' },
-  'work-tests': { name: 'Assessments', full: "Employers' tests and judgement questions", space: 'work' },
-  administrator: { name: 'Office', full: 'Office and administration', space: 'work' },
-  'customer-service': { name: 'Customers', full: 'Customer service', space: 'work' },
+  interview: { name: 'Interviews', full: 'Interview skills', space: 'work', face: 'hijab' },
+  'work-tests': { name: 'Assessments', full: "Employers' tests and judgement questions", space: 'work', face: 'ponytail' },
+  administrator: { name: 'Office', full: 'Office and administration', space: 'work', face: 'turban' },
+  'customer-service': { name: 'Customers', full: 'Customer service', space: 'work', face: 'shag' },
   // Parenting
-  'parent-newborn': { name: 'Newborn', full: 'Birth to 3 months', space: 'parenting' },
-  'parent-baby': { name: 'Baby', full: '3 to 12 months', space: 'parenting' },
-  'parent-toddler': { name: 'Toddler', full: '1 to 3 years', space: 'parenting' },
-  'parent-preschool': { name: 'Pre-school', full: '3 to 5 years', space: 'parenting' },
-  'parent-school': { name: 'Primary', full: '5 to 11 years', space: 'parenting' },
-  'parent-teen': { name: 'Teens', full: '11 to 18 years', space: 'parenting' },
-  'parent-adoption': { name: 'Adoption', full: 'Adoption, fostering and kinship care', space: 'parenting' },
-  'parent-you': { name: 'You', full: 'Looking after yourself as a parent', space: 'parenting' },
+  'parent-newborn': { name: 'Newborn', full: 'Birth to 3 months', space: 'parenting', face: 'ginger' },
+  'parent-baby': { name: 'Baby', full: '3 to 12 months', space: 'parenting', face: 'locs' },
+  'parent-toddler': { name: 'Toddler', full: '1 to 3 years', space: 'parenting', face: 'boxbraids' },
+  'parent-preschool': { name: 'Pre-school', full: '3 to 5 years', space: 'parenting', face: 'buzz' },
+  'parent-school': { name: 'Primary', full: '5 to 11 years', space: 'parenting', face: 'fade' },
+  'parent-teen': { name: 'Teens', full: '11 to 18 years', space: 'parenting', face: 'moustache' },
+  'parent-adoption': { name: 'Adoption', full: 'Adoption, fostering and kinship care', space: 'parenting', face: 'long' },
+  'parent-you': { name: 'You', full: 'Looking after yourself as a parent', space: 'parenting', face: 'afro' },
   // Equality
   racism: { name: 'Racism', full: 'Racism and colourism', space: 'equality' },
 } as const satisfies Record<string, Group>;

@@ -14,7 +14,8 @@ import {
   useFonts,
 } from '@expo-google-fonts/lexend';
 import { Resender } from '../client/src/resend';
-import { clearProfile, client, get, loadProfile, onSignedOut, type Me, type Profile } from './src/api';
+import { clearProfile, client, get, loadProfile, onSignedOut, saveProfile, type Me, type Profile } from './src/api';
+import { grownUp } from './src/age';
 import { ThemeProvider, useTheme } from './src/theme';
 import { ActivityArea, useActivity } from './src/activity';
 import { eraseRecord, mergeAnswers, openRecord, type Answer } from './src/learner';
@@ -33,6 +34,7 @@ import { GameScreen } from './src/screens/Games';
 import { SpaceScreen } from './src/screens/Space';
 import { ArticleScreen } from './src/screens/Article';
 import { About } from './src/screens/About';
+import { Journey } from './src/screens/Journey';
 import { CharacterEditor } from './src/screens/CharacterEditor';
 import { Settings } from './src/screens/Settings';
 import { StaffHome } from './src/screens/StaffHome';
@@ -98,7 +100,9 @@ function Root({ fontsDone }: { fontsDone: boolean }) {
   useEffect(() => {
     loadProfile()
       .catch(() => null)
-      .then(async (p) => {
+      .then(async (saved) => {
+        const p = saved && grownUp(saved);
+        if (p && p !== saved) await saveProfile(p).catch(() => undefined);
         await openRecordFor(p);
         setProfile(p);
         setStack([homeFor(p)]);
@@ -119,6 +123,18 @@ function Root({ fontsDone }: { fontsDone: boolean }) {
   useEffect(() => {
     SystemUI.setBackgroundColorAsync(t.ground).catch(() => undefined);
   }, [t.ground]);
+
+  // A 16th or 18th birthday while the app was asleep moves someone up an age group.
+  useEffect(() => {
+    if (profile?.mode !== 'trial') return;
+    const sub = AppState.addEventListener('change', (state) => {
+      const now = state === 'active' ? grownUp(profile) : profile;
+      if (now === profile) return;
+      saveProfile(now).catch(() => undefined);
+      setProfile(now);
+    });
+    return () => sub.remove();
+  }, [profile]);
 
   // A pupil's answers: any saved offline go first, then those the server has (from
   // another device, or before this copy of the app) are added to this device's.
@@ -262,6 +278,8 @@ function Screens({ route, profile }: { route: Route; profile: Profile | null }) 
       return <CharacterEditor />;
     case 'about':
       return <About />;
+    case 'journey':
+      return <Journey />;
     case 'account':
       return profile ? <Settings profile={profile} onBack={nav.back} onSignedOut={session.signedOut} /> : <Start />;
     case 'coach':

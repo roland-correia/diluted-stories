@@ -3,13 +3,14 @@
 
 import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
-import type { ModuleInfo } from '../content-types';
+import type { GroupInfo, ModuleInfo } from '../content-types';
 import { useNav } from '../nav';
 import { describe, useModuleStates } from '../progress';
 import { hue, mix, useTheme } from '../theme';
 import { spoken, T } from '../ui';
-import { minutesToRead, moduleIcon, spaceOf, type Article, type Space } from '../website';
+import { minutesToRead, moduleIcon, pictureOf, spaceOf, type Article, type SetId, type Space } from '../website';
 import { Icon, Ring, Tile } from './art';
+import { Banner, bannerOf, BannerTop } from './banners';
 import { openLink } from './shell';
 
 /** A heading and what belongs under it. */
@@ -79,39 +80,24 @@ export function SpaceTile({ space, size }: { space: Space; size?: number }) {
 
 /** A space, on Home: the first thing to choose. */
 export function SpaceCard({ space }: { space: Space }) {
-  const t = useTheme();
   const nav = useNav();
-  const states = useModuleStates();
-  const { c } = hue(t, space.id);
-  const finished = [...states.values()].filter((s) => s.space === space.id && s.complete).length;
-  const done = finished ? `${finished} finished` : '';
+  const finished = [...useModuleStates().values()].filter((s) => s.space === space.id && s.complete).length;
+  return <Banner colours={space.banner} face={space.face} title={space.name} text={space.blurb} note={finished ? `${finished} finished` : undefined} onPress={() => nav.push({ name: 'space', id: space.id })} />;
+}
+
+/** A group of modules, in one card: its banner, then each module as a row. */
+export function GroupCard({ group, children, done, total }: { group: GroupInfo; children: ReactNode; done: number; total: number }) {
+  const t = useTheme();
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={[`${space.name}.`, `${space.blurb}.`, done ? `${done}.` : ''].filter(Boolean).join(' ')}
-      onPress={() => nav.push({ name: 'space', id: space.id })}
-      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: t.rem, padding: t.rem * 1.1, borderRadius: 24, borderWidth: 1, borderColor: pressed ? c : mix(c, 20, t.line), backgroundColor: mix(c, 9, t.surface) })}
-    >
-      <SpaceTile space={space} />
-      <View style={{ flex: 1, gap: 3 }}>
-        <T size="lg" w={700} lh={1.25}>
-          {space.name}
-        </T>
-        <T size="sm" lh={1.45} color={t.muted}>
-          {space.blurb}
-        </T>
-        {done ? (
-          <T size="sm" lh={1.45} w={600} color={c}>
-            {done}
-          </T>
-        ) : null}
-      </View>
-    </Pressable>
+    <View style={{ borderRadius: 24, overflow: 'hidden', backgroundColor: t.surface, borderWidth: 1, borderColor: t.line }}>
+      <BannerTop colours={bannerOf(group.space)} {...pictureOf(group.id as SetId)} title={group.name} text={done ? `${done} of ${total} finished` : `${total} ${total === 1 ? 'module' : 'modules'}`} />
+      {children}
+    </View>
   );
 }
 
-/** A module, in a list. `where` names its space when it is shown outside it. */
-export function ModuleCard({ module, where, locked }: { module: ModuleInfo; where?: string; locked?: boolean }) {
+/** A module, in a list. `where` names its space when it is shown outside it; `row` is one line of a GroupCard. */
+export function ModuleCard({ module, where, locked, row }: { module: ModuleInfo; where?: string; locked?: boolean; row?: boolean }) {
   const t = useTheme();
   const nav = useNav();
   const state = useModuleStates().get(module.key);
@@ -125,9 +111,9 @@ export function ModuleCard({ module, where, locked }: { module: ModuleInfo; wher
       aria-disabled={Boolean(locked)}
       disabled={locked}
       onPress={() => nav.push({ name: 'reader', id: module.key })}
-      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: t.rem * 0.9, minHeight: t.rem * 4.5, paddingVertical: t.rem * 0.8, paddingLeft: t.rem * 0.8, paddingRight: t.rem, borderRadius: 18, borderWidth: 1, borderColor: pressed ? c : t.line, backgroundColor: t.surface, opacity: locked ? 0.6 : 1 })}
+      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: t.rem * 0.9, minHeight: t.rem * 4.5, paddingVertical: t.rem * 0.8, paddingLeft: t.rem * 0.8, paddingRight: t.rem, opacity: locked ? 0.6 : 1, ...(row ? { borderTopWidth: 1, borderTopColor: t.line, backgroundColor: pressed ? mix(c, 8, t.surface) : t.surface } : { borderRadius: 18, borderWidth: 1, borderColor: pressed ? c : t.line, backgroundColor: t.surface }) })}
     >
-      <Tile svg={moduleIcon(module.group, module.id)} color={mix(c, 13, t.surface)} ink={c} size={t.rem * 2.9} />
+      <Tile svg={moduleIcon(module.group, module.id)} color={mix(c, 18, t.surface)} ink={c} size={t.rem * 2.9} />
       <View style={{ flex: 1, gap: 2 }}>
         {where ? (
           <T size="sm" lh={1.4} w={600} color={c}>
