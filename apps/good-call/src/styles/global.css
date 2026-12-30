@@ -249,12 +249,13 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 .tabbar li { flex: 1; }
 .tabbar a {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem;
-  min-height: 3.4rem; border-radius: var(--r-sm); text-decoration: none; color: var(--muted); font-size: var(--t-xs); font-weight: 600;
+  min-height: 3.6rem; border-radius: var(--r-sm); text-decoration: none; color: var(--muted); font-size: var(--t-xs); font-weight: 600;
 }
 .tabbar a svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .tabbar a:hover { color: var(--ink); }
 .tabbar a[aria-current='page'] { color: var(--accent); font-weight: 700; }
-.tabbar a[aria-current='page'] svg { stroke-width: 2.4; }
+.tabbar a svg { box-sizing: content-box; padding: 0.15rem 0.95rem; border-radius: 999px; }
+.tabbar a[aria-current='page'] svg { stroke-width: 2.2; background: color-mix(in srgb, var(--accent) 20%, var(--surface)); }
 
 /* ==========================================================================
    BUTTONS: one filled button on a screen, for the thing to do next.
@@ -771,16 +772,6 @@ html[data-bg='dark'] .chat { --theirs: #2a3331; --theirs-ink: #f2f5f3; --head: v
    ========================================================================== */
 .avatar-slot { display: block; border-radius: 50%; overflow: hidden; }
 .avatar-slot svg { width: 100%; height: 100%; display: block; border-radius: 50%; }
-.hello { display: flex; align-items: center; gap: 1rem; }
-.hello .avatar-slot { flex: none; width: 5rem; height: 5rem; }
-.hello h1 { font-size: var(--t-xl); overflow-wrap: anywhere; }
-.hello h1 small { display: block; color: var(--muted); font-size: var(--t-base); font-weight: 600; letter-spacing: 0; }
-.hello-text { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; min-width: 0; }
-@media (max-width: 22rem) { .hello .avatar-slot { width: 4.25rem; height: 4.25rem; } .hello h1 { font-size: var(--t-lg); } }
-.today { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2rem; text-decoration: none; font-size: var(--t-sm); color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
-.today .ring { width: 1.35rem; height: 1.35rem; --c: var(--accent); --c-ink: var(--accent-ink); }
-.today .ring.done::after { width: 0.32rem; height: 0.6rem; }
-
 .checkin { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.1rem; border-radius: var(--r-lg); background: var(--accent-soft); }
 .checkin h2 { font-size: var(--t-base); }
 .checkin-habit { font-size: var(--t-lg); font-weight: 600; line-height: 1.3; }

@@ -6,7 +6,7 @@
 
 import { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { Banner, bannerOf, WallTile, type BannerColours } from '../components/banners';
+import { Banner, bannerOf, GREEN, WallTile } from '../components/banners';
 import { ArticleCard, Group, ModuleCard } from '../components/cards';
 import { GameCard } from '../components/GameCards';
 import { LibraryNotice } from '../components/LibraryNotice';
@@ -116,9 +116,6 @@ export function Search() {
     </>
   );
 }
-
-/** Good Call's own green, for the banner that belongs to no space. */
-const GREEN: BannerColours = { back: '#0a7a57', ink: '#ffffff', light: '#2c9270', deep: '#086347' };
 
 /** Something picked for you, then a tile for everything there is. */
 function Explore() {

@@ -1,15 +1,18 @@
 // Fills in everything on a page that depends on what this visitor has done:
 // - each module's ring, and its state for screen readers ([data-module]),
-// - how many modules are finished in each space ([data-space-done]),
-// - the visitor's character in any [data-avatar], and a greeting and their name
-//   ([data-greeting], [data-hello]): "Good morning", "Sam",
+// - how many modules are finished in each space and each group ([data-space-done],
+//   [data-group-done]),
+// - the visitor's character in any [data-avatar], or standing on a banner ([data-me], with
+//   their colour on [data-own]), and a greeting and their name ([data-greeting],
+//   [data-hello]): "Good morning", "Sam",
 // - on Home, today's goal and the module to carry on with.
 // Redraws when an answer or the profile changes.
 
 import { PROGRESS_EVENT } from './progress';
 import { facts, moduleStates, PROFILE_EVENT, readProfile, readStats, type ModuleState } from './store';
 import { DAILY_GOAL, dayKey } from '../lib/game';
-import { avatarSvg } from './avatar';
+import { ownBanner } from '../lib/banners';
+import { artOf, avatarSvg, backgroundColour } from './avatar';
 
 /** "Good morning" before noon, "Good afternoon" until 5pm, then "Good evening", by the device's own clock. */
 export function greeting(now = new Date()): string {
@@ -28,6 +31,14 @@ function setRing(root: ParentNode, percent: number) {
   ring?.classList.toggle('done', percent >= 100);
 }
 const percentOf = (state: ModuleState) => (state.answered / state.total) * 100;
+const setBar = (root: HTMLElement, percent: number) => root.querySelector<HTMLElement>('.stage-bar')?.style.setProperty('--p', String(Math.min(100, Math.round(percent))));
+
+/** Someone's own colour on a banner: their character's background. */
+function paint(stage: HTMLElement, colour: string) {
+  const { back, ink, light, deep } = ownBanner(colour);
+  for (const [name, value] of Object.entries({ '--b': back, '--b-ink': ink, '--b-light': light, '--b-deep': deep })) stage.style.setProperty(name, value);
+  stage.toggleAttribute('data-dark', ink === '#ffffff');
+}
 
 /** The module opened last, if it is started and unfinished; otherwise any that is. */
 export function toContinue(states: ModuleState[], last?: string): ModuleState | undefined {
@@ -52,7 +63,16 @@ function render() {
     line.textContent = done > 0 ? `${done} finished` : '';
   });
 
+  // On a group's banner: how many modules it has for this visitor's age, or how many are finished.
+  document.querySelectorAll<HTMLElement>('[data-group-done]').forEach((line) => {
+    const mine = states.filter((state) => state.module.key.startsWith(`${line.dataset.groupDone}/`));
+    const done = mine.filter((state) => state.complete).length;
+    line.textContent = done ? `${done} of ${mine.length} finished` : `${mine.length} ${mine.length === 1 ? 'module' : 'modules'}`;
+  });
+
   document.querySelectorAll<HTMLElement>('[data-avatar]').forEach((slot) => (slot.innerHTML = avatarSvg(profile.character)));
+  document.querySelectorAll<HTMLImageElement>('img[data-me]').forEach((img) => (img.src = artOf(profile.character.cast)));
+  document.querySelectorAll<HTMLElement>('[data-own]').forEach((stage) => paint(stage, backgroundColour(profile.character)));
 
   const name = profile.character.name.trim();
   document.querySelectorAll<HTMLElement>('[data-greeting]').forEach((el) => (el.textContent = greeting()));
@@ -64,23 +84,23 @@ function render() {
     const count = readStats().counts?.[dayKey()] ?? 0;
     const { streak } = facts();
     today.hidden = false;
-    setRing(today, (count / DAILY_GOAL) * 100);
+    setBar(today, (count / DAILY_GOAL) * 100);
     today.querySelector<HTMLElement>('[data-today-count]')!.textContent =
       (count >= DAILY_GOAL ? `${count} today` : `${count} of ${DAILY_GOAL} today`) + (streak > 1 ? ` · ${streak} days in a row` : '');
   }
 
-  const section = document.querySelector<HTMLElement>('[data-continue-section]');
-  if (section) {
+  const card = document.querySelector<HTMLAnchorElement>('[data-continue]');
+  if (card) {
     const state = toContinue(states, profile.lastModule);
-    section.hidden = !state;
+    card.hidden = !state;
     if (!state) return;
-    const card = section.querySelector<HTMLAnchorElement>('[data-continue]')!;
     card.href = state.module.path;
-    card.className = `continue hue-${state.module.space}`;
-    card.querySelectorAll<HTMLElement>('[data-continue-icon]').forEach((icon) => (icon.hidden = icon.dataset.continueIcon !== state.module.space));
+    card.className = `stage small hue-${state.module.space}`;
+    const set = state.module.key.split('/')[0];
+    card.querySelectorAll<HTMLElement>('[data-continue-art]').forEach((art) => (art.hidden = art.dataset.continueArt !== set));
     card.querySelector<HTMLElement>('[data-continue-name]')!.textContent = state.module.name;
-    card.querySelector<HTMLElement>('[data-continue-where]')!.textContent = `${state.module.spaceName}. ${describe(state)}`;
-    setRing(card, percentOf(state));
+    card.querySelector<HTMLElement>('[data-continue-state]')!.textContent = describe(state);
+    setBar(card, percentOf(state));
   }
 }
 

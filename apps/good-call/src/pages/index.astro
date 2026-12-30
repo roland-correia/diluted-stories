@@ -3,22 +3,25 @@
 // habit planned on an earlier day (src/scripts/habits.ts), and the way back into the
 // module the visitor was last reading (src/scripts/mine.ts).
 import Base from '../layouts/Base.astro';
-import Ring from '../components/Ring.astro';
-import SpaceIcon from '../components/SpaceIcon.astro';
+import StageArt from '../components/StageArt.astro';
 import '../styles/spaces.css';
 import { agesText } from '../lib/ages';
+import { pictureOf } from '../lib/explore';
 import { DAILY_GOAL } from '../lib/game';
 import { href } from '../lib/paths';
+import { sets, type SetId } from '../lib/site';
 import { spaces } from '../lib/spaces';
+
+const setIds = Object.keys(sets) as SetId[];
 ---
 
 <Base title="Good Call" path="/" tab="home">
-  <div class="hello">
-    <span class="avatar-slot" data-avatar aria-hidden="true"></span>
-    <div class="hello-text">
+  <div class="stage hello" data-own>
+    <StageArt eager />
+    <div class="stage-words">
       <h1><small data-greeting>Welcome</small> <span data-hello></span></h1>
       <a class="today" href={href('/profile/#stats')} data-today hidden>
-        <Ring />
+        <span class="stage-bar" aria-hidden="true"><i></i></span>
         <span data-today-count>0 of {DAILY_GOAL} today</span>
       </a>
     </div>
@@ -36,23 +39,21 @@ import { spaces } from '../lib/spaces';
     <p class="checkin-thanks" data-checkin-thanks tabindex="-1" role="status" hidden></p>
   </section>
 
-  <section class="group" aria-labelledby="continue-title" data-continue-section hidden>
-    <h2 id="continue-title">Continue</h2>
-    <a class="continue" href="#" data-continue>
-      {
-        spaces.map((space) => (
-          <span data-continue-icon={space.id} hidden>
-            <SpaceIcon id={space.id} />
-          </span>
-        ))
-      }
-      <span class="continue-text">
-        <b data-continue-name></b>
-        <small data-continue-where></small>
-      </span>
-      <Ring />
-    </a>
-  </section>
+  <a class="stage small" href="#" data-continue hidden>
+    {
+      setIds.map((id) => (
+        <span data-continue-art={id} hidden>
+          <StageArt {...pictureOf(id)} />
+        </span>
+      ))
+    }
+    <span class="stage-words">
+      <span class="stage-kicker">Continue</span>
+      <b class="stage-name" data-continue-name></b>
+      <span class="stage-bar" aria-hidden="true"><i></i></span>
+      <span class="stage-note" data-continue-state></span>
+    </span>
+  </a>
 
   <section class="group" aria-labelledby="spaces-title">
     <h2 id="spaces-title">Spaces</h2>
@@ -60,12 +61,12 @@ import { spaces } from '../lib/spaces';
       {
         spaces.map((space) => (
           <li data-ages={agesText([space])}>
-            <a class:list={['space-card', `hue-${space.id}`]} href={href(`/spaces/${space.id}/`)}>
-              <SpaceIcon id={space.id} />
-              <span>
-                <b>{space.name}</b>
-                <small>{space.blurb}</small>
-                <small class="space-done" data-space-done={space.id} />
+            <a class:list={['stage', `hue-${space.id}`]} href={href(`/spaces/${space.id}/`)}>
+              <StageArt face={space.face} />
+              <span class="stage-words">
+                <b class="stage-name">{space.name}</b>
+                <span class="stage-text">{space.blurb}</span>
+                <span class="stage-note" data-space-done={space.id} />
               </span>
             </a>
           </li>

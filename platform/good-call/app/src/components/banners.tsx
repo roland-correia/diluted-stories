@@ -9,33 +9,11 @@ import { Animated, Easing, Pressable, View, type StyleProp, type ViewStyle } fro
 import { SvgXml } from 'react-native-svg';
 import { useTheme } from '../theme';
 import { spoken, T, useRoom } from '../ui';
-import { spaceOf, type SpaceId } from '../website';
+import { bannerOf, GREEN, ownBanner, type BannerColours } from '../website';
 import { Icon } from './art';
 import { artOf } from './Character';
 
-export interface BannerColours {
-  back: string;
-  ink: string;
-  light: string;
-  deep: string;
-}
-
-export const bannerOf = (space: SpaceId): BannerColours => spaceOf(space).banner;
-
-/** Dark or white, whichever reads better on a colour. */
-function inkOn(colour: string): string {
-  const [r, g, b] = [1, 3, 5].map((i) => {
-    const c = parseInt(colour.slice(i, i + 2), 16) / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.2 ? '#14201b' : '#ffffff';
-}
-
-/** The learner's own background colour, as a banner. */
-export function ownBanner(back: string): BannerColours {
-  const ink = inkOn(back);
-  return ink === '#ffffff' ? { back, ink, light: '#1f5a3f', deep: '#00311c' } : { back, ink, light: 'rgba(255, 255, 255, 0.5)', deep: 'rgba(20, 32, 27, 0.08)' };
-}
+export { bannerOf, GREEN, ownBanner, type BannerColours };
 
 /** Someone from the waist up, standing on the bottom edge. */
 const Standing = memo(function Standing({ face, size }: { face: string; size: number }) {
