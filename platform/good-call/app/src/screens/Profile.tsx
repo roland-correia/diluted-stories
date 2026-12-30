@@ -214,7 +214,7 @@ function Stat({ width, icon, gold, value, label, title = label, about }: { width
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
         <Icon svg={statIcons[icon]} size={t.rem * 1.4} color={gold ? t.gold : t.accent} width={1.9} />
         <Pressable accessibilityRole="button" accessibilityLabel={`About ${title.toLowerCase()}`} onPress={() => setOpen(true)} hitSlop={8} style={{ width: 36, height: 36, marginRight: -8, alignItems: 'center', justifyContent: 'center' }}>
-          <Icon svg='<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r="1.1" fill="currentColor"/>' size={20} color={t.muted} width={2} />
+          <Icon svg='<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r="1.3" fill="currentColor" stroke="none"/>' size={20} color={t.muted} width={2} />
         </Pressable>
       </View>
       <T size="lg" w={700} lh={1.2} style={{ fontVariant: ['tabular-nums'] }}>

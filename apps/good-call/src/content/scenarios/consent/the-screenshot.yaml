@@ -7,7 +7,7 @@ topic: Private messages
 draft: false
 
 situation: |
-  Daniel, a friend from work, sends you a long, nervous message. He says he has liked you for ages, that he has never told anyone, and that he understands if you do not feel the same. You do not.
+  Daniel, a friend, sends you a long, nervous message. He says he has liked you for ages, that he has never told anyone, and that he understands if you do not feel the same. You do not.
 
   Your group chat is active, and you know your friends would love to see it.
 
@@ -32,7 +32,7 @@ options:
       Wanting to talk it through with one trusted person is human, and far better than sharing his words.
       Still, he said he had told nobody. The fewer people who know, the easier work will be for him.
 
-  - text: Do not reply to Daniel, but show the message to a couple of colleagues to ask what they think.
+  - text: Do not reply to Daniel, but show the message to a couple of other friends to ask what they think.
     call: risky
     why: >-
       This is the worst of both. Daniel is left waiting with no answer, while the people he works with read

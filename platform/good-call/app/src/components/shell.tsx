@@ -385,14 +385,14 @@ export function AppBar({ points, onHome, onPoints, extra }: { points: number; on
   const openSettings = useOpenSettings();
   const { width } = useWindowDimensions();
   // On narrow phones, or with larger text, the mark stands alone.
-  const markOnly = width < 360 || t.settings.size === 'lg' || t.scale > 1.2;
+  const markOnly = width < 352 || t.settings.size === 'lg' || t.scale > 1.2;
   return (
     <View style={{ width: '100%', maxWidth: COLUMN + t.rem * 2.3, alignSelf: 'center', paddingHorizontal: t.rem * 1.15 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, minHeight: t.rem * 4 }}>
         <Pressable accessibilityRole="button" accessibilityLabel="Good Call home" onPress={onHome} hitSlop={6} style={{ flexShrink: 1, minWidth: 44, minHeight: 44, justifyContent: 'center' }}>
-          {markOnly ? <Mark size={30} /> : <Wordmark compact={width <= 440} />}
+          {markOnly ? <Mark size={30} /> : <Wordmark compact={width < 352} />}
         </Pressable>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: width <= 440 ? 6 : 8, flexShrink: 0 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 0 }}>
           {extra}
           <PointsChip points={points} onPress={onPoints} />
           <RoundButton label="Settings" onPress={openSettings} text="Aa" />
@@ -425,7 +425,7 @@ export function StaffBar() {
     <View style={{ width: '100%', maxWidth: COLUMN + t.rem * 2.3, alignSelf: 'center', paddingHorizontal: t.rem * 1.15 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, minHeight: t.rem * 4 }}>
         <View accessible accessibilityRole="header" accessibilityLabel="Good Call for schools" style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 }}>
-          <Wordmark compact={width <= 440} />
+          <Wordmark compact={width < 352} />
           <View style={{ paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, backgroundColor: t.accentSoft }}>
             <T size="xs" w={700} color={t.accent}>
               Schools

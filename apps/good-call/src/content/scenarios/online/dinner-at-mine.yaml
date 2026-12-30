@@ -6,13 +6,13 @@ title: "Dinner at mine"
 topic: "First dates"
 draft: false
 scene: cafe
-situation: "Your match, Sam, has had a video call with you and seems lovely. Sam suggests a first date: \"I'll cook for you at my flat. Saturday at eight?\""
+situation: "Your match, Sam, has had a video call with you and seems lovely. Sam suggests a first date: \"I'll cook for you at mine. Saturday at eight?\""
 question: "What is the best call?"
 options:
   - text: Go. It's a sweet offer, and you've already spoken on video, so Sam is real.
     call: risky
-    why: "A video call shows Sam is real, not that Sam is safe. A private flat on a first date means nobody else is around if you want to leave or something goes wrong."
-  - text: Suggest a drink somewhere busy first, and tell a friend the plan.
+    why: "A video call shows Sam is real, not that Sam is safe. A private home on a first date means nobody else is around if you want to leave or something goes wrong."
+  - text: Suggest meeting somewhere busy first, and tell a friend the plan.
     call: best
     why: "Kind, normal and safe. Most people are happy to meet in public first; anyone who pushes back hard on that has told you something useful."
   - text: Go, but share your live location with a friend all evening, just in case.

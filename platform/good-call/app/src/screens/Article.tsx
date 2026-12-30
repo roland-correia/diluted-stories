@@ -2,8 +2,7 @@
 // the parts, then every source.
 
 import { useEffect } from 'react';
-import { Pressable, View } from 'react-native';
-import { Icon } from '../components/art';
+import { View } from 'react-native';
 import { ArticleCard, Bullets, Feature, Group, LinkRow, ModuleCard } from '../components/cards';
 import { Footer, longDate, RoundButton, useOpenSettings } from '../components/shell';
 import { useLibrary } from '../library';
@@ -11,7 +10,7 @@ import { useNav } from '../nav';
 import { useSession } from '../session';
 import { useSpaces } from '../spaces';
 import { useTheme } from '../theme';
-import { Button, COLUMN, Screen, T } from '../ui';
+import { Button, COLUMN, Kicker, Screen, T } from '../ui';
 import { speak, stopSpeaking, useVoiceStatus } from '../voice';
 import { articles, articlesIn, minutesToRead, type Article } from '../website';
 import { NotForYou, SectionOff } from './Space';
@@ -44,12 +43,7 @@ export function ArticleScreen({ id }: { id: string }) {
   return (
     <Screen header={bar}>
       <View style={{ gap: t.rem * 0.7 }}>
-        <Pressable accessibilityRole="button" accessibilityLabel={space.name} accessibilityHint="Opens its articles" onPress={() => nav.open({ name: 'space', id: space.id, channel: 'articles' })} style={{ flexDirection: 'row', alignItems: 'center', gap: 5, minHeight: 44, alignSelf: 'flex-start' }}>
-          <Icon name="back" size={16} color={t.accent} width={2.6} />
-          <T size="sm" w={600} color={t.accent}>
-            {space.name}
-          </T>
-        </Pressable>
+        <Kicker>{space.name}</Kicker>
         <T size="2xl" w={700} lh={1.2} header>
           {article.title}
         </T>

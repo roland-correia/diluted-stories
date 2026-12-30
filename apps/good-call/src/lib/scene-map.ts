@@ -121,7 +121,7 @@ const byScenario: Record<string, string> = {
   'consent/the-manager': 'bar',
   'consent/not-like-the-videos': 'bedroom',
 
-  'respect-first/dressed-for-the-night': 'club',
+  'respect-first/dressed-for-the-night': 'party',
   'respect-first/friendly-barista': 'cafe',
   'respect-first/her-friend-steps-in': 'bar',
   'respect-first/short-replies': 'bedroom',

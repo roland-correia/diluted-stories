@@ -378,7 +378,7 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 .builder { display: flex; flex-direction: column; gap: 1.6rem; }
 .builder .avatar-slot { align-self: center; width: 10rem; height: 10rem; }
 .builder label.name { display: flex; flex-direction: column; gap: 0.4rem; font-weight: 700; }
-.builder input[type='text'] { min-height: 3.2rem; padding: 0 1rem; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); font-size: var(--t-base); }
+.builder input[type='text'] { font-weight: 400; min-height: 3.2rem; padding: 0 1rem; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); font-size: var(--t-base); }
 .swatches { display: flex; flex-wrap: wrap; gap: 0.55rem; }
 .swatch { position: relative; }
 .swatch input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }

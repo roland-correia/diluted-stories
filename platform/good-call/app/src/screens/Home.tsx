@@ -92,8 +92,9 @@ function Hello() {
   const nav = useNav();
   const record = useRecord();
   const { streak } = useFacts();
+  const { open } = useSpaces();
   const { width } = useWindowDimensions();
-  const small = width <= 396;
+  const small = width <= 352;
   const name = record.me.character.name.trim();
   const today = record.stats.counts[dayKey()] ?? 0;
   const line = (today >= DAILY_GOAL ? `${today} today` : `${today} of ${DAILY_GOAL} today`) + (streak > 1 ? ` · ${streak} days in a row` : '');
@@ -111,7 +112,7 @@ function Hello() {
             </T>
           ) : null}
         </View>
-        {t.settings.rewards === 'show' ? (
+        {t.settings.rewards === 'show' && open.length > 0 ? (
           <Pressable accessibilityRole="button" accessibilityLabel={line} onPress={() => nav.reset({ name: 'tabs', tab: 'profile', focus: 'stats' })} hitSlop={{ top: 4, bottom: 4 }} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 36 }}>
             <Ring value={today / DAILY_GOAL} size={t.rem * 1.35} />
             <T size="sm" w={600} color={t.muted} lh={1.3} style={{ flexShrink: 1, fontVariant: ['tabular-nums'] }}>

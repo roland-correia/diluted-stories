@@ -12,7 +12,7 @@ situation: |
 question: What is the best call?
 
 options:
-  - text: Keep it friendly, and if you want to know, ask once if she'd like a coffee.
+  - text: Keep it friendly, and if you want to know, ask once if she'd like to hang out.
     call: best
     why: >-
       Asking is the only way to know, and asking once, lightly, in a place she is comfortable, makes it easy

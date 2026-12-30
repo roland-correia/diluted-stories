@@ -59,7 +59,7 @@ export function Chips<V extends string>({ label, options, value, onChange }: { l
             accessibilityState={{ selected: on }}
             aria-pressed={on}
             onPress={() => onChange(id)}
-            style={{ minHeight: Math.max(44, t.rem * 2.75), paddingHorizontal: t.rem * 0.95, borderRadius: 999, borderWidth: 1, justifyContent: 'center', borderColor: on ? t.ink : t.line, backgroundColor: on ? t.ink : t.surface }}
+            style={{ minHeight: Math.max(44, t.rem * 2.75), paddingHorizontal: t.rem * 0.86, borderRadius: 999, borderWidth: 1, justifyContent: 'center', borderColor: on ? t.ink : t.line, backgroundColor: on ? t.ink : t.surface }}
           >
             <T size="sm" w={600} lh={1.3} color={on ? t.ground : t.ink}>
               {name}

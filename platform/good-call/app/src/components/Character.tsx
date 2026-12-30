@@ -6,8 +6,8 @@ import { View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import { backgrounds, bonusBackgrounds, characterArt, DEFAULT_CHARACTER, PORTRAIT, type Character } from '../website';
 
-/** The drawing's parts, in a 200 by 200 box. */
-export const artOf = (cast: string): string => characterArt[cast] ?? characterArt[DEFAULT_CHARACTER];
+/** The drawing's parts, in a 200 by 200 box. As in its own file, a shape with no fill given has none. */
+export const artOf = (cast: string): string => `<g fill="none">${characterArt[cast] ?? characterArt[DEFAULT_CHARACTER]}</g>`;
 
 /** The colour behind the character: one of the six, or an earned one. */
 export function backgroundColour(background: Character['background']): string {

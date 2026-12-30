@@ -31,7 +31,7 @@ export function SpaceScreen({ id, channel, group, scam }: { id: SpaceId; channel
   const room = useRoom();
   const { open, tabsOf, channelsOf, read, shows } = useSpaces();
   const space = open.find((s) => s.id === id);
-  const wide = width >= 60 * t.rem;
+  const wide = width >= 960;
   const back = () => (nav.canGoBack ? nav.back() : nav.reset({ name: 'tabs', tab: 'home' }));
   const go = (to: SpaceId, ch?: ChannelId) => nav.replace({ name: 'space', id: to, channel: ch });
   const tabs = <TabBar current="home" onTab={(tab) => nav.reset({ name: 'tabs', tab })} />;

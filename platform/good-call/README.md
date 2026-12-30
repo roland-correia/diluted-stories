@@ -1,6 +1,6 @@
 # Good Call platform
 
-The school version of Good Call: accounts, classes, episode releases, progress
+The school version of Good Call: accounts, classes, modules opened in turn, progress
 that follows a pupil between devices, dashboards for teachers and schools, and a
 study coach behind a safety gateway, which is switched off for now.
 
@@ -29,7 +29,7 @@ compiler, so run `npm ci` in `app/` first).
 
 `npm run load` acts out a lesson against a real server process. 600 pupils in 20
 classes, all from one address as in a school, join at once. Each one reads the
-courses, sends every answer twice, uses the coach and renews their sign-in twice at
+modules, sends every answer twice, uses the coach and renews their sign-in twice at
 the same moment, while 40 staff sign in and dashboards are read. It checks that every
 answer was saved exactly once and survives a restart, and that a stop in the middle
 of a burst of answers, as in a deploy, loses none the server had confirmed. It
@@ -38,7 +38,7 @@ prints timings and exits with an error on anything unexpected. `PUPILS`, `CLASSE
 passed with 2,000 pupils on top of 200,000 earlier answers.
 
 `npm run load:public` tests the free version: people with no account and no school,
-trying it. They read only the public catalogue and open episodes, which are the same
+trying it. They read only the public catalogue and its questions, which are the same
 for everyone of an age band, so the server works them out once, and nothing is stored
 for them. It starts `npm run start:public` (one worker per CPU core, restarting any
 that crash) and sends it requests from several processes at once, a third of them
@@ -102,9 +102,9 @@ With the API running:
 cd app && npm ci
 ```
 
-The app's courses, covers, scenes and characters come from the website's own
+The app's modules, articles, games, scenes and characters come from the website's own
 files. Build them into `app/src/content` (it isn't committed) the first time, and
-again whenever a course changes on the website:
+again whenever something changes on the website:
 
 ```bash
 npm --prefix .. run app-content
@@ -122,40 +122,40 @@ your computer's address on the same network. The web version also needs `CORS_OR
 A release build has no default: it needs `EXPO_PUBLIC_API_URL` set to an HTTPS
 address, and stops on opening without one.
 
-The icon is the website's own speech bubble and tick. `app/scripts/icons.sh`
-rebuilds its PNGs from `app/assets/source/` (on a Mac). The store listing, the
+The icon is the website's own speech bubble and tick. `node tools/icons/make.mjs`, in
+`apps/good-call`, draws every size of it from the logo's two paths. The store listing, the
 privacy answers and the steps to publish are in [`store/`](store/README.md).
 
 What the app does:
-- **Starting:** use it with no account (choose a name and an age group; every course
+- **Starting:** use it with no account (choose a name and an age group; everything
   for that age is open, and everything stays on the phone), or join a class with its
   code, a first name and initial, and an age band. A pupil who signed out or changed
   phone gets a return code from their teacher, which opens their own account again.
-- **Courses:** only what the pupil's age, school and class allow. Episodes not yet
-  released say so.
-- **Episodes:** the same scenarios and fixed answer order as the website. There's
-  a 3-second pause to read every answer before the call can be made, then every
-  answer's call and reason, the takeaway, and at the end the key words and lessons.
+- **Spaces and modules:** Home lists the spaces, a space lists its modules, and each shows
+  only what suits the pupil's age, school and class. Modules not open yet say so.
+- **A module:** the same questions, order and steps as the website. There's a 3-second pause
+  to read every answer before the call can be made, then every answer's call and reason,
+  and at the end what to remember and a habit to plan.
 - **Answers:** saved on the device first and sent when there's a connection.
   Without an account they are never sent.
 - **The coach** is switched off for now, and nothing in the app mentions it. With
   `COACH=on` on the server, a school can switch it on: questions about the current
-  episode, and under-13s pick from a fixed list instead of typing.
-- **Settings:** download my data, sign out (a pupil is asked first, because
+  module, and under-13s pick from a fixed list instead of typing.
+- **Account:** download my data, sign out (a pupil is asked first, because
   coming back needs a return code from their teacher), and delete my account (asked
   twice).
 
-For staff, under **Teachers and school staff**:
+For staff, under **Staff** on the start screen:
 - **Getting in:** register a new school (its first admin), sign in with email and
   password, join with an invitation code from an admin, or set a new password
   with a reset code from an admin. Invitation codes last 14 days and reset codes
   24 hours; each works once.
 - **Classes:** make, rename and delete classes; share the class code or make a new
   one; see who has joined; mark a pupil as withdrawn from sex education; remove a
-  pupil; release a course one episode at a time; see how the class is doing.
+  pupil; open a group's modules one at a time; see how the class is doing.
 - **School** (admins): staff roles, the safeguarding lead, password reset
   codes, removing staff, invitation codes, the school's age band, whether
-  teachers see each pupil's answers, which courses show, downloading the school's
+  teachers see each pupil's answers, which groups show, downloading the school's
   data, and deleting the school (by typing its name). **Activity:** a summary of the
   last 7 days (how many changes, of what kind, and by whom), the latest changes in
   plain words, and a download of the school's whole history as a spreadsheet (CSV),
@@ -163,20 +163,20 @@ For staff, under **Teachers and school staff**:
   only when the server has the coach on.
 - **Safeguarding** (the lead only): confirm the role, then see and acknowledge
   flags from the coach.
-- **Settings:** change password, sign out, download my data, delete my account.
+- **Account:** change password, sign out, download my data, delete my account.
   The last admin can't leave a school without another.
 
-### Spaces in the app
+### Matching the website
 
-The app has the website's spaces, from the same files: courses, games, articles,
-opportunities, the scam library and the community (not open yet, adults only).
-Sections can be hidden under Aa. A pupil sees a space only if their school shows
-them a course in it. The opportunities list is read from the website's
-`data/opportunities.json` at most twice a day, so it stays current without an app
-update; offline, the last copy stands.
+The app shows the website's spaces, modules, games, articles, opportunities and scam
+library from the same files, in the same colours, type and icons (`app/src/theme.tsx`).
+The community isn't open yet, and is for adults only. Sections can be hidden under Aa.
+A pupil sees a space only if their school shows them something in it. The opportunities
+list is read from the website's `data/opportunities.json` at most twice a day, so it
+stays current without an app update; offline, the last copy stands.
 
-Nothing in the app animates, so there is no motion to reduce. Colours follow the
-website's, in light and dark. The UI shows no numbering.
+Scenes move gently for about twenty seconds, then settle, and stay still for anyone who
+has asked for less motion. The UI shows no numbering.
 
 ## What is here
 
@@ -185,11 +185,11 @@ website's, in light and dark. The UI shows no numbering.
 | `db/migrations/0001_schema.sql` | The Postgres schema, with row-level security on every table that holds people's data. Written for Supabase in its UK region. |
 | `server/src/app.ts` | The `/v1` API. Every route checks the person's role; the database checks again. |
 | `server/src/store.ts` | An in-memory store with the same shape as the schema, for local use and tests. |
-| `server/src/content.ts` | The course catalogue and who may see what. |
-| `server/src/public.ts` | The free version's content: the catalogue and open episodes, worked out once, cacheable by a CDN. |
+| `server/src/content.ts` | The catalogue of groups and modules, and who may see what. |
+| `server/src/public.ts` | The free version's content: the catalogue and its questions, worked out once, cacheable by a CDN. |
 | `server/src/public-main.ts` | A server for that content alone, one worker per core, for the free version at scale. |
 | `server/scripts/import-content.ts` | Builds `content/content.json` from the website's own scenarios, key words and lessons, so both teach the same thing. Drafts are left out. |
-| `server/src/coach/` | The study coach's gateway: redaction, a safety check, the course text, the model call, a check on the reply. |
+| `server/src/coach/` | The study coach's gateway: redaction, a safety check, the module's text, the model call, a check on the reply. |
 | `server/src/tokens.ts`, `http.ts` | Signed access tokens and a small router, both on Node's own modules. |
 | `db/migrations/0002_refresh_tokens.sql` | Refresh tokens, kept only as hashes, each usable once. |
 | `db/migrations/0003_staff_accounts.sql` | Staff email sign-in, invitations, password reset codes and the safeguarding lead's confirmation. |
@@ -207,7 +207,7 @@ website's, in light and dark. The UI shows no numbering.
 | `client/src/text-scale.ts` | How text and grids grow with the phone's text size setting: one rule for both phones. |
 | `app/` | The Expo app (iPhone, Android, web), with its EAS build profiles in `app/eas.json`. |
 | `store/` | The store listing, privacy answers, a draft privacy notice for the app, and what's left before submitting. |
-| `test/` | 94 tests on Node's own test runner, including the SQL migrations and their row-level security, run in PGlite, and 200 pupils at once over real HTTP. |
+| `test/` | 165 tests on Node's own test runner, including the SQL migrations and their row-level security, run in PGlite, and 200 pupils at once over real HTTP. |
 
 ## How it keeps people safe
 
@@ -219,14 +219,14 @@ download or delete their own data (`GET /v1/me/export`, `DELETE /v1/me`), and an
 admin can download or delete the whole school's.
 
 **What a pupil sees.** The catalogue leaves out:
-- courses the school has hidden
-- courses and modules written for older pupils than the school's age band, or the
-  pupil's
+- groups the school has hidden
+- questions written for another age: the younger of the school's age band and the
+  pupil's decides, and a module with nothing left isn't listed
 - sex education modules, for a pupil whose parent has withdrawn them (RSE guidance:
   withdrawal covers sex education only, not relationships or health education).
 
-A teacher can release a course's episodes on dates. Until then, the pupil sees each
-episode's name but can't open it or answer it.
+A teacher can open a group's modules on dates. Until then, the pupil sees each
+module's name but can't open it or answer it.
 
 **Signing in.** Access tokens last 15 minutes. A device also gets a refresh token
 that keeps it signed in for up to 60 days of not being used. Each refresh token
@@ -253,7 +253,7 @@ message, the gateway:
    calm reply that names Childline and 999, pauses the coach, and flags the DSL.
    Only the DSL can see flags; teachers can't.
 2. Turns away misuse. Three tries in one session pause it.
-3. Turns away questions that aren't about the course or the app.
+3. Turns away questions that aren't about the module or the app.
 4. Takes out names on the class roster, the school's name, emails, phone numbers,
    postcodes, social handles and links.
 5. Sends the model only the coach style, the age band, the current module's own
@@ -269,7 +269,7 @@ paused session, so a disclosure always gets the help links and a flag.
 
 ## The community
 
-The website's spaces have a community page: anonymous, text only, for adults, and about the course's
+The website's spaces have a community page: anonymous, text only, for adults, and about the space's
 subject. **It is off.** The page shows its rules and lets people try the filter, and says it isn't open.
 
 The server for it is `server/src/community/`. It runs on its own (`npm run start:community`), with its own
@@ -333,7 +333,7 @@ Each of these needs an account in your name, so none has been made:
    `COACH_PROVIDER=anthropic`. The model is `claude-opus-5-5`. A refusal, or a reply
    cut short, counts as no reply.
 4. **Push notifications (APNs and FCM),** through Expo's push service, for
-   episode releases and reminders. Pupils opt in.
+   newly opened modules and reminders. Pupils opt in.
 5. **Email to the DSL** when a flag is raised, through the same email service. Say only that there is a new flag,
    and link to it; never include the message.
 6. **App Store and Google Play,** through EAS Build. This needs an Apple Developer
@@ -349,9 +349,8 @@ Each of these needs an account in your name, so none has been made:
   the whole coach before any pupil uses it.
 - Confirm with Anthropic that inputs aren't used for training, how long they're
   kept and where they're processed.
-- Confirm each course's age band with its reviewer. The ages in
-  `server/scripts/import-content.ts` come from each course's own note on the
-  website.
+- Confirm the ages with a reviewer. Each question's `minAge` and `maxAge` are in its
+  own file on the website, and the rules are in `apps/good-call/src/lib/ages.ts`.
 - Decide how long coach messages are kept. The schema deletes them after 90 days;
   that figure is an assumption.
 - Decide whether a school keeps safeguarding flags after a pupil deletes their
@@ -362,7 +361,7 @@ Each of these needs an account in your name, so none has been made:
 ## Build order
 
 1. The Expo app for pupils, with its icon, splash screen and store listing: done.
-2. Staff sign-in, classes, episode releases, the teacher's results, the school
+2. Staff sign-in, classes, opening modules in turn, the teacher's results, the school
    admin pages and the safeguarding lead's page: done, on the local store.
 3. The coach in the app: built, with a stand-in model, and switched off for now.
 4. Next: the Postgres store, an email service, and hosting.

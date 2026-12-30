@@ -17,7 +17,7 @@ school staff.
 Everything stays on your phone, as it does on the website. The app keeps there:
 
 - the name you choose, and your age group (13 to 15, 16 or 17, or 18 and over),
-  so you only see courses written for your age,
+  so what you see is written for your age,
 - your first answer to each question,
 - your points, streak, time spent learning, achievements and character,
 - the habits you plan, and how they went,
@@ -51,8 +51,8 @@ there is nothing to agree to. Each item only remembers something you chose or di
 - **Your settings:** text size, light or dark, the Listen voice, breaks, reduced
   motion and the sections you have hidden.
 - **Your profile:** the name you chose, your age group and your character.
-- **Your progress:** your answers, points, streak, time spent, seasons, games and habits.
-- **The course list:** a copy of the courses, so the app opens without waiting.
+- **Your progress:** your answers, points, streak, time spent, games and habits.
+- **The modules:** a copy of the list, so the app opens without waiting.
 - **The opportunities list:** the last copy read, the same for everyone.
 - **If you joined a class, or you are staff:** your sign-in, kept in your phone's
   secure storage (the Keychain on an iPhone, the Keystore on Android), and any
@@ -67,19 +67,19 @@ app is deleted; if you install the app again, it removes the old one when it ope
 When you join, we keep:
 
 - your first name and the first letter of your surname,
-- your age band (under 13, 13 to 15, or 16 or 17), so you only see courses
+- your age band (under 13, 13 to 15, or 16 or 17), so what you see is
   written for your age,
 - which class you are in,
 - your first answer to each scenario, how long you took to choose it, and when,
 - your settings in the app.
 
 If your school has withdrawn you from sex education, we keep that too, so those
-episodes are hidden. Only your school can set it.
+modules are hidden. Only your school can set it.
 
 Your phone keeps your sign-in, and any answers made offline until they are sent.
 Your character, the habits you plan, how your games are going, your time spent
 learning and your reading settings stay on your phone and are not sent. Signing out removes them, and the
-class's course list, from the phone.
+class's list of modules, from the phone.
 
 If you sign out or change phone, your teacher, or an admin at your school, can make
 a return code that opens your account again. It works once, within a day, and signs
@@ -92,7 +92,7 @@ who made it and when it was used, so your school's admins can check.
 The study coach is switched off in this version of the app. This section is kept
 for when it returns, after a specialist review.
 
-Your school can switch on a study coach that answers questions about the episode
+Your school can switch on a study coach that answers questions about the module
 you're on. It's off unless your school has switched it on, and your school must
 have a safeguarding lead first.
 
@@ -113,7 +113,7 @@ to about keeping and using messages.
 ### Who can see it
 
 Your teacher can see whether you've started, and how many in your class have
-finished each episode. Your own answers are only shown to them as part of the
+finished each module. Your own answers are only shown to them as part of the
 whole class, and only when at least five pupils have answered, unless your school
 has chosen to let teachers see each pupil's answers.
 

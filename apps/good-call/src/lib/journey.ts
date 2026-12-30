@@ -114,12 +114,22 @@ export const stages: Stage[] = [
     changed: "Eight games for work: patterns, numbers, checking details, careful reading, planning a rota, putting jobs in order, talking to customers and interviews. A daily mix takes five of them.",
     why: 'Research suggests people mostly get better at the task they practise, not at thinking in general. So each game copies a real kind of question, explains every answer and brings back what you missed. There is no ranking.',
   },
+  {
+    date: '2026-12-30',
+    title: 'Spaces first',
+    shots: [
+      { file: 'm13-home', alt: 'The home page: a new character with braids, a greeting, and a coloured card for each space.' },
+      { file: 'm13-space', alt: 'The Relationships space, with its modules in short groups and an icon for each one.' },
+    ],
+    changed: 'You choose a space, then a module inside it. Courses are gone, and so are the separate pages that listed them. New characters, a new logo and clearer colours came with it.',
+    why: 'The same module could be reached from three different lists, and it was hard to tell them apart. Now there is one way in. We cut repeated questions and explanations, gave everything a shorter name, and show only what suits your age.',
+  },
 ];
 
 export const lessons: { title: string; text: string }[] = [
   { title: 'Look at the real thing', text: 'We check pages on small screens, in dark and light, by using them. Many of our fixes started with something we saw while tapping through.' },
   { title: 'Say what is missing', text: 'If something is not ready or not tested, we say so. A subject that could do harm waits for a specialist.' },
-  { title: 'Take things away', text: 'Several versions got better by losing something: extra explanations, extra outfits, extra backgrounds.' },
+  { title: 'Take things away', text: 'Several versions got better by losing something: extra explanations, extra outfits, extra pages.' },
 ];
 
 export const nextSteps: string[] = [
