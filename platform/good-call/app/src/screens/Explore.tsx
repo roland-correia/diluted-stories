@@ -1,6 +1,7 @@
 // Explore, as on the website: search every course (its name, topics and questions),
 // browse by topic, and the courses saved with the bookmark.
 
+import { columnsIn, grown } from '../../../client/src/text-scale';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
 import Svg, { Circle, Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
@@ -58,11 +59,11 @@ export function Explore({ category: initial }: { category?: string }) {
 
   const open = (course: CourseSummary) => (course.live ? () => nav.push({ name: 'course', id: course.id }) : undefined);
 
-  // The grid: as many columns of at least 6.8rem as fit.
+  // The grids: as many columns as fit, of at least 6.8rem for books and two for topics.
   const inner = Math.min(width, COLUMN + t.rem * 2.3) - t.rem * 2.3;
   const gap = t.rem * 0.9;
-  const columns = Math.max(2, Math.floor((inner + gap) / (t.rem * 6.8 + gap)));
-  const bookWidth = (inner - gap * (columns - 1)) / columns;
+  const bookWidth = columnsIn(inner, gap, t.rem * 6.8, t.scale).width;
+  const topicWidth = t.scale > 1.3 ? inner : (inner - t.rem * 0.7) / 2;
 
   const saved = record.me.saved.map((id) => catalogue.courses.find((c) => c.id === id)).filter((c): c is CourseSummary => Boolean(c && c.live && library.byId(c.id)));
 
@@ -94,10 +95,10 @@ export function Explore({ category: initial }: { category?: string }) {
           autoCorrect={false}
           autoCapitalize="none"
           clearButtonMode="while-editing"
-          maxFontSizeMultiplier={2}
+          allowFontScaling={false}
           style={[
             t.font(400),
-            { minHeight: Math.max(48, t.rem * 3.3), paddingLeft: t.rem * 2.9, paddingRight: t.rem, borderRadius: 999, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface, color: t.ink, fontSize: t.size('base') },
+            { minHeight: Math.max(48, t.rem * 3.3), paddingLeft: t.rem * 2.9, paddingRight: t.rem, borderRadius: 999, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface, color: t.ink, fontSize: grown(t.size('base'), t.scale) },
           ]}
         />
       </View>
@@ -121,7 +122,7 @@ export function Explore({ category: initial }: { category?: string }) {
                   blurb={c.blurb}
                   colour={c.colour}
                   pressed={category === id}
-                  width={(inner - t.rem * 0.7) / 2}
+                  width={topicWidth}
                   onPress={() => setCategory(category === id ? null : id)}
                 />
               ))}

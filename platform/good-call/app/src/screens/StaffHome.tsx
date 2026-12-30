@@ -114,7 +114,7 @@ export function StaffHome({
       {classes && classes.length === 0 ? <Body muted>No classes yet. Make one below, then give its pupils the code.</Body> : null}
       {classes?.map((c) => (
         <Card key={c.id} onPress={() => onClass(c.id)} label={`${c.name}. ${pupils(c.students)}. Code ${c.code.split('').join(' ')}.`}>
-          <Text style={{ ...t.font(700), color: t.ink, fontSize: (18 * t.rem) / 16 }}>{c.name}</Text>
+          <Text allowFontScaling={false} style={{ ...t.font(700), color: t.ink, ...t.text(18) }}>{c.name}</Text>
           <Small>
             {pupils(c.students)} · Code {c.code}
             {isAdmin && !c.mine && c.teacher ? ` · ${c.teacher}` : ''}

@@ -128,12 +128,12 @@ function FlagBody({ flag }: { flag: Flag }) {
   const t = useTheme();
   return (
     <>
-      <Text style={{ ...t.font(700), color: t.ink, fontSize: (18 * t.rem) / 16 }}>{flag.pupil ? flag.pupil.name : 'A pupil who has since left'}</Text>
+      <Text allowFontScaling={false} style={{ ...t.font(700), color: t.ink, ...t.text(18) }}>{flag.pupil ? flag.pupil.name : 'A pupil who has since left'}</Text>
       <Small>
         {when(flag.createdAt)}
         {flag.pupil?.classes.length ? ` · ${flag.pupil.classes.join(', ')}` : ''} · {categories[flag.category] ?? flag.category}
       </Small>
-      {flag.message ? <Text style={{ ...t.font(400), color: t.ink, fontSize: (16 * t.rem) / 16, lineHeight: (23 * t.rem) / 16 }}>"{flag.message}"</Text> : null}
+      {flag.message ? <Text allowFontScaling={false} style={{ ...t.font(400), color: t.ink, ...t.text(16, 1.44) }}>"{flag.message}"</Text> : null}
     </>
   );
 }

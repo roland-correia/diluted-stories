@@ -331,7 +331,7 @@ export function Chat({ chat }: { chat: ChatSpec }) {
     >
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 11, paddingVertical: 9, paddingHorizontal: 11, borderRadius: 20, backgroundColor: head }}>
         <View style={{ width: t.rem * 2.3, height: t.rem * 2.3, borderRadius: t.rem * 2, backgroundColor: app.mine, alignItems: 'center', justifyContent: 'center' }}>
-          <T size="sm" w={800} lh={1} color={app.mineInk}>
+          <T max={1.2} size="sm" w={800} lh={1} color={app.mineInk}>
             {initials}
           </T>
         </View>

@@ -48,7 +48,8 @@ export function useCourseStates() {
 /** A book on a shelf. Live courses open; those coming later are greyed. */
 export const Book = memo(function Book({ course, state, onOpen, width }: { course: CourseSummary; state?: CourseState; onOpen?: () => void; width?: number }) {
   const t = useTheme();
-  const w = width ?? t.rem * 7.6;
+  // On a shelf, wider with larger text, so no word breaks in two. The cover stays cover-sized.
+  const w = width ?? t.rem * 7.6 * Math.min(1.75, Math.max(1, t.scale));
   const soon = !course.live || !onOpen;
   const age = ageLabel(course.minAge ?? DEFAULT_AGE);
   const label = soon
@@ -63,7 +64,7 @@ export const Book = memo(function Book({ course, state, onOpen, width }: { cours
       onPress={onOpen}
       style={({ pressed }) => ({ width: w, gap: 7, opacity: soon ? 0.6 : 1, transform: [{ translateY: pressed && !t.reduced ? -4 : 0 }] })}
     >
-      <Cover course={course} width={w} />
+      <Cover course={course} width={Math.min(w, t.rem * 11)} />
       <View style={{ gap: 2 }}>
         <T size="sm" w={700} lh={1.3}>
           {soon ? course.name : course.shortName}
