@@ -1,23 +1,28 @@
 // A course's cover, drawn as a book, exactly as the website draws it
-// (apps/good-call/src/lib/cover-svg.ts): a gradient, soft light that drifts, a picture
-// that floats gently and the title set like a book jacket. The light and the picture
-// are their own layers so they can move; they stay still with reduced motion.
+// (apps/good-call/src/lib/cover-svg.ts): a gradient, soft light, a picture and the title
+// set like a book jacket. Covers stay still: a shelf of them moving at once pulls the
+// eye everywhere.
 
 import { memo, useId } from 'react';
-import { Animated, View, type StyleProp, type ViewStyle } from 'react-native';
+import { View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle, ClipPath, Defs, G, LinearGradient, RadialGradient, Rect, Stop, Text as SvgText, TSpan } from 'react-native-svg';
 import { SvgXml } from 'react-native-svg';
 import type { CourseSummary } from '../content-types';
 import { useTheme } from '../theme';
-import { useLoop } from './art';
 import { AGE_BADGE_BOX, ageBadge, DEFAULT_AGE } from '../website';
 
 const W = 200;
 const H = 300;
 
+/** A cover's rounded corners. Anything that casts a shadow around a cover needs them too. */
+export function coverCorners(width: number) {
+  const k = Math.max(1, width / W);
+  return { borderTopLeftRadius: 6 * k, borderBottomLeftRadius: 6 * k, borderTopRightRadius: 10 * k, borderBottomRightRadius: 10 * k };
+}
+
 export const Cover = memo(function Cover({
   course,
-  width,
+  width: asked,
   label,
   style,
 }: {
@@ -29,26 +34,14 @@ export const Cover = memo(function Cover({
 }) {
   const t = useTheme();
   const c = course.cover;
+  // Whole points, so the drawing and the frame behind it end at the same edge.
+  const width = Math.round(asked);
   const k = width / W;
-  const height = width * 1.5;
+  const height = Math.round(width * 1.5);
+  const corners = coverCorners(width);
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
-  const drift = useLoop(14000, { alternate: true });
-  const float = useLoop(6500);
   const font = t.fonts ? { title: 'Lexend_800ExtraBold', sub: 'Lexend_600SemiBold', brand: 'Lexend_700Bold' } : { title: undefined, sub: undefined, brand: undefined };
 
-  const light = {
-    transform: [
-      { translateX: drift.interpolate({ inputRange: [0, 1], outputRange: [0, -14 * k] }) },
-      { translateY: drift.interpolate({ inputRange: [0, 1], outputRange: [0, 10 * k] }) },
-      { scale: drift.interpolate({ inputRange: [0, 1], outputRange: [1, 1.08] }) },
-    ],
-  };
-  const motif = {
-    transform: [
-      { translateY: float.interpolate({ inputRange: [0, 1], outputRange: [0, -4 * k] }) },
-      { rotate: float.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '-1.2deg'] }) },
-    ],
-  };
   const motifSize = 116 * k;
 
   return (
@@ -62,10 +55,7 @@ export const Cover = memo(function Cover({
         {
           width,
           height,
-          borderTopLeftRadius: 6 * Math.max(1, k),
-          borderBottomLeftRadius: 6 * Math.max(1, k),
-          borderTopRightRadius: 10 * Math.max(1, k),
-          borderBottomRightRadius: 10 * Math.max(1, k),
+          ...corners,
           backgroundColor: c.to,
           shadowColor: '#000',
           shadowOpacity: 0.45,
@@ -76,7 +66,7 @@ export const Cover = memo(function Cover({
         style,
       ]}
     >
-      <View style={{ flex: 1, overflow: 'hidden', borderRadius: 9 * k }}>
+      <View style={{ flex: 1, overflow: 'hidden', ...corners }}>
         <Svg width={width} height={height} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute' }}>
           <Defs>
             <LinearGradient id={`bg${uid}`} x1="0" y1="0" x2="0.35" y2="1">
@@ -86,7 +76,7 @@ export const Cover = memo(function Cover({
           </Defs>
           <Rect width={W} height={H} fill={`url(#bg${uid})`} />
         </Svg>
-        <Animated.View style={[{ position: 'absolute', width, height }, light]}>
+        <View style={{ position: 'absolute', width, height }}>
           <Svg width={width} height={height} viewBox={`0 0 ${W} ${H}`}>
             <Defs>
               <RadialGradient id={`glow${uid}`}>
@@ -97,7 +87,7 @@ export const Cover = memo(function Cover({
             <Circle cx={160} cy={80} r={90} fill={`url(#glow${uid})`} />
             <Circle cx={30} cy={250} r={100} fill={`url(#glow${uid})`} />
           </Svg>
-        </Animated.View>
+        </View>
         <Svg width={width} height={height} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute' }}>
           <Defs>
             <ClipPath id={`clip${uid}`}>
@@ -143,9 +133,9 @@ export const Cover = memo(function Cover({
         <View style={{ position: 'absolute', left: 22 * k, top: 270 * k, width: 16 * k, height: 16 * k }}>
           <SvgXml xml={`<svg viewBox="0 0 16 16">${c.brand}</svg>`} width={16 * k} height={16 * k} />
         </View>
-        <Animated.View style={[{ position: 'absolute', left: 42 * k, top: c.motifTop * k, width: motifSize, height: motifSize }, motif]}>
+        <View style={{ position: 'absolute', left: 42 * k, top: c.motifTop * k, width: motifSize, height: motifSize }}>
           <SvgXml xml={`<svg viewBox="0 0 100 100">${c.motif}</svg>`} width={motifSize} height={motifSize} />
-        </Animated.View>
+        </View>
       </View>
     </View>
   );

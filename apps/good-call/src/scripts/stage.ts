@@ -11,6 +11,7 @@
 // People who ask their device for reduced motion get a still character: no moves and no
 // showroom, and the breathing and blinking are switched off in the CSS.
 
+import { still } from './motion';
 import { castOf, characterSvg } from './avatar';
 import type { Character } from '../lib/game';
 import { cast, type CastMember, type Shot } from '../lib/cast';
@@ -25,7 +26,6 @@ const HOLD = 2900; // the slow drift on each detail
 const WIDE = 3200; // the pause on the whole figure before going round again
 const RETURN = 650; // back to the whole figure after a tap
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 export interface Stage {
   /** Show the character again after a new choice. */
@@ -68,7 +68,7 @@ export function mountStage(stage: HTMLElement, character: Character): Stage {
 
   function emote(name: Move = MOVES[Math.floor(Math.random() * MOVES.length)]) {
     const figure = svg();
-    if (!figure || busy || reducedMotion.matches) return;
+    if (!figure || busy || still()) return;
     figure.classList.remove(...Object.keys(MOVE_TIME).map((m) => `emote-${m}`));
     void figure.getBoundingClientRect(); // restart the animation if the same move repeats
     figure.classList.add(`emote-${name}`);
@@ -137,7 +137,7 @@ export function mountStage(stage: HTMLElement, character: Character): Stage {
   }
 
   function startShowcase() {
-    if (showing || !shots.length || reducedMotion.matches || !visible || document.hidden) return;
+    if (showing || !shots.length || still() || !visible || document.hidden) return;
     showing = true;
     step = 0;
     stage.classList.add('showcase');

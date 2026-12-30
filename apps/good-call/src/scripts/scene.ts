@@ -8,6 +8,7 @@
 // When a call is made, the visitor's character reacts: a cheer for a good call,
 // a small nod for the others.
 
+import { still } from './motion';
 import { sceneSvg, isCast, isSetting } from '../lib/scenes';
 import { characterSvg } from './avatar';
 import { PROFILE_EVENT, readProfile } from './store';
@@ -55,7 +56,7 @@ document.addEventListener(PROFILE_EVENT, () => {
 document.addEventListener(CALL_EVENT, (event) => {
   const scenario = event.target as HTMLElement;
   const me = scenario.querySelector<SVGElement>('[data-scene-me] .char');
-  if (!me || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!me || still()) return;
   const call = (event as CustomEvent<{ call: string }>).detail.call;
   const emote = call === 'best' ? 'emote-cheer' : 'emote-nod';
   me.classList.remove('emote-cheer', 'emote-nod');

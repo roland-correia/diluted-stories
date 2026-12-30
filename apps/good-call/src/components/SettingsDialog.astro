@@ -11,79 +11,117 @@ import { SECTIONS } from '../lib/spaces';
   <form method="dialog">
     <h2 id="settings-title">Reading settings</h2>
 
-    <fieldset>
-      <legend>Text size</legend>
-      <div class="seg">
-        <label><input type="radio" name="size" value="sm" /><span>Smaller</span></label>
-        <label><input type="radio" name="size" value="md" checked /><span>Default</span></label>
-        <label><input type="radio" name="size" value="lg" /><span>Larger</span></label>
-      </div>
-    </fieldset>
+    <details class="set-group" name="settings" open>
+      <summary>Text and colour</summary>
+      <div class="set-body">
+      <fieldset>
+        <legend>Text size</legend>
+        <div class="seg">
+          <label><input type="radio" name="size" value="sm" /><span>Smaller</span></label>
+          <label><input type="radio" name="size" value="md" checked /><span>Default</span></label>
+          <label><input type="radio" name="size" value="lg" /><span>Larger</span></label>
+        </div>
+      </fieldset>
 
-    <fieldset>
-      <legend>Spacing</legend>
-      <div class="seg">
-        <label><input type="radio" name="space" value="normal" checked /><span>Default</span></label>
-        <label><input type="radio" name="space" value="roomy" /><span>Roomy</span></label>
-      </div>
-    </fieldset>
+      <fieldset>
+        <legend>Spacing</legend>
+        <div class="seg">
+          <label><input type="radio" name="space" value="normal" checked /><span>Default</span></label>
+          <label><input type="radio" name="space" value="roomy" /><span>Roomy</span></label>
+        </div>
+      </fieldset>
 
-    <fieldset>
-      <legend>Text alignment</legend>
-      <div class="seg">
-        <label><input type="radio" name="align" value="left" checked /><span>Left (easier to read)</span></label>
-        <label><input type="radio" name="align" value="justify" /><span>Justified</span></label>
-      </div>
-    </fieldset>
+      <fieldset>
+        <legend>Text alignment</legend>
+        <div class="seg">
+          <label><input type="radio" name="align" value="left" checked /><span>Left (easier to read)</span></label>
+          <label><input type="radio" name="align" value="justify" /><span>Justified</span></label>
+        </div>
+      </fieldset>
 
-    <fieldset>
-      <legend>Background</legend>
-      <div class="seg">
-        <label><input type="radio" name="bg" value="auto" checked /><span>Auto</span></label>
-        <label><input type="radio" name="bg" value="soft" /><span>Soft</span></label>
-        <label><input type="radio" name="bg" value="cream" /><span>Cream</span></label>
-        <label><input type="radio" name="bg" value="dark" /><span>Dark</span></label>
+      <fieldset>
+        <legend>Background</legend>
+        <div class="seg">
+          <label><input type="radio" name="bg" value="auto" checked /><span>Auto</span></label>
+          <label><input type="radio" name="bg" value="soft" /><span>Soft</span></label>
+          <label><input type="radio" name="bg" value="cream" /><span>Cream</span></label>
+          <label><input type="radio" name="bg" value="dark" /><span>Dark</span></label>
+        </div>
+      </fieldset>
       </div>
-    </fieldset>
+    </details>
 
-    <fieldset class="voice-setting" data-voice-setting>
-      <legend>Read-aloud voice</legend>
-      <div class="seg">
-        <label><input type="radio" name="voice" value="natural" checked /><span>Natural</span></label>
-        <label><input type="radio" name="voice" value="device" /><span>Device</span></label>
-      </div>
-      <p class="fine">Natural is a recorded voice, bright and friendly. Device uses your phone's own voice.</p>
-      <button type="button" class="btn ghost block" data-voice-preview data-say={say([SAMPLE]) || undefined}>
-        <span data-voice-preview-label>Hear it</span>
-      </button>
-    </fieldset>
+    <details class="set-group" name="settings">
+      <summary>Calm and focus</summary>
+      <div class="set-body">
+      <fieldset>
+        <legend>Movement</legend>
+        <div class="seg">
+          <label><input type="radio" name="motion" value="gentle" checked /><span>Gentle</span></label>
+          <label><input type="radio" name="motion" value="still" /><span>Still</span></label>
+        </div>
+        <p class="fine">Still stops the pictures and buttons moving.</p>
+      </fieldset>
 
-    <fieldset>
-      <legend>Breaks</legend>
-      <div class="seg">
-        <label><input type="radio" name="breaks" value="module" checked /><span>Each module</span></label>
-        <label><input type="radio" name="breaks" value="15" /><span>15 min</span></label>
-        <label><input type="radio" name="breaks" value="25" /><span>25 min</span></label>
-        <label><input type="radio" name="breaks" value="off" /><span>Off</span></label>
-      </div>
-      <p class="fine">When to offer a short break. Never in the middle of a question.</p>
-    </fieldset>
+      <fieldset>
+        <legend>Points and streaks</legend>
+        <div class="seg">
+          <label><input type="radio" name="rewards" value="show" checked /><span>Show</span></label>
+          <label><input type="radio" name="rewards" value="hide" /><span>Hide</span></label>
+        </div>
+        <p class="fine">Hiding them also hides the daily goal and achievements. Nothing you have earned is lost.</p>
+      </fieldset>
 
-    <fieldset>
-      <legend>What you see</legend>
-      <div class="switches">
-        {
-          SECTIONS.map(({ id, name }) => (
-            <label class="switch">
-              <span>{name}</span>
-              <input type="checkbox" role="switch" checked data-section-switch={id} />
-              <i aria-hidden="true" />
-            </label>
-          ))
-        }
+      <fieldset>
+        <legend>Breaks</legend>
+        <div class="seg">
+          <label><input type="radio" name="breaks" value="module" checked /><span>Each module</span></label>
+          <label><input type="radio" name="breaks" value="15" /><span>15 min</span></label>
+          <label><input type="radio" name="breaks" value="25" /><span>25 min</span></label>
+          <label><input type="radio" name="breaks" value="off" /><span>Off</span></label>
+        </div>
+        <p class="fine">When to offer a short break. Never in the middle of a question.</p>
+      </fieldset>
       </div>
-      <p class="fine">Turn off anything you are not interested in. You can turn it back on here.</p>
-    </fieldset>
+    </details>
+
+    <details class="set-group" name="settings">
+      <summary>Read aloud</summary>
+      <div class="set-body">
+      <fieldset class="voice-setting" data-voice-setting>
+        <legend>Read-aloud voice</legend>
+        <div class="seg">
+          <label><input type="radio" name="voice" value="natural" checked /><span>Natural</span></label>
+          <label><input type="radio" name="voice" value="device" /><span>Device</span></label>
+        </div>
+        <p class="fine">Natural is a recorded voice, bright and friendly. Device uses your phone's own voice.</p>
+        <button type="button" class="btn ghost block" data-voice-preview data-say={say([SAMPLE]) || undefined}>
+          <span data-voice-preview-label>Hear it</span>
+        </button>
+      </fieldset>
+      </div>
+    </details>
+
+    <details class="set-group" name="settings">
+      <summary>What you see</summary>
+      <div class="set-body">
+      <fieldset>
+        <legend class="visually-hidden">What you see</legend>
+        <div class="switches">
+          {
+            SECTIONS.map(({ id, name }) => (
+              <label class="switch">
+                <span>{name}</span>
+                <input type="checkbox" role="switch" checked data-section-switch={id} />
+                <i aria-hidden="true" />
+              </label>
+            ))
+          }
+        </div>
+        <p class="fine">Turn off anything you are not interested in. You can turn it back on here.</p>
+      </fieldset>
+      </div>
+    </details>
 
     <button class="btn block" value="done">Done</button>
   </form>

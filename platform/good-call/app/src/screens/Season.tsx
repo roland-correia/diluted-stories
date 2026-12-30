@@ -45,7 +45,7 @@ export function Seasons() {
   return (
     <Screen>
       <Back label="Back" />
-      <T size="2xl" w={800} lh={1.12} header style={{ letterSpacing: -0.5 }}>
+      <T size="2xl" w={700} lh={1.2} header>
         Seasons
       </T>
       <T size="md" lh={1.5} reading>
@@ -201,7 +201,7 @@ export function Season({ id }: { id: string }) {
           <T size="sm" w={700} color={t.accent} style={{ letterSpacing: 0.6 }}>
             A season of {course.name}
           </T>
-          <T size="xl" w={800} lh={1.15} header>
+          <T size="xl" w={700} lh={1.2} header>
             {season.name}
           </T>
           <T reading>{season.blurb}</T>
@@ -262,7 +262,7 @@ export function Season({ id }: { id: string }) {
 
       {allDone ? (
         <View style={{ gap: t.rem }}>
-          <T size="xl" w={800} lh={1.15} header>
+          <T size="xl" w={700} lh={1.2} header>
             Finale
           </T>
           <T reading>You've finished every episode. Here's what the season was about.</T>

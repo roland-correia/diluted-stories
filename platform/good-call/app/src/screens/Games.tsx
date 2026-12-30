@@ -285,14 +285,14 @@ function Intro({ id }: { id: GameId | 'mix' }) {
     <>
       <GameIcon svg={game?.icon ?? channels.games.icon} colour={game?.colour ?? '#005c4c'} size={t.rem * 4} />
       <View style={{ gap: 6 }}>
-        <T size="2xl" w={800} lh={1.12} header style={{ letterSpacing: -0.5 }}>
+        <T size="2xl" w={700} lh={1.2} header style={{ letterSpacing: -0.5 }}>
           {game?.name ?? "Today's mix"}
         </T>
         <T size="md" color={t.muted} lh={1.5}>
           {game?.blurb ?? 'Five questions from five different games. What you missed before comes first.'}
         </T>
       </View>
-      <T reading>{game?.why ?? `Mixing the kinds is harder than doing one at a time, and it helps you remember for longer. Finish a mix to collect ${POINTS.dailyMix} points, once a day.`}</T>
+      <T reading>{game?.why ?? `Mixing the kinds is harder than doing one at a time, and it helps you remember for longer.${t.settings.rewards === 'hide' ? '' : ` Finish a mix to collect ${POINTS.dailyMix} points, once a day.`}`}</T>
       {game ? (
         <Segmented
           legend="Level"
@@ -333,14 +333,14 @@ function End({ id, round, inTime }: { id: GameId | 'mix'; round: Round; inTime: 
   return (
     <>
       <View style={{ gap: 6 }}>
-        <T size="2xl" w={800} lh={1.15} header style={{ letterSpacing: -0.5 }}>
+        <T size="2xl" w={700} lh={1.2} header style={{ letterSpacing: -0.5 }}>
           {title}
         </T>
         <T size="md" color={t.muted} lh={1.5}>
           {text}
         </T>
       </View>
-      {id === 'mix' ? <Notice>{`Today's mix is done. It earns ${POINTS.dailyMix} points, once a day.`}</Notice> : null}
+      {id === 'mix' ? <Notice>{`Today's mix is done.${t.settings.rewards === 'hide' ? '' : ` It earns ${POINTS.dailyMix} points, once a day.`}`}</Notice> : null}
       {strong.length ? (
         <Titled title="Going well">
           <List items={strong} />

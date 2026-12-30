@@ -91,7 +91,7 @@ function celebrate() {
   for (const id of unlockedAchievements()) {
     if (seen.has(id)) continue;
     const a = achievements.find((x) => x.id === id);
-    if (a) toast(`Achievement unlocked: ${a.name}`, a.praise, '★');
+    if (a && document.documentElement.dataset.rewards !== 'hide') toast(`Achievement unlocked: ${a.name}`, a.praise, '★');
     fresh.push(id);
   }
   // A character unlocked by a course (not those open from the start), once their art is here.

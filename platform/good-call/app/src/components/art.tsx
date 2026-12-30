@@ -85,19 +85,16 @@ export function Wordmark({ compact }: { compact?: boolean }) {
   );
 }
 
-/** The floating brand button in the tab bar: dark green, with a mint tick. */
+/** The brand button in the tab bar: dark green, with a mint tick. */
 export function BrandMark({ current }: { current?: boolean }) {
   const t = useTheme();
-  const float = useLoop(3400);
-  const y = float.interpolate({ inputRange: [0, 1], outputRange: [0, -4] });
   return (
-    <Animated.View
+    <View
       style={{
         width: t.rem * 2.6,
         height: t.rem * 2.6,
         borderRadius: 14,
         overflow: 'hidden',
-        transform: [{ translateY: y }],
         borderWidth: 3,
         borderColor: current ? t.accent : 'rgba(0, 92, 76, 0.3)',
         alignItems: 'center',
@@ -119,7 +116,7 @@ export function BrandMark({ current }: { current?: boolean }) {
           <Path d={TICK} fill="none" stroke="#8ff0d2" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
         </Svg>
       </View>
-    </Animated.View>
+    </View>
   );
 }
 

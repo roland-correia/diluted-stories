@@ -111,7 +111,7 @@ export const Question = forwardRef<
     setSlow(false);
     setHint(false);
     status.current({ thinking: false, nudged: false });
-    AccessibilityInfo.announceForAccessibility(`${calls[call].label}. ${POINTS[call]} points.`);
+    AccessibilityInfo.announceForAccessibility(`${calls[call].label}.${t.settings.rewards === 'show' ? ` ${POINTS[call]} points.` : ''}`);
     // The learner's character reacts: a cheer for a good call, a nod for the others.
     if (!t.reduced) sceneRef.current?.play(call === 'best' ? 'cheer' : 'nod', 1600);
     onCall(call);
@@ -130,7 +130,7 @@ export const Question = forwardRef<
           {label}
         </T>
         <Rise>
-          <T size="xl" w={800} lh={1.15} header style={{ letterSpacing: -0.3 }}>
+          <T size="xl" w={700} lh={1.2} header style={{ letterSpacing: -0.3 }}>
             {scenario.title}
           </T>
         </Rise>
@@ -218,7 +218,7 @@ export const Question = forwardRef<
                       <T size={selected ? 'md' : 'base'} w={800} color={c.ink} lh={1.25}>
                         {calls[option.call].label}
                       </T>
-                      {selected ? (
+                      {selected && t.settings.rewards === 'show' ? (
                         <View style={{ marginLeft: 'auto' }}>
                           <Pop from={fresh ? 0.4 : 1} delay={350}>
                             <View style={{ paddingVertical: 2, paddingHorizontal: 11, borderRadius: 999, backgroundColor: t.goldSoft }}>

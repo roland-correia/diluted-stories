@@ -211,7 +211,7 @@ export function Reveal({ children }: { children: ReactNode }) {
 
 export function Title({ children }: { children: ReactNode }) {
   return (
-    <T size="2xl" w={800} lh={1.12} header style={{ letterSpacing: -0.5 }}>
+    <T size="2xl" w={700} lh={1.2} header>
       {children}
     </T>
   );
@@ -219,7 +219,7 @@ export function Title({ children }: { children: ReactNode }) {
 
 export function Heading({ children }: { children: ReactNode }) {
   return (
-    <T size="lg" w={700} lh={1.2} header>
+    <T size="lg" w={700} lh={1.3} header>
       {children}
     </T>
   );
@@ -540,7 +540,7 @@ export function Notice({ children, role = 'status' }: { children: ReactNode; rol
   const t = useTheme();
   return (
     <View accessibilityLiveRegion="polite" role={role} style={[styles.notice, { backgroundColor: t.okay.bg, borderColor: t.okay.line }]}>
-      <T size="sm" w={600} lh={1.45} color={t.okay.ink}>
+      <T size="sm" lh={1.55} color={t.okay.ink}>
         {children}
       </T>
     </View>

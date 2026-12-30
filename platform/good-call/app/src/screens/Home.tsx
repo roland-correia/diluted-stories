@@ -104,9 +104,10 @@ export function Home() {
           <Portrait character={record.me.character} size={avatar} />
         </View>
         <View style={{ flex: 1, alignItems: 'flex-start', gap: t.rem * 0.4, minWidth: 0 }}>
-          <T size={width <= 352 ? 'lg' : 'xl'} w={800} lh={1.12} header>
+          <T size={width <= 352 ? 'lg' : 'xl'} w={700} lh={1.2} header>
             {name ? `${greeting()}, ${name}` : greeting()}
           </T>
+          {t.settings.rewards === 'show' ? (
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={met ? `Daily goal met: ${today} questions today` : `Today: ${today} of ${DAILY_GOAL} questions`}
@@ -121,6 +122,7 @@ export function Home() {
               </T>
             </T>
           </Pressable>
+          ) : null}
         </View>
       </View>
 
@@ -128,7 +130,7 @@ export function Home() {
 
       {continuing && pick ? (
         <View style={{ gap: 12 }}>
-          <T size="lg" w={700} lh={1.2} header>
+          <T size="lg" w={700} lh={1.3} header>
             Continue learning
           </T>
           <Pressable
@@ -171,7 +173,7 @@ export function Home() {
 
       {shelves.map((shelf) => (
         <View key={shelf.id} style={{ gap: t.rem * 0.8 }}>
-          <T size="lg" w={700} lh={1.2} header>
+          <T size="lg" w={700} lh={1.3} header>
             {shelf.name}
           </T>
           <ScrollView
@@ -232,7 +234,7 @@ function CheckIn() {
       plan,
       thanks:
         status === 'done'
-          ? `Brilliant. That's how a good call becomes a habit. +${POINTS.followThrough} points.`
+          ? `Brilliant. That's how a good call becomes a habit.${t.settings.rewards === 'show' ? ` +${POINTS.followThrough} points.` : ''}`
           : status === 'later'
             ? "No problem. We'll ask again tomorrow. Missing a day doesn't undo a habit."
             : "Fair enough. Not every habit fits everyone. There's another at the end of every module.",

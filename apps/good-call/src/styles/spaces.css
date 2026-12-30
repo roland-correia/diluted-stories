@@ -74,7 +74,7 @@
 .article > article > .btn { align-self: flex-start; }
 .back-link { display: inline-flex; align-items: center; align-self: flex-start; gap: 0.4rem; min-height: 2.75rem; font-weight: 600; font-size: var(--t-sm); text-decoration: none; color: var(--accent); }
 .back-link::before { content: ''; width: 0.55rem; height: 0.55rem; border: solid currentColor; border-width: 0 0 2.5px 2.5px; rotate: 45deg; margin-left: 0.2rem; }
-.article-summary { padding: 1rem 1.05rem; border-radius: 18px; background: var(--accent-soft); font-weight: 600; font-size: var(--t-md); line-height: 1.5; }
+.article-summary { padding: 1rem 1.05rem; border-radius: 18px; background: var(--accent-soft); font-weight: 500; font-size: var(--t-md); line-height: 1.6; }
 .article-part { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.6rem; }
 .signs { padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; }
 .signs li::marker { color: var(--accent); }
@@ -98,12 +98,18 @@
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .chips .chip { cursor: pointer; min-height: 2.75rem; color: var(--ink); }
 .chips .chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.opp { display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); }
-.opp-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem; }
+.opp { border-radius: 20px; border: 1px solid var(--line); background: var(--surface); }
+.opp[open] { border-color: var(--accent); }
+.opp summary { position: relative; display: flex; flex-direction: column; gap: 0.2rem; padding: 1rem 2.8rem 1rem 1rem; cursor: pointer; list-style: none; border-radius: inherit; }
+.opp summary::-webkit-details-marker { display: none; }
+.opp summary::after { content: ''; position: absolute; right: 1.2rem; top: 1.4rem; width: 0.6rem; height: 0.6rem; border: solid var(--muted); border-width: 0 2.5px 2.5px 0; rotate: 45deg; transition: rotate 0.2s ease; }
+.opp[open] summary::after { rotate: 225deg; top: 1.65rem; }
+.opp-body { display: flex; flex-direction: column; gap: 0.6rem; padding: 0 1rem 1rem; }
+.opp-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.4rem; }
 .tag, .opp-left { padding: 0.2rem 0.65rem; border-radius: 999px; font-size: var(--t-xs); font-weight: 700; background: var(--surface-2); }
 .opp-left[data-soon='true'] { background: var(--okay-bg); color: var(--okay-ink); }
 .opp-title { font-size: var(--t-md); line-height: 1.3; }
-.opp-org { color: var(--muted); font-size: var(--t-sm); }
+.opp-org, .opp-place { color: var(--muted); font-size: var(--t-sm); }
 .opp dl { display: flex; flex-direction: column; gap: 0.35rem; margin: 0.2rem 0 0.4rem; font-size: var(--t-sm); line-height: 1.5; }
 .opp dl > div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 0.6rem; }
 .opp dt { color: var(--muted); }
@@ -113,7 +119,14 @@
 /* A short list on a front page: three, until the script has counted the ones that fit. */
 [data-trim]:not([data-trimmed]) .opp-list > li:nth-child(n + 4) { display: none; }
 
-/* The scam library. */
+/* The scam library: its groups fold, so the page opens as a short list of kinds. */
+.scam-group { border-top: 1px solid var(--line); }
+.scam-group > summary { display: flex; align-items: center; gap: 0.75rem; min-height: 3.5rem; padding: 0.4rem 0; cursor: pointer; list-style: none; }
+.scam-group > summary::-webkit-details-marker { display: none; }
+.scam-group > summary h2 { flex: 1; }
+.scam-group > summary::after { content: ''; flex: none; width: 0.6rem; height: 0.6rem; margin-right: 0.3rem; border: solid var(--muted); border-width: 0 2.5px 2.5px 0; rotate: 45deg; transition: rotate 0.2s ease; }
+.scam-group[open] > summary::after { rotate: 225deg; }
+.scam-list { display: flex; flex-direction: column; gap: 0.75rem; padding: 0.4rem 0 1.4rem; }
 .library-find { display: flex; flex-direction: column; gap: 0.75rem; }
 .select-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; font-size: var(--t-sm); font-weight: 600; }
 .select-line select { flex: 1 1 11rem; min-height: 3rem; padding: 0 0.8rem; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; }

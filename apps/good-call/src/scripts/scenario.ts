@@ -18,6 +18,7 @@
 // Progressive enhancement: without JavaScript every reason is on the page, so the
 // scenario still reads as a worked example.
 
+import { still } from './motion';
 import { readProgress, recordAnswer, CALL_EVENT, THINK_EVENT, type Call } from './progress';
 import { POINTS } from '../lib/game';
 
@@ -152,7 +153,7 @@ function setUp(root: HTMLElement) {
       slow.hidden = false;
       root.dataset.nudged = 'true';
       root.dispatchEvent(new CustomEvent(THINK_EVENT, { bubbles: true }));
-      slow.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      slow.scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' });
       return;
     }
 
@@ -165,7 +166,7 @@ function setUp(root: HTMLElement) {
     // Move to the reason so it is read next, by eye or by screen reader.
     const why = whyOf(picked);
     why.focus({ preventScroll: true });
-    why.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    why.scrollIntoView({ block: 'center', behavior: still() ? 'auto' : 'smooth' });
   });
 
   form.addEventListener('change', () => (hint.hidden = true));

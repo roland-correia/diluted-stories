@@ -101,6 +101,7 @@ if (search) {
   const normal = (text: string) => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ');
   const words = new Map(items.map((item) => [item, normal(item.dataset.words ?? '')]));
 
+  let wasFinding = false;
   const apply = () => {
     const terms = normal(search.value).split(' ').filter(Boolean);
     let shown = 0;
@@ -109,9 +110,15 @@ if (search) {
       item.hidden = !match;
       if (match) shown += 1;
     });
-    document.querySelectorAll<HTMLElement>('[data-scam-group]').forEach((group) => {
-      group.hidden = !group.querySelector('[data-scam]:not([hidden])');
+    // Searching opens the groups with a match; clearing the search folds them again.
+    const finding = terms.length > 0 || Boolean(reader.value);
+    document.querySelectorAll<HTMLDetailsElement>('[data-scam-group]').forEach((group) => {
+      const matches = group.querySelectorAll('[data-scam]:not([hidden])').length;
+      group.hidden = matches === 0;
+      group.querySelector('[data-scam-group-count]')!.textContent = String(matches);
+      if (finding !== wasFinding || finding) group.open = finding;
     });
+    wasFinding = finding;
     count.textContent = `${shown} ${shown === 1 ? 'scam' : 'scams'}`;
     none.hidden = shown > 0;
   };
@@ -133,6 +140,7 @@ if (search) {
   const open = () => {
     const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (target instanceof HTMLDetailsElement) {
+      target.closest<HTMLDetailsElement>('[data-scam-group]')!.open = true;
       target.open = true;
       target.scrollIntoView({ block: 'center' });
     }

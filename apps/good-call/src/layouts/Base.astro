@@ -33,7 +33,7 @@ const sectionIds = SECTIONS.map((section) => section.id);
 ---
 
 <!doctype html>
-<html lang="en-GB" data-size="md" data-space="normal" data-align="left" data-bg="auto" data-chrome={chrome}>
+<html lang="en-GB" data-size="md" data-space="normal" data-align="left" data-bg="auto" data-motion="gentle" data-rewards="show" data-chrome={chrome}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -64,6 +64,8 @@ const sectionIds = SECTIONS.map((section) => section.id);
           bg: ['auto', 'soft', 'cream', 'dark'],
           voice: ['natural', 'device'],
           breaks: ['module', '15', '25', 'off'],
+          motion: ['gentle', 'still'],
+          rewards: ['show', 'hide'],
         };
         for (var key in allowed) {
           if (allowed[key].indexOf(saved[key]) > -1) {

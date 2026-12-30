@@ -156,7 +156,7 @@ if (checkIn) {
     thanks.hidden = false;
     thanks.textContent =
       status === 'done'
-        ? `Brilliant. That's how a good call becomes a habit. +${POINTS.followThrough} points.`
+        ? `Brilliant. That's how a good call becomes a habit. ${document.documentElement.dataset.rewards === 'hide' ? '' : `+${POINTS.followThrough} points.`}`.trim()
         : status === 'later'
           ? "No problem. We'll ask again tomorrow. Missing a day doesn't undo a habit."
           : "Fair enough. Not every habit fits everyone. There's another at the end of every module.";

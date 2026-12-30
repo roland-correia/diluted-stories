@@ -6,6 +6,7 @@
 // reader users stay on the screen in front of them. Once it closes, it sends
 // SPLASH_DONE, so achievements earned earlier are announced only when visible.
 
+import { still } from './motion';
 import { readProfile, updateProfile } from './store';
 import { ageOf, isAgeBand } from '../lib/ages';
 
@@ -28,7 +29,6 @@ function finish() {
 }
 
 if (splash && root.classList.contains('splash-on')) {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const form = splash.querySelector<HTMLFormElement>('[data-splash-form]')!;
   const input = form.querySelector<HTMLInputElement>('input[name="name"]')!;
   const error = form.querySelector<HTMLElement>('[data-splash-error]')!;
@@ -46,7 +46,7 @@ if (splash && root.classList.contains('splash-on')) {
   }
 
   const close = () => {
-    if (reducedMotion) return finish();
+    if (still()) return finish();
     splash.classList.add('leaving');
     splash.addEventListener('animationend', finish, { once: true });
     // In case the animation never runs (a hidden tab, for example).
@@ -54,7 +54,7 @@ if (splash && root.classList.contains('splash-on')) {
   };
 
   // Let the mark finish drawing itself first.
-  const drawn = reducedMotion ? 250 : 1700;
+  const drawn = still() ? 250 : 1700;
 
   setTimeout(() => {
     if (!root.classList.contains('splash-ask')) return close();

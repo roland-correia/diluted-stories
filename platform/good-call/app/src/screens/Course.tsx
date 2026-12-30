@@ -10,7 +10,7 @@ import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-nat
 import { AgeLabel, useCourseStates } from '../components/books';
 import { Portrait } from '../components/Character';
 import { CourseGames } from '../components/GameCards';
-import { Cover } from '../components/Cover';
+import { Cover, coverCorners } from '../components/Cover';
 import { Scene } from '../components/Scene';
 import { Disclosure, Footer, HelpList, openLink, RoundButton, Ticks, useOpenSettings, WEBSITE } from '../components/shell';
 import { Ring } from '../components/art';
@@ -116,6 +116,7 @@ export function Course({ id }: { id: string }) {
               width: coverWidth,
               opacity: swing,
               shadowColor: '#000',
+              ...coverCorners(coverWidth),
               shadowOpacity: 0.55,
               shadowRadius: 25,
               shadowOffset: { width: 0, height: 26 },
@@ -140,7 +141,7 @@ export function Course({ id }: { id: string }) {
               {state.answered === 0 ? plural(state.total, 'question') : state.complete ? 'Finished' : `${percent}% done`}
             </T>
           </View>
-          <T size="xl" w={800} lh={1.15} align="center" header>
+          <T size="xl" w={700} lh={1.2} align="center" header>
             {course.name}
           </T>
           <AgeLabel age={course.minAge} center />
@@ -151,7 +152,7 @@ export function Course({ id }: { id: string }) {
             <T size="sm" w={700}>
               Good Call
             </T>{' '}
-            · {plural(modules.length, 'module')} · about {minutes} min
+            · {plural(modules.length, 'module')} · about {minutes}{'\u00a0'}min
           </T>
           <Pressable
             accessibilityRole="button"
@@ -159,7 +160,7 @@ export function Course({ id }: { id: string }) {
             onPress={() => nav.reset({ name: 'tabs', tab: 'explore', category: course.category })}
             style={{ minHeight: 36, justifyContent: 'center', paddingHorizontal: 15, borderRadius: 8, backgroundColor: t.goldSoft }}
           >
-            <T size="xs" w={800} color={t.gold} style={{ letterSpacing: 1.3, textTransform: 'uppercase' }}>
+            <T size="xs" w={700} color={t.gold}>
               {catalogue.categories[course.category].name}
             </T>
           </Pressable>
@@ -168,7 +169,7 @@ export function Course({ id }: { id: string }) {
         {preview ? <Notice>You're previewing this course. Your answers here aren't saved.</Notice> : null}
 
         <View style={{ gap: 12 }}>
-          <T size="lg" w={700} lh={1.2} header>
+          <T size="lg" w={700} lh={1.3} header>
             About this course
           </T>
           <T reading>{course.introYounger && library.age < course.introYounger.below ? course.introYounger.text : course.intro}</T>
@@ -176,7 +177,7 @@ export function Course({ id }: { id: string }) {
         </View>
 
         <View style={{ gap: 12 }}>
-          <T size="lg" w={700} lh={1.2} header>
+          <T size="lg" w={700} lh={1.3} header>
             Modules
           </T>
           <ScrollView
@@ -256,7 +257,7 @@ export function Course({ id }: { id: string }) {
 
         {unlock && catalogue.cast[unlock.id] ? (
           <Card>
-            <T size="lg" w={700} lh={1.2} header>
+            <T size="lg" w={700} lh={1.3} header>
               Finish it to unlock
             </T>
             <View style={{ flexDirection: 'row', gap: t.rem, alignItems: 'center' }}>
@@ -273,7 +274,7 @@ export function Course({ id }: { id: string }) {
 
         {course.charities.length ? (
           <Card>
-            <T size="lg" w={700} lh={1.2} header>
+            <T size="lg" w={700} lh={1.3} header>
               Charities connected to this course
             </T>
             <T reading>

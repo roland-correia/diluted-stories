@@ -5,7 +5,7 @@
      used for the dark background and the browser's theme colour.
    - British Racing Green (#004225) and Alpine Green (#005c4c): the brand greens,
      for buttons, highlights and progress.
-   - A calm blue (#2f6690) for streaks and information, chosen to sit beside the
+   - A calm blue (#2b5f88) for streaks and information, chosen to sit beside the
      greens and to feel relaxed rather than urgent.
    - Gold (#d9b44a) for points, badges and achievements.
    Colours change with the reader's "Background" setting (html[data-bg]); text size
@@ -25,8 +25,8 @@
   --line: #d3d8ca;
   --accent: #005c4c;
   --accent-ink: #ffffff;
-  --blue: #2f6690;
-  --gold: #7d5d0e;
+  --blue: #2b5f88;
+  --gold: #75560b;
   --gold-soft: #f3e6bf;
   --glow: rgb(0 92 76 / 0.16);
 
@@ -190,9 +190,9 @@ main { display: flex; flex-direction: column; gap: 1.6rem; min-height: 60vh; }
 /* Space between the top bar (the Good Call logo) and the first thing on each page. */
 .shell > main { padding-top: 1.25rem; }
 
-h1 { font-size: var(--t-2xl); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: var(--t-2xl); line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
 h1 span { font-weight: 400; }
-h2 { font-size: var(--t-lg); line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-size: var(--t-lg); line-height: 1.3; font-weight: 700; letter-spacing: 0; text-wrap: balance; }
 h3 { font-size: var(--t-md); line-height: 1.3; font-weight: 700; }
 h1:focus, h2:focus, h3:focus { outline: none; }
 
@@ -247,7 +247,7 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 }
 .chip svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .chip-streak { color: var(--blue); }
-.chip-streak.lit svg { fill: #f08a3a; stroke: #f08a3a; animation: flicker 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
+.chip-streak.lit svg { fill: #f08a3a; stroke: #f08a3a; animation: flicker 2.4s ease-in-out 2; transform-origin: 50% 90%; }
 .chip-points { color: var(--gold); }
 .chip-points svg circle { fill: var(--gold-soft); }
 
@@ -269,8 +269,8 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
   padding: 0.45rem 0.75rem calc(0.45rem + env(safe-area-inset-bottom));
-  background: color-mix(in srgb, var(--ground) 82%, transparent);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  /* Solid: words sliding past behind the labels are hard to ignore. */
+  background: var(--ground);
   border-top: 1px solid var(--line);
 }
 .tabbar ul { display: flex; justify-content: space-around; gap: 0.25rem; list-style: none; padding: 0; max-width: var(--column); margin: 0 auto; }
@@ -288,17 +288,14 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
   display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 14px;
   background: linear-gradient(145deg, var(--alpine), var(--brg));
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--alpine) 30%, transparent), 0 10px 22px -10px rgb(0 0 0 / 0.7);
-  animation: brand-float 3.4s ease-in-out infinite;
   transition: scale 0.2s var(--ease), box-shadow 0.2s ease;
 }
-/* The float moves `translate` and the hover grows `scale`, so the two never fight. */
 .tab-brand a:hover .brand-mark, .tab-brand a:focus-visible .brand-mark { scale: 1.08; }
 .tab-brand a[aria-current='page'] { background: none; }
 .tab-brand a[aria-current='page'] .brand-mark { box-shadow: 0 0 0 3px var(--accent), 0 10px 22px -10px rgb(0 0 0 / 0.7); }
 .brand-mark svg { width: 1.7rem; height: 1.7rem; }
 .brand-mark path { fill: #062018; stroke: none; }
 .brand-mark path.tick { fill: none; stroke: #8ff0d2; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-@keyframes brand-float { 50% { translate: 0 -4px; } }
 
 /* ==========================================================================
    BUTTONS
@@ -332,22 +329,18 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 .cover-sub { font-family: var(--sans); font-weight: 600; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; }
 .cover-brand { font-family: var(--sans); font-weight: 700; font-size: 9.5px; letter-spacing: 0.16em; }
 .cover-age { font-family: var(--sans); font-weight: 800; letter-spacing: 0.02em; }
-.cover-motif { transform-box: fill-box; transform-origin: center; animation: cover-float 6.5s ease-in-out infinite; }
-.cover-light { transform-box: fill-box; transform-origin: center; animation: cover-drift 14s ease-in-out infinite alternate; }
-
-@keyframes cover-float { 50% { transform: translateY(-4px) rotate(-1.2deg); } }
-@keyframes cover-drift { to { transform: translate(-14px, 10px) scale(1.08); } }
+/* Covers stay still: a page of them moving at once pulls the eye everywhere. */
 
 /* A book on a shelf: its cover, title and progress. */
 .book { display: flex; flex-direction: column; gap: 0.45rem; text-decoration: none; width: 7.6rem; flex: none; }
 .book .cover { transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
 .book:hover .cover, .book:focus-visible .cover { transform: translateY(-4px) rotate(-1deg); }
-.book b { font-size: var(--t-sm); line-height: 1.3; font-weight: 700; }
+.book b { font-size: var(--t-sm); line-height: 1.35; font-weight: 600; }
 .book small { color: var(--muted); font-size: var(--t-xs); line-height: 1.3; }
 /* Who the course is written for, under its name: "Ages 13+" (src/lib/ages.ts). */
 .age-label {
   align-self: flex-start; padding: 0.1rem 0.5rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
-  font-size: var(--t-xs); font-weight: 700; line-height: 1.4; color: var(--ink); white-space: nowrap;
+  font-size: var(--t-xs); font-weight: 600; line-height: 1.4; color: var(--ink); white-space: nowrap;
 }
 .book small.age-label { color: var(--ink); }
 .book-hero .age-label { align-self: center; font-size: var(--t-sm); padding: 0.15rem 0.7rem; }
@@ -444,7 +437,7 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 .book-by b { color: var(--ink); }
 .badge {
   display: inline-flex; align-items: center; min-height: 2rem; padding: 0.2rem 0.85rem; border-radius: 8px;
-  background: var(--gold-soft); color: var(--gold); font-size: var(--t-xs); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--gold-soft); color: var(--gold); font-size: var(--t-xs); font-weight: 700;
   text-decoration: none;
 }
 .progress-pill {
@@ -467,6 +460,8 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 }
 .topic-card:hover { transform: translateY(-3px); border-color: var(--accent); }
 .topic-card .scene { border-radius: 0; }
+/* A row of small scenes stays still; the full-size one in the module moves. */
+.topic-card .scene * { animation: none !important; }
 .topic-card > span { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.7rem 0.8rem 0.8rem; }
 .topic-card b { font-size: var(--t-sm); line-height: 1.3; }
 .topic-card small { color: var(--muted); font-size: var(--t-xs); }
@@ -498,7 +493,7 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 }
 
 .notice {
-  padding: 0.7rem 0.95rem; border-radius: 12px; font-weight: 600; font-size: var(--t-sm); line-height: 1.45;
+  padding: 0.8rem 1rem; border-radius: 12px; font-weight: 400; font-size: var(--t-sm); line-height: 1.55;
   background: var(--okay-bg); color: var(--okay-ink); border: 1px solid var(--okay-line);
 }
 
@@ -562,6 +557,8 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 .badge-icon svg { width: 1.8rem; height: 1.8rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .badge-card.locked .badge-icon { background: var(--surface-2); color: var(--muted); box-shadow: none; }
 .badge-card.locked b { color: var(--muted); }
+/* Earned ones and the next few; the rest wait behind "Show all" (src/scripts/profile.ts). */
+.badges.few > li[data-later] { display: none; }
 .badge-card.unlocked { border-color: color-mix(in srgb, var(--gold) 50%, var(--line)); }
 
 
@@ -673,7 +670,7 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 .deck-segs li.current i::after {
   content: ''; position: absolute; inset: 0; border-radius: inherit;
   background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
-  transform: translateX(-100%); animation: sheen 3.6s ease-in-out 1s infinite;
+  transform: translateX(-100%); animation: sheen 3.6s ease-in-out 1s 1;
 }
 @keyframes sheen { 0% { transform: translateX(-100%); } 40%, 100% { transform: translateX(100%); } }
 .deck-where { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; font-size: var(--t-sm); min-height: 1.4em; }
@@ -734,7 +731,7 @@ html[data-size='lg'] .go-btn svg { display: none; }
 .go-btn.calling svg { display: none; }
 /* The question's short pause to think (src/scripts/scenario.ts). */
 .go-btn[aria-disabled='true'] { opacity: 0.65; cursor: default; transform: none; }
-.go-btn.nudge svg { animation: nudge 2.2s ease-in-out infinite; }
+.go-btn.nudge svg { animation: nudge 2.2s ease-in-out 2; }
 @media (max-width: 359px) {
   .round-btn { width: 3rem; height: 3rem; }
   .go-btn { min-height: 3rem; padding: 0 0.8rem; }
@@ -760,7 +757,7 @@ html[data-size='lg'] .go-btn svg { display: none; }
   background: var(--surface-2); font-size: var(--t-sm); font-weight: 700;
 }
 .facts svg { width: 1rem; height: 1rem; fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.lead-big { font-size: var(--t-lg); line-height: 1.4; font-weight: 600; letter-spacing: -0.01em; }
+.lead-big { font-size: var(--t-lg); line-height: 1.5; font-weight: 500; }
 .lead-more { color: var(--muted); }
 .how { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
 .how li { padding: 0.65rem 0.85rem; border-radius: 14px; background: var(--accent-soft); font-size: var(--t-sm); line-height: 1.45; }
@@ -1015,17 +1012,17 @@ html[data-align='justify'] :is(
 @media (prefers-color-scheme: dark) { html[data-bg='auto'] .scene svg { filter: brightness(0.9) saturate(0.92); } }
 html[data-bg='dark'] .scene svg { filter: brightness(0.9) saturate(0.92); }
 /* Life in the scene: gentle, slow, and none at all for reduced motion (see the end of this file). */
-.scene .twinkle { transform-box: fill-box; transform-origin: center; animation: twinkle 3.2s ease-in-out infinite; }
-.scene .glow { animation: glow 4s ease-in-out infinite; }
-.scene .sweep { transform-box: view-box; transform-origin: 60px 0; animation: sweep 7s ease-in-out infinite alternate; }
+.scene .twinkle { transform-box: fill-box; transform-origin: center; animation: twinkle 3.2s ease-in-out 6; }
+.scene .glow { animation: glow 4s ease-in-out 5; }
+.scene .sweep { transform-box: view-box; transform-origin: 60px 0; animation: sweep 7s ease-in-out 2 alternate; }
 .scene .sweep-2 { transform-origin: 300px 0; animation-duration: 9s; animation-direction: alternate-reverse; }
-.scene .tile { animation: glow 2.4s ease-in-out infinite; }
-.scene .drift { animation: drift 14s linear infinite; }
-.scene .drift-slow { animation: drift-slow 18s ease-in-out infinite alternate; }
-.scene .steam { animation: steam 3s ease-in-out infinite; }
-.scene .sway { transform-box: view-box; transform-origin: 80px 0; animation: sway 5s ease-in-out infinite alternate; }
-.scene .screen { animation: glow 5s ease-in-out infinite; }
-.scene .tick { transform-box: view-box; transform-origin: 300px 44px; animation: spin 60s linear infinite; }
+.scene .tile { animation: glow 2.4s ease-in-out 8; }
+.scene .drift { animation: drift 14s linear 1; }
+.scene .drift-slow { animation: drift-slow 10s ease-in-out 2 alternate; }
+.scene .steam { animation: steam 3s ease-in-out 6; }
+.scene .sway { transform-box: view-box; transform-origin: 80px 0; animation: sway 5s ease-in-out 4 alternate; }
+.scene .screen { animation: glow 5s ease-in-out 4; }
+.scene .tick { transform-box: view-box; transform-origin: 300px 44px; }
 @keyframes twinkle { 50% { opacity: 0.3; transform: scale(0.7); } }
 @keyframes glow { 50% { opacity: 0.55; } }
 @keyframes sweep { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
@@ -1070,7 +1067,7 @@ html[data-bg='dark'] .chat { --theirs: #233029; --theirs-ink: #eef3ec; --head: v
 @keyframes msg-in { from { opacity: 0; transform: translateY(8px) scale(0.92); } }
 
 [data-quiz] fieldset { display: flex; flex-direction: column; gap: 0.65rem; }
-[data-quiz] legend { font-size: var(--t-lg); line-height: 1.25; font-weight: 700; }
+[data-quiz] legend { font-size: var(--t-lg); line-height: 1.35; font-weight: 700; }
 
 .opt { background: var(--surface); border: 2px solid var(--line); border-radius: 18px; overflow: hidden; }
 .opt label { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.95rem 1rem; cursor: pointer; min-height: 3.4rem; }
@@ -1124,7 +1121,7 @@ html[data-bg='dark'] .chat { --theirs: #233029; --theirs-ink: #eef3ec; --head: v
   background: var(--surface-2); border-radius: 18px;
 }
 .principle h2, .principle h3 { font-size: var(--t-sm); font-weight: 800; color: var(--accent); letter-spacing: 0.04em; }
-.principle p { font-size: var(--t-md); font-weight: 600; line-height: 1.5; }
+.principle p { font-size: var(--t-md); font-weight: 500; line-height: 1.55; }
 /* The takeaway is highlighted, as if with a pen, as it appears. */
 mark.hl {
   color: inherit; padding: 0 0.1em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
@@ -1206,6 +1203,15 @@ dialog.settings {
 dialog.settings::backdrop { background: rgb(5 6 2 / 0.6); }
 dialog.settings form { display: flex; flex-direction: column; gap: 1.4rem; padding: 1.4rem 1.25rem; }
 dialog.settings h2 { font-size: var(--t-lg); }
+/* Three short groups, one open at a time, so the sheet never shows every choice at once. */
+.set-group { border-top: 1px solid var(--line); }
+.set-group > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.25rem; font-weight: 700; cursor: pointer; list-style: none; }
+.set-group > summary::-webkit-details-marker { display: none; }
+.set-group > summary::after { content: ''; flex: none; width: 0.6rem; height: 0.6rem; margin-right: 0.3rem; border: solid var(--muted); border-width: 0 2.5px 2.5px 0; rotate: 45deg; transition: rotate 0.2s ease; }
+.set-group[open] > summary::after { rotate: 225deg; }
+.set-body { display: flex; flex-direction: column; gap: 1.4rem; padding: 0.4rem 0 1.4rem; }
+.set-body legend { font-size: var(--t-sm); }
+.set-body .fine { margin-top: 0.6rem; line-height: 1.55; }
 
 fieldset { border: 0; padding: 0; min-width: 0; }
 legend { font-weight: 700; padding: 0; margin-bottom: 0.6rem; }
@@ -1241,6 +1247,11 @@ main { animation: page-in 0.35s ease both; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }
+/* The same, chosen under Aa: Movement, Still. */
+html[data-motion='still'] * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+html[data-motion='still'] *::before, html[data-motion='still'] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+/* Points and streaks hidden, under Aa. Everything is still counted, so turning them back on loses nothing. */
+html[data-rewards='hide'] :is(.chip-streak, .chip-points, .reader-points, [data-reward-points], .why-points, .stat.streak, .stat.points, .today, #achievements, [data-reward]) { display: none !important; }
 
 /* ==========================================================================
    LONG-FORM PAGES (About, Disclaimer and privacy): plain text, no cards, with a
@@ -1254,6 +1265,11 @@ main { animation: page-in 0.35s ease both; }
   content: ''; display: block; width: 2.25rem; height: 3px; margin-bottom: 0.9rem; border-radius: 999px; background: var(--accent);
 }
 .longform .ticks { gap: 0.8rem; }
+.on-page { padding: 1rem 1.1rem; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
+.on-page h2 { font-size: var(--t-base); }
+.on-page ul { list-style: none; padding: 0; margin-top: 0.25rem; }
+.on-page a { display: flex; align-items: center; min-height: 2.75rem; font-size: var(--t-sm); font-weight: 600; color: var(--accent); text-underline-offset: 4px; line-height: 1.35; }
+.longform h2[id] { scroll-margin-top: 1.5rem; }
 .longform a { text-underline-offset: 4px; }
 /* Parents and schools pages: each course, then its modules. */
 .parent-course { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem; }
@@ -1284,7 +1300,7 @@ main { animation: page-in 0.35s ease both; }
   display: block; width: 100%; height: 100%;
   -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent); mask-image: linear-gradient(to bottom, #000 72%, transparent);
 }
-.about-hero-art image { transform-box: view-box; transform-origin: 60px 214px; animation: c-breathe 3.6s ease-in-out infinite; }
+.about-hero-art image { transform-box: view-box; transform-origin: 60px 214px; animation: c-breathe 3.6s ease-in-out 5; }
 .about-hero-text { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
 .about-hero h1 { font-size: var(--t-2xl); }
 .about-hero-text > p:not(.kicker) { color: var(--muted); max-width: 30rem; }
@@ -1462,15 +1478,15 @@ html[data-age='13'] .age-gate[data-gate-age='16'], html[data-age='13'] .age-gate
   font-size: var(--t-sm); font-weight: 600; line-height: 1.3; text-align: left; pointer-events: none;
   opacity: 0; transform: translateY(6px); transition: opacity 0.4s ease, transform 0.5s var(--ease);
 }
-.shot-caption span { display: block; font-size: var(--t-xs); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.shot-caption span { display: block; font-size: var(--t-xs); font-weight: 700; color: var(--accent); }
 .shot-caption.on { opacity: 1; transform: none; }
 
 /* The figure breathes; its poses fade into one another. */
-.char .c-body { transform-box: view-box; transform-origin: 60px 214px; animation: c-breathe 3.2s ease-in-out infinite; }
+.char .c-body { transform-box: view-box; transform-origin: 60px 214px; animation: c-breathe 3.2s ease-in-out 6; }
 .char .c-heart { opacity: 0; transform-box: fill-box; transform-origin: center bottom; }
 .char-art .pose { opacity: 0; transition: opacity 0.3s ease; }
 .char-art .pose-idle { opacity: 1; }
-.char-art.can-blink .pose-blink { animation: art-blink 5.2s step-end infinite; }
+.char-art.can-blink .pose-blink { animation: art-blink 5.2s step-end 4; }
 .scene .char-art:nth-of-type(2n) .pose-blink { animation-delay: -2.1s; }
 /* Each move shows its own pose (.on-*) and hides the idle and blink (.off-*); a move with
    no pose of its own keeps the idle pose. */
@@ -1479,14 +1495,14 @@ html[data-age='13'] .age-gate[data-gate-age='16'], html[data-age='13'] .age-gate
 
 /* The moves: small, soft body movements under the fade. Rotations use the separate rotate
    property, so they add to the breathing rather than replace it. */
-.char-art.emote-wave .c-body { animation: c-breathe 3.2s ease-in-out infinite, art-rock 1.6s ease-in-out; }
+.char-art.emote-wave .c-body { animation: c-breathe 3.2s ease-in-out 6, art-rock 1.6s ease-in-out; }
 .char-art.emote-cheer .c-body { animation: art-lift 1.3s cubic-bezier(0.3, 0.6, 0.3, 1); }
 .char-art.emote-laugh .c-body { animation: art-chuckle 1.4s ease-in-out; }
-.char-art.emote-think .c-body { animation: c-breathe 3.2s ease-in-out infinite, art-ponder 1.9s ease-in-out; }
+.char-art.emote-think .c-body { animation: c-breathe 3.2s ease-in-out 6, art-ponder 1.9s ease-in-out; }
 .char-art.emote-nod .c-body { animation: art-nod 1.1s ease; }
 .char.emote-heart .c-heart { animation: c-heart 1.5s ease; }
 /* In scenes, the other people listen, swaying a little. */
-.scene .char-art:not(.is-me) .c-body { animation: c-breathe 3.2s ease-in-out infinite, art-listen 9s ease-in-out infinite; }
+.scene .char-art:not(.is-me) .c-body { animation: c-breathe 3.2s ease-in-out 6, art-listen 9s ease-in-out 2; }
 .scene .char-art:nth-of-type(2n):not(.is-me) .c-body { animation-delay: -1.3s, -4.5s; }
 
 @keyframes c-breathe { 50% { transform: translateY(-1px) scale(0.994, 1.01); } }

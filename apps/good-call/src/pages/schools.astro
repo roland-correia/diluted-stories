@@ -6,6 +6,7 @@
 // Keep the references in step with the guidance: re-check every September, and
 // whenever a law it lists changes.
 import Base from '../layouts/Base.astro';
+import OnThisPage from '../components/OnThisPage.astro';
 import { href } from '../lib/paths';
 import { getLiveSets, sectionsOf } from '../lib/scenarios';
 import { sets, strands } from '../lib/site';
@@ -38,6 +39,16 @@ const covered: [string, string][] = [
   path="/schools/"
 >
   <h1>For schools</h1>
+
+  <OnThisPage
+    sections={[
+      { id: 'fit-title', name: 'Where Good Call fits' },
+      { id: 'covered-title', name: 'What the courses cover' },
+      { id: 'strand-title', name: 'Relationships or sex education' },
+      { id: 'not-title', name: 'What Good Call does not cover' },
+      { id: 'review-title', name: 'Still being reviewed' },
+    ]}
+  />
 
   <div class="longform">
     <section class="page-section prose" aria-labelledby="fit-title">

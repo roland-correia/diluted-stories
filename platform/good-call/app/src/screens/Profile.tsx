@@ -52,6 +52,11 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
   });
   const plans = [...record.me.plans].reverse();
   const unlocked = unlockedAchievements(facts);
+  const rewards = t.settings.rewards === 'show';
+  // Earned ones and the next four to go for; the rest are a tap away, as on the website.
+  const [every, setEvery] = useState(false);
+  const locked = achievements.filter((a) => !unlocked.has(a.id));
+  const listed = every ? achievements : achievements.filter((a) => unlocked.has(a.id) || locked.indexOf(a) < 4);
   const inner = Math.min(width, COLUMN + t.rem * 2.3) - t.rem * 2.3;
   const badgeWidth = columnsIn(inner, t.rem * 0.7, t.rem * 8.6, t.scale).width;
   const bookWidth = columnsIn(inner, t.rem * 0.9, t.rem * 6.8, t.scale).width;
@@ -69,14 +74,14 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
     <>
       <View style={{ alignItems: 'center', gap: t.rem * 0.6 }}>
         <Stage />
-        <T size="xl" w={800} lh={1.15} align="center" header>
+        <T size="xl" w={700} lh={1.2} align="center" header>
           {name || 'Your profile'}
         </T>
         <Button kind="secondary" label={record.me.customised ? 'Edit your character' : 'Choose your character'} onPress={() => nav.push({ name: 'character' })} style={{ alignSelf: 'center' }} />
       </View>
 
       <View style={{ gap: 12 }} onLayout={place('stats')}>
-        <T size="lg" w={700} lh={1.2} header>
+        <T size="lg" w={700} lh={1.3} header>
           Your learning
         </T>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.rem * 0.7 }}>
@@ -91,6 +96,8 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
               lines: ['Time counts while Good Call is on screen and you are using it.', 'If you leave it open without touching it for three minutes, the clock pauses until you come back.'],
             }}
           />
+          {rewards ? (
+          <>
           <Stat
             width={statWidth}
             icon="flame"
@@ -116,6 +123,8 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
               ],
             }}
           />
+          </>
+          ) : null}
           <Stat
             width={statWidth}
             icon="check"
@@ -140,7 +149,7 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
 
       {inProgress.length ? (
         <View style={{ gap: 12 }}>
-          <T size="lg" w={700} lh={1.2} header>
+          <T size="lg" w={700} lh={1.3} header>
             In progress
           </T>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: t.rem * 0.9, rowGap: t.rem * 1.1 }}>
@@ -153,7 +162,7 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
 
       {plans.length ? (
         <View style={{ gap: 12 }}>
-          <T size="lg" w={700} lh={1.2} header>
+          <T size="lg" w={700} lh={1.3} header>
             Your habits
           </T>
           <View style={{ gap: 8 }}>
@@ -197,9 +206,10 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
         </View>
       ) : null}
 
+      {rewards ? (
       <View style={{ gap: 12 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-          <T size="lg" w={700} lh={1.2} header>
+          <T size="lg" w={700} lh={1.3} header>
             Achievements
           </T>
           <InfoTip
@@ -215,7 +225,7 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
           {unlocked.size} of {achievements.length} unlocked
         </T>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.rem * 0.7 }}>
-          {achievements.map((a) => {
+          {listed.map((a) => {
             const done = unlocked.has(a.id);
             return (
               <View
@@ -245,10 +255,12 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
             );
           })}
         </View>
+        {listed.length < achievements.length ? <Button kind="secondary" label="Show every achievement" onPress={() => setEvery(true)} /> : null}
       </View>
+      ) : null}
 
       <View style={{ gap: 12 }} onLayout={place('settings')}>
-        <T size="lg" w={700} lh={1.2} header>
+        <T size="lg" w={700} lh={1.3} header>
           Settings
         </T>
         {profile?.mode === 'trial' ? (
@@ -497,7 +509,7 @@ export function Stage({ character: shown }: { character?: import('../website').C
       </Animated.View>
       {caption ? (
         <View pointerEvents="none" style={{ position: 'absolute', left: t.rem * 0.8, bottom: t.rem * 0.8, maxWidth: '86%', paddingVertical: 8, paddingHorizontal: 14, borderRadius: 14, backgroundColor: mix(t.surface, 90, t.ground) }}>
-          <T size="xs" w={800} color={t.accent} style={{ letterSpacing: 1.2, textTransform: 'uppercase' }}>
+          <T size="xs" w={700} color={t.accent}>
             {caption.label}
           </T>
           <T size="sm" w={600} lh={1.3}>

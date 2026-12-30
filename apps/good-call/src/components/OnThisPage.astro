@@ -1,0 +1,15 @@
+---
+// "On this page": the sections of a long guide, so a reader can go straight to the part
+// they came for instead of scrolling through all of it.
+interface Props {
+  sections: { id: string; name: string }[];
+}
+const { sections } = Astro.props;
+---
+
+<nav class="on-page" aria-labelledby="on-page-title">
+  <h2 id="on-page-title">On this page</h2>
+  <ul>
+    {sections.map((section) => <li><a href={`#${section.id}`}>{section.name}</a></li>)}
+  </ul>
+</nav>

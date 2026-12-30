@@ -89,9 +89,28 @@ function render() {
     line.textContent = done ? line.dataset.praise! : line.dataset.goal!;
     card.querySelector<HTMLElement>('[data-achievement-state]')!.textContent = done ? 'Unlocked.' : 'Locked.';
   });
+  // Earned ones and the next four to go for; the rest are a tap away.
+  let next = 4;
+  document.querySelectorAll<HTMLElement>('[data-achievement]').forEach((card) => {
+    const later = card.classList.contains('locked') && next-- <= 0;
+    card.toggleAttribute('data-later', later);
+  });
+  document.querySelector<HTMLElement>('[data-badges-all]')!.hidden = !document.querySelector('[data-later]') || !document.querySelector('.badges.few');
   const total = document.querySelectorAll('[data-achievement]').length;
   document.querySelector<HTMLElement>('[data-achievement-count]')!.textContent = `${unlocked.size} of ${total} unlocked`;
 }
+
+document.querySelector<HTMLElement>('[data-badges-all]')?.addEventListener('click', (event) => {
+  const list = document.querySelector<HTMLElement>('.badges')!;
+  const first = list.querySelector<HTMLElement>('[data-later]');
+  list.classList.remove('few');
+  (event.currentTarget as HTMLElement).hidden = true;
+  // Keyboard and screen reader users carry on from the first one just shown.
+  if (first) {
+    first.tabIndex = -1;
+    first.focus({ preventScroll: true });
+  }
+});
 
 // Deleting everything asks first, in a dialog that explains what is kept and where.
 const wipe = document.getElementById('wipe-dialog') as HTMLDialogElement | null;

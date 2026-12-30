@@ -70,7 +70,7 @@ export function Explore({ category: initial }: { category?: string }) {
   return (
     <>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-        <T size="2xl" w={800} lh={1.12} header style={{ letterSpacing: -0.5 }}>
+        <T size="2xl" w={700} lh={1.2} header>
           Explore
         </T>
         <View>
@@ -89,7 +89,7 @@ export function Explore({ category: initial }: { category?: string }) {
           accessibilityLabel="Search courses"
           value={query}
           onChangeText={setQuery}
-          placeholder="Search courses, topics or questions"
+          placeholder="Search courses"
           placeholderTextColor={t.muted}
           returnKeyType="search"
           autoCorrect={false}
@@ -108,7 +108,7 @@ export function Explore({ category: initial }: { category?: string }) {
       {/* While searching, the results come straight after the search box. A chosen category stays on show. */}
       {here && (!trimmed || category) ? (
         <View style={{ gap: 12 }}>
-          <T size="lg" w={700} lh={1.2} header>
+          <T size="lg" w={700} lh={1.3} header>
             Browse by topic
           </T>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.rem * 0.7 }}>
@@ -132,7 +132,7 @@ export function Explore({ category: initial }: { category?: string }) {
 
       {here ? (
         <View style={{ gap: 12 }}>
-          <T size="lg" w={700} lh={1.2} header>
+          <T size="lg" w={700} lh={1.3} header>
             {title}
           </T>
           <T size="sm" color={t.muted} accessibilityLabel={`${shown.length} ${shown.length === 1 ? 'course' : 'courses'}`}>

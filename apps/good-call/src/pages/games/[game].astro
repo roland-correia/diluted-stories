@@ -33,7 +33,7 @@ const tips = game?.tips ?? ['Work out which kind of question it is before you st
       <span class="game-icon large" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={game?.icon ?? channels.games.icon} /></span>
       <h1>{name}</h1>
       <p class="lead">{blurb}</p>
-      <p>{game?.why ?? `Mixing the kinds is harder than doing one at a time, and it helps you remember for longer. Finish a mix to collect ${POINTS.dailyMix} points, once a day.`}</p>
+      <p>{game?.why ?? 'Mixing the kinds is harder than doing one at a time, and it helps you remember for longer.'}{!game && <span data-reward>{` Finish a mix to collect ${POINTS.dailyMix} points, once a day.`}</span>}</p>
       <noscript><p class="notice">The games need JavaScript, because each question is made fresh on your device.</p></noscript>
       <form class="game-setup" data-game-setup hidden>
         {

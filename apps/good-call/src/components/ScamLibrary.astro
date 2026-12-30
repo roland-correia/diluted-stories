@@ -32,10 +32,15 @@ const checked = new Date(SCAMS_CHECKED).toLocaleDateString('en-GB', { day: 'nume
 </form>
 <p class="meta" data-scam-count aria-live="polite">{scams.length} scams</p>
 
+<div class="scam-groups">
 {
   groups.map((group) => (
-    <section class="group" aria-labelledby={`g-${group.id}`} data-scam-group>
-      <h2 id={`g-${group.id}`}>{group.name}</h2>
+    <details class="scam-group" data-scam-group>
+      <summary>
+        <h2 id={`g-${group.id}`}>{group.name}</h2>
+        <span class="meta" data-scam-group-count>{group.items.length}</span>
+      </summary>
+      <div class="scam-list">
       {group.items.map((scam) => (
         <details
           class="scam"
@@ -67,9 +72,11 @@ const checked = new Date(SCAMS_CHECKED).toLocaleDateString('en-GB', { day: 'nume
           </div>
         </details>
       ))}
-    </section>
+      </div>
+    </details>
   ))
 }
+</div>
 <div class="no-results" data-scam-none hidden>
   <p>Nothing matches that. It can still be a scam: if someone wants money, a code or a secret, stop and check another way.</p>
   <button type="button" class="textbtn" style="align-self:center" data-scam-clear>Show every scam</button>

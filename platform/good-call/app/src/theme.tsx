@@ -22,8 +22,8 @@ const light = {
   line: '#d3d8ca',
   accent: '#005c4c',
   accentInk: '#ffffff',
-  blue: '#2f6690',
-  gold: '#7d5d0e',
+  blue: '#2b5f88',
+  gold: '#75560b',
   goldSoft: '#f3e6bf',
   glow: 'rgba(0, 92, 76, 0.16)',
   best: { bg: '#e1f3e8', ink: '#0f4a2c', line: '#8fcba6' },
@@ -75,6 +75,10 @@ export interface ReadingSettings {
   bg: 'auto' | 'soft' | 'cream' | 'dark';
   voice: 'natural' | 'device';
   breaks: 'module' | '15' | '25' | 'off';
+  /** Still stops movement, as the device's own reduced motion setting does. */
+  motion: 'gentle' | 'still';
+  /** Points, streaks, the daily goal and achievements: shown or hidden. They are counted either way. */
+  rewards: 'show' | 'hide';
   /** Sections switched off under "What you see": their ids, with spaces between, as the website saves them. */
   off: string;
 }
@@ -86,9 +90,11 @@ const allowed: { [K in Exclude<keyof ReadingSettings, 'off'>]: ReadingSettings[K
   bg: ['auto', 'soft', 'cream', 'dark'],
   voice: ['natural', 'device'],
   breaks: ['module', '15', '25', 'off'],
+  motion: ['gentle', 'still'],
+  rewards: ['show', 'hide'],
 };
 
-export const defaultSettings: ReadingSettings = { size: 'md', space: 'normal', align: 'left', bg: 'auto', voice: 'natural', breaks: 'module', off: '' };
+export const defaultSettings: ReadingSettings = { size: 'md', space: 'normal', align: 'left', bg: 'auto', voice: 'natural', breaks: 'module', motion: 'gentle', rewards: 'show', off: '' };
 
 export const SETTINGS_KEY = 'gc-settings';
 
@@ -132,7 +138,7 @@ export interface Theme extends Palette {
   lh: number;
   /** Letter spacing, in em. */
   ls: number;
-  /** True when the device asks for reduced motion: then nothing moves. */
+  /** True when the device asks for reduced motion, or Still is chosen under Aa: then nothing moves. */
   reduced: boolean;
   /** True once Lexend has loaded; until then the system font stands in. */
   fonts: boolean;
@@ -189,7 +195,7 @@ export function ThemeProvider({ children, fonts }: { children: ReactNode; fonts:
       rem,
       lh: settings.space === 'roomy' ? 2 : 1.65,
       ls: settings.space === 'roomy' ? 0.05 : 0.01,
-      reduced,
+      reduced: reduced || settings.motion === 'still',
       fonts,
       scale: phoneScale,
       text: (px, lineHeight = 1.3) => textSize((px * rem) / 16, lineHeight, phoneScale, ANDROID),

@@ -25,6 +25,7 @@
 //
 // Without JavaScript every step is shown in order and this file does nothing.
 
+import { still } from './motion';
 import { readProgress, clearSet, callLabels, PROGRESS_EVENT, CALL_EVENT, THINK_EVENT, type Call } from './progress';
 import { readStats, updateProfile, visitorAge } from './store';
 import { POINTS, DAILY_GOAL, dayKey } from '../lib/game';
@@ -91,7 +92,6 @@ function setUpDeck(deck: HTMLElement) {
     fill: seg.querySelector<HTMLElement>('[data-seg-fill]')!,
     ids: seg.dataset.ids!.split(','),
   }));
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const marks: Record<Call, string> = { best: '✓', okay: '~', risky: '!' };
 
   let index = 0;
@@ -162,7 +162,7 @@ function setUpDeck(deck: HTMLElement) {
     drawScenes(current);
     if (slides[index + 1]) drawScenes(slides[index + 1]);
 
-    if (direction !== 0 && !reducedMotion.matches) {
+    if (direction !== 0 && !still()) {
       current.animate(
         [
           { opacity: 0, transform: `translateX(${direction * 36}px)` },
@@ -396,7 +396,7 @@ function setUpDeck(deck: HTMLElement) {
   // "+10" floats up from the points counter, which then gives a little bump.
   function flyPoints(call: Call) {
     if (!pointsChip) return;
-    if (reducedMotion.matches) return;
+    if (still()) return;
     const fly = document.createElement('span');
     fly.className = 'fly';
     fly.setAttribute('aria-hidden', 'true');
@@ -513,7 +513,7 @@ function setUpDeck(deck: HTMLElement) {
     current.style.transform = '';
     if (dx <= -threshold && index < slides.length - 1) show(index + 1, 1, true);
     else if (dx >= threshold && index > 0) show(index - 1, -1, true);
-    else if (!reducedMotion.matches) {
+    else if (!still()) {
       current.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], {
         duration: 260,
         easing: 'cubic-bezier(0.22, 1, 0.36, 1)',

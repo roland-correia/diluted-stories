@@ -352,6 +352,7 @@ function Deck({ entry, file, named }: { entry: LibraryCourse; file: CourseFile; 
             );
           })}
         </View>
+        {t.settings.rewards === 'show' ? (
         <Animated.View
           accessible
           accessibilityLabel={`${facts.points} points`}
@@ -393,6 +394,7 @@ function Deck({ entry, file, named }: { entry: LibraryCourse; file: CourseFile; 
             </Animated.View>
           ) : null}
         </Animated.View>
+        ) : null}
         <RoundButton label="Reading settings" text="Aa" onPress={openSettings} />
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, minHeight: t.size('sm') * 1.4 }}>
@@ -600,6 +602,7 @@ function GoButton({ label, onPress, calling, waiting, nudge, height }: { label: 
         Animated.timing(arrow, { toValue: -0.25, duration: 220, useNativeDriver: true }),
         Animated.timing(arrow, { toValue: 0, duration: 220, useNativeDriver: true }),
       ]),
+      { iterations: 2 },
     );
     loop.start();
     return () => loop.stop();
@@ -708,7 +711,7 @@ function Done({
       <T size="sm" w={700} color={t.accent} align="center" style={{ letterSpacing: 0.6 }}>
         {complete ? 'Course complete' : 'Your progress'}
       </T>
-      <T size="xl" w={800} lh={1.15} align="center" header>
+      <T size="xl" w={700} lh={1.2} align="center" header>
         {course.name}
       </T>
       <T size="md" w={600} align="center">
@@ -717,7 +720,7 @@ function Done({
           : `${answered} of ${ids.length} answered. ${left} ${left === 1 ? 'question is' : 'questions are'} waiting for you.`}
       </T>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10 }}>
-        <Reward text={`${points} ${points === 1 ? 'point' : 'points'} earned`} />
+        {t.settings.rewards === 'show' ? <Reward text={`${points} ${points === 1 ? 'point' : 'points'} earned`} /> : null}
         {unlock && complete ? <Reward text={`Unlocked: ${unlock.name}, to play as`} /> : null}
       </View>
       {!complete ? <Button label="Pick up where you left off" onPress={onResume} /> : null}
@@ -807,7 +810,7 @@ function BreakDialog({ open, breaks, setting, courseId, onGo, onClose, onStop }:
               </Ring>
             </View>
           </Pop>
-          <T size="xl" w={800} lh={1.2} align="center" header>
+          <T size="xl" w={700} lh={1.2} align="center" header>
             {title}
           </T>
           <T color={t.muted} align="center">
