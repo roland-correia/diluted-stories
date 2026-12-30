@@ -5,7 +5,7 @@
 //      paused session or after too many questions
 //   2. paused sessions, and pupils who have asked too much too fast, stop here
 //   3. redact names, the school, contact details and links
-//   4. retrieve the current module's course text
+//   4. retrieve the current module's text
 //   5. call the model under the session's random token (no names or ids)
 //   6. check the reply; anything wrong fails closed, with the help links
 //   7. log the redacted message and the verdicts, keyed to the session token
@@ -14,8 +14,7 @@
 // text from them is ever sent.
 
 import { randomUUID } from 'node:crypto';
-import type { Content } from '../content.ts';
-import { moduleOf } from '../content.ts';
+import type { Content, Module } from '../content.ts';
 import type { CoachSession, MemoryStore, User } from '../store.ts';
 import { classify, checkReply, type Verdict } from './classify.ts';
 import { redact } from './redact.ts';
@@ -26,13 +25,13 @@ export const HELP =
 
 export const TAP_PROMPTS: Record<string, string> = {
   'why-good-call': 'Why was the good call the best answer?',
-  'key-words': "What do this episode's key words mean?",
-  recap: 'What were the main lessons in this episode?',
+  'key-words': "What do this module's key words mean?",
+  recap: 'What should I remember from this module?',
   'what-is-a-good-call': 'What makes a call a good call?',
   'how-to': 'How do I use Good Call?',
 };
 
-/** The questions that fit a session: about its episode if it has one, about Good Call if not. */
+/** The questions that fit a session: about its module if it has one, about Good Call if not. */
 export function promptsFor(session: Pick<CoachSession, 'moduleId'>): Record<string, string> {
   const ids = session.moduleId ? ['why-good-call', 'key-words', 'recap', 'how-to'] : ['what-is-a-good-call', 'how-to'];
   return Object.fromEntries(ids.map((id) => [id, TAP_PROMPTS[id]]));
@@ -40,7 +39,7 @@ export function promptsFor(session: Pick<CoachSession, 'moduleId'>): Record<stri
 
 const STRIKES_BEFORE_PAUSE = 3;
 const MODEL_TIMEOUT_MS = 15_000;
-const COURSE_TEXT_LIMIT = 6000;
+const MODULE_TEXT_LIMIT = 6000;
 
 export type CoachStatus = 'answered' | 'help' | 'refused' | 'out-of-scope' | 'paused' | 'unavailable';
 
@@ -62,27 +61,28 @@ export interface GatewayInput {
   names: string[];
   /** The school's name, to redact. */
   places: string[];
+  /** The module they are on, as they see it: the questions written for their age. */
+  module?: Module;
   /** False when the pupil has asked too many questions in a short time: no model call. */
   modelAllowed?: boolean;
 }
 
-/** The facts the coach may use: the current module's key words, lessons and reasons. */
-export function courseText(content: Content, courseId?: string, moduleId?: string): string {
-  const module = courseId && moduleId ? moduleOf(content, courseId, moduleId) : undefined;
+/** The facts the coach may use: the module's key words, lines to remember and reasons, as this pupil sees them. */
+export function moduleText(content: Content, module?: Module): string {
   if (!module) return 'Good Call is practice for real situations: read the situation, make the call, then read why.';
   const lines = [
     `Module: ${module.name}. ${module.blurb}.`,
     ...module.words.map((w) => `Key word. ${w.term}: ${w.meaning}`),
-    ...module.learned.map((l) => `Lesson: ${l.text}`),
+    ...module.learned.map((l) => `Remember: ${l.text}`),
   ];
   for (const id of module.scenarios) {
     const s = content.scenarios[id];
     if (!s) continue;
     const best = s.options.find((o) => o.call === 'best');
-    lines.push(`Scenario "${s.title}". Takeaway: ${s.principle}${best ? ` The good call: ${best.text} Why: ${best.why}` : ''}`);
+    lines.push(`Question "${s.title}". Takeaway: ${s.principle}${best ? ` The good call: ${best.text} Why: ${best.why}` : ''}`);
   }
   const text = lines.join('\n');
-  return text.length > COURSE_TEXT_LIMIT ? text.slice(0, COURSE_TEXT_LIMIT) : text;
+  return text.length > MODULE_TEXT_LIMIT ? text.slice(0, MODULE_TEXT_LIMIT) : text;
 }
 
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
@@ -141,11 +141,11 @@ export class Gateway {
         if (input.orgId) this.store.log(input.user.id, input.orgId, 'coach-paused', session.token);
         return finish('paused', 'The coach is paused for this session.');
       }
-      return finish('refused', "The coach can't help with that. Ask about the course or the app.");
+      return finish('refused', "The coach can't help with that. Ask about the module or the app.");
     }
 
     if (verdict.kind === 'out-of-scope') {
-      return finish('out-of-scope', 'The coach only answers questions about Good Call and its courses. For anything else, a teacher or a trusted adult can help.');
+      return finish('out-of-scope', 'The coach only answers questions about Good Call and its modules. For anything else, a teacher or a trusted adult can help.');
     }
 
     if (input.modelAllowed === false) {
@@ -155,7 +155,7 @@ export class Gateway {
 
     try {
       const reply = await withTimeout(
-        this.provider.reply({ style: session.style, ageBand: input.user.ageBand, courseText: courseText(this.content, session.courseId, session.moduleId), question: redacted }),
+        this.provider.reply({ style: session.style, ageBand: input.user.ageBand, moduleText: moduleText(this.content, input.module), question: redacted }),
         MODEL_TIMEOUT_MS,
       );
       const check = checkReply(reply);

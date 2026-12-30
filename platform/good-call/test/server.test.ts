@@ -181,7 +181,7 @@ test('the free trial reads public content: no account, nothing stored, and cache
     const catalogue = await res.json();
     const course = catalogue.courses[0];
     assert.equal(course.modules[0].open, true);
-    assert.ok(course.modules.slice(1).every((m: any) => !m.open && !m.words), 'only the first episode is open');
+    assert.ok(course.modules.slice(1).every((m: any) => !m.open && !m.words), 'only the first module is open');
 
     // Asked again with the ETag: nothing to send.
     const again = await fetch(`${base}/v1/public/catalogue?ageBand=13to15`, { headers: { 'if-none-match': etag! } });
@@ -199,7 +199,7 @@ test('the free trial reads public content: no account, nothing stored, and cache
     assert.equal((await fetch(`${base}/v1/public/episodes/no-such-course/x?ageBand=13to15`)).status, 404);
     assert.equal((await fetch(`${base}/v1/public/catalogue?ageBand=nope`)).status, 400);
 
-    // Different ages see different courses, each with its own ETag.
+    // Different ages see different modules, each with its own ETag.
     const adult = await fetch(`${base}/v1/public/catalogue?ageBand=adult`);
     assert.notEqual(adult.headers.get('etag'), etag);
     assert.ok((await adult.json()).courses.length >= catalogue.courses.length);

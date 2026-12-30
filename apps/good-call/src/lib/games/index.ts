@@ -146,7 +146,7 @@ export const games: Game[] = [
 
 export const gameOf = (id: GameId): Game => games.find((g) => g.id === id)!;
 
-export const LEVELS: Record<Level, string> = { 1: 'Warm-up', 2: 'Steady', 3: 'Stretch' };
+export const LEVELS: Record<Level, string> = { 1: 'Easy', 2: 'Medium', 3: 'Hard' };
 export const levels: Level[] = [1, 2, 3];
 
 const made: Partial<Record<GameId, { at: Record<Level, string[]>; make: (skill: string, level: Level, seed: string) => Question }>> = {

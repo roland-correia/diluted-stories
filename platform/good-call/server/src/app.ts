@@ -116,15 +116,19 @@ export function createApp(deps: AppDeps): Router {
     });
   }
 
+  /** A module as this person sees it, or nothing if they can't. */
+  const moduleFor = (user: User, courseId: string, moduleId: string) => catalogueFor(user).find((c) => c.id === courseId)?.modules.find((m) => m.id === moduleId);
+
   /**
-   * Whether a module is open to a pupil. A class that has releases for a course sees
-   * only the released modules; a course with none set is open, so nothing is held
-   * back unless a teacher chooses to.
+   * Whether a module is open to a pupil. A class that has releases for a group sees only
+   * its released modules; a group with none set is open, so nothing is held back unless a
+   * teacher chooses to.
    */
   function isReleased(user: User, courseId: string, moduleId: string): boolean {
     const classIds = store.classesOf(user.id).map((c) => c.id);
     if (classIds.length === 0) return true;
-    const forCourse = store.releases.filter((r) => classIds.includes(r.classId) && r.courseId === courseId);
+    // A release for a module that has since moved or gone holds nothing back.
+    const forCourse = store.releases.filter((r) => classIds.includes(r.classId) && r.courseId === courseId && moduleOf(content, courseId, r.moduleId));
     if (forCourse.length === 0) return true;
     const now = store.now().toISOString();
     return forCourse.some((r) => r.moduleId === moduleId && r.releaseAt <= now);
@@ -296,7 +300,7 @@ export function createApp(deps: AppDeps): Router {
   router.add('GET', '/v1/catalogue', (req) => {
     const claims = tokens.verify(req.token);
     if (claims.kind === 'trial') {
-      // The trial opens each course's first module and its key words; the rest shows
+      // The trial opens each group's first module and its key words; the rest shows
       // what it contains, locked. The age is chosen on the device and never stored.
       const age = ageOf(req.query.get('ageBand') ? oneOf(req.query.get('ageBand'), AGE_BANDS, 'ageBand') : '13to15');
       const courses = visibleCourses(content, { hiddenCourses: [], orgAge: 18, userAge: age, withdrawnFromSexEducation: false });
@@ -318,7 +322,7 @@ export function createApp(deps: AppDeps): Router {
         courses: catalogueFor(user).map((c) => ({
           id: c.id,
           name: c.name,
-          modules: c.modules.map((m) => ({ id: m.id, name: m.name, blurb: m.blurb, sexEducation: m.sexEducation, open: isReleased(user, c.id, m.id), words: m.words })),
+          modules: c.modules.map((m) => ({ id: m.id, name: m.name, blurb: m.blurb, sexEducation: m.sexEducation, ids: m.scenarios, open: isReleased(user, c.id, m.id), words: m.words })),
         })),
       },
     };
@@ -336,7 +340,7 @@ export function createApp(deps: AppDeps): Router {
       found = c.modules[0];
     } else {
       const user = userOf(req);
-      found = catalogueFor(user).find((c) => c.id === course)?.modules.find((m) => m.id === module);
+      found = moduleFor(user, course, module);
       if (!found) throw notFound();
       if (!isReleased(user, course, module)) throw new HttpError(403, 'not_released');
     }
@@ -418,7 +422,7 @@ export function createApp(deps: AppDeps): Router {
   });
 
   /**
-   * A class's results: completion by episode, and per scenario the good-call rate and
+   * A class's results: completion by module, and per scenario the good-call rate and
    * the most-chosen weaker answer, only once enough pupils have answered. No ranking.
    * Individual answers only where the school has turned on per-student detail.
    */
@@ -427,6 +431,12 @@ export function createApp(deps: AppDeps): Router {
     const settings = store.settingsOf(cls.orgId);
     const students = store.studentsOf(classId).map((id) => store.users.get(id)!).filter(Boolean);
     const answers = new Map(students.map((s) => [s.id, store.firstAnswers(s.id)]));
+    // Each pupil finishes a module by answering the questions written for their age.
+    const theirs = new Map(students.map((s) => [s.id, catalogueFor(s)]));
+    const finished = (pupil: string, courseId: string, moduleId: string) => {
+      const module = theirs.get(pupil)!.find((c) => c.id === courseId)?.modules.find((m) => m.id === moduleId);
+      return Boolean(module) && module!.scenarios.every((id) => answers.get(pupil)!.has(id));
+    };
     const scenarioIds = [...new Set([...answers.values()].flatMap((a) => [...a.keys()]))];
 
     const scenarios = scenarioIds.map((id) => {
@@ -448,7 +458,7 @@ export function createApp(deps: AppDeps): Router {
     const episodes = content.courses.flatMap((c) =>
       c.modules
         .filter((m) => m.scenarios.some((id) => scenarioIds.includes(id)))
-        .map((m) => ({ course: c.id, module: m.id, name: m.name, completed: students.filter((st) => m.scenarios.every((id) => answers.get(st.id)!.has(id))).length })),
+        .map((m) => ({ course: c.id, courseName: c.name, module: m.id, name: m.name, completed: students.filter((st) => finished(st.id, c.id, m.id)).length })),
     );
 
     return {
@@ -625,7 +635,8 @@ export function createApp(deps: AppDeps): Router {
         classes: classes.length,
         activeClasses: active.length,
         students: students.size,
-        hiddenCourses: settings.hiddenCourses,
+        // Only groups that still exist, so the switches can send the list back as it is.
+        hiddenCourses: settings.hiddenCourses.filter((id) => content.courses.some((c) => c.id === id)),
         ageBand: settings.ageBand,
         dsl: settings.dsl ? { name: settings.dsl.name, confirmed: Boolean(settings.dsl.confirmedAt) } : null,
         coachAvailable,
@@ -633,8 +644,8 @@ export function createApp(deps: AppDeps): Router {
         perStudentDetail: settings.perStudentDetail,
         sessionLimitMinutes: settings.sessionLimitMinutes,
         org: store.orgs.get(orgId),
-        // Every course, for the course visibility switches, with the age it starts at.
-        courses: content.courses.map((c) => ({ id: c.id, name: c.name, minAge: c.minAge })),
+        // Every group of modules, for the switches that hide them, with the age it starts at.
+        courses: content.courses.map((c) => ({ id: c.id, name: c.name, full: c.full, space: c.spaceName, minAge: c.minAge })),
         staff: store.memberships.filter((m) => m.orgId === orgId && m.role !== 'student').map((m) => ({ id: m.userId, name: store.users.get(m.userId)?.displayName, role: m.role, isDsl: m.isDsl })),
       },
     };
@@ -649,7 +660,7 @@ export function createApp(deps: AppDeps): Router {
     if (membership && !store.settingsOf(membership.orgId).coachEnabled) throw new HttpError(403, 'coach_off');
     const courseId = req.body?.courseId === undefined ? undefined : String(req.body.courseId);
     const moduleId = req.body?.moduleId === undefined ? undefined : String(req.body.moduleId);
-    if (courseId && moduleId && !catalogueFor(user).find((c) => c.id === courseId)?.modules.some((m) => m.id === moduleId)) throw notFound();
+    if (courseId && moduleId && !moduleFor(user, courseId, moduleId)) throw notFound();
     const token = randomUUID();
     const session = { token, userId: user.id, style: user.coachStyle, courseId, moduleId, strikes: 0, paused: false, createdAt: store.stamp() };
     store.coachSessions.set(token, session);
@@ -688,7 +699,8 @@ export function createApp(deps: AppDeps): Router {
     // Each answer from the model costs money: a pupil gets 20 in ten minutes. The safety
     // check still runs on every message, inside the gateway.
     const modelAllowed = limiter.take(`coach:key:${user.id}`, 20, 10 * 60_000);
-    const result = await gateway.handle({ session, user, orgId: membership?.orgId, question, names, places, modelAllowed });
+    const module = session.courseId && session.moduleId ? moduleFor(user, session.courseId, session.moduleId) : undefined;
+    const result = await gateway.handle({ session, user, module, orgId: membership?.orgId, question, names, places, modelAllowed });
     return { body: result };
   });
 

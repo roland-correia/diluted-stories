@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { setup } from './helpers.ts';
+import { content as fixture, setup } from './helpers.ts';
 import { listener } from '../server/src/http.ts';
 import { MIN_GROUP } from '../server/src/app.ts';
+import { visibleCourses, type Content } from '../server/src/content.ts';
 
 const ids = (courses: any[]) => courses.flatMap((c) => c.modules.map((m: any) => `${c.id}/${m.id}`));
 
@@ -42,7 +43,7 @@ test('joining by class code makes a pupil in that class, never an adult', async 
   assert.equal((me.body as any).user.displayName, 'Sam K');
 });
 
-test('the catalogue leaves out hidden courses, older modules and withdrawn sex education', async () => {
+test('the catalogue leaves out hidden groups, older modules and withdrawn sex education', async () => {
   const { call, pupils, admin, org, store } = setup();
   const pupil = pupils[0].id;
   const see = async () => ids(((await call('GET', '/v1/catalogue', { as: pupil })).body as any).courses);
@@ -124,6 +125,63 @@ test('a teacher releases episodes; pupils cannot open them early', async () => {
 
   assert.equal((await call('POST', `/v1/classes/${cls.id}/releases`, { as: teacher.id, body: { courseId: 'respect-first', moduleId: 'nope', releaseAt: tomorrow } })).status, 400);
   assert.equal((await call('POST', `/v1/classes/${cls.id}/releases`, { as: teacher.id, body: { courseId: 'respect-first', moduleId: 'signals', releaseAt: 'soon' } })).status, 400);
+});
+
+/** The fixture, with a question written twice: one version for ages 13 to 15, and one for 16 and over. */
+function twoVersions(): Content {
+  const content = structuredClone(fixture);
+  const [one] = [content.scenarios['respect-first/one']];
+  content.scenarios['respect-first/one'] = { ...one, maxAge: 15 };
+  content.scenarios['respect-first/one-older'] = { ...one, id: 'respect-first/one-older', minAge: 16, title: 'One, for older pupils' };
+  const signals = content.courses[0].modules[0];
+  signals.scenarios = ['respect-first/one', 'respect-first/one-older', 'respect-first/two'];
+  signals.learned = [
+    { from: 'one', text: 'For younger pupils.' },
+    { from: 'one-older', text: 'For older pupils.' },
+    { from: 'two', text: 'For everyone.' },
+  ];
+  return content;
+}
+
+test('each age gets the version written for it, and never both', async () => {
+  const content = twoVersions();
+  const at = (age: number) => visibleCourses(content, { hiddenCourses: [], orgAge: 18, userAge: age, withdrawnFromSexEducation: false })[0]?.modules[0];
+  assert.deepEqual(at(13).scenarios, ['respect-first/one', 'respect-first/two']);
+  assert.deepEqual(at(16).scenarios, ['respect-first/one-older', 'respect-first/two']);
+  assert.deepEqual(at(18).scenarios, ['respect-first/one-older', 'respect-first/two']);
+  assert.equal(at(0), undefined, 'nothing is written for under-13s');
+  assert.deepEqual(at(13).learned.map((l) => l.text), ['For younger pupils.', 'For everyone.']);
+  assert.deepEqual(at(16).learned.map((l) => l.text), ['For older pupils.', 'For everyone.']);
+
+  const { call, pupils, store, org, cls, teacher } = setup({ content });
+  store.settingsOf(org.id).ageBand = '16+';
+  const [younger, older] = pupils;
+  store.users.get(older.id)!.ageBand = '16to17';
+  const answer = (as: string, scenarioId: string) => call('POST', '/v1/attempts', { as, body: { id: randomUUID(), scenarioId, optionIndex: 1 } });
+  assert.equal((await answer(younger.id, 'respect-first/one-older')).status, 404, "a version for older pupils can't be answered");
+  assert.equal((await answer(older.id, 'respect-first/one')).status, 404, "nor one for younger pupils");
+  const catalogue = async (as: string) => ((await call('GET', '/v1/catalogue', { as })).body as any).courses[0].modules[0].ids;
+  assert.deepEqual(await catalogue(younger.id), ['respect-first/one', 'respect-first/two']);
+  assert.deepEqual(await catalogue(older.id), ['respect-first/one-older', 'respect-first/two']);
+
+  // Each finishes the module with their own two questions, and the class's results count both.
+  for (const [who, first] of [[younger, 'respect-first/one'], [older, 'respect-first/one-older']] as const) {
+    assert.equal((await answer(who.id, first)).status, 201);
+    assert.equal((await answer(who.id, 'respect-first/two')).status, 201);
+    assert.deepEqual(((await call('GET', '/v1/me/progress', { as: who.id })).body as any).episodesDone, ['respect-first/signals']);
+  }
+  const results = (await call('GET', `/v1/classes/${cls.id}/results`, { as: teacher.id })).body as any;
+  assert.deepEqual(results.episodes.map((e: any) => [e.module, e.completed]), [['signals', 2]]);
+});
+
+test('a release for a module that no longer exists holds nothing back', async () => {
+  const { call, pupils, store, cls, teacher, admin, org } = setup();
+  store.setRelease({ classId: cls.id, courseId: 'respect-first', moduleId: 'moved-away', releaseAt: '2027-01-01T00:00:00Z' });
+  assert.equal((await call('GET', '/v1/episodes/respect-first/signals', { as: pupils[0].id })).status, 200);
+  assert.deepEqual(((await call('GET', `/v1/classes/${cls.id}`, { as: teacher.id })).body as any).releases, []);
+  // The same for a hidden group: the switches only send back groups that exist.
+  store.settingsOf(org.id).hiddenCourses = ['moved-away', 'consent'];
+  assert.deepEqual(((await call('GET', `/v1/dashboards/org?org=${org.id}`, { as: admin.id })).body as any).hiddenCourses, ['consent']);
 });
 
 test('class results hide small groups, never rank, and show names only where the school allows', async () => {

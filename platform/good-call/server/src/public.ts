@@ -55,7 +55,7 @@ export function addPublicRoutes(router: Router, content: Content) {
     const band = bandOf(req);
     return reply(req, `catalogue:${band}`, () => ({
       version: content.version,
-      // Each course's first episode is open; the rest shows what it holds, locked.
+      // Each group's first module is open; the rest shows what it holds, locked.
       courses: coursesFor(band).map((c) => ({
         id: c.id,
         name: c.name,
@@ -68,7 +68,7 @@ export function addPublicRoutes(router: Router, content: Content) {
     const band = bandOf(req);
     const { course, module } = req.params;
     const found = coursesFor(band).find((c) => c.id === course);
-    // Only each course's first episode is open without an account.
+    // Only each group's first module is open without an account.
     if (!found?.modules.some((m) => m.id === module)) throw new HttpError(404, 'not_found');
     const first = found.modules[0];
     if (first.id !== module) throw new HttpError(403, 'locked');

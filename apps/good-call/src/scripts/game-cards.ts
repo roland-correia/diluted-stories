@@ -5,7 +5,7 @@ import { PROFILE_EVENT, readGames } from './store';
 import { dayKey } from '../lib/game';
 import { isGame } from '../lib/games/record';
 
-const LEVEL = ['', 'Warm-up', 'Steady', 'Stretch'];
+const LEVEL = ['', 'Easy', 'Medium', 'Hard'];
 
 function draw() {
   const record = readGames();
