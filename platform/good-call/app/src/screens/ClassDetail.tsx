@@ -135,7 +135,7 @@ export function ClassDetail({ classId, onBack }: { classId: string; onBack: () =
 
       <Heading>Class code</Heading>
       <Card>
-        <Text accessibilityLabel={`Class code ${cls.code.split('').join(' ')}`} selectable style={{ ...t.font(800), color: t.ink, fontSize: (34 * t.rem) / 16, letterSpacing: 4, textAlign: 'center' }}>
+        <Text allowFontScaling={false} accessibilityLabel={`Class code ${cls.code.split('').join(' ')}`} selectable style={{ ...t.font(800), color: t.ink, ...t.text(34), letterSpacing: 4, textAlign: 'center' }}>
           {cls.code}
         </Text>
         <Small>Pupils join in the app with this code, their first name and initial, and their age.</Small>
@@ -159,7 +159,7 @@ export function ClassDetail({ classId, onBack }: { classId: string; onBack: () =
       {students.length === 0 ? <Body muted>No one has joined yet.</Body> : null}
       {students.map((p) => (
         <Card key={p.id}>
-          <Text style={{ ...t.font(700), color: t.ink, fontSize: (18 * t.rem) / 16 }}>{p.name}</Text>
+          <Text allowFontScaling={false} style={{ ...t.font(700), color: t.ink, ...t.text(18) }}>{p.name}</Text>
           <Small>{p.started ? 'Started' : 'Not started yet'}</Small>
           <Toggle
             label="Withdrawn from sex education"
@@ -170,7 +170,7 @@ export function ClassDetail({ classId, onBack }: { classId: string; onBack: () =
           />
           {returning?.id === p.id ? (
             <Reveal>
-              <Text accessibilityLabel={`Return code for ${p.name}: ${returning.code.split('').join(' ')}`} selectable style={{ ...t.font(800), color: t.ink, fontSize: (24 * t.rem) / 16, letterSpacing: 2, textAlign: 'center' }}>
+              <Text allowFontScaling={false} accessibilityLabel={`Return code for ${p.name}: ${returning.code.split('').join(' ')}`} selectable style={{ ...t.font(800), color: t.ink, ...t.text(24), letterSpacing: 2, textAlign: 'center' }}>
                 {returning.code}
               </Text>
               <Small>
@@ -234,7 +234,7 @@ function ResultsView({ results }: { results: Results | null }) {
       {results.notStarted.length ? <Small>Not started yet: {results.notStarted.join(', ')}</Small> : <Small>Everyone has started.</Small>}
       {results.episodes.map((e) => (
         <Card key={`${e.course}/${e.module}`}>
-          <Text style={{ ...t.font(700), color: t.ink, fontSize: (17 * t.rem) / 16 }}>{e.name}</Text>
+          <Text allowFontScaling={false} style={{ ...t.font(700), color: t.ink, ...t.text(17) }}>{e.name}</Text>
           <Small>
             {e.completed} of {results.students} finished
           </Small>
@@ -242,7 +242,7 @@ function ResultsView({ results }: { results: Results | null }) {
       ))}
       {results.scenarios.map((s) => (
         <Card key={s.scenarioId}>
-          <Text style={{ ...t.font(700), color: t.ink, fontSize: (17 * t.rem) / 16 }}>{s.title}</Text>
+          <Text allowFontScaling={false} style={{ ...t.font(700), color: t.ink, ...t.text(17) }}>{s.title}</Text>
           {s.goodCallRate === null ? (
             <Small>Shown once {MIN_GROUP} pupils have answered, so no one can be singled out.</Small>
           ) : (
@@ -297,14 +297,14 @@ function CourseReleases({
   };
   return (
     <Card>
-      <Text style={{ ...t.font(700), color: t.ink, fontSize: (18 * t.rem) / 16 }}>{course.name}</Text>
+      <Text allowFontScaling={false} style={{ ...t.font(700), color: t.ink, ...t.text(18) }}>{course.name}</Text>
       <Small>{held ? 'Released one episode at a time.' : 'Every episode is open.'}</Small>
       {course.modules.map((m) => {
         const s = status(m.id);
         return (
           <View key={m.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap', paddingVertical: 4 }}>
             <View style={{ flex: 1, minWidth: 160 }}>
-              <Text style={{ ...t.font(600), color: t.ink, fontSize: (16 * t.rem) / 16 }}>{m.name}</Text>
+              <Text allowFontScaling={false} style={{ ...t.font(600), color: t.ink, ...t.text(16) }}>{m.name}</Text>
               <Small>
                 {s}
                 {m.sexEducation ? ' · Sex education' : ''}

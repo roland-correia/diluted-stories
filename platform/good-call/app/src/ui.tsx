@@ -21,6 +21,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { MAX_SCALE, grown, textSize } from '../../client/src/text-scale';
 import { useTheme, type Size, type Weight } from './theme';
 
 /** The reading column's width: 34rem, as on the website. */
@@ -45,6 +46,7 @@ export function T({
   link,
   style,
   lines,
+  max = MAX_SCALE,
   selectable,
   ...rest
 }: {
@@ -62,6 +64,8 @@ export function T({
   link?: boolean;
   style?: StyleProp<TextStyle>;
   lines?: number;
+  /** The most the phone's text size setting may enlarge this. Only for the bars at the top and bottom, where there is no room to grow. */
+  max?: number;
   selectable?: boolean;
   accessibilityLabel?: string;
   accessible?: boolean;
@@ -71,19 +75,19 @@ export function T({
   onPress?: () => void;
 }) {
   const t = useTheme();
-  const fontSize = t.size(size);
+  const { fontSize, lineHeight } = textSize(t.size(size), lh ?? t.lh, Math.min(t.scale, max), Platform.OS === 'android');
   const textAlign = align ?? (reading && t.settings.align === 'justify' ? 'justify' : undefined);
   return (
     <Text
       accessibilityRole={header ? 'header' : link ? 'link' : undefined}
       numberOfLines={lines}
       selectable={selectable}
-      maxFontSizeMultiplier={2}
+      allowFontScaling={false}
       style={[
         {
           color: color ?? t.ink,
           fontSize,
-          lineHeight: Math.round(fontSize * (lh ?? t.lh)),
+          lineHeight,
           letterSpacing: fontSize * t.ls,
           textAlign,
         },
@@ -415,11 +419,11 @@ export function Field({ label, hint, onSubmit, ...props }: TextInputProps & { la
         accessibilityLabel={label}
         accessibilityHint={hint}
         placeholderTextColor={t.muted}
-        maxFontSizeMultiplier={2}
+        allowFontScaling={false}
         style={[
           styles.input,
           t.font(400),
-          { color: t.ink, backgroundColor: t.surface, borderColor: t.line, fontSize: t.size('base'), minHeight: Math.max(48, t.rem * 3) },
+          { color: t.ink, backgroundColor: t.surface, borderColor: t.line, fontSize: grown(t.size('base'), t.scale), minHeight: Math.max(48, t.rem * 3) },
         ]}
         {...(onSubmit
           ? {

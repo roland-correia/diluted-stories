@@ -369,7 +369,7 @@ function Deck({ entry, file, named }: { entry: LibraryCourse; file: CourseFile; 
           }}
         >
           <Coin size={18} />
-          <T size="sm" w={700} color={t.gold} style={{ fontVariant: ['tabular-nums'] }}>
+          <T size="sm" w={700} max={1.4} color={t.gold} style={{ fontVariant: ['tabular-nums'] }}>
             {facts.points}
           </T>
           {fly ? (

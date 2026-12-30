@@ -3,6 +3,7 @@
 // intro, its lesson as cards to tap, its key words, what was learned, and a habit to
 // plan at the end.
 
+import { grown } from '../../../client/src/text-scale';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Animated, Easing, Pressable, TextInput, View, type StyleProp, type ViewStyle } from 'react-native';
 import type { Call, LessonSection, ModuleFull, SceneArt } from '../content-types';
@@ -568,8 +569,8 @@ export function StepWrap({ courseId, module, cues }: { courseId: string; module:
                   placeholderTextColor={t.muted}
                   returnKeyType="done"
                   onSubmitEditing={commit}
-                  maxFontSizeMultiplier={2}
-                  style={[t.font(400), { minHeight: 52, paddingHorizontal: 15, borderRadius: 12, borderWidth: 2, borderColor: needOwn ? t.risky.line : t.line, backgroundColor: t.surface, color: t.ink, fontSize: t.size('base') }]}
+                  allowFontScaling={false}
+                  style={[t.font(400), { minHeight: 52, paddingHorizontal: 15, borderRadius: 12, borderWidth: 2, borderColor: needOwn ? t.risky.line : t.line, backgroundColor: t.surface, color: t.ink, fontSize: grown(t.size('base'), t.scale) }]}
                 />
               </View>
             ) : null}

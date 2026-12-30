@@ -2,6 +2,7 @@
 // stage.ts): the learner's character on its stage, their stats, courses in progress,
 // the habits they planned, achievements, and settings.
 
+import { columnsIn } from '../../../client/src/text-scale';
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { Animated, Easing, Pressable, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
 import { Book, useCourseStates, useFacts } from '../components/books';
@@ -52,11 +53,9 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'points' | 'setti
   const plans = [...record.me.plans].reverse();
   const unlocked = unlockedAchievements(facts);
   const inner = Math.min(width, COLUMN + t.rem * 2.3) - t.rem * 2.3;
-  const badgeColumns = Math.max(2, Math.floor((inner + t.rem * 0.7) / (t.rem * 8.6 + t.rem * 0.7)));
-  const badgeWidth = (inner - t.rem * 0.7 * (badgeColumns - 1)) / badgeColumns;
-  const bookColumns = Math.max(2, Math.floor((inner + t.rem * 0.9) / (t.rem * 6.8 + t.rem * 0.9)));
-  const bookWidth = (inner - t.rem * 0.9 * (bookColumns - 1)) / bookColumns;
-  const statWidth = (inner - t.rem * 0.7) / 2;
+  const badgeWidth = columnsIn(inner, t.rem * 0.7, t.rem * 8.6, t.scale).width;
+  const bookWidth = columnsIn(inner, t.rem * 0.9, t.rem * 6.8, t.scale).width;
+  const statWidth = t.scale > 1.3 ? inner : (inner - t.rem * 0.7) / 2;
 
   async function wipe() {
     setWipeOpen(false);

@@ -5,8 +5,11 @@
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { AccessibilityInfo, useColorScheme } from 'react-native';
+import { AccessibilityInfo, Platform, useColorScheme, useWindowDimensions } from 'react-native';
+import { textScale, textSize } from '../../client/src/text-scale';
 import { isSection } from './website';
+
+const ANDROID = Platform.OS === 'android';
 
 // ---------------------------------------------------------------- colours
 
@@ -133,7 +136,11 @@ export interface Theme extends Palette {
   reduced: boolean;
   /** True once Lexend has loaded; until then the system font stands in. */
   fonts: boolean;
+  /** How much the phone's own text size setting enlarges text: 1 normally, 2 at most. */
+  scale: number;
   size: (s: Size) => number;
+  /** Letters `px` points high at the default reading size, grown to suit the reader, and their line. */
+  text: (px: number, lineHeight?: number) => { fontSize: number; lineHeight: number };
   font: (w: Weight) => { fontFamily?: string; fontWeight?: '300' | '400' | '500' | '600' | '700' | '800' };
 }
 
@@ -147,6 +154,7 @@ const ThemeContext = createContext<ThemeState | null>(null);
 
 export function ThemeProvider({ children, fonts }: { children: ReactNode; fonts: boolean }) {
   const system = useColorScheme();
+  const phoneScale = textScale(useWindowDimensions().fontScale);
   const [settings, setSettings] = useState<ReadingSettings>(defaultSettings);
   const [reduced, setReduced] = useState(false);
 
@@ -183,10 +191,12 @@ export function ThemeProvider({ children, fonts }: { children: ReactNode; fonts:
       ls: settings.space === 'roomy' ? 0.05 : 0.01,
       reduced,
       fonts,
+      scale: phoneScale,
+      text: (px, lineHeight = 1.3) => textSize((px * rem) / 16, lineHeight, phoneScale, ANDROID),
       size: (s) => Math.round(scale[s] * rem * 10) / 10,
       font: (w) => (fonts ? { fontFamily: families[w] } : { fontWeight: String(w) as '400' }),
     };
-  }, [settings, system, reduced, fonts]);
+  }, [settings, system, reduced, fonts, phoneScale]);
 
   const value = useMemo(() => ({ theme, settings, setSetting }), [theme, settings, setSetting]);
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
@@ -206,6 +216,8 @@ export function useTheme(): Theme {
     ls: 0.01,
     reduced: true,
     fonts: false,
+    scale: 1,
+    text: (px, lineHeight = 1.3) => textSize((px * 18) / 16, lineHeight, 1, ANDROID),
     size: (s) => scale[s] * 18,
     font: (w) => ({ fontWeight: String(w) as '400' }),
   };

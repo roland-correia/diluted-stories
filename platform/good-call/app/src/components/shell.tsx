@@ -4,7 +4,7 @@
 // sheets, and the footer.
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { AccessibilityInfo, Animated, Easing, Linking, Modal, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Keyboard, Linking, Modal, Platform, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { catalogue } from '../content';
 import { useSettings, useTheme, type ReadingSettings } from '../theme';
@@ -296,6 +296,9 @@ function ToastView({ toast }: { toast: Toast }) {
 
 // ---------------------------------------------------------------- the app bar
 
+/** The most the bar's numbers and Aa grow with the phone's text size: they sit in round buttons. */
+const BAR_SCALE = 1.4;
+
 function Chip({ children, onPress, label }: { children: ReactNode; onPress: () => void; label: string }) {
   const t = useTheme();
   const { width } = useWindowDimensions();
@@ -344,7 +347,7 @@ export function AppBar({ streak, points, onHome, onStreak, onPoints, extra }: { 
   const openSettings = useOpenSettings();
   const { width } = useWindowDimensions();
   // On narrow phones, or with larger text, the mark stands alone.
-  const markOnly = width < 360 || t.settings.size === 'lg';
+  const markOnly = width < 360 || t.settings.size === 'lg' || t.scale > 1.2;
   return (
     <View style={{ width: '100%', maxWidth: COLUMN + t.rem * 2.3, alignSelf: 'center', paddingHorizontal: t.rem * 1.15 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, minHeight: t.rem * 4 }}>
@@ -361,13 +364,13 @@ export function AppBar({ streak, points, onHome, onStreak, onPoints, extra }: { 
           {extra}
           <Chip onPress={onStreak} label={`${streak} day streak`}>
             <Flame lit={streak > 0} />
-            <T size="sm" w={700} color={t.blue} style={{ fontVariant: ['tabular-nums'] }}>
+            <T size="sm" w={700} max={BAR_SCALE} color={t.blue} style={{ fontVariant: ['tabular-nums'] }}>
               {streak}
             </T>
           </Chip>
           <Chip onPress={onPoints} label={`${points} points`}>
             <Coin size={18} />
-            <T size="sm" w={700} color={t.gold} style={{ fontVariant: ['tabular-nums'] }}>
+            <T size="sm" w={700} max={BAR_SCALE} color={t.gold} style={{ fontVariant: ['tabular-nums'] }}>
               {points}
             </T>
           </Chip>
@@ -476,7 +479,7 @@ export function RoundButton({
       >
         {icon ? <Icon name={icon} size={d > 50 ? 23 : 20} color={pressed ? onInk : t.ink} width={2.4} /> : null}
         {text ? (
-          <T size="sm" w={700} lh={1}>
+          <T size="sm" w={700} lh={1} max={BAR_SCALE}>
             {text}
           </T>
         ) : null}
@@ -489,15 +492,32 @@ export function RoundButton({
 
 export type Tab = 'home' | 'spaces' | 'explore' | 'profile' | 'about';
 
+/** True while Android's keyboard is up. There the screen shrinks to sit above it, and would take the tab bar along. */
+function useAndroidKeyboard() {
+  const [up, setUp] = useState(false);
+  useEffect(() => {
+    if (Platform.OS !== 'android') return;
+    const subs = [Keyboard.addListener('keyboardDidShow', () => setUp(true)), Keyboard.addListener('keyboardDidHide', () => setUp(false))];
+    return () => subs.forEach((s) => s.remove());
+  }, []);
+  return up;
+}
+
 export function TabBar({ current, onTab }: { current: Tab; onTab: (tab: Tab) => void }) {
   const t = useTheme();
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  // The names grow with the phone's text size as far as the longest, Explore, still fits its tab.
+  const tabWidth = (Math.min(width - 24, COLUMN) - 16) / 5;
+  const labelScale = Math.max(1, tabWidth / (t.rem * 3.1));
+  const typing = useAndroidKeyboard();
   const items: { tab: Tab; label: string; icon: IconName }[] = [
     { tab: 'home', label: 'Home', icon: 'home' },
     { tab: 'spaces', label: 'Spaces', icon: 'spaces' },
     { tab: 'explore', label: 'Explore', icon: 'explore' },
     { tab: 'profile', label: 'Profile', icon: 'profile' },
   ];
+  if (typing) return null;
   return (
     <View
       accessibilityRole="tablist"
@@ -524,7 +544,7 @@ export function TabBar({ current, onTab }: { current: Tab; onTab: (tab: Tab) => 
               style={{ flex: 1, minHeight: 56, borderRadius: 16, alignItems: 'center', justifyContent: 'center', gap: 2, backgroundColor: on ? t.surface2 : 'transparent' }}
             >
               <Icon name={item.icon} size={26} color={on ? t.accent : t.muted} width={1.9} />
-              <T size="xs" w={600} lh={1.2} color={on ? t.ink : t.muted}>
+              <T size="xs" w={600} lh={1.2} lines={1} max={labelScale} color={on ? t.ink : t.muted}>
                 {item.label}
               </T>
             </Pressable>

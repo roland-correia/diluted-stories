@@ -109,10 +109,10 @@ export function Home() {
             accessibilityRole="button"
             accessibilityLabel={met ? `Daily goal met: ${today} questions today` : `Today: ${today} of ${DAILY_GOAL} questions`}
             onPress={() => nav.reset({ name: 'tabs', tab: 'profile', focus: 'stats' })}
-            style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 4, paddingLeft: 4, paddingRight: 13, borderRadius: 999, backgroundColor: t.surface, borderWidth: 1, borderColor: t.line, minHeight: 44 }}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 4, paddingLeft: 4, paddingRight: 13, borderRadius: 999, backgroundColor: t.surface, borderWidth: 1, borderColor: t.line, minHeight: 44, maxWidth: '100%' }}
           >
             <Ring value={today / DAILY_GOAL} size={t.rem * 1.75} color={met ? t.gold : t.accent} />
-            <T size="sm" w={700} lh={1.15} style={{ fontVariant: ['tabular-nums'] }}>
+            <T size="sm" w={700} lh={1.15} style={{ fontVariant: ['tabular-nums'], flexShrink: 1 }}>
               {met ? `${today} done` : `${today} of ${DAILY_GOAL}`}{' '}
               <T size="sm" w={600} color={t.muted} lh={1.15}>
                 today

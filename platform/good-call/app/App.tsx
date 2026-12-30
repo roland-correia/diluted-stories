@@ -1,5 +1,5 @@
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { BackHandler, View } from 'react-native';
+import { AppState, BackHandler, View } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
 import * as SystemUI from 'expo-system-ui';
 import { StatusBar } from 'expo-status-bar';
@@ -13,6 +13,7 @@ import {
   Lexend_800ExtraBold,
   useFonts,
 } from '@expo-google-fonts/lexend';
+import { Resender } from '../client/src/resend';
 import { clearProfile, client, get, loadProfile, onSignedOut, type Me, type Profile } from './src/api';
 import { ThemeProvider, useTheme } from './src/theme';
 import { ActivityArea, useActivity } from './src/activity';
@@ -138,6 +139,21 @@ function Root({ fontsDone }: { fontsDone: boolean }) {
       cancelled = true;
     };
   }, [profile]);
+
+  // Answers made offline are sent once the connection is back, for as long as the app is on screen.
+  useEffect(() => {
+    if (profile?.mode !== 'pupil') return;
+    const resender = new Resender(client);
+    if (AppState.currentState !== 'background') resender.start();
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') resender.start();
+      else if (state === 'background') resender.stop();
+    });
+    return () => {
+      sub.remove();
+      resender.stop();
+    };
+  }, [profile?.mode]);
 
   const nav = useMemo<Nav>(() => {
     const top = stack[stack.length - 1] ?? { name: 'start' };

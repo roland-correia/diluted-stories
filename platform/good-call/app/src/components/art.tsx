@@ -11,9 +11,14 @@ import { T } from '../ui';
 
 // ---------------------------------------------------------------- movement
 
+/** How long a movement plays before it settles, in ms. */
+const PLAYS_FOR = 20_000;
+
 /**
- * A value that runs 0 → 1 → 0 for ever, over `ms` each way (or 0 → 1 and back to 0
- * within `ms`, with `pingPong` false). Stays at 0 with reduced motion.
+ * A value that runs 0 → 1 → 0, over `ms` there and back, or `ms` each way with
+ * `alternate`. After about 20 seconds it settles at 0 until the screen is next opened:
+ * a phone redraws its whole screen for even the smallest movement, which would drain
+ * the battery of one left open. Stays at 0 with reduced motion.
  */
 export function useLoop(ms: number, { delay = 0, alternate = false }: { delay?: number; alternate?: boolean } = {}) {
   const t = useTheme();
@@ -23,20 +28,15 @@ export function useLoop(ms: number, { delay = 0, alternate = false }: { delay?: 
       value.setValue(0);
       return;
     }
-    const ease = Easing.inOut(Easing.ease);
-    const loop = alternate
-      ? Animated.loop(
-          Animated.sequence([
-            Animated.timing(value, { toValue: 1, duration: ms, easing: ease, useNativeDriver: true }),
-            Animated.timing(value, { toValue: 0, duration: ms, easing: ease, useNativeDriver: true }),
-          ]),
-        )
-      : Animated.loop(
-          Animated.sequence([
-            Animated.timing(value, { toValue: 1, duration: ms / 2, easing: ease, useNativeDriver: true }),
-            Animated.timing(value, { toValue: 0, duration: ms / 2, easing: ease, useNativeDriver: true }),
-          ]),
-        );
+    const half = alternate ? ms : ms / 2;
+    const easing = Easing.inOut(Easing.ease);
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(value, { toValue: 1, duration: half, easing, useNativeDriver: true }),
+        Animated.timing(value, { toValue: 0, duration: half, easing, useNativeDriver: true }),
+      ]),
+      { iterations: Math.max(1, Math.round(PLAYS_FOR / (half * 2))) },
+    );
     const timer = setTimeout(() => loop.start(), delay);
     return () => {
       clearTimeout(timer);

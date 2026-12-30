@@ -2,6 +2,7 @@
 // subject in one place. Courses, articles, opportunities, the scam library and the
 // community, which isn't open yet. The words all come from the website's own files.
 
+import { columnsIn, grown } from '../../../client/src/text-scale';
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Linking, Platform, Pressable, ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -75,8 +76,7 @@ export function useSpaces() {
 /** Wide enough that a space's name under its tile never breaks mid-word, at any text size. */
 function useTileWidth() {
   const t = useTheme();
-  const { fontScale } = useWindowDimensions();
-  return t.rem * 6 * Math.min(2, Math.max(1, fontScale || 1));
+  return t.rem * 6 * Math.max(1, t.scale);
 }
 
 function Tile({ svg, colour, size }: { svg: string; colour: string; size?: number }) {
@@ -604,11 +604,11 @@ function Courses({ space, grid }: { space: Space; grid?: boolean }) {
   const book = (course: (typeof books)[number], w?: number) => <Book key={course.id} course={course} state={states.get(course.id)} width={w} onOpen={course.live ? () => nav.push({ name: 'course', id: course.id }) : undefined} />;
   if (grid) {
     const gap = t.rem * 0.9;
-    const columns = Math.max(2, Math.floor((inner + gap) / (t.rem * 6.8 + gap)));
+    const { width } = columnsIn(inner, gap, t.rem * 6.8, t.scale);
     return (
       <>
         <View onLayout={(e) => setInner(e.nativeEvent.layout.width)} style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: gap, rowGap: t.rem * 1.1 }}>
-          {inner ? books.map((course) => book(course, Math.floor((inner - gap * (columns - 1)) / columns))) : null}
+          {inner ? books.map((course) => book(course, width)) : null}
         </View>
         <Footer />
       </>
@@ -711,10 +711,10 @@ function ScamLibrary() {
           autoCorrect={false}
           autoCapitalize="none"
           clearButtonMode="while-editing"
-          maxFontSizeMultiplier={2}
+          allowFontScaling={false}
           style={[
             t.font(400),
-            { minHeight: Math.max(48, t.rem * 3.3), paddingLeft: t.rem * 2.9, paddingRight: t.rem, borderRadius: 999, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface, color: t.ink, fontSize: t.size('base') },
+            { minHeight: Math.max(48, t.rem * 3.3), paddingLeft: t.rem * 2.9, paddingRight: t.rem, borderRadius: 999, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface, color: t.ink, fontSize: grown(t.size('base'), t.scale) },
           ]}
         />
       </View>
@@ -841,8 +841,8 @@ function Community({ space }: { space: Space }) {
           maxLength={MAX_POST + 200}
           placeholder={'Say "my son" or "my manager", not their name'}
           placeholderTextColor={t.muted}
-          maxFontSizeMultiplier={2}
-          style={[t.font(400), { minHeight: t.rem * 8, padding: t.rem * 0.9, borderRadius: 16, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface, color: t.ink, fontSize: t.size('base'), textAlignVertical: 'top' }]}
+          allowFontScaling={false}
+          style={[t.font(400), { minHeight: t.rem * 8, padding: t.rem * 0.9, borderRadius: 16, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface, color: t.ink, fontSize: grown(t.size('base'), t.scale), textAlignVertical: 'top' }]}
         />
         <T size="sm" color={t.muted}>
           Words only. No names, links or contact details.

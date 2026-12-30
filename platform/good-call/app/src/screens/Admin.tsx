@@ -265,7 +265,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
       <Reveal>
         <Card>
           <Small strong>{newCode.label}</Small>
-          <Text selectable accessibilityLabel={newCode.code.split('').join(' ')} style={{ ...t.font(800), color: t.ink, fontSize: (26 * t.rem) / 16, letterSpacing: 2, textAlign: 'center' }}>
+          <Text allowFontScaling={false} selectable accessibilityLabel={newCode.code.split('').join(' ')} style={{ ...t.font(800), color: t.ink, ...t.text(26), letterSpacing: 2, textAlign: 'center' }}>
             {newCode.code}
           </Text>
           <Small>Works once, until {when(newCode.until)}. Give it to them in person or by a message only they see. It won't be shown again.</Small>
@@ -312,7 +312,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
         const me = s.id === myId;
         return (
           <Card key={s.id}>
-            <Text style={{ ...t.font(700), color: t.ink, fontSize: (18 * t.rem) / 16 }}>
+            <Text allowFontScaling={false} style={{ ...t.font(700), color: t.ink, ...t.text(18) }}>
               {s.name}
               {me ? ' (you)' : ''}
             </Text>
