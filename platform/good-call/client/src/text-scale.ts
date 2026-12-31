@@ -28,12 +28,16 @@ export function textSize(size: number, lineHeight: number, scale: number, androi
   return { fontSize, lineHeight: android ? Math.max(line, Math.ceil(fontSize * LEXEND_HEIGHT)) : line };
 }
 
-// How wide each small letter is in bold Lexend, as a share of its size. Capitals are up to 0.9.
-const LETTER: Record<string, number> = {
-  a: 0.66, b: 0.66, c: 0.55, d: 0.65, e: 0.59, f: 0.39, g: 0.67, h: 0.64, i: 0.32, j: 0.32, k: 0.63, l: 0.3, m: 0.96,
-  n: 0.64, o: 0.64, p: 0.66, q: 0.66, r: 0.45, s: 0.5, t: 0.4, u: 0.64, v: 0.61, w: 0.83, x: 0.61, y: 0.62, z: 0.55, '-': 0.47,
+// How wide each letter is in extra bold Lexend, the widest a name is set in, as a share of its
+// size and rounded up. Anything else counts as 0.9. test/text-scale.test.ts reads the font itself.
+export const LETTER: Record<string, number> = {
+  a: 0.68, b: 0.68, c: 0.55, d: 0.67, e: 0.59, f: 0.4, g: 0.68, h: 0.66, i: 0.34, j: 0.34, k: 0.66, l: 0.33, m: 0.99,
+  n: 0.66, o: 0.66, p: 0.68, q: 0.68, r: 0.48, s: 0.51, t: 0.41, u: 0.66, v: 0.62, w: 0.85, x: 0.63, y: 0.64, z: 0.58,
+  A: 0.7, B: 0.71, C: 0.71, D: 0.79, E: 0.66, F: 0.63, G: 0.79, H: 0.79, I: 0.59, J: 0.68, K: 0.75, L: 0.62, M: 0.89,
+  N: 0.82, O: 0.83, P: 0.68, Q: 0.83, R: 0.71, S: 0.64, T: 0.7, U: 0.78, V: 0.72, W: 1, X: 0.72, Y: 0.71, Z: 0.7,
+  '-': 0.48, '&': 0.8, '%': 1.03, '@': 0.97,
   // A space that keeps two words on one line.
-  '\u00a0': 0.27,
+  '\u00a0': 0.34,
 };
 
 /** A name's longest word, in widths of its own size. `spacing` is the space added after each letter. */

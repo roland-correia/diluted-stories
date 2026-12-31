@@ -1,0 +1,21 @@
+set: influence
+category: nudges
+order: 3
+minAge: 13
+title: "Already ticked"
+topic: "Extras in the basket"
+draft: false
+scene: desk
+situation: "You're about to pay for a £20 ticket. The total says £23.50. Further up, a box is already ticked: \"Ticket protection, £3.50\"."
+question: "What is the best call?"
+options:
+  - text: "Pay. It's probably compulsory."
+    call: risky
+    why: "If it were, there would be no box. In the UK, a shop can't charge you for an extra just because you didn't untick it."
+  - text: "Pay now, and ask for the £3.50 back later."
+    call: okay
+    why: "You could ask, and the law is on your side. It's a lot of emails to undo one tick."
+  - text: "Untick it, and check the total again."
+    call: best
+    why: "One tap, and you're back to £20. If you want the extra, you can still choose it."
+principle: "Read the basket, not only the total."

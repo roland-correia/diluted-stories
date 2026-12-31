@@ -1091,6 +1091,248 @@ export const lessons: Record<string, Lesson> = {
     ],
     habit: { name: 'Read the guide first', text: "Before your next test, find the employer's or test provider's own guide, and try its practice questions." },
   },
+  // ---------------------------------------------------------------- media (13+)
+  // How to check what you see, from Ofcom, Full Fact, Stanford, the ASA and the CMA.
+  'facts/sources': {
+    opener: ['The person telling you decides what you hear.', "So before you ask what a page says, find out whose it is. It takes a minute, and you don't need to be an expert."],
+    sections: [
+      {
+        heading: 'Three questions fact-checkers ask',
+        points: [
+          { term: 'Who is behind it?', text: 'Search for their name, not the name of the story.' },
+          { term: "What's the evidence?", text: 'A study, a document or a named person. "Experts say" is none of these.' },
+          { term: 'What do others say?', text: 'If it is true and it matters, somebody else will have it too.' },
+        ],
+      },
+      {
+        heading: 'What proves nothing',
+        table: {
+          head: ['It has', "That doesn't mean"],
+          rows: [
+            ['An address ending in .org', "It's a charity. Anyone can buy one."],
+            ['A smart design, or a famous logo', "It's official. Both can be copied in minutes."],
+            ['The top spot in a search', "It's the best. It may be paid for."],
+            ['A lot of followers', "It's right. Followers can be bought too."],
+          ],
+        },
+      },
+    ],
+    habit: { name: 'Open a new tab', text: "When a page is new to me, I'll leave it and search for who runs it before I read on." },
+  },
+  'facts/sharing': {
+    opener: ['Sharing is publishing. You are the newsroom now.', "Most people who pass on something false didn't mean to. They were quick, or angry, or trying to help."],
+    sections: [
+      {
+        heading: 'Stop for a second if it',
+        items: ['Makes you furious, or delighted.', 'Is happening right now, and nobody official has said so.', 'Asks you to share it.', 'Has no name, no date and no link.'],
+      },
+      {
+        heading: 'If you got it wrong',
+        points: [
+          { term: 'Take it down.', text: 'So that it goes no further.' },
+          { term: 'Say so.', text: "One line in the same place: \"This wasn't true. Sorry, I should have checked.\"" },
+          { term: 'Leave it there.', text: 'Everyone does it sooner or later. Putting it right is what counts.' },
+        ],
+      },
+    ],
+    habit: { name: 'Is it true?', text: "When my thumb is on Share, I'll ask myself one thing first: is this true?" },
+  },
+  'facts/numbers': {
+    opener: ['A number can be right, and still give you the wrong idea.', "You don't need to be good at maths. You need to know what to ask."],
+    sections: [
+      {
+        heading: 'What to ask',
+        table: {
+          head: ['You see', 'Ask'],
+          rows: [
+            ['"Doubles your risk"', 'From what, to what?'],
+            ['"9 out of 10 agree"', 'How many people, and who picked them?'],
+            ['A bar twice as tall', 'Where do the numbers on the side start?'],
+            ['"People who do this are happier"', 'Could something else be behind both?'],
+            ['"The average is £35,000"', 'Is that the middle person, or has one rich one pulled it up?'],
+          ],
+        },
+      },
+      {
+        heading: 'Make it into people',
+        text: 'Picture 1,000 people in a hall. If 2 of them would get ill, and the risk doubles, now it is 4, and the other 996 are fine. If 200 of them would, and it doubles, it is 400. That is worth changing your plans for.',
+      },
+    ],
+    habit: { name: 'Out of how many?', text: "When a number surprises me, I'll ask: out of how many?" },
+  },
+  'facts/theories': {
+    opener: ['Some real plots have been uncovered. Most of the ones in your feed never will be, because there was no plot.', "Wanting to know the truth is a good thing. It's how you go about it that keeps you safe from bad ideas."],
+    sections: [
+      {
+        heading: 'Healthy doubt, or a trap?',
+        table: {
+          head: ['Healthy doubt', 'A conspiracy theory'],
+          rows: [
+            ['Asks what the evidence is', 'Says the lack of evidence proves it was hidden'],
+            ['Doubts its own side too', 'Doubts everyone except the video'],
+            ['Changes its mind', 'Turns every fact into part of the plot'],
+            ['Leaves room for mistakes and bad luck', 'Says nothing ever happens by accident'],
+          ],
+        },
+      },
+      {
+        heading: 'If it is someone you love',
+        points: [
+          { term: 'Ask first.', text: 'How did you come across it? What worries you about it?' },
+          { term: 'Look for what is real in it.', text: 'There is often a true worry underneath: money, health, not being listened to.' },
+          { term: 'Do it in private.', text: 'Few people change their mind in front of a crowd.' },
+          { term: 'Stay in touch.', text: 'It can take months. Keep the door open.' },
+        ],
+      },
+    ],
+    habit: { name: 'What would change my mind?', text: "When I'm sure of something, I'll ask what would prove me wrong. If there's nothing, I'll be careful with it." },
+  },
+  'machines/answers': {
+    opener: ['A chatbot always has an answer. That is not the same as knowing.', 'It writes what is likely to come next. It is often right, and it sounds the same when it isn\'t.'],
+    sections: [
+      {
+        heading: 'When to check',
+        table: {
+          head: ["You're asking for", 'So'],
+          rows: [
+            ['Ideas, a quiz, a plan, plain words', 'Use it. Nothing much rides on it being perfect.'],
+            ['A fact, a date, a quote', 'Find it in one other place before you use it.'],
+            ['The news', 'Open the story itself.'],
+            ['Health, money or the law', 'Get it from someone who has to be right.'],
+          ],
+        },
+      },
+      {
+        heading: 'Better ways to ask',
+        items: ['"What could be wrong with that answer?"', '"What would someone who disagrees say?"', '"Which part of that are you least sure of?"'],
+        after: "These get you a better answer. They don't replace checking.",
+      },
+    ],
+    habit: { name: 'One other place', text: "Before I use a fact from a chatbot, I'll find it in one other place." },
+  },
+  'machines/pictures': {
+    opener: ['Seeing used to be believing. Now anyone can make a photo of something that never happened.', 'The good news: you don\'t have to be able to tell by looking.'],
+    sections: [
+      {
+        heading: 'Ask about it, not at it',
+        points: [
+          { term: 'Who took it?', text: 'A real photo has a person behind it, with a name.' },
+          { term: 'Where else is it?', text: 'Put it into an image search, such as Google Lens or TinEye. See when it first turned up.' },
+          { term: 'Who else saw it?', text: 'If a shark swam down a high street, there would be a hundred videos.' },
+        ],
+      },
+      {
+        heading: 'If it is of someone you know',
+        text: "It's their face, so it's their choice. Ask before you make one, ask again before you share it, and say it was made with AI.",
+        after: "If someone has made one of you that upsets you, you don't have to put up with it. Tell an adult you trust, and report it to the app.",
+      },
+    ],
+    habit: { name: 'Where is it from?', text: "When a picture amazes me, I'll look for where it came from before I show anyone." },
+  },
+  'machines/advice': {
+    opener: ["It's awake at 3am, it never sighs, and it's free. No wonder people ask it about everything.", 'It can help you to think. It can\'t see you, know your country\'s rules, or answer for being wrong.'],
+    sections: [
+      {
+        heading: 'Good for, not good for',
+        table: {
+          head: ['Good for', 'Not good for'],
+          rows: [
+            ['Working out what to ask a doctor', 'Being the doctor'],
+            ['Putting a feeling into words', 'Being the only one who knows'],
+            ['Finding out what a rule is called', 'Telling you if it covers you'],
+            ['Practising a hard conversation', 'Having it for you'],
+          ],
+        },
+      },
+      {
+        heading: 'Before you type it',
+        items: ["Would I mind if a stranger read this?", 'Is it my secret, or somebody else\'s?', 'Can I ask without any names?'],
+      },
+    ],
+    habit: { name: 'And one person', text: "When something is on my mind, I'll tell one person as well as the app." },
+  },
+  'influence/ads': {
+    opener: ["Adverts used to have a jingle. Now they have your favourite creator's face.", "There's nothing wrong with being paid. You should be told, and told first."],
+    sections: [
+      {
+        heading: 'What counts as an advert in the UK',
+        table: {
+          head: ['They got', 'So the post is'],
+          rows: [
+            ['Money', 'An advert'],
+            ['The thing itself, free or on loan', 'An advert'],
+            ['A trip, a meal or tickets', 'An advert'],
+            ['A share of each sale from a code or a link', 'An advert'],
+            ['Nothing. They bought it', 'A review'],
+          ],
+        },
+        after: 'It should say "Ad" where you can see it straight away. "Gifted", "affiliate" or a thank you at the end isn\'t enough.',
+      },
+      {
+        heading: 'If it isn\'t labelled',
+        text: 'You can report it to the app. In the UK, you can also tell the Advertising Standards Authority, for free.',
+      },
+    ],
+    habit: { name: 'What did they get?', text: "When someone I follow loves a product, I'll ask what they got for saying so." },
+  },
+  'influence/feeds': {
+    opener: ['No two people have the same feed. Yours was made for you, by a machine, from what you did yesterday.', "That means you can change it, too."],
+    sections: [
+      {
+        heading: 'What it learns from',
+        items: ['What you watch, and how much of it.', 'What you watch twice.', 'What you like, save, share and comment on, even if the comment is angry.', 'What you skip, and what you say you\'re not interested in.'],
+      },
+      {
+        heading: 'Teaching it something else',
+        points: [
+          { term: 'Turn things down.', text: 'Hold your finger on the video, or open its menu, and choose "Not interested".' },
+          { term: 'Search for what you do like.', text: 'It notices that as well.' },
+          { term: 'Start again.', text: 'Look in the settings for a way to reset what it recommends, or to clear your watch history.' },
+        ],
+      },
+    ],
+    habit: { name: 'Two a day', text: "Each day, I'll turn down two things in my feed that I don't want to see again." },
+  },
+  'influence/nudges': {
+    opener: ['Apps and shops are designed. So are the parts that make you hurry, or forget, or feel bad.', 'Once you can name a trick, it loses most of its pull.'],
+    sections: [
+      {
+        heading: 'Name the trick',
+        table: {
+          head: ['You see', "It's there to"],
+          rows: [
+            ['A clock counting down', 'Stop you thinking.'],
+            ['"Only 2 left!" or "31 people are looking"', 'Make you scared of missing out.'],
+            ['A box that is already ticked', 'Sell you something you didn\'t choose.'],
+            ['A huge Yes and a tiny No', 'Make one answer easy, and the other one awkward.'],
+            ['A free trial that wants your card', 'Count on you forgetting.'],
+          ],
+        },
+      },
+      {
+        heading: 'Subscriptions in the UK',
+        text: "For most that you start from 1 January 2027, the company has to remind you before a free trial turns into a payment. If you joined online, you must be able to leave online.",
+        after: 'Older ones, and some kinds such as phone contracts, keep to the rules they had.',
+      },
+    ],
+    habit: { name: 'Sleep on it', text: "If a shop tells me to hurry, I'll wait until tomorrow." },
+  },
+  'influence/reviews': {
+    opener: ['Reviews are how strangers help each other. That is why people fake them.', 'You can still use them. Read them like a detective, not like a scoreboard.'],
+    sections: [
+      {
+        heading: 'More likely to be real',
+        items: ['It says what they used it for.', 'It has something good and something bad.', 'The dates are spread over months.', 'You find much the same on another site.'],
+      },
+      {
+        heading: 'More likely to be fake',
+        items: ['Lots of five stars in the same few days.', 'The same phrases, again and again.', 'All praise and no detail.', 'The review is about a different product.'],
+        after: "In the UK, it's against the law to post fake reviews, or to hide that a review was paid for.",
+      },
+    ],
+    habit: { name: 'Start in the middle', text: "Before I buy, I'll read three reviews with three stars." },
+  },
+
   // ---------------------------------------------------------------- wellbeing (13+)
   // Everyday skills and where to get help, from NHS, WHO and St John Ambulance guidance.
   // Not treatment, and nothing here should be read as a diagnosis.

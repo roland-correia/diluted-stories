@@ -1,0 +1,21 @@
+set: influence
+category: ads
+order: 2
+minAge: 13
+title: "\"Use my code\""
+topic: "Codes and links"
+draft: false
+scene: bedroom
+situation: "\"My honest review! Use my code for 10% off.\""
+question: "What is the best call?"
+options:
+  - text: "Use it. A discount is a discount."
+    call: risky
+    why: "Only if you wanted the thing already. 10% off something you don't need still costs you 90%."
+  - text: "Look for a review from someone who doesn't earn from it."
+    call: best
+    why: "Codes and links like this often pay the person each time someone buys. That doesn't make them wrong, but they do have a side."
+  - text: "Wait and see if there's a better code."
+    call: okay
+    why: "You might save a bit more. The question was whether it's any good."
+principle: "Their code often pays them too. Find someone who gains nothing."

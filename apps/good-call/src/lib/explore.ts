@@ -28,6 +28,7 @@ const sections: [SpaceId, 'games' | 'library' | 'opportunities', string][] = [
   ['work', 'games', "Practice for employers' tests"],
   ['work', 'opportunities', 'Jobs, training and more'],
   ['business', 'games', 'Prices, costs and decisions'],
+  ['media', 'games', 'Charts, adverts and headlines'],
 ];
 
 const all: Tile[] = [

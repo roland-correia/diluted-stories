@@ -1,0 +1,21 @@
+set: machines
+category: advice
+order: 3
+minAge: 16
+title: "Where do you live?"
+topic: "Rules and rights"
+draft: false
+scene: kitchen
+situation: "You ask a chatbot if your landlord can keep your deposit. It says yes, very clearly. It never asked which country you live in."
+question: "What is the best call?"
+options:
+  - text: "Ask again, and tell it where you live."
+    call: okay
+    why: "Better. You'll get a closer answer, and it can still be out of date or wrong."
+  - text: "Look it up on your government's site, or ask an advice charity."
+    call: best
+    why: "Rules on renting change from place to place, and from year to year. In the UK, Citizens Advice and Shelter will help for free."
+  - text: "Accept it, let the deposit go, and be more careful with the next place."
+    call: risky
+    why: "That could be hundreds of pounds, given up because of a guess."
+principle: "If money or your rights depend on it, get it from someone who has to be right."

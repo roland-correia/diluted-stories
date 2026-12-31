@@ -1,0 +1,21 @@
+set: facts
+category: sharing
+order: 1
+minAge: 13
+title: "The first hour"
+topic: "Breaking news"
+draft: false
+scene: street
+situation: "Something has happened in town. Within minutes, people are posting that it's a fire, a fight and an attack. Your cousin asks you what's going on."
+question: "What is the best call?"
+options:
+  - text: "Say you don't know yet, and look for what the police or fire service say."
+    call: best
+    why: "First reports are often wrong, even from people who mean well. The emergency services post what they know, once they know it."
+  - text: "Send your cousin all three, to be on the safe side."
+    call: risky
+    why: "Two of them have to be wrong, and one is frightening. Sending guesses makes a bad hour worse."
+  - text: "Send the one most people are saying, and add that you're not sure."
+    call: okay
+    why: "Saying you're not sure is good. A lot of people repeating something doesn't make it more likely to be true."
+principle: "In the first hour, \"I don't know yet\" is often the truest thing you can say."

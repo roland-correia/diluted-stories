@@ -434,6 +434,131 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'you-owe-us', text: 'A sudden debt is a trap, not your fault. Tell an adult, or call 999 if you are in danger.' },
     ],
   },
+  'facts/sources': {
+    words: [
+      { term: 'Source', meaning: 'Where a piece of information first came from.' },
+      { term: 'Fact-checker', meaning: 'Someone whose job is to find out if a claim is true, and to show how they know.' },
+      { term: 'Sponsored', meaning: 'Somebody paid for it to be shown to you.' },
+    ],
+    learned: [
+      { from: 'looks-official', text: 'Leave the page, and find out who is behind it.' },
+      { from: 'top-of-the-search', text: 'The top of a search can be bought.' },
+      { from: 'only-a-screenshot', text: "A screenshot isn't a source. Find the real page." },
+    ],
+  },
+  'facts/sharing': {
+    words: [
+      { term: 'Misinformation', meaning: 'Something false, passed on by people who think it is true.' },
+      { term: 'Disinformation', meaning: 'Something false, spread on purpose.' },
+    ],
+    learned: [
+      { from: 'the-first-hour', text: 'First reports are often wrong. Wait for the police or fire service.' },
+      { from: 'exactly-what-you-thought', text: 'The post you most want to share is the one to check.' },
+      { from: 'fourteen-likes', text: 'If you shared something false, say so where you shared it.' },
+    ],
+  },
+  'facts/numbers': {
+    words: [
+      { term: 'Risk', meaning: 'How likely something is to happen, such as 2 in 10,000.' },
+      { term: 'Sample', meaning: 'The people who were asked or tested. Too few, or the wrong ones, and the answer means little.' },
+      { term: 'Average', meaning: 'A middle number. It can be pulled up or down by a few very big or very small ones.' },
+    ],
+    learned: [
+      { from: 'twice-the-risk', text: 'When a risk doubles, ask: from what, to what?' },
+      { from: 'twice-as-tall', text: 'Read the numbers, not the height of the bars.' },
+      { from: 'breakfast-and-grades', text: "Two things that go together don't always cause each other." },
+    ],
+  },
+  'facts/theories': {
+    words: [
+      { term: 'Conspiracy theory', meaning: 'The belief that a secret group is behind something, held whatever the evidence says.' },
+      { term: 'Evidence', meaning: 'What shows that something is true, and that others can check.' },
+      { term: 'Whistleblower', meaning: 'Someone on the inside who tells the truth about wrongdoing.' },
+    ],
+    learned: [
+      { from: 'nobody-could-prove-it', text: "Be careful with an idea that nothing could ever prove wrong." },
+      { from: 'chips-in-the-vaccine', text: 'Ask before you argue, and not in front of everyone.' },
+      { from: 'everyone-is-saying-it', text: "Your feed isn't a count of what people think." },
+    ],
+  },
+  'machines/answers': {
+    words: [
+      { term: 'Chatbot', meaning: 'A program that writes back to you. The newer ones write what is likely to come next.' },
+      { term: 'Hallucination', meaning: 'When an AI makes something up, and says it as if it were true.' },
+      { term: 'AI summary', meaning: 'A short answer written by AI at the top of a search.' },
+    ],
+    learned: [
+      { from: 'the-box-at-the-top', text: 'A summary tells you where to look. The page has the answer.' },
+      { from: 'are-you-sure', text: 'It changes its answer to suit you, so check somewhere else.' },
+      { from: 'why-make-it-up', text: "It's built to answer, even when it's guessing." },
+    ],
+  },
+  'machines/pictures': {
+    words: [
+      { term: 'Deepfake', meaning: 'A video, picture or voice of a real person, made by AI.' },
+      { term: 'Image search', meaning: 'A search that starts from a picture, and shows where else it has been.' },
+    ],
+    learned: [
+      { from: 'nothing-wrong-with-it', text: "You can't always see a fake. Ask where it came from." },
+      { from: 'empty-shelves', text: 'A real photo with the wrong date on it is still false.' },
+      { from: 'a-gold-medal', text: "Ask before you use someone's face." },
+    ],
+  },
+  'machines/advice': {
+    words: [
+      { term: '111', meaning: 'Free health advice from the NHS in the UK, by phone or online, when it is not an emergency.' },
+      { term: 'Confidential', meaning: "They won't tell anyone else, unless somebody is in danger." },
+    ],
+    learned: [
+      { from: 'a-week-of-it', text: 'Use a chatbot to get ready for a doctor, not to replace one.' },
+      { from: 'it-always-listens', text: "It can be the first one you tell. It shouldn't be the only one." },
+      { from: 'her-secret', text: 'Leave out names, and anything that gives a friend away.' },
+    ],
+  },
+  'influence/ads': {
+    words: [
+      { term: 'Gifted', meaning: 'They were given it free. In the UK, that makes the post an advert.' },
+      { term: 'Affiliate link', meaning: 'A link that pays the person who shared it when you buy.' },
+    ],
+    learned: [
+      { from: 'thank-you-to', text: 'Ask what they got for saying it.' },
+      { from: 'my-code', text: 'Their code often pays them too.' },
+      { from: 'which-one-are-you', text: "If every answer ends in a basket, it's an advert." },
+    ],
+  },
+  'influence/feeds': {
+    words: [
+      { term: 'Algorithm', meaning: 'A set of rules a computer follows. In an app, it picks what you see next.' },
+      { term: 'Feed', meaning: 'The list of posts an app chooses for you.' },
+    ],
+    learned: [
+      { from: 'you-watched-it', text: 'A feed learns from what you watch, not from what you meant to watch.' },
+      { from: 'a-clean-start', text: 'You can reset a feed without losing your account.' },
+      { from: 'why-is-it-free', text: "If you aren't paying with money, you're paying with your time." },
+    ],
+  },
+  'influence/nudges': {
+    words: [
+      { term: 'Dark pattern', meaning: 'A design that gets you to do something you did not mean to.' },
+      { term: 'Free trial', meaning: 'A time to try something for nothing. It often turns into a payment by itself.' },
+    ],
+    learned: [
+      { from: 'nine-minutes-left', text: 'A clock on a sale is there to stop you thinking.' },
+      { from: 'already-ticked', text: 'Read the basket, not only the total.' },
+      { from: 'no-thanks-i-like-paying', text: 'If a button tries to make you feel bad for saying no, say no.' },
+    ],
+  },
+  'influence/reviews': {
+    words: [
+      { term: 'Fake review', meaning: 'A review by someone who never used the thing. Against the law in the UK.' },
+      { term: 'Paid review', meaning: 'A review someone got money or a gift for. It has to say so.' },
+    ],
+    learned: [
+      { from: 'two-hundred-stars', text: "Don't count the stars. Read the middle ones." },
+      { from: 'ten-pounds-back', text: 'A review that was paid for misleads the next person.' },
+      { from: 'what-to-write', text: "Write the review you'd want to read." },
+    ],
+  },
   'mind/stress': {
     words: [
       { term: 'Stress', meaning: 'How your body and mind react when something feels like too much.' },

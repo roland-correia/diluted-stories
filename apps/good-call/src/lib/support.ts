@@ -351,6 +351,18 @@ const spaceSupport: Partial<Record<SpaceId, Help>> = {
       { name: 'Student Space', detail: 'Support for students at university in England and Wales.', url: 'https://studentspace.org.uk/' },
     ],
   },
+  media: {
+    summary: 'Help',
+    lead: 'Places that check things for a living, and people to tell when something isn\'t right. All free.',
+    services: [
+      { name: 'Full Fact', detail: 'The UK\'s independent fact-checkers, and a toolkit for doing it yourself.', url: 'https://fullfact.org/toolkit/' },
+      { name: 'Fact Check Explorer', detail: 'Type in a claim, and see what fact-checkers around the world have found.', url: 'https://toolbox.google.com/factcheck/explorer' },
+      { name: 'Google Lens', detail: 'Give it a picture, and it shows you where else it has been.', url: 'https://lens.google/' },
+      { name: 'Advertising Standards Authority', detail: 'Tell them about a UK advert that misleads, or doesn\'t say it is one.', url: 'https://www.asa.org.uk/make-a-complaint.html' },
+      { name: 'Citizens Advice consumer helpline', detail: 'When a shop or a subscription won\'t play fair, in the UK. 0808 223 1133.', url: 'https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/' },
+      { name: 'Childline', detail: 'When something online has upset you, and you\'re under 19. 0800 1111.', url: 'https://www.childline.org.uk/' },
+    ],
+  },
   business: {
     summary: 'Help',
     lead: 'These services are free, or have a free part. Nobody needs a big fee up front to help you start.',

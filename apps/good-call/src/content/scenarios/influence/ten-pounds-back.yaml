@@ -1,0 +1,21 @@
+set: influence
+category: reviews
+order: 2
+minAge: 13
+title: "Ten pounds back"
+topic: "Paid reviews"
+draft: false
+scene: kitchen
+situation: "There's a card in the parcel: \"Leave us 5 stars, and we'll send you £10!\" The thing you bought is all right."
+question: "What is the best call?"
+options:
+  - text: "Leave five stars, but only because you do like it."
+    call: okay
+    why: "Your view is honest. Someone reading it still doesn't know that you were paid."
+  - text: "Take the £10. It's only a review."
+    call: risky
+    why: "Someone else will spend their money because of it. Shops in the UK aren't allowed to buy hidden reviews like this."
+  - text: "Skip the £10, and tell the site about the card."
+    call: best
+    why: "The site can look into the seller. If you leave a review, say what you really think of it."
+principle: "A review that was paid for misleads the next person."

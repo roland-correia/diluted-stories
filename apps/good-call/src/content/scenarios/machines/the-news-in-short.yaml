@@ -1,0 +1,21 @@
+set: machines
+category: answers
+order: 4
+minAge: 13
+title: "The news in short"
+topic: "News from a chatbot"
+draft: false
+scene: busstop
+situation: "You ask an AI app what happened in the news today. It gives you three neat lines, and says they're from the BBC."
+question: "What is the best call?"
+options:
+  - text: "Ask it for its sources."
+    call: okay
+    why: "A good habit. The sources can be wrong too, so you still have to open them."
+  - text: "Open the story it names, and read that."
+    call: best
+    why: "In a study in 18 countries in 2025, 45% of answers about the news had a serious problem. Many gave the wrong source."
+  - text: "Tell your friends what the BBC says."
+    call: risky
+    why: "You know what the app says the BBC says. That's one step further away, and steps are where mistakes get in."
+principle: "If it matters, read the original."

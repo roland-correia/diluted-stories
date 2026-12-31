@@ -1,0 +1,21 @@
+set: facts
+category: numbers
+order: 2
+minAge: 13
+title: "Nine out of ten"
+topic: "Small surveys"
+draft: false
+scene: shop
+situation: "\"Nine out of ten people saw clearer skin!\" The small print says: \"29 of 32 people, who were given it free.\""
+question: "What does that tell you?"
+options:
+  - text: "You have a 90% chance of clearer skin."
+    call: risky
+    why: "It can't tell you that. Nobody checked how many would have had clearer skin anyway, without the cream."
+  - text: "It probably works for some people."
+    call: okay
+    why: "It might. Skin often gets better by itself, though, and this doesn't show what the cream did."
+  - text: "29 people who got something free said something nice about it."
+    call: best
+    why: "That's all it is. To know if it works, you'd compare people who used it with people who didn't."
+principle: "Ask how many people, who chose them, and what they were compared with."

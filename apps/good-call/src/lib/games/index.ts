@@ -6,9 +6,10 @@
 // The website and the app run this same code, so a game is the same on both.
 //   types.ts      what a question is made of
 //   patterns, numbers, checking, rota, budget, deals, payslip,
-//   odds, profit                                                 made fresh each time, from a seed
+//   odds, profit, charts                                         made fresh each time, from a seed
 //   reading, inbox, customers, interview, emails, detective,
-//   signals, fairness, safety, reframe, rescue, founder          written, with a reason for every answer
+//   signals, fairness, safety, reframe, rescue, founder, labels,
+//   headlines                                                    written, with a reason for every answer
 //   words                                                        the key words from the modules
 //   practice.ts   what to ask next, how hard, and what comes back
 //   record.ts     what is kept on the device
@@ -17,6 +18,7 @@
 import { sets } from '../site';
 import type { SpaceId } from '../spaces';
 import { budgetLevels, budgetSkills, makeBudget } from './budget';
+import { chartInWords, chartsLevels, chartsSkills, makeChart } from './charts';
 import { checkLevels, checkSkills, makeCheck } from './checking';
 import { customerBank, customerSkills } from './customers';
 import { dealLevels, dealSkills, makeDeal } from './deals';
@@ -24,8 +26,10 @@ import { detectiveBank, detectiveSkills } from './detective';
 import { emailBank, emailSkills } from './emails';
 import { fairnessBank, fairnessSkills } from './fairness';
 import { founderBank, founderSkills } from './founder';
+import { headlinesBank, headlinesSkills } from './headlines';
 import { inboxBank, inboxSkills } from './inbox';
 import { interviewChoices, interviewOrders, interviewSkills } from './interview';
+import { labelsBank, labelsSkills } from './labels';
 import { numberLevels, numberSkills, makeNumber } from './numbers';
 import { makeOdds, oddsLevels, oddsSkills } from './odds';
 import { describe, makePattern, patternLevels, patternSkills } from './patterns';
@@ -42,6 +46,7 @@ import type { ChoiceQuestion, GameId, Level, Question } from './types';
 import { isWords, makeWord, wordSkills } from './words';
 
 export * from './types';
+export { chartInWords, chartValue } from './charts';
 export { describe } from './patterns';
 export { randomFrom } from './random';
 export { isWords, setWords, type SpaceWord } from './words';
@@ -395,6 +400,58 @@ export const games: Game[] = [
   },
   words('business', WORDS_ICON),
 
+  // ---------------------------------------------------------------- media
+  {
+    id: 'labels',
+    name: 'Labels',
+    space: 'media',
+    added: '2026-12-31',
+    blurb: 'An advert, an opinion, a report or a joke?',
+    why: 'They all look alike in a feed. In the UK, only around half of people could say for sure that a creator\'s advert was one.',
+    tips: ['Ask what it wants you to do next.', 'Best, worst, should: words like these are somebody\'s view.', 'Look at who posted it before you decide.'],
+    module: 'influence/ads',
+    icon: '<path d="M4 6.8C4 5.3 5.3 4 6.8 4h4.7c.7 0 1.4.3 1.9.8l6 6c1.1 1.1 1.1 2.8 0 3.9l-4.7 4.7c-1.1 1.1-2.8 1.1-3.9 0l-6-6c-.5-.5-.8-1.2-.8-1.9z"/><circle cx="8.6" cy="8.6" r="1.3"/><path d="M11.8 14.3l2.5-2.5"/>',
+    skills: labelsSkills,
+    round: 5,
+    seconds: 45,
+    sources: [
+      { name: 'Advertising Standards Authority, Influencer ads should be clearly labelled (2026)', url: 'https://www.asa.org.uk/news/public-want-influencer-ads-to-be-clearly-labelled-new-research-shows.html' },
+      { name: 'GOV.UK, Social media endorsements', url: 'https://www.gov.uk/government/publications/social-media-endorsements-guide-for-influencers/social-media-endorsements-being-transparent-with-your-followers' },
+    ],
+  },
+  {
+    id: 'charts',
+    name: 'Charts',
+    space: 'media',
+    added: '2026-12-31',
+    blurb: 'It looks twice as big. Is it?',
+    why: 'Adverts, news and politicians all use charts, averages and risks. The numbers can be right, and still give you the wrong idea.',
+    tips: ['Look at where the scale starts before you look at the bars.', 'When something doubles, ask from what, to what.', 'Use a calculator. Everybody does.'],
+    module: 'facts/numbers',
+    icon: '<path d="M5 4v15.5h15"/><path d="M8.5 8h9M8.5 12h5M8.5 16h7.5"/>',
+    skills: chartsSkills,
+    round: 5,
+    seconds: 90,
+  },
+  {
+    id: 'headlines',
+    name: 'Headlines',
+    space: 'media',
+    added: '2026-12-31',
+    blurb: 'You know what happened. Which headline is fair?',
+    why: 'Many people read the headline and nothing else. Knowing how they stretch a story helps you to see it when you don\'t know the facts.',
+    tips: ['Check that it has the same numbers in it as the story.', 'Ask what the person really did: said, asked, or "slammed"?', 'If two things go together, one didn\'t have to cause the other.'],
+    module: 'facts/sharing',
+    icon: '<path d="M4 5.5h12.5V18c0 1.1.9 2 2 2H6c-1.1 0-2-.9-2-2z"/><path d="M16.5 9.5H20.5V18c0 1.1-.9 2-2 2"/><path d="M7 9h6.5M7 12.5h6.5M7 16h4"/>',
+    skills: headlinesSkills,
+    round: 5,
+    seconds: 45,
+    sources: [
+      { name: 'Full Fact, Misinformation toolkit', url: 'https://fullfact.org/toolkit/getting-started-with-the-misinformation-toolkit/' },
+    ],
+  },
+  words('media', WORDS_ICON),
+
   // ---------------------------------------------------------------- parenting
   {
     id: 'safety',
@@ -467,6 +524,7 @@ const made: Partial<Record<GameId, { at: Record<Level, string[]>; make: (skill: 
   payslip: { at: payslipLevels, make: (skill, level, seed) => makePayslip(skill, level, randomFrom(seed), seed) },
   odds: { at: oddsLevels, make: (skill, level, seed) => makeOdds(skill, level, randomFrom(seed), seed) },
   profit: { at: profitLevels, make: (skill, level, seed) => makeProfit(skill, level, randomFrom(seed), seed) },
+  charts: { at: chartsLevels, make: (skill, level, seed) => makeChart(skill, level, randomFrom(seed), seed) },
 };
 
 type Written = { id: string; skill: string; level: Level; build: (seed: string) => Question };
@@ -492,6 +550,8 @@ export const written: Partial<Record<GameId, Written[]>> = {
   fairness: choices(fairnessBank),
   reframe: choices(reframeBank),
   founder: choices(founderBank),
+  labels: choices(labelsBank),
+  headlines: choices(headlinesBank),
   rescue: [
     ...rescueOrders.map((q) => ({ id: q.id, skill: q.skill, level: q.level, build: (seed: string): Question => ({ ...q, shown: jumbled(q.items.length, `${q.id}/${seed}`) }) })),
     ...choices(rescueChoices),
@@ -523,6 +583,7 @@ export function makeQuestion(game: GameId, skill: string, level: Level, seed: st
 export function spoken(q: Question): string[] {
   const out = [...(q.scene ?? [])];
   if (q.table) out.push(q.table.caption + '.', ...q.table.rows.map((row) => `${row.map((cell, i) => (i ? `${q.table!.head[i]}: ${cell}` : cell)).join(', ')}.`));
+  if (q.chart) out.push(...chartInWords(q.chart));
   if (q.chat) out.push(...q.chat.lines.map((line) => `${line.from === 'me' ? 'You' : q.chat!.with.split(',')[0]}: ${line.text}`));
   if (q.figures) out.push(...q.figures.items.map((f) => `${describe(f)}.`));
   if (q.kind === 'rota') out.push(...q.clues.map((c) => c.text));

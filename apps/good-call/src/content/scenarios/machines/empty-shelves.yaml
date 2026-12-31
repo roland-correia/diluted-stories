@@ -1,0 +1,21 @@
+set: machines
+category: pictures
+order: 2
+minAge: 13
+title: "Empty shelves"
+topic: "Real photo, wrong day"
+draft: false
+scene: shop
+situation: "A photo of empty supermarket shelves is going round, with the words \"London, this morning\"."
+question: "What is the best call?"
+options:
+  - text: "Put it into an image search, and see when it first appeared."
+    call: best
+    why: "Old photos come back with new captions all the time. An image search can show you that this one is years old."
+  - text: "Ask someone who lives in London."
+    call: okay
+    why: "They can tell you about their own shop. They can't tell you where the photo was taken."
+  - text: "Go and stock up tonight, before the shelves are the same where you live."
+    call: risky
+    why: "That's how shelves get emptied. One photo with no name and no date isn't a reason."
+principle: "A real photo with the wrong date on it is still false."

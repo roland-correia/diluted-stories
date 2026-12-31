@@ -31,7 +31,7 @@ const turn = <T>(list: readonly T[], n: number): T => list[((n % list.length) + 
  * time, and all of them fine from 13. Conversations are left out, as they can't be made to
  * six questions, and so are the word games, which depend on someone's age.
  */
-export const CHALLENGES: GameId[] = ['budget', 'signals', 'patterns', 'detective', 'fairness', 'numbers', 'deals', 'emails', 'checking', 'payslip', 'reading', 'inbox', 'interview', 'profit', 'rescue', 'odds', 'founder', 'reframe'];
+export const CHALLENGES: GameId[] = ['budget', 'signals', 'patterns', 'detective', 'fairness', 'numbers', 'deals', 'emails', 'checking', 'payslip', 'reading', 'inbox', 'interview', 'profit', 'rescue', 'odds', 'founder', 'reframe', 'labels', 'charts', 'headlines'];
 export const challengeGame = (now = new Date()): GameId => turn(CHALLENGES, weekNumber(now));
 
 export const isNew = (added: string, now = new Date()): boolean => {

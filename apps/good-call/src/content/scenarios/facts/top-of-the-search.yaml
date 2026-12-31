@@ -1,0 +1,21 @@
+set: facts
+category: sources
+order: 2
+minAge: 13
+title: "Top of the search"
+topic: "Paid results"
+draft: false
+scene: bedroom
+situation: "You search for the best running shoes. The first four results say \"Sponsored\"."
+question: "Why are they at the top?"
+options:
+  - text: "Somebody paid for them to be there."
+    call: best
+    why: "Being first was bought, not earned. When Ofcom asked 8 to 17-year-olds in 2026, only about four in ten chose this and nothing else."
+  - text: "They're the best match, or the most popular."
+    call: risky
+    why: "That's what the top spot looks like. Scroll past the paid ones, and the ordinary results start underneath."
+  - text: "They have the words you typed in them."
+    call: okay
+    why: "That's partly how adverts are chosen. The place at the top still goes to someone who pays for it."
+principle: "The top of a search can be bought. Look for the word \"Sponsored\"."

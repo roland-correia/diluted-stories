@@ -1,0 +1,21 @@
+set: influence
+category: reviews
+order: 3
+minAge: 13
+title: "What to write"
+topic: "A useful review"
+draft: false
+scene: bedroom
+situation: "The lamp you ordered is good. It came nine days late, and nobody told you why."
+question: "What helps the next person most?"
+options:
+  - text: "\"Good lamp, bright enough to read by. It came nine days late, with no message.\""
+    call: best
+    why: "Both halves are true, and both are useful. Someone who needs it by Friday will thank you."
+  - text: "One star: \"NEVER AGAIN!!!\""
+    call: risky
+    why: "The lamp is good, and nobody would know. One angry star says how you felt, not what happened."
+  - text: "Three stars, and no words."
+    call: okay
+    why: "It's a fair score. Nobody can tell if the lamp was bad or the van was slow."
+principle: "Write the review you'd want to read."

@@ -44,6 +44,7 @@ export { KIND_LOOK } from '../../../../apps/good-call/src/lib/kind-look';
 export { SCAM_GROUPS, SCAM_READERS, SCAMS_CHECKED, scams, scamSources, type Scam, type ScamGroup, type ScamReader } from '../../../../apps/good-call/src/lib/scam-library';
 export { care, COMMUNITY_AGE, rules, starters } from '../../../../apps/good-call/src/lib/community';
 export {
+  chartValue,
   describe,
   gameOf,
   games,

@@ -1,0 +1,21 @@
+set: machines
+category: pictures
+order: 3
+minAge: 16
+title: "They say it's AI"
+topic: "When someone calls it fake"
+draft: false
+scene: living
+situation: "A video shows a famous person saying something awful. Their team says it was made with AI."
+question: "What is the best call?"
+options:
+  - text: "Run the clip through an AI detector."
+    call: okay
+    why: "It can be a clue. Detectors get it wrong both ways: in 2026 one flagged photos that seem to have been real."
+  - text: "Decide by whether you like them."
+    call: risky
+    why: "That's how most people do it, and it's how both kinds of lie get through."
+  - text: "Wait for someone independent to look into it."
+    call: best
+    why: "Real clips get called fake too, as it's an easy way out. Reporters and fact-checkers can trace the original."
+principle: "\"It's AI\" is a claim as well. It needs checking like any other."

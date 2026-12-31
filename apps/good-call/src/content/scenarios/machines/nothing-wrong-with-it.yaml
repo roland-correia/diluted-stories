@@ -1,0 +1,21 @@
+set: machines
+category: pictures
+order: 1
+minAge: 13
+title: "Nothing wrong with it"
+topic: "Spotting AI pictures"
+draft: false
+scene: living
+situation: "Someone sends you a photo of a shark in a flooded street. You zoom in, looking for odd hands and strange writing. You can't find any."
+question: "What is the best call?"
+options:
+  - text: "It must be real, then."
+    call: risky
+    why: "The mistakes people used to look for are going. Not finding one tells you very little."
+  - text: "Keep zooming in until you're certain."
+    call: okay
+    why: "Practice helps a bit. Still, in a study of 761 adults, people spotted new AI pictures 54% of the time, and tossing a coin gets you 50%."
+  - text: "Find out where it came from."
+    call: best
+    why: "Who took it, where and when? A real photo has someone who can answer that, and usually others taken at the same moment."
+principle: "You can't always see a fake. You can ask where it came from."

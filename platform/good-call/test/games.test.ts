@@ -269,6 +269,59 @@ test('odds: right when worked out again, and nobody comes out ahead for long', (
   }
 });
 
+test('charts: right when worked out again from the bars and the words, and every scale is honest about itself', () => {
+  for (const q of made('charts')) {
+    const said = q.scene.join(' ');
+    const c = q.chart;
+    const texts = q.options.map((o: any) => o.text);
+    assert.equal(new Set(texts).size, texts.length, `${q.id}: ${texts}`);
+    assert.ok(texts.length >= 3, `${q.id}: ${texts}`);
+    assert.equal(rightOf(q).length, 1, q.id);
+    assert.ok(texts.every((t: string) => !/-\d|\.\d/.test(t)), `${q.id}: ${texts}`);
+    const right = rightOf(q)[0].text;
+    if (c) {
+      assert.ok(Number.isInteger(c.from) && c.from >= 0 && c.to > c.from, `${q.id}: ${c.from} to ${c.to}`);
+      for (const bar of c.bars) assert.ok(Number.isInteger(bar.value) && bar.value > c.from && bar.value <= c.to, `${q.id}: ${bar.value} is off the chart`);
+      assert.equal(new Set(c.bars.map((b: any) => b.label)).size, c.bars.length, q.id);
+      if (c.unit === '%') assert.ok(c.to <= 100, `${q.id}: more than all of them`);
+    }
+    const [low, high] = c?.bars.map((b: any) => b.value) ?? [];
+    if (q.skill === 'read') {
+      const [a, b] = c.bars.filter((bar: any) => q.ask.includes(bar.label)).sort((x: any, y: any) => q.ask.indexOf(x.label) - q.ask.indexOf(y.label));
+      assert.equal(c.from, 0, q.id);
+      assert.equal(num(right), a.value - b.value, q.id);
+    }
+    if (q.skill === 'start') {
+      const looks = (high - c.from) / (low - c.from);
+      assert.ok([2, 3, 4].includes(looks), `${q.id}: one bar is ${looks} times the other`);
+      const said = { 2: 'twice', 3: 'three times', 4: 'four times' }[looks as 2 | 3 | 4];
+      assert.ok(c.from > 0 && JSON.stringify([q.ask, q.options]).toLowerCase().includes(said), `${q.id}: ${said}`);
+      assert.equal(Number(right.match(/\d+/)![0]), q.level === 3 ? ((high - low) / low) * 100 : high - low, q.id);
+    }
+    if (q.skill === 'share') {
+      const sizes = (said.match(/[\d,]+/g) ?? []).map(num);
+      const rates = c.bars.map((b: any, i: number) => b.value / sizes[i]);
+      const more = rates.indexOf(Math.max(...rates));
+      assert.notEqual(rates[0], rates[1], q.id);
+      assert.equal(right, c.bars[more].label, q.id);
+      assert.notEqual(c.bars.map((b: any) => b.value).indexOf(Math.max(low, high)), more, `${q.id}: the longer bar gives it away`);
+    }
+    if (q.skill === 'average') {
+      const paid = c.bars.map((b: any) => b.value).sort((a: number, b: number) => a - b);
+      assert.equal(moneyIn(said)[0], (total(paid) / paid.length) * 1000, q.id);
+      assert.ok(!paid.includes(total(paid) / paid.length), `${q.id}: somebody is paid the average`);
+      assert.equal(num(right), paid[(paid.length - 1) / 2] * 1000, q.id);
+    }
+    if (q.skill === 'risk') {
+      const [was, of, now, ofToo] = said.match(/from (\d+) in ([\d,]+) people to (\d+) in ([\d,]+)/)!.slice(1).map(num);
+      assert.equal(of, ofToo, q.id);
+      assert.equal(now / was, /doubles/.test(said) ? 2 : 3, q.id);
+      assert.equal(num(right), ((now - was) * num(q.ask.match(/If ([\d,]+) people/)![1])) / of, q.id);
+    }
+  }
+  spread('charts', 'share');
+});
+
 test('words: four different words, one of them right, and close ones at the hardest level', () => {
   for (const { id, skills } of g.games.filter((game: any) => g.isWords(game.id))) {
     assert.deepEqual(g.skillsAt(id, 1).sort(), Object.keys(skills).sort(), `${id}: a group with no words`);
@@ -340,7 +393,7 @@ test('written questions: ids are unique, one best answer, and every option has a
     }
   }
   // The best answer is not always in the same place.
-  for (const game of ['customers', 'emails', 'signals', 'safety', 'fairness', 'reframe', 'founder']) {
+  for (const game of ['customers', 'emails', 'signals', 'safety', 'fairness', 'reframe', 'founder', 'labels', 'headlines']) {
     const choices = g.written[game].flatMap((w: any) => ['a', 'b', 'c', 'd', 'e', 'f'].map((s) => w.build(s)));
     const at = [0, 1, 2].map((i) => choices.filter((q: any) => q.options[i].call === 'best').length);
     assert.ok(Math.min(...at) > choices.length / 6, `${game}: best answers by place: ${at}`);

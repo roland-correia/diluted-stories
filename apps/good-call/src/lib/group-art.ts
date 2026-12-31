@@ -23,6 +23,32 @@ export const groupArt: Record<SetId, string> = {
     <path d="M100 54S76 40 76 26a12 12 0 0 1 24-5 12 12 0 0 1 24 5c0 14-24 28-24 28z" fill="#fff6ea" ${line}/>
     <path d="M12 174h176" ${thin}/>`,
 
+  // A page, looked at closely.
+  facts: `
+    <path d="M34 20h86l26 26v124H34z" fill="#fff6ea" ${line}/>
+    <path d="M120 20v26h26" ${thin}/>
+    <path d="M54 62h50M54 84h36M54 106h26" ${thin}/>
+    <path d="M140 146l36 36" fill="none" stroke="${INK}" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="114" cy="122" r="38" fill="#7db7ff" ${line}/>
+    <path d="m98 123 11 12 21-24" ${thin}/>`,
+
+  // A machine with a lot to say.
+  machines: `
+    <path d="M100 44V22" ${thin}/>
+    <circle cx="100" cy="18" r="9" fill="#ff7d92" ${line}/>
+    <path d="M44 44h112a18 18 0 0 1 18 18v66a18 18 0 0 1-18 18h-36l-26 32v-32H44a18 18 0 0 1-18-18V62a18 18 0 0 1 18-18z" fill="#7db7ff" ${line}/>
+    <circle cx="72" cy="88" r="13" fill="#fff6ea" ${line}/>
+    <circle cx="128" cy="88" r="13" fill="#fff6ea" ${line}/>
+    <path d="M78 120c12 9 32 9 44 0" ${thin}/>
+    <path d="M26 82H12v28h14M174 82h14v28h-14" ${thin}/>`,
+
+  // A magnet for your attention.
+  influence: `
+    <path d="M40 88a60 60 0 0 1 120 0v62h-38V90a22 22 0 0 0-44 0v60H40z" fill="#ff7d92" ${line}/>
+    <path d="M40 120h38v32H40zM122 120h38v32h-38z" fill="#fff6ea" ${line}/>
+    <path d="M59 168v14M100 160v22M141 168v14" ${thin}/>
+    <path d="M22 60 10 50M178 60l12-10M100 14V4" ${thin}/>`,
+
   // A ball of thread, coming undone.
   mind: `
     <circle cx="86" cy="92" r="62" fill="#ff9db3" ${line}/>

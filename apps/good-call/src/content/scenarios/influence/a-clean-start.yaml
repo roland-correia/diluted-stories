@@ -1,0 +1,21 @@
+set: influence
+category: feeds
+order: 2
+minAge: 13
+title: "A clean start"
+topic: "Resetting a feed"
+draft: false
+scene: desk
+situation: "Your feed leaves you feeling worse every time. You don't want to lose your account or your friends."
+question: "What is the best call?"
+options:
+  - text: "Follow some accounts that you like."
+    call: okay
+    why: "That adds some good. What's already in there keeps coming too, for a while."
+  - text: "Reset what it recommends, or clear your watch history."
+    call: best
+    why: "Most big apps have this in their settings. Your friends stay, and it starts to learn about you again from what you choose now."
+  - text: "Delete your account, and start again with a new one."
+    call: risky
+    why: "You'd lose your photos and your friends to fix something that a setting can do."
+principle: "You can teach a feed again. Start in the settings."

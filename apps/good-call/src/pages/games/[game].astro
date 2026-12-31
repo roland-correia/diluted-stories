@@ -138,7 +138,7 @@ const title = game && isWords(game.id) ? `${game.name}: ${space.name}` : look.na
           </details>
         )
       }
-      {game && space.note && ['wellbeing', 'money', 'business', 'parenting'].includes(space.id) && <p class="fine">{space.note}</p>}
+      {game && space.note && ['wellbeing', 'money', 'business', 'media', 'parenting'].includes(space.id) && <p class="fine">{space.note}</p>}
     </section>
 
     <div class="game-play" data-game-play hidden></div>

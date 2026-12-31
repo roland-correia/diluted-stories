@@ -3,7 +3,7 @@ import type { SpaceId } from './spaces';
 export const SITE_NAME = 'Good Call';
 export const TAGLINE = 'Practise the call before it counts.';
 export const DESCRIPTION =
-  'Short, realistic situations on relationships, wellbeing, money, work, business, parenting and equality. Choose what you would do, then see why each choice helps or harms. No timer and no account.';
+  'Short, realistic situations on relationships, wellbeing, money, work, business, media, parenting and equality. Choose what you would do, then see why each choice helps or harms. No timer and no account.';
 
 // How Good Call is organised: a space (src/lib/spaces.ts) holds groups, and a group holds
 // modules. A visitor picks a space, then a module. A group is only a heading that keeps
@@ -48,6 +48,10 @@ export const sets = {
   rights: { name: 'Rights', full: 'Your rights at work: pay, breaks, holiday, sick pay and contracts', blurb: 'Pay, breaks and contracts', space: 'work' },
   routes: { name: 'Routes', full: 'What comes next: university, an apprenticeship, work or your own business', blurb: 'Uni, training, work or your own', space: 'work' },
   study: { name: 'Study', full: 'Studying: revision, focus, exams and AI', blurb: 'Revise, focus and sit exams', space: 'work' },
+  // Media
+  facts: { name: 'Checking', full: 'Checking what you read: sources, sharing, numbers and conspiracy theories', blurb: 'Who says so, and is it true?', space: 'media' },
+  machines: { name: 'AI', full: 'AI: answers, pictures and advice', blurb: 'Answers, pictures and advice', space: 'media' },
+  influence: { name: 'Influence', full: 'What tries to steer you: adverts, feeds, pushy design and reviews', blurb: 'Adverts, feeds and pushy design', space: 'media' },
   // Business
   starting: { name: 'Starting', full: 'An idea, testing it, what to charge and paying for it', blurb: 'An idea, a test and a price', space: 'business' },
   running: { name: 'Running', full: 'Selling, looking after customers, records and rules', blurb: 'Sell, look after people, keep up', space: 'business' },
@@ -208,6 +212,23 @@ export const categories: Record<SetId, Record<string, Category>> = {
     focus: { name: 'Focus', full: 'Getting started, phones and breaks', blurb: 'Getting started, phones and breaks' },
     exams: { name: 'Exams', full: 'Nerves, sleep and the day itself', blurb: 'Nerves, sleep and the day itself' },
     ai: { name: 'AI', full: 'Using AI to learn, and the rules for coursework', blurb: 'Help that helps, and the rules' },
+  },
+  facts: {
+    sources: { name: 'Sources', full: 'Finding out who is behind it', blurb: 'Who is behind it, and who agrees' },
+    sharing: { name: 'Sharing', full: 'What to check before you pass something on', blurb: 'What to check before you pass it on' },
+    numbers: { name: 'Numbers', full: 'Risks, surveys and charts in the news', blurb: 'Risks, surveys and charts' },
+    theories: { name: 'Theories', full: 'Conspiracy theories, and people who believe them', blurb: 'Secret plots, and people who believe them' },
+  },
+  machines: {
+    answers: { name: 'Answers', full: 'When a chatbot sounds sure, and is wrong', blurb: 'When it sounds sure, and is wrong' },
+    pictures: { name: 'Pictures', full: 'Pictures and videos that may not be real', blurb: 'What you can and can\'t tell by looking' },
+    advice: { name: 'Advice', full: 'Asking AI about your health, your rights or your feelings', blurb: 'Health, rights, feelings and secrets' },
+  },
+  influence: {
+    ads: { name: 'Adverts', full: 'Adverts that don\'t look like adverts', blurb: 'The ones that don\'t look like it' },
+    feeds: { name: 'Feeds', full: 'How a feed chooses, and how to change it', blurb: 'How it chooses, and how to change it' },
+    nudges: { name: 'Nudges', full: 'Countdown clocks, free trials and other pushy design', blurb: 'Countdowns, free trials and ticked boxes' },
+    reviews: { name: 'Reviews', full: 'Reviews: fake ones, paid ones and useful ones', blurb: 'Fake ones, paid ones and useful ones' },
   },
   starting: {
     ideas: { name: 'Ideas', full: 'Finding an idea people would pay for', blurb: 'Problems people want solved' },

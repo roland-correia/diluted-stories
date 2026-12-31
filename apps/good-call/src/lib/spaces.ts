@@ -5,7 +5,7 @@
 // Anyone can switch off a section they are not interested in (under Aa, "Sections").
 // The choice is kept in gc-settings as `off`, a list of section ids.
 
-export type SpaceId = 'relationships' | 'wellbeing' | 'money' | 'work' | 'business' | 'parenting' | 'equality';
+export type SpaceId = 'relationships' | 'wellbeing' | 'money' | 'work' | 'business' | 'media' | 'parenting' | 'equality';
 export type ChannelId = 'games' | 'articles' | 'opportunities' | 'library' | 'community';
 
 export interface Channel {
@@ -124,6 +124,17 @@ export const spaces: Space[] = [
     minAge: 13,
     channels: ['games', 'articles'],
     note: "The rules on tax, refunds and registering are the UK's. Elsewhere, look for your government's own page on starting a business.",
+  },
+  {
+    id: 'media',
+    name: 'Media',
+    blurb: 'News, AI, adverts and what to believe',
+    colour: { light: '#8c2f83', dark: '#f0a9e6' },
+    banner: { back: '#f2a3e4', ink: '#30082b', light: '#f8c3ef', deep: '#e07fd0' },
+    icon: '<path d="M8 5.5h12v11a2 2 0 0 1-2 2H6"/><path d="M4 9h4v7.5a2 2 0 0 1-4 0z"/><path d="M11 9h6M11 12h6M11 15h3.5"/>',
+    minAge: 13,
+    channels: ['games', 'articles'],
+    note: "The rules on adverts, reviews and subscriptions are the UK's. Everything else works anywhere.",
   },
   {
     id: 'parenting',
