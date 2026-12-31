@@ -1,0 +1,21 @@
+set: starting
+category: ideas
+order: 1
+minAge: 13
+title: "Waiting for the big one"
+topic: "Finding an idea"
+draft: false
+scene: desk
+situation: "You want to start something of your own, but you're waiting for an idea nobody has ever had."
+question: "What is the best call?"
+options:
+  - text: "Look for a small problem people near you already have, and fix it."
+    call: best
+    why: "Most businesses do an ordinary thing well, for people who need it done. Muddy trainers, dogs that need walking and phones that need fixing are all ideas."
+  - text: "Copy something that's working somewhere else."
+    call: okay
+    why: "A good place to look. Copy the idea, not their name, pictures or words, and work out what people near you would want done differently."
+  - text: "Keep waiting until it comes."
+    call: risky
+    why: "Ideas usually turn up while you're doing something. The people with good ones have mostly had a lot of ordinary ones first."
+principle: "Look for a problem, not for a brainwave."

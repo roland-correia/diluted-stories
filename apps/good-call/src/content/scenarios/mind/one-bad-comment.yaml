@@ -1,0 +1,21 @@
+set: mind
+category: thoughts
+order: 4
+minAge: 13
+title: "The one bad comment"
+topic: "Ignoring the good"
+draft: false
+scene: desk
+situation: "You posted a song you wrote. Ten people liked it and one said it was boring. You can only think about the one."
+question: "What is the best call?"
+options:
+  - text: "Write down what the others said too, then see if the one has a point."
+    call: best
+    why: "Minds are quick to hold on to the bad and drop the good. Putting all eleven side by side gives you the real picture, and maybe one useful idea."
+  - text: "Delete the song."
+    call: risky
+    why: "That lets one person's afternoon outvote ten others. You'd also lose the thing you made."
+  - text: "Tell yourself the one person has no taste."
+    call: okay
+    why: "It takes the sting out for a while. It also throws away anything useful they said, and it's still the one you're thinking about."
+principle: "Count all of the evidence, not only the part that hurts."

@@ -1,0 +1,21 @@
+set: starting
+category: pricing
+order: 2
+minAge: 13
+title: "Mates' rates"
+topic: "Asking for the full price"
+draft: false
+scene: school
+situation: "You design posters for £40. A friend asks if you'd do one for £10, \"as a mate\"."
+question: "What is the best call?"
+options:
+  - text: "Do it for £10, just this once, because you've been friends for years."
+    call: okay
+    why: "It's generous, and that's your choice to make. \"Just this once\" tends to get around, so tell them what it normally costs."
+  - text: "Do it for nothing, and hope it brings in work."
+    call: risky
+    why: "People value what they pay for. Free work mostly brings in people who are looking for free work."
+  - text: "\"It's £40. For £10 I could do you something simpler.\""
+    call: best
+    why: "You've kept your price, and still offered something. A friend who wants you to do well will understand."
+principle: "Lower what you do, not what you're worth."

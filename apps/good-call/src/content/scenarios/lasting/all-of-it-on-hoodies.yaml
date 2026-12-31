@@ -1,0 +1,21 @@
+set: lasting
+category: partners
+order: 3
+minAge: 13
+title: "All of it on hoodies"
+topic: "Disagreeing"
+draft: false
+scene: shop
+situation: "You and your business partner have £200. They want to spend it all on hoodies. You're not sure they'll sell."
+question: "What is the best call?"
+options:
+  - text: "Buy ten first, and agree what would make you buy more."
+    call: best
+    why: "Neither of you knows yet, so let the first ten decide. You've set the rule together, before anyone is proved right."
+  - text: "Let them do it. It isn't worth having an argument about it."
+    call: risky
+    why: "If it goes wrong, you'll have lost the money and have the argument as well. You're allowed to say you're not sure."
+  - text: "Say no, and keep the £200."
+    call: okay
+    why: "It's safe. You might also be turning down a good idea, and they'll feel it was your decision, not one you made together."
+principle: "When you can't agree, run a small test."

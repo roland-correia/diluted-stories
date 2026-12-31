@@ -1,0 +1,21 @@
+set: lasting
+category: setbacks
+order: 1
+minAge: 13
+title: "The third quiet month"
+topic: "When to stop"
+draft: false
+scene: desk
+situation: "Your business did well at first. This is the third quiet month in a row, and you're putting in your own money to keep it going."
+question: "What is the best call?"
+options:
+  - text: "Borrow some money, to get through it."
+    call: risky
+    why: "A loan buys time, and it doesn't bring customers back. If nothing changes, you end up with the same problem and a debt."
+  - text: "Pick a date and a number now, and stop or change if you don't reach it."
+    call: best
+    why: "\"If I haven't sold 20 by the end of March, I'll stop.\" Deciding while you're calm means you're not deciding every bad evening."
+  - text: "Keep going. Things usually pick up."
+    call: okay
+    why: "Sometimes they do. Without a date to decide by, though, \"a bit longer\" can cost you a year."
+principle: "Decide how it ends before you're too tired to decide."

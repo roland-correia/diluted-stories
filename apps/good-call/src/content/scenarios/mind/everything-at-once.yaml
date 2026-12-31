@@ -1,0 +1,21 @@
+set: mind
+category: stress
+order: 1
+minAge: 13
+title: "Everything at once"
+topic: "Feeling overwhelmed"
+draft: false
+scene: desk
+situation: "It's Sunday night. You have two pieces of homework, a test on Tuesday and a message you still haven't answered. Your heart is racing, and you can't start any of it."
+question: "What is the best call?"
+options:
+  - text: "Start with the biggest one, to get it over with."
+    call: okay
+    why: "Starting anywhere beats not starting. The biggest job is also the hardest to begin when your head is full, so this often ends in more staring at the page."
+  - text: "Write it all down, then do one small thing on the list."
+    call: best
+    why: "On paper it's four jobs, not a cloud. Taking control of one small part is a good way to bring stress down, and it makes the next part easier to start."
+  - text: "Leave it all for now, and come back to it once you feel a bit calmer."
+    call: risky
+    why: "Putting it off feels better for an hour. Afterwards the list is still there, with less time to do it in."
+principle: "You can't do everything at once. You can do one thing."

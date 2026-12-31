@@ -1,0 +1,21 @@
+set: talking
+category: asking
+order: 2
+minAge: 13
+title: "Ten minutes with the doctor"
+topic: "Seeing a GP"
+draft: false
+scene: clinic
+situation: "You have a GP appointment about how you've been feeling. You're scared you'll freeze."
+question: "What is the best call?"
+options:
+  - text: "Write down what's been happening and for how long, and hand it over if you need to."
+    call: best
+    why: "Ten minutes goes fast. A few lines on paper mean the important part gets said, even if your voice doesn't cooperate. You can bring someone with you, too."
+  - text: "Say it's about something else, and hope that the real reason comes up while you're there."
+    call: okay
+    why: "Lots of people do this. The time can run out before you get there, though. Try saying it first: \"It's about my mood.\""
+  - text: "Cancel, until you know exactly what's wrong."
+    call: risky
+    why: "Working out what's wrong is their job. You only need to say what it's been like."
+principle: "Write it down first. Then the hardest part is already done."

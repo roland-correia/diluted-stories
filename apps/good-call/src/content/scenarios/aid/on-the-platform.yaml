@@ -1,0 +1,21 @@
+set: aid
+category: collapse
+order: 1
+minAge: 13
+title: "On the platform"
+topic: "Someone isn't breathing normally"
+draft: false
+scene: train
+situation: "A man drops to the floor at the station. You shout and tap his shoulders, and he doesn't answer. He's making odd gasping noises."
+question: "What is the best call?"
+options:
+  - text: "Run and find a defibrillator, as that's the thing that could restart his heart."
+    call: okay
+    why: "A defibrillator could save him, but someone has to be pressing on his chest right now. Send somebody else for it, and stay with him."
+  - text: "Call 999 on speaker, and start pushing hard on the centre of his chest."
+    call: best
+    why: "Gasping now and then isn't normal breathing. It can be a sign that his heart has stopped. Pushing on his chest keeps blood moving until help arrives, and the call handler will talk you through it."
+  - text: "Roll him on to his side, and wait for the ambulance."
+    call: risky
+    why: "That's for someone who doesn't respond but is breathing normally. He isn't, and every minute without chest compressions makes it less likely that he'll live."
+principle: "Won't wake, and not breathing normally: call 999, and push."

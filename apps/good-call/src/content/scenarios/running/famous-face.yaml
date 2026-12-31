@@ -1,0 +1,21 @@
+set: running
+category: rules
+order: 2
+minAge: 13
+title: "A famous face on a T-shirt"
+topic: "Copying"
+draft: false
+scene: desk
+situation: "You've drawn a cartoon character everyone knows, and you want to print it on T-shirts to sell."
+question: "What is the best call?"
+options:
+  - text: "Write to the owner, and ask if you can."
+    call: okay
+    why: "That's the proper way to use it, and big companies nearly always say no or charge a lot. Have another idea ready."
+  - text: "Change the colours a bit, so it's not the same."
+    call: risky
+    why: "If people would still recognise it, changing the colours won't protect you. The owner can make you stop, and ask for the money you made."
+  - text: "Draw a character of your own."
+    call: best
+    why: "Then it belongs to you. In the UK, copyright in your own drawing is automatic, so nobody else can put it on a T-shirt without asking."
+principle: "Make your own. Then you're the one who's protected."

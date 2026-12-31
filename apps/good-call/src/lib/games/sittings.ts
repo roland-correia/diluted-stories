@@ -17,7 +17,7 @@ export const sittings: Record<Sitting['id'], Sitting> = {
   mix: {
     id: 'mix',
     name: 'Mix',
-    blurb: 'Five questions about work and money, each a different kind.',
+    blurb: 'Five questions on work, money and business, each a different kind.',
     why: 'Mixing the kinds is harder than doing one at a time, and it helps you remember for longer.',
     earns: `Finish a mix to collect ${POINTS.dailyMix} points, once a day.`,
     tips: ['Work out which kind of question it is before you start.', 'Read the explanation, even when you were right.', 'A missed day costs nothing. Come back when you can.'],

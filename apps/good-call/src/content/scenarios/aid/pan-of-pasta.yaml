@@ -1,0 +1,21 @@
+set: aid
+category: burns
+order: 1
+minAge: 13
+title: "The pan of pasta"
+topic: "Cooling a burn"
+draft: false
+scene: kitchen
+situation: "You're draining pasta, and boiling water goes over your hand."
+question: "What is the best call?"
+options:
+  - text: "Put butter or toothpaste on it."
+    call: risky
+    why: "Greasy things and creams can do more damage, and make an infection more likely. Nothing goes on a burn except cool water, then cling film."
+  - text: "Hold it under the tap for a minute or two, until it feels better."
+    call: okay
+    why: "Water is right, and a minute isn't enough. The burn carries on going deeper after the pain eases, so keep it there for the full 20."
+  - text: "Hold it under cool running water for 20 minutes."
+    call: best
+    why: "It's longer than you'd think, and it's the thing that makes the most difference. Cool, not icy. It still helps up to three hours later."
+principle: "Twenty minutes, cool running water. Put a song or two on and stay there."

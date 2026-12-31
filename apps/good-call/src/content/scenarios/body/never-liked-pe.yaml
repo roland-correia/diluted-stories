@@ -1,0 +1,21 @@
+set: body
+category: moving
+order: 1
+minAge: 13
+title: "Never liked PE"
+topic: "Finding something you like"
+draft: false
+scene: park
+situation: "You never liked PE, so you've decided that being active isn't for you."
+question: "What is the best call?"
+options:
+  - text: "Leave it to sporty people."
+    call: risky
+    why: "Moving isn't a club. It helps your mood and your sleep whether or not you can catch a ball."
+  - text: "Pick something you don't mind, such as walking with music, and start there."
+    call: best
+    why: "The best kind is the kind you'll do again. Dancing in your room, cycling to a friend's and carrying the shopping all count."
+  - text: "Join a gym."
+    call: okay
+    why: "Great if you like it. If you dreaded PE, a gym can feel like more of the same, and you may stop after two weeks."
+principle: "Being active isn't the same as being sporty."

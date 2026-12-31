@@ -1,0 +1,21 @@
+set: earning
+category: betting
+order: 1
+minAge: 13
+title: "One more box"
+topic: "Loot boxes"
+draft: false
+scene: bedroom
+situation: "You've spent £12 on mystery boxes in a game, hoping for one rare skin. You haven't got it. It feels like the next one has to be it."
+question: "What is the best call?"
+options:
+  - text: "Stop here. The next box doesn't know about the last one."
+    call: best
+    why: "Each box has the same small chance, however many you've opened. \"It has to be the next one\" is a feeling, and the game is built to give you it."
+  - text: "Keep going. You're due a good one."
+    call: risky
+    why: "Being due isn't a thing. You could open fifty and be no closer, and the money is gone either way."
+  - text: "Give yourself another £5, then stop for good."
+    call: okay
+    why: "A limit helps, if you keep to it. This one was set in the middle of wanting it badly, which is when limits tend to move."
+principle: "Every box is a fresh roll. The past ones don't count."

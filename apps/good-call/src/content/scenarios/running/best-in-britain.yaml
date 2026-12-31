@@ -1,0 +1,21 @@
+set: running
+category: selling
+order: 1
+minAge: 13
+title: "The best in Britain"
+topic: "Honest adverts"
+draft: false
+scene: desk
+situation: "You're writing your first post about your dog walking. \"The best in Britain\" sounds good."
+question: "What is the best call?"
+options:
+  - text: "Leave it in. Everybody says that kind of thing."
+    call: okay
+    why: "Most people skip over it, for exactly that reason. It takes up the space where something useful could go."
+  - text: "Say what you do, where, when and for how much, with a real photo."
+    call: best
+    why: "That's what someone with a dog wants to know. Clear and true sells better than big and vague, and you never have to back it up."
+  - text: "Add \"Trusted by hundreds\". You'll get there soon."
+    call: risky
+    why: "It isn't true, and claims about your business have to be. One person asking \"Which hundreds?\" costs you more than the line ever earns."
+principle: "Tell people what they'd ask. Make sure it's true."

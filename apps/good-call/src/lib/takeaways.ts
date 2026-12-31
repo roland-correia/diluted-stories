@@ -434,6 +434,333 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'you-owe-us', text: 'A sudden debt is a trap, not your fault. Tell an adult, or call 999 if you are in danger.' },
     ],
   },
+  'mind/stress': {
+    words: [
+      { term: 'Stress', meaning: 'How your body and mind react when something feels like too much.' },
+      { term: 'Coping', meaning: 'What you do to get through a hard time. Some ways help later as well as now.' },
+    ],
+    learned: [
+      { from: 'everything-at-once', text: "You can't do everything at once. You can do one thing." },
+      { from: 'third-headache', text: 'Headaches, bad sleep and a short temper can all be signs of stress.' },
+      { from: 'one-more-favour', text: "Saying no to one thing protects what you've already said yes to." },
+    ],
+  },
+  'mind/worry': {
+    words: [
+      { term: 'Anxiety', meaning: 'Feeling worried, tense or afraid. Everyone gets it. When it is there most of the time, a GP can help.' },
+      { term: 'Panic attack', meaning: 'A sudden rush of fear, with strong feelings in your body. It is frightening, and it passes.' },
+    ],
+    learned: [
+      { from: 'two-worries', text: 'Can I do something about it? If yes, plan it. If no, let it go.' },
+      { from: 'three-in-the-morning', text: 'Write a night-time worry down, and give it a time tomorrow.' },
+      { from: 'friday-presentation', text: 'Small steps towards a fear make it smaller.' },
+    ],
+  },
+  'mind/mood': {
+    words: [
+      { term: 'Low mood', meaning: 'Feeling sad, flat or tired of things. It often lifts within a few days or weeks.' },
+      { term: 'Depression', meaning: 'A low mood that lasts, and gets in the way of everyday life. It can be treated.' },
+      { term: 'GP', meaning: 'A family doctor in the UK, and the usual first person to see about how you feel.' },
+    ],
+    learned: [
+      { from: 'flat-for-days', text: "You don't have to feel like it first. Start small." },
+      { from: 'more-than-two-weeks', text: "More than two weeks, or struggling to cope: it's time to ask for help." },
+      { from: 'that-sounds-like-me', text: "A video can start the question. It can't give you the answer." },
+    ],
+  },
+  'mind/thoughts': {
+    words: [
+      { term: 'Reframing', meaning: 'Looking at the same thing again, and finding a fairer way to see it.' },
+      { term: 'Evidence', meaning: 'What you actually know, set apart from what you are guessing.' },
+    ],
+    learned: [
+      { from: 'i-mess-everything-up', text: 'Look for the thought that is truer, not just nicer.' },
+      { from: 'read-at-noon', text: 'A thought is a guess. Look for other explanations first.' },
+      { from: 'dropped-the-tray', text: "Talk to yourself the way you'd talk to a friend." },
+    ],
+  },
+  'body/sleep': {
+    words: [
+      { term: 'Body clock', meaning: 'The pattern inside you that says when to be awake and when to sleep.' },
+      { term: 'Caffeine', meaning: 'What keeps you awake in coffee, tea, cola and energy drinks. It lasts for hours.' },
+    ],
+    learned: [
+      { from: 'still-awake', text: 'Awake for about 20 minutes? Get up, do something calm, then go back.' },
+      { from: 'up-at-noon', text: 'Getting up at the same time every day helps you fall asleep.' },
+      { from: 'coffee-at-five', text: 'What you drink at five can still be awake at eleven.' },
+    ],
+  },
+  'body/moving': {
+    words: [
+      { term: 'Being active', meaning: 'Anything that gets you moving, from a walk to a match.' },
+      { term: 'Rest day', meaning: 'A day off that lets your body mend and get stronger.' },
+    ],
+    learned: [
+      { from: 'never-liked-pe', text: "Being active isn't the same as being sporty." },
+      { from: 'too-tired-to-move', text: 'Make it small enough to do on your worst day.' },
+      { from: 'not-one-day-off', text: 'Rest is part of it. If a day off makes you feel guilty, tell someone.' },
+    ],
+  },
+  'talking/asking': {
+    words: [
+      { term: 'Confidential', meaning: 'Kept private. The exception is when someone could be seriously hurt.' },
+      { term: 'Counsellor', meaning: 'Someone trained to listen, and to help you work things out.' },
+      { term: 'Talking therapy', meaning: 'Regular time with someone trained, to work on how you think and feel.' },
+    ],
+    learned: [
+      { from: 'first-sentence', text: '"I haven\'t felt like myself lately" is enough to start.' },
+      { from: 'just-a-phase', text: "If the first person doesn't listen, tell someone else." },
+      { from: 'who-will-they-tell', text: 'You can ask what stays private before you say anything private.' },
+    ],
+  },
+  'talking/friends': {
+    words: [
+      { term: 'Safeguarding', meaning: 'Keeping people safe from harm. In a school, someone is in charge of it.' },
+      { term: 'Helpline', meaning: 'A number to call or text, with someone trained on the other end.' },
+    ],
+    learned: [
+      { from: 'im-fine', text: 'Say what you noticed, then stay around.' },
+      { from: 'promise-me', text: "A friend's safety comes before a secret." },
+      { from: 'every-night-at-two', text: 'You can care about someone without carrying all of it.' },
+    ],
+  },
+  'talking/loss': {
+    words: [
+      { term: 'Grief', meaning: 'Everything you feel when you lose someone or something that mattered.' },
+      { term: 'Bereavement', meaning: 'When someone close to you has died.' },
+    ],
+    learned: [
+      { from: 'nothing-to-say', text: "You can't fix it. You can turn up." },
+      { from: 'laughing-again', text: 'You can miss someone and have a good day.' },
+      { from: 'five-months-on', text: 'Grief has no timetable.' },
+    ],
+  },
+  'aid/collapse': {
+    words: [
+      { term: 'CPR', meaning: 'Pushing on the chest to keep blood moving when a heart has stopped.' },
+      { term: 'Defibrillator', meaning: 'A machine that can restart a heart. Anyone can use one.' },
+      { term: 'Recovery position', meaning: 'On their side with the head tilted back, for someone who is breathing but will not wake.' },
+    ],
+    learned: [
+      { from: 'on-the-platform', text: "Won't wake, and not breathing normally: call 999, and push." },
+      { from: 'box-on-the-wall', text: 'Anyone can use a defibrillator. Switch it on and listen.' },
+      { from: 'out-cold', text: "Won't wake, but breathing normally: on their side, call 999, and stay." },
+    ],
+  },
+  'aid/choking': {
+    words: [
+      { term: 'Back blows', meaning: 'Sharp hits between the shoulder blades, with the heel of your hand.' },
+      { term: 'Abdominal thrusts', meaning: 'Sharp pulls in and up, above the belly button. Never on a baby.' },
+    ],
+    learned: [
+      { from: 'still-coughing', text: "While they can cough, let them. When they can't, step in." },
+      { from: 'gone-quiet', text: 'Up to five sharp blows between the shoulder blades.' },
+      { from: 'five-blows-and-nothing', text: 'Five blows, five thrusts, call 999, and repeat.' },
+    ],
+  },
+  'aid/bleeding': {
+    words: [
+      { term: 'Pressure', meaning: 'Pushing hard on a wound, without letting go, so that it can seal.' },
+      { term: 'Shock', meaning: 'When not enough blood is getting around the body. It is an emergency.' },
+    ],
+    learned: [
+      { from: 'slip-of-the-knife', text: 'Heavy bleeding: press, hold and get help.' },
+      { from: 'glass-in-it', text: 'Something stuck in a wound stays in. Press beside it.' },
+      { from: 'pale-and-cold', text: 'Pale, cold and clammy after bleeding: lie them down and call 999.' },
+    ],
+  },
+  'aid/burns': {
+    words: [
+      { term: 'Scald', meaning: 'A burn from something hot and wet, such as steam or tea.' },
+      { term: 'Blister', meaning: 'A bubble of skin that protects the burn underneath. Leave it alone.' },
+    ],
+    learned: [
+      { from: 'pan-of-pasta', text: 'Twenty minutes under cool running water.' },
+      { from: 'ring-on', text: 'Rings and watches off early. Anything stuck stays.' },
+      { from: 'covering-it', text: 'Lay cling film over it, and get a big one seen.' },
+    ],
+  },
+  'earning/betting': {
+    words: [
+      { term: 'Odds', meaning: 'How likely something is, turned into what you would be paid. They are set so that the company wins over time.' },
+      { term: 'Loot box', meaning: 'A mystery box in a game. You pay before you know what is in it.' },
+      { term: 'Chasing losses', meaning: 'Betting more, to win back what you lost.' },
+    ],
+    learned: [
+      { from: 'one-more-box', text: "Every box is a fresh roll. The past ones don't count." },
+      { from: 'pays-for-itself', text: 'People show you the win. Ask about the total.' },
+      { from: 'win-it-back', text: "Money you've lost is spent. Betting more doesn't get it back." },
+    ],
+  },
+  'routes/choosing': {
+    words: [
+      { term: 'Entry requirements', meaning: 'The grades or experience you need to get in.' },
+      { term: 'Work experience', meaning: 'Time spent in a workplace to see what it is like.' },
+    ],
+    learned: [
+      { from: 'what-everyone-expects', text: 'Bring your family a plan, not only a no.' },
+      { from: 'no-idea-at-all', text: "You don't need the answer yet. You need the next thing to try." },
+      { from: 'pays-the-most', text: 'Look at the day, not only the pay.' },
+    ],
+  },
+  'routes/university': {
+    words: [
+      { term: 'Clearing', meaning: 'How UK universities fill the places they have left, from July.' },
+      { term: 'Repayment threshold', meaning: 'What you have to earn before you start paying a student loan back.' },
+    ],
+    learned: [
+      { from: 'at-the-open-day', text: 'Ask the people who are doing it now.' },
+      { from: 'all-that-debt', text: 'Look at the monthly payment, not only the total.' },
+      { from: 'missed-the-grades', text: 'One grade changes the route, not the destination.' },
+    ],
+  },
+  'routes/apprenticeships': {
+    words: [
+      { term: 'Training provider', meaning: 'The college or company that teaches the training part.' },
+      { term: 'Degree apprenticeship', meaning: 'A job where you earn a full degree while you work.' },
+    ],
+    learned: [
+      { from: 'not-for-people-like-me', text: "It's a job with training, at every level up to a degree." },
+      { from: 'no-training-yet', text: 'At least a fifth of your hours should be for training.' },
+      { from: 'two-offers', text: 'Ask what past apprentices are doing now.' },
+    ],
+  },
+  'routes/changing': {
+    words: [
+      { term: 'Sunk cost', meaning: 'What you have already spent and can not get back. It should not decide what you do next.' },
+      { term: 'Transfer', meaning: 'Moving to another subject, or another place, without starting from nothing.' },
+    ],
+    learned: [
+      { from: 'six-weeks-in', text: 'Changing your mind early is cheap. Ask before the door closes.' },
+      { from: 'two-years-in', text: "What you've spent is spent. Choose from here." },
+      { from: 'left-after-a-year', text: "A change of direction isn't a gap. Say it in one line." },
+    ],
+  },
+  'starting/ideas': {
+    words: [
+      { term: 'Customer', meaning: 'Someone who pays you. Not someone who might.' },
+      { term: 'Market', meaning: 'The people who might buy, and the others selling to them.' },
+    ],
+    learned: [
+      { from: 'waiting-for-the-big-one', text: 'Look for a problem, not for a brainwave.' },
+      { from: 'twenty-pounds-and-saturdays', text: 'Ask before you make. People will tell you what to sell.' },
+      { from: 'for-everyone', text: "If it's for everyone, it's hard to make it for anyone." },
+    ],
+  },
+  'starting/testing': {
+    words: [
+      { term: 'Prototype', meaning: 'A quick, rough version, made to learn from.' },
+      { term: 'Pre-order', meaning: 'When someone pays before you have made it.' },
+    ],
+    learned: [
+      { from: 'your-family-loves-it', text: '"I\'d buy that" is a kindness. Buying it is proof.' },
+      { from: 'two-all-day', text: 'Change one thing, then look again.' },
+      { from: 'before-the-van', text: 'Buy the small answer before the big van.' },
+    ],
+  },
+  'starting/pricing': {
+    words: [
+      { term: 'Profit', meaning: 'What is left when every cost has been paid.' },
+      { term: 'Break-even', meaning: 'The point where what comes in covers what goes out.' },
+      { term: 'Margin', meaning: 'How much of the price is profit.' },
+    ],
+    learned: [
+      { from: 'cheaper-than-the-shop', text: 'Know what one costs you before you decide what it costs them.' },
+      { from: 'mates-rates', text: "Lower what you do, not what you're worth." },
+      { from: 'slow-week', text: 'A lower price comes straight out of your profit.' },
+    ],
+  },
+  'starting/funding': {
+    words: [
+      { term: 'Grant', meaning: 'Money you are given for something agreed, and do not pay back.' },
+      { term: 'Investor', meaning: 'Someone who pays for a share of your business.' },
+      { term: 'Credit check', meaning: 'A look at how you have borrowed and paid back before.' },
+    ],
+    learned: [
+      { from: 'how-much-do-you-need', text: 'Start with the version you can afford.' },
+      { from: 'money-from-your-uncle', text: 'Write it down, most of all with people you love.' },
+      { from: 'grant-for-a-fee', text: 'Nobody real charges you to give you money.' },
+    ],
+  },
+  'running/selling': {
+    words: [
+      { term: 'Advert', meaning: 'Anything that tells people to buy, including a post you were paid or given something for.' },
+      { term: 'Fake review', meaning: 'One written by someone who never bought it, or was told what to say. Banned in the UK.' },
+    ],
+    learned: [
+      { from: 'best-in-britain', text: "Tell people what they'd ask, and make sure it's true." },
+      { from: 'five-stars-from-your-cousin', text: 'One real review beats five made up.' },
+      { from: 'eleven-followers', text: 'Go to where your customers already are.' },
+    ],
+  },
+  'running/service': {
+    words: [
+      { term: 'Refund', meaning: 'Giving the money back.' },
+      { term: 'Right to cancel', meaning: 'The 14 days people in the UK get to change their mind about something bought online.' },
+    ],
+    learned: [
+      { from: 'late-order', text: "Tell them early. A delay is forgiven, and silence isn't." },
+      { from: 'changed-their-mind', text: 'Buying online comes with time to change your mind.' },
+      { from: 'cracked-on-arrival', text: 'Put it right quickly. That is what people remember.' },
+    ],
+  },
+  'running/records': {
+    words: [
+      { term: 'Self Assessment', meaning: 'The form that tells HMRC what you earned from your business.' },
+      { term: 'Tax year', meaning: 'In the UK, 6 April to 5 April.' },
+      { term: 'HMRC', meaning: 'The UK government office that collects tax.' },
+    ],
+    learned: [
+      { from: 'money-in-the-same-pocket', text: 'Keep it apart, and write it down the same day.' },
+      { from: 'over-a-thousand', text: 'Past the limit, you tell them.' },
+      { from: 'tax-pot', text: "What comes in isn't all yours. Set aside what you'll owe first." },
+    ],
+  },
+  'running/rules': {
+    words: [
+      { term: 'Sole trader', meaning: 'You run the business as yourself, and its debts are yours.' },
+      { term: 'Limited company', meaning: 'A business that is separate from you, by law.' },
+      { term: 'Copyright', meaning: 'The right to decide who copies something you made. In the UK, you get it automatically.' },
+    ],
+    learned: [
+      { from: 'cakes-from-home', text: 'Register before you sell food.' },
+      { from: 'famous-face', text: "Make your own. Then you're the one who's protected." },
+      { from: 'list-of-customers', text: "People's details are theirs. You're only looking after them." },
+    ],
+  },
+  'lasting/partners': {
+    words: [
+      { term: 'Partnership', meaning: 'A business run by two or more people, who share what it makes and what it owes.' },
+      { term: 'Agreement', meaning: 'What you both said yes to, written down.' },
+    ],
+    learned: [
+      { from: 'split-everything', text: 'Write it down while you still agree.' },
+      { from: 'doing-it-all', text: 'Show the list, not the anger.' },
+      { from: 'all-of-it-on-hoodies', text: "When you can't agree, run a small test." },
+    ],
+  },
+  'lasting/setbacks': {
+    words: [
+      { term: 'Cash flow', meaning: 'Money in and money out, and when. A busy business can still run out.' },
+      { term: 'Pivot', meaning: 'Changing one big thing, because of what you have learned.' },
+    ],
+    learned: [
+      { from: 'third-quiet-month', text: "Decide how it ends before you're too tired to decide." },
+      { from: 'closing-down', text: 'Finish it properly. You may want to do it again.' },
+      { from: 'ten-shops-said-no', text: 'A no is worth more when you know the reason.' },
+    ],
+  },
+  'lasting/time': {
+    words: [
+      { term: 'Batching', meaning: 'Doing the same kind of job all at once.' },
+      { term: 'Burnout', meaning: 'Being worn out for so long that rest at the weekend no longer fixes it.' },
+    ],
+    learned: [
+      { from: 'orders-in-exam-week', text: 'Move the thing that can move.' },
+      { from: 'midnight-messages', text: 'Set your hours, say what they are, and keep them.' },
+      { from: 'all-in', text: 'One good month is a month. Wait for the pattern.' },
+    ],
+  },
   'budgeting/planning': {
     words: [
       { term: 'Budget', meaning: 'A plan for what comes in and what goes out.' },

@@ -1,0 +1,21 @@
+set: running
+category: service
+order: 3
+minAge: 13
+title: "Cracked on arrival"
+topic: "When something goes wrong"
+draft: false
+scene: desk
+situation: "A customer messages, angry: the candle you posted arrived in pieces."
+question: "What is the best call?"
+options:
+  - text: "\"I'm so sorry. Would you like a new one, or your money back?\""
+    call: best
+    why: "Short, kind and quick. It's your job to get it there in one piece, and the way you put it right is what they'll tell their friends about."
+  - text: "Explain that it was wrapped well, and that it was fine when it left you."
+    call: okay
+    why: "It probably was. They still have a broken candle, and it sounds as if you're arguing. Say sorry first, then find out how to pack the next one better."
+  - text: "Block them. They were rude."
+    call: risky
+    why: "They were upset about something you sold them. Now they'll say so where everyone can see it."
+principle: "Put it right quickly. That's what people remember."

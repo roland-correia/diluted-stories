@@ -1,0 +1,21 @@
+set: talking
+category: friends
+order: 2
+minAge: 13
+title: "\"Promise you won't tell\""
+topic: "Keeping someone safe"
+draft: false
+scene: school
+situation: "A friend tells you something that makes you worried for their safety. Then they say, \"Promise you won't tell anyone.\""
+question: "What is the best call?"
+options:
+  - text: "Ask an adult for advice, without telling them who it is or how worried you are."
+    call: okay
+    why: "Asking is a good move, and better than carrying it alone. If you're worried about their safety, though, someone needs to know who it is, today."
+  - text: "\"I can't promise that. But I'll come with you to tell someone who can help.\""
+    call: best
+    why: "It's honest, and it doesn't leave them on their own. Someone being cross with you is better than someone being in danger. If it can't wait, call 999."
+  - text: "Promise, and keep it to yourself."
+    call: risky
+    why: "You'd be holding something too big for one person, and so would they. Some things aren't safe to keep secret, even for a best friend."
+principle: "A friend's safety comes before a secret. You can tell, and still be a good friend."

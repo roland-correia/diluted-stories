@@ -22,10 +22,12 @@ export interface Tile {
 // Articles belong to every space, so they are left to the search itself, and the
 // community isn't open yet.
 const sections: [SpaceId, 'games' | 'library' | 'opportunities', string][] = [
-  ['money', 'games', 'Budgets, deals, pay and scams'],
+  ['wellbeing', 'games', 'First aid, and fairer thoughts'],
+  ['money', 'games', 'Budgets, deals, odds and scams'],
   ['money', 'library', 'Every known scam, explained'],
   ['work', 'games', "Practice for employers' tests"],
   ['work', 'opportunities', 'Jobs, training and more'],
+  ['business', 'games', 'Prices, costs and decisions'],
 ];
 
 const all: Tile[] = [

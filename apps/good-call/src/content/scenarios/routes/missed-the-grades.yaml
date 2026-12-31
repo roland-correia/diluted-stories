@@ -1,0 +1,21 @@
+set: routes
+category: university
+order: 3
+minAge: 16
+title: "Missed the grades"
+topic: "Results day"
+draft: false
+scene: bedroom
+situation: "It's results day. You've missed the grades for your first choice by one."
+question: "What is the best call?"
+options:
+  - text: "Ring them, then look at Clearing and your other options before you choose."
+    call: best
+    why: "Universities sometimes still say yes. If they don't, Clearing has thousands of places, and a year out or an apprenticeship are real choices too."
+  - text: "Take the first place you're offered in Clearing."
+    call: okay
+    why: "Clearing works for a lot of people. It can feel like a race, though, so take an hour to check that you'd like the degree and the place."
+  - text: "Decide that it's over."
+    call: risky
+    why: "It's one door, on one day. Most people who miss a grade are doing something they're happy with a year later, by a route they hadn't planned."
+principle: "One grade changes the route, not the destination."

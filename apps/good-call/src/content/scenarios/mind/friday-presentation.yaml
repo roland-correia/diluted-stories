@@ -1,0 +1,21 @@
+set: mind
+category: worry
+order: 4
+minAge: 13
+title: "Friday's presentation"
+topic: "Facing a fear"
+draft: false
+scene: school
+situation: "On Friday you have to speak in front of the class. You've dreaded it all week, and you're thinking of staying off."
+question: "What is the best call?"
+options:
+  - text: "Stay off on Friday."
+    call: risky
+    why: "The relief is real, and it teaches you that the only way to feel better is to avoid it. The next one will feel bigger."
+  - text: "Ask if you can give it to your teacher on their own this time."
+    call: okay
+    why: "A fair first step if a whole class is too much right now. Make it a step on the way, with a slightly bigger one next time."
+  - text: "Practise on one person, then on two or three, then do it."
+    call: best
+    why: "Building up in small steps is how fears shrink. Each time it goes all right, your mind has a little less to be afraid of."
+principle: "Small steps towards a fear make it smaller. Running from it makes it bigger."

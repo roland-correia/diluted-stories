@@ -1,0 +1,21 @@
+set: mind
+category: worry
+order: 2
+minAge: 13
+title: "Two worries"
+topic: "What you can control"
+draft: false
+scene: desk
+situation: "Two things are on your mind: whether you'll get the grades you need, and whether it will rain at your cousin's wedding."
+question: "What should you do with them?"
+options:
+  - text: "Plan one thing for the grades, and let the rain go."
+    call: best
+    why: "Ask of any worry: can I do something about it? If yes, plan the next step. If no, there's nothing to plan, and you can put your attention somewhere else."
+  - text: "Keep thinking about both, so nothing catches you out."
+    call: risky
+    why: "It feels like being prepared. Going round and round changes neither the grades nor the weather, and it wears you out."
+  - text: "Try not to think about either of them."
+    call: okay
+    why: "Pushing a worry away often brings it straight back. The grades are worth a plan, and having one is what quietens it."
+principle: "Can I do something about it? If yes, plan it. If no, let it go."

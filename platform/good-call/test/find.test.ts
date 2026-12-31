@@ -180,6 +180,7 @@ test('someone in trouble is shown who to call', () => {
   assert.equal(find('suicidl', adult).items.length, 0);
   const numbers = HELP_NOW.text.flatMap((line: string) => pieces(line).flatMap(({ phone }: { phone?: string }) => (phone ? [phone] : [])));
   assert.deepEqual(numbers, ['116123', '08001111']);
+  assert.ok(HELP_NOW.text.some((line: string) => pieces(line).some(({ web }: { web?: string }) => web === 'https://findahelpline.com/')), 'somewhere to turn outside the UK');
 });
 
 test('a search is quick', () => {

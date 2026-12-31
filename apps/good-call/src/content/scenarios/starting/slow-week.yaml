@@ -1,0 +1,21 @@
+set: starting
+category: pricing
+order: 3
+minAge: 13
+title: "A slow week"
+topic: "Discounts"
+draft: false
+scene: desk
+situation: "You sell phone cases for £10. Each one costs you £6. It's been a slow week, and you think about halving the price."
+question: "What is the best call?"
+options:
+  - text: "Go for it. Something is better than nothing."
+    call: risky
+    why: "At £5, you'd lose £1 on every case. Something can be worse than nothing."
+  - text: "Find out why it's slow before you touch the price."
+    call: best
+    why: "It could be exam week, a broken link or a bad photo. Those are free to fix, and a lower price wouldn't have helped with any of them."
+  - text: "Take £1 off every case for a week, and see if you sell any more."
+    call: okay
+    why: "You'd still make £3 on each, so it's a safe test. You'd need to sell a third more just to end up where you started."
+principle: "A lower price comes straight out of your profit. Check the reason first."

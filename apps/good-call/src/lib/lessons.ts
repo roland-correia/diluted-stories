@@ -1091,6 +1091,697 @@ export const lessons: Record<string, Lesson> = {
     ],
     habit: { name: 'Read the guide first', text: "Before your next test, find the employer's or test provider's own guide, and try its practice questions." },
   },
+  // ---------------------------------------------------------------- wellbeing (13+)
+  // Everyday skills and where to get help, from NHS, WHO and St John Ambulance guidance.
+  // Not treatment, and nothing here should be read as a diagnosis.
+  'mind/stress': {
+    opener: ['Stress is your body getting ready for something hard.', 'A little can help you. Too much, for too long, wears you out, and there are ways to turn it down.'],
+    sections: [
+      {
+        heading: 'How it shows up',
+        table: {
+          head: ['Where', 'What you might notice'],
+          rows: [
+            ['Your body', 'Headaches, an upset stomach, a racing heart, or no appetite.'],
+            ['Your mood', 'Snapping at people, feeling on edge or wanting to cry.'],
+            ['Your head', 'Too many thoughts at once, and trouble concentrating.'],
+            ['Your nights', 'Lying awake, or waking up tired.'],
+          ],
+        },
+      },
+      {
+        heading: 'What takes the edge off',
+        points: [
+          { term: 'Control one thing.', text: 'Pick the part you can do something about, and do that.' },
+          { term: 'Move.', text: "Being active won't make the problem go away. It clears your head enough to deal with it." },
+          { term: 'Breathe slowly.', text: 'In for up to five, out for up to five, for five minutes. No need to force it.' },
+          { term: 'Tell someone.', text: 'Saying it out loud often makes it smaller.' },
+        ],
+      },
+    ],
+    habit: { name: 'One small thing', text: 'When it all feels like too much, write it down, and do the smallest thing on the list first.' },
+  },
+  'mind/worry': {
+    opener: ['A worry is your mind trying to keep you safe. Sometimes it won\'t stop.', "You can't always switch it off. You can choose what to do with it."],
+    sections: [
+      {
+        heading: 'Ask one question',
+        table: {
+          head: ['Can I do something about it?', 'Then'],
+          rows: [
+            ['Yes, now', 'Do it, and let the worry go.'],
+            ['Yes, but later', 'Write down what and when, then come back to today.'],
+            ['No', "There's nothing to plan. Put your attention on something else, as many times as it takes."],
+          ],
+        },
+      },
+      {
+        heading: 'If it turns into panic',
+        items: ['Stay where you are, if you can.', 'Breathe slowly and deeply.', 'Remind yourself that it will pass. Most last between 5 and 20 minutes.'],
+        after: "The first time, or if anything feels different, get it checked. For chest pain or trouble breathing that doesn't pass, call 999 or your country's emergency number.",
+      },
+    ],
+    habit: { name: 'Worry time', text: 'Write worries down when they come, and give them ten minutes at the same time each day. Not in bed.' },
+  },
+  'mind/mood': {
+    opener: ['Everyone has flat days. They say nothing bad about you.', "What matters is how long they last, and that you don't sit through them alone."],
+    sections: [
+      {
+        heading: 'A low patch, or time for help?',
+        table: {
+          head: ['What you notice', 'What to do'],
+          rows: [
+            ['A few flat days', 'Keep to your meals, your sleep and one thing you enjoy. It often lifts.'],
+            ['More than two weeks', 'See a GP, or ask someone to help you make an appointment.'],
+            ["You can't cope, or can't keep up with your day", "Don't wait for two weeks. Get help now."],
+            ["You don't feel safe", "Call 999 or go to A&E, or call your country's emergency number."],
+          ],
+        },
+      },
+      {
+        heading: 'Small things that help',
+        points: [
+          { term: 'Start small.', text: "One thing today. Doing it often comes before feeling like it." },
+          { term: 'Stay near people.', text: "You don't have to talk. Being in the same room counts." },
+          { term: 'Leave out what makes it worse.', text: 'Alcohol, drugs and gambling can all pull a low mood lower.' },
+        ],
+      },
+    ],
+    habit: { name: 'One good thing', text: "Each evening, write down three things that went all right, or that you're glad of. Small ones count." },
+  },
+  'mind/thoughts': {
+    opener: ['A thought can feel completely true, and still be wrong.', 'You can check it, the way you would check anything else.'],
+    sections: [
+      {
+        heading: 'Catch it, check it, change it',
+        items: ['Catch it: what exactly did I just think?', 'Check it: what is the evidence, for and against?', 'Change it: what would be fairer, and still true?'],
+        ordered: true,
+        after: 'It feels slow at first. With practice, it gets quicker.',
+      },
+      {
+        heading: 'Four thoughts to look out for',
+        table: {
+          head: ['It sounds like', 'What it is doing'],
+          rows: [
+            ['"It\'s going to be a disaster"', 'Expecting the worst.'],
+            ['"Yes, but that doesn\'t count"', 'Throwing away the good parts.'],
+            ['"I always fail"', 'Turning one time into every time.'],
+            ['"It\'s all my fault"', 'Blaming yourself for things you didn\'t control.'],
+          ],
+        },
+      },
+    ],
+    habit: { name: 'The friend test', text: 'When you catch a harsh thought, ask what you would say to a friend who told you that. Then say it to yourself.' },
+  },
+  'body/sleep': {
+    opener: ["You can't make yourself sleep. You can make it easy for sleep to come.", 'Most of what helps happens long before you get into bed.'],
+    sections: [
+      {
+        heading: 'Through the day',
+        points: [
+          { term: 'Morning.', text: 'Get up at about the same time every day, weekends too.' },
+          { term: 'Afternoon.', text: 'Move a bit, and leave out the coffee and energy drinks later on.' },
+          { term: 'The hour before bed.', text: 'Put screens away, and do something quiet.' },
+          { term: 'In bed.', text: "Dark, quiet and cool. If something is on your mind, write it down for tomorrow." },
+        ],
+      },
+      {
+        heading: "When you're lying awake",
+        items: ["Don't fight it. Resting is still rest.", 'Still awake after about 20 minutes? Get up, and do something calm.', 'Go back to bed when you feel sleepy.'],
+        after: "If bad sleep goes on for weeks, or makes your days hard, talk to a GP.",
+      },
+    ],
+    habit: { name: 'The same alarm', text: 'Pick a time to get up, and keep within an hour of it every day, including Sunday.' },
+  },
+  'body/moving': {
+    opener: ["You don't have to be good at it for it to be good for you.", 'Moving helps your mood, your sleep and your concentration, whatever you look like doing it.'],
+    sections: [
+      {
+        heading: 'It all counts',
+        items: ['Walking somewhere instead of getting a lift', 'Dancing in your room', 'Carrying the shopping home', 'Stretching, or seated exercises', 'Kicking a ball about, badly'],
+        after: 'If you have a condition or an injury, a doctor or physio can tell you what suits you.',
+      },
+      {
+        heading: 'Making it stick',
+        points: [
+          { term: 'Too small to skip.', text: 'Five minutes that happen beat an hour that doesn\'t.' },
+          { term: 'Join it to something.', text: 'After lunch, on the way home or while the kettle boils.' },
+          { term: 'Take a friend.', text: "It's harder to cancel on someone else than on yourself." },
+        ],
+      },
+    ],
+    habit: { name: 'Ten minutes out', text: 'Go outside for ten minutes. If you want to carry on after that, carry on.' },
+  },
+  'talking/asking': {
+    opener: ["Asking for help isn't giving up. It's how most people get through.", "You don't need to know what's wrong before you ask."],
+    sections: [
+      {
+        heading: 'Words you can borrow',
+        table: {
+          head: ['If', 'You could say'],
+          rows: [
+            ["You don't know how to start", '"I haven\'t felt like myself lately. Can I talk to you?"'],
+            ["Saying it is too hard", '"I\'ve written it down. Can you read it?"'],
+            ['You only want them to listen', '"I don\'t need you to fix it. I just want to say it."'],
+            ["You need them to do something", '"Can you help me make an appointment?"'],
+          ],
+        },
+      },
+      {
+        heading: 'Who you can tell',
+        points: [
+          { term: 'Someone you know.', text: 'A parent, an aunt, a teacher, a coach or a friend\'s mum.' },
+          { term: 'Someone trained.', text: 'A GP, a school nurse or a counsellor. You can bring a person with you.' },
+          { term: 'Someone who never sees you.', text: "A helpline, by phone, text or chat. You don't have to give your name." },
+        ],
+      },
+    ],
+    habit: { name: 'Pick your person', text: "Choose one person you'd tell if things got hard, and save a helpline in your phone as well." },
+  },
+  'talking/friends': {
+    opener: ["You don't have to fix a friend. You have to be there.", "And when you're worried that they're not safe, you have to tell someone."],
+    sections: [
+      {
+        heading: 'What to look out for',
+        items: ['They stop coming to things they used to like', "They seem very tired, sad or angry, and it doesn't lift", 'They stop answering, or only answer late at night', "They say things such as \"What's the point?\""],
+        after: "None of these proves anything. They're a reason to ask.",
+      },
+      {
+        heading: 'Three things to do',
+        points: [
+          { term: 'Say what you noticed.', text: '"You\'ve been quiet lately. How are you, really?"' },
+          { term: 'Listen more than you talk.', text: "You don't need advice ready. \"That sounds really hard\" goes a long way." },
+          { term: 'Help them to help.', text: '"Shall we tell someone together?" is easier than going alone.' },
+        ],
+        after: "If someone is in danger now, call 999 or your country's emergency number, and stay with them.",
+      },
+    ],
+    habit: { name: 'Ask twice', text: 'When a friend says "I\'m fine" and you\'re not sure, ask once more: "How are you, really?"' },
+  },
+  'talking/loss': {
+    opener: ["There's no right way to grieve, and no date to be finished by.", 'It might be a person, a pet, a home or a friendship. It can all hurt.'],
+    sections: [
+      {
+        heading: 'All of this is normal',
+        points: [
+          { term: 'Feeling nothing.', text: 'Shock can make you numb, for days or longer.' },
+          { term: 'Feeling angry.', text: 'At them, at doctors, at everyone who still has theirs.' },
+          { term: 'Feeling fine.', text: 'Then not, ten minutes later. It comes in waves.' },
+          { term: 'Feeling tired.', text: 'Grief is hard work, and it can wreck your sleep.' },
+        ],
+      },
+      {
+        heading: "If it's a friend",
+        table: {
+          head: ['Instead of', 'Try'],
+          rows: [
+            ['"At least he had a long life"', '"I\'m so sorry. I liked him."'],
+            ['"I know how you feel"', '"I can\'t imagine. I\'m here."'],
+            ['"Let me know if you need anything"', '"I\'m bringing your homework round at five."'],
+            ['Saying nothing', '"I don\'t know what to say."'],
+          ],
+        },
+      },
+    ],
+    habit: { name: 'Say their name', text: 'If someone you know has lost a person, use that person\'s name when you talk about them. It\'s often what they miss hearing.' },
+  },
+  'aid/collapse': {
+    opener: ["If someone's heart stops, what you do in the next few minutes matters more than anything else.", "You don't need to be trained. You need to start."],
+    sections: [
+      {
+        heading: 'Look, then act',
+        table: {
+          head: ['What you see', 'What to do'],
+          rows: [
+            ["Won't wake, not breathing normally", 'Call 999 or 112 on speaker. Start chest compressions. Send someone for a defibrillator.'],
+            ["Won't wake, but breathing normally", 'On their side, head tilted back. Call 999 or 112. Stay, and keep checking.'],
+            ['Only gasping now and then', "Treat it as not breathing. It's common when a heart has just stopped."],
+          ],
+        },
+      },
+      {
+        heading: 'Chest compressions',
+        items: ['Put the heel of one hand on the centre of their chest, and your other hand on top.', 'Keep your arms straight, and push down 5 to 6 cm.', 'Let the chest come back up, then push again, about twice a second.', 'Keep going until help takes over, or the defibrillator tells you to stop.'],
+        ordered: true,
+        after: 'This is for adults. For a baby or a child, the method is different: the 999 call handler will tell you what to do. A first aid class is the best way to learn both.',
+      },
+    ],
+    habit: { name: 'Find the box', text: 'Look for the nearest defibrillator to your school, your work and your home, so that you know where to send someone.' },
+  },
+  'aid/choking': {
+    opener: ['If they can cough, let them cough.', "If they can't cough, speak or breathe, you have to help, and you can."],
+    sections: [
+      {
+        heading: 'What to do, in order',
+        items: ['Ask, "Are you choking?" If they can cough, tell them to keep going.', 'If not, lean them forward, and give up to five sharp blows between the shoulder blades.', 'Still stuck? Stand behind them, put your fist above their belly button, hold it with your other hand, and pull sharply in and up, up to five times.', "Still stuck? Call 999 or 112. Go back to five blows and five thrusts until help comes."],
+        ordered: true,
+        after: 'Check their mouth each time. If they pass out, start CPR.',
+      },
+      {
+        heading: 'Good to know',
+        points: [
+          { term: 'Babies are different.', text: "Under one year old, use back blows and chest thrusts, never the belly. Learn it if you look after one." },
+          { term: 'See a doctor afterwards.', text: 'Anyone who has had thrusts to the belly should be checked, even if they feel fine.' },
+        ],
+      },
+    ],
+    habit: { name: 'Say it out loud', text: 'Once a month, say the order to yourself: cough, five blows, five thrusts, call.' },
+  },
+  'aid/bleeding': {
+    opener: ['With heavy bleeding, one thing matters most: press, and keep pressing.', "It's all right if you're scared. Your hands will still work."],
+    sections: [
+      {
+        heading: 'What to do, in order',
+        items: ['Press hard on the wound with a clean cloth. A T-shirt will do.', "If something is stuck in it, leave it there, and press on either side.", 'Get someone to call 999 or 112, or call on speaker.', 'If the cloth soaks through, change it for a new one, and press again.', 'Lay them down, raise their legs and keep them warm.'],
+        ordered: true,
+      },
+      {
+        heading: 'Signs of shock',
+        table: {
+          head: ['Look for', 'What it looks like'],
+          rows: [
+            ['Skin', 'Pale, cold and clammy. On darker skin, check inside the lips and the palms.'],
+            ['Breathing', 'Fast and shallow.'],
+            ['Behaviour', 'Restless, confused or very quiet.'],
+          ],
+        },
+        after: "This kind of shock isn't about being surprised. It's an emergency: call 999 or 112.",
+      },
+    ],
+    habit: { name: 'Know where it is', text: 'Find the first aid kit at home, at school or at work. If there isn\'t one, ask for one.' },
+  },
+  'aid/burns': {
+    opener: ['Twenty minutes under cool running water. That is most of it.', "It feels far too long. It's the thing that makes the most difference."],
+    sections: [
+      {
+        heading: 'What to do, in order',
+        items: ['Move away from the heat.', 'Take off rings, watches and loose clothes near the burn. Leave anything that is stuck.', 'Hold it under cool running water for 20 minutes.', 'Lay cling film over it. Don\'t wrap it round.', 'Keep the rest of you warm.'],
+        ordered: true,
+      },
+      {
+        heading: 'Go to hospital, or call 999, if it is',
+        items: ['Large or deep', 'On the face, or between the legs', 'From a chemical, or from electricity'],
+        after: "Not sure? In the UK, call 111. No ice, no butter, no cream and no popping blisters.",
+      },
+    ],
+    habit: { name: 'Handles in', text: 'When you cook, turn pan handles away from the edge. Hot drinks go in the middle of the table, too.' },
+  },
+  // ---------------------------------------------------------------- betting (13+)
+  'earning/betting': {
+    opener: ['Every bet, spin and mystery box is priced so that the company wins over time.', "That's not bad luck. It's how the sums are set up."],
+    sections: [
+      {
+        heading: 'How it keeps you going',
+        table: {
+          head: ['What it does', 'Why it works'],
+          rows: [
+            ['A near miss', 'Almost winning feels like getting closer. It is still losing.'],
+            ['Coins and gems', "Game money doesn't feel like real money, so it's easier to spend."],
+            ['A small win', 'You remember the £5 you won, and forget the £20 before it.'],
+            ['"Only two hours left"', 'It rushes you, the same way a scam does.'],
+          ],
+        },
+        after: 'In 2026, about one in five 11 to 17 year olds in Great Britain said they had opened loot boxes with their own money.',
+      },
+      {
+        heading: 'Signs it is taking over',
+        items: ['Spending more than you can afford to lose', 'Betting more to win back what you lost', 'Borrowing or selling things to bet', 'Hiding it, or feeling guilty about it'],
+        after: 'In the UK, you have to be 18 to bet. The National Gambling Helpline is free, day and night, for you or for anyone in your family: 0808 8020 133.',
+      },
+    ],
+    habit: { name: 'Say it in pounds', text: 'Before you buy coins, gems or a box, say what it costs in real money, and what else that would buy.' },
+  },
+  // ---------------------------------------------------------------- routes (13+, 16+)
+  'routes/choosing': {
+    opener: ['There is no best route. There is one that suits you, for now.', 'You can change it later. Lots of people do.'],
+    sections: [
+      {
+        heading: 'Four ways on',
+        table: {
+          head: ['Route', 'Good if you'],
+          rows: [
+            ['College or sixth form', 'Want to keep your options open, or need certain subjects.'],
+            ['An apprenticeship', 'Want to learn by doing, and be paid while you do.'],
+            ['University', 'Love a subject, or want a job that needs a degree.'],
+            ['Work, or your own business', 'Want to start now, and learn as you go.'],
+          ],
+        },
+        after: "In England, you have to stay in some kind of education or training until you're 18. Work counts if you study part-time too.",
+      },
+      {
+        heading: 'Find out before you choose',
+        items: ['Talk to one person who does it now.', 'Spend one day near it: a shift, a visit or an open day.', 'Look up what it pays, and what you need to get in.', 'Ask what people do two years afterwards.'],
+        ordered: true,
+      },
+    ],
+    habit: { name: 'One conversation', text: 'Ask someone what they do all day at work, and what they wish they had known at your age.' },
+  },
+  'routes/university': {
+    opener: ["A degree is a lot of time and money. That's a reason to choose it well, not a reason to be scared of it.", 'This is about England. Fees and loans are different in Scotland, Wales, Northern Ireland and other countries.'],
+    sections: [
+      {
+        heading: 'What to compare',
+        points: [
+          { term: 'The week.', text: 'How many hours are you taught, and by whom?' },
+          { term: 'The marking.', text: 'Exams, essays or projects? Pick what you are good at.' },
+          { term: 'The money.', text: 'Rent changes more from city to city than fees do.' },
+          { term: 'Afterwards.', text: 'What are people from this degree doing 15 months later?' },
+        ],
+        after: 'Discover Uni, an official website, lets you compare degrees side by side.',
+      },
+      {
+        heading: 'How the loan works',
+        points: [
+          { term: 'You pay when you earn enough.', text: '9% of what you earn above a set amount. Below it, you pay nothing.' },
+          { term: 'It comes out of your pay.', text: "You don't have to send money, or worry about missing a payment." },
+          { term: 'It ends.', text: "Whatever is left after a set number of years is written off." },
+        ],
+      },
+    ],
+    habit: { name: 'Three real questions', text: 'Before an open day, write down three things you can\'t find on the website. Ask a student, not a member of staff.' },
+  },
+  'routes/apprenticeships': {
+    opener: ["An apprenticeship is a real job, with training built in and paid for.", 'This is about England. Scotland, Wales and Northern Ireland each run their own.'],
+    sections: [
+      {
+        heading: 'The levels',
+        table: {
+          head: ['Level', 'About the same as'],
+          rows: [
+            ['2', 'GCSEs'],
+            ['3', 'A levels'],
+            ['4 and 5', 'The first part of a degree'],
+            ['6 and 7', "A degree, or a master's degree"],
+          ],
+        },
+      },
+      {
+        heading: 'What you should get',
+        items: ['A contract, a wage and holiday pay', 'At least 20% of your normal working hours for training', 'Someone experienced to work beside', 'A training provider you can talk to if something goes wrong'],
+        ordered: true,
+        after: 'You need to be 16 or over, living in England and not in full-time education when you start.',
+      },
+    ],
+    habit: { name: 'Set an alert', text: 'Search "Find an apprenticeship" on GOV.UK, and set up an alert for one job near you.' },
+  },
+  'routes/changing': {
+    opener: ['Changing your mind means you found something out.', 'The first plan was a guess. This one is based on what you know now.'],
+    sections: [
+      {
+        heading: 'Before you leave anything',
+        items: ['Is it the subject, the place, or something else in my life?', 'Who can I tell, and what is the deadline to switch?', 'What would I do on Monday instead?', 'What does leaving cost, and what does staying cost?'],
+        ordered: true,
+      },
+      {
+        heading: 'What you take with you',
+        points: [
+          { term: 'What you can do.', text: 'Nobody takes back a skill because you stopped halfway.' },
+          { term: 'What you finished.', text: 'Ask if the part you did counts for credits or a certificate.' },
+          { term: 'Who you met.', text: 'A tutor or a boss who liked your work can still be a reference.' },
+        ],
+      },
+    ],
+    habit: { name: 'The Monday test', text: 'If you think about leaving something, write down what you would do on the first Monday after. If it\'s blank, fill it in before you go.' },
+  },
+  // ---------------------------------------------------------------- business (13+)
+  'starting/ideas': {
+    opener: ["You don't need a brilliant idea. You need a problem someone would pay to be rid of.", 'They are all around you, usually in the middle of a moan.'],
+    sections: [
+      {
+        heading: 'Where ideas hide',
+        table: {
+          head: ['Listen for', 'It could become'],
+          rows: [
+            ['"I never have time to..."', 'Doing it for them: washing cars, walking dogs, sorting photos.'],
+            ['"I can\'t find a decent..."', 'Making it, or finding it and selling it on.'],
+            ['"How did you do that?"', 'Teaching it: guitar, football skills, spreadsheets.'],
+            ['"I was going to throw that away"', 'Fixing it, and selling it again.'],
+          ],
+        },
+      },
+      {
+        heading: 'Is it a good first one?',
+        items: ['Can I name someone who has this problem?', 'Could I start with what I have now?', 'Would I still like doing it on a wet Tuesday?', 'Is it safe, and allowed at my age?'],
+        ordered: true,
+        after: 'Under 18? Talk it over with a parent or carer first. Some websites and bank accounts need an adult.',
+      },
+    ],
+    habit: { name: 'The moan list', text: 'For a week, write down every time someone says something is annoying. That\'s your list of ideas.' },
+  },
+  'starting/testing': {
+    opener: ["Every new idea is a guess. Testing is how you find out before it gets expensive.", "A test that says no has saved you money. That's a good test."],
+    sections: [
+      {
+        heading: 'What counts as proof',
+        table: {
+          head: ['What they do', 'What it tells you'],
+          rows: [
+            ['Say it\'s great', 'They like you.'],
+            ['Follow your page', 'They\'re curious.'],
+            ['Ask when they can have it', 'They might want it.'],
+            ['Pay you', 'They want it.'],
+          ],
+        },
+      },
+      {
+        heading: 'A test in one weekend',
+        items: ['Write down your guess: "Five people will pay £4 for this."', 'Make the smallest version you can sell.', 'Offer it to people who don\'t know you.', 'Count what happened, and ask why.', 'Change one thing, or drop it, and go again.'],
+        ordered: true,
+        after: 'In four studies of 759 new businesses, the ones taught to test their ideas this way were more likely to drop the weak ones.',
+      },
+    ],
+    habit: { name: 'Write the guess first', text: 'Before you try anything, write down what you expect to happen. It stops you talking yourself into a result.' },
+  },
+  'starting/pricing': {
+    opener: ["If the price doesn't cover what it costs you, you're paying people to take it.", 'Work out the cost first. Then choose the price.'],
+    sections: [
+      {
+        heading: 'What one really costs',
+        table: {
+          head: ['Part', 'For one candle'],
+          rows: [
+            ['Materials', '£2.40'],
+            ['Jar and label', '£0.90'],
+            ['Fees for selling it', '£0.70'],
+            ['Your time, 15 minutes', '£2.50'],
+            ['In all', '£6.50'],
+          ],
+        },
+        after: 'Sell it for £6 and you have worked for less than you meant to. Sell it for £9 and there is £2.50 left over for the business.',
+      },
+      {
+        heading: 'Four words to know',
+        points: [
+          { term: 'Cost.', text: 'What you spend to make one, or to be there at all.' },
+          { term: 'Sales.', text: 'All the money that comes in. It looks big, and it isn\'t yours yet.' },
+          { term: 'Profit.', text: 'What is left once every cost is paid.' },
+          { term: 'Break-even.', text: 'The number you have to sell before you make anything.' },
+        ],
+      },
+    ],
+    habit: { name: 'Cost one', text: 'Pick something you could sell, and write down everything one of them costs, down to the tape on the box.' },
+  },
+  'starting/funding': {
+    opener: ['The cheapest money is the money your customers pay you.', 'Start with that, and borrow only when you know what it is for.'],
+    sections: [
+      {
+        heading: 'Where it can come from',
+        table: {
+          head: ['From', 'What it costs you'],
+          rows: [
+            ['Your first sales', 'Time. It grows slowly, and you owe nobody.'],
+            ['Your savings', 'Only what you could stand to lose.'],
+            ['Family or friends', 'Nothing in interest. A lot, if it goes wrong and nobody wrote it down.'],
+            ['A grant', 'Time to apply, and rules on how you spend it. You don\'t pay it back.'],
+            ['A loan', 'Every pound back, with interest, even if the business closes.'],
+            ['An investor', 'A share of the business, and a say in it.'],
+          ],
+        },
+      },
+      {
+        heading: 'Before you borrow',
+        items: ['What exactly will I buy with it?', 'How much more will that bring in each month?', 'Could I pay it back in my worst month?', "Who else have I asked about this?"],
+        ordered: true,
+        after: "In the UK, the government-backed Start Up Loan is for people aged 18 and over. It's a personal loan, so you would owe it yourself.",
+      },
+    ],
+    habit: { name: 'The smallest start', text: 'Write down the least you would need to sell to one customer. Then find a way to halve it.' },
+  },
+  'running/selling': {
+    opener: ["Selling isn't tricking people. It's helping the right person find you.", "If it's good for them, tell them. If it isn't, say that too."],
+    sections: [
+      {
+        heading: 'What people want to know',
+        items: ['What is it?', 'Is it for someone like me?', 'What does it cost, with delivery?', 'When will I get it?', "What happens if it's wrong?"],
+        ordered: true,
+        after: 'If your page answers all five, it\'s doing better than most.',
+      },
+      {
+        heading: 'Say it, or leave it out?',
+        table: {
+          head: ['You could write', 'Is it all right?'],
+          rows: [
+            ['"Made by hand in Leeds"', 'Yes, if it is.'],
+            ['"Only 3 left"', 'Only if there are 3 left.'],
+            ['"Was £40, now £15"', 'Only if you really sold it at £40.'],
+            ['"Loved by thousands"', "Not until you can show it."],
+            ['A free sample to someone who posts about it', 'Yes, if the post says it was a gift.'],
+          ],
+        },
+      },
+    ],
+    habit: { name: 'Ask how they found you', text: 'Ask every new customer how they heard about you, and write it down. Do more of whatever comes up most.' },
+  },
+  'running/service': {
+    opener: ["Something will go wrong. People will remember what you did next.", 'The refund rules here are for the UK. Many other countries have similar ones.'],
+    sections: [
+      {
+        heading: 'What the law says you owe them',
+        table: {
+          head: ['What happened', 'What they can have'],
+          rows: [
+            ["It's broken, or not what you said it was", 'Their money back.'],
+            ['Bought online, changed their mind', 'Their money back, if they tell you within 14 days of getting it.'],
+            ['Bought in person, changed their mind', "Nothing, by law. You can still be nice about it."],
+            ['Made just for them, changed their mind', "Nothing, by law, unless there's something wrong with it."],
+          ],
+        },
+        after: "When you sell online, you have to tell people about the 14 days before they buy.",
+      },
+      {
+        heading: 'Putting it right',
+        items: ['Say sorry, without a "but".', 'Ask what would help.', 'Do it the same day.', 'Fix whatever caused it.'],
+        ordered: true,
+      },
+    ],
+    habit: { name: 'Bad news first', text: 'When you know something will be late or wrong, tell the customer that day, before they ask.' },
+  },
+  'running/records': {
+    opener: ["You can't tell if you're making money by how busy you feel.", 'Ten minutes a week with a notebook will tell you.'],
+    sections: [
+      {
+        heading: 'What to write down',
+        table: {
+          head: ['What', 'In', 'Out'],
+          rows: [
+            ['3 May: sold 6 plants', '£24', '£0'],
+            ['3 May: the stall', '£0', '£10'],
+            ['5 May: compost and pots', '£0', '£8'],
+            ['So far', '£24', '£18'],
+          ],
+        },
+        after: 'Six pounds in front. Without the last line, it felt like £24.',
+      },
+      {
+        heading: 'Telling the tax office, in the UK',
+        points: [
+          { term: 'Under £1,000 in a tax year.', text: "You don't usually need to tell HMRC. Keep your records anyway." },
+          { term: 'Over £1,000.', text: 'Register for Self Assessment. You may not owe any tax, and they still need to know.' },
+          { term: 'What counts.', text: 'Everything you take, before costs, from 6 April to 5 April.' },
+        ],
+        after: 'The government plans to raise the limit to £3,000 from 6 April 2027. Check GOV.UK for what it is now.',
+      },
+    ],
+    habit: { name: 'Ten minutes on Sunday', text: 'Once a week, write down what came in, what went out and what is left. Put any tax money somewhere else.' },
+  },
+  'running/rules': {
+    opener: ["You don't need a lawyer to sell a cake. You do need to know which rules are yours.", "These are the UK's. Your own country will have its own list, usually on one government page."],
+    sections: [
+      {
+        heading: 'Which ones apply to you?',
+        table: {
+          head: ['If you', 'You need to'],
+          rows: [
+            ['Make or sell food', 'Register with your council 28 days before you start.'],
+            ["Keep customers' details", 'Keep them safe, and use them only for what you said.'],
+            ['Sell in the street', 'Ask your council about a licence.'],
+            ['Use a picture, a song or a logo', 'Make it yourself, or get permission.'],
+            ['Work for people, or with children', 'Look into insurance and checks first.'],
+          ],
+        },
+      },
+      {
+        heading: 'Sole trader or company?',
+        points: [
+          { term: 'Sole trader.', text: "You and the business are the same thing. It's the simplest way to start, and its debts are yours." },
+          { term: 'Limited company.', text: 'The business is separate from you. There is more paperwork, and your name goes on a public list. You have to be 16 to be a director.' },
+        ],
+        after: 'Lots of people who start small, and alone, start as sole traders.',
+      },
+    ],
+    habit: { name: 'One page to check', text: 'Before you sell something new, read your government\'s page about it. In the UK, start with "Set up a business" on GOV.UK.' },
+  },
+  'lasting/partners': {
+    opener: ['Going into business with a friend can be the best part of it.', 'Agree on the dull things first, and you get to keep the friend.'],
+    sections: [
+      {
+        heading: 'Seven things to write down',
+        items: ['Who does what?', 'Who puts in what, in money and in hours?', 'How do we split what we make?', 'Who decides, when we disagree?', 'What can one of us spend without asking?', 'What happens if one of us stops?', 'Who owns the name and the page?'],
+        ordered: true,
+        after: 'One side of paper is enough. Date it, both sign it, and look at it again in six months.',
+      },
+      {
+        heading: 'When you disagree',
+        table: {
+          head: ['Instead of', 'Try'],
+          rows: [
+            ['"You never help"', '"Here\'s the list. Which do you want?"'],
+            ['"That won\'t work"', '"How could we test it for £20?"'],
+            ['Going quiet', '"Can we talk about it on Sunday?"'],
+          ],
+        },
+      },
+    ],
+    habit: { name: 'The Sunday check', text: 'Once a week, ask each other two things: what went well, and what is annoying you?' },
+  },
+  'lasting/setbacks': {
+    opener: ['In the UK, more than half of new businesses close within five years.', "Closing one isn't the same as failing. Hiding from the numbers is."],
+    sections: [
+      {
+        heading: 'What a setback might be telling you',
+        table: {
+          head: ['What you see', 'Look at'],
+          rows: [
+            ['Nobody looks', 'Where you tell people about it.'],
+            ['People look, and don\'t buy', 'The price, the photo, or who it\'s for.'],
+            ['People buy once, and never again', 'What happened after they paid.'],
+            ['Lots of sales, and no money', 'What one costs you.'],
+          ],
+        },
+      },
+      {
+        heading: 'Carry on, change or stop',
+        items: ['What have I learned since the last time I asked this?', 'What is the one thing I would change next?', 'What date, and what number, will tell me if it worked?', 'If I were starting today, would I start this?'],
+        ordered: true,
+      },
+    ],
+    habit: { name: 'A date and a number', text: 'When it gets hard, write down the date you will decide by, and the number that would make you carry on.' },
+  },
+  'lasting/time': {
+    opener: ["Your business can wait an evening. Most of the time, nobody notices.", 'School, sleep and the people you like are what keep you able to do it.'],
+    sections: [
+      {
+        heading: 'What moves, and what doesn\'t',
+        table: {
+          head: ["Doesn't move", 'Can move'],
+          rows: [
+            ['Exams and coursework', 'When you post'],
+            ['Sleep', 'When you reply'],
+            ['One day off a week', 'When orders go out, if you say so'],
+          ],
+        },
+      },
+      {
+        heading: 'Getting your time back',
+        points: [
+          { term: 'Do it in batches.', text: 'Pack everything on one evening, not one parcel every evening.' },
+          { term: 'Say when.', text: '"Orders go out on Saturdays" means nobody is waiting on a Tuesday.' },
+          { term: 'Drop something.', text: 'If one thing takes the most time and makes the least money, stop doing it.' },
+        ],
+      },
+    ],
+    habit: { name: 'One day off', text: 'Pick a day of the week when you don\'t do any of it, and put that on your page.' },
+  },
 };
 
 export const lessonOf = (set: string, topic: string): Lesson | undefined => lessons[`${set}/${topic}`];

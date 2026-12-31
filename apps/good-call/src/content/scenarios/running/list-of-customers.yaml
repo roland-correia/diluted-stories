@@ -1,0 +1,21 @@
+set: running
+category: rules
+order: 3
+minAge: 13
+title: "Forty names and addresses"
+topic: "People's details"
+draft: false
+scene: shop
+situation: "You have the names, addresses and emails of forty customers. A friend with a shop asks if they can have the list."
+question: "What is the best call?"
+options:
+  - text: "Swap lists, as you'd both end up with twice as many customers."
+    call: risky
+    why: "Nobody on either list agreed to it. You'd be passing on people's home addresses to somebody they've never heard of."
+  - text: "Say no. They gave you their details for their order."
+    call: best
+    why: "People trust you with where they live. In the UK, the law says you can only use details for what they were given for, and you have to keep them safe."
+  - text: "Share just the emails."
+    call: okay
+    why: "Less than an address, and it's still theirs. Offer to mention your friend's shop in your own next message instead."
+principle: "People's details are theirs. You're only looking after them."

@@ -1,0 +1,21 @@
+set: aid
+category: bleeding
+order: 2
+minAge: 13
+title: "There's glass in it"
+topic: "Something in the wound"
+draft: false
+scene: kitchen
+situation: "Someone has fallen on a broken bottle. There's a piece of glass stuck in their arm, and it's bleeding badly."
+question: "What is the best call?"
+options:
+  - text: "Leave the glass where it is, press on either side of it, and call 999."
+    call: best
+    why: "The glass may be plugging the hole. Pushing the edges together around it slows the bleeding without making the wound worse."
+  - text: "Pull it out, then press on the wound."
+    call: risky
+    why: "Taking it out can make the bleeding much heavier, and do more damage on the way. Leave that to the hospital."
+  - text: "Wrap a bandage tightly over the whole thing."
+    call: okay
+    why: "Covering it is a good thought. Pressing down on the glass drives it in further, so the pressure has to go beside it."
+principle: "Something stuck in a wound stays in. Press beside it."

@@ -1,0 +1,21 @@
+set: starting
+category: testing
+order: 1
+minAge: 13
+title: "Your family loves it"
+topic: "Honest answers"
+draft: false
+scene: kitchen
+situation: "You ask your family if they'd buy your candles. All five say yes."
+question: "What is the best call?"
+options:
+  - text: "Order 200 jars."
+    call: risky
+    why: "You've found out that your family likes you. You don't know yet whether anyone else would hand over money."
+  - text: "Try to sell one to somebody you don't know."
+    call: best
+    why: "People are kind about ideas and careful with money. One stranger who pays tells you more than five relatives who say they would."
+  - text: "Ask ten more friends, so that you can be really sure."
+    call: okay
+    why: "More opinions, from more people who don't want to hurt your feelings. Ask people with no reason to be nice."
+principle: "\"I'd buy that\" is a kindness. Buying it is proof."

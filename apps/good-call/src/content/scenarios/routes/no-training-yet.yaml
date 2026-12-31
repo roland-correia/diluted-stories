@@ -1,0 +1,21 @@
+set: routes
+category: apprenticeships
+order: 2
+minAge: 16
+title: "No training yet"
+topic: "What you should get"
+draft: false
+scene: office
+situation: "You're three months into an apprenticeship in England, and you've had no training at all. Your boss says you'll pick it up as you go."
+question: "What is the best call?"
+options:
+  - text: "Tell your training provider. At least a fifth of your hours should be for training."
+    call: best
+    why: "Training is part of what an apprenticeship is, and it happens in your paid hours. Your provider is there to sort this out with your employer."
+  - text: "Ask your boss for a training day."
+    call: okay
+    why: "Worth asking, and one day isn't the deal. The training is meant to run all the way through, so bring your provider in."
+  - text: "Leave, and look for something else."
+    call: risky
+    why: "You might end up leaving. You'd lose three months of work over something that can often be fixed, so try fixing it first."
+principle: "No training, no apprenticeship. Ask for what you were promised."

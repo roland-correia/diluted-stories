@@ -1,0 +1,21 @@
+set: routes
+category: choosing
+order: 3
+minAge: 13
+title: "The one that pays the most"
+topic: "Money and fit"
+draft: false
+scene: desk
+situation: "You've found a career that pays really well. When you picture the actual day, you don't like the look of it."
+question: "What is the best call?"
+options:
+  - text: "Go for it. You'll get used to it."
+    call: risky
+    why: "You might. You'll also spend about forty hours a week there, so what the day is like matters as much as the pay."
+  - text: "Talk to someone who does it, and ask what a normal day is like."
+    call: best
+    why: "You might have it wrong, for better or worse. Twenty minutes with someone who does the job beats any website."
+  - text: "Look at jobs nearby that pay almost as well."
+    call: okay
+    why: "A good way to widen the search. First check that you're right about the day itself, as one conversation could change your mind."
+principle: "Look at the day, not only the pay."

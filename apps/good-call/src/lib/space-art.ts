@@ -16,6 +16,13 @@ export const spaceArt: Record<SpaceId, string> = {
     <path d="M36 108h62a18 18 0 0 1 18 18v28a18 18 0 0 1-18 18H64l-28 20 4-20h-4a18 18 0 0 1-18-18v-28a18 18 0 0 1 18-18z" fill="#ffd25e" ${line}/>
     <g fill="${INK}"><circle cx="45" cy="140" r="6"/><circle cx="67" cy="140" r="6"/><circle cx="89" cy="140" r="6"/></g>`,
 
+  // The sun, coming out.
+  wellbeing: `
+    <path d="M118 14v16M176 72h-16M160 30l-12 12M76 30l12 12" ${thin}/>
+    <circle cx="118" cy="74" r="34" fill="#ffd25e" ${line}/>
+    <path d="M62 172a34 34 0 0 1-4-68 44 44 0 0 1 84-4 36 36 0 0 1 4 72z" fill="#fff6ea" ${line}/>
+    <path d="M100 160s-22-13-22-28a11.5 11.5 0 0 1 22-4.5 11.5 11.5 0 0 1 22 4.5c0 15-22 28-22 28z" fill="#ff7d92" ${line}/>`,
+
   // Savings, looked after.
   money: `
     <circle cx="112" cy="40" r="23" fill="#fff0b8" ${line}/>
@@ -38,6 +45,18 @@ export const spaceArt: Record<SpaceId, string> = {
     <path d="M36 108h140a12 12 0 0 1 12 12v56a12 12 0 0 1-12 12H36a12 12 0 0 1-12-12v-56a12 12 0 0 1 12-12z" fill="#ff9a4d" ${line}/>
     <path d="M24 134c24 14 52 20 82 20s58-6 82-20" ${thin}/>
     <path d="M96 144h20v18a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z" fill="#ffd25e" ${line}/>`,
+
+  // A first stall, open.
+  business: `
+    <path d="M40 84h120v100H40z" fill="#fff6ea" ${line}/>
+    <path d="M58 104h36v34H58z" fill="#7db7ff" ${line}/>
+    <path d="M110 104h34v80h-34z" fill="#ff9a4d" ${line}/>
+    <circle cx="137" cy="146" r="4" fill="${INK}"/>
+    <path d="M40 30h120l20 44H20z" fill="#ff7d92" ${line}/>
+    <path d="M70 30h30v44H60zM100 30h30l10 44h-40z" fill="#fff6ea" ${line}/>
+    <path d="M20 74h40a20 20 0 0 1-40 0zM60 74h40a20 20 0 0 1-40 0zM100 74h40a20 20 0 0 1-40 0zM140 74h40a20 20 0 0 1-40 0z" fill="#ffd25e" ${line}/>
+    <path d="M52 156h46v28H52z" fill="#5fddb0" ${line}/>
+    <path d="M14 184h172" ${thin}/>`,
 
   // Building something up, a piece at a time.
   parenting: `

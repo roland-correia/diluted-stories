@@ -1,0 +1,21 @@
+set: starting
+category: funding
+order: 4
+minAge: 18
+title: "A loan for the business"
+topic: "Borrowing to start"
+draft: false
+scene: desk
+situation: "You're thinking about a £4,000 loan to start your business. It's a personal loan, in your own name."
+question: "What is the best call?"
+options:
+  - text: "Take more than you need, to be on the safe side."
+    call: risky
+    why: "You pay interest on every pound, needed or not. Extra money at the start also makes it easy to spend on things that don't matter."
+  - text: "Work out if you could still pay it back in a bad month, then decide."
+    call: best
+    why: "With a personal loan, you owe the money even if the business closes. If the payments only work when everything goes well, borrow less or start smaller."
+  - text: "Go ahead, as long as the interest is low."
+    call: okay
+    why: "Low interest helps. You still have to pay back every pound, so the monthly payment is the number to look at."
+principle: "Borrow what a bad month can pay back."

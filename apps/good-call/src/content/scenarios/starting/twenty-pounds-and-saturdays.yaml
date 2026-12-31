@@ -1,0 +1,21 @@
+set: starting
+category: ideas
+order: 2
+minAge: 13
+title: "£20 and a free Saturday"
+topic: "Starting with what you have"
+draft: false
+scene: street
+situation: "You have £20, a free Saturday and no idea what to sell."
+question: "What is the best call?"
+options:
+  - text: "Spend the £20 on stock from a video that says it sells itself."
+    call: risky
+    why: "If it sold itself, they wouldn't need you. You'd have a box of things that somebody else couldn't shift."
+  - text: "Make some bracelets, and hope people like them."
+    call: okay
+    why: "You'd learn something, and £20 isn't much to risk. Asking first would tell you what people would buy."
+  - text: "Ask three neighbours what they'd pay someone to do."
+    call: best
+    why: "It costs nothing, and you come away with a list. The best first customers are people who have already told you what they want."
+principle: "Ask before you make. Your first customers can tell you what to sell."

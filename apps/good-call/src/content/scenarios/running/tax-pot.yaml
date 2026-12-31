@@ -1,0 +1,21 @@
+set: running
+category: records
+order: 3
+minAge: 16
+title: "A good month"
+topic: "Setting money aside"
+draft: false
+scene: desk
+situation: "Your business took £600 this month, your best yet. You have to pay for new stock and, later on, tax."
+question: "What is the best call?"
+options:
+  - text: "Pay for the stock, then spend what's left."
+    call: okay
+    why: "Stock first is right. The tax bill comes months later, though, when what's left is long gone."
+  - text: "Take out what stock and tax will need, then decide about the rest."
+    call: best
+    why: "Money coming in isn't the same as money you've made. Moving the tax part somewhere else on the same day means it's there when the bill is."
+  - text: "Treat yourself. You've earned it."
+    call: risky
+    why: "You have, once the costs are out. A business can be busy, and still run out of money because the owner spent it too soon."
+principle: "What comes in isn't all yours. Set aside what you'll owe first."

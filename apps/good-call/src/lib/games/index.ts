@@ -5,9 +5,10 @@
 //
 // The website and the app run this same code, so a game is the same on both.
 //   types.ts      what a question is made of
-//   patterns, numbers, checking, rota, budget, deals, payslip    made fresh each time, from a seed
+//   patterns, numbers, checking, rota, budget, deals, payslip,
+//   odds, profit                                                 made fresh each time, from a seed
 //   reading, inbox, customers, interview, emails, detective,
-//   signals, fairness, safety                                    written, with a reason for every answer
+//   signals, fairness, safety, reframe, rescue, founder          written, with a reason for every answer
 //   words                                                        the key words from the modules
 //   practice.ts   what to ask next, how hard, and what comes back
 //   record.ts     what is kept on the device
@@ -22,13 +23,18 @@ import { dealLevels, dealSkills, makeDeal } from './deals';
 import { detectiveBank, detectiveSkills } from './detective';
 import { emailBank, emailSkills } from './emails';
 import { fairnessBank, fairnessSkills } from './fairness';
+import { founderBank, founderSkills } from './founder';
 import { inboxBank, inboxSkills } from './inbox';
 import { interviewChoices, interviewOrders, interviewSkills } from './interview';
 import { numberLevels, numberSkills, makeNumber } from './numbers';
+import { makeOdds, oddsLevels, oddsSkills } from './odds';
 import { describe, makePattern, patternLevels, patternSkills } from './patterns';
 import { makePayslip, payslipLevels, payslipSkills } from './payslip';
+import { makeProfit, profitLevels, profitSkills } from './profit';
 import { randomFrom } from './random';
 import { readingBank, readingSkills } from './reading';
+import { reframeBank, reframeSkills } from './reframe';
+import { rescueChoices, rescueOrders, rescueSkills } from './rescue';
 import { makeRota, rotaLevels, rotaSkills } from './rota';
 import { safetyBank, safetySkills } from './safety';
 import { signalBank, signalSkills } from './signals';
@@ -277,6 +283,24 @@ export const games: Game[] = [
       { name: 'FCA, Firm Checker', url: 'https://www.fca.org.uk/consumers/fca-firm-checker' },
     ],
   },
+  {
+    id: 'odds',
+    name: 'Odds',
+    space: 'money',
+    added: '2026-12-31',
+    blurb: 'What a bet, a spin or a mystery box really costs.',
+    why: 'Games and betting apps show you the win. These sums show you the rest.',
+    tips: ['Turn gems and coins into real money first.', 'What came before never changes what comes next.', 'Count everything that went in, not only what came out.'],
+    module: 'earning/betting',
+    icon: '<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h.1M15 9h.1M12 12h.1M9 15h.1M15 15h.1"/>',
+    skills: oddsSkills,
+    round: 5,
+    seconds: 80,
+    sources: [
+      { name: 'Gambling Commission, Young People and Gambling 2026', url: 'https://www.gamblingcommission.gov.uk/report/young-people-and-gambling-2026-official-statistics' },
+      { name: 'NHS, Help for problems with gambling', url: 'https://www.nhs.uk/live-well/addiction-support/gambling-addiction/' },
+    ],
+  },
   words('money', WORDS_ICON),
 
   // ---------------------------------------------------------------- relationships
@@ -295,6 +319,81 @@ export const games: Game[] = [
     seconds: 45,
   },
   words('relationships', WORDS_ICON),
+
+  // ---------------------------------------------------------------- wellbeing
+  {
+    id: 'reframe',
+    name: 'Reframe',
+    space: 'wellbeing',
+    added: '2026-12-31',
+    blurb: 'A harsh thought turns up. Find a fairer way to see it.',
+    why: 'Harsh thoughts arrive fast, and feel true. Checking them is a skill, and it gets quicker with practice.',
+    tips: ['Look for the answer that is true, not the most cheerful.', 'Watch out for always, never and everyone.', 'If a thought keeps coming back and won\'t let go, talk to someone about it.'],
+    module: 'mind/thoughts',
+    icon: '<path d="M4 6.2C4 5 5 4 6.2 4h11.6C19 4 20 5 20 6.2v7.6c0 1.2-1 2.2-2.2 2.2H11l-4.5 4v-4h-.3C5 16 4 15 4 13.8z"/><path d="M9 9.2a3.2 3.2 0 0 1 5.7-1M15 10.800a3.2 3.2 0 0 1-5.7 1M15 6.500v1.900h-1.900M9 13.500v-1.900h1.9"/>',
+    skills: reframeSkills,
+    round: 5,
+    seconds: 45,
+    sources: [
+      { name: 'NHS, Reframing unhelpful thoughts', url: 'https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts/' },
+    ],
+  },
+  {
+    id: 'rescue',
+    name: 'Rescue',
+    space: 'wellbeing',
+    added: '2026-12-31',
+    blurb: 'Someone needs help now. What do you do, and in what order?',
+    why: 'In an emergency there is no time to look it up. Going over it when you are calm helps you to remember.',
+    tips: ['In an emergency, call 999, or your own country\'s number.', 'Check that it is safe for you before you help.', 'This is practice. Do a first aid class too, if you can.'],
+    module: 'aid/collapse',
+    icon: '<path d="M8.5 7V5.500C8.5 4.7 9.2 4 10 4h4c.8 0 1.5.7 1.5 1.500V7"/><rect x="3.5" y="7" width="17" height="12.5" rx="2.5"/><path d="M12 10v6.500M8.8 13.200h6.5"/>',
+    skills: rescueSkills,
+    round: 5,
+    seconds: 45,
+    sources: [
+      { name: 'St John Ambulance, First aid advice', url: 'https://www.sja.org.uk/first-aid-advice/' },
+      { name: 'London Fire Brigade, Water survival and rescue', url: 'https://www.london-fire.gov.uk/safety/water-safety/survival-and-rescue' },
+      { name: 'NHS, Burns and scalds', url: 'https://www.nhs.uk/conditions/burns-and-scalds/' },
+    ],
+  },
+  words('wellbeing', WORDS_ICON),
+
+  // ---------------------------------------------------------------- business
+  {
+    id: 'profit',
+    name: 'Profit',
+    space: 'business',
+    added: '2026-12-31',
+    blurb: 'Prices, costs and stalls: are you making any money?',
+    why: 'Many small businesses are busy and still lose money. These are the sums that show you which kind you have.',
+    tips: ['Work out the profit on one before you do anything else.', 'A stall, a website and your own time are costs too.', 'Use a calculator. Everybody does.'],
+    module: 'starting/pricing',
+    icon: '<path d="M4 19.500h16"/><path d="M6.5 16.500v-4M11 16.500V9M15.5 16.500V5.5"/><path d="M18.2 8l1.8-2.500L21.8 8" transform="translate(-1 0)"/>',
+    skills: profitSkills,
+    round: 5,
+    seconds: 90,
+  },
+  {
+    id: 'founder',
+    name: 'Founder',
+    space: 'business',
+    added: '2026-12-31',
+    blurb: 'You run it, so you decide. What would you do?',
+    why: 'Most first businesses run into the same handful of moments. It is cheaper to meet them here first.',
+    tips: ['Ask what you know, and what you are guessing.', 'Try it small before you do it big.', 'If money or friends are involved, write it down.'],
+    module: 'starting/testing',
+    icon: '<path d="M4.5 9.500V19h15V9.5"/><path d="M3.5 9.500L5.5 5h13l2 4.500a2.1 2.1 0 0 1-4.2 0 2.1 2.1 0 0 1-4.3 0 2.1 2.1 0 0 1-4.3 0 2.1 2.1 0 0 1-4.2 0z"/><path d="M9.5 14.800l1.8 1.7 3.2-3.4"/>',
+    skills: founderSkills,
+    round: 5,
+    seconds: 45,
+    sources: [
+      { name: 'GOV.UK, Set up a business', url: 'https://www.gov.uk/set-up-business' },
+      { name: 'CMA, Fake reviews guidance', url: 'https://www.gov.uk/government/publications/fake-reviews' },
+      { name: 'Camuffo and others, A Scientific Approach to Entrepreneurial Decision-Making (2024)', url: 'https://openaccess.city.ac.uk/id/eprint/32437' },
+    ],
+  },
+  words('business', WORDS_ICON),
 
   // ---------------------------------------------------------------- parenting
   {
@@ -351,7 +450,7 @@ export const games: Game[] = [
 /** A space's games. */
 export const gamesIn = (space: SpaceId): Game[] => games.filter((game) => game.space === space);
 /** The day's mix is drawn from these: the practical ones, which suit everybody from 13. */
-export const mixed = games.filter((game) => ['work', 'money'].includes(game.space) && !isWords(game.id));
+export const mixed = games.filter((game) => ['work', 'money', 'business'].includes(game.space) && !isWords(game.id));
 
 export const gameOf = (id: GameId): Game => games.find((g) => g.id === id)!;
 
@@ -366,6 +465,8 @@ const made: Partial<Record<GameId, { at: Record<Level, string[]>; make: (skill: 
   budget: { at: budgetLevels, make: (skill, level, seed) => makeBudget(skill, level, randomFrom(seed), seed) },
   deals: { at: dealLevels, make: (skill, level, seed) => makeDeal(skill, level, randomFrom(seed), seed) },
   payslip: { at: payslipLevels, make: (skill, level, seed) => makePayslip(skill, level, randomFrom(seed), seed) },
+  odds: { at: oddsLevels, make: (skill, level, seed) => makeOdds(skill, level, randomFrom(seed), seed) },
+  profit: { at: profitLevels, make: (skill, level, seed) => makeProfit(skill, level, randomFrom(seed), seed) },
 };
 
 type Written = { id: string; skill: string; level: Level; build: (seed: string) => Question };
@@ -389,6 +490,12 @@ export const written: Partial<Record<GameId, Written[]>> = {
   signals: choices(signalBank),
   safety: choices(safetyBank),
   fairness: choices(fairnessBank),
+  reframe: choices(reframeBank),
+  founder: choices(founderBank),
+  rescue: [
+    ...rescueOrders.map((q) => ({ id: q.id, skill: q.skill, level: q.level, build: (seed: string): Question => ({ ...q, shown: jumbled(q.items.length, `${q.id}/${seed}`) }) })),
+    ...choices(rescueChoices),
+  ],
   // Scam, genuine or can't tell: always in the same order.
   detective: detectiveBank.map((q) => ({ id: q.id, skill: q.skill, level: q.level, build: () => q })),
   interview: [

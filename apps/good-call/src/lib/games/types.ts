@@ -3,9 +3,10 @@
 
 export type GameId =
   | 'patterns' | 'numbers' | 'checking' | 'reading' | 'rota' | 'inbox' | 'customers' | 'interview' | 'emails'
-  | 'budget' | 'deals' | 'payslip' | 'detective'
+  | 'budget' | 'deals' | 'payslip' | 'detective' | 'odds'
+  | 'profit' | 'founder' | 'reframe' | 'rescue'
   | 'signals' | 'safety' | 'fairness'
-  | 'words-relationships' | 'words-money' | 'words-work' | 'words-parenting' | 'words-equality';
+  | 'words-relationships' | 'words-wellbeing' | 'words-money' | 'words-work' | 'words-business' | 'words-parenting' | 'words-equality';
 
 /** Easy, medium, hard. */
 export type Level = 1 | 2 | 3;

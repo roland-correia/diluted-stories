@@ -1,0 +1,21 @@
+set: lasting
+category: partners
+order: 2
+minAge: 13
+title: "Doing it all"
+topic: "Sharing the work"
+draft: false
+scene: bedroom
+situation: "You run a sticker shop with a friend. You do the posting, the packing and the messages. They take half the money."
+question: "What is the best call?"
+options:
+  - text: "Carry on as you are, and hope that they notice how much you're doing."
+    call: risky
+    why: "They probably won't, and you'll get more and more annoyed. It usually comes out all at once, about something small, months later."
+  - text: "Tell them they're not doing enough."
+    call: okay
+    why: "It may be true, and it sounds like an attack. They may have no idea how much there is to do."
+  - text: "Show them a list of the week's jobs, and share them out again."
+    call: best
+    why: "A list is hard to argue with. It turns \"You never help\" into \"Which of these do you want?\""
+principle: "Show the list, not the anger."

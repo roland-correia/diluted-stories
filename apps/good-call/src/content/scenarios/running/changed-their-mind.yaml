@@ -1,0 +1,21 @@
+set: running
+category: service
+order: 2
+minAge: 13
+title: "They changed their mind"
+topic: "Online refunds"
+draft: false
+scene: shop
+situation: "Someone in the UK bought a £60 bag from your website. It arrived five days ago. There's nothing wrong with it, but they've changed their mind."
+question: "What is the best call?"
+options:
+  - text: "Offer to swap it for something else."
+    call: okay
+    why: "Fine to offer, if they'd like that. They don't have to take it, though, so give them the refund if that's what they want."
+  - text: "Say no. Your page says \"No refunds\"."
+    call: risky
+    why: "Your page can't take away a right the law gives them. In the UK, that sign on its own can get you into trouble."
+  - text: "Give them a refund once it's back."
+    call: best
+    why: "People who buy online in the UK can usually cancel within 14 days of getting something, for any reason. Things made specially for them are one exception."
+principle: "Buying online comes with time to change your mind. Know the rules where you sell."

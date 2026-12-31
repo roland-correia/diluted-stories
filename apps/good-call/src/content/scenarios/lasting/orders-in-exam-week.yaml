@@ -1,0 +1,21 @@
+set: lasting
+category: time
+order: 1
+minAge: 13
+title: "Orders in exam week"
+topic: "What comes first"
+draft: false
+scene: desk
+situation: "Twelve orders have come in. Your first exam is on Monday."
+question: "What is the best call?"
+options:
+  - text: "Do the orders, and skip revision this weekend."
+    call: risky
+    why: "The orders can wait a week. The exam can't, and you only sit it once."
+  - text: "Do both, and stay up late."
+    call: okay
+    why: "You'd get it done, and turn up on Monday half asleep. Sleep is part of how you remember what you revised."
+  - text: "Tell customers that orders will go out after the exams, and revise."
+    call: best
+    why: "Most people are fine to wait if they're told. A note on your page takes five minutes, and nobody can be let down by a date you've warned them about."
+principle: "Move the thing that can move."

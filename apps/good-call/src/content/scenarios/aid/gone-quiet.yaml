@@ -1,0 +1,21 @@
+set: aid
+category: choking
+order: 1
+minAge: 13
+title: "Gone quiet at the table"
+topic: "Choking"
+draft: false
+scene: cafe
+situation: "Your friend grabs their throat at lunch. They can't cough, speak or breathe."
+question: "What is the best call?"
+options:
+  - text: "Lean them forward, and hit them firmly between the shoulder blades, up to five times."
+    call: best
+    why: "Use the heel of your hand, and check their mouth after each one. This is often enough to shift whatever is stuck."
+  - text: "Call 999 before you do anything else."
+    call: okay
+    why: "You may well need to. The blows take a few seconds and often work, so start with those, and ask someone else to get ready to call."
+  - text: "Give them a glass of water."
+    call: risky
+    why: "Nothing can get past the blockage, so the water has nowhere to go. It wastes seconds they don't have."
+principle: "Can't cough, speak or breathe: up to five sharp blows between the shoulder blades."

@@ -269,8 +269,8 @@ export function LinkRow({ name, url, text }: { name: string; url: string; text?:
 export function Words({ text, color }: { text: string; color?: string }) {
   const t = useTheme();
   return pieces(text).map((piece, i) =>
-    piece.phone ? (
-      <T key={i} link w={700} color={color ?? t.accent} onPress={() => Linking.openURL(`tel:${piece.phone}`).catch(() => undefined)} style={{ textDecorationLine: 'underline' }}>
+    piece.phone || piece.web ? (
+      <T key={i} link w={700} color={color ?? t.accent} onPress={() => Linking.openURL(piece.web ?? `tel:${piece.phone}`).catch(() => undefined)} style={{ textDecorationLine: 'underline' }}>
         {piece.text}
       </T>
     ) : (

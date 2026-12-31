@@ -1,0 +1,21 @@
+set: mind
+category: mood
+order: 2
+minAge: 13
+title: "More than two weeks"
+topic: "When to get help"
+draft: false
+scene: bedroom
+situation: "It's been more than two weeks. You feel low most of the day, you've stopped seeing friends, and nothing you try is helping."
+question: "What is the best call?"
+options:
+  - text: "Keep it to yourself. Other people have it worse."
+    call: risky
+    why: "Someone else's hard time doesn't make yours smaller. Help isn't kept for whoever has it worst."
+  - text: "Make an appointment with a GP, or ask an adult you trust to help you make one."
+    call: best
+    why: "More than two weeks is a good point to get help, and so is any time you're struggling to cope. A GP hears this every day, and there are things that work."
+  - text: "Look for advice online."
+    call: okay
+    why: "There's good advice on the NHS and Mind websites. After two weeks of this, you deserve a person as well as a page."
+principle: "If it has lasted more than two weeks, or you're struggling to cope, it's time to ask for help."

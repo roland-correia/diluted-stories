@@ -1,0 +1,21 @@
+set: running
+category: rules
+order: 1
+minAge: 13
+title: "Cakes from your kitchen"
+topic: "Selling food"
+draft: false
+scene: kitchen
+situation: "You want to sell cakes that you bake at home in the UK."
+question: "What is the best call?"
+options:
+  - text: "Register with your local council at least 28 days before you start."
+    call: best
+    why: "Anyone selling food needs to, even from home and even online. The council can then help you get the rules on allergies and hygiene right."
+  - text: "Sell to a few friends first, and register later on if it really takes off."
+    call: okay
+    why: "It feels sensible. If you're selling food regularly, though, the rules apply from the start, and an allergy is just as serious in a friend."
+  - text: "Don't bother. Nobody checks small sellers."
+    call: risky
+    why: "Councils do, and food can make people very ill. The law asks every food business to register, however small it is."
+principle: "Food has rules for a good reason. Register before the first sale."

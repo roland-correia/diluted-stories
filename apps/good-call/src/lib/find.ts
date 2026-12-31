@@ -153,8 +153,9 @@ export const needsHelp = (query: string): boolean => {
 export const HELP_NOW = {
   title: 'Talk to someone now',
   text: [
-    "If you're in danger, call 999.",
+    "If you're in danger, call 999, or your own country's emergency number.",
     'Samaritans listen for free, day or night, on 116 123. If you are under 19, Childline is free on 0800 1111.',
     "If you can't talk out loud, text SHOUT to 85258.",
+    'Not in the UK? Find a free helpline near you at findahelpline.com.',
   ],
 };

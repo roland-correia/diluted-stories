@@ -1,0 +1,21 @@
+set: earning
+category: betting
+order: 3
+minAge: 16
+title: "Win it back"
+topic: "Chasing losses"
+draft: false
+scene: bar
+situation: "You and your friends put £10 each on a match, and lost. One of them says to put £20 on the next one, to win it back."
+question: "What is the best call?"
+options:
+  - text: "Put another £10 on, and then stop."
+    call: okay
+    why: "Smaller than £20, and the same trap: spending more to undo a loss. That's how £10 turns into £100."
+  - text: "Leave it at £10, and watch the match for fun."
+    call: best
+    why: "The £10 is spent, like a cinema ticket. Trying to win it back is called chasing, and it's one of the signs the NHS lists that betting is becoming a problem."
+  - text: "Put the £20 on. You know this team better than the bookmaker does."
+    call: risky
+    why: "Bookmakers set the odds with far more information than you have. Now you stand to lose £30 instead of £10."
+principle: "Money you've lost is spent. Betting more doesn't get it back."

@@ -1,0 +1,21 @@
+set: mind
+category: worry
+order: 3
+minAge: 13
+title: "Can't catch your breath"
+topic: "Panic attacks"
+draft: false
+scene: train
+situation: "On a packed bus your heart starts pounding, you feel dizzy and you can't catch your breath. It has happened before, and your doctor told you it was a panic attack."
+question: "What is the best call?"
+options:
+  - text: "Stay where you are if you can, breathe slowly, and remind yourself it will pass."
+    call: best
+    why: "Panic attacks are frightening, and they do pass, usually within 5 to 20 minutes. Staying put, when it's safe, teaches your mind that the place wasn't the danger."
+  - text: "Get off at the next stop and wait there."
+    call: okay
+    why: "That's all right if you need to. When you can, staying until it passes makes the next bus ride easier."
+  - text: "Stop taking the bus from now on."
+    call: risky
+    why: "It works at first. Avoiding the bus tells your mind that it really was dangerous, and the list of places to avoid tends to grow."
+principle: "A panic attack is frightening, and it passes. New or different symptoms, such as chest pain, need checking: call 999."

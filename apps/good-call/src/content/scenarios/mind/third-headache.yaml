@@ -1,0 +1,21 @@
+set: mind
+category: stress
+order: 2
+minAge: 13
+title: "The third headache this week"
+topic: "Signs of stress"
+draft: false
+scene: school
+situation: "Exams are close. You've had a headache most days this week, your stomach feels off, and you keep snapping at people."
+question: "What is the best way to see it?"
+options:
+  - text: "It could be stress, so ease off where you can, and get help if it goes on."
+    call: best
+    why: "Stress shows up in the body: headaches, an upset stomach, bad sleep and a short temper are all common signs. Spotting it early means you can do something about it, and a GP or pharmacist can check for anything else."
+  - text: "It's only headaches. Take something for them when they come, and carry on as you are."
+    call: okay
+    why: "A painkiller can help, if you follow the packet. It doesn't touch what is causing the headaches, so that's worth looking at too."
+  - text: "Everyone is stressed before exams, so ignore it."
+    call: risky
+    why: "Some stress before exams is normal. Signs that last all week are your body asking for a change, and they tend to get louder if you ignore them."
+principle: "Your body often notices stress before you do."

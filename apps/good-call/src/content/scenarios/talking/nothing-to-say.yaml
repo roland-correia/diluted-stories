@@ -1,0 +1,21 @@
+set: talking
+category: loss
+order: 1
+minAge: 13
+title: "Nothing to say"
+topic: "When a friend is grieving"
+draft: false
+scene: school
+situation: "Your friend's mum died last week. You don't know what to say, so you've been keeping out of their way."
+question: "What is the best call?"
+options:
+  - text: "\"I'm so sorry about your mum. I don't know what to say, but I'm here.\""
+    call: best
+    why: "There's no perfect sentence, and they aren't waiting for one. Saying you don't know what to say is honest, and it's far better than silence."
+  - text: "\"Let me know if you need anything.\""
+    call: okay
+    why: "Kind, but it leaves them to do the asking. Something you can offer today is easier to say yes to: \"Shall I walk home with you?\""
+  - text: "Give them space, and wait for them to bring it up, so that you don't upset them."
+    call: risky
+    why: "They may think that nobody cares, or that they aren't allowed to talk about it. The silence is often what people remember."
+principle: "You can't fix it. You can turn up."

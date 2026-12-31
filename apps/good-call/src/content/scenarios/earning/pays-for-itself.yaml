@@ -1,0 +1,21 @@
+set: earning
+category: betting
+order: 2
+minAge: 13
+title: "\"It pays for itself\""
+topic: "What you don't see"
+draft: false
+scene: living
+situation: "Your cousin says his betting app \"basically pays for itself\", and shows you a £300 win."
+question: "What is the best call?"
+options:
+  - text: "Ask which app it is, so you can try it when you're older."
+    call: risky
+    why: "You'd be joining because of one screenshot. Betting companies stay open because most people who bet lose money over time."
+  - text: "Ask how much he's put in altogether."
+    call: best
+    why: "A win is easy to show and easy to remember. What matters is everything in, against everything out, and people are rarely asked for that."
+  - text: "Say well done, and leave it there."
+    call: okay
+    why: "Nothing wrong with being nice about it. You've only seen half of the story, though, so don't let it decide anything for you."
+principle: "People show you the win. Ask about the total."

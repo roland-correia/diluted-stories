@@ -1,0 +1,21 @@
+set: mind
+category: worry
+order: 1
+minAge: 13
+title: "Three in the morning"
+topic: "Worry at night"
+draft: false
+scene: bedroom
+situation: "You're awake again, going over something you said to a friend. The same thought keeps coming back round."
+question: "What is the best call?"
+options:
+  - text: "Put on something to listen to, so you stop thinking about it."
+    call: okay
+    why: "A calm distraction can help you drift off. The worry often comes back the next night, though, because it hasn't been dealt with."
+  - text: "Message your friend now to ask if they're annoyed."
+    call: risky
+    why: "At 3am everything looks worse than it is, and now you're awake waiting for a reply. Tomorrow, you may not need to ask at all."
+  - text: "Write it down, and set a time tomorrow to think about it."
+    call: best
+    why: "Once it's on paper, your mind doesn't have to keep hold of it. Ten or fifteen minutes of worry time the next day keeps it from taking over the night."
+principle: "Give a worry a time and a place, and it stops taking all of yours."

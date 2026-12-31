@@ -1,0 +1,21 @@
+set: starting
+category: testing
+order: 2
+minAge: 16
+title: "Before you buy the van"
+topic: "Starting small"
+draft: false
+scene: street
+situation: "You want to run a coffee van. The van costs £9,000."
+question: "What is the best call?"
+options:
+  - text: "Hire a stall for one weekend, and see what you sell."
+    call: best
+    why: "For a small part of the money, you find out whether people buy, what they ask for and whether you like doing it. Then you decide about the van."
+  - text: "Write a full business plan first, with three years of figures."
+    call: okay
+    why: "Useful, and you'll want one later. Until you've sold a coffee, though, most of the numbers in it are guesses."
+  - text: "Buy it on credit, and learn as you go."
+    call: risky
+    why: "If it doesn't work, you still owe £9,000 for a van. Learn as you go on something you can afford to get wrong."
+principle: "Buy the small answer before the big van."

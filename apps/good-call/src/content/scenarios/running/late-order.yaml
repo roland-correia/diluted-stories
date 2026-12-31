@@ -1,0 +1,21 @@
+set: running
+category: service
+order: 1
+minAge: 13
+title: "It's going to be late"
+topic: "Bad news early"
+draft: false
+scene: desk
+situation: "You promised an order for Friday. It's Wednesday, and you know it won't be ready."
+question: "What is the best call?"
+options:
+  - text: "Say nothing, and blame the post if they ask."
+    call: risky
+    why: "They'll be waiting in on Friday. A small lie turns one late parcel into a reason never to buy from you again."
+  - text: "Message them today with a new date, and offer their money back if that's too late."
+    call: best
+    why: "Bad news early is still useful, because they can make another plan. People forgive a delay far more easily than a surprise."
+  - text: "Send it on Monday with a sorry note and a small gift."
+    call: okay
+    why: "A nice touch, and it comes after the day they needed it. Tell them first, then add the note."
+principle: "Tell them early. A delay is forgiven, and silence isn't."

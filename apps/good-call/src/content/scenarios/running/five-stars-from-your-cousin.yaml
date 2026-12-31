@@ -1,0 +1,21 @@
+set: running
+category: selling
+order: 2
+minAge: 13
+title: "Five stars from your cousin"
+topic: "Fake reviews"
+draft: false
+scene: living
+situation: "You have no reviews yet. Your cousin, who has never bought anything from you, offers to write five good ones."
+question: "What is the best call?"
+options:
+  - text: "Say no, and ask your first real customer for an honest one."
+    call: best
+    why: "One real review with a name on it beats five that sound the same. Ask when they're happiest, just after it arrives."
+  - text: "Let them. Every shop does it."
+    call: risky
+    why: "Fake reviews are banned in the UK, and in many other countries. If people find out, they'll doubt everything else you say."
+  - text: "Offer customers money off for leaving a review."
+    call: okay
+    why: "You can, as long as it's their honest view and the review says that they got something for it. Hiding that is banned too."
+principle: "One real review beats five made up."

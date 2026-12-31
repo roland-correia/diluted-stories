@@ -1,0 +1,21 @@
+set: routes
+category: changing
+order: 3
+minAge: 16
+title: "Left after a year"
+topic: "Starting again"
+draft: false
+scene: desk
+situation: "You left university after a year. Now you're writing your CV, and it feels like a hole."
+question: "What is the best call?"
+options:
+  - text: "Leave the year out, and hope nobody asks."
+    call: risky
+    why: "A gap raises more questions than an answer does. If it comes up in an interview, it looks as if you were hiding it."
+  - text: "Put it on, and say what you did and learned that year."
+    call: best
+    why: "Lots of people change direction, and employers have seen it before. One honest line, \"I realised it wasn't for me, so I went into work\", is enough."
+  - text: "Put it on, and explain at length why you left."
+    call: okay
+    why: "Being open is good. A whole paragraph makes it look bigger than it is, so keep it to a line."
+principle: "A change of direction isn't a gap. Say it in one line."

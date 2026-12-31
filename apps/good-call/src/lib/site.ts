@@ -3,7 +3,7 @@ import type { SpaceId } from './spaces';
 export const SITE_NAME = 'Good Call';
 export const TAGLINE = 'Practise the call before it counts.';
 export const DESCRIPTION =
-  'Short, realistic situations on relationships, money, work, parenting and equality. Choose what you would do, then see why each choice helps or harms. No timer and no account.';
+  'Short, realistic situations on relationships, wellbeing, money, work, business, parenting and equality. Choose what you would do, then see why each choice helps or harms. No timer and no account.';
 
 // How Good Call is organised: a space (src/lib/spaces.ts) holds groups, and a group holds
 // modules. A visitor picks a space, then a module. A group is only a heading that keeps
@@ -30,18 +30,28 @@ export const sets = {
   online: { name: 'Online', full: 'Privacy, nudes, feeds and fakes', blurb: 'Privacy, nudes and feeds', space: 'relationships' },
   respect: { name: 'Respect', full: 'Harassment, and speaking up among friends', blurb: 'Speaking up among friends', space: 'relationships' },
   porn: { name: 'Porn', full: 'Pornography, habits and relationships', blurb: 'What it leaves out', space: 'relationships' },
+  // Wellbeing
+  mind: { name: 'Mind', full: 'Stress, worry, low mood and harsh thoughts', blurb: 'Stress, worry and low days', space: 'wellbeing' },
+  body: { name: 'Body', full: 'Sleep, and being active', blurb: 'Sleep, and moving more', space: 'wellbeing' },
+  talking: { name: 'Talking', full: 'Asking for help, being there for a friend, and loss', blurb: 'Asking for help, and giving it', space: 'wellbeing' },
+  aid: { name: 'Emergencies', full: 'First aid: collapse, choking, bleeding and burns', blurb: 'First aid until help comes', space: 'wellbeing' },
   // Money
   budgeting: { name: 'Budgeting', full: 'Planning, borrowing, debt and saving', blurb: 'Plan, borrow and save', space: 'money' },
   renting: { name: 'Renting', full: 'Renting a home in England: finding one, living there and leaving', blurb: 'Your home, and your rights', space: 'money' },
   scams: { name: 'Scams', full: 'Scams, and what to do if it happens', blurb: 'Spot them and stop them', space: 'money' },
-  earning: { name: 'Schemes', full: 'Earning money: get-rich-quick schemes, fake jobs and exploitation', blurb: 'Get rich quick, and fake jobs', space: 'money' },
+  earning: { name: 'Schemes', full: 'Easy money: get-rich-quick schemes, betting, fake jobs and exploitation', blurb: 'Get rich quick, bets, fake jobs', space: 'money' },
   // Career
   interview: { name: 'Interviews', full: 'Interview skills', blurb: 'What to say, and how', space: 'work' },
   'work-tests': { name: 'Assessments', full: "Employers' tests and judgement questions", blurb: "Employers' online tests", space: 'work' },
   administrator: { name: 'Office', full: 'Office and administration', blurb: 'Working in an office', space: 'work' },
   'customer-service': { name: 'Customers', full: 'Customer service', blurb: 'Staying calm and helping', space: 'work' },
   rights: { name: 'Rights', full: 'Your rights at work: pay, breaks, holiday, sick pay and contracts', blurb: 'Pay, breaks and contracts', space: 'work' },
+  routes: { name: 'Routes', full: 'What comes next: university, an apprenticeship, work or your own business', blurb: 'Uni, training, work or your own', space: 'work' },
   study: { name: 'Study', full: 'Studying: revision, focus, exams and AI', blurb: 'Revise, focus and sit exams', space: 'work' },
+  // Business
+  starting: { name: 'Starting', full: 'An idea, testing it, what to charge and paying for it', blurb: 'An idea, a test and a price', space: 'business' },
+  running: { name: 'Running', full: 'Selling, looking after customers, records and rules', blurb: 'Sell, look after people, keep up', space: 'business' },
+  lasting: { name: 'Lasting', full: 'Working with others, setbacks, and time for everything else', blurb: 'Partners, setbacks and time', space: 'business' },
   // Parenting
   'parent-newborn': { name: 'Newborn', full: 'Birth to 3 months', blurb: 'Birth to 3 months', space: 'parenting' },
   'parent-baby': { name: 'Baby', full: '3 to 12 months', blurb: '3 to 12 months', space: 'parenting' },
@@ -114,6 +124,27 @@ export const categories: Record<SetId, Record<string, Category>> = {
     sites: { name: 'Sites', full: 'Adult sites, age checks and illegal content', blurb: 'Age checks, scams and what to report', strand: 'sex' },
     couples: { name: 'Couples', full: 'Porn in a relationship', blurb: 'Talking about it with a partner', strand: 'sex' },
   },
+  mind: {
+    stress: { name: 'Stress', full: 'Stress, and what takes the edge off', blurb: 'What it is, and what takes the edge off' },
+    worry: { name: 'Worry', full: 'Worry, anxiety and panic', blurb: 'Going round in circles, and panic' },
+    mood: { name: 'Mood', full: 'Low mood, and when to get help', blurb: 'Flat days, and when they last' },
+    thoughts: { name: 'Thoughts', full: 'Harsh thoughts, and finding a fairer one', blurb: 'Being hard on yourself, and a fairer view' },
+  },
+  body: {
+    sleep: { name: 'Sleep', full: 'Falling asleep, waking up and late nights', blurb: 'Falling asleep, waking up and late nights' },
+    moving: { name: 'Moving', full: 'Being active, and how it helps your mood', blurb: 'Small ways to move, and why they help' },
+  },
+  talking: {
+    asking: { name: 'Asking', full: 'Asking for help with your mental health', blurb: 'What to say, and who to say it to' },
+    friends: { name: 'Friends', full: 'When a friend is struggling', blurb: 'What to say, and when to tell someone' },
+    loss: { name: 'Loss', full: 'Grief, and being there for someone who is grieving', blurb: 'Grief, and being beside someone in it' },
+  },
+  aid: {
+    collapse: { name: 'Collapse', full: 'Someone who will not wake: CPR, defibrillators and the recovery position', blurb: 'CPR, defibrillators and the recovery position' },
+    choking: { name: 'Choking', full: 'Choking: coughing, back blows and thrusts', blurb: 'Coughing, back blows and thrusts' },
+    bleeding: { name: 'Bleeding', full: 'Severe bleeding, and shock', blurb: 'Pressing on it, and what comes next' },
+    burns: { name: 'Burns', full: 'Burns and scalds', blurb: 'Twenty minutes under the tap' },
+  },
   budgeting: {
     planning: { name: 'Planning', full: 'Making a budget', blurb: 'Where money goes, and a plan that lasts' },
     borrowing: { name: 'Borrowing', full: 'Loans, credit cards and buy now, pay later', blurb: 'Pay in three, loans and loan sharks' },
@@ -134,6 +165,7 @@ export const categories: Record<SetId, Record<string, Category>> = {
   },
   earning: {
     riches: { name: 'Riches', full: 'Get-rich-quick, trading courses and pyramid schemes', blurb: 'Trading courses and guaranteed returns' },
+    betting: { name: 'Betting', full: 'Gambling, odds and loot boxes', blurb: 'Odds, loot boxes and stopping' },
     jobs: { name: 'Jobs', full: 'Fake jobs', blurb: 'Upfront fees and offers with no interview' },
     exploitation: { name: 'Exploitation', full: 'Money mules, county lines and debts', blurb: 'Easy money, favours and debts that are traps' },
   },
@@ -165,11 +197,34 @@ export const categories: Record<SetId, Record<string, Category>> = {
     hours: { name: 'Hours', full: 'Breaks, holiday and sick pay', blurb: 'Breaks, holiday and being off sick' },
     contracts: { name: 'Contracts', full: 'Starting, changing and leaving a job', blurb: 'Starting, changing and leaving a job' },
   },
+  routes: {
+    choosing: { name: 'Choosing', full: 'Working out what suits you', blurb: "What suits you, not what's expected" },
+    university: { name: 'University', full: 'University: what to ask, and what it costs', blurb: 'What to ask, and what it costs' },
+    apprenticeships: { name: 'Apprenticeships', full: 'Apprenticeships: choosing one, and what you should get', blurb: 'Choosing one, and what you should get' },
+    changing: { name: 'Changing', full: 'When it is not working out, or it is time for something new', blurb: "When it isn't working out" },
+  },
   study: {
     revision: { name: 'Revision', full: 'Ways to revise that work', blurb: 'What works, and what only feels like it' },
     focus: { name: 'Focus', full: 'Getting started, phones and breaks', blurb: 'Getting started, phones and breaks' },
     exams: { name: 'Exams', full: 'Nerves, sleep and the day itself', blurb: 'Nerves, sleep and the day itself' },
     ai: { name: 'AI', full: 'Using AI to learn, and the rules for coursework', blurb: 'Help that helps, and the rules' },
+  },
+  starting: {
+    ideas: { name: 'Ideas', full: 'Finding an idea people would pay for', blurb: 'Problems people want solved' },
+    testing: { name: 'Testing', full: 'Finding out if people want it before you spend', blurb: 'Finding out before you spend' },
+    pricing: { name: 'Pricing', full: 'Costs, profit and charging enough', blurb: 'Costs, profit and charging enough' },
+    funding: { name: 'Funding', full: 'Paying for it: starting small, loans, grants and investors', blurb: 'Starting small, loans and grants' },
+  },
+  running: {
+    selling: { name: 'Selling', full: 'Telling people about it, honestly', blurb: 'Telling people about it, honestly' },
+    service: { name: 'Service', full: 'Refunds, delays and keeping your word', blurb: 'Refunds, delays and keeping your word' },
+    records: { name: 'Records', full: 'Money in, money out and tax', blurb: 'Money in, money out and tax' },
+    rules: { name: 'Rules', full: "Registering, food, customers' details and other people's work", blurb: "Registering, food and other people's work" },
+  },
+  lasting: {
+    partners: { name: 'Partners', full: 'Working with friends, and agreeing who does what', blurb: 'Friends, and who does what' },
+    setbacks: { name: 'Setbacks', full: 'Slow months, bad reviews and knowing when to stop', blurb: 'Slow months, and knowing when to stop' },
+    time: { name: 'Time', full: 'Fitting it round school, work and rest', blurb: 'Fitting it round school, work and rest' },
   },
   'parent-newborn': {
     safety: { name: 'Safety', full: 'Health and safety', blurb: 'Safer sleep, crying and a high temperature' },

@@ -5,7 +5,7 @@
 // Anyone can switch off a section they are not interested in (under Aa, "Sections").
 // The choice is kept in gc-settings as `off`, a list of section ids.
 
-export type SpaceId = 'money' | 'work' | 'parenting' | 'relationships' | 'equality';
+export type SpaceId = 'relationships' | 'wellbeing' | 'money' | 'work' | 'business' | 'parenting' | 'equality';
 export type ChannelId = 'games' | 'articles' | 'opportunities' | 'library' | 'community';
 
 export interface Channel {
@@ -80,9 +80,20 @@ export const spaces: Space[] = [
     note: 'Nothing is described in detail. Where the law is mentioned, it is the law in England and Wales.',
   },
   {
+    id: 'wellbeing',
+    name: 'Wellbeing',
+    blurb: 'Stress, sleep, asking for help and first aid',
+    colour: { light: '#0b6b75', dark: '#7fd6df' },
+    banner: { back: '#0a7480', ink: '#ffffff', light: '#2f93a0', deep: '#085e68' },
+    icon: '<circle cx="15.5" cy="8.5" r="3.6"/><path d="M15.5 2.4v1M21.6 8.5h-1M19.8 4.2l-.7.7M19.8 12.8l-.7-.7"/><path d="M6.8 20a3.6 3.6 0 0 1-.3-7.2 4.6 4.6 0 0 1 8.8.8 3.2 3.2 0 0 1 .2 6.4z"/>',
+    minAge: 13,
+    channels: ['games', 'articles'],
+    note: "General guidance, not medical advice. In an emergency, call 999 in the UK, 112 across the EU, or your own country's number.",
+  },
+  {
     id: 'money',
     name: 'Money',
-    blurb: 'Budgeting, renting, scams and schemes',
+    blurb: 'Budgeting, renting, betting and scams',
     colour: { light: '#8a5a00', dark: '#f2bd57' },
     banner: { back: '#ffc845', ink: '#2b1d00', light: '#ffd878', deep: '#f0b01f' },
     icon: '<path d="M12 3.5l7 2.8v5.2c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6.3z"/><path d="M14.2 9.3c-.4-.8-1.2-1.2-2.1-1.2-1.3 0-2.2.9-2.2 2.2v4.5M8.8 12h4M8.8 14.8h5.6"/>',
@@ -94,7 +105,7 @@ export const spaces: Space[] = [
   {
     id: 'work',
     name: 'Career',
-    blurb: 'Studying, interviews, rights and openings',
+    blurb: 'Studying, choosing, interviews and openings',
     colour: { light: '#1f5fa8', dark: '#8fbef8' },
     banner: { back: '#2458d3', ink: '#ffffff', light: '#4a78e6', deep: '#1c48b3' },
     icon: channels.opportunities.icon,
@@ -102,6 +113,17 @@ export const spaces: Space[] = [
     channels: ['games', 'opportunities', 'articles', 'community'],
     note: 'Every employer decides in its own way, so use the reasons as a guide, not a mark scheme.',
     community: 'Applying, being turned down, starting again and settling in.',
+  },
+  {
+    id: 'business',
+    name: 'Business',
+    blurb: 'Your own idea: test it, price it and run it',
+    colour: { light: '#4c6900', dark: '#c3e56a' },
+    banner: { back: '#b8e04a', ink: '#1d2a00', light: '#cbea77', deep: '#9fc733' },
+    icon: '<path d="M4.5 9.5V19h15V9.5"/><path d="M3.5 9.5L5.5 5h13l2 4.5a2.1 2.1 0 0 1-4.2 0 2.1 2.1 0 0 1-4.3 0 2.1 2.1 0 0 1-4.3 0 2.1 2.1 0 0 1-4.2 0z"/><path d="M9.5 19v-4.5h5V19"/>',
+    minAge: 13,
+    channels: ['games', 'articles'],
+    note: "The rules on tax, refunds and registering are the UK's. Elsewhere, look for your government's own page on starting a business.",
   },
   {
     id: 'parenting',

@@ -1,0 +1,21 @@
+set: body
+category: sleep
+order: 3
+minAge: 13
+title: "Coffee at five"
+topic: "Caffeine"
+draft: false
+scene: cafe
+situation: "You've been sleeping badly all week. At five o'clock you meet a friend at a café."
+question: "What is the best call?"
+options:
+  - text: "Have a small coffee."
+    call: okay
+    why: "Less caffeine is better than more. It stays in your body for hours, so a late one, even a small one, can still be there at bedtime."
+  - text: "Have a hot chocolate instead."
+    call: best
+    why: "You get the café, the friend and the warm drink, with very little caffeine. Cutting it out later in the day is one of the simplest things to try."
+  - text: "Have a large one, and lie in tomorrow."
+    call: risky
+    why: "That's two things that make tomorrow night worse as well: caffeine late in the day, and getting up late."
+principle: "What you drink at five can still be awake at eleven."

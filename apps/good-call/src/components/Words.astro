@@ -1,5 +1,6 @@
 ---
-// A sentence, with any phone number in it kept on one line and ready to call.
+// A sentence, with any phone number in it kept on one line and ready to call, and the web
+// address of the worldwide list of helplines ready to open.
 import { pieces } from '../lib/phones';
 
 interface Props {
@@ -7,4 +8,4 @@ interface Props {
 }
 ---
 
-{pieces(Astro.props.text).map((piece) => (piece.phone ? <a class="phone" href={`tel:${piece.phone}`}>{piece.text}</a> : piece.text))}
+{pieces(Astro.props.text).map((piece) => (piece.phone ? <a class="phone" href={`tel:${piece.phone}`}>{piece.text}</a> : piece.web ? <a href={piece.web} target="_blank" rel="noopener">{piece.text}</a> : piece.text))}

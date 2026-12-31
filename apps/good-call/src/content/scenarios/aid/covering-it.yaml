@@ -1,0 +1,21 @@
+set: aid
+category: burns
+order: 3
+minAge: 13
+title: "Covering it up"
+topic: "After cooling"
+draft: false
+scene: kitchen
+situation: "You've cooled the burn for 20 minutes. It covers most of your forearm, and there are blisters."
+question: "What is the best call?"
+options:
+  - text: "Pop the blisters, then put a plaster on."
+    call: risky
+    why: "Blisters protect what's underneath. Popping them lets in infection, and a plaster will stick."
+  - text: "Lay cling film along it, and go to A&E."
+    call: best
+    why: "Cling film keeps it clean and won't stick. Lay it over the top, not round and round, as burns swell. A large or deep burn needs to be seen, and so does one on the face, or from chemicals or electricity. If you're not sure, call 111 in the UK."
+  - text: "Wrap a clean towel around it, and see how it is tomorrow."
+    call: okay
+    why: "Covering it is right. A fluffy towel sticks to a burn, though, and one this size shouldn't wait until tomorrow."
+principle: "Cool it, cover it with cling film, and get a big one seen."

@@ -1,0 +1,21 @@
+set: talking
+category: asking
+order: 3
+minAge: 13
+title: "\"It's just a phase\""
+topic: "Not being heard"
+draft: false
+scene: school
+situation: "You told a teacher how you've been feeling. They said, \"It's just a phase.\" You felt worse than before."
+question: "What is the best call?"
+options:
+  - text: "Decide that nobody can help."
+    call: risky
+    why: "One person got it wrong. That tells you about them, and nothing about the next person."
+  - text: "Tell someone else."
+    call: best
+    why: "It took courage, and it still counts. Another teacher, a relative, a GP or a helpline may hear it very differently."
+  - text: "Wait a while, then try the same teacher again."
+    call: okay
+    why: "They may have been rushed, and a second try can work. You don't have to wait for them, though. Someone else can listen now."
+principle: "If the first person doesn't listen, the next one might. Keep going until someone does."

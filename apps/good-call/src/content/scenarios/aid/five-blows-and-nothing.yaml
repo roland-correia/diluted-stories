@@ -1,0 +1,21 @@
+set: aid
+category: choking
+order: 3
+minAge: 13
+title: "Five blows, and nothing"
+topic: "Abdominal thrusts"
+draft: false
+scene: cafe
+situation: "You've given an adult five back blows. They still can't breathe."
+question: "What is the best call?"
+options:
+  - text: "Carry on with back blows."
+    call: okay
+    why: "They might still work. Swapping between the two gives you a better chance, so now is the time to change."
+  - text: "Lie them down on the floor."
+    call: risky
+    why: "It's harder for anything to come up lying down, and harder for you to help. Keep them standing for as long as they can."
+  - text: "Stand behind them, and pull sharply in and up above the belly button, up to five times."
+    call: best
+    why: "Check their mouth after each one. If it's still stuck, call 999, then go back and forth: five back blows, five thrusts, until help comes. Babies under one need a different method."
+principle: "Five blows, five thrusts, call 999, and repeat."

@@ -1,0 +1,21 @@
+set: body
+category: sleep
+order: 1
+minAge: 13
+title: "Still awake at one"
+topic: "Falling asleep"
+draft: false
+scene: bedroom
+situation: "It's 1am. You've been lying there for half an hour, getting more and more annoyed that you're not asleep."
+question: "What is the best call?"
+options:
+  - text: "Scroll until you nod off."
+    call: risky
+    why: "The light and the next thing to watch both keep you up. It's easy to look up and find it's 3am."
+  - text: "Stay where you are with your eyes shut, and try really hard to fall asleep."
+    call: okay
+    why: "You can't make yourself sleep, and trying often makes you more awake. If it isn't coming, a change helps."
+  - text: "Get up and do something quiet, then go back when you're sleepy."
+    call: best
+    why: "After about 20 minutes awake, getting up for something calm, in low light, takes the pressure off. Your bed stays a place for sleeping, not for being cross."
+principle: "Sleep comes when you stop chasing it."
