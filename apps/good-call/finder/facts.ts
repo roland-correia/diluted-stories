@@ -165,6 +165,12 @@ export function titleOf(words: string): string {
     .replace(/\s*[([](?:ref|job ref|reference|vacancy|post)[^)\]]*[)\]]/gi, '')
     .replace(/\s*(?:[-–|,:]|\bref:?)\s*(?:ref(?:erence)?\.?:?\s*)?[A-Z]{1,6}[-/]?\d{2,}[\w/-]*\s*$/, '')
     .replace(/\s*\((?:[A-Z]{2,}\d+)\)\s*$/, '')
+    // The employer's own codes: "26-0153 Apprentice", "Ref: CS01 Customer Service", "- REF 83977", "J3519", "(36507)", "(ACG 27)", "(E)".
+    .replace(/^(?:ref(?:erence)?\.?:?\s*[A-Z]*\d[\w/-]*|[A-Z]{2,4}\d{2,}|(?!20\d\d)\d{2,}[-/]\d{3,}|(?!20\d\d\b)\d{4,})[\s:–-]+(?=[A-Za-z])/i, (code) => (/^[a-z]/.test(code) ? code : ''))
+    .replace(/\s*[-–|,(]?\s*\bref(?:erence)?\.?:?\s*\d{3,}\)?\s*$/i, '')
+    .replace(/\s+[A-Z]\d{4,}\s*$/, '')
+    .replace(/\s*\((?:(?!20\d\d\b)\d{4,}|[A-Z]{2,4} \d{2,})\)\s*$/, '')
+    .replace(/^(?!.*\b(?:driver|HGV|LGV)\b)(.*?)\s*\([A-Z]\)\s*$/i, '$1')
     .replace(/^(?:job|vacancy|current vacancy|job vacancy|we(?:'re| are) hiring|now hiring|position|post)\s*[:–-]\s*/i, '')
     .replace(/\s*[-–|]?\s*£[\d,.].*$/, '')
     // The contract, tacked on after the name: " - permanent role - part-time - 12hpw", " x2".
@@ -176,9 +182,14 @@ export function titleOf(words: string): string {
   // What the trimming above can leave: an opening bracket with nothing to close it.
   if ((title.match(/\(/g) ?? []).length > (title.match(/\)/g) ?? []).length) title = title.replace(/\s*\([^()]*$/, '');
   title = title.replace(/^(work[- ]experience) (?:applications?|opportunit(?:y|ies)|placements?)$/i, '$1');
+  const quietly = (loud: string, first: boolean) =>
+    loud.toLowerCase().replace(/[a-z][a-z']*/g, (word, at) => (LETTERS.test(word.toUpperCase()) && word.length > 1 ? word.toUpperCase() : (at > 0 || !first) && SMALL.has(word) ? word : word[0].toUpperCase() + word.slice(1)));
   const letters = title.replace(/[^A-Za-z]/g, '');
-  if (letters.length > 5 && letters === letters.toUpperCase()) {
-    title = title.toLowerCase().replace(/[a-z][a-z']*/g, (word, at) => (LETTERS.test(word.toUpperCase()) && word.length > 1 ? word.toUpperCase() : at > 0 && SMALL.has(word) ? word : word[0].toUpperCase() + word.slice(1)));
-  }
-  return title.trim();
+  if (letters.length > 5 && letters === letters.toUpperCase()) title = quietly(title, true);
+  // Part of it in capitals: "Apprentice LEARNING SUPPORT ASSISTANT". Initials on their own are left as they are.
+  title = title.replace(/\b[A-Z]{2,}(?: [A-Z]{2,})+\b/g, (loud, at: number) => (/[A-Z]{6}/.test(loud) ? quietly(loud, at === 0) : loud));
+  return begun(title.trim());
 }
+
+/** Each part of a job's name starts with a capital. "iOS" and "eCommerce" have theirs already. */
+export const begun = (title: string): string => title.replace(/(?:^| [-–] )[a-z](?![A-Z])/g, (start) => start.toUpperCase());

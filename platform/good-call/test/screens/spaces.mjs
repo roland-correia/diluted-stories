@@ -137,7 +137,9 @@ const jobs = {
     const title = label => label.slice(label.indexOf('. ') + 2);
     check("the week's article is one of ours", A.articles.some(x => title(article).startsWith(x.title)), article);
     check("the week's game is one of ours", G.games.some(x => title(game) === `${x.name}. ${x.blurb}`), game);
-    check("the week's opportunity is open", O.current().some(x => title(opening).startsWith(x.title)), opening);
+    // The app shows the website's live list once it has read it.
+    const live = (await p.js(`JSON.parse(localStorage.getItem('gc-opportunities')||'null')?.items`)) ?? O.current();
+    check("the week's opportunity is open", live.some(x => title(opening).startsWith(x.title) && Date.parse(x.closes) > Date.now()), opening);
     await p.click(game);
     check("the week's game opens", await p.wait(() => p.there('Start'), 40));
     await p.click('Back');
@@ -149,7 +151,7 @@ const jobs = {
     await p.sleep(400);
     check("the week's opportunity opens the list", await p.js(`${by('Opportunities').js}?.getAttribute('aria-selected')==='true'`));
     // The one that was tapped comes first, already open. Choosing what to see puts the list back in order.
-    const listed = () => p.js(`[...document.querySelectorAll('[role=button][aria-expanded]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>[e.getAttribute('aria-label')||'',e.getAttribute('aria-expanded')]).filter(([l])=>!l.startsWith('Where: '))`);
+    const listed = () => p.js(`[...document.querySelectorAll('[role=button][aria-expanded]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>[e.getAttribute('aria-label')||'',e.getAttribute('aria-expanded')]).filter(([l])=>!/^(Where|Work): /.test(l))`);
     const its = title(opening).split('. ')[0];
     const [top] = await listed();
     check('the one that was tapped is first and open', top[0].startsWith(its) && top[1] === 'true', top.join(' | '));
