@@ -16,7 +16,7 @@ import type { Call, ChatSpec, Scenario } from '../content-types';
 import { recordAnswer, useRecord } from '../learner';
 import { useSession } from '../session';
 import { calls, useTheme } from '../theme';
-import { Button, T, TextButton } from '../ui';
+import { Button, Inset, T, TextButton } from '../ui';
 import { POINTS } from '../website';
 import { Scene } from './Scene';
 import { Pop, Rise } from './steps';
@@ -172,9 +172,11 @@ export const Question = forwardRef<
                   </View>
                 )}
                 <View style={{ flex: 1, gap: 4 }}>
-                  <T w={selected ? 600 : 400} reading>
-                    {option.text}
-                  </T>
+                  <Inset less={t.rem * (locked ? 2 : 3.35) + (locked ? 4 : 17)}>
+                    <T w={selected ? 600 : 400} reading>
+                      {option.text}
+                    </T>
+                  </Inset>
                   {locked && selected ? (
                     <T size="sm" w={800} color={t.accent}>
                       Your call

@@ -18,8 +18,11 @@ const runs = [
   ...['patterns,numbers', 'checking,reading,mix', 'rota,inbox', 'customers,interview'].flatMap((games) => [
     [`App: games, every level, right and wrong: ${games} (375, dark)`, 'games.mjs', '375', 'dark', games],
     [`App: games, every level, right and wrong: ${games} (320, light)`, 'games.mjs', '320', 'light', games],
+    [`App: games with the phone's own text at twice its size: ${games} (320, light)`, 'games.mjs', '320', 'light', games, '2'],
   ]),
   ['App: the largest text, roomy and still (320, light)', 'large.mjs', '320', 'l'],
+  ["App: the phone's own text at twice its size (375, dark)", 'large.mjs', '375', 'd', 'md', '2'],
+  ["App: the phone's own text at twice its size, and the largest here (320, light)", 'large.mjs', '320', 'l', 'lg', '2'],
   ['App: a wide screen (1100, dark)', 'large.mjs', '1100', 'd', 'md'],
   // One after the other: they change the same made-up school's settings.
   [
@@ -28,10 +31,13 @@ const runs = [
   ],
 ];
 
-function run([name, file, width, mode, what, shard]) {
+function run([name, file, ...given]) {
+  // "1/3" is the part to run. The rest goes to the check as it is.
+  const shard = given.find((x) => x.includes('/'));
+  const args = given.filter((x) => x !== shard);
   return new Promise((done) => {
     const started = Date.now();
-    const child = spawn(process.execPath, [here + file, ...[width, mode, what].filter(Boolean)], { env: { ...process.env, ...(shard ? { SHARD: shard } : {}) }, stdio: ['ignore', 'pipe', 'inherit'] });
+    const child = spawn(process.execPath, [here + file, ...args], { env: { ...process.env, ...(shard ? { SHARD: shard } : {}) }, stdio: ['ignore', 'pipe', 'inherit'] });
     let out = '';
     child.stdout.on('data', (data) => (out += data));
     child.on('close', () => {

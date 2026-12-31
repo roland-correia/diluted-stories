@@ -8,7 +8,7 @@ import { AccessibilityInfo, Animated, Easing, Keyboard, KeyboardAvoidingView, Li
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { catalogue } from '../content';
 import { mix, useSettings, useTheme, type ReadingSettings } from '../theme';
-import { Button, COLUMN, T } from '../ui';
+import { BarContext, Button, COLUMN, Inset, Lines, T } from '../ui';
 import { useNav } from '../nav';
 import { speak, stopSpeaking, useVoiceStatus } from '../voice';
 import { SECTIONS } from '../website';
@@ -44,10 +44,12 @@ export function Sheet({ open, onClose, title, children, footer }: { open: boolea
             <View style={{ width: 40, height: 5, borderRadius: 3, backgroundColor: t.line }} />
           </View>
           <ScrollView contentContainerStyle={{ padding: t.rem * 1.15, gap: t.rem * 1.1 }} keyboardShouldPersistTaps="handled">
-            <T size="lg" w={700} lh={1.3} header>
-              {title}
-            </T>
-            {children}
+            <Lines>
+              <T size="lg" w={700} lh={1.3} header>
+                {title}
+              </T>
+              {children}
+            </Lines>
           </ScrollView>
           {footer ? <View style={{ paddingHorizontal: t.rem * 1.15, paddingTop: 8 }}>{footer}</View> : null}
         </View>
@@ -126,9 +128,12 @@ export function Fold({ title, count, open, onToggle, children, small }: { title:
         onPress={onToggle}
         style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: t.rem * (small ? 3.25 : 3.5), paddingVertical: 6 }}
       >
-        <T size={small ? 'base' : 'lg'} w={700} lh={1.3} header style={{ flex: 1 }}>
-          {title}
-        </T>
+        {/* What is left beside the count and the arrow. */}
+        <Inset less={24 + t.rem * (count === undefined ? 1.2 : 1.2 + 1.4 * t.scale)}>
+          <T size={small ? 'base' : 'lg'} w={700} lh={1.3} header style={{ flex: 1 }}>
+            {title}
+          </T>
+        </Inset>
         {count === undefined ? null : (
           <T size="sm" color={t.muted}>
             {count}
@@ -279,6 +284,7 @@ export const useToast = () => useContext(ToastContext);
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
+  const [bar, setBar] = useState(0);
   const next = useRef(1);
   const toast = useCallback((title: string, detail: string) => {
     const id = next.current++;
@@ -289,8 +295,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const insets = useSafeAreaInsets();
   return (
     <ToastContext.Provider value={toast}>
-      {children}
-      <View pointerEvents="none" style={{ position: 'absolute', bottom: insets.bottom + 84, left: 12, right: 12, alignItems: 'center', gap: 8 }}>
+      <BarContext.Provider value={setBar}>{children}</BarContext.Provider>
+      <View pointerEvents="none" style={{ position: 'absolute', bottom: Math.max(insets.bottom + 84, bar + 12), left: 12, right: 12, alignItems: 'center', gap: 8 }}>
         {toasts.map((x) => (
           <ToastView key={x.id} toast={x} />
         ))}
@@ -301,6 +307,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
 function ToastView({ toast }: { toast: Toast }) {
   const t = useTheme();
+  const words = Math.min(useWindowDimensions().width - 24, 420) - 78;
   const shown = useRef(new Animated.Value(t.reduced ? 1 : 0)).current;
   useEffect(() => {
     if (t.reduced) return;
@@ -339,7 +346,7 @@ function ToastView({ toast }: { toast: Toast }) {
         </T>
       </View>
       <View style={{ flex: 1 }}>
-        <T size="sm" w={700} lh={1.3}>
+        <T size="sm" w={700} lh={1.3} fit={words}>
           {toast.title}
         </T>
         <T size="xs" color={t.muted} lh={1.4}>
@@ -666,9 +673,11 @@ export function Ticks({ items, plain }: { items: string[]; plain?: boolean }) {
           <T w={800} color={t.accent}>
             {plain ? '•' : '✓'}
           </T>
-          <T reading style={{ flex: 1 }}>
-            {item}
-          </T>
+          <Inset less={t.rem * 1.9}>
+            <T reading style={{ flex: 1 }}>
+              {item}
+            </T>
+          </Inset>
         </View>
       ))}
     </View>

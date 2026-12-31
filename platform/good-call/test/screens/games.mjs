@@ -1,6 +1,6 @@
 // Every work game, at every level, with right and wrong answers. The same round is worked out here from
 // the game's own code, so the check knows what the app should show and save.
-//   node test/screens/games.mjs <width> <dark|light> <game,game>
+//   node test/screens/games.mjs <width> <dark|light> <game,game> [2: the phone's own text, twice as large]
 const W = new URL('../../../../', import.meta.url).pathname;
 await import(W + 'platform/good-call/server/scripts/website-hooks.ts');
 const L = W + 'apps/good-call/src/lib/';
@@ -8,8 +8,8 @@ const G = await import(L + 'games/practice.ts');
 const D = await import(L + 'game.ts');
 const X = await import(L + 'games/index.ts');
 const { launch, SHOTS: out } = await import('./browser.mjs');
-const [width, mode0, list] = process.argv.slice(2);
-const v = { width: +width, height: +width === 320 ? 690 : 812, dark: mode0 === 'dark' };
+const [width, mode0, list, text = '1'] = process.argv.slice(2);
+const v = { width: +width, height: +width === 320 ? 690 : 812, dark: mode0 === 'dark', text: +text };
 let ok = 0, bad = [];
 const check = (n, c, x = '') => {
   c ? ok++ : bad.push(n + (x ? ': ' + x : ''));

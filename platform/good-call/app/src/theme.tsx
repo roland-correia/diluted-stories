@@ -11,6 +11,12 @@ import { isSection, spaceOf, type SpaceId } from './website';
 
 const ANDROID = Platform.OS === 'android';
 
+/** The text size chosen in the phone's settings. In a browser it's the browser's own, which React Native for the web leaves out. */
+export function useTextScale(): number {
+  const { fontScale } = useWindowDimensions();
+  return textScale(Platform.OS === 'web' ? parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 : fontScale);
+}
+
 // ---------------------------------------------------------------- colours
 
 const light = {
@@ -155,7 +161,7 @@ const ThemeContext = createContext<ThemeState | null>(null);
 
 export function ThemeProvider({ children, fonts }: { children: ReactNode; fonts: boolean }) {
   const system = useColorScheme();
-  const phoneScale = textScale(useWindowDimensions().fontScale);
+  const phoneScale = useTextScale();
   const [settings, setSettings] = useState<ReadingSettings>(defaultSettings);
   const [reduced, setReduced] = useState(false);
 

@@ -10,7 +10,7 @@ import { useNav } from '../nav';
 import { useOpportunities } from '../opportunities';
 import { useSpaces } from '../spaces';
 import { useTheme } from '../theme';
-import { Button, spoken, T } from '../ui';
+import { Beside, Button, spoken, T, useTight } from '../ui';
 import { AREAS, factsOf, finders, iconOf, isIn, isSchoolJob, KIND_LOOK, KINDS, type Area, type Kind, type Opportunity } from '../website';
 import { Tile } from './art';
 import { bannerOf } from './banners';
@@ -31,6 +31,7 @@ function Tag({ children, soon }: { children: ReactNode; soon?: boolean }) {
 /** Closed, what helps someone decide whether to look; the rest on opening. */
 function OpportunityCard({ item, start }: { item: Opportunity; start: boolean }) {
   const [open, setOpen] = useState(start);
+  const tight = useTight();
   const t = useTheme();
   const toast = useToast();
   const left = timeLeft(item);
@@ -64,10 +65,20 @@ function OpportunityCard({ item, start }: { item: Opportunity; start: boolean })
         accessibilityState={{ expanded: open }}
         aria-expanded={open}
         onPress={() => setOpen(!open)}
-        style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12, padding: t.rem }}
+        style={{ padding: t.rem }}
       >
-        <Tile svg={iconOf(look.icon)} color={back} ink={ink} size={t.rem * 2.8} />
-        <View style={{ flex: 1, gap: 4 }}>
+        <Beside
+          gap={12}
+          inset={t.rem * 2 + 2}
+          align="flex-start"
+          space={4}
+          picture={<Tile svg={iconOf(look.icon)} color={back} ink={ink} size={t.rem * 2.8} />}
+          end={
+            <View style={{ marginTop: t.rem * 0.5 }}>
+              <Chevron open={open} />
+            </View>
+          }
+        >
           <T size="md" w={700} lh={1.3}>
             {item.title}
           </T>
@@ -81,20 +92,17 @@ function OpportunityCard({ item, start }: { item: Opportunity; start: boolean })
             <Tag>{KINDS[item.kind]}</Tag>
             <Tag soon={left.soon}>{left.text}</Tag>
           </View>
-        </View>
-        <View style={{ marginTop: t.rem * 0.5 }}>
-          <Chevron open={open} />
-        </View>
+        </Beside>
       </Pressable>
       {open ? (
         <View style={{ gap: t.rem * 0.8, paddingHorizontal: t.rem, paddingBottom: t.rem }}>
           <View style={{ gap: 7 }}>
             {rows.map(([name, value]) => (
-              <View key={name} style={{ flexDirection: 'row', gap: 10 }} accessible accessibilityLabel={`${name}: ${value}`}>
-                <T size="sm" color={t.muted} lh={1.5} style={{ width: t.rem * 4.6 * t.scale }}>
+              <View key={name} style={{ flexDirection: tight ? 'column' : 'row', gap: tight ? 0 : 10 }} accessible accessibilityLabel={`${name}: ${value}`}>
+                <T size="sm" color={t.muted} lh={1.5} style={tight ? undefined : { width: t.rem * 4.6 * t.scale }}>
                   {name}
                 </T>
-                <T size="sm" lh={1.5} w={name === 'Apply by' ? 700 : 400} style={{ flex: 1 }}>
+                <T size="sm" lh={1.5} w={name === 'Apply by' ? 700 : 400} style={tight ? undefined : { flex: 1 }}>
                   {value}
                 </T>
               </View>

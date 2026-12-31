@@ -7,7 +7,7 @@ import { saveProfile, clearProfile, type Profile } from '../api';
 import { keptAge, startWaiting, withAge } from '../age';
 import { useSession } from '../session';
 import { useTheme } from '../theme';
-import { Button, Notice, T } from '../ui';
+import { Button, Notice, T, useTight } from '../ui';
 import { grown } from '../../../client/src/text-scale';
 import { birthError, changeAge, lockedText, readBirth, yearsOld } from '../website';
 import { Sheet, useToast } from './shell';
@@ -23,9 +23,10 @@ export const birthOf = ({ day, month, year }: Birth): Date | undefined => readBi
 
 export function BirthFields({ value, onChange, note, onSubmit }: { value: Birth; onChange: (birth: Birth) => void; note?: string; onSubmit?: () => void }) {
   const t = useTheme();
+  const tight = useTight();
   const born = birthOf(value);
   const box = (part: keyof Birth, label: string, length: number, grow: number) => (
-    <View style={{ flexGrow: grow, flexBasis: t.rem * 3.4 * grow, gap: 5 }}>
+    <View style={tight ? { gap: 5 } : { flexGrow: grow, flexBasis: t.rem * 3.4 * grow, gap: 5 }}>
       <T size="sm" lh={1.3} color={t.muted}>
         {label}
       </T>
@@ -51,7 +52,8 @@ export function BirthFields({ value, onChange, note, onSubmit }: { value: Birth;
   return (
     <View style={{ gap: 8 }} role="group" accessibilityLabel="Date of birth">
       <T w={600}>Date of birth</T>
-      <View style={{ flexDirection: 'row', gap: 10 }}>
+      {/* One under another when the line is short, so "Month" stays whole. */}
+      <View style={{ flexDirection: tight ? 'column' : 'row', gap: 10 }}>
         {box('day', 'Day', 2, 1)}
         {box('month', 'Month', 2, 1)}
         {box('year', 'Year', 4, 1.5)}

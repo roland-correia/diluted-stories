@@ -56,7 +56,8 @@ export function Stage({
   const { back, ink, light, deep } = colours;
   // The words may reach over the circle once text is larger: then it is the darker shade under white, which reads better.
   const circle = t.scale > 1.2 && ink === '#ffffff' ? deep : light;
-  const drawn = t.scale <= 1.3;
+  // With the largest text the words need all the room, so the drawing goes. With no words, as on Profile, it stays.
+  const drawn = t.scale <= 1.3 || !children;
   const person = me ? artOf(me) : who ? castArt[who] : undefined;
   const d = size * 1.12;
   return (

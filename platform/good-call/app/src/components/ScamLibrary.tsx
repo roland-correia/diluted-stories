@@ -7,7 +7,7 @@ import { useLibrary } from '../library';
 import { useNav } from '../nav';
 import { useSpaces } from '../spaces';
 import { useTheme } from '../theme';
-import { T, TextButton } from '../ui';
+import { Inset, T, TextButton } from '../ui';
 import { SCAM_GROUPS, SCAM_READERS, scams, SCAMS_CHECKED, scamSources, type Scam, type ScamGroup, type ScamReader } from '../website';
 import { Bullets, Choice, Feature, Fine, LinkRow } from './cards';
 import { SearchBox } from './SearchBox';
@@ -78,25 +78,29 @@ function Entry({ scam, open: initial }: { scam: Scam; open: boolean }) {
     <View style={{ borderRadius: 18, borderWidth: 1, borderColor: open ? t.accent : t.line, backgroundColor: t.surface }}>
       <Pressable accessibilityRole="button" accessibilityLabel={scam.also ? `${scam.name}. Also called: ${scam.also}` : scam.name} accessibilityState={{ expanded: open }} aria-expanded={open} onPress={() => setOpen(!open)} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52, paddingVertical: t.rem * 0.8, paddingHorizontal: t.rem }}>
         <View style={{ flex: 1, gap: 2 }}>
-          <T w={700} lh={1.35}>
-            {scam.name}
-          </T>
-          {scam.also ? (
-            <T size="xs" color={t.muted} lh={1.4}>
-              Also called: {scam.also}
+          <Inset less={t.rem * 3.2 + 14}>
+            <T w={700} lh={1.35}>
+              {scam.name}
             </T>
-          ) : null}
+            {scam.also ? (
+              <T size="xs" color={t.muted} lh={1.4}>
+                Also called: {scam.also}
+              </T>
+            ) : null}
+          </Inset>
         </View>
         <Chevron open={open} />
       </Pressable>
       {open ? (
         <View style={{ gap: t.rem * 0.6, paddingHorizontal: t.rem, paddingBottom: t.rem }}>
-          <T reading>{scam.how}</T>
-          <Label>Signs</Label>
-          <Bullets items={scam.signs} />
-          <Label>What to do</Label>
-          <T reading>{scam.act}</T>
-          <LinkRow name={scamSources[scam.source].name} url={scamSources[scam.source].url} />
+          <Inset less={t.rem * 2 + 2}>
+            <T reading>{scam.how}</T>
+            <Label>Signs</Label>
+            <Bullets items={scam.signs} />
+            <Label>What to do</Label>
+            <T reading>{scam.act}</T>
+            <LinkRow name={scamSources[scam.source].name} url={scamSources[scam.source].url} />
+          </Inset>
         </View>
       ) : null}
     </View>

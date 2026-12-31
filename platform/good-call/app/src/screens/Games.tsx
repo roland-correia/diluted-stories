@@ -4,7 +4,7 @@
 // How it went is kept on this device only.
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { AccessibilityInfo, AppState, Pressable, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
+import { AccessibilityInfo, AppState, Pressable, View, type ScrollViewInstance } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import { Bullets, Group, ModuleCard } from '../components/cards';
 import { bannerOf, Hero } from '../components/banners';
@@ -14,7 +14,7 @@ import { useLibrary } from '../library';
 import { useNav } from '../nav';
 import { useSpaces } from '../spaces';
 import { useTheme } from '../theme';
-import { Button, COLUMN, Kicker, Notice, Reveal, Screen, T, Toggle } from '../ui';
+import { Button, COLUMN, Inset, Kicker, Notice, Reveal, Screen, T, Toggle, useRoom, useTight } from '../ui';
 import { speak, stopSpeaking, useVoiceStatus } from '../voice';
 import { NotForYou, SectionOff } from './Space';
 import {
@@ -356,44 +356,46 @@ function Explained({ done: { feedback: f, notes } }: { done: Done }) {
         </T>
       </View>
       <View style={{ gap: t.rem * 0.8, padding: t.rem }}>
-        {f.notes.map((note) => (
-          <T key={note} reading>
-            {note}
+        <Inset less={t.rem * 2 + 2}>
+          {f.notes.map((note) => (
+            <T key={note} reading>
+              {note}
+            </T>
+          ))}
+          {f.answer ? (
+            <View style={{ gap: 6 }}>
+              <T w={700}>The answer</T>
+              {f.answer.option.figure ? <Drawing figure={f.answer.option.figure} size={t.rem * 5.5} /> : <T>{f.answer.option.text}</T>}
+              <T reading>{f.answer.why}</T>
+            </View>
+          ) : null}
+          {f.method.length ? (
+            <View style={{ gap: 6 }}>
+              <T w={700}>How to get there</T>
+              <Bullets items={f.method} />
+            </View>
+          ) : null}
+          {f.others.length ? (
+            <Disclosure summary={f.others.length > 1 ? 'Why not the others?' : 'Why not the other one?'}>
+              {f.others.map((o, i) => (
+                <View key={i} style={{ flexDirection: o.figure ? 'row' : 'column', alignItems: o.figure ? 'center' : 'stretch', gap: o.figure ? 12 : 2 }}>
+                  {o.figure ? <Drawing figure={o.figure} size={t.rem * 3} /> : <T w={700}>{o.text}</T>}
+                  <T reading style={o.figure ? { flex: 1 } : undefined}>
+                    {o.why}
+                  </T>
+                </View>
+              ))}
+            </Disclosure>
+          ) : null}
+          <T size="sm" color={t.muted}>
+            This practised: {f.skill}
           </T>
-        ))}
-        {f.answer ? (
-          <View style={{ gap: 6 }}>
-            <T w={700}>The answer</T>
-            {f.answer.option.figure ? <Drawing figure={f.answer.option.figure} size={t.rem * 5.5} /> : <T>{f.answer.option.text}</T>}
-            <T reading>{f.answer.why}</T>
-          </View>
-        ) : null}
-        {f.method.length ? (
-          <View style={{ gap: 6 }}>
-            <T w={700}>How to get there</T>
-            <Bullets items={f.method} />
-          </View>
-        ) : null}
-        {f.others.length ? (
-          <Disclosure summary={f.others.length > 1 ? 'Why not the others?' : 'Why not the other one?'}>
-            {f.others.map((o, i) => (
-              <View key={i} style={{ flexDirection: o.figure ? 'row' : 'column', alignItems: o.figure ? 'center' : 'stretch', gap: o.figure ? 12 : 2 }}>
-                {o.figure ? <Drawing figure={o.figure} size={t.rem * 3} /> : <T w={700}>{o.text}</T>}
-                <T reading style={o.figure ? { flex: 1 } : undefined}>
-                  {o.why}
-                </T>
-              </View>
-            ))}
-          </Disclosure>
-        ) : null}
-        <T size="sm" color={t.muted}>
-          This practised: {f.skill}
-        </T>
-        {notes.map((note) => (
-          <T key={note} w={700}>
-            {note}
-          </T>
-        ))}
+          {notes.map((note) => (
+            <T key={note} w={700}>
+              {note}
+            </T>
+          ))}
+        </Inset>
       </View>
     </View>
   );
@@ -433,25 +435,37 @@ function Figures({ figures: { items } }: { figures: { items: Figure[]; grid: boo
 
 function TableView({ table }: { table: NonNullable<GameQuestion['table']> }) {
   const t = useTheme();
+  // Too narrow for columns: each row becomes a short list, with the column's name beside each number.
+  const tight = useTight();
   return (
     <View style={{ borderRadius: 18, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface, paddingHorizontal: t.rem * 0.9, paddingBottom: 6 }}>
       <T size="sm" w={700} style={{ paddingTop: 12, paddingBottom: 4 }}>
         {table.caption}
       </T>
-      <View style={{ flexDirection: 'row', gap: 10, paddingVertical: 6 }}>
-        {table.head.map((cell, i) => (
-          <T key={cell} size="sm" color={t.muted} lh={1.4} align={i ? 'right' : 'left'} style={{ flex: i ? 1 : 1.4 }}>
-            {cell}
-          </T>
-        ))}
-      </View>
-      {table.rows.map((row) => (
-        <View key={row[0]} accessible accessibilityLabel={row.map((cell, i) => (i ? `${table.head[i]}: ${cell}` : cell)).join(', ')} style={{ flexDirection: 'row', gap: 10, paddingVertical: 8, borderTopWidth: 1, borderTopColor: t.line }}>
-          {row.map((cell, i) => (
-            <T key={i} lh={1.4} align={i ? 'right' : 'left'} style={{ flex: i ? 1 : 1.4 }}>
+      {tight ? null : (
+        <View style={{ flexDirection: 'row', gap: 10, paddingVertical: 6 }}>
+          {table.head.map((cell, i) => (
+            <T key={cell} size="sm" color={t.muted} lh={1.4} align={i ? 'right' : 'left'} style={{ flex: i ? 1 : 1.4 }}>
               {cell}
             </T>
           ))}
+        </View>
+      )}
+      {table.rows.map((row) => (
+        <View key={row[0]} accessible accessibilityLabel={row.map((cell, i) => (i ? `${table.head[i]}: ${cell}` : cell)).join(', ')} style={{ flexDirection: tight ? 'column' : 'row', gap: tight ? 0 : 10, paddingVertical: 8, borderTopWidth: 1, borderTopColor: t.line }}>
+          {row.map((cell, i) =>
+            tight ? (
+              <Inset key={i} less={t.rem * 1.8 + 2}>
+                <T w={i ? 400 : 700} lh={1.4}>
+                  {i ? `${table.head[i]}: ${cell}` : cell}
+                </T>
+              </Inset>
+            ) : (
+              <T key={i} lh={1.4} align={i ? 'right' : 'left'} style={{ flex: i ? 1 : 1.4 }}>
+                {cell}
+              </T>
+            ),
+          )}
         </View>
       ))}
     </View>
@@ -460,6 +474,8 @@ function TableView({ table }: { table: NonNullable<GameQuestion['table']> }) {
 
 function Talk({ chat }: { chat: NonNullable<GameQuestion['chat']> }) {
   const t = useTheme();
+  const room = useRoom();
+  const tight = useTight();
   const name = chat.with.split(',')[0];
   const dark = t.scheme === 'dark';
   return (
@@ -471,11 +487,13 @@ function Talk({ chat }: { chat: NonNullable<GameQuestion['chat']> }) {
             key={i}
             accessible
             accessibilityLabel={`${mine ? 'You' : name}: ${line.text}`}
-            style={{ alignSelf: mine ? 'flex-end' : 'flex-start', maxWidth: '84%', paddingVertical: 8, paddingHorizontal: 14, borderRadius: 18, borderBottomRightRadius: mine ? 6 : 18, borderBottomLeftRadius: mine ? 18 : 6, backgroundColor: mine ? '#2f6690' : dark ? '#2a3331' : '#e7ebee' }}
+            style={{ alignSelf: mine ? 'flex-end' : 'flex-start', maxWidth: tight ? '94%' : '84%', paddingVertical: 8, paddingHorizontal: 14, borderRadius: 18, borderBottomRightRadius: mine ? 6 : 18, borderBottomLeftRadius: mine ? 18 : 6, backgroundColor: mine ? '#2f6690' : dark ? '#2a3331' : '#e7ebee' }}
           >
-            <T lh={1.4} color={mine ? '#ffffff' : dark ? '#f2f5f3' : '#16202a'}>
-              {line.text}
-            </T>
+            <Inset less={54 + room * 0.06}>
+              <T lh={1.4} color={mine ? '#ffffff' : dark ? '#f2f5f3' : '#16202a'}>
+                {line.text}
+              </T>
+            </Inset>
           </View>
         );
       })}
@@ -490,6 +508,7 @@ type Tone = 'best' | 'okay' | 'risky';
 /** One thing that can be chosen: a radio button or a tick box, coloured once it is marked. */
 function Pick({ role, on, locked, tone, tag, label, onPress, tall, children }: { role: 'radio' | 'checkbox'; on: boolean; locked: boolean; tone?: Tone; tag?: string; label: string; onPress: () => void; tall?: boolean; children: (ink: string) => ReactNode }) {
   const t = useTheme();
+  const room = useRoom();
   const c = locked && tone ? t[tone] : undefined;
   const d = t.rem * 1.35;
   return (
@@ -520,12 +539,14 @@ function Pick({ role, on, locked, tone, tag, label, onPress, tall, children }: {
         ) : null}
       </View>
       <View style={tall ? { alignItems: 'center', gap: 6 } : { flex: 1, gap: 4 }}>
-        {children(c ? c.ink : t.ink)}
-        {locked && tag ? (
-          <T size="sm" w={800} lh={1.4} color={c?.ink} align={tall ? 'center' : undefined}>
-            {tag}
-          </T>
-        ) : null}
+        <Inset less={tall ? room * 0.54 + t.rem * 1.4 : t.rem * 3.25 + 17}>
+          {children(c ? c.ink : t.ink)}
+          {locked && tag ? (
+            <T size="sm" w={800} lh={1.4} color={c?.ink} align={tall ? 'center' : undefined}>
+              {tag}
+            </T>
+          ) : null}
+        </Inset>
       </View>
     </Pressable>
   );
@@ -660,10 +681,9 @@ function Order({ q, order, locked, onOrder }: { q: OrderQuestion; order: number[
 /** Rota: people down the side, days along the top. */
 function Rota({ q, cells, locked, onCells }: { q: RotaQuestion; cells: Cell[][]; locked: boolean; onCells: (cells: Cell[][]) => void }) {
   const t = useTheme();
-  const { fontScale } = useWindowDimensions();
   // With very large text, a name sits above its row and the days shorten, so nothing is cut off. The day is in each empty square too,
   // as the row of days may have scrolled away.
-  const large = (fontScale || 1) > 1.3;
+  const large = t.scale > 1.3;
   const name = t.rem * 2.8;
   const gap = 3;
   return (

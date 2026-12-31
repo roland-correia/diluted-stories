@@ -51,7 +51,7 @@ export async function launch() {
         catch { }
       }, 300);
     },
-    async page({ width = 375, height = 812, dark = true, age = 'adult', name = 'Sam', settings = {}, reduced = false } = {}) {
+    async page({ width = 375, height = 812, dark = true, age = 'adult', name = 'Sam', settings = {}, reduced = false, text = 1 } = {}) {
       const { browserContextId } = await send('Target.createBrowserContext');
       const { targetId } = await send('Target.createTarget', { url: 'about:blank', browserContextId });
       const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
@@ -74,6 +74,9 @@ export async function launch() {
       await c('Network.enable');
       await c('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: width < 700 });
       await c('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: dark ? 'dark' : 'light' }, { name: 'prefers-reduced-motion', value: reduced ? 'reduce' : 'no-preference' }] });
+      // The reader's own text size, from the browser's settings.
+      if (text !== 1)
+        await c('Page.setFontSizes', { fontSizes: { standard: 16 * text, fixed: 13 * text } });
       // A phone's page grows its own window when something is too wide, so checks compare with the size asked for.
       await c('Page.addScriptToEvaluateOnNewDocument', { source: `window.WIDTH=${width}` });
       if (age !== null)

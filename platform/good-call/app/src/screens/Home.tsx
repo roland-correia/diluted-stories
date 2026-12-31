@@ -20,7 +20,7 @@ import { describe, toContinue, useFacts, useModuleStates } from '../progress';
 import { useSession } from '../session';
 import { useSpaces } from '../spaces';
 import { hue, mix, useTheme } from '../theme';
-import { Button, Notice, spoken, T, TextButton, useRoom } from '../ui';
+import { Beside, Button, Notice, spoken, T, TextButton, useRoom } from '../ui';
 import { art, articles, closingSoon, DAILY_GOAL, dayKey, greeting, iconOf, KIND_LOOK, minutesToRead, moduleIcon, pickOfDay, POINTS, skies, skyArt, skyAt, SUN_BOX, sunArt, timeLeft, VIEW_BOX, type SpaceId } from '../website';
 
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
@@ -256,17 +256,16 @@ function TodayCard({ space, icon, title, note, onPress }: { space: SpaceId; icon
       accessibilityRole="button"
       accessibilityLabel={spoken(title, note)}
       onPress={onPress}
-      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: t.rem * 0.9, minHeight: t.rem * 4.6, paddingVertical: t.rem * 0.8, paddingHorizontal: t.rem * 0.9, borderRadius: 20, borderWidth: 1, borderColor: pressed ? back : t.line, backgroundColor: t.surface })}
+      style={({ pressed }) => ({ justifyContent: 'center', minHeight: t.rem * 4.6, paddingVertical: t.rem * 0.8, paddingHorizontal: t.rem * 0.9, borderRadius: 20, borderWidth: 1, borderColor: pressed ? back : t.line, backgroundColor: t.surface })}
     >
-      <Tile svg={icon} color={back} ink={ink} size={t.rem * 3} />
-      <View style={{ flex: 1, gap: 3 }}>
+      <Beside gap={t.rem * 0.9} inset={t.rem * 1.8 + 2} space={3} picture={<Tile svg={icon} color={back} ink={ink} size={t.rem * 3} />}>
         <T w={700} lh={1.35}>
           {title}
         </T>
         <T size="sm" lh={1.4} color={t.muted}>
           {note}
         </T>
-      </View>
+      </Beside>
     </Pressable>
   );
 }

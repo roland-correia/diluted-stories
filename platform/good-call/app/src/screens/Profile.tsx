@@ -18,7 +18,7 @@ import { useNav } from '../nav';
 import { useFacts } from '../progress';
 import { useSession } from '../session';
 import { useTheme } from '../theme';
-import { Button, COLUMN, T } from '../ui';
+import { Button, COLUMN, T, useTight } from '../ui';
 import { achievements, formatDuration, POINTS, spaces } from '../website';
 
 /** Points are gold everywhere. */
@@ -57,7 +57,8 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'settings'; scrol
   const inner = Math.min(width, COLUMN + t.rem * 2.3) - t.rem * 2.3;
   const gap = t.rem * 0.7;
   const badgeWidth = columnsIn(inner, gap, t.rem * 8.6, t.scale).width;
-  const half = t.scale > 1.3 ? inner : Math.floor((inner - gap) / 2);
+  const tight = useTight();
+  const half = tight || t.scale > 1.3 ? inner : Math.floor((inner - gap) / 2);
 
   async function wipe() {
     setWipeOpen(false);
@@ -171,8 +172,8 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'settings'; scrol
         <Group title="Settings">
           {profile?.mode === 'trial' ? (
             <>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.rem, minHeight: t.rem * 4.2, paddingVertical: t.rem * 0.5, paddingLeft: t.rem, paddingRight: t.rem * 0.6, borderRadius: 18, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface }}>
-                <View style={{ flex: 1 }} accessible accessibilityLabel={`Age: ${freeBands.find((b) => b.value === profile.ageBand)?.label}`}>
+              <View style={{ flexDirection: tight ? 'column' : 'row', alignItems: tight ? 'stretch' : 'center', gap: t.rem, minHeight: t.rem * 4.2, paddingVertical: t.rem * 0.5, paddingLeft: t.rem, paddingRight: t.rem * 0.6, borderRadius: 18, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface }}>
+                <View style={tight ? undefined : { flex: 1 }} accessible accessibilityLabel={`Age: ${freeBands.find((b) => b.value === profile.ageBand)?.label}`}>
                   <T size="sm" lh={1.35} color={t.muted}>
                     Age
                   </T>

@@ -1,26 +1,30 @@
 // The app with the largest text, roomy spacing and no movement, on the smallest phone and on a wide
 // screen: every main page, with no word cut off or past the edge. Pictures go to SHOTS.
-//   node test/screens/large.mjs [width] [d|l] [lg|md]
+//   node test/screens/large.mjs [width] [d|l] [lg|md] [1|2: the phone's own text size, twice as large]
 import { app } from './app.mjs';
 import { SHOTS as out } from './browser.mjs';
-const width = +(process.argv[2] || 320), dark = process.argv[3] === 'd', size = process.argv[4] || 'lg';
+const width = +(process.argv[2] || 320), dark = process.argv[3] === 'd', size = process.argv[4] || 'lg', text = +(process.argv[5] || 1);
 let ok = 0;
 const bad = [];
 // Any word whose box passes the screen's edge, or the edge of something that would cut it off.
 const cut = `(()=>{const out=[];const w=window.WIDTH;const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(walk.nextNode()){const n=walk.currentNode;const e=n.parentElement;if(!n.data.trim()||!e||e.closest('[aria-hidden=true],script,style,noscript')||!e.checkVisibility())continue;const range=document.createRange();range.selectNodeContents(n);for(const r of range.getClientRects()){if(r.width<2)continue;let edge=w;let scrolls=false;for(let a=e;a&&a!==document.body;a=a.parentElement){const s=getComputedStyle(a);if(/auto|scroll/.test(s.overflowX)&&a.scrollWidth>a.clientWidth+1){scrolls=true;break}if(s.overflowX!=='visible')edge=Math.min(edge,a.getBoundingClientRect().right)}if(!scrolls&&r.right>edge+1){out.push(n.data.trim().slice(0,40)+' '+Math.round(r.right)+'>'+Math.round(edge));break}}}return [...new Set(out)].slice(0,4)})()`;
+// Any word broken in two across lines. A hyphen is a fair place to break, and so is a web address.
+const split = `(()=>{const out=[];const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(walk.nextNode()){const n=walk.currentNode;const e=n.parentElement;if(!n.data.trim()||!e||e.closest('[aria-hidden=true],script,style,noscript')||!e.checkVisibility())continue;for(const m of n.data.matchAll(/[^\\s\\-\u2010\u2013\u2014\\/]+/g)){if(/[.@]\\w/.test(m[0]))continue;const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const tops=new Set([...r.getClientRects()].filter(b=>b.width>1).map(b=>Math.round(b.top)));if(tops.size>1)out.push(m[0])}}return [...new Set(out)].slice(0,8)})()`;
 const a = await app();
 const settings = { size, space: 'roomy', motion: 'still' };
-const shot = (p, n) => p.shot(`${out}large-${n}-${width}-${size}.png`);
+const shot = (p, n) => p.shot(`${out}large-${n}-${width}-${size}${text === 1 ? '' : '-x' + text}.png`);
 async function look(p, n) {
   await p.sleep(350);
   const c = await p.js(cut);
   c.length ? bad.push(n + ': ' + c.join(' | ')) : ok++;
+  const s = await p.js(split);
+  s.length ? bad.push(n + ' splits: ' + s.join(' | ')) : ok++;
   const o = await p.over();
   o.length ? bad.push(n + ' too wide: ' + o.join(' | ')) : ok++;
   await shot(p, n);
 }
 async function job(name, open, go) {
-  const p = await a.open({ width, dark, settings, ...open });
+  const p = await a.open({ width, dark, settings, text, me: { customised: false }, ...open });
   try {
     await go(p);
   }
@@ -41,6 +45,8 @@ await Promise.all([
     await look(p, 'nothing');
     await p.click('Profile');
     await look(p, 'profile');
+    // Drawings give way to words at the largest sizes, but this one has no words to give way to.
+    (await p.js(`[...document.querySelectorAll('svg')].some(e=>e.getBoundingClientRect().width>150)`)) ? ok++ : bad.push('profile: their character is missing');
     await p.click('Change');
     await look(p, 'age');
     await p.click('Cancel');
@@ -57,6 +63,43 @@ await Promise.all([
         await p.click(tab);
         await look(p, `${space}-${tab}`);
       }
+    }
+  }),
+  job('opened', { store: some }, async (p) => {
+    await p.click('Settings');
+    await look(p, 'settings');
+    for (const name of await p.js(`[...document.querySelectorAll('[role=button][aria-expanded=false]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.getAttribute('aria-label')||e.innerText.trim())`)) {
+      if (!(await p.there(name))) continue;
+      await p.click(name);
+      await look(p, 'settings-' + name.split(/[ .,]/)[0]);
+    }
+    await p.click('Done');
+    await p.sleep(400);
+    await p.click('Money', true);
+    await p.click('Library');
+    const first = () => p.js(`[...document.querySelectorAll('[role=button][aria-expanded=false]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.getAttribute('aria-label')||e.innerText.trim())[0]`);
+    await p.click(await first());
+    await p.click(await first());
+    await look(p, 'scam');
+    await p.click('Home');
+    await p.click('Career', true);
+    await p.click('Opportunities');
+    await p.tap({ js: `[...document.querySelectorAll('[role=button][aria-expanded=false]')].filter(e=>!(e.getAttribute('aria-label')||'').startsWith('Where'))[0]` });
+    await look(p, 'opening');
+    await p.click('Articles');
+    await p.tap({ js: `[...document.querySelectorAll('[role=button]')].find(e=>/ min read$/.test(e.getAttribute('aria-label')||''))` });
+    await look(p, 'article');
+  }),
+  job('games', { store: some }, async (p) => {
+    for (const game of ['Patterns', 'Numbers', 'Checking', 'Reading', 'Rota', 'Priorities', 'Complaints', 'Answers']) {
+      await p.click('Home');
+      await p.click('Career', true);
+      await p.click('Games');
+      await p.click(game + '.', true);
+      await look(p, 'game-' + game);
+      await p.click('Start');
+      await look(p, 'play-' + game);
+      await p.boot();
     }
   }),
   job('start', { age: null, name: '' }, async (p) => {
@@ -84,6 +127,20 @@ await Promise.all([
     await look(p, 'module');
     await p.click("Let's go");
     await look(p, 'step');
+    // A message never covers the button.
+    for (let i = 0; i < 12 && !(await p.js(`Boolean(document.querySelector('[role=radio]'))`)); i++) {
+      await p.click('Continue');
+      await p.sleep(200);
+    }
+    await p.wait(() => p.js(`!document.body.innerText.includes('Achievement unlocked')`), 80);
+    await p.tap('[role=radio]');
+    await p.wait(() => p.there('Make the call'), 60);
+    await p.click('Make the call');
+    await p.wait(() => p.has('Achievement unlocked'), 30);
+    await p.sleep(700);
+    const gap = await p.js(`(()=>{const words=[...document.querySelectorAll('div[dir=auto]')].filter(e=>/^Achievement unlocked/.test(e.innerText)).pop();let box=words;while(box&&getComputedStyle(box).boxShadow==='none')box=box.parentElement;const button=[...document.querySelectorAll('[role=button]')].filter(e=>e.getAttribute('aria-label')==='Continue').pop();return box&&button?Math.round(button.getBoundingClientRect().top-box.getBoundingClientRect().bottom):null})()`);
+    gap !== null && gap >= 0 ? ok++ : bad.push('step: a message is over the button: ' + gap);
+    await shot(p, 'verdict');
   }),
 ]);
 a.close();

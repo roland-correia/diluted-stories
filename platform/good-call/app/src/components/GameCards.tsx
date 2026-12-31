@@ -5,7 +5,7 @@ import { Pressable, View } from 'react-native';
 import { useRecord } from '../learner';
 import { useNav } from '../nav';
 import { hue, useTheme } from '../theme';
-import { spoken, T } from '../ui';
+import { Beside, spoken, T } from '../ui';
 import { art, dayKey, dueSkills, games, LEVELS, type Game } from '../website';
 import { Tile } from './art';
 import { Banner, bannerOf } from './banners';
@@ -26,10 +26,9 @@ function Card({ title, text, note, icon, onPress }: { title: string; text: strin
       accessibilityRole="button"
       accessibilityLabel={spoken(title, text, note)}
       onPress={onPress}
-      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: t.rem * 0.9, padding: t.rem * 0.9, borderRadius: 20, borderWidth: 1, borderColor: pressed ? c : t.line, backgroundColor: t.surface, transform: [{ scale: pressed && !t.reduced ? 0.985 : 1 }] })}
+      style={({ pressed }) => ({ padding: t.rem * 0.9, borderRadius: 20, borderWidth: 1, borderColor: pressed ? c : t.line, backgroundColor: t.surface, transform: [{ scale: pressed && !t.reduced ? 0.985 : 1 }] })}
     >
-      <GameTile svg={icon} />
-      <View style={{ flex: 1, gap: 2 }}>
+      <Beside gap={t.rem * 0.9} inset={t.rem * 1.8 + 2} picture={<GameTile svg={icon} />}>
         <T size="md" w={700} lh={1.3}>
           {title}
         </T>
@@ -41,7 +40,7 @@ function Card({ title, text, note, icon, onPress }: { title: string; text: strin
             {note}
           </T>
         ) : null}
-      </View>
+      </Beside>
     </Pressable>
   );
 }
