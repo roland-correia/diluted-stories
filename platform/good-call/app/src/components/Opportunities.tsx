@@ -10,7 +10,7 @@ import { useNav } from '../nav';
 import { useOpportunities } from '../opportunities';
 import { useSpaces } from '../spaces';
 import { useTheme } from '../theme';
-import { Beside, Button, spoken, T, useTight } from '../ui';
+import { Beside, Button, Inset, spoken, T, useTight } from '../ui';
 import { AREAS, AT_ONCE, factsOf, finders, howMany, iconOf, isOnGovUk, KIND_LOOK, KINDS, matching, servicesIn, tagOf, WORKS, worksIn, type Area, type Kind, type Opportunity, type Work } from '../website';
 import { Tile } from './art';
 import { bannerOf } from './banners';
@@ -21,10 +21,12 @@ import { Chevron, longDate, openLink, useToast } from './shell';
 function Tag({ children, soon }: { children: ReactNode; soon?: boolean }) {
   const t = useTheme();
   return (
-    <View style={{ paddingHorizontal: 11, paddingVertical: 3, borderRadius: 999, backgroundColor: soon ? t.okay.bg : t.surface2 }}>
-      <T size="xs" w={700} lh={1.4} color={soon ? t.okay.ink : t.ink}>
-        {children}
-      </T>
+    <View style={{ maxWidth: '100%', paddingHorizontal: 11, paddingVertical: 3, borderRadius: 999, backgroundColor: soon ? t.okay.bg : t.surface2 }}>
+      <Inset less={22}>
+        <T size="xs" w={700} lh={1.4} color={soon ? t.okay.ink : t.ink}>
+          {children}
+        </T>
+      </Inset>
     </View>
   );
 }

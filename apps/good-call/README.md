@@ -94,7 +94,9 @@ To add a module:
    before the questions, for things people need to know first.
 4. Give it key words and what to remember in `src/lib/takeaways.ts`. Each thing to remember comes from one of
    its questions (`from` is the scenario's file name), so it is only shown to people who saw that question.
-5. Add its scenarios.
+5. Give it the other words people would type for its subject in `src/lib/also.ts`, so Search finds it: "landlord"
+   for Renting. They are searched for everyone who can see the module, so they have to suit its youngest reader.
+6. Add its scenarios.
 
 To add a group, add it to `sets` and `categories` in `site.ts`, with the space it belongs to. If the subject can
 bring things up for the reader, give it places to get help in `src/lib/support.ts`: Help then shows in the reader.
@@ -341,6 +343,7 @@ src/lib/modules.ts       each module's idea and habit; lessons.ts, takeaways.ts,
 src/lib/banners.ts       the banner colours; explore.ts the wall of tiles on Search; space-art.ts the drawings
 src/lib/sky.ts           the view on Home and the greeting; today.ts what is picked for the day
 src/lib/week.ts          the week's challenge, and which article, game and opportunity Home shows; spotlight.ts the cards
+src/lib/find.ts          how Search matches what is typed, and who to call if it sounds like trouble; also.ts the other words
 src/lib/module-icons.ts  each module's icon; icons.ts has the rest, logo.ts the mark
 src/lib/moved.ts         where old modules, questions and addresses went
 src/lib/support.ts       where to get help, by group

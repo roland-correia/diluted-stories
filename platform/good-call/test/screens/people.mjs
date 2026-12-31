@@ -145,8 +145,10 @@ try {
   await kids[1].boot();
   await kids[1].click('Relationships', true);
   await kids[1].sleep(400);
-  const locks = await kids[1].labels();
-  check('pupil sees locked', locks.some(l => /not open yet|locked/i.test(l)), locks.join('|'));
+  // Only what can be read today is listed, and a line says more is coming.
+  await has(kids[1], 'pupil is told more is coming', 'Your teacher will open more here.');
+  const listed = (await kids[1].labels()).filter(l => /Not started|Done|%/.test(l));
+  check('pupil sees only what is open', listed.length > 0 && !listed.some(l => /not open yet|locked/i.test(l)), listed.join('|'));
   await kids[1].shot(out + `locked-${width}.png`);
   await look(kids[1], 'locked');
   await t.click('Open every module');

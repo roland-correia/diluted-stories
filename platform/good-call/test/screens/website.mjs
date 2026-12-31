@@ -275,12 +275,19 @@ await Promise.all([
     await p.tap('[data-surprise]');
     await p.sleep(700);
     ok(await p.js(`Boolean(document.querySelector('[data-deck]'))`), 'surprise opens a module: ' + await p.js('location.pathname'));
-    for (const word of ['interview', 'scams', 'friends', 'consent', 'racism', 'toddler', 'hug', 'payslip']) {
+    for (const word of ['interview', 'scams', 'friends', 'consent', 'racism', 'toddler', 'hug', 'payslip', 'landlords', 'tantrum', 'saturday job']) {
       await p.go('/search/?q=' + word);
       ok(await p.js(`[...document.querySelectorAll('[data-words]')].some(e=>e.checkVisibility())&&![...document.querySelectorAll('.tile')].some(e=>e.checkVisibility())`), 'finds ' + word);
     }
     await p.go('/search/?q=zzqx');
     ok(await p.js(`document.querySelector('[data-no-results]').checkVisibility()&&[...document.querySelectorAll('.wall')].some(e=>e.checkVisibility())`), 'nothing found, and the topics');
+    ok(await p.js(`document.querySelector('[data-help-now]').hidden`), 'no help card for an ordinary word');
+    await p.go('/search/?q=interveiw');
+    ok(await p.js(`document.querySelector('[data-search-instead]').innerText==='Showing results for interview'&&[...document.querySelectorAll('.module-card')].some(e=>e.checkVisibility())`), 'puts the spelling right, and says so');
+    await p.go('/search/?q=rent');
+    ok(await p.js(`[...document.querySelectorAll('.module-card')].filter(e=>e.checkVisibility()).every(e=>!e.classList.contains('hue-parenting'))`), 'rent is not in parenting');
+    await p.go('/search/?q=my+dad+hits+me');
+    ok(await p.js(`(()=>{const h=document.querySelector('[data-help-now]');return h.checkVisibility()&&h.querySelectorAll('a[href^="tel:"]').length===2&&!document.querySelector('[data-no-results]').checkVisibility()&&![...document.querySelectorAll('.wall')].some(e=>e.checkVisibility())})()`), 'someone in trouble sees who to call');
     if (p.errors.length) {
       bad++;
       console.log(p.errors);

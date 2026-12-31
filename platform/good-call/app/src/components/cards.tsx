@@ -102,7 +102,7 @@ export function Chips<V extends string>({ label, options, value, onChange }: { l
             accessibilityState={{ selected: on }}
             aria-pressed={on}
             onPress={() => onChange(id)}
-            style={{ minHeight: Math.max(44, t.rem * 2.75), paddingHorizontal: t.rem * 0.86, borderRadius: 999, borderWidth: 1, justifyContent: 'center', borderColor: on ? t.ink : t.line, backgroundColor: on ? t.ink : t.surface }}
+            style={{ maxWidth: '100%', minHeight: Math.max(44, t.rem * 2.75), paddingHorizontal: t.rem * 0.86, borderRadius: 999, borderWidth: 1, justifyContent: 'center', borderColor: on ? t.ink : t.line, backgroundColor: on ? t.ink : t.surface }}
           >
             <Inset less={t.rem * 1.72 + 2}>
               <T size="sm" w={600} lh={1.3} color={on ? t.ground : t.ink}>
@@ -170,6 +170,29 @@ export function ModuleCard({ module, where, row }: { module: ModuleInfo; where?:
         </T>
         <T size="sm" lh={1.4} color={t.muted}>
           {module.blurb}
+        </T>
+      </Beside>
+    </Pressable>
+  );
+}
+
+/** Somewhere to go, drawn like a module: the openings, in Search. */
+export function PlaceCard({ name, text, icon, space, onPress }: { name: string; text: string; icon: string; space: SpaceId; onPress: () => void }) {
+  const t = useTheme();
+  const { c } = hue(t, space);
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={spoken(name, text)}
+      onPress={onPress}
+      style={({ pressed }) => ({ justifyContent: 'center', minHeight: t.rem * 4.5, paddingVertical: t.rem * 0.8, paddingLeft: t.rem * 0.8, paddingRight: t.rem, borderRadius: 18, borderWidth: 1, borderColor: pressed ? c : t.line, backgroundColor: t.surface })}
+    >
+      <Beside gap={t.rem * 0.9} inset={t.rem * 1.8 + 4} picture={<Tile svg={icon} color={mix(c, 18, t.surface)} ink={c} size={t.rem * 2.9} />}>
+        <T size="md" w={700} lh={1.3}>
+          {name}
+        </T>
+        <T size="sm" lh={1.4} color={t.muted}>
+          {text}
         </T>
       </Beside>
     </Pressable>

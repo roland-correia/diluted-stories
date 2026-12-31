@@ -1,0 +1,190 @@
+// Search has to understand the words people use, not only ours (lib/find.ts and lib/also.ts).
+
+import '../server/scripts/website-hooks.ts';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { lib } from '../server/scripts/website-content.ts';
+
+type Article = { id: string; title: string; summary: string; minAge: number; spaces: string[]; parts: { heading: string }[] };
+type Scam = { id: string; name: string; also?: string; group: string };
+type Openings = { name: string; also: string };
+const { also, OPENINGS }: { also: Record<string, string>; OPENINGS: Openings } = await lib('also.ts');
+const { articles }: { articles: Article[] } = await lib('articles.ts');
+const { asks, find, findable, HELP_NOW, needsHelp } = await lib('find.ts');
+const { pieces } = await lib('phones.ts');
+const { SCAM_GROUPS, scams }: { SCAM_GROUPS: Record<string, string>; scams: Scam[] } = await lib('scam-library.ts');
+const { spaceOf } = await lib('spaces.ts');
+
+interface Question {
+  words: string;
+  minAge: number;
+  maxAge?: number;
+}
+const catalogue = JSON.parse(readFileSync(new URL('../app/src/content/catalogue.json', import.meta.url), 'utf8')) as {
+  groups: { id: string; name: string; full: string }[];
+  modules: { key: string; group: string; space: string; name: string; full: string; blurb: string; questions: Question[] }[];
+};
+const groupOf = (id: string) => catalogue.groups.find((group) => group.id === id)!;
+const suits = (q: Question, age: number) => q.minAge <= age && (q.maxAge ?? 99) >= age;
+
+/** Everything Search holds for someone of this age, as the website and the app build it. */
+const everything = (age: number) => [
+  { id: 'openings', ...findable(OPENINGS.name, OPENINGS.also) },
+  ...catalogue.modules
+    .filter((m) => m.questions.some((q) => suits(q, age)))
+    .map((m) => ({ id: m.key, ...findable(`${m.name} ${groupOf(m.group).name}`, m.full, m.blurb, groupOf(m.group).full, spaceOf(m.space).name, also[m.key] ?? '', ...m.questions.filter((q) => suits(q, age)).map((q) => q.words)) })),
+  ...articles.filter((a) => a.minAge <= age).map((a) => ({ id: `article:${a.id}`, ...findable(a.title, a.summary, ...a.parts.map((part) => part.heading), ...a.spaces.map((id) => spaceOf(id).name)) })),
+  ...scams.map((s) => ({ id: `scam:${s.id}`, ...findable(s.name, s.also ?? '', SCAM_GROUPS[s.group], 'scam') })),
+];
+const adult = everything(18);
+const ids = (query: string, all = adult): string[] => find(query, all).items.map(({ id }: { id: string }) => id);
+
+test('every module has other words to be found by, and no others do', () => {
+  assert.deepEqual(Object.keys(also).sort(), catalogue.modules.map(({ key }) => key).sort());
+  for (const [key, words] of Object.entries(also)) {
+    const list = words.split(' ');
+    assert.ok(list.length >= 3, `${key} has too few`);
+    assert.equal(words, words.toLowerCase(), `${key} is in capitals`);
+    assert.equal(new Set(list).size, list.length, `${key} says a word twice: ${list.filter((word, i) => list.indexOf(word) !== i)}`);
+  }
+});
+
+test('everyday words find the right thing', () => {
+  const expected: Record<string, string> = {
+    landlord: 'renting/finding',
+    landlords: 'renting/living',
+    mould: 'renting/living',
+    evicted: 'renting/leaving',
+    'deposit back': 'renting/leaving',
+    'how to rent a flat': 'renting/finding',
+    klarna: 'budgeting/borrowing',
+    broke: 'budgeting/planning',
+    'debt help': 'budgeting/debt',
+    'emergency fund': 'budgeting/saving',
+    vinted: 'scams/shopping',
+    'hi mum': 'scams/messages',
+    'i got scammed': 'scams/help',
+    crypto: 'earning/riches',
+    telegram: 'earning/jobs',
+    'job interview': 'interview/opening',
+    'interview tips': 'interview/opening',
+    zoom: 'interview/video',
+    psychometric: 'work-tests/tests',
+    'my boss wont pay me': 'rights/pay',
+    payslips: 'rights/pay',
+    'sick pay': 'rights/hours',
+    'how do i ask for a day off': 'rights/hours',
+    'zero hours': 'rights/contracts',
+    sacked: 'rights/contracts',
+    gdpr: 'administrator/trust',
+    'angry customer': 'customer-service/pressure',
+    'saturday job': 'openings',
+    'work experience': 'openings',
+    volunteering: 'openings',
+    apprenticeship: 'openings',
+    revise: 'study/revision',
+    'revision tips': 'study/revision',
+    'exam stress': 'study/exams',
+    procrastination: 'study/focus',
+    'i cant concentrate': 'study/focus',
+    chatgpt: 'study/ai',
+    ghosted: 'dating/messages',
+    sexting: 'online/nudes',
+    'is it illegal to send nudes': 'online/nudes',
+    snapchat: 'online/location',
+    tiktok: 'online/feeds',
+    deepfake: 'online/fakes',
+    catcalling: 'respect/harassment',
+    condoms: 'consent/health',
+    spiking: 'consent/alcohol',
+    dyslexia: 'disability/adjustments',
+    wheelchair: 'disability/access',
+    racist: 'racism/everyday',
+    tantrum: 'parent-toddler/feelings',
+    tantrums: 'parent-toddler/feelings',
+    'potty training': 'parent-toddler/growing',
+    weaning: 'parent-baby/growing',
+    'baby wont stop crying': 'parent-newborn/safety',
+    roblox: 'parent-school/safety',
+    vaping: 'parent-teen/safety',
+    adopted: 'parent-adoption/identity',
+    'pre school': 'parent-preschool/safety',
+    preschool: 'parent-preschool/safety',
+    'co-parenting': 'parent-you/repair',
+  };
+  const wrong = Object.entries(expected).filter(([query, id]) => !ids(query).includes(id));
+  assert.deepEqual(wrong, []);
+});
+
+test('the closest comes first', () => {
+  assert.equal(ids('exam')[0], 'study/exams');
+  assert.equal(ids('debt')[0], 'budgeting/debt');
+  assert.equal(ids('interview')[0].split('/')[0], 'interview');
+});
+
+test('a word has to be the start of a word', () => {
+  assert.ok(!ids('rent').some((id) => id.startsWith('parent-')), 'rent finds parenting');
+  assert.ok(!ids('art').length || !ids('art').includes('study/focus'), 'art finds start');
+  // Next to others, a short word is a whole one: "off" isn't "offers".
+  assert.ok(!ids('how do i ask for a day off').includes('earning/jobs'));
+});
+
+test('many, accents, capitals and marks make no difference', () => {
+  assert.deepEqual(ids('Landlords!'), ids('landlord'));
+  assert.deepEqual(ids('  BABIES '), ids('baby'));
+  assert.deepEqual(ids("don't"), ids('dont'));
+  assert.deepEqual(ids('éxam'), ids('exam'));
+});
+
+test('a slip in the spelling is put right, and said', () => {
+  for (const [typed, meant] of Object.entries({ interveiw: 'interview', anxeity: 'anxiety', dyslexa: 'dyslexia', buget: 'budget', harrasment: 'harassment', apprentiship: 'apprenticeship' })) {
+    const { items, instead } = find(typed, adult);
+    assert.equal(instead, meant);
+    assert.deepEqual(
+      items.map(({ id }: { id: string }) => id),
+      ids(meant),
+    );
+  }
+  // Nothing is made of a word that isn't close to anything, or of one that is right.
+  assert.deepEqual(find('zzqx', adult), { items: [] });
+  assert.equal(find('interview', adult).instead, undefined);
+  assert.equal(find('politics', adult).items.length, 0);
+});
+
+test('small words alone ask for nothing', () => {
+  for (const query of ['', '  ', 'the', 'how do i', '?!']) {
+    assert.equal(asks(query), false, query);
+    assert.deepEqual(find(query, adult), { items: [] });
+  }
+  assert.ok(asks('tips') && asks('hug'));
+});
+
+test('nobody is led to something for older people', () => {
+  const young = everything(13);
+  const allowed = new Set(young.map(({ id }) => id));
+  for (const query of ['porn', 'rent', 'landlord', 'sex', 'condoms', 'nudes', 'loan', 'strangulation', 'onlyfans', 'vape', 'escort']) {
+    for (const id of ids(query, young)) assert.ok(allowed.has(id), `${query} finds ${id}`);
+  }
+  assert.deepEqual(ids('porn', young), []);
+  // The other words of a module for several ages are seen by the youngest, so they stay mild.
+  const mixed = catalogue.modules.filter((m) => m.questions.some((q) => suits(q, 13))).map(({ key }) => key);
+  for (const key of mixed) assert.doesNotMatch(also[key], /\b(?:porn\w*|sex|rape\w*|suicide|strangl\w*|chok\w*|escort|onlyfans)\b/, key);
+});
+
+test('someone in trouble is shown who to call', () => {
+  for (const query of ['suicide', 'suicidal thoughts', 'Self-harm', 'self harm', 'selfharm', 'i want to die', "I don't want to be here", 'kill myself', 'my dad hits me', 'he hit me', 'scared to go home', 'raped', 'abuse', 'hurting myself', 'overdose', 'end my life']) assert.ok(needsHelp(query), query);
+  for (const query of ['interview', 'grape', 'hug', 'cut costs', 'the end', 'hurt feelings', 'biting and hitting', 'harmless', 'die cutting job', 'assessment', 'scared of dogs', 'therapist']) assert.ok(!needsHelp(query), query);
+  // Only what fits all of it is listed under the numbers, and the spelling is left alone.
+  assert.deepEqual(ids('my dad hits me'), []);
+  assert.equal(find('suicidl', adult).items.length, 0);
+  const numbers = HELP_NOW.text.flatMap((line: string) => pieces(line).flatMap(({ phone }: { phone?: string }) => (phone ? [phone] : [])));
+  assert.deepEqual(numbers, ['116123', '08001111']);
+});
+
+test('a search is quick', () => {
+  const start = performance.now();
+  for (let i = 0; i < 40; i++) for (const query of ['i', 'in', 'interveiw', 'how do i ask for a day off', 'zzzzzzzzzzzz']) find(query, adult);
+  const each = (performance.now() - start) / 200;
+  assert.ok(each < 12, `${each.toFixed(1)} ms each`);
+});

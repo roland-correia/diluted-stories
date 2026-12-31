@@ -309,7 +309,7 @@ const jobs = {
     await p.click('Clear');
     await p.sleep(300);
     check('cleared, and the topics are back', !(await p.there('Clear')) && await p.there(named(wall[0])) && await p.js(`document.activeElement?.tagName==='INPUT'`));
-    for (const [t, want] of [['growing up online', 'Privacy'], ['hug', 'Touch'], ['zzqx', 'Nothing'], ['parcel', 'Parcel'], ['payslip', 'Numbers']]) {
+    for (const [t, want] of [['growing up online', 'Privacy'], ['hug', 'Touch'], ['zzqx', 'Nothing'], ['parcel', 'Parcel'], ['payslip', 'Numbers'], ['landlords', 'Leaving'], ['interveiw', 'Showing results for interview'], ['saturday job', 'Openings'], ['self harm', 'Talk to someone now'], ['my dad hits me', '0800']]) {
       await p.tap('input');
       await p.js(`document.querySelector('input').select()`);
       await p.type(t);
@@ -317,6 +317,22 @@ const jobs = {
       check(`search ${t}`, (await p.js(`document.body.innerText.toLowerCase()`)).includes(want.toLowerCase()), (await p.js(`document.body.innerText.slice(0,300)`)));
       await look(p, 'search ' + t);
     }
+    // "Rent" isn't in the middle of "parenting", and someone in trouble isn't told "nothing found".
+    check('trouble shows who to call', !(await p.has('Nothing found')));
+    await p.js(`document.querySelector('input').select()`);
+    await p.type('rent');
+    await p.sleep(350);
+    check('rent finds only renting', (await p.has('Renting')) && !(await p.has('Toddlers')));
+    await p.js(`document.querySelector('input').select()`);
+    await p.type('saturday job');
+    await p.sleep(350);
+    await p.click('Openings. Jobs, training and volunteering');
+    await p.sleep(500);
+    check('search opens the openings', await p.js(`${by('Opportunities').js}?.getAttribute('aria-selected')==='true'`));
+    await p.click('Back');
+    await p.click('Search');
+    await p.sleep(300);
+    await p.tap('input');
     await p.js(`document.querySelector('input').select()`);
     await p.type('hug');
     await p.sleep(300);

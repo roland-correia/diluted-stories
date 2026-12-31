@@ -2,6 +2,7 @@
 // what matches, and every topic when nothing does. The search is kept in the address (?q=...), so it survives a reload and the
 // browser's Back button. Nothing is sent anywhere.
 
+import { asks, find, findable, HELP_NOW, needsHelp, type Findable } from '../lib/find';
 import { AGE_EVENT } from './ages';
 import { visitorAge } from './store';
 
@@ -15,44 +16,41 @@ if (form) {
   const none = document.querySelector<HTMLElement>('[data-no-results]')!;
   const count = document.querySelector<HTMLElement>('[data-search-count]')!;
 
-  // Lower case, without accents or punctuation, so "Pre-school" matches "preschool" and "pre school".
-  const normal = (text: string) =>
-    text
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9 ]+/g, ' ');
+  const help = document.querySelector<HTMLElement>('[data-help-now]')!;
+  const instead = document.querySelector<HTMLElement>('[data-search-instead]')!;
 
-  let index: { item: HTMLElement; words: string; squashed: string }[] = [];
+  let all: (Findable & { item: HTMLElement })[] = [];
   /** The words to search depend on the visitor's age: a question for older people is never a way in. */
   function build() {
     const age = visitorAge();
-    index = groups.flatMap((group) =>
+    all = groups.flatMap((group) =>
       Array.from(group.querySelectorAll<HTMLElement>('[data-words]'))
         .filter((item) => (item.dataset.ages ?? '13 16 18').split(' ').includes(String(age)) && Number(item.dataset.minAge ?? 0) <= age)
-        .map((item) => {
-          const words = normal(`${item.dataset.words} ${item.getAttribute(`data-words-${age}`) ?? ''}`);
-          return { item, words: ` ${words}`, squashed: words.replace(/ /g, '') };
-        }),
+        .map((item) => ({ item, ...findable(item.dataset.name!, item.dataset.words!, item.getAttribute(`data-words-${age}`) ?? '') })),
     );
   }
 
   function apply() {
     const query = input.value.trim();
-    const terms = normal(query).split(' ').filter(Boolean);
     const off = (document.documentElement.dataset.off ?? '').split(' ');
-    let shown = 0;
-    for (const { item, words, squashed } of index) {
-      // Each word has to start a word on the card, so "cv" does not find "received".
-      const match = terms.length > 0 && terms.every((term) => words.includes(` ${term}`) || (term.length > 3 && squashed.includes(term)));
-      item.hidden = !match;
-      if (match && !off.includes(item.closest<HTMLElement>('[data-section]')?.dataset.section ?? '-')) shown += 1;
-    }
+    const { items, instead: right } = find(
+      query,
+      all.filter(({ item }) => !off.includes(item.closest<HTMLElement>('[data-section]')?.dataset.section ?? '-')),
+    );
+    const found = new Set(items.map(({ item }) => item));
+    document.querySelectorAll<HTMLElement>('[data-result-group] [data-words]').forEach((item) => (item.hidden = !found.has(item)));
+    // The closest first, in each list.
+    found.forEach((item) => item.parentElement!.append(item));
     groups.forEach((group) => (group.hidden = !group.querySelector('[data-words]:not([hidden])')));
+
+    const shown = found.size;
+    help.hidden = !needsHelp(query);
+    instead.hidden = !right;
+    instead.querySelector('b')!.textContent = right ?? '';
     results.hidden = shown === 0;
-    explore.hidden = shown > 0;
-    none.hidden = terms.length === 0 || shown > 0;
-    count.textContent = terms.length === 0 ? '' : `${shown} ${shown === 1 ? 'result' : 'results'}`;
+    explore.hidden = shown > 0 || !help.hidden;
+    none.hidden = !asks(query) || shown > 0 || !help.hidden;
+    count.textContent = [help.hidden ? '' : `${HELP_NOW.title}.`, asks(query) ? `${shown} ${shown === 1 ? 'result' : 'results'}` : ''].filter(Boolean).join(' ');
     history.replaceState(null, '', query ? `?${new URLSearchParams({ q: query })}` : location.pathname);
   }
 

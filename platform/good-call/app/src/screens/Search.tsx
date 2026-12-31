@@ -1,13 +1,14 @@
 // The Search tab, as on the website (pages/search.astro and scripts/search.ts): every
-// module, article, scam and game, found by its words. A module is also found by its
-// questions' titles, but only those written for this person's age. Nothing is sent anywhere,
-// and past searches aren't kept or shown: a phone can be shared. Until something is typed,
-// every topic is there to open, under the space it belongs to.
+// module, article, scam and game, found by its words (lib/find.ts). A module is also found by
+// its questions' titles, if they are written for this person's age, and by the words people
+// use for its subject (lib/also.ts). Nothing is sent anywhere, and past searches aren't kept or
+// shown: a phone can be shared. Until something is typed, every topic is there to open, under
+// the space it belongs to.
 
 import { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { bannerOf, TopicTile } from '../components/banners';
-import { ArticleCard, Group, ModuleCard } from '../components/cards';
+import { ArticleCard, Group, ModuleCard, PlaceCard, Words } from '../components/cards';
 import { GameCard } from '../components/GameCards';
 import { LibraryNotice } from '../components/LibraryNotice';
 import { SearchBox } from '../components/SearchBox';
@@ -16,17 +17,10 @@ import { groupOf, useLibrary, type LibraryModule } from '../library';
 import { useNav } from '../nav';
 import { useSpaces } from '../spaces';
 import { useTheme } from '../theme';
-import { T, Title, useRoom } from '../ui';
-import { articles, SCAM_GROUPS, scams, shelves, spaceOf, type Article, type Game, type Scam } from '../website';
+import { Inset, T, Title, useRoom } from '../ui';
+import { also, articles, asks, channels, find, findable, HELP_NOW, needsHelp, OPENINGS, SCAM_GROUPS, scams, shelves, spaceOf, type Article, type Findable, type Game, type Scam } from '../website';
 
-/** Lower case, without accents or punctuation, so "Pre-school" matches "preschool" and "pre school". */
-const normal = (text: string) => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ');
-
-type Entry<Item> = { item: Item; words: string; squashed: string };
-const entry = <Item,>(item: Item, words: string[]): Entry<Item> => {
-  const text = normal(words.join(' '));
-  return { item, words: ` ${text}`, squashed: text.replace(/ /g, '') };
-};
+type Entry = Findable & ({ kind: 'module'; item: LibraryModule } | { kind: 'article'; item: Article } | { kind: 'scam'; item: Scam } | { kind: 'game'; item: Game } | { kind: 'openings'; item: null });
 
 /** What the search last held, so coming back from a result finds it as it was. */
 let lastQuery = '';
@@ -39,43 +33,73 @@ export function Search() {
   const [query, setQueryState] = useState(lastQuery);
   const setQuery = (text: string) => setQueryState((lastQuery = text));
 
-  const index = useMemo(() => {
-    return {
-      modules: modules
+  const all = useMemo((): Entry[] => {
+    const isOpen = (id: string) => open.some((s) => s.id === id);
+    return [
+      ...(isOpen('work') && shows('opportunities') ? [{ kind: 'openings' as const, item: null, ...findable(OPENINGS.name, OPENINGS.also) }] : []),
+      ...modules
         .filter((m) => m.open)
-        .map((m): Entry<LibraryModule> => {
+        .map((m) => {
           const group = groupOf(m.group);
           const titles = m.questions.filter((q) => m.ids.includes(q.id)).map((q) => q.words);
-          return entry(m, [m.name, m.full, m.blurb, group.name, group.full, spaceOf(m.space).name, ...titles]);
+          return { kind: 'module' as const, item: m, ...findable(`${m.name} ${group.name}`, m.full, m.blurb, group.full, spaceOf(m.space).name, also[m.key] ?? '', ...titles) };
         }),
-      articles: shows('articles') ? read(articles).filter((a) => a.spaces.some((id) => open.some((s) => s.id === id))).map((a): Entry<Article> => entry(a, [a.title, a.summary, ...a.spaces.map((id) => spaceOf(id).name)])) : [],
-      scams: open.some((s) => s.id === 'money') && shows('library') ? scams.map((s): Entry<Scam> => entry(s, [s.name, s.also ?? '', SCAM_GROUPS[s.group], 'scam scams'])) : [],
-      games: open.flatMap((s) => gamesOf(s.id)).map((g): Entry<Game> => entry(g, [g.name, g.blurb, g.why, spaceOf(g.space).name, ...Object.values(g.skills), 'game games practice test tests'])),
-    };
+      ...(shows('articles') ? read(articles).filter((a) => a.spaces.some(isOpen)) : []).map((a) => ({ kind: 'article' as const, item: a, ...findable(a.title, a.summary, ...a.parts.map((part) => part.heading), ...a.spaces.map((id) => spaceOf(id).name)) })),
+      ...(isOpen('money') && shows('library') ? scams : []).map((s) => ({ kind: 'scam' as const, item: s, ...findable(s.name, s.also ?? '', SCAM_GROUPS[s.group], 'scam') })),
+      ...open.flatMap((s) => gamesOf(s.id)).map((g) => ({ kind: 'game' as const, item: g, ...findable(g.name, g.blurb, g.why, spaceOf(g.space).name, ...Object.values(g.skills), 'game practice test') })),
+    ];
   }, [modules, open, shows, read, gamesOf]);
 
-  const terms = normal(query).split(' ').filter(Boolean);
-  // Each word has to start a word, so "cv" does not find "received".
-  const found = <Item,>(entries: Entry<Item>[]): Item[] =>
-    terms.length ? entries.filter(({ words, squashed }) => terms.every((term) => words.includes(` ${term}`) || (term.length > 3 && squashed.includes(term)))).map(({ item }) => item) : [];
-  const results = { modules: found(index.modules), articles: found(index.articles), scams: found(index.scams), games: found(index.games) };
-  const count = results.modules.length + results.articles.length + results.scams.length + results.games.length;
+  const { items, instead } = useMemo(() => find(query, all), [query, all]);
+  const help = needsHelp(query);
+  const count = items.length;
+  const results = {
+    openings: items.some((e) => e.kind === 'openings'),
+    modules: items.flatMap((e) => (e.kind === 'module' ? [e.item] : [])),
+    articles: items.flatMap((e) => (e.kind === 'article' ? [e.item] : [])),
+    scams: items.flatMap((e) => (e.kind === 'scam' ? [e.item] : [])),
+    games: items.flatMap((e) => (e.kind === 'game' ? [e.item] : [])),
+  };
 
   return (
     <>
       <Title>Search</Title>
       <SearchBox label="Search Good Call" placeholder="Try hug or CV" value={query} onChange={setQuery} />
       <LibraryNotice />
-      {terms.length > 0 ? (
+      {help ? (
+        <View accessibilityLiveRegion="polite" style={{ gap: t.rem * 0.6, padding: t.rem * 1.2, borderRadius: 18, borderWidth: 2, borderColor: t.accent, backgroundColor: t.surface }}>
+          <Inset less={t.rem * 2.4 + 4}>
+            <T size="md" w={700} header>
+              {HELP_NOW.title}
+            </T>
+            {HELP_NOW.text.map((line) => (
+              <T key={line} reading>
+                <Words text={line} />
+              </T>
+            ))}
+          </Inset>
+        </View>
+      ) : null}
+      {instead ? (
+        <T color={t.muted}>
+          Showing results for <T w={700}>{instead}</T>
+        </T>
+      ) : null}
+      {asks(query) && !help ? (
         // Said aloud. With results it takes no room, as they speak for themselves.
         <View accessible accessibilityLiveRegion="polite" accessibilityLabel={`${count} ${count === 1 ? 'result' : 'results'}`} style={count ? { position: 'absolute', width: 1, height: 1 } : undefined}>
           {count === 0 ? <T color={t.muted}>Nothing found. Try another word, or pick something below.</T> : null}
         </View>
       ) : null}
+      {results.openings ? (
+        <Group title={OPENINGS.name}>
+          <PlaceCard name={OPENINGS.line} text={OPENINGS.text} icon={channels.opportunities.icon} space="work" onPress={() => nav.push({ name: 'space', id: 'work', channel: 'opportunities' })} />
+        </Group>
+      ) : null}
       {results.modules.length ? (
         <Group title="Modules">
           {results.modules.map((m) => (
-            <ModuleCard key={m.key} module={m} where={m.space === 'parenting' ? groupOf(m.group).name : spaceOf(m.space).name} />
+            <ModuleCard key={m.key} module={m} where={groupOf(m.group).name} />
           ))}
         </Group>
       ) : null}
@@ -109,7 +133,7 @@ export function Search() {
           ))}
         </Group>
       ) : null}
-      {count === 0 ? <Explore /> : null}
+      {count === 0 && !help ? <Explore /> : null}
       <Footer />
     </>
   );
