@@ -224,7 +224,7 @@ function Picks() {
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
       {ready.length ? <PickTile colours={GREEN} art={art.surprise} name="Surprise me" text="Any module" width={width} onPress={surprise} /> : null}
-      {games ? <PickTile colours={bannerOf('work')} art={art.mix} name="Mix" text={mixed ? 'Done for today' : 'Five work and money questions'} width={width} onPress={() => nav.push({ name: 'game', id: 'mix' })} /> : null}
+      {games ? <PickTile colours={bannerOf('work')} art={art.mix} name="Mix" text={mixed ? 'Done for today' : 'Five on work, money and business'} width={width} onPress={() => nav.push({ name: 'game', id: 'mix' })} /> : null}
     </View>
   );
 }

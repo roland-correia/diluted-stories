@@ -121,7 +121,7 @@ const { challenge, cards } = chosen(picks, UNKNOWN_AGE, now);
       {
         spaces.map((space) => (
           <li data-ages={agesText([space])}>
-            <a class:list={['stage', `hue-${space.id}`]} href={href(`/spaces/${space.id}/`)}>
+            <a class:list={['stage small', `hue-${space.id}`]} href={href(`/spaces/${space.id}/`)}>
               <StageArt art={spaceArt[space.id]} />
               <span class="stage-words">
                 <b class="stage-name">{space.name}</b>
@@ -142,7 +142,7 @@ const { challenge, cards } = chosen(picks, UNKNOWN_AGE, now);
     </button>
     <a class="stage pick hue-work" href={href('/games/mix/')} data-section="games">
       <StageArt art={art.mix} />
-      <span class="pick-words"><b>Mix</b><small data-mix-short>Five work and money questions</small></span>
+      <span class="pick-words"><b>Mix</b><small data-mix-short>Five on work, money and business</small></span>
     </a>
   </div>
 

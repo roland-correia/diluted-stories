@@ -15,7 +15,7 @@
 @media (min-width: 60rem) {
   .shell:has(.space-cards), .shell:has(.space), .shell:has(.wall) { max-width: 64rem; }
   .space-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  /* Adults have five, so the last one fills its row. (Under 18 there are four.) */
+  /* Adults have seven, so the last one fills its row. (Under 18 there are six.) */
   html:not([data-age='13'], [data-age='16']) .space-cards > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 

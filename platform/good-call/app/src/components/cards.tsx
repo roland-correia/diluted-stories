@@ -126,7 +126,7 @@ export function SpaceTile({ space, size }: { space: Space; size?: number }) {
 export function SpaceCard({ space }: { space: Space }) {
   const nav = useNav();
   const finished = [...useModuleStates().values()].filter((s) => s.space === space.id && s.complete).length;
-  return <Banner colours={space.banner} art={spaceArt[space.id]} title={space.name} text={space.blurb} note={finished ? `${finished} finished` : undefined} onPress={() => nav.push({ name: 'space', id: space.id })} />;
+  return <Banner small colours={space.banner} art={spaceArt[space.id]} title={space.name} text={space.blurb} note={finished ? `${finished} finished` : undefined} onPress={() => nav.push({ name: 'space', id: space.id })} />;
 }
 
 /** A group of modules, in one card: its banner, then each module as a row. */

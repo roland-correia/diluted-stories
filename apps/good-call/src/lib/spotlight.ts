@@ -42,14 +42,20 @@ export const article = (a: Article, minutes: number, icon: string): Pick => ({ i
 export const game = (g: Game, space: Space): Pick => ({ id: g.id, title: g.name, note: g.blurb, path: `/games/${g.id}/`, hue: g.space, icon: g.icon, minAge: space.minAge, added: g.added });
 export const opening = (o: Opportunity, hue: SpaceId, icon: string): Pick => ({ id: o.id, title: o.title, note: o.org, path: `/spaces/work/opportunities/#${o.id}`, hue, icon, minAge: o.minAge, opens: o.opens, closes: o.closes });
 
+/** One from each space in turn, so that a space with a lot that is new doesn't have Home for weeks. */
+export function inTurn(list: readonly Pick[]): Pick[] {
+  const spaces = [...new Set(list.map((pick) => pick.hue))].map((hue) => list.filter((pick) => pick.hue === hue));
+  return Array.from({ length: Math.max(0, ...spaces.map((s) => s.length)) }, (_, i) => spaces.flatMap((s) => s.slice(i, i + 1))).flat();
+}
+
 /** This week's for someone this age. There is no challenge if its game isn't among theirs, as a school may leave a space out. */
 export function chosen(picks: Picks, age: number, now = new Date()): { challenge?: { id: GameId; name: string; hue: SpaceId }; cards: Card[] } {
   const mine = (list: Pick[]) => list.filter((pick) => suits(pick, age));
   const id = challengeGame(now);
   const challenge = picks.games.find((g) => g.id === id);
-  const read = pickOfWeek(mine(picks.articles), (a) => a.added!, now);
+  const read = pickOfWeek(inTurn(mine(picks.articles)), (a) => a.added!, now);
   // Not the one the challenge is about, and not the words: those are for after some modules.
-  const play = pickOfWeek(mine(picks.games).filter((g) => g.id !== id && !g.id.startsWith('words-')), (g) => g.added!, now);
+  const play = pickOfWeek(inTurn(mine(picks.games).filter((g) => g.id !== id && !g.id.startsWith('words-'))), (g) => g.added!, now);
   const apply = openingsOfWeek(mine(picks.openings) as (Pick & { closes: string })[], now)[0];
   const kind = (name: string, added: string) => (isNew(added, now) ? `New ${name.toLowerCase()}` : name);
   return {
