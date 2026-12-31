@@ -1,25 +1,30 @@
 ---
 // What is behind the words on anything with the class "stage" (styles/banners.css): a
-// circle, a ring, and someone standing on the bottom edge, or an icon. It is decoration,
-// so screen readers skip it. With no face or icon, src/scripts/mine.ts draws the visitor.
+// circle, a ring, and on them a drawing (`art`, 200 x 200), a line icon or someone on Search
+// (`face`). It is decoration, so screen readers skip it. With none of them,
+// src/scripts/mine.ts draws the visitor's own character.
 import '../styles/banners.css';
-import { artOf } from '../scripts/avatar';
+import { castFile } from '../lib/characters';
+import { href } from '../lib/paths';
 
 interface Props {
+  art?: string;
   face?: string;
   icon?: string;
   eager?: boolean;
 }
-const { face, icon, eager } = Astro.props;
+const { art, face, icon, eager } = Astro.props;
 ---
 
 <span class="stage-art" aria-hidden="true">
   <span class="stage-figure">
     {
-      icon ? (
+      art ? (
+        <svg class="stage-drawing" viewBox="0 0 200 200" set:html={art} />
+      ) : icon ? (
         <svg viewBox="0 0 24 24" set:html={icon} />
       ) : (
-        <img src={face && artOf(face)} data-me={face ? undefined : ''} alt="" width="200" height="200" loading={eager ? undefined : 'lazy'} decoding="async" />
+        <img src={face && href(castFile(face))} data-me={face ? undefined : ''} alt="" width="200" height="200" loading={eager ? undefined : 'lazy'} decoding="async" />
       )
     }
   </span>

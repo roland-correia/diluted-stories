@@ -319,7 +319,7 @@ function End({ id, round, inTime }: { id: GameId | 'mix'; round: Round; inTime: 
   useEffect(() => AccessibilityInfo.announceForAccessibility(`${title}. ${text}`), [title, text]);
   return (
     <>
-      <Hero celebrate={again.length === 0} colours={bannerOf('work')} face={character.cast} title={title} text={text} />
+      <Hero celebrate={again.length === 0} colours={bannerOf('work')} me={character.cast} title={title} text={text} />
       {id === 'mix' ? <Notice>{`Today's mix is done.${t.settings.rewards === 'hide' ? '' : ` It earns ${POINTS.dailyMix} points, once a day.`}`}</Notice> : null}
       {strong.length ? (
         <Group title="Going well">

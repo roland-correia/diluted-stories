@@ -26,11 +26,3 @@ export function toContinue(states: Iterable<ModuleState>, last?: string): Module
   const open = [...states].filter((state) => state.answered > 0 && !state.complete);
   return open.find((state) => state.key === last) ?? open[0];
 }
-
-/** "Good morning" before noon, "Good afternoon" until 5pm, then "Good evening", by the device's own clock. */
-export function greeting(now = new Date()): string {
-  const hour = now.getHours();
-  if (hour >= 5 && hour < 12) return 'Good morning';
-  if (hour >= 12 && hour < 17) return 'Good afternoon';
-  return 'Good evening';
-}

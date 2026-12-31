@@ -382,7 +382,8 @@ function Chip({ children, onPress, label }: { children: ReactNode; onPress: () =
   );
 }
 
-export function AppBar({ points, onHome, onPoints, extra }: { points: number; onHome: () => void; onPoints: () => void; extra?: ReactNode }) {
+/** `ink` is for a bar on a colour of its own, as on Home. */
+export function AppBar({ points, onHome, onPoints, extra, ink }: { points: number; onHome: () => void; onPoints: () => void; extra?: ReactNode; ink?: string }) {
   const t = useTheme();
   const openSettings = useOpenSettings();
   const { width } = useWindowDimensions();
@@ -392,7 +393,7 @@ export function AppBar({ points, onHome, onPoints, extra }: { points: number; on
     <View style={{ width: '100%', maxWidth: COLUMN + t.rem * 2.3, alignSelf: 'center', paddingHorizontal: t.rem * 1.15 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, minHeight: t.rem * 4 }}>
         <Pressable accessibilityRole="button" accessibilityLabel="Good Call home" onPress={onHome} hitSlop={6} style={{ flexShrink: 1, minWidth: 44, minHeight: 44, justifyContent: 'center' }}>
-          {markOnly ? <Mark size={30} /> : <Wordmark compact={width < 352} />}
+          {markOnly ? <Mark size={30} ink={ink} /> : <Wordmark compact={width < 352} ink={ink} />}
         </Pressable>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 0 }}>
           {extra}

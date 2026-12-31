@@ -1,6 +1,7 @@
 ---
 // The opening screen: the mark draws itself, and on a first visit it asks the visitor's
-// name and date of birth, which decides what they see. It shows when someone arrives from
+// name and date of birth, which decides what they see, and then to choose the character that
+// is theirs from then on. It shows when someone arrives from
 // outside Good Call, and asks whenever either is missing, except on pages about Good Call
 // (the inline script in Base.astro decides, before the page paints). Someone under 13 is
 // told that it isn't for them yet, and who they can talk to. src/scripts/splash.ts runs it.
@@ -35,8 +36,15 @@ import { BUBBLE, MARK_BOX, TICK } from '../lib/logo';
       />
       <BirthFields id="splash-birth" note="To show what suits your age" />
       <p class="fine splash-error" data-splash-error role="alert" hidden></p>
-      <button class="btn block" type="submit">Start</button>
+      <button class="btn block" type="submit">Next</button>
       <p class="fine">Everything stays on this device. <a href={href('/privacy/')}>Privacy</a></p>
+    </form>
+
+    <form class="splash-form" data-splash-choose novalidate hidden>
+      <h2 id="splash-choose" tabindex="-1">Choose your character</h2>
+      <div class="faces" role="radiogroup" aria-labelledby="splash-choose" data-splash-faces></div>
+      <p class="fine splash-error" data-splash-choose-error role="alert" hidden></p>
+      <div class="splash-go"><button class="btn block" type="submit">Start</button></div>
     </form>
 
     <div class="splash-form" data-splash-young hidden>

@@ -1,7 +1,7 @@
 // The opening screen (src/components/Splash.astro). The inline script in
 // Base.astro has already decided, before the page painted, whether to show it:
 // html.splash-on shows the animated mark, and html.splash-ask also asks for a name and a
-// date of birth. Only the age group is kept, with the day someone under 18 moves up to the
+// date of birth, and then for a character. Only the age group is kept, with the day someone under 18 moves up to the
 // next one (src/lib/ages.ts).
 //
 // While it is open, everything behind it is made inert, so keyboard and screen
@@ -12,6 +12,9 @@ import { still } from './motion';
 import { birthFields } from './birth';
 import { readProfile, setAge, startWaiting, updateProfile, waiting } from './store';
 import { ageFrom } from '../lib/ages';
+import { characters, isCharacter, PORTRAIT } from '../lib/characters';
+import { backgrounds } from '../lib/game';
+import { artOf } from './avatar';
 
 export const SPLASH_DONE = 'gc:splash-done';
 
@@ -41,6 +44,7 @@ if (splash && root.classList.contains('splash-on')) {
 
   // Only what is missing is asked: someone whose age is known just gives their name.
   const known = readProfile();
+  const first = !known.character.name;
   if (known.character.name) input.value = known.character.name;
   birthRoot.hidden = Boolean(known.age);
 
@@ -108,11 +112,42 @@ if (splash && root.classList.contains('splash-on')) {
       birth.clear();
       return tooYoung();
     }
-    // src/scripts/ages.ts hears this, and shows what is written for their age.
-    updateProfile((profile) => {
-      profile.character.name = name;
-      if (age) setAge(profile, age);
-    });
-    close();
+    // Someone who has been here before has a character already.
+    if (first) return choose();
+    save();
+
+    /** src/scripts/ages.ts hears this, and shows what is written for their age. */
+    function save(cast?: string) {
+      updateProfile((profile) => {
+        profile.character.name = name;
+        if (cast) profile.character.cast = cast;
+        if (age) setAge(profile, age);
+      });
+      close();
+    }
+
+    /** Their character: nobody is picked for them, and it can be changed on Profile. */
+    function choose() {
+      const next = splash!.querySelector<HTMLFormElement>('[data-splash-choose]')!;
+      const missing = next.querySelector<HTMLElement>('[data-splash-choose-error]')!;
+      // Drawn only now, so that no other page has to load them.
+      next.querySelector('[data-splash-faces]')!.innerHTML = characters
+        .map(({ id, label }, i) => `<label class="face" style="--char-bg:${backgrounds[i % backgrounds.length]}"><input type="radio" name="cast" value="${id}" aria-label="${label}"><span><svg viewBox="${PORTRAIT.join(' ')}" aria-hidden="true"><image href="${artOf(id)}" width="200" height="200"/></svg></span></label>`)
+        .join('');
+      form.hidden = true;
+      next.hidden = false;
+      splash!.classList.add('choosing');
+      splash!.setAttribute('aria-labelledby', 'splash-choose');
+      splash!.scrollTo({ top: 0 });
+      next.querySelector<HTMLElement>('h2')!.focus({ preventScroll: true });
+      next.addEventListener('change', () => (missing.hidden = true));
+      next.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const cast = new FormData(next).get('cast');
+        if (isCharacter(cast)) return save(cast);
+        missing.textContent = 'Tap the one you like.';
+        missing.hidden = false;
+      });
+    }
   });
 }

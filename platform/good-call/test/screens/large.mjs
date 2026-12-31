@@ -66,7 +66,7 @@ await Promise.all([
     await p.tap('input');
     await p.type('Jo');
     await p.born(11);
-    await p.click('Start');
+    await p.click('Next');
     await look(p, 'young');
     await p.click('Back');
     await p.click('Join my class');

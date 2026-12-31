@@ -10,6 +10,7 @@ import StageArt from '../../components/StageArt.astro';
 import { achievements, POINTS } from '../../lib/game';
 import { badgeIcons } from '../../lib/icons';
 import { href } from '../../lib/paths';
+import { spaces } from '../../lib/spaces';
 ---
 
 <Base title="Your profile" description="Your character, progress, habits and achievements, kept in your browser only." path="/profile/" tab="profile">
@@ -89,8 +90,8 @@ import { href } from '../../lib/paths';
     <p class="meta" data-achievement-count>{achievements.length} to collect</p>
     <ul class="badges few">
       {
-        achievements.map((a) => (
-          <li class="badge-card locked" data-achievement={a.id}>
+        achievements.map((a, i) => (
+          <li class:list={['badge-card', 'locked', `hue-${spaces[i % spaces.length].id}`]} data-achievement={a.id}>
             <span class="badge-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" set:html={badgeIcons[a.icon]} />
             </span>

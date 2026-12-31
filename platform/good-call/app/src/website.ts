@@ -26,7 +26,10 @@ export { characters, DEFAULT_CHARACTER, isCharacter, PORTRAIT } from '../../../.
 export { BUBBLE, MARK_BOX, MARK_STROKE, TICK } from '../../../../apps/good-call/src/lib/logo';
 export { iconOf, moduleIcon } from '../../../../apps/good-call/src/lib/module-icons';
 export { keyNow } from '../../../../apps/good-call/src/lib/moved';
-export { pictureOf, wall, type Tile as WallTile } from '../../../../apps/good-call/src/lib/explore';
+export { groupIcon, wall, type Tile as WallTile } from '../../../../apps/good-call/src/lib/explore';
+export { greeting, skies, skyArt, skyAt, SUN_BOX, sunArt, VIEW_BOX, type Sky } from '../../../../apps/good-call/src/lib/sky';
+export { art, spaceArt } from '../../../../apps/good-call/src/lib/space-art';
+export { closingSoon, daysUntil, pickOfDay, timeLeft } from '../../../../apps/good-call/src/lib/today';
 export { lessons, nextSteps, stages, type Stage } from '../../../../apps/good-call/src/lib/journey';
 export { groupSlug, SITE_NAME, TAGLINE, type SetId } from '../../../../apps/good-call/src/lib/site';
 export { channels, isSection, SECTIONS, spaceOf, spaces, type Channel, type ChannelId, type Space, type SpaceId } from '../../../../apps/good-call/src/lib/spaces';
@@ -56,7 +59,11 @@ export { cleanGames, dueSkills, emptyGames, explain, GAMES_KEY, howTo, levelOf, 
 export { figureSvg } from '../../../../apps/good-call/src/lib/games/figures';
 export { checkPost, MAX_POST, type FilterResult } from '../../../../apps/good-call/src/lib/post-filter';
 
-import art from '../../../../apps/good-call/src/data/character-art.json';
+import drawings from '../../../../apps/good-call/src/data/character-art.json';
+import cast from '../../../../apps/good-call/src/data/cast-art.json';
 
 /** A character's drawing: SVG parts in a 200 by 200 box. */
-export const characterArt = art as Record<string, string>;
+export const characterArt = drawings as Record<string, string>;
+
+/** The people on Search, drawn the same way. Nobody can choose one, so a learner's own character is never on anything else. */
+export const castArt = cast as Record<string, string>;

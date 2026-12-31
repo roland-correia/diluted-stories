@@ -4,7 +4,7 @@ import { Body, Button, Card, Field, Heading, Notice, Screen, Small, Title } from
 import { get, messageFor, saveProfile, send, staffProfile, type Me, type Profile } from '../api';
 import { useTheme } from '../theme';
 import { StaffBar } from '../components/shell';
-import { greeting } from '../progress';
+import { greeting } from '../website';
 
 export interface ClassSummary {
   id: string;

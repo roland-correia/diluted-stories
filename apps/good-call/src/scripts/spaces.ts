@@ -7,8 +7,7 @@ import { setSection } from './sections';
 import { toast } from './toast';
 import { AGE_EVENT } from './ages';
 import { readProfile, updateProfile, visitorAge } from './store';
-
-const DAY = 24 * 60 * 60 * 1000;
+import { daysUntil, timeLeft } from '../lib/today';
 
 // ------------------------------------------------------------ groups of modules
 
@@ -53,10 +52,8 @@ function refreshOpportunities() {
       return;
     }
     const left = card.querySelector<HTMLElement>('[data-left]')!;
-    // Whole days between calendar dates, so "tomorrow" means tomorrow.
-    const days = Math.round((new Date(closes).setHours(0, 0, 0, 0) - new Date(now).setHours(0, 0, 0, 0)) / DAY);
-    left.textContent = opens > now ? 'Not open yet' : days <= 0 ? 'Closes today' : days === 1 ? 'Closes tomorrow' : `${days} days left`;
-    left.dataset.soon = String(opens <= now && days <= 7);
+    left.textContent = opens > now ? 'Not open yet' : timeLeft(card.dataset.closes!);
+    left.dataset.soon = String(opens <= now && daysUntil(card.dataset.closes!) <= 7);
     left.hidden = false;
     if (opens && opens <= now) card.querySelector('[data-opens-row]')?.remove();
   });

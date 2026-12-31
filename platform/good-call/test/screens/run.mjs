@@ -7,7 +7,7 @@ import { spawn } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
 const here = new URL('./', import.meta.url).pathname;
-const everything = 'start,spaces,settings,off,search,articles,opps,scams,community,profile,habit';
+const everything = 'start,home,spaces,settings,off,search,articles,opps,scams,community,profile,habit';
 const runs = [
   ['Website: every page, at three sizes', 'pages.mjs'],
   ['Website: a first visit, a teenager, old addresses', 'website.mjs'],

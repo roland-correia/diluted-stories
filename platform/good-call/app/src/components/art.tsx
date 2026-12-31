@@ -49,27 +49,27 @@ export function useLoop(ms: number, { delay = 0, alternate = false }: { delay?: 
 // ---------------------------------------------------------------- the mark
 
 /** A speech bubble whose tick breaks out of it: the bubble in the text colour, the tick in the accent. */
-export function Mark({ size = 28 }: { size?: number }) {
+export function Mark({ size = 28, ink }: { size?: number; ink?: string }) {
   const t = useTheme();
   const line = { fill: 'none', strokeWidth: MARK_STROKE, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
   return (
     <View style={{ width: size, height: size }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" pointerEvents="none">
       <Svg width={size} height={size} viewBox={`0 0 ${MARK_BOX} ${MARK_BOX}`}>
-        <Path d={BUBBLE} stroke={t.ink} {...line} />
-        <Path d={TICK} stroke={t.accent} {...line} />
+        <Path d={BUBBLE} stroke={ink ?? t.ink} {...line} />
+        <Path d={TICK} stroke={ink ? (ink === '#ffffff' ? '#5fddb0' : '#0a7a57') : t.accent} {...line} />
       </Svg>
     </View>
   );
 }
 
 /** "Good Call", with the mark. The name alone goes to screen readers. */
-export function Wordmark({ compact }: { compact?: boolean }) {
+export function Wordmark({ compact, ink }: { compact?: boolean; ink?: string }) {
   const t = useTheme();
   const size = compact ? t.rem : t.rem * 1.25;
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: compact ? 7 : 9 }} accessible accessibilityLabel="Good Call">
-      <Mark size={compact ? 26 : 30} />
-      <T w={700} lh={1} style={{ fontSize: size, lineHeight: size * 1.3, letterSpacing: -0.3 }}>
+      <Mark size={compact ? 26 : 30} ink={ink} />
+      <T w={700} lh={1} color={ink} style={{ fontSize: size, lineHeight: size * 1.3, letterSpacing: -0.3 }}>
         Good Call
       </T>
     </View>

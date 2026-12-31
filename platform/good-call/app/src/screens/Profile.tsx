@@ -5,7 +5,7 @@ import { useRef, useState, type RefObject } from 'react';
 import { Pressable, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
 import { client, clearProfile } from '../api';
 import { Icon } from '../components/art';
-import { ownBanner, Stage } from '../components/banners';
+import { bannerOf, GREEN, ownBanner, Stage, type BannerColours } from '../components/banners';
 import { AgeSheet } from '../components/Birth';
 import { Group } from '../components/cards';
 import { backgroundColour } from '../components/Character';
@@ -17,9 +17,12 @@ import { freeBands } from '../library';
 import { useNav } from '../nav';
 import { useFacts } from '../progress';
 import { useSession } from '../session';
-import { hue, mix, useTheme } from '../theme';
+import { useTheme } from '../theme';
 import { Button, COLUMN, T } from '../ui';
-import { achievements, formatDuration, POINTS } from '../website';
+import { achievements, formatDuration, POINTS, spaces } from '../website';
+
+/** Points are gold everywhere. */
+const GOLD: BannerColours = { back: '#ffc845', ink: '#2b1d00', light: '#ffd878', deep: '#f0b01f' };
 
 const days = (n: number) => `${n} ${n === 1 ? 'day' : 'days'}`;
 
@@ -67,7 +70,7 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'settings'; scrol
   return (
     <>
       <View style={{ gap: t.rem * 0.75 }}>
-        <Stage colours={ownBanner(backgroundColour(record.me.character.background))} face={record.me.character.cast} size={t.rem * 11} centred radius={28} style={{ height: t.rem * 11.8 }} />
+        <Stage colours={ownBanner(backgroundColour(record.me.character.background))} me={record.me.character.cast} size={t.rem * 11} centred radius={28} style={{ height: t.rem * 11.8 }} />
         <T size="2xl" w={700} lh={1.2} align="center" header>
           {name || 'Profile'}
         </T>
@@ -77,14 +80,14 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'settings'; scrol
       <View onLayout={place('stats')}>
         <Group title="Progress">
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
-            <Stat width={inner} icon="clock" colour={hue(t, 'work').c} value={formatDuration(facts.seconds)} label="Time" about={['Counts while you are using Good Call. It pauses after three minutes without a touch.']} />
+            <Stat width={inner} icon="clock" colours={bannerOf('work')} value={formatDuration(facts.seconds)} label="Time" about={['Counts while you are using Good Call. It pauses after three minutes without a touch.']} />
             {rewards ? (
               <>
-                <Stat width={half} icon="flame" colour={hue(t, 'parenting').c} value={days(facts.streak)} label={facts.bestStreak > facts.streak ? `Streak. Best: ${days(facts.bestStreak)}` : 'Streak'} title="Streak" about={['Answer a question, or spend a minute learning, to add a day.']} />
+                <Stat width={half} icon="flame" colours={bannerOf('parenting')} value={days(facts.streak)} label={facts.bestStreak > facts.streak ? `Streak. Best: ${days(facts.bestStreak)}` : 'Streak'} title="Streak" about={['Answer a question, or spend a minute learning, to add a day.']} />
                 <Stat
                   width={half}
                   icon="star"
-                  colour={t.gold}
+                  colours={GOLD}
                   value={String(facts.points)}
                   label="Points"
                   about={[
@@ -94,8 +97,8 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'settings'; scrol
                 />
               </>
             ) : null}
-            <Stat width={half} icon="check" colour={t.accent} value={String(facts.goodCalls)} label="Good calls" about={['The answer that respects everyone involved and solves the problem. Only your first answer counts.']} />
-            <Stat width={half} icon="books" colour={hue(t, 'equality').c} value={String(facts.modulesCompleted)} label="Modules" about={['Finished when you have answered every question.']} />
+            <Stat width={half} icon="check" colours={GREEN} value={String(facts.goodCalls)} label="Good calls" about={['The answer that respects everyone involved and solves the problem. Only your first answer counts.']} />
+            <Stat width={half} icon="books" colours={bannerOf('equality')} value={String(facts.modulesCompleted)} label="Modules" about={['Finished when you have answered every question.']} />
           </View>
         </Group>
       </View>
@@ -137,21 +140,23 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'settings'; scrol
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
             {listed.map((a) => {
               const done = unlocked.has(a.id);
+              // Earned, it takes a colour, one after another as on Search.
+              const { back, ink } = spaces[achievements.indexOf(a) % spaces.length].banner;
               const text = done ? a.praise : a.goal;
               return (
                 <View
                   key={a.id}
                   accessible
                   accessibilityLabel={`${a.name}. ${text} ${done ? 'Unlocked.' : 'Locked.'}`}
-                  style={{ width: badgeWidth, alignItems: 'center', gap: 8, paddingVertical: t.rem, paddingHorizontal: t.rem * 0.7, borderRadius: 18, backgroundColor: done ? mix('#ffc845', t.scheme === 'dark' ? 14 : 22, t.surface) : 'transparent', borderWidth: 1, borderColor: done ? mix('#ffc845', 45, t.surface) : t.line }}
+                  style={{ width: badgeWidth, alignItems: 'center', gap: 8, paddingVertical: t.rem, paddingHorizontal: t.rem * 0.7, borderRadius: 20, backgroundColor: done ? back : 'transparent', borderWidth: 2, borderStyle: done ? 'solid' : 'dashed', borderColor: done ? back : t.line }}
                 >
-                  <View style={{ width: t.rem * 3.4, height: t.rem * 3.4, borderRadius: t.rem * 1.7, alignItems: 'center', justifyContent: 'center', backgroundColor: done ? '#ffc845' : t.surface2 }}>
-                    <Icon svg={catalogue.badges[a.icon] ?? ''} size={t.rem * 1.7} color={done ? '#2b1d00' : t.muted} width={2} />
+                  <View style={{ width: t.rem * 3.4, height: t.rem * 3.4, borderRadius: t.rem * 1.7, alignItems: 'center', justifyContent: 'center', backgroundColor: done ? ink : t.surface2 }}>
+                    <Icon svg={catalogue.badges[a.icon] ?? ''} size={t.rem * 1.7} color={done ? back : t.muted} width={2} />
                   </View>
-                  <T size="sm" w={700} lh={1.25} align="center" color={done ? t.ink : t.muted}>
+                  <T size="sm" w={700} lh={1.25} align="center" color={done ? ink : t.muted}>
                     {a.name}
                   </T>
-                  <T size="xs" lh={1.4} align="center" color={t.muted}>
+                  <T size="xs" lh={1.4} align="center" color={done ? ink : t.muted}>
                     {text}
                   </T>
                 </View>
@@ -209,24 +214,27 @@ const statIcons = {
   books: '<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/>',
 };
 
-/** One number, with a small "i" that says what counts towards it. */
-function Stat({ width, icon, colour, value, label, title = label, about }: { width: number; icon: keyof typeof statIcons; colour: string; value: string; label: string; title?: string; about: string[] }) {
+/** One number, on a colour as solid as the banners on Home, with a small "i" that says what counts towards it. */
+function Stat({ width, icon, colours, value, label, title = label, about }: { width: number; icon: keyof typeof statIcons; colours: BannerColours; value: string; label: string; title?: string; about: string[] }) {
   const t = useTheme();
   const [open, setOpen] = useState(false);
+  const { back, ink, light } = colours;
+  const round = t.rem * 8;
   return (
-    <View style={{ width, gap: 3, paddingVertical: t.rem * 0.9, paddingHorizontal: t.rem, borderRadius: 20, backgroundColor: mix(colour, 13, t.surface), borderWidth: 1, borderColor: mix(colour, 26, t.surface) }}>
+    <View style={{ width, gap: 3, paddingVertical: t.rem * 0.9, paddingHorizontal: t.rem, borderRadius: 20, overflow: 'hidden', backgroundColor: back }}>
+      <View pointerEvents="none" style={{ position: 'absolute', right: -t.rem * 2.2, bottom: -t.rem * 3, width: round, height: round, borderRadius: round / 2, backgroundColor: light }} />
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-        <View style={{ width: t.rem * 2.3, height: t.rem * 2.3, borderRadius: t.rem * 0.75, alignItems: 'center', justifyContent: 'center', backgroundColor: colour }}>
-          <Icon svg={statIcons[icon]} size={t.rem * 1.35} color={t.scheme === 'dark' ? '#10171a' : '#ffffff'} width={2} />
+        <View style={{ width: t.rem * 2.3, height: t.rem * 2.3, borderRadius: t.rem * 0.75, alignItems: 'center', justifyContent: 'center', backgroundColor: ink }}>
+          <Icon svg={statIcons[icon]} size={t.rem * 1.35} color={back} width={2} />
         </View>
         <Pressable accessibilityRole="button" accessibilityLabel={`About ${title.toLowerCase()}`} onPress={() => setOpen(true)} hitSlop={8} style={{ width: 36, height: 36, marginRight: -8, alignItems: 'center', justifyContent: 'center' }}>
-          <Icon svg='<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r="1.3" fill="currentColor" stroke="none"/>' size={20} color={t.muted} width={2} />
+          <Icon svg='<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r="1.3" fill="currentColor" stroke="none"/>' size={20} color={ink} width={2} />
         </Pressable>
       </View>
-      <T size="xl" w={800} lh={1.2} style={{ fontVariant: ['tabular-nums'] }}>
+      <T size="xl" w={800} lh={1.2} color={ink} style={{ fontVariant: ['tabular-nums'] }}>
         {value}
       </T>
-      <T size="sm" color={t.muted}>
+      <T size="sm" w={600} color={ink}>
         {label}
       </T>
       <Sheet open={open} onClose={() => setOpen(false)} title={title}>

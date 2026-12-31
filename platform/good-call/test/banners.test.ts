@@ -1,14 +1,18 @@
 // The coloured banners and the wall of tiles on Search, which the website and the app both
-// draw: words that can be read on every colour, a different face for each, and nothing missing.
+// draw: words that can be read on every colour, a different face for each, and nothing missing. And that the
+// character someone chose is never on anything else.
 
 import '../server/scripts/website-hooks.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
 import { lib } from '../server/scripts/website-content.ts';
 
 const { GREEN, luminance, ownBanner } = await lib('banners.ts');
-const { pictureOf, wall } = await lib('explore.ts');
-const { characters, isCharacter } = await lib('characters.ts');
+const { groupIcon, pictureOf, wall } = await lib('explore.ts');
+const { art, spaceArt } = await lib('space-art.ts');
+const { skies } = await lib('sky.ts');
+const { castFile, characters, isCharacter } = await lib('characters.ts');
 const { spaces, channels, isSection } = await lib('spaces.ts');
 const { sets } = await lib('site.ts');
 const { backgrounds, bonusBackgrounds } = await lib('game.ts');
@@ -21,18 +25,35 @@ const contrast = (a: string, b: string) => {
 test('words on every banner have a contrast of at least 4.5', () => {
   const chosen = [...backgrounds, ...Object.values<any>(bonusBackgrounds).map((bonus) => bonus.colour)];
   const all = [...spaces.map((space: any) => [space.name, space.banner]), ['Good Call', GREEN], ...chosen.map((colour) => [colour, ownBanner(colour)])];
+  for (const [name, view] of Object.entries<any>(skies)) all.push([name, view]);
   for (const [name, { back, ink }] of all) assert.ok(contrast(back, ink) >= 4.5, `${name}: ${contrast(back, ink).toFixed(2)}`);
 });
 
-test('every space and every group has its own picture', () => {
-  const faces = [...spaces.map((space: any) => space.face), ...Object.values<any>(sets).map((set) => set.face).filter(Boolean)];
-  for (const face of faces) assert.ok(isCharacter(face), `${face} is a character`);
+const website = new URL('../../../apps/good-call/', import.meta.url);
+const drawings = (file: string): Record<string, string> => JSON.parse(readFileSync(new URL(`src/data/${file}`, website), 'utf8'));
+
+test('every space has a drawing of its own, and no space or group shows a character', () => {
+  const drawn = spaces.map((space: any) => spaceArt[space.id]);
+  for (const [i, svg] of drawn.entries()) assert.ok(svg?.length > 100, spaces[i].name);
+  assert.equal(new Set(drawn).size, spaces.length);
+  for (const id of ['surprise', 'mix', 'journey']) assert.ok(art[id]?.length > 100, id);
+  for (const space of spaces) assert.equal(space.face, undefined);
+  for (const id of Object.keys(sets)) assert.ok(groupIcon(id), `${id} has an icon`);
+});
+
+test('the people on Search are each there once, and are nobody a learner can choose', () => {
+  const cast = drawings('cast-art.json');
+  const chosen = new Set(Object.values(drawings('character-art.json')));
+  const faces = Object.keys(sets).map((id) => pictureOf(id).face).filter(Boolean);
   assert.equal(new Set(faces).size, faces.length, 'nobody appears twice');
-  assert.ok(faces.length <= characters.length);
-  for (const id of Object.keys(sets)) {
-    const { face, icon } = pictureOf(id);
-    assert.ok(face || icon, `${id} has a face or an icon`);
+  assert.equal(faces.length, Object.keys(cast).length, 'everyone drawn is used');
+  for (const face of faces) {
+    assert.ok(!isCharacter(face), `${face} can't be chosen`);
+    assert.ok(cast[face] && !chosen.has(cast[face]), `${face} is drawn, and drawn differently`);
+    assert.ok(existsSync(new URL(`public${castFile(face)}`, website)), `${face} has a file`);
   }
+  assert.equal(characters.length, chosen.size, 'every character is different');
+  for (const id of Object.keys(sets)) assert.ok(pictureOf(id).face || pictureOf(id).icon, `${id} has a face or an icon`);
 });
 
 test('the wall has a tile for every group and section, once, with colours mixed', () => {

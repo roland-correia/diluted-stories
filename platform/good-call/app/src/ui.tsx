@@ -134,6 +134,7 @@ export function Screen({
   padded = true,
   scrollRef,
   bottom,
+  onScrolled,
 }: {
   children: ReactNode;
   footer?: ReactNode;
@@ -144,6 +145,8 @@ export function Screen({
   edges?: ('top' | 'left' | 'right' | 'bottom')[];
   padded?: boolean;
   scrollRef?: React.RefObject<ScrollViewInstance | null>;
+  /** How far down the page has been scrolled, each time it moves. */
+  onScrolled?: (y: number) => void;
 }) {
   const t = useTheme();
   const own = useRef<ScrollViewInstance>(null);
@@ -182,7 +185,10 @@ export function Screen({
           keyboardShouldPersistTaps="handled"
           automaticallyAdjustKeyboardInsets
           scrollEventThrottle={32}
-          onScroll={(e) => (view.current.offset = e.nativeEvent.contentOffset.y)}
+          onScroll={(e) => {
+            view.current.offset = e.nativeEvent.contentOffset.y;
+            onScrolled?.(view.current.offset);
+          }}
           onLayout={(e) => (view.current.height = e.nativeEvent.layout.height)}
         >
           <RevealContext.Provider value={reveal}>

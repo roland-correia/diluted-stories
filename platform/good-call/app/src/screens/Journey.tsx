@@ -12,7 +12,7 @@ import { pictures } from '../content/journey';
 import { useNav } from '../nav';
 import { useTheme } from '../theme';
 import { Button, COLUMN, Screen, T, useRoom } from '../ui';
-import { lessons, nextSteps, spaces, stages, type Stage as JourneyStage } from '../website';
+import { art, lessons, nextSteps, spaces, stages, type Stage as JourneyStage } from '../website';
 
 type Shot = JourneyStage['shots'][number];
 
@@ -40,7 +40,7 @@ export function Journey() {
       }
       bottom={<TabBar onTab={(tab) => nav.reset({ name: 'tabs', tab })} />}
     >
-      <Hero colours={ownBanner('#bfe6d5')} face="afro" title="Journey" text="How Good Call has changed since its first version, and why" />
+      <Hero colours={ownBanner('#bfe6d5')} art={art.journey} title="Journey" text="How Good Call has changed since its first version, and why" />
 
       <View>
         {stages.map((stage, i) => (

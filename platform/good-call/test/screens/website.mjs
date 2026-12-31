@@ -49,9 +49,17 @@ await Promise.all([
     await born(p, '.splash', 30);
     ok(await p.js(`document.querySelector('.splash [data-birth-note]').textContent==="You're 30"`), 'says the age');
     await p.tap({ js: `document.querySelector('.splash button[type=submit]')` });
+    await p.sleep(500);
+    ok(await p.js(`(()=>{const r=[...document.querySelectorAll('[data-splash-choose] input[type=radio]')];return r.length===24&&!r.some(e=>e.checked)})()`), 'every character, none chosen');
+    await p.tap('[data-splash-choose] button[type=submit]');
+    ok(await p.js(`!document.querySelector('[data-splash-choose-error]').hidden`), 'asks for a character');
+    await p.tap({ js: `document.querySelectorAll('[data-splash-choose] label')[6]` });
+    const chosen = await p.js(`document.querySelector('[data-splash-choose] input:checked').value`);
+    await p.tap('[data-splash-choose] button[type=submit]');
     await p.sleep(1500);
     ok(/Priya/.test(await p.js(`document.querySelector('.hello').textContent`)), 'greets');
     ok(await p.js(`document.documentElement.dataset.age==='18'`), 'age set');
+    ok(await p.js(`document.querySelector('.hello-me').src.endsWith(${JSON.stringify(`/characters/${chosen}.svg`)})&&document.querySelectorAll('main img').length===1`), 'their character, and nobody else, on Home');
     // Home -> Relationships -> Consent chip -> Touch
     await p.tap('a.stage[href$="/spaces/relationships/"]');
     await p.sleep(700);
@@ -199,6 +207,8 @@ await Promise.all([
     await p.go('/search/');
     const tiles = await p.js(`[...document.querySelectorAll('.tile')].filter(e=>e.checkVisibility()).map(e=>e.getAttribute('href'))`);
     ok(tiles.length >= 20 && new Set(tiles).size === tiles.length, 'a tile for everything, once: ' + tiles.length);
+    ok(await p.js(`[...document.querySelectorAll('.tile img')].every(e=>e.src.includes('/cast/'))`), 'nobody on Search can be chosen');
+    await p.go('/');
     await p.tap('[data-surprise]');
     await p.sleep(700);
     ok(await p.js(`Boolean(document.querySelector('[data-deck]'))`), 'surprise opens a module: ' + await p.js('location.pathname'));

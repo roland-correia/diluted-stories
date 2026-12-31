@@ -8,7 +8,7 @@ import { useNav } from '../nav';
 import { describe, useModuleStates } from '../progress';
 import { hue, mix, useTheme } from '../theme';
 import { spoken, T } from '../ui';
-import { iconOf, minutesToRead, moduleIcon, pictureOf, spaceOf, type Article, type SetId, type Space, type SpaceId } from '../website';
+import { groupIcon, iconOf, minutesToRead, moduleIcon, spaceArt, spaceOf, type Article, type SetId, type Space, type SpaceId } from '../website';
 import { Icon, Ring, Tile } from './art';
 import { Banner, bannerOf, BannerTop } from './banners';
 import { openLink } from './shell';
@@ -82,7 +82,7 @@ export function SpaceTile({ space, size }: { space: Space; size?: number }) {
 export function SpaceCard({ space }: { space: Space }) {
   const nav = useNav();
   const finished = [...useModuleStates().values()].filter((s) => s.space === space.id && s.complete).length;
-  return <Banner colours={space.banner} face={space.face} title={space.name} text={space.blurb} note={finished ? `${finished} finished` : undefined} onPress={() => nav.push({ name: 'space', id: space.id })} />;
+  return <Banner colours={space.banner} art={spaceArt[space.id]} title={space.name} text={space.blurb} note={finished ? `${finished} finished` : undefined} onPress={() => nav.push({ name: 'space', id: space.id })} />;
 }
 
 /** A group of modules, in one card: its banner, then each module as a row. */
@@ -90,7 +90,7 @@ export function GroupCard({ group, children, done, total }: { group: GroupInfo; 
   const t = useTheme();
   return (
     <View style={{ borderRadius: 24, overflow: 'hidden', backgroundColor: t.surface, borderWidth: 1, borderColor: t.line }}>
-      <BannerTop colours={bannerOf(group.space)} {...pictureOf(group.id as SetId)} title={group.name} text={done ? `${done} of ${total} finished` : `${total} ${total === 1 ? 'module' : 'modules'}`} />
+      <BannerTop colours={bannerOf(group.space)} icon={groupIcon(group.id as SetId)} title={group.name} text={done ? `${done} of ${total} finished` : `${total} ${total === 1 ? 'module' : 'modules'}`} />
       {children}
     </View>
   );

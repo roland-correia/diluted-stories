@@ -2,9 +2,11 @@
 // character-art.json), still, on the background colour they chose.
 
 import { memo } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
-import { backgrounds, bonusBackgrounds, characterArt, DEFAULT_CHARACTER, PORTRAIT, type Character } from '../website';
+import { useTheme } from '../theme';
+import { useRoom } from '../ui';
+import { backgrounds, bonusBackgrounds, characterArt, characters, DEFAULT_CHARACTER, PORTRAIT, type Character } from '../website';
 
 /** The drawing's parts, in a 200 by 200 box. As in its own file, a shape with no fill given has none. */
 export const artOf = (cast: string): string => `<g fill="none">${characterArt[cast] ?? characterArt[DEFAULT_CHARACTER]}</g>`;
@@ -30,6 +32,35 @@ export function Portrait({ character, size }: { character: Character; size: numb
       pointerEvents="none"
     >
       <Face cast={character.cast} size={size} />
+    </View>
+  );
+}
+
+/** Every character, to choose one: four to a row on a phone. `background` is the learner's, or each its own at the start. */
+export function Faces({ cast, background, onChange }: { cast?: string; background?: Character['background']; onChange: (cast: string) => void }) {
+  const t = useTheme();
+  const room = useRoom();
+  const gap = t.rem * 0.75;
+  const size = Math.floor((Math.min(room, t.rem * 24) - gap * 3) / 4);
+  return (
+    <View accessibilityRole="radiogroup" accessibilityLabel="Character" style={{ flexDirection: 'row', flexWrap: 'wrap', gap, width: size * 4 + gap * 3 }}>
+      {characters.map(({ id, label }, i) => {
+        const on = cast === id;
+        return (
+          <Pressable
+            key={id}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: on }}
+            aria-checked={on}
+            accessibilityLabel={label}
+            onPress={() => onChange(id)}
+            style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}
+          >
+            <Portrait character={{ name: '', cast: id, background: background ?? i % backgrounds.length }} size={size - 12} />
+            <View pointerEvents="none" style={{ position: 'absolute', inset: 0, borderRadius: size / 2, borderWidth: 3, borderColor: on ? t.accent : 'transparent' }} />
+          </Pressable>
+        );
+      })}
     </View>
   );
 }

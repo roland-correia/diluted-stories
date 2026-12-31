@@ -1,24 +1,53 @@
 ---
-// Home: the spaces, to choose from. Above them, today's goal, "Did you try it?" about a
-// habit planned on an earlier day (src/scripts/habits.ts), and the way back into the
-// module the visitor was last reading (src/scripts/mine.ts).
+// Home: the visitor, in a view of the sky at their time of day (src/lib/sky.ts); the way
+// back into the module they were last reading; something picked for them; the spaces to
+// choose from; and what is worth a look today (src/scripts/today.ts). In between, "Did you
+// try it?" about a habit planned on an earlier day (src/scripts/habits.ts).
 import Base from '../layouts/Base.astro';
 import StageArt from '../components/StageArt.astro';
 import '../styles/spaces.css';
-import { agesText } from '../lib/ages';
-import { pictureOf } from '../lib/explore';
+import { AGE_BANDS, agesText } from '../lib/ages';
+import { articles, minutesToRead } from '../lib/articles';
+import { bannerStyle, GREEN } from '../lib/banners';
 import { DAILY_GOAL } from '../lib/game';
+import { KIND_LOOK } from '../lib/kind-look';
+import { iconOf, moduleIcon } from '../lib/module-icons';
+import { current } from '../lib/opportunities';
 import { href } from '../lib/paths';
-import { sets, type SetId } from '../lib/site';
+import { getModules } from '../lib/scenarios';
+import { skies, skyArt, SUN_BOX, sunArt, VIEW_BOX, type Sky } from '../lib/sky';
+import { art, spaceArt } from '../lib/space-art';
 import { spaces } from '../lib/spaces';
 
-const setIds = Object.keys(sets) as SetId[];
+const modules = await getModules();
+const today = {
+  articles: articles.map((a) => ({ title: a.title, note: `${minutesToRead(a)} min read`, href: href(`/articles/${a.id}/`), hue: a.spaces[0], icon: iconOf(a.icon), minAge: a.minAge })),
+  // The next to close for each age, with some to spare for the days until the next build.
+  opportunities: [...new Set(AGE_BANDS.flatMap(({ age }) => current().filter((o) => o.minAge <= age).slice(0, 16)))].map((o) => ({
+    title: o.title,
+    org: o.org,
+    closes: o.closes,
+    opens: o.opens,
+    href: href('/spaces/work/opportunities/'),
+    hue: KIND_LOOK[o.kind].colour,
+    icon: iconOf(KIND_LOOK[o.kind].icon),
+    minAge: o.minAge,
+  })),
+};
 ---
 
 <Base title="Good Call" path="/" tab="home">
-  <div class="stage hello" data-own>
-    <StageArt eager />
-    <div class="stage-words">
+  <div class="hello" data-sky="afternoon">
+    {
+      (Object.keys(skies) as Sky[]).map((sky) => (
+        <svg class="hello-view" data-view={sky} viewBox={VIEW_BOX} preserveAspectRatio="xMaxYMax slice" aria-hidden="true" set:html={skyArt(sky)} />
+      ))
+    }
+    <div class="hello-figure" aria-hidden="true">
+      {(Object.keys(skies) as Sky[]).map((sky) => <svg class="hello-sun" data-view={sky} viewBox={SUN_BOX} set:html={sunArt(sky)} />)}
+      <img class="hello-me" data-me alt="" width="200" height="200" decoding="async" />
+    </div>
+    <div class="hello-words">
       <h1><small data-greeting>Welcome</small> <span data-hello></span></h1>
       <a class="today" href={href('/profile/#stats')} data-today hidden>
         <span class="stage-bar" aria-hidden="true"><i></i></span>
@@ -26,6 +55,25 @@ const setIds = Object.keys(sets) as SetId[];
       </a>
     </div>
   </div>
+  <script is:inline>
+    // Before it paints, so the sky never changes in front of anyone.
+    (function (hour) {
+      document.querySelector('.hello').dataset.sky = hour >= 5 && hour < 12 ? 'morning' : hour >= 12 && hour < 17 ? 'afternoon' : 'evening';
+    })(new Date().getHours());
+  </script>
+
+  <a class="continue" href="#" data-continue hidden>
+    <span class="continue-ring" aria-hidden="true">
+      <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19.5"></circle><circle class="fill" cx="22" cy="22" r="19.5" pathLength="100"></circle></svg>
+      {modules.map((module) => <svg class="continue-icon" viewBox="0 0 24 24" data-continue-icon={module.key} set:html={moduleIcon(module.set, module.id)} {...{ hidden: true }} />)}
+    </span>
+    <span class="continue-words">
+      <small>Continue</small>
+      <b data-continue-name></b>
+      <small data-continue-state></small>
+    </span>
+    <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5" /></svg></span>
+  </a>
 
   <section class="checkin" aria-labelledby="checkin-title" data-checkin hidden>
     <h2 id="checkin-title">Did you try it?</h2>
@@ -39,21 +87,16 @@ const setIds = Object.keys(sets) as SetId[];
     <p class="checkin-thanks" data-checkin-thanks tabindex="-1" role="status" hidden></p>
   </section>
 
-  <a class="stage small" href="#" data-continue hidden>
-    {
-      setIds.map((id) => (
-        <span data-continue-art={id} hidden>
-          <StageArt {...pictureOf(id)} />
-        </span>
-      ))
-    }
-    <span class="stage-words">
-      <span class="stage-kicker">Continue</span>
-      <b class="stage-name" data-continue-name></b>
-      <span class="stage-bar" aria-hidden="true"><i></i></span>
-      <span class="stage-note" data-continue-state></span>
-    </span>
-  </a>
+  <div class="duo">
+    <button type="button" class="stage pick" style={bannerStyle(GREEN)} data-surprise>
+      <StageArt art={art.surprise} />
+      <span class="pick-words"><b>Surprise me</b><small>Any module</small></span>
+    </button>
+    <a class="stage pick hue-work" href={href('/games/mix/')} data-section="games">
+      <StageArt art={art.mix} />
+      <span class="pick-words"><b>Daily mix</b><small data-mix-short>Five questions</small></span>
+    </a>
+  </div>
 
   <section class="group" aria-labelledby="spaces-title">
     <h2 id="spaces-title">Spaces</h2>
@@ -62,7 +105,7 @@ const setIds = Object.keys(sets) as SetId[];
         spaces.map((space) => (
           <li data-ages={agesText([space])}>
             <a class:list={['stage', `hue-${space.id}`]} href={href(`/spaces/${space.id}/`)}>
-              <StageArt face={space.face} />
+              <StageArt art={spaceArt[space.id]} />
               <span class="stage-words">
                 <b class="stage-name">{space.name}</b>
                 <span class="stage-text">{space.blurb}</span>
@@ -75,8 +118,17 @@ const setIds = Object.keys(sets) as SetId[];
     </ul>
   </section>
 
+  <section class="group" aria-labelledby="today-title" data-today-list hidden>
+    <h2 id="today-title">Today</h2>
+    <ul class="today-list"></ul>
+  </section>
+  <script type="application/json" data-today-picks is:inline set:html={JSON.stringify(today).replace(/</g, '\\u003c')} />
+
   <script>
     import '../scripts/mine.ts';
     import '../scripts/habits.ts';
+    import '../scripts/surprise.ts';
+    import '../scripts/today.ts';
+    import '../scripts/game-cards.ts';
   </script>
 </Base>

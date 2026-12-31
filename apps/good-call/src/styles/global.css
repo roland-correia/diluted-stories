@@ -357,26 +357,29 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 .me .portrait { width: 100%; }
 
 .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; list-style: none; padding: 0; }
-/* Each number in its own colour: a space's, or the one points and good calls have everywhere. */
-.stat { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.9rem 1rem; border-radius: 20px; background: color-mix(in srgb, var(--c) 13%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 26%, var(--surface)); }
-.stat.points { --c: var(--gold); --c-ink: var(--ground); }
-.stat.good { --c: var(--accent); --c-ink: var(--accent-ink); }
+/* Each number on its own colour, as solid as the banners on Home and the tiles on Search:
+   a space's, the green of a good call, or the gold of points. */
+.stat { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 0.15rem; padding: 0.9rem 1rem; border-radius: 20px; background: var(--b); color: var(--b-ink); }
+.stat::after { content: ''; position: absolute; z-index: -1; right: -2.2rem; bottom: -3rem; width: 8rem; aspect-ratio: 1; border-radius: 50%; background: var(--b-light); }
+.stat.points { --b: #ffc845; --b-ink: #2b1d00; --b-light: #ffd878; }
+.stat.good { --b: #0a7a57; --b-ink: #ffffff; --b-light: #2c9270; }
 .stat b { font-size: min(var(--t-xl), 7vw); font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.stat small { color: var(--muted); font-size: var(--t-sm); }
+.stat small { font-size: var(--t-sm); font-weight: 600; }
 @media (max-width: 24rem) { html[data-size='lg'] .stat { padding-inline: 0.75rem; } }
 .stat.wide { grid-column: 1 / -1; }
 .stat-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
-.stat-icon { flex: none; width: 2.3rem; height: 2.3rem; margin-bottom: 0.35rem; padding: 0.48rem; border-radius: 0.75rem; background: var(--c); fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.stat .info-btn { color: inherit; }
+.stat-icon { flex: none; width: 2.3rem; height: 2.3rem; margin-bottom: 0.35rem; padding: 0.48rem; border-radius: 0.75rem; background: var(--b-ink); fill: none; stroke: var(--b); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
+/* Earned, an achievement takes a colour, one after another as on Search. */
 .badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.6rem, 1fr)); gap: 0.7rem; list-style: none; padding: 0; }
-.badge-card { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; padding: 1rem 0.7rem; border-radius: 18px; background: color-mix(in srgb, #ffc845 18%, var(--surface)); border: 1px solid color-mix(in srgb, #ffc845 45%, var(--surface)); text-align: center; }
+.badge-card { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; padding: 1rem 0.7rem; border-radius: 20px; border: 2px solid var(--b); background: var(--b); color: var(--b-ink); text-align: center; }
 .badge-card b { font-size: var(--t-sm); line-height: 1.25; }
-.badge-card small { color: var(--muted); font-size: var(--t-xs); line-height: 1.4; }
-.badge-icon { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: #ffc845; color: #2b1d00; }
+.badge-card small { font-size: var(--t-xs); line-height: 1.4; }
+.badge-icon { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--b-ink); color: var(--b); }
 .badge-icon svg { width: 1.7rem; height: 1.7rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.badge-card.locked { background: none; border-color: var(--line); }
+.badge-card.locked { background: none; border: 2px dashed var(--line); color: var(--muted); }
 .badge-card.locked .badge-icon { background: var(--surface-2); color: var(--muted); }
-.badge-card.locked b { color: var(--muted); }
 /* Settings: the age group, and the button that asks for a date of birth to change it. */
 .age-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.2rem; padding: 0.5rem 0.6rem 0.5rem 1rem; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
 .age-row[hidden] { display: none; }
@@ -955,6 +958,11 @@ html.splash-on .splash {
 .splash.asking .splash-mark { width: 3.5rem; height: 3.5rem; }
 .splash-form { display: flex; flex-direction: column; gap: 0.9rem; width: 100%; text-align: left; animation: splash-rise 0.5s var(--ease) both; }
 .splash-form h2 { text-align: center; }
+/* Choosing a character: the faces fill the screen, and the button stays in reach. */
+.splash.choosing .splash-inner { gap: 0.6rem; width: min(100%, 24rem); }
+.splash.choosing :is(.splash-mark, .splash-word) { display: none; }
+.splash .faces { gap: 0.8rem; max-width: none; }
+.splash-go { position: sticky; bottom: -1.5rem; margin: 0 -1.25rem -1.5rem; padding: 0.8rem 1.25rem calc(1.2rem + env(safe-area-inset-bottom)); background: var(--ground); border-top: 1px solid var(--line); }
 .splash-form .fine { text-align: center; }
 .splash-form input[type='text'] {
   min-height: 3.3rem; padding: 0 1rem; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface);

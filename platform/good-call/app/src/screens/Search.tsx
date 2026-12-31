@@ -6,16 +6,14 @@
 
 import { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { Banner, bannerOf, GREEN, WallTile } from '../components/banners';
+import { bannerOf, WallTile } from '../components/banners';
 import { ArticleCard, Group, ModuleCard } from '../components/cards';
 import { GameCard } from '../components/GameCards';
 import { LibraryNotice } from '../components/LibraryNotice';
 import { SearchBox } from '../components/SearchBox';
 import { Footer } from '../components/shell';
 import { groupOf, useLibrary, type LibraryModule } from '../library';
-import { useRecord } from '../learner';
 import { useNav } from '../nav';
-import { useModuleStates } from '../progress';
 import { useSpaces } from '../spaces';
 import { useTheme } from '../theme';
 import { T, Title, useRoom } from '../ui';
@@ -118,15 +116,13 @@ export function Search() {
   );
 }
 
-/** Something picked for you, then a tile for everything there is. */
+/** A tile for everything there is. */
 function Explore() {
   const t = useTheme();
   const nav = useNav();
   const room = useRoom();
-  const { modules, groupsIn } = useLibrary();
+  const { groupsIn } = useLibrary();
   const { open, channelsOf } = useSpaces();
-  const { character } = useRecord().me;
-  const states = useModuleStates();
   const tiles = useMemo(
     () =>
       wall(({ space, group, channel }) => {
@@ -142,16 +138,8 @@ function Explore() {
   const across = t.scale > 1.3 ? 1 : Math.max(2, Math.floor((room + gap) / (t.rem * 11.5 + gap)));
   const width = Math.floor((room - gap * (across - 1)) / across);
 
-  function surprise() {
-    const ready = modules.filter((m) => m.open);
-    const fresh = ready.filter((m) => !states.get(m.key)?.complete);
-    const from = fresh.length ? fresh : ready;
-    nav.push({ name: 'reader', id: from[Math.floor(Math.random() * from.length)].key });
-  }
-
   return (
     <>
-      {modules.some((m) => m.open) ? <Banner small colours={GREEN} face={character.cast} title="Surprise me" text="Opens a module picked at random" onPress={surprise} /> : null}
       {tiles.length ? (
         <Group title="Explore">
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
@@ -161,7 +149,7 @@ function Explore() {
                 name={name}
                 hint={channel ? channels[channel].blurb : `In ${spaceOf(space).name}`}
                 colours={bannerOf(space)}
-                face={face}
+                who={face}
                 icon={icon}
                 width={width}
                 onPress={() => nav.push({ name: 'space', id: space, group, channel })}

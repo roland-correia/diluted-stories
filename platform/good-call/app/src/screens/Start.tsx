@@ -1,6 +1,6 @@
 // The first screen: the mark draws itself, then three ways in. Learning on your own asks
-// your name and date of birth, as the website's opening screen does; both stay on this
-// device. Someone under 13 is told that it isn't for them yet, and who they can talk to.
+// your name and date of birth and then has you choose your character, as the website's
+// opening screen does; all of it stays on this device. Someone under 13 is told that it isn't for them yet, and who they can talk to.
 
 import { useState } from 'react';
 import { View } from 'react-native';
@@ -15,39 +15,46 @@ import { useNav } from '../nav';
 import { useSession } from '../session';
 import { useTheme } from '../theme';
 import { Button, Field, Notice, Screen, T, TextButton } from '../ui';
-import { ageFrom, birthError, TAGLINE, YOUNGEST } from '../website';
+import { ageFrom, birthError, TAGLINE, YOUNGEST, type KeptAge } from '../website';
+import { Choose } from './Choose';
 
 export function Start() {
   const t = useTheme();
   const nav = useNav();
   const session = useSession();
-  const [step, setStep] = useState<'choose' | 'free' | 'young'>('choose');
+  const [step, setStep] = useState<'choose' | 'free' | 'character' | 'young'>('choose');
   const [name, setName] = useState(getRecord().me.character.name);
   const [birth, setBirth] = useState(noBirth);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [age, setAge] = useState<KeptAge>();
 
-  async function begin() {
+  async function next() {
     const trimmed = name.trim();
     if (!trimmed) return setError('Type your first name or a nickname.');
     const born = birthOf(birth);
     if (!born) return setError(birthError(birth));
-    const age = ageFrom(born);
-    if (!age) {
+    const from = ageFrom(born);
+    if (!from) {
       // Too young for the free version. Another date can't be tried until tomorrow.
       await startWaiting();
       setBirth(noBirth);
       setStep('young');
       return;
     }
+    setAge(from);
+    setStep('character');
+  }
+
+  async function begin(cast: string) {
+    if (!age) return setStep('free');
     setBusy(true);
-    setError('');
     // Anything left from an earlier sign-in on this device goes first.
     await client.signOut().catch(() => undefined);
     const profile = withAge({ mode: 'trial' } as Profile, age);
     await saveProfile(profile);
     await session.ready(profile);
-    updateMe((me) => ({ ...me, character: { ...me.character, name: trimmed } }));
+    updateMe((me) => ({ ...me, character: { ...me.character, name: name.trim(), cast } }));
   }
 
   // A key for each step, so the next one opens at its top.
@@ -72,6 +79,8 @@ export function Start() {
     );
   }
 
+  if (step === 'character') return <Choose key="character" busy={busy} onDone={begin} />;
+
   if (step === 'free') {
     return (
       <Screen key="free">
@@ -95,9 +104,9 @@ export function Start() {
             textContentType="givenName"
             autoCorrect={false}
           />
-          <BirthFields value={birth} onChange={(value) => (setBirth(value), setError(''))} note="To show what suits your age" onSubmit={begin} />
+          <BirthFields value={birth} onChange={(value) => (setBirth(value), setError(''))} note="To show what suits your age" onSubmit={next} />
           {error ? <Notice role="alert">{error}</Notice> : null}
-          <Button label={busy ? 'Starting…' : 'Start'} onPress={begin} disabled={busy} />
+          <Button label="Next" onPress={next} />
           <T size="sm" color={t.muted} align="center">
             Everything stays on this device.{' '}
             <T size="sm" color={t.muted} link style={{ textDecorationLine: 'underline' }} onPress={() => openLink(`${WEBSITE}/privacy/`)}>

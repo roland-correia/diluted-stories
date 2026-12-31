@@ -4,26 +4,23 @@
 
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { Portrait } from '../components/Character';
+import { Faces, Portrait } from '../components/Character';
 import { Icon } from '../components/art';
 import { unlockedAchievements, updateMe, useRecord } from '../learner';
 import { useNav } from '../nav';
 import { useFacts } from '../progress';
 import { useTheme } from '../theme';
-import { Button, Field, Screen, T, Title, useRoom } from '../ui';
-import { achievements, backgrounds, bonusBackgrounds, characters, type Character } from '../website';
+import { Button, Field, Screen, T, Title } from '../ui';
+import { achievements, backgrounds, bonusBackgrounds, type Character } from '../website';
 
 const backgroundNames = ['Mint', 'Sky', 'Peach', 'Lavender', 'Sand', 'Mist'];
 
 export function CharacterEditor() {
   const t = useTheme();
   const nav = useNav();
-  const room = useRoom();
   const { me } = useRecord();
   const [draft, setDraft] = useState<Character>(me.character);
   const unlocked = unlockedAchievements(useFacts());
-  const gap = t.rem * 0.75;
-  const face = Math.floor((Math.min(room, t.rem * 24) - gap * 3) / 4);
 
   const save = () => {
     // Left empty, the name stays as it was.
@@ -39,27 +36,9 @@ export function CharacterEditor() {
         <Portrait character={draft} size={t.rem * 9} />
       </View>
       <Field label="Name" value={draft.name} onChangeText={(name) => setDraft({ ...draft, name })} maxLength={20} autoComplete="nickname" autoCapitalize="words" autoCorrect={false} />
-      <View style={{ gap: 12 }} accessibilityRole="radiogroup" accessibilityLabel="Character">
+      <View style={{ gap: 12 }}>
         <T w={700}>Character</T>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
-          {characters.map(({ id, label }) => {
-            const on = draft.cast === id;
-            return (
-              <Pressable
-                key={id}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: on }}
-                aria-checked={on}
-                accessibilityLabel={label}
-                onPress={() => setDraft({ ...draft, cast: id })}
-                style={{ width: face, height: face, alignItems: 'center', justifyContent: 'center' }}
-              >
-                <Portrait character={{ ...draft, cast: id }} size={face - 12} />
-                <View pointerEvents="none" style={{ position: 'absolute', inset: 0, borderRadius: face / 2, borderWidth: 3, borderColor: on ? t.accent : 'transparent' }} />
-              </Pressable>
-            );
-          })}
-        </View>
+        <Faces cast={draft.cast} background={draft.background} onChange={(cast) => setDraft({ ...draft, cast })} />
       </View>
       <View style={{ gap: 12 }} accessibilityRole="radiogroup" accessibilityLabel="Background">
         <T w={700}>Background</T>

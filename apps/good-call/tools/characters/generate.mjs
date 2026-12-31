@@ -5,9 +5,11 @@
 // https://www.dicebear.com/styles/jonna/ and https://www.dicebear.com/licenses/
 // Every part of each character is chosen below, so running this again draws the same ones.
 //
-// Writes public/characters/<id>.svg (200 x 200, no background), src/data/characters.json
-// (the list) and src/data/character-art.json (the drawings, for the app). The eyes of every drawing are in the same place,
-// so portraits can be centred on them (src/lib/characters.ts).
+// Writes the characters people choose from to public/characters/<id>.svg (200 x 200, no
+// background), src/data/characters.json (the list) and src/data/character-art.json (the
+// drawings, for the app); and the people on Search to public/cast/ and src/data/cast-art.json.
+// The eyes of every drawing are in the same place, so portraits can be centred on them
+// (src/lib/characters.ts).
 
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -40,6 +42,31 @@ const people = {
   topknot: { label: 'Top knot, round glasses and a red polo neck', hair: 'topKnot', hairColor: '1d1a22', skin: 'f0c9a2', clothes: 'turtleneck', clothesColor: 'd6453f', accent: 'fff3ee', mouth: 'smile', eyes: 'tapered', eyebrows: 'raised', nose: 'soft', head: 'round', bust: 'slim', glasses: ['panto', '2b2430'] },
   buzz: { label: 'Buzz cut and an orange jumper', hair: 'buzz', hairColor: '6b4a2f', skin: 'f3cdb2', clothes: 'crew', clothesColor: 'ee8434', accent: 'f3cdb2', mouth: 'grin', eyes: 'round', eyebrows: 'soft', nose: 'straight', head: 'full', bust: 'broad' },
   shag: { label: 'Shaggy pink hair and a blue striped top', hair: 'shag', hairColor: 'e58aa6', skin: 'f6dcc8', clothes: 'wideStripe', clothesColor: 'f3ede1', accent: '3c6fd1', mouth: 'smilingLips', eyes: 'upturned', eyebrows: 'raised', nose: 'button', head: 'slim', bust: 'slim' },
+};
+
+/**
+ * The people on Search. Nobody can choose these, and nobody above is ever used on Search,
+ * so the character someone picks is only ever theirs. Each one's hair is unlike any above.
+ */
+const cast = {
+  halfup: { hair: 'halfUp', hairColor: '3a211a', skin: 'c58a5c', clothes: 'dots', clothesColor: 'f4d35e', accent: '2b2430', mouth: 'smile', eyes: 'happy', eyebrows: 'soft', nose: 'soft', head: 'round', bust: 'medium' },
+  undercut: { hair: 'undercut', hairColor: '1f1716', skin: 'f0c9a2', clothes: 'polo', clothesColor: '3fae9b', accent: 'eafaf7', mouth: 'beam', eyes: 'round', eyebrows: 'bold', nose: 'straight', head: 'square', bust: 'medium' },
+  bobpart: { hair: 'bobPart', hairColor: '6a3fa0', skin: '7b4a2d', clothes: 'block', clothesColor: '8fd3f0', accent: '2e4a63', mouth: 'grin', eyes: 'upturned', eyebrows: 'raised', nose: 'round', head: 'round', bust: 'slim' },
+  mop: { hair: 'mop', hairColor: '5a3522', skin: '9a6238', clothes: 'grid', clothesColor: 'f0e4cf', accent: '2f8f63', mouth: 'content', eyes: 'round', eyebrows: 'soft', nose: 'wide', head: 'full', bust: 'broad' },
+  receding: { hair: 'receding', hairColor: '8b8580', skin: 'eec1a0', clothes: 'workVest', clothesColor: 'd6453f', accent: 'fdf6e3', mouth: 'smile', eyes: 'downturned', eyebrows: 'bold', nose: 'long', head: 'square', bust: 'broad', details: 'fineLines' },
+  curlybob: { hair: 'curlyBob', hairColor: '2a1a17', skin: '6e4229', clothes: 'blazer', clothesColor: '3c6fd1', accent: 'fdf6e3', mouth: 'smilingFullLips', eyes: 'lashes', eyebrows: 'lifted', nose: 'broad', head: 'full', bust: 'medium', glasses: ['catEye', '2b2430'] },
+  lowbun: { hair: 'lowBun', hairColor: '1d1a22', skin: 'e3b48c', clothes: 'blazer', clothesColor: 'f2c037', accent: 'fff3ee', mouth: 'smile', eyes: 'tapered', eyebrows: 'soft', nose: 'soft', head: 'long', bust: 'slim' },
+  fringe: { hair: 'fringe', hairColor: 'c4562a', skin: 'f6d2ba', clothes: 'roundCollar', clothesColor: 'f3ede1', accent: 'e2889b', mouth: 'aside', eyes: 'aside', eyebrows: 'raised', nose: 'button', head: 'round', bust: 'slim', details: 'freckles' },
+  balding: { hair: 'balding', hairColor: '2a1d1a', skin: '7d4d30', clothes: 'shirt', clothesColor: 'ef8a4c', accent: 'fdf0dc', mouth: 'smile', eyes: 'round', eyebrows: 'bold', nose: 'broad', head: 'long', bust: 'broad', glasses: ['browline', '2b2430'], facialHair: 'circle' },
+  headband: { hair: 'headband', hairColor: '4a2c1d', headwear: 'f07b62', skin: 'c98f62', clothes: 'apron', clothesColor: '3f9e7d', accent: 'fdf6e3', mouth: 'laugh', eyes: 'happy', eyebrows: 'lifted', nose: 'curved', head: 'round', bust: 'medium' },
+  headwrap: { hair: 'headwrap', hairColor: '1f1716', headwear: 'f2a03d', skin: '5f3a26', clothes: 'wrap', clothesColor: 'f3ede1', accent: 'd6453f', mouth: 'smilingLips', eyes: 'lashes', eyebrows: 'soft', nose: 'wide', head: 'full', bust: 'medium', earrings: ['hoop', 'f4d35e'] },
+  scrubs: { hair: 'curls', hairColor: 'e0b65c', skin: 'f7d9c4', clothes: 'scrubs', clothesColor: '3aa7b8', accent: 'eafaf7', mouth: 'beam', eyes: 'round', eyebrows: 'soft', nose: 'button', head: 'round', bust: 'medium' },
+  braid: { hair: 'braid', hairColor: '2c1b17', skin: 'a9683c', clothes: 'kurta', clothesColor: 'f07b62', accent: 'f4d35e', mouth: 'grin', eyes: 'lashes', eyebrows: 'lifted', nose: 'curved', head: 'long', bust: 'slim' },
+  buckethat: { hair: 'bucketHat', hairColor: '3a241b', headwear: 'f4d35e', skin: 'd9a274', clothes: 'tank', clothesColor: '3c7fc0', accent: 'fdf6e3', mouth: 'cheer', eyes: 'happy', eyebrows: 'raised', nose: 'round', head: 'slim', bust: 'slim' },
+  sunhat: { hair: 'sunHat', hairColor: '6b4428', headwear: 'f0d9a0', skin: 'f1cda6', clothes: 'dungarees', clothesColor: 'c23b3b', accent: 'f6e3b0', mouth: 'smile', eyes: 'round', eyebrows: 'soft', nose: 'soft', head: 'round', bust: 'medium' },
+  longbeanie: { hair: 'beanieLong', hairColor: 'e58aa6', headwear: '2f8f63', skin: 'f3cbb0', clothes: 'scarf', clothesColor: 'f2c037', accent: 'd6453f', mouth: 'smirk', eyes: 'upward', eyebrows: 'raised', nose: 'button', head: 'slim', bust: 'slim' },
+  beret: { hair: 'beret', hairColor: '2b1c18', headwear: 'c23b3b', skin: '8a5533', clothes: 'pinstripe', clothesColor: 'f3ede1', accent: '2e4a63', mouth: 'smile', eyes: 'round', eyebrows: 'soft', nose: 'wide', head: 'full', bust: 'medium' },
+  elder: { hair: 'wavy', hairColor: 'dad6d2', skin: 'e9b68e', clothes: 'cardigan', clothesColor: '4f9fc4', accent: 'fdf6e3', mouth: 'smile', eyes: 'happy', eyebrows: 'soft', nose: 'curved', head: 'round', bust: 'medium', glasses: ['panto', '3a3238'], details: 'wrinkles' },
 };
 
 function address(id, p) {
@@ -96,19 +123,29 @@ function tidy(id, svg) {
 }
 
 const site = fileURLToPath(new URL('../../', import.meta.url));
-const folder = `${site}public/characters`;
-mkdirSync(folder, { recursive: true });
-for (const file of readdirSync(folder)) rmSync(`${folder}/${file}`);
-const list = [];
-const drawings = {};
-for (const [id, person] of Object.entries(people)) {
-  const reply = await fetch(address(id, person));
-  if (!reply.ok) throw new Error(`${id}: ${reply.status} ${await reply.text()}`);
-  const body = tidy(id, await reply.text());
-  writeFileSync(`${folder}/${id}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">${body}</svg>\n`);
-  list.push({ id, label: person.label });
-  drawings[id] = body;
+
+/** Draws each one into public/<folder>, and gives back the drawings for the app. */
+async function draw(everyone, name) {
+  const folder = `${site}public/${name}`;
+  mkdirSync(folder, { recursive: true });
+  for (const file of readdirSync(folder)) rmSync(`${folder}/${file}`);
+  const drawings = {};
+  for (const [id, person] of Object.entries(everyone)) {
+    const reply = await fetch(address(id, person));
+    if (!reply.ok) throw new Error(`${id}: ${reply.status} ${await reply.text()}`);
+    const body = tidy(id, await reply.text());
+    writeFileSync(`${folder}/${id}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">${body}</svg>\n`);
+    drawings[id] = body;
+  }
+  return drawings;
 }
-writeFileSync(`${site}src/data/characters.json`, `${JSON.stringify(list, null, 2)}\n`);
+
+const clash = Object.keys(cast).filter((id) => people[id] || Object.values(people).some((p) => p.hair === cast[id].hair && p.clothes === cast[id].clothes));
+if (clash.length) throw new Error(`Too like someone a visitor can choose: ${clash}`);
+
+const drawings = await draw(people, 'characters');
+const castDrawings = await draw(cast, 'cast');
+writeFileSync(`${site}src/data/characters.json`, `${JSON.stringify(Object.entries(people).map(([id, { label }]) => ({ id, label })), null, 2)}\n`);
 writeFileSync(`${site}src/data/character-art.json`, `${JSON.stringify(drawings, null, 1)}\n`);
-console.log(`Made ${list.length} characters.`);
+writeFileSync(`${site}src/data/cast-art.json`, `${JSON.stringify(castDrawings, null, 1)}\n`);
+console.log(`Made ${Object.keys(drawings).length} characters, and ${Object.keys(castDrawings).length} for Search.`);
