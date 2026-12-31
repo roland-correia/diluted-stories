@@ -10,7 +10,7 @@
 // Keys come from: src/scripts/settings.ts, apps/good-call/src/scripts/{settings,sections,progress,store,deck,activity,community}.ts,
 // apps/good-call/src/lib/games/record.ts,
 // apps/5-minute-mandarin/src/scripts/{settings,progress}.ts and apps/5-minute-mandarin/src/app/store.ts.
-export const STORAGE_UPDATED = '30 December 2026';
+export const STORAGE_UPDATED = '31 December 2026';
 
 export const storage = [
   {
@@ -30,7 +30,7 @@ export const storage = [
   },
   {
     key: 'gc-profile',
-    what: 'The name you gave and your age group (so you see what is written for your age). If you are under 18, the day you move up to the next age group, which is your birthday, and the day you last moved up by changing your age. Your character and its background colour, the module you opened last, the age of child you chose in Parenting, the habits you planned at the end of modules and how they went, and which achievements you have already been shown.',
+    what: 'The name you gave and your age group (so you see what is written for your age). If you are under 18, the day you move up to the next age group, which is your birthday, and the day you last moved up by changing your age. Your character and its background colour, the module you opened last, the age of child you chose in Parenting, the part of the UK you last looked for opportunities in, the habits you planned at the end of modules and how they went, and which achievements you have already been shown.',
     where: 'Good Call',
   },
   {

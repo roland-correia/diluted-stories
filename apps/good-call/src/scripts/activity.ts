@@ -90,12 +90,20 @@ function celebrate() {
   const profile = readProfile();
   const seen = new Set(profile.seen);
   const fresh: string[] = [];
+  const earned: (typeof achievements)[number][] = [];
 
   for (const id of unlockedAchievements()) {
     if (seen.has(id)) continue;
     const a = achievements.find((x) => x.id === id);
-    if (a && document.documentElement.dataset.rewards !== 'hide') toast(`Achievement unlocked: ${a.name}`, a.praise, '★');
+    if (a) earned.push(a);
     fresh.push(id);
+  }
+
+  // One message, however many came at once.
+  if (earned.length > 0 && document.documentElement.dataset.rewards !== 'hide') {
+    const names = earned.map((a) => a.name).join(', ');
+    if (earned.length === 1) toast(`Achievement unlocked: ${names}`, earned[0].praise, '★');
+    else toast('Achievements unlocked', names, '★');
   }
 
   if (fresh.length > 0) {

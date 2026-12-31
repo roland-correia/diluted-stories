@@ -134,6 +134,16 @@ export const stages: Stage[] = [
     changed: 'Every space has its own bright colour and someone standing in it. Search opens on a wall of tiles, finishing a module drops a little confetti, and your age comes from your date of birth.',
     why: 'The last version was tidy but plain, and Search was an empty page. Colour and faces make places easier to recognise, and the pages are just as short. Choosing an age used to take one tap, so anyone could be 18.',
   },
+  {
+    date: '2026-12-31',
+    title: 'Your own place',
+    shots: [
+      { file: 'm15-start', alt: 'The start: a page headed Choose your character, with rows of faces and a Start button.' },
+      { file: 'm15-home', alt: 'The home page: the chosen character in front of a sunny view with hills, a card to carry on with a module, and tiles for a surprise and a mix of games.' },
+    ],
+    changed: 'You choose a character before you begin, and Home opens on them, under a sky that follows your time of day. New jobs, training and volunteering are now looked for every day.',
+    why: 'With a face on every banner, your own was lost among them, and the greeting looked like one more card. Now the only person on Home is you. It also has something for days when you come without a plan. And a list of openings is only useful if it is still true this morning.',
+  },
 ];
 
 export const lessons: { title: string; text: string }[] = [

@@ -18,7 +18,7 @@ import { Button, COLUMN, Kicker, Notice, Reveal, Screen, T, Toggle } from '../ui
 import { speak, stopSpeaking, useVoiceStatus } from '../voice';
 import { NotForYou, SectionOff } from './Space';
 import {
-  channels,
+  art,
   dayKey,
   describe,
   explain,
@@ -288,7 +288,7 @@ function Intro({ id }: { id: GameId | 'mix' }) {
   const practise = game ? byKey(game.module) : undefined;
   return (
     <>
-      <Hero colours={bannerOf('work')} icon={game?.icon ?? channels.games.icon} title={game?.name ?? 'Mix'} text={game?.blurb ?? 'Five questions from five different games. What you missed before comes first.'} />
+      <Hero colours={bannerOf('work')} icon={game?.icon} art={game ? undefined : art.mix} title={game?.name ?? 'Mix'} text={game?.blurb ?? 'Five questions from five different games. What you missed before comes first.'} />
       <T reading>{game?.why ?? `Mixing the kinds is harder than doing one at a time, and it helps you remember for longer.${t.settings.rewards === 'hide' ? '' : ` Finish a mix to collect ${POINTS.dailyMix} points, once a day.`}`}</T>
       {game ? (
         <Segmented

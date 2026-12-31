@@ -133,8 +133,11 @@ privacy answers and the steps to publish are in [`store/`](store/README.md).
 What the app does:
 - **Starting:** use it with no account (give a name and a date of birth; everything
   for that age is open, and everything stays on the phone), or join a class with its
-  code, a first name and initial, and a date of birth. A pupil who signed out or changed
+  code, a first name and initial, and a date of birth. Either way, you then choose your
+  character. A pupil who signed out or changed
   phone gets a return code from their teacher, which opens their own account again.
+- **Home:** the greeting, the module to carry on with, something picked for you, the
+  spaces, and an article and an opportunity for today.
 - **Spaces and modules:** Home lists the spaces, a space lists its modules, and each shows
   only what suits the pupil's age, school and class. Modules not open yet say so.
 - **A module:** the same questions, order and steps as the website. There's a 3-second pause
@@ -176,8 +179,9 @@ The app shows the website's spaces, modules, games, articles, opportunities and 
 library from the same files, in the same colours, type and icons (`app/src/theme.tsx`).
 The community isn't open yet, and is for adults only. Sections can be hidden under Aa.
 A pupil sees a space only if their school shows them something in it. The opportunities
-list is read from the website's `data/opportunities.json` at most twice a day, so it
-stays current without an app update; offline, the last copy stands.
+list, which the website's finder renews every day, is read from the website's
+`data/opportunities.json` at most twice a day, so it stays current without an app
+update; offline, the last copy stands.
 
 Scenes move gently for about twenty seconds, then settle, and stay still for anyone who
 has asked for less motion. The UI shows no numbering.

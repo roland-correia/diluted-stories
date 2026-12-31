@@ -6,7 +6,7 @@ import { useRecord } from '../learner';
 import { useNav } from '../nav';
 import { hue, useTheme } from '../theme';
 import { spoken, T } from '../ui';
-import { channels, dayKey, dueSkills, games, LEVELS, type Game } from '../website';
+import { art, dayKey, dueSkills, games, LEVELS, type Game } from '../website';
 import { Tile } from './art';
 import { Banner, bannerOf } from './banners';
 import { Fine } from './cards';
@@ -61,7 +61,7 @@ export function GameList({ onResearch }: { onResearch?: () => void }) {
   const done = useRecord().games.mixes.includes(dayKey());
   return (
     <>
-      <Banner small colours={bannerOf('work')} icon={channels.games.icon} title="Mix" text={done ? 'Done for today' : 'Five questions from five games'} onPress={() => nav.push({ name: 'game', id: 'mix' })} />
+      <Banner small colours={bannerOf('work')} art={art.mix} title="Mix" text={done ? 'Done for today' : 'Five questions from five games'} onPress={() => nav.push({ name: 'game', id: 'mix' })} />
       {games.map((game) => (
         <GameCard key={game.id} game={game} />
       ))}

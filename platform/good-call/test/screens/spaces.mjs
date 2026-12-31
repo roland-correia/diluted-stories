@@ -125,7 +125,7 @@ const jobs = {
       await p.click('Home');
       await p.sleep(150);
     }
-    await p.click('Daily mix', true);
+    await p.click('Mix', true);
     check('the mix opens', await p.wait(() => p.there('Start'), 40));
     await p.click('Back');
     await p.click('Home');
@@ -135,7 +135,7 @@ const jobs = {
     check("today's opportunity is open", O.current().some(x => opening?.startsWith(x.title)), opening);
     await p.click(article);
     await p.sleep(400);
-    check("today's article opens", await p.has(A.articles.find(x => article.startsWith(x.title)).title) && !(await p.has('Daily mix')));
+    check("today's article opens", await p.has(A.articles.find(x => article.startsWith(x.title)).title) && !(await p.has('Surprise me')));
     await p.click('Back');
     await p.click(opening);
     await p.sleep(400);

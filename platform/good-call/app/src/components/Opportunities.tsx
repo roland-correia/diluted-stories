@@ -14,7 +14,7 @@ import { Button, spoken, T } from '../ui';
 import { AREAS, factsOf, finders, iconOf, isIn, isSchoolJob, KIND_LOOK, KINDS, type Area, type Kind, type Opportunity } from '../website';
 import { Tile } from './art';
 import { bannerOf } from './banners';
-import { Chips, Fine, Group, LinkRow } from './cards';
+import { Chips, Choice, Fine, Group, LinkRow } from './cards';
 import { Chevron, longDate, openLink, useToast } from './shell';
 
 function Tag({ children, soon }: { children: ReactNode; soon?: boolean }) {
@@ -114,44 +114,6 @@ function OpportunityCard({ item }: { item: Opportunity }) {
 const AT_ONCE = 12;
 const areas = (Object.keys(AREAS) as Area[]).filter((id) => id !== 'uk');
 
-/** Where to look, folded away until it is wanted: twelve parts of the UK. */
-function Where({ value, onChange }: { value: Area | ''; onChange: (value: Area | '') => void }) {
-  const [open, setOpen] = useState(false);
-  const t = useTheme();
-  const name = value ? AREAS[value] : 'Anywhere';
-  return (
-    <View style={{ gap: 9 }}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`Where: ${name}`}
-        accessibilityState={{ expanded: open }}
-        aria-expanded={open}
-        onPress={() => setOpen(!open)}
-        style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: Math.max(48, t.rem * 3), paddingHorizontal: t.rem * 0.9, borderRadius: 14, borderWidth: 1, borderColor: open ? t.accent : t.line, backgroundColor: t.surface }}
-      >
-        <T size="sm" color={t.muted}>
-          Where
-        </T>
-        <T size="sm" w={600} style={{ flex: 1 }}>
-          {name}
-        </T>
-        <Chevron open={open} />
-      </Pressable>
-      {open ? (
-        <Chips
-          label="Where"
-          options={[['', 'Anywhere'], ...areas.map((id): [Area, string] => [id, AREAS[id]])]}
-          value={value}
-          onChange={(id) => {
-            onChange(id);
-            setOpen(false);
-          }}
-        />
-      ) : null}
-    </View>
-  );
-}
-
 export function Opportunities() {
   const t = useTheme();
   const nav = useNav();
@@ -178,7 +140,9 @@ export function Opportunities() {
           }}
         />
       ) : null}
-      <Where
+      <Choice
+        label="Where"
+        options={[['', 'Anywhere'], ...areas.map((id): [Area, string] => [id, AREAS[id]])]}
         value={area}
         onChange={(id) => {
           updateMe(({ area: _, ...rest }) => (id ? { ...rest, area: id } : rest));

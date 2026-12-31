@@ -1,7 +1,7 @@
 // The cards that lead somewhere, and the small pieces around them, as on the website
 // (components/ModuleCard and ArticleCard.astro, styles/spaces.css).
 
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 import type { GroupInfo, ModuleInfo } from '../content-types';
 import { useNav } from '../nav';
@@ -11,7 +11,7 @@ import { spoken, T } from '../ui';
 import { groupIcon, iconOf, minutesToRead, moduleIcon, spaceArt, spaceOf, type Article, type SetId, type Space, type SpaceId } from '../website';
 import { Icon, Ring, Tile } from './art';
 import { Banner, bannerOf, BannerTop } from './banners';
-import { openLink } from './shell';
+import { Chevron, openLink } from './shell';
 
 /** A heading and what belongs under it. */
 export function Group({ title, children }: { title: string; children: ReactNode }) {
@@ -40,6 +40,44 @@ export function Fine({ children, link, onLink }: { children: string; link?: stri
             {link}
           </T>
         </Pressable>
+      ) : null}
+    </View>
+  );
+}
+
+/** One choice from many, folded away until it is wanted: the website has a drop-down list here. */
+export function Choice<V extends string>({ label, options, value, onChange }: { label: string; options: [V, string][]; value: V; onChange: (value: V) => void }) {
+  const [open, setOpen] = useState(false);
+  const t = useTheme();
+  const name = options.find(([id]) => id === value)?.[1] ?? '';
+  return (
+    <View style={{ gap: 9 }}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`${label}: ${name}`}
+        accessibilityState={{ expanded: open }}
+        aria-expanded={open}
+        onPress={() => setOpen(!open)}
+        style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: Math.max(48, t.rem * 3), paddingHorizontal: t.rem * 0.9, borderRadius: 14, borderWidth: 1, borderColor: open ? t.accent : t.line, backgroundColor: t.surface }}
+      >
+        <T size="sm" color={t.muted}>
+          {label}
+        </T>
+        <T size="sm" w={600} style={{ flex: 1 }}>
+          {name}
+        </T>
+        <Chevron open={open} />
+      </Pressable>
+      {open ? (
+        <Chips
+          label={label}
+          options={options}
+          value={value}
+          onChange={(id) => {
+            onChange(id);
+            setOpen(false);
+          }}
+        />
       ) : null}
     </View>
   );

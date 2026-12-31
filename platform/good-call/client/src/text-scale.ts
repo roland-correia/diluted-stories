@@ -32,11 +32,13 @@ export function textSize(size: number, lineHeight: number, scale: number, androi
 const LETTER: Record<string, number> = {
   a: 0.66, b: 0.66, c: 0.55, d: 0.65, e: 0.59, f: 0.39, g: 0.67, h: 0.64, i: 0.32, j: 0.32, k: 0.63, l: 0.3, m: 0.96,
   n: 0.64, o: 0.64, p: 0.66, q: 0.66, r: 0.45, s: 0.5, t: 0.4, u: 0.64, v: 0.61, w: 0.83, x: 0.61, y: 0.62, z: 0.55, '-': 0.47,
+  // A space that keeps two words on one line.
+  '\u00a0': 0.27,
 };
 
 /** A name's longest word, in widths of its own size. `spacing` is the space added after each letter. */
 export const longestWord = (name: string, spacing = 0) =>
-  Math.max(0, ...name.split(/\s+/).map((word) => [...word].reduce((sum, letter) => sum + (LETTER[letter] ?? 0.9) + spacing, 0)));
+  Math.max(0, ...name.split(/[ \n]+/).map((word) => [...word].reduce((sum, letter) => sum + (LETTER[letter] ?? 0.9) + spacing, 0)));
 
 /** The size at which every word of a name stays whole in `room` points, with a hair to spare: `size`, or as much less as it takes. */
 export const wholeWords = (size: number, name: string, room: number, spacing = 0) =>

@@ -9,7 +9,7 @@ import { useSpaces } from '../spaces';
 import { useTheme } from '../theme';
 import { T, TextButton } from '../ui';
 import { SCAM_GROUPS, SCAM_READERS, scams, SCAMS_CHECKED, scamSources, type Scam, type ScamGroup, type ScamReader } from '../website';
-import { Bullets, Chips, Feature, Fine, LinkRow } from './cards';
+import { Bullets, Choice, Feature, Fine, LinkRow } from './cards';
 import { SearchBox } from './SearchBox';
 import { Chevron, Fold, longDate } from './shell';
 
@@ -36,7 +36,7 @@ export function ScamLibrary({ scam: opened }: { scam?: string }) {
       {shows('articles') ? <Feature urgent title="Has it just happened?" text="Call your bank on 159 now" onPress={() => nav.push({ name: 'article', id: 'first-hour-after-a-scam' })} /> : null}
       <SearchBox label="Search the scam library" placeholder="Try parcel" value={query} onChange={setQuery} />
       {/* While searching, the results come straight after the search box. A chosen reader stays on show. */}
-      {!terms.length || reader ? <Chips label="For" options={[['', 'Everyone'], ...(Object.keys(SCAM_READERS) as ScamReader[]).map((id): [ScamReader, string] => [id, SCAM_READERS[id]])]} value={reader} onChange={setReader} /> : null}
+      {!terms.length || reader ? <Choice label="For" options={[['', 'Everyone'], ...(Object.keys(SCAM_READERS) as ScamReader[]).map((id): [ScamReader, string] => [id, SCAM_READERS[id]])]} value={reader} onChange={setReader} /> : null}
       <View>
         {(Object.keys(SCAM_GROUPS) as ScamGroup[]).map((group) => {
           const items = shown.filter((s) => s.group === group);

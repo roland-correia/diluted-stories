@@ -58,6 +58,7 @@ there is nothing to agree to. Each item only remembers something you chose or di
 - **If a date made you younger than 13:** the day you can enter one again, which is the
   next day.
 - **Your progress:** your answers, points, streak, time spent, games and habits.
+- **Where you look for opportunities:** the part of the UK you chose last, if you chose one.
 - **The modules:** a copy of the list, so the app opens without waiting.
 - **The opportunities list:** the last copy read, the same for everyone.
 - **If you joined a class, or you are staff:** your sign-in, kept in your phone's

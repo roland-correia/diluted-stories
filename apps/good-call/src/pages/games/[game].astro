@@ -7,7 +7,7 @@ import StageArt from '../../components/StageArt.astro';
 import '../../styles/spaces.css';
 import '../../styles/games.css';
 import { games, LEVELS, levels, type Game } from '../../lib/games/index';
-import { channels } from '../../lib/spaces';
+import { art } from '../../lib/space-art';
 import ModuleCard from '../../components/ModuleCard.astro';
 import { getModules } from '../../lib/scenarios';
 import { POINTS } from '../../lib/game';
@@ -33,7 +33,7 @@ const tips = game?.tips ?? ['Work out which kind of question it is before you st
 
     <section class="game-intro" data-game-intro>
       <div class="stage hero">
-        <StageArt icon={game?.icon ?? channels.games.icon} />
+        {game ? <StageArt icon={game.icon} /> : <StageArt art={art.mix} />}
         <div class="stage-words">
           <h1>{name}</h1>
           <p>{blurb}</p>

@@ -57,3 +57,11 @@ test('a name shrinks only as far as its longest word needs, and never grows', ()
   // Two words can wrap, so only the longer one counts.
   assert.equal(longestWord('Adult sites'), longestWord('Adult'));
 });
+
+test('words joined by a fixed space are fitted together, on one line', () => {
+  const apart = longestWord('Surprise me');
+  const together = longestWord('Surprise\u00a0me');
+  assert.equal(apart, longestWord('Surprise'));
+  assert.ok(together > apart + longestWord('me'));
+  assert.ok(wholeWords(22.5, 'Surprise\u00a0me', 127) * together <= 127);
+});

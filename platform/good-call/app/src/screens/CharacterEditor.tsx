@@ -1,16 +1,17 @@
 // The character, as on the website (pages/profile/character.astro): a name, a face and a
 // background colour, two of which come with an achievement. Kept on this device only, and
-// shown on Home, on Profile and in every scene.
+// shown on Home, on Profile and when a module is finished.
 
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { Faces, Portrait } from '../components/Character';
 import { Icon } from '../components/art';
+import { RoundButton, useOpenSettings } from '../components/shell';
 import { unlockedAchievements, updateMe, useRecord } from '../learner';
 import { useNav } from '../nav';
 import { useFacts } from '../progress';
 import { useTheme } from '../theme';
-import { Button, Field, Screen, T, Title } from '../ui';
+import { Button, COLUMN, Field, Screen, T, Title } from '../ui';
 import { achievements, backgrounds, bonusBackgrounds, type Character } from '../website';
 
 const backgroundNames = ['Mint', 'Sky', 'Peach', 'Lavender', 'Sand', 'Mist'];
@@ -18,6 +19,7 @@ const backgroundNames = ['Mint', 'Sky', 'Peach', 'Lavender', 'Sand', 'Mist'];
 export function CharacterEditor() {
   const t = useTheme();
   const nav = useNav();
+  const openSettings = useOpenSettings();
   const { me } = useRecord();
   const [draft, setDraft] = useState<Character>(me.character);
   const unlocked = unlockedAchievements(useFacts());
@@ -30,7 +32,14 @@ export function CharacterEditor() {
   };
 
   return (
-    <Screen>
+    <Screen
+      header={
+        <View style={{ width: '100%', maxWidth: COLUMN + t.rem * 2.3, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: t.rem * 4, paddingHorizontal: t.rem * 1.15 }}>
+          <RoundButton label="Back" icon="back" onPress={nav.back} />
+          <RoundButton label="Settings" text="Aa" onPress={openSettings} />
+        </View>
+      }
+    >
       <Title>Character</Title>
       <View style={{ alignItems: 'center' }}>
         <Portrait character={draft} size={t.rem * 9} />

@@ -162,7 +162,10 @@ html[data-off] .shell:has(.space-head) .tabs { margin-top: -1.25rem; }
 .scam-list { display: flex; flex-direction: column; gap: 0.75rem; padding: 0.4rem 0 1.4rem; }
 .library-find { display: flex; flex-direction: column; gap: 0.75rem; }
 .select-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; font-size: var(--t-sm); font-weight: 600; }
-.select-line select { flex: 1 1 11rem; min-height: 3rem; padding: 0 0.8rem; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; }
+.select-line select { flex: 1 1 11rem; min-height: 3rem; padding: 0 2.6rem 0 0.9rem; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; appearance: none; }
+/* An arrow like the other folds', with room beside it. */
+.select-line { position: relative; }
+.select-line::after { content: ''; position: absolute; right: 1.2rem; bottom: 1.35rem; width: 0.55rem; height: 0.55rem; border: solid var(--muted); border-width: 0 2.5px 2.5px 0; rotate: 45deg; pointer-events: none; }
 .scam { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
 .scam[open] { border-color: var(--accent); }
 .scam summary { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.85rem 2.8rem 0.85rem 1rem; cursor: pointer; position: relative; list-style: none; }

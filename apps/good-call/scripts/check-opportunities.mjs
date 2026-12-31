@@ -1,7 +1,9 @@
-// Reads every opportunity, article and scam-library link again (npm run check-opportunities).
-// Opportunities: says which have closed, which close this week, which page no longer
-// opens, and which no longer mentions its deadline. It changes nothing: a person reads
-// the page and decides. Some official sites refuse scripts; those are listed to open by hand.
+// Reads every opportunity a person chose, and every article and scam-library link, again
+// (npm run check-opportunities), and says how the live list is doing: how many are open, for
+// whom, and whether the daily search (finder/) is still running. Of the chosen ones, says which
+// have closed, which close this week, which page no longer opens, and which no longer mentions
+// its deadline. It changes nothing: a person reads the page and decides. Some official sites
+// refuse scripts; those are listed to open by hand.
 
 import { chosen as opportunities } from '../src/lib/opportunities-list.ts';
 import { articles } from '../src/lib/articles.ts';
@@ -49,7 +51,21 @@ const notes = await Promise.all(
 const links = [...new Set([...articles.flatMap((a) => a.sources.map((s) => s.url)), ...Object.values(scamSources).map((s) => s.url)])];
 const broken = (await Promise.all(links.map(async (url) => ({ url, ...(await read(url)) })))).filter((link) => link.status !== 200);
 
-console.log(`${opportunities.length} opportunities, ${links.length} sources.`);
+// What is on the website now. The daily search writes it, so its newest check says when that last ran.
+const live = await read('https://dilutedstories.com/projects/good-call/data/opportunities.json');
+let list = [];
+try {
+  list = JSON.parse(live.text).opportunities.filter((o) => new Date(o.closes) > now);
+} catch {
+  console.log(`BROKEN   the live list: ${live.status || live.why}`);
+}
+if (list.length) {
+  const openTo = (age) => list.filter((o) => o.minAge <= age).length;
+  const newest = list.map((o) => o.checked).sort().at(-1);
+  console.log(`LIVE     ${list.length} open on the website: ${openTo(13)} for ages 13 to 15, ${openTo(16)} for 16 and 17, all for adults. Last checked ${newest}.`);
+  if (now - new Date(newest) > 3 * 864e5) console.log('LATE     the daily search has not run for over three days: look at the Actions tab on GitHub.');
+}
+console.log(`${opportunities.length} chosen by a person, ${links.length} sources.`);
 for (const note of notes.filter(Boolean).sort()) console.log(note);
 for (const link of broken) {
   const byHand = refused(link.status);

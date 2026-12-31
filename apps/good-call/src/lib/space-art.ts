@@ -88,4 +88,21 @@ export const art = {
     <path d="M70 106V24" ${thin}/>
     <path d="M70 26c18-10 34 8 56-2v42c-22 10-38-8-56 2z" fill="#ffd25e" ${line}/>
     <path d="M58 188c6-14 20-16 18-30s-14-14-8-28" fill="none" stroke="#fff6ea" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 15"/>`,
+
+  // Home, with someone in.
+  parents: `
+    <path d="M36 92h128v90a8 8 0 0 1-8 8H44a8 8 0 0 1-8-8z" fill="#fff6ea" ${line}/>
+    <path d="M136 34h20v36h-20z" fill="#ffb84d" ${line}/>
+    <path d="M14 98 94 28a9 9 0 0 1 12 0l80 70-12 14-74-64-74 64z" fill="#ff7d92" ${line}/>
+    <path d="M100 162s-30-16-30-37a16 16 0 0 1 30-8 16 16 0 0 1 30 8c0 21-30 37-30 37z" fill="#ffd25e" ${line}/>`,
+
+  // Books, and a cap on top.
+  schools: `
+    <path d="M26 156h140a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H26z" fill="#7db7ff" ${line}/>
+    <path d="M38 122h140v34H38a8 8 0 0 1-8-8v-18a8 8 0 0 1 8-8z" fill="#ffd25e" ${line}/>
+    <path d="M44 156v34M160 122v34" ${thin}/>
+    <path d="M58 66v32c0 10 18 18 42 18s42-8 42-18V66z" fill="#2f9c74" ${line}/>
+    <path d="M100 22 14 58l86 36 86-36z" fill="#5fbb8e" ${line}/>
+    <path d="M168 66v36" ${thin}/>
+    <circle cx="168" cy="106" r="7" fill="#ff7d92" ${line}/>`,
 } as const;
