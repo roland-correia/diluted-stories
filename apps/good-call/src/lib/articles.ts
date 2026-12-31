@@ -7,12 +7,12 @@
 // To add one: write it at the top of its space's file, list its sources, and set `checked`
 // to today. test/articles.test.ts checks the rest.
 
-import { equality } from './articles/equality';
-import { money } from './articles/money';
-import { parenting } from './articles/parenting';
-import { relationships } from './articles/relationships';
+import { equality } from './articles/equality.ts';
+import { money } from './articles/money.ts';
+import { parenting } from './articles/parenting.ts';
+import { relationships } from './articles/relationships.ts';
 import type { Article } from './articles/types';
-import { work } from './articles/work';
+import { work } from './articles/work.ts';
 import type { SpaceId } from './spaces';
 
 export type { Article, Part } from './articles/types';

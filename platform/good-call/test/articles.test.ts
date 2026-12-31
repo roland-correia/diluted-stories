@@ -4,6 +4,7 @@
 import '../server/scripts/website-hooks.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { lib } from '../server/scripts/website-content.ts';
 
 const { articles, draftArticles, articlesIn, minutesToRead } = await lib('articles.ts');
@@ -104,4 +105,10 @@ test('every phone number can be tapped, and nothing else can', () => {
     const rest = pieces(line).filter((p: any) => !p.phone).map((p: any) => p.text).join('|');
     assert.ok(!/\d{3,4} \d{3,4}\b/.test(rest), `a number that can't be tapped: "${line}"`);
   }
+});
+
+test('the weekly link check can load the articles, without the platform or a build', () => {
+  const file = new URL('../../../apps/good-call/src/lib/articles.ts', import.meta.url).href;
+  const out = execFileSync(process.execPath, ['--input-type=module', '-e', `const { articles } = await import(${JSON.stringify(file)}); console.log(articles.length)`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  assert.equal(Number(out), articles.length);
 });
