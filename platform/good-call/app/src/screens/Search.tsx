@@ -70,7 +70,8 @@ export function Search() {
       <SearchBox label="Search Good Call" placeholder="Try hug or CV" value={query} onChange={setQuery} />
       <LibraryNotice />
       {terms.length > 0 ? (
-        <View accessible accessibilityLiveRegion="polite" accessibilityLabel={`${count} ${count === 1 ? 'result' : 'results'}`}>
+        // Said aloud. With results it takes no room, as they speak for themselves.
+        <View accessible accessibilityLiveRegion="polite" accessibilityLabel={`${count} ${count === 1 ? 'result' : 'results'}`} style={count ? { position: 'absolute', width: 1, height: 1 } : undefined}>
           {count === 0 ? <T color={t.muted}>Nothing found. Try another word, or pick something below.</T> : null}
         </View>
       ) : null}

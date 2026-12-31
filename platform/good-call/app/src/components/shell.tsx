@@ -4,7 +4,7 @@
 
 import { longestWord } from '../../../client/src/text-scale';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { AccessibilityInfo, Animated, Easing, Keyboard, Linking, Modal, Platform, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Keyboard, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { catalogue } from '../content';
 import { mix, useSettings, useTheme, type ReadingSettings } from '../theme';
@@ -23,7 +23,8 @@ export function Sheet({ open, onClose, title, children, footer }: { open: boolea
   const { height } = useWindowDimensions();
   return (
     <Modal visible={open} transparent animationType={t.reduced ? 'none' : 'slide'} onRequestClose={onClose} statusBarTranslucent>
-      <View style={{ flex: 1, justifyContent: 'flex-end' }}>
+      {/* Rises above the keyboard, as pages do (ui.tsx), so a box in it is never covered. */}
+      <KeyboardAvoidingView style={{ flex: 1, justifyContent: 'flex-end' }} behavior={Platform.OS === 'web' ? undefined : 'padding'}>
         <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(5, 6, 2, 0.55)' }} />
         <View
           accessibilityViewIsModal
@@ -32,6 +33,7 @@ export function Sheet({ open, onClose, title, children, footer }: { open: boolea
             borderTopLeftRadius: 24,
             borderTopRightRadius: 24,
             maxHeight: height * 0.9,
+            flexShrink: 1,
             width: '100%',
             maxWidth: COLUMN + 40,
             alignSelf: 'center',
@@ -49,7 +51,7 @@ export function Sheet({ open, onClose, title, children, footer }: { open: boolea
           </ScrollView>
           {footer ? <View style={{ paddingHorizontal: t.rem * 1.15, paddingTop: 8 }}>{footer}</View> : null}
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }

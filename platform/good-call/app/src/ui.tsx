@@ -437,6 +437,7 @@ export function Field({ label, hint, onSubmit, ...props }: TextInputProps & { la
         </T>
       ) : null}
       <TextInput
+        keyboardAppearance={t.scheme}
         accessibilityLabel={label}
         accessibilityHint={hint}
         placeholderTextColor={t.muted}

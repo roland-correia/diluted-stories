@@ -30,6 +30,7 @@ export function BirthFields({ value, onChange, note, onSubmit }: { value: Birth;
         {label}
       </T>
       <TextInput
+        keyboardAppearance={t.scheme}
         accessibilityLabel={`${label} you were born`}
         value={value[part]}
         // The box takes numbers only, so a pasted or typed full stop or space is dropped.

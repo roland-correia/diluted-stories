@@ -51,6 +51,7 @@ export function Community({ space }: { space: Space }) {
         ) : null}
         <T w={700}>Your words</T>
         <TextInput
+          keyboardAppearance={t.scheme}
           accessibilityLabel="Your words"
           accessibilityHint="Words only. No names, links or contact details."
           value={text}

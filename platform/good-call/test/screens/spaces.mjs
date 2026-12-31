@@ -240,6 +240,9 @@ const jobs = {
       check('finds ' + word, !(await p.has('Nothing found')) && !(await p.has('Surprise me')));
       await look(p, 'search ' + word);
     }
+    await p.click('Clear');
+    await p.sleep(300);
+    check('cleared, and the wall is back', !(await p.there('Clear')) && await p.there('Surprise me', true) && await p.js(`document.activeElement?.tagName==='INPUT'`));
     for (const [t, want] of [['growing up online', 'Privacy'], ['hug', 'Touch'], ['zzqx', 'Nothing'], ['parcel', 'Parcel'], ['payslip', 'Numbers']]) {
       await p.tap('input');
       await p.js(`document.querySelector('input').select()`);
