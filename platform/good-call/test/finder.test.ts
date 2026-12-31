@@ -338,6 +338,11 @@ test('when some of an employer\'s apprenticeships are on LinkedIn, none are show
   const found = async (list: typeof three) => Object.values((await look(list, {}, search, 9, NOW)).looked).map((l) => l.found);
   assert.deepEqual(await found(three), [true, true, true]);
   assert.deepEqual(await found(three.map((c) => ({ ...c, url: 'https://example.org/jobs' }))), [true, false, false], 'on its own pages, each is judged by itself');
+  // However many it has, and whichever search finds the first: then no more are spent on it.
+  const many = Array.from({ length: 14 }, (_, i) => ({ ...three[0], title: `${i === 8 ? 'Welder' : `Job${'abcdefghijklmn'[i]}`} Apprentice`, url: `https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/${i}` }));
+  let searches = 0;
+  const all = await look(many, {}, async (words) => ((searches += 1), words.includes('Welder') ? [result('/jobs/view/7', 'Example Yard hiring Welder Apprentice')] : [known]), 9, NOW);
+  assert.deepEqual([Object.values(all.looked).every((l) => l.found), Object.keys(all.looked).length, searches], [true, 14, 2]);
 });
 
 test('the key is found in whatever was saved, and never printed', async () => {
