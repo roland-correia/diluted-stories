@@ -22,6 +22,7 @@ export const talk: Record<string, string> = {
   'online/fakes': 'Could you tell if a video or voice note was fake? What would you look for?',
 
   'respect/harassment': 'When does a comment about how someone looks stop being a compliment?',
+  'respect/bullying': 'If it happened to a friend, who here would you want them to tell, and why that person?',
   'respect/mates': 'If a friend made a nasty comment about someone, what could you say that you would actually say?',
 
   'porn/reality': 'Where do people your age get their ideas about sex from? Which of those would you trust?',

@@ -1,0 +1,21 @@
+set: respect
+category: bullying
+order: 5
+minAge: 13
+title: "Only a nickname"
+topic: "When it's you"
+draft: false
+scene: gym
+situation: "You call a boy on your team 'Ghost', because he's so quiet. Everybody laughs. Today you saw him crying in the changing room."
+question: "What is the best call?"
+options:
+  - text: "Never say it again, and hope that he forgets about it."
+    call: okay
+    why: "Stopping matters most. If you don't say anything, though, he can't tell if it's over, and the others will carry on with the name."
+  - text: "Tell him that it was only ever meant as a joke."
+    call: risky
+    why: "Now he has the name to deal with, and he's been told that he's too sensitive. It's only a joke if he is laughing too."
+  - text: "Say sorry to him on your own, and drop the name."
+    call: best
+    why: "Without an audience, he can believe it. Then use his real name in front of the others, so that they stop as well."
+principle: "What counts is how it feels to them, not how you meant it. Say sorry, and stop."

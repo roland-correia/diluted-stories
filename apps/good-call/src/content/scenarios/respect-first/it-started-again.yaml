@@ -1,0 +1,21 @@
+set: respect
+category: bullying
+order: 2
+minAge: 13
+title: "It started again"
+topic: "Telling again"
+draft: false
+scene: school
+situation: "Three weeks ago, you told your form tutor about the names. They had a word with the group. It stopped for two days, and then it started again."
+question: "What is the best call?"
+options:
+  - text: "Go back with a list of what has happened since."
+    call: best
+    why: "They may think that it worked. A list with dates shows that it didn't, and you can ask what will happen next."
+  - text: "Stop telling people, as it clearly doesn't work here."
+    call: risky
+    why: "It can feel that way. But then the only people who know are the ones doing it. Someone else may handle it better: another teacher, your family or a helpline."
+  - text: "Ask someone at home to ring the school for you."
+    call: okay
+    why: "That can help a lot, and the school has to take it seriously. Make the list as well, because you know best what has happened."
+principle: "If telling someone doesn't stop it, tell them again, or tell someone else. Keep going until it stops."

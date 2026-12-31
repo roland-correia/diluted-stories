@@ -101,6 +101,11 @@ test('everyday words find the right thing', () => {
     dyslexia: 'disability/adjustments',
     wheelchair: 'disability/access',
     racist: 'racism/everyday',
+    bullied: 'respect/bullying',
+    cyberbullying: 'respect/bullying',
+    propaganda: 'facts/sharing',
+    doomscrolling: 'influence/feeds',
+    cooking: 'running/rules',
     tantrum: 'parent-toddler/feelings',
     tantrums: 'parent-toddler/feelings',
     'potty training': 'parent-toddler/growing',
@@ -121,6 +126,9 @@ test('the closest comes first', () => {
   assert.equal(ids('exam')[0], 'study/exams');
   assert.equal(ids('debt')[0], 'budgeting/debt');
   assert.equal(ids('interview')[0].split('/')[0], 'interview');
+  // The words together come before the same words apart: "fake texts" and "news".
+  assert.equal(ids('fake news')[0], 'facts/sources');
+  assert.equal(ids('bullying')[0], 'respect/bullying');
 });
 
 test('a word has to be the start of a word', () => {

@@ -8,6 +8,7 @@ import type { Space, SpaceId } from './spaces';
 import { timeLeft } from './today';
 import { challengeGame, isNew, openingsOfWeek, pickOfWeek } from './week';
 import type { Game } from './games/index';
+import { GAME_IDS } from './games/record';
 import type { GameId } from './games/types';
 import type { Opportunity } from './opportunities';
 
@@ -55,7 +56,9 @@ export function chosen(picks: Picks, age: number, now = new Date()): { challenge
   const challenge = picks.games.find((g) => g.id === id);
   const read = pickOfWeek(inTurn(mine(picks.articles)), (a) => a.added!, now);
   // Not the one the challenge is about, and not the words: those are for after some modules.
-  const play = pickOfWeek(inTurn(mine(picks.games).filter((g) => g.id !== id && !g.id.startsWith('words-'))), (g) => g.added!, now);
+  // Always in the same order first: the app lists its games by space, and the website doesn't.
+  const games = mine(picks.games).sort((a, b) => GAME_IDS.indexOf(a.id as GameId) - GAME_IDS.indexOf(b.id as GameId));
+  const play = pickOfWeek(inTurn(games.filter((g) => g.id !== id && !g.id.startsWith('words-'))), (g) => g.added!, now);
   const apply = openingsOfWeek(mine(picks.openings) as (Pick & { closes: string })[], now)[0];
   const kind = (name: string, added: string) => (isNew(added, now) ? `New ${name.toLowerCase()}` : name);
   return {

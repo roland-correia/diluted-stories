@@ -154,6 +154,16 @@ export const stages: Stage[] = [
     changed: 'Home now has a challenge, an article, a game and an opportunity that change every Monday. Every space has its own games. There are modules on budgeting, renting, studying, rights at work and disability, and far more openings and articles. Search knows everyday words, and puts a slip in the spelling right.',
     why: 'Home looked the same every day, so there was little reason to come back. Four fresh things are enough to be useful without being too much. The games bring back what the modules teach a little later, when remembering it takes some effort, because that is what helps it stay.',
   },
+  {
+    date: '2026-12-31',
+    title: 'Wellbeing, Business and Media',
+    shots: [
+      { file: 'm17-spaces', alt: 'The spaces on Home, as bright banners: Relationships, Wellbeing, Money, Career, Business and Media.' },
+      { file: 'm17-chart', alt: 'A game about charts: one bar is twice as long as the other, and the question asks what it really shows.' },
+    ],
+    changed: 'Three new spaces. Wellbeing has stress, sleep, asking for help and first aid. Business takes an idea from a first sale to paying tax. Media is about sources, AI, adverts and what a feed is doing. Each one has its own games and articles.',
+    why: 'We looked at what young people say they need, and what they are rarely taught. Many want to work for themselves. One in seven people aged 10 to 19 has a mental health condition, says the World Health Organization. And in the UK, most children now use AI. The banners got shorter, so that more spaces still fit without a long scroll.',
+  },
 ];
 
 export const lessons: { title: string; text: string }[] = [

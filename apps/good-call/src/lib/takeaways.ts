@@ -262,6 +262,21 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'at-the-bus-stop', text: 'Earphones in and a step back mean no thanks. Give people room.' },
     ],
   },
+  'respect/bullying': {
+    words: [
+      { term: 'Bystander', meaning: 'Someone who sees it happen. What they do next can make it better or worse.' },
+      { term: 'Pile-on', meaning: 'When lots of people go for one person online, all at the same time.' },
+      { term: 'Hate crime', meaning: 'A crime against someone because of their race, religion, disability, sexuality or gender identity.' },
+      { term: 'Exclusion', meaning: 'Leaving someone out on purpose, again and again.' },
+    ],
+    learned: [
+      { from: 'every-day-on-the-bus', text: 'If ignoring it hasn\'t worked, tell someone who can act.' },
+      { from: 'it-started-again', text: 'If it starts again, tell them again, with a list and dates.' },
+      { from: 'the-empty-seat', text: 'Company helps more than a showdown. Go and sit with them.' },
+      { from: 'forty-messages', text: 'Screenshot, block, report, and tell someone. Don\'t delete the proof.' },
+      { from: 'only-a-nickname', text: 'It is only a joke if they are laughing too.' },
+    ],
+  },
   'respect/mates': {
     words: [
       { term: 'The 4 Ds', meaning: 'Ways to step in safely: direct, distract, delegate (get someone else) or delay (check in afterwards).' },

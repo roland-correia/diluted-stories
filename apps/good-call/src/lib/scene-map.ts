@@ -62,6 +62,7 @@ const byModule: Record<string, string> = {
   'online/feeds': 'living',
   'online/fakes': 'desk',
   'respect/harassment': 'busstop',
+  'respect/bullying': 'school',
   'respect/mates': 'bar',
   'porn/reality': 'desk',
   'porn/habits': 'bedroom',

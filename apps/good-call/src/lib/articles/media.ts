@@ -123,7 +123,7 @@ export const media: Article[] = [
     id: 'double-of-what',
     icon: 'bars',
     title: 'Your risk has doubled! Double of what?',
-    summary: 'Four ways that a true number can give you the wrong idea, and the question that sorts each one out.',
+    summary: 'Five ways that a true number can give you the wrong idea, and the question that sorts each one out.',
     spaces: ['media'],
     minAge: 13,
     published: day,

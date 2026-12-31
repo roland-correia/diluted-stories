@@ -112,6 +112,7 @@ const chosen: Record<string, IconId> = {
   'online/feeds': 'phone',
   'online/fakes': 'sparkle',
   'respect/harassment': 'shout',
+  'respect/bullying': 'shield',
   'respect/mates': 'group',
   'porn/reality': 'play',
   'porn/habits': 'again',

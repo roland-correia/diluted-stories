@@ -273,6 +273,7 @@ export const cues: Record<string, [string, string]> = {
   'online/feeds': ['Next time I scroll', 'Every evening this week'],
   'online/fakes': ['Next time a video shocks me', 'Next time I forward something'],
   'respect/harassment': ['Next time I catch myself looking', 'Next time I am out'],
+  'respect/bullying': ['Next time I see someone on their own', 'Right now'],
   'respect/mates': ['Next time a joke goes too far', 'Next time I am with my mates'],
   'porn/reality': ['Next time I notice the thought', 'Next time I am with someone'],
   'porn/habits': ['Tonight', 'This weekend'],

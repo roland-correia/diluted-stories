@@ -28,7 +28,7 @@ export const sets = {
   consent: { name: 'Consent', full: 'Consent, sex and sexual health', blurb: 'What a real yes sounds like', space: 'relationships' },
   dating: { name: 'Dating', full: 'Dating, apps and meeting up', blurb: 'Messages, apps and first dates', space: 'relationships' },
   online: { name: 'Online', full: 'Privacy, nudes, feeds and fakes', blurb: 'Privacy, nudes and feeds', space: 'relationships' },
-  respect: { name: 'Respect', full: 'Harassment, and speaking up among friends', blurb: 'Speaking up among friends', space: 'relationships' },
+  respect: { name: 'Respect', full: 'Bullying, harassment, and speaking up among friends', blurb: 'Bullying, and speaking up', space: 'relationships' },
   porn: { name: 'Porn', full: 'Pornography, habits and relationships', blurb: 'What it leaves out', space: 'relationships' },
   // Wellbeing
   mind: { name: 'Mind', full: 'Stress, worry, low mood and harsh thoughts', blurb: 'Stress, worry and low days', space: 'wellbeing' },
@@ -49,7 +49,7 @@ export const sets = {
   routes: { name: 'Routes', full: 'What comes next: university, an apprenticeship, work or your own business', blurb: 'Uni, training, work or your own', space: 'work' },
   study: { name: 'Study', full: 'Studying: revision, focus, exams and AI', blurb: 'Revise, focus and sit exams', space: 'work' },
   // Media
-  facts: { name: 'Checking', full: 'Checking what you read: sources, sharing, numbers and conspiracy theories', blurb: 'Who says so, and is it true?', space: 'media' },
+  facts: { name: 'Checking', full: 'Checking what you read: sources, sharing, numbers and theories', blurb: 'Who says so, and is it true?', space: 'media' },
   machines: { name: 'AI', full: 'AI: answers, pictures and advice', blurb: 'Answers, pictures and advice', space: 'media' },
   influence: { name: 'Influence', full: 'What tries to steer you: adverts, feeds, pushy design and reviews', blurb: 'Adverts, feeds and pushy design', space: 'media' },
   // Business
@@ -119,6 +119,7 @@ export const categories: Record<SetId, Record<string, Category>> = {
     fakes: { name: 'Fakes', full: 'Deepfakes, nudify apps and AI companions', blurb: 'Copied voices, fake pictures and AI friends', strand: 'relationships' },
   },
   respect: {
+    bullying: { name: 'Bullying', full: 'Bullying, at school and online', blurb: 'When it\'s you, and when it\'s someone else', strand: 'relationships' },
     harassment: { name: 'Harassment', full: 'Street harassment', blurb: 'Comments, staring and giving people space', strand: 'relationships' },
     mates: { name: 'Mates', full: 'Speaking up among friends', blurb: 'What to say when a mate crosses the line', strand: 'relationships' },
   },

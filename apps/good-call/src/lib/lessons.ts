@@ -896,6 +896,38 @@ export const lessons: Record<string, Lesson> = {
       text: "Each time you notice someone's body, deliberately notice one thing about them as a person instead, such as what they're doing, saying or carrying.",
     },
   },
+  'respect/bullying': {
+    opener: [
+      'Bullying is hurting someone on purpose, usually again and again, when it is hard for them to make it stop.',
+      'It is never the fault of the person it happens to, and nobody has to sort it out alone.',
+    ],
+    sections: [
+      {
+        heading: 'It can look like',
+        points: [
+          { term: 'Words.', text: 'Names, threats, or jokes about how someone looks or who they are.' },
+          { term: 'Leaving out.', text: 'Moving away, going quiet, or a chat that is about them and doesn\'t have them in it.' },
+          { term: 'Hands.', text: 'Pushing, hitting, or taking and breaking their things.' },
+          { term: 'Online.', text: 'Messages, posts and pictures that follow them home.' },
+        ],
+      },
+      {
+        heading: 'How to tell someone',
+        items: [
+          'Say it plainly: "I\'m being bullied, and I need help to make it stop."',
+          'Write down what happened, when, and who saw it.',
+          'Keep the messages. Don\'t delete them.',
+          'Ask what will happen next, and when you will talk again.',
+        ],
+        after: 'If you can\'t say it out loud, show them the list.',
+      },
+      {
+        heading: 'When it is a crime',
+        text: 'In the UK, some bullying is against the law: hitting, stealing, threats, harassment, and attacks on someone for their race, religion, disability or who they love. The police can help with those. If anyone is in danger now, call 999.',
+      },
+    ],
+    habit: { name: 'One name', text: 'Decide which adult you would tell, now, while nothing is wrong. Then it is one thing less to work out on a bad day.' },
+  },
   'respect/mates': {
     opener: [
       'Most people in the group are uncomfortable too. Someone just has to say it first.',

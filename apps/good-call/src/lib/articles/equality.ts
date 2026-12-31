@@ -291,4 +291,48 @@ export const equality: Article[] = [
     ],
     module: 'racism/everyday',
   },
+  {
+    id: 'your-first-vote',
+    icon: 'paper',
+    title: 'Your first vote: when you can, and how to get ready',
+    summary: 'You can sign up years before you are old enough. It takes about five minutes, and it is free. Here is how voting works in the UK.',
+    spaces: ['equality'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'How old you have to be',
+        list: ['To choose the UK Parliament: 18.', 'Local councils in England: 18.', 'Local councils in Scotland and Wales: 16.', 'The Scottish Parliament and the Senedd in Wales: 16.'],
+        after: 'Parliament has been looking at a law to make it 16 across the UK. It had not passed when we checked, on 31 December 2026.',
+      },
+      {
+        heading: 'Sign up early',
+        text: ['You have to be on the list of voters first. In England and Northern Ireland, you can sign up from 16. In Scotland and Wales, it is 14.', 'Do it on GOV.UK. It asks for your National Insurance number, but you can still sign up without one. You do it once, and again only if you move, or change your name or nationality.'],
+      },
+      {
+        heading: 'Who can sign up',
+        text: ['British and Irish citizens can. So can many people from Commonwealth countries, and from some countries in Europe, if they are allowed to live here. The rules are different for each kind of election, so check yours on GOV.UK.'],
+      },
+      {
+        heading: 'What to bring',
+        text: ['For many elections in the UK, you have to show photo ID to vote in person. A passport, a provisional driving licence or a PASS card all work, even if they are out of date, as long as the photo still looks like you. A picture on your phone does not.', 'No ID? You can ask for a free Voter Authority Certificate.'],
+      },
+      {
+        heading: 'On the day',
+        text: ['Go to the place on your poll card, between 7am and 10pm. Give your name and address, take your paper into the booth, and follow the instructions at the top. Staff will help if you ask.', 'You can also apply to vote by post. If you can\'t get there on the day, you may be able to have someone you trust vote for you. Apply for either one early.'],
+      },
+      {
+        heading: 'Who to vote for is up to you',
+        text: ['Nobody can make you say who you chose, or tell you who to choose. Look at what each person says they will do, then check it somewhere else.', 'If you live in another country, look for its official election office: the ages and rules will be different.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Register to vote', url: 'https://www.gov.uk/register-to-vote' },
+      { name: 'GOV.UK: Types of election, and who can vote', url: 'https://www.gov.uk/elections-in-the-uk' },
+      { name: 'GOV.UK: Photo ID you will need', url: 'https://www.gov.uk/how-to-vote/photo-id-youll-need' },
+      { name: 'GOV.UK: Voting in person', url: 'https://www.gov.uk/how-to-vote/voting-in-person' },
+    ],
+    module: 'facts/sources',
+  },
 ];
