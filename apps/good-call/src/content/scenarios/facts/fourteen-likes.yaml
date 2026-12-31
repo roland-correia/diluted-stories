@@ -1,0 +1,21 @@
+set: facts
+category: sharing
+order: 3
+minAge: 13
+title: "Fourteen likes"
+topic: "Putting it right"
+draft: false
+scene: kitchen
+situation: "Yesterday you shared a story. Today you find out it was made up. Fourteen people have liked it."
+question: "What is the best call?"
+options:
+  - text: "Leave it. Everyone has moved on by now."
+    call: risky
+    why: "Your fourteen friends still think it's true, and some of them may have passed it on."
+  - text: "Delete it, and say nothing."
+    call: okay
+    why: "That stops it going any further. The people who saw it still don't know it was wrong."
+  - text: "Take it down, and post that it wasn't true."
+    call: best
+    why: "It takes one line, and it reaches the people who saw the first one. It also shows that you check."
+principle: "Everyone shares something false sooner or later. Say so, and put it right."

@@ -1,0 +1,21 @@
+set: routes
+category: university
+order: 2
+minAge: 16
+title: "All that debt"
+topic: "Student loans"
+draft: false
+scene: bedroom
+situation: "You'd like to go to university in England, but the size of the loan scares you."
+question: "What is the best call?"
+options:
+  - text: "Rule it out. You don't want that hanging over you."
+    call: risky
+    why: "It's a fair worry, but it isn't like other debt. Decide on what you'd really pay back, not on the biggest number."
+  - text: "Work out what you'd pay back each month on a normal wage."
+    call: best
+    why: "You pay back a share of what you earn above a set amount, and nothing if you earn less. It's written off after a set number of years, even if you haven't cleared it."
+  - text: "Ask your family how much they can give you, so that you can borrow less."
+    call: okay
+    why: "Some families can, and that's fine. Work out the repayments first, as borrowing the full amount may cost you less each month than you think."
+principle: "Look at the monthly payment, not only the total."

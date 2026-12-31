@@ -1,0 +1,21 @@
+set: lasting
+category: time
+order: 3
+minAge: 16
+title: "All in?"
+topic: "Leaving to do it full-time"
+draft: false
+scene: school
+situation: "Your business made £900 this month. You're thinking of leaving college to do it full-time."
+question: "What is the best call?"
+options:
+  - text: "Leave this week, while it's going well."
+    call: risky
+    why: "One good month isn't a wage. If next month is £200, you've no business to live on, and no place at college."
+  - text: "Ask college if you can go part-time, so that you have more hours for it."
+    call: okay
+    why: "Worth asking, as it leaves both doors open. Look at a few months of figures before you change anything, though."
+  - text: "Keep both going, and decide when you have six months of figures."
+    call: best
+    why: "Six months shows you the quiet ones as well as the good ones. Finishing college while it grows costs you nothing, and gives you something to go back to."
+principle: "One good month is a month. Wait for the pattern."

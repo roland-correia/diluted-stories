@@ -1,0 +1,21 @@
+set: routes
+category: changing
+order: 2
+minAge: 16
+title: "Two years in"
+topic: "Time already spent"
+draft: false
+scene: office
+situation: "You've trained for two years for a job you now know you don't want. \"I can't stop now,\" you tell a friend. \"I've put too much in.\""
+question: "What is the best call?"
+options:
+  - text: "Finish it first, so you have something to show for it, then think again."
+    call: okay
+    why: "That can make sense, if the end is close and the certificate is useful. Check that those are your reasons, and not just the two years."
+  - text: "Decide on the years ahead, not on the two behind you."
+    call: best
+    why: "Those two years are spent either way. The only question left is which choice gives you a better next five, and some of what you learned will come with you."
+  - text: "Carry on. It would be a waste to stop."
+    call: risky
+    why: "It feels like a waste to stop. Spending more years on something you don't want is how the waste grows."
+principle: "What you've spent is spent. Choose from here."

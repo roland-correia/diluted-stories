@@ -1,0 +1,21 @@
+set: aid
+category: collapse
+order: 2
+minAge: 13
+title: "How hard, how fast?"
+topic: "Chest compressions"
+draft: false
+scene: train
+situation: "You're kneeling beside someone who isn't breathing. The call handler tells you to start chest compressions."
+question: "How should you push?"
+options:
+  - text: "Gently, so that you don't hurt them."
+    call: risky
+    why: "Too soft, and the blood doesn't move. You can't make things worse for someone whose heart has stopped, so push as hard as it takes."
+  - text: "Hard and fast, stopping every few pushes to check if they're breathing yet."
+    call: okay
+    why: "Hard and fast is right. Each time you stop, the blood stops too, so keep going until help takes over, they start breathing normally, or the defibrillator tells you to stop."
+  - text: "Straight down 5 to 6 cm, about twice a second, without stopping."
+    call: best
+    why: "That's 100 to 120 pushes a minute. If you've been trained, give two rescue breaths after every 30. If you haven't, just keep pushing. Swap with someone when you get tired."
+principle: "Hard, fast and don't stop. Doing something beats doing it perfectly."

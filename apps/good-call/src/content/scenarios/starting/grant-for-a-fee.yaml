@@ -1,0 +1,21 @@
+set: starting
+category: funding
+order: 3
+minAge: 13
+title: "A grant, for a fee"
+topic: "Fake grants"
+draft: false
+scene: desk
+situation: "An email says you've been awarded a £5,000 grant for young business owners. To release it, you pay £75."
+question: "What is the best call?"
+options:
+  - text: "Don't pay. Look for grants on your government's own website."
+    call: best
+    why: "You didn't apply, and now you owe a fee. Real grants never ask you to pay to be given money. This is a scam, however good the logo looks."
+  - text: "Pay it. £75 for £5,000 is worth the risk."
+    call: risky
+    why: "That's what they're counting on. The £75 goes, then there's another fee, and there was never a grant."
+  - text: "Reply, and ask for proof that it's real."
+    call: okay
+    why: "They'll send you some, and it will look convincing. Checking has to happen somewhere they don't control."
+principle: "Nobody real charges you to give you money."

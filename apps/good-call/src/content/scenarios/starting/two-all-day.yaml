@@ -1,0 +1,21 @@
+set: starting
+category: testing
+order: 3
+minAge: 13
+title: "Two all day"
+topic: "When it doesn't sell"
+draft: false
+scene: street
+situation: "You ran a market stall all day, and sold two things."
+question: "What is the best call?"
+options:
+  - text: "Do exactly the same next week, and hope for a better crowd."
+    call: risky
+    why: "It might have been the crowd. If you change nothing and ask nobody, you'll know as little next week as you do now."
+  - text: "Change everything: the product, the price and the sign."
+    call: okay
+    why: "You might do better, and you won't know why. In studies of new businesses, making one or two changes worked better than changing everything over and over."
+  - text: "Ask people who walked past what put them off, then change one thing."
+    call: best
+    why: "Now a bad day has taught you something. Changing one thing at a time shows you what made the difference."
+principle: "Change one thing, then look again."

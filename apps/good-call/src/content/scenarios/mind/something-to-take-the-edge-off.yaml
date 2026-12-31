@@ -1,0 +1,21 @@
+set: mind
+category: mood
+order: 3
+minAge: 16
+title: "Something to take the edge off"
+topic: "Drinking when you're low"
+draft: false
+scene: bar
+situation: "It's been a rough week. A friend says a few drinks will sort you out."
+question: "What is the best call?"
+options:
+  - text: "Go along, and stick to one."
+    call: okay
+    why: "It's good to see your friend, and one is better than five. Alcohol tends to lower your mood afterwards, so it isn't doing the job you want it to."
+  - text: "Drink until you stop thinking about it."
+    call: risky
+    why: "It borrows a few good hours from tomorrow. Alcohol can make low mood and bad sleep worse, and using it to cope makes both harder to shake."
+  - text: "Ask to do something else together: food, a film or a walk."
+    call: best
+    why: "The part that helps is your friend. You can have that without the part that leaves you feeling worse the next day."
+principle: "The friend is what helps. The drink is what you pay for later."

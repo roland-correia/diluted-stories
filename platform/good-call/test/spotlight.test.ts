@@ -1,0 +1,48 @@
+// "This week" on Home (apps/good-call/src/lib/spotlight.ts): the website and the app each list
+// things in their own order, and still have to show the same ones all week.
+
+import '../server/scripts/website-hooks.ts';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const lib = (file: string) => import(pathToFileURL(resolve(import.meta.dirname, '../../../apps/good-call/src/lib', file)).href);
+const s = await lib('spotlight.ts');
+const { games } = await lib('games/index.ts');
+const { GAME_IDS } = await lib('games/record.ts');
+const { articles } = await lib('articles.ts');
+const { spaces } = await lib('spaces.ts');
+
+const spaceOf = (id: string) => spaces.find((space: any) => space.id === id);
+const read = articles.map((a: any) => s.article(a, 2, ''));
+// As the website lists them, then as the app does: space by space.
+const website = { articles: read, games: games.map((g: any) => s.game(g, spaceOf(g.space))), openings: [] };
+const app = { articles: read, games: spaces.flatMap((space: any) => games.filter((g: any) => g.space === space.id).map((g: any) => s.game(g, space))), openings: [] };
+const weeks = Array.from({ length: 40 }, (_, i) => new Date(2027, 0, 4 + 7 * i, 9));
+const at = (picks: any, age: number, now: Date) => s.chosen(picks, age, now);
+
+test('the website and the app show the same article, game and challenge, every week and at every age', () => {
+  assert.notDeepEqual(website.games.map((g: any) => g.id), app.games.map((g: any) => g.id), 'they are listed the same way, so this test shows nothing');
+  for (const age of [13, 16, 18]) for (const now of weeks) assert.deepEqual(at(website, age, now), at(app, age, now), `${age} on ${now.toDateString()}`);
+});
+
+test('every space takes a turn, nobody gets something above their age, and the game is never the challenge', () => {
+  assert.deepEqual([...GAME_IDS].sort(), games.map((g: any) => g.id).sort(), 'a game that is not in GAME_IDS');
+  for (const age of [13, 16, 18]) {
+    const seen = { articles: new Set<string>(), games: new Set<string>() };
+    for (const now of weeks) {
+      const { challenge, cards } = at(website, age, now);
+      const [article, game] = cards;
+      assert.equal(article.section, 'articles');
+      assert.equal(game.section, 'games');
+      assert.notEqual(game.id, challenge.id, `${game.id} twice`);
+      for (const card of cards) assert.ok(card.minAge <= age, `${card.id} at ${age}`);
+      seen.articles.add(article.hue);
+      seen.games.add(game.hue);
+    }
+    const theirs = spaces.filter((space: any) => space.minAge <= age).map((space: any) => space.id).sort();
+    assert.deepEqual([...seen.articles].sort(), theirs, `articles at ${age}`);
+    assert.deepEqual([...seen.games].sort(), theirs, `games at ${age}`);
+  }
+});

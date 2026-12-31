@@ -1,0 +1,21 @@
+set: running
+category: selling
+order: 3
+minAge: 13
+title: "Eleven followers"
+topic: "Finding customers"
+draft: false
+scene: shop
+situation: "You've posted every day for a month about your cakes. You have eleven followers, and three of them are family."
+question: "What is the best call?"
+options:
+  - text: "Buy 2,000 followers, so it looks popular."
+    call: risky
+    why: "Bought followers don't eat cake. It fools nobody who looks closely, and it makes it harder for real people to see your posts."
+  - text: "Post three times a day instead of once."
+    call: okay
+    why: "Regular posting can help. It's still the same eleven people, though, so more posts reach nobody new."
+  - text: "Go where hungry people already are: a school fair, a café or a local group."
+    call: best
+    why: "Waiting to be found is slow. One afternoon in the right place can bring you more customers than a month of posting."
+principle: "Go to where your customers already are."

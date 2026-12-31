@@ -1,0 +1,21 @@
+set: aid
+category: collapse
+order: 3
+minAge: 13
+title: "The box on the wall"
+topic: "Defibrillators"
+draft: false
+scene: gym
+situation: "Someone runs up with a defibrillator. Nobody there has ever used one."
+question: "What is the best call?"
+options:
+  - text: "Switch it on, and do what it tells you."
+    call: best
+    why: "It's made for people with no training. It talks you through each step, checks the heart itself, and won't give a shock unless one is needed."
+  - text: "Ask the 999 call handler if you're allowed to use it."
+    call: okay
+    why: "They'll say yes, and they'll help you. Switch it on while you ask, because the sooner it's on the chest, the better."
+  - text: "Leave it for the ambulance crew, in case you hurt someone."
+    call: risky
+    why: "It's very safe, and it's there for anyone to use. Waiting is the only thing that can do harm here."
+principle: "Anyone can use a defibrillator. Switch it on and listen."

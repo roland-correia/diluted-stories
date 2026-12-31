@@ -1,0 +1,21 @@
+set: mind
+category: stress
+order: 4
+minAge: 13
+title: "One more favour"
+topic: "Saying no"
+draft: false
+scene: park
+situation: "You're already stretched. Your coach asks if you can help with the younger team on Saturdays too."
+question: "What is the best call?"
+options:
+  - text: "\"I'd like to, but I can't take anything else on until June.\""
+    call: best
+    why: "Clear, friendly and true. Saying no to one thing protects everything you've already said yes to, and a date tells them when to ask again."
+  - text: "\"Can I let you know?\""
+    call: okay
+    why: "Fine if you need time to think. If you already know the answer is no, it only puts off saying it, and leaves them waiting."
+  - text: "\"Sure, no problem!\""
+    call: risky
+    why: "It avoids an awkward moment today and costs you every Saturday. Saying yes when you mean no is one of the quickest ways to run out of energy."
+principle: "Every yes uses up time. Spend it on purpose."

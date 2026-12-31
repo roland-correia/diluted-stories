@@ -1,0 +1,21 @@
+set: facts
+category: theories
+order: 2
+minAge: 13
+title: "Some were real"
+topic: "Healthy doubt"
+draft: false
+scene: busstop
+situation: "A friend says: \"Big companies have lied before. So this is probably true as well.\""
+question: "What is the best call?"
+options:
+  - text: "\"Some did. How did people find out about those?\""
+    call: best
+    why: "Volkswagen did cheat in emissions tests, and tobacco companies did hide the harm. It came out through documents, investigators and people on the inside."
+  - text: "\"Nobody would ever get away with that.\""
+    call: risky
+    why: "Some have, for years. Saying it never happens makes the next thing you say easy to ignore."
+  - text: "\"Maybe. You never know.\""
+    call: okay
+    why: "It keeps the peace, and leaves your friend exactly where they were."
+principle: "Healthy doubt asks for evidence, and changes its mind when it gets it."

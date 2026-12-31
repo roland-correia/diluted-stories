@@ -286,4 +286,44 @@ export const relationships: Article[] = [
     ],
     module: 'online/fakes',
   },
+  {
+    id: 'what-helps-with-bullying',
+    icon: 'group',
+    title: 'Being bullied? What helped the people it happened to',
+    summary: 'Thousands of bullied pupils were asked what worked. Telling someone helped more often than telling the bullies to stop. Friends helped more by keeping them company than by stepping in.',
+    spaces: ['relationships', 'wellbeing'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'It is not only you',
+        text: ['In England in 2025, about one in five pupils in years 7 to 13 said they had been bullied in the past year. The reason they gave most often was how they look. About one in four didn\'t know why.', 'It isn\'t your fault, and you don\'t have to earn the right to be left alone.'],
+      },
+      {
+        heading: 'What they said helped',
+        text: ['A survey in the United States asked almost 3,000 pupils who were bullied often what they had tried, and what happened next.'],
+        list: ['Telling an adult at home: better for 37 in 100, worse for 16.', 'Telling a friend: better for 36 in 100, worse for 15.', 'Telling an adult at school: better for 38 in 100, worse for 27.', 'Telling the bullies to stop: better for 22 in 100, worse for 32.'],
+        after: 'Nothing works every time. If the first person you tell doesn\'t help, tell another one.',
+      },
+      {
+        heading: 'What to say',
+        text: ['Try: "I\'m being bullied, and I need help to make it stop." Then show them a list of what happened, when, and who saw it. Keep any messages.', 'Ask what they will do next, and when you will talk again.'],
+      },
+      {
+        heading: 'If it is someone else',
+        text: ['You don\'t have to be brave in front of everyone. The bullied pupils said that people who spent time with them, listened, or helped them to tell an adult did more good than people who took on the bullies.', 'Sit with them. Send a message that evening. Go with them to tell someone.'],
+      },
+      {
+        heading: 'Who to call',
+        text: ['In the UK, Childline is free on 0800 1111, day or night, for anyone under 19. If someone is hurting you, or you are in danger now, call 999. In other countries, ask your school or look for your national child helpline.'],
+      },
+    ],
+    sources: [
+      { name: 'Department for Education: National behaviour survey, 2024 to 2025', url: 'https://assets.publishing.service.gov.uk/media/691dd17a513046b952c50093/National_behaviour_suvery_report_2024_to_2025.pdf' },
+      { name: 'Davis and Nixon: What students say about bullying', url: 'https://ascd.org/el/articles/what-students-say-about-bullying' },
+      { name: 'GOV.UK: Bullying at school', url: 'https://www.gov.uk/bullying-at-school/reporting-bullying' },
+    ],
+    module: 'respect/bullying',
+  },
 ];

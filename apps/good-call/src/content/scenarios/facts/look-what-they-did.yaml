@@ -1,0 +1,21 @@
+set: facts
+category: sharing
+order: 4
+minAge: 13
+title: "Look what they did"
+topic: "Anger"
+draft: false
+scene: school
+situation: "A clip shows a teenager shouting at a shop worker. The caption says: \"Look what they did. Make them famous.\""
+question: "What is the best call?"
+options:
+  - text: "Don't share it. You don't know what happened before the clip starts."
+    call: best
+    why: "Eight seconds is a slice, and somebody chose where to cut it. If it's wrong, a real person pays for it."
+  - text: "Share it, so they learn their lesson."
+    call: risky
+    why: "Now strangers are looking for a teenager over eight seconds of video. That can't be taken back."
+  - text: "Write under it that people should calm down."
+    call: okay
+    why: "It's kindly meant. Each comment also tells the app to show the clip to more people."
+principle: "A clip that wants you angry is hoping you won't ask what's missing."

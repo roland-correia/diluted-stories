@@ -1,0 +1,21 @@
+set: lasting
+category: setbacks
+order: 3
+minAge: 13
+title: "Ten shops said no"
+topic: "Hearing no"
+draft: false
+scene: shop
+situation: "You've asked ten shops to stock your greetings cards. All ten said no."
+question: "What is the best call?"
+options:
+  - text: "Go back to two of them, and ask what would have made it a yes."
+    call: best
+    why: "Ten answers of \"no\" tell you nothing. One \"too big for our shelves\" tells you exactly what to change."
+  - text: "Try another ten."
+    call: okay
+    why: "Keeping going matters, and shop eleven might say yes. If there's a reason they're all saying no, though, you'll hear it twenty times."
+  - text: "Give up on cards."
+    call: risky
+    why: "Ten shops isn't many. It's too early to know if it's the card, the price or the moment you walked in."
+principle: "A no is worth more when you know the reason."

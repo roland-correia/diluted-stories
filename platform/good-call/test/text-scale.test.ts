@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { columnsIn, grown, LEXEND_HEIGHT, longestWord, textScale, textSize, wholeWords } from '../client/src/text-scale.ts';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { columnsIn, grown, LETTER, LEXEND_HEIGHT, longestWord, textScale, textSize, wholeWords } from '../client/src/text-scale.ts';
 
 // The website's type scale (0.75 to 2.25 rem) at the app's three text sizes.
 const sizes = [16, 18, 21].flatMap((rem) => [0.75, 0.875, 1, 1.125, 1.25, 1.5, 1.875, 2.25].map((s) => s * rem));
@@ -64,4 +66,41 @@ test('words joined by a fixed space are fitted together, on one line', () => {
   assert.equal(apart, longestWord('Surprise'));
   assert.ok(together > apart + longestWord('me'));
   assert.ok(wholeWords(22.5, 'Surprise\u00a0me', 127) * together <= 127);
+});
+
+/** How wide each letter is in a font file, as a share of its size: its cmap gives the drawing, and hmtx the width. */
+function widthsIn(file: string): (letter: string) => number {
+  const d = readFileSync(file);
+  const at: Record<string, number> = {};
+  for (let i = 0; i < d.readUInt16BE(4); i++) at[d.toString('latin1', 12 + 16 * i, 16 + 16 * i)] = d.readUInt32BE(20 + 16 * i);
+  const perSize = d.readUInt16BE(at.head + 18);
+  const full = d.readUInt16BE(at.hhea + 34);
+  const tables = Array.from({ length: d.readUInt16BE(at.cmap + 2) }, (_, i) => at.cmap + d.readUInt32BE(at.cmap + 8 + 8 * i));
+  const map = tables.find((t) => d.readUInt16BE(t) === 4)!;
+  const pairs = d.readUInt16BE(map + 6) / 2;
+  return (letter) => {
+    const code = letter.codePointAt(0)!;
+    for (let i = 0; i < pairs; i++) {
+      if (code > d.readUInt16BE(map + 14 + 2 * i)) continue;
+      const start = d.readUInt16BE(map + 16 + 2 * (pairs + i));
+      assert.ok(code >= start, `${letter} isn't in the font`);
+      const shift = d.readUInt16BE(map + 16 + 2 * (2 * pairs + i));
+      const range = map + 16 + 2 * (3 * pairs + i);
+      const offset = d.readUInt16BE(range);
+      const glyph = offset ? (d.readUInt16BE(range + offset + 2 * (code - start)) + shift) & 0xffff : (code + shift) & 0xffff;
+      return d.readUInt16BE(at.hmtx + 4 * Math.min(glyph, full - 1)) / perSize;
+    }
+    throw new Error(letter);
+  };
+}
+
+test('no letter is wider in the font than names are fitted for', () => {
+  const fonts = resolve(import.meta.dirname, '../app/node_modules/@expo-google-fonts/lexend');
+  for (const weight of ['700Bold', '800ExtraBold']) {
+    const width = widthsIn(`${fonts}/${weight}/Lexend_${weight}.ttf`);
+    for (const letter of `${Object.keys(LETTER).join('')}0123456789?!.,:'£`) {
+      const fitted = LETTER[letter] ?? 0.9;
+      assert.ok(width(letter) <= fitted + 1e-9, `${weight} ${letter}: ${width(letter)} is more than ${fitted}`);
+    }
+  }
 });

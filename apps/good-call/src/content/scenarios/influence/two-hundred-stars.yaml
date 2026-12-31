@@ -1,0 +1,21 @@
+set: influence
+category: reviews
+order: 1
+minAge: 13
+title: "Two hundred stars"
+topic: "Fake reviews"
+draft: false
+scene: desk
+situation: "A pair of earphones has 200 five-star reviews. Nearly all of them are from the same week, and most say \"Great product!!!\""
+question: "What is the best call?"
+options:
+  - text: "Buy them. 200 people can't be wrong."
+    call: risky
+    why: "They can be if they're not 200 people. Good reviews in bulk are for sale."
+  - text: "Look at the photos people have posted."
+    call: okay
+    why: "Real photos help a bit. They can be copied as well, so don't stop there."
+  - text: "Read the three-star ones, and look on another site."
+    call: best
+    why: "People in the middle tend to say what's good and what isn't. A second site is harder to fake at the same time."
+principle: "Don't count the stars. Read the middle ones."

@@ -1,0 +1,21 @@
+set: starting
+category: funding
+order: 1
+minAge: 13
+title: "How much do you need?"
+topic: "Starting smaller"
+draft: false
+scene: desk
+situation: "You've worked out that you need £1,500 to start your business. You have £90."
+question: "What is the best call?"
+options:
+  - text: "Save up until you have all of the £1,500, and start then."
+    call: okay
+    why: "Safe, and it can take years. You could be learning from real customers for most of that time."
+  - text: "Work out what you could sell this month with £90."
+    call: best
+    why: "There's nearly always a smaller version: one product, one stall or one customer. What it earns pays for the next step, and you owe nobody."
+  - text: "Put the lot on a credit card."
+    call: risky
+    why: "You'd be paying interest before your first sale. If it doesn't work, the business is gone and the debt isn't."
+principle: "Start with the version you can afford."

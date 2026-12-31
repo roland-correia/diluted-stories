@@ -2,7 +2,7 @@
 // saves how it went (gc-games). The questions, the marking and what comes back are in
 // src/lib/games, which the app runs too. Nothing is sent anywhere.
 
-import { describe, gameOf, isWords, LEVELS, setWords, spoken, type Figure, type Level, type OrderQuestion, type Question, type RotaQuestion, type SpaceWord } from '../lib/games/index';
+import { chartValue, describe, gameOf, isWords, LEVELS, setWords, spoken, type Figure, type Level, type OrderQuestion, type Question, type RotaQuestion, type SpaceWord } from '../lib/games/index';
 import { challengeOf, explain, howTo, levelOf, mixGames, Round, roundUp, setLevel, wraps, type Answer, type Feedback, type Play } from '../lib/games/practice';
 import { isGame } from '../lib/games/record';
 import { figureSvg } from '../lib/games/figures';
@@ -192,6 +192,7 @@ function setUp(root: HTMLElement) {
         h('p', { class: 'kicker' }, g.name),
         ...(q.scene ?? []).map((text) => h('p', { class: 'game-scene' }, text)),
         q.table && table(q),
+        q.chart && chart(q),
         q.chat && chat(q),
         q.figures && figures(q),
         q.kind === 'rota' && h('ul', { class: 'signs game-clues' }, ...q.clues.map((c) => h('li', {}, c.text))),
@@ -214,6 +215,16 @@ function setUp(root: HTMLElement) {
       h('thead', {}, h('tr', {}, ...t.head.map((cell) => h('th', { scope: 'col' }, cell)))),
       h('tbody', {}, ...t.rows.map((row) => h('tr', {}, ...row.map((cell, i) => (i ? h('td', {}, cell) : h('th', { scope: 'row' }, cell)))))),
     ));
+  }
+
+  // Bars across, each with its number. A scale that doesn't start at 0 says where it does start.
+  function chart(q: Question) {
+    const c = q.chart!;
+    return h('figure', { class: 'game-chart' },
+      h('figcaption', {}, c.caption),
+      h('ul', {}, ...c.bars.map((bar) => h('li', {}, h('span', {}, bar.label, hidden(':')), h('b', {}, chartValue(c, bar.value)), h('i', { 'aria-hidden': 'true', style: `--long: ${((bar.value - c.from) / (c.to - c.from)) * 100}%` })))),
+      h('p', { class: 'scale' }, hidden('The scale goes from '), h('span', {}, String(c.from)), hidden(' to '), h('span', {}, chartValue(c, c.to))),
+    );
   }
 
   function chat(q: Question) {

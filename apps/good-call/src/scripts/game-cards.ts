@@ -17,8 +17,8 @@ function draw() {
     card.querySelector('[data-game-state]')!.textContent = level ? [`Level: ${LEVEL[level]}`, due ? 'something to go over' : ''].filter(Boolean).join(', ') : '';
   });
   const done = record.mixes.includes(today);
-  document.querySelectorAll('[data-mix-short]').forEach((el) => (el.textContent = done ? 'Done for today' : 'Five work and money questions'));
-  document.querySelectorAll('[data-mix-state]').forEach((el) => (el.textContent = done ? 'Done for today' : 'Five questions about work and money'));
+  document.querySelectorAll('[data-mix-short]').forEach((el) => (el.textContent = done ? 'Done for today' : 'Five on work, money and business'));
+  document.querySelectorAll('[data-mix-state]').forEach((el) => (el.textContent = done ? 'Done for today' : 'Five questions on work, money and business'));
 }
 draw();
 document.addEventListener(PROFILE_EVENT, draw);

@@ -1,0 +1,156 @@
+// "Founder": the decisions that come up in a first business, one at a time. Where the law is
+// mentioned, it is the UK's.
+
+import { bankOf } from './written';
+
+export const founderSkills: Record<string, string> = {
+  test: 'Finding out first',
+  money: 'Looking after the money',
+  people: 'Customers and partners',
+  rules: 'Doing it properly',
+};
+
+export const founderBank = bankOf('founder', 'What is the best thing to do?', [
+  {
+    id: 'flavours', level: 1, skill: 'test',
+    scene: 'You are making brownies to sell on Saturday, and you can\'t decide between two flavours.',
+    best: ['Make a few of each, and see which goes first', 'By the afternoon you will know, and it has cost you nothing extra.'],
+    okay: ['Ask your friends which they would pick', 'It is a start. What people say and what they buy aren\'t always the same.'],
+    risky: ['Make 100 of the one you like best', 'You aren\'t the customer. If you are wrong, you have 100 brownies to eat.'],
+    tip: 'When you don\'t know, let customers show you.',
+  },
+  {
+    id: 'made-eighty', level: 1, skill: 'money',
+    scene: 'You took £80 at a cake sale. The ingredients were £35 and the table was £15. "You made £80!" says your friend.',
+    ask: 'What did you make?',
+    best: ['£30', 'The costs came to £50, and £80 take away £50 is £30. That part is yours.'],
+    risky: [
+      ['£80', 'That is what you took. £50 of it had already been spent.'],
+      ['£45', 'You have taken off the ingredients. The table has to be paid for as well.'],
+    ],
+    tip: 'What you take isn\'t what you make.',
+  },
+  {
+    id: 'small-change', level: 1, skill: 'people',
+    scene: 'Your first customer asks for a small change to what you make. It would take ten minutes.',
+    best: ['Do it, and ask the next few customers if they would like it too', 'You have made one person happy, and you may have found out something about all of them.'],
+    okay: ['Do it for them, and leave it at that', 'Kind, and good service. You have missed the chance to find out if others want it.'],
+    risky: ['Tell them it only comes one way', 'Early on, being able to change things is what you have that big shops don\'t.'],
+    tip: 'A request is free research.',
+  },
+  {
+    id: 'perfect-photo', level: 1, skill: 'rules',
+    scene: 'You need a picture for your page. You find the perfect one online.',
+    best: ['Take your own, by a window in daylight', 'It is yours, it is free, and it shows people what they will really get.'],
+    okay: ['Look for one that says it is free to use', 'Fine, if you read what the licence allows. It still won\'t show your own work.'],
+    risky: ['Use it, and write the photographer\'s name under it', 'Naming someone isn\'t the same as asking them. They can make you take it down, and ask you to pay.'],
+    tip: 'If you didn\'t make it, you need permission.',
+  },
+  {
+    id: 'two-days-late', level: 1, skill: 'people',
+    scene: 'Someone asked you a question about an order two days ago. You have only just seen it.',
+    best: ['"Sorry for the wait!" and then the answer', 'Short and honest. Most people only want to know that you are there.'],
+    okay: ['Answer it, as if nothing had happened', 'They get what they need. One word of sorry would have cost you nothing.'],
+    risky: ['Leave it. They have probably gone somewhere else', 'They may not have. If they had, a kind reply might bring them back next time.'],
+    tip: 'Late is better than never, and sorry is better than nothing.',
+  },
+  // ---------------------------------------------------------------- medium
+  {
+    id: 'five-hundred-boxes', level: 2, skill: 'money',
+    scene: 'You use ten boxes a month. A supplier sells 50 for 40p each, or 500 for 20p each.',
+    best: ['Buy 50', 'It costs £20, and lasts five months. The big pack is £100, and would take you over four years to use.'],
+    okay: ['Ask if they would sell you 100', 'Worth asking, if the price comes down. Just check that you will use them.'],
+    risky: ['Buy 500, and save 20p on every box', 'You would tie up £100 in cardboard. You may need that money before you need box number 60.'],
+    tip: 'A lower price each isn\'t a saving if you won\'t use them.',
+  },
+  {
+    id: 'twenty-visits', level: 2, skill: 'test',
+    scene: 'Twenty people looked at your page this week. Nobody bought anything.',
+    best: ['Ask two of them what stopped them', 'It could be the price, the photo, or a button that doesn\'t work. One honest answer beats a week of guessing.'],
+    okay: ['Change the main photo, and see what happens', 'A fair thing to try. You would be choosing it without knowing what the problem was.'],
+    risky: ['Pay for an advert to bring in more people', 'More people would come, and not buy, and you would be paying for it.'],
+    tip: 'Find out why people leave before you bring more in.',
+  },
+  {
+    id: 'friend-joins', level: 2, skill: 'people',
+    scene: 'A friend wants to join in and be paid. You would like the help.',
+    best: ['Agree what they will do, for how much, and try it for a month', 'You both know where you stand, and there is an easy way out if it isn\'t working.'],
+    okay: ['Offer to pay them when you make some money', 'Honest about the money. "When" and "some" will mean different things to each of you, so put numbers on them.'],
+    risky: ['Say yes, and work out the details later', 'Later is when you will disagree. By then they will have done the work.'],
+    tip: 'Say the job, the pay and the length out loud, then write them down.',
+  },
+  {
+    id: 'only-two-left', level: 2, skill: 'rules',
+    scene: 'You have 30 hats in a cupboard. A friend says, "Write \'Only 2 left!\' and they will fly."',
+    best: ['Leave it out, and say how many you made', '"I made 30 of these" is true, and it makes them sound special too.'],
+    okay: ['Write "Limited numbers"', 'True, in a way, and vague enough that people stop believing it.'],
+    risky: ['Do it. It is only marketing', 'It is a lie to rush people. In the UK, misleading customers like this is against the law.'],
+    tip: 'If you wouldn\'t say it to their face, don\'t write it.',
+  },
+  {
+    id: 'unpaid', level: 2, skill: 'money',
+    scene: 'You finished a £120 job three weeks ago. You haven\'t been paid.',
+    best: ['Send a friendly message with the amount, the date you finished and a day to pay by', 'Most late payers forgot. Everything they need is in one place, and there is a date on it.'],
+    okay: ['Give it another week', 'It might turn up. The longer you wait, the harder it gets to ask.'],
+    risky: ['Tell people online that they don\'t pay', 'You would lose the customer, and maybe the £120. Ask first.'],
+    tip: 'Asking to be paid isn\'t rude. You did the work.',
+  },
+  {
+    id: 'cheaper-copy', level: 2, skill: 'people',
+    scene: 'Someone has started selling something very like yours, for less.',
+    best: ['Ask your customers why they buy from you, and do more of that', 'It may be how quick you are, how you wrap it, or that you live nearby. Those are hard to copy.'],
+    okay: ['Match their price', 'It might keep some people. If they go lower again, though, one of you will be working for nothing.'],
+    risky: ['Leave them a bad review', 'Fake reviews are banned in the UK, and people do find out who wrote them.'],
+    tip: 'Know why people choose you. It is rarely only the price.',
+  },
+  // ---------------------------------------------------------------- hard
+  {
+    id: 'two-changes', level: 3, skill: 'test',
+    scene: 'In the same week, you put up a better photo and dropped your price. Sales doubled.',
+    ask: 'What do you know now?',
+    best: ['Something worked, and you can\'t tell which. Put the price back, and see', 'If sales hold, it was the photo, and you have been giving money away. If they fall, it was the price.'],
+    okay: ['It worked, so leave everything as it is', 'You are doing better, and you may be charging less than you need to.'],
+    risky: ['A lower price brings people in, so go lower still', 'You don\'t know that. It might have been the photo, and you would be cutting your profit for nothing.'],
+    tip: 'Change one thing at a time, or you won\'t know what did it.',
+  },
+  {
+    id: 'big-order', level: 3, skill: 'money',
+    scene: 'A shop wants 200 candles. They pay 60 days after you deliver. Making them will cost £500, and you have £150.',
+    best: ['Ask for part of the money up front, or start with a smaller order', 'You would have to spend £350 you don\'t have, and wait two months to see it. Shops are used to being asked.'],
+    okay: ['Borrow the £350 until they pay', 'It can work, if you are sure of the shop. If they pay late, you are the one who owes money.'],
+    risky: ['Say yes, and work it out as you go', 'This is how busy businesses run out of money. You could have the biggest order of your life and nothing in the bank.'],
+    tip: 'A sale isn\'t money until it reaches you.',
+  },
+  {
+    id: 'whose-idea', level: 3, skill: 'people',
+    scene: 'It was your friend\'s idea. You have done all the work for a year. Now it is making money, and they want half.',
+    best: ['Talk about what each of you will do from now on, and split it on that', 'It moves the talk from who deserves what to what happens next, and that is something you can both agree on and write down.'],
+    okay: ['Offer them a one-off payment to say thank you', 'It could be fair. Agree it together, and put it in writing, so that it is settled.'],
+    risky: ['Stop answering their messages', 'It won\'t go away, and they may have a claim. You would also lose a friend you never talked to about it.'],
+    tip: 'Ideas are where it starts. Agreements are what keep it going.',
+  },
+  {
+    id: 'cash-in-hand', level: 3, skill: 'rules',
+    scene: 'A customer offers to pay in cash, "so that you don\'t have to tell the tax office".',
+    best: ['Take the cash, and write it down like any other sale', 'Cash is fine. It counts the same as money in a bank, and your records are what protect you.'],
+    okay: ['Ask them to pay by bank transfer', 'It is easier to keep track of. You don\'t have to turn cash down, though, as long as you record it.'],
+    risky: ['Take it, and leave it out of your records', 'Hiding income is tax evasion, and that is a crime. The customer isn\'t the one who gets the fine.'],
+    tip: 'How you are paid doesn\'t change what you record.',
+  },
+  {
+    id: 'one-loud-customer', level: 3, skill: 'test',
+    scene: 'One customer keeps asking you to add something big and expensive. Nobody else has mentioned it.',
+    best: ['Ask ten others if they would pay for it', 'If they would, you have found something. If not, you have saved yourself a lot of work.'],
+    okay: ['Tell them you will think about it', 'Polite. Without asking anybody else, though, you will have nothing new to think about.'],
+    risky: ['Build it. You should listen to your customers', 'You would be listening to one of them. The loudest isn\'t always the one who speaks for the rest.'],
+    tip: 'Count the people who want it, not how often you hear it.',
+  },
+  {
+    id: 'always-sold-out', level: 3, skill: 'money',
+    scene: 'You make 20 bracelets a week for £2 each, and sell them for £6. They are always gone by Tuesday.',
+    best: ['Put the price up a little, and see if they still sell out', 'Selling out every week often means that people would pay more. An extra £1 is £20 a week for the same work.'],
+    okay: ['Make more of them', 'More sales, and more hours too. Try the price first, as it costs you no extra time.'],
+    risky: ['Lower the price, to thank everyone', 'You would sell the same 20, and earn less for them.'],
+    tip: 'Selling out is information. Use it.',
+  },
+]);

@@ -1,0 +1,21 @@
+set: talking
+category: loss
+order: 3
+minAge: 13
+title: "Five months on"
+topic: "Grief has no timetable"
+draft: false
+scene: living
+situation: "It's been five months. People have stopped asking, and some days still knock you over."
+question: "What is the best call?"
+options:
+  - text: "Look up the stages of grief, to see where you should be by now."
+    call: okay
+    why: "Reading about it can help you feel less alone. People don't go through stages in order, though, and there's no date by which you should be done."
+  - text: "Tell everyone you're over it."
+    call: risky
+    why: "That keeps them comfortable, and leaves you on your own with it. The people who love you can't help with what they can't see."
+  - text: "Tell someone it still hits you, and plan ahead for the days that will be hard."
+    call: best
+    why: "There's no right way to grieve, and it can take a long time. Birthdays and anniversaries often hurt, so it helps to decide beforehand who you'll be with."
+principle: "Grief has no timetable. You're not behind."

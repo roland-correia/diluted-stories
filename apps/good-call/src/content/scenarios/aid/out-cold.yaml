@@ -1,0 +1,21 @@
+set: aid
+category: collapse
+order: 4
+minAge: 13
+title: "Out cold"
+topic: "The recovery position"
+draft: false
+scene: party
+situation: "At a party, a friend has passed out on her back. She doesn't respond when you shout, but she's breathing normally."
+question: "What is the best call?"
+options:
+  - text: "Put a blanket over her, and let her sleep it off."
+    call: risky
+    why: "Someone who won't wake isn't asleep. On her back, she could choke on her own sick, with nobody there to see it."
+  - text: "Ring her parents, and ask them to come."
+    call: okay
+    why: "They should know. They might be 40 minutes away, though, and she needs help now. Call 999 first, then them."
+  - text: "Roll her on to her side, tilt her head back, call 999 and stay with her."
+    call: best
+    why: "On her side, her airway stays open. Stay and keep checking that she's breathing. If that changes, tell the call handler straight away."
+principle: "Won't wake, but breathing normally: on their side, call 999, and stay."

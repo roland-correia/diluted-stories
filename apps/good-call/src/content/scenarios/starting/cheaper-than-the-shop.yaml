@@ -1,0 +1,21 @@
+set: starting
+category: pricing
+order: 1
+minAge: 13
+title: "Cheaper than the shop"
+topic: "Knowing your costs"
+draft: false
+scene: kitchen
+situation: "Each cupcake costs you £1.10 to make. You sell them for £1, because the shop charges £1.50."
+question: "What is the best call?"
+options:
+  - text: "Add up everything one costs, with your time, then price it above that."
+    call: best
+    why: "A price has to cover the ingredients, the box, the stall and you. Homemade can cost more than the shop, and plenty of people are happy to pay for it."
+  - text: "Stay at £1, and sell more of them."
+    call: risky
+    why: "You lose 10p on each one. Selling more only loses it faster."
+  - text: "Put them up to £1.20."
+    call: okay
+    why: "Now you make 10p on each. Sell 30 and you have £3, for a whole afternoon's work."
+principle: "Know what one costs you before you decide what it costs them."

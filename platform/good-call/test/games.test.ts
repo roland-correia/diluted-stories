@@ -225,6 +225,103 @@ test('payslip: right when worked out again, and the pay is lawful except where t
   }
 });
 
+test('profit: right when worked out again from the words on screen', () => {
+  for (const q of made('profit')) {
+    const said = q.scene.join(' ');
+    const m = moneyIn(said);
+    const n = Number(said.match(/sell (\d+)\b/)?.[1]);
+    if (q.skill === 'each') checkSum(q, m[2] - m[0] - m[1]);
+    if (q.skill === 'day') checkSum(q, n * (m[0] - m[1]) - m[2]);
+    if (q.skill === 'cover') checkSum(q, m[0] / (q.level === 1 ? m[1] : m[1] - m[2]));
+    if (q.skill === 'fee') checkSum(q, m[0] * (1 - Number(said.match(/(\d+)%/)![1]) / 100) - m[1]);
+    if (q.skill === 'hour') {
+      const hours = q.level === 2 ? Number(said.match(/took you (\d+) hours/)![1]) : Number(said.match(/spent (\d+) hours/)![1]) + (/and an hour/.test(said) ? 1 : Number(said.match(/and (\d+) hours/)![1]));
+      checkSum(q, (m[0] - m[1]) / hours);
+    }
+    if (q.skill === 'lower') {
+      const [price, cost, off] = m;
+      checkSum(q, (n * (price - cost)) / (price - cost - off));
+      // Every other answer really does make a different profit, and says which way.
+      const now = n * (price - cost);
+      for (const o of q.options.filter((x: any) => x.call !== 'best')) assert.equal(num(o.text) * (price - cost - off) > now, o.why.startsWith('That is more'), `${q.id}: ${o.text}`);
+    }
+    if (q.skill === 'target') checkSum(q, m[0] + m[1] / n);
+  }
+});
+
+test('odds: right when worked out again, and nobody comes out ahead for long', () => {
+  for (const q of made('odds')) {
+    const said = q.scene.join(' ');
+    const m = moneyIn(said);
+    const n = (said.match(/\d+/g) ?? []).map(Number);
+    if (q.skill === 'gems') checkSum(q, (m[0] / (n[0] / Number(said.match(/costs (\d+) /)![1]))) * Number(q.ask.match(/do (\d+) boxes/)?.[1] ?? 1));
+    if (q.skill === 'again') checkSum(q, /coin/.test(said) ? '1 in 2' : /six/.test(said) ? '1 in 6' : `1 in ${said.match(/1 time in (\d+)/)![1]}`);
+    if (q.skill === 'total') {
+      const [paid, back] = [1, 2].map((i) => total(q.table.rows.map((r: string[]) => num(r[i]))));
+      assert.ok(paid > back, q.id);
+      checkSum(q, `Lost ${q.options.find((o: any) => o.call === 'best').text.slice(5)}`);
+      assert.equal(num(rightOf(q)[0].text.slice(5)), paid - back, q.id);
+      assert.ok(q.table.rows.some((r: string[]) => num(r[2]) === m[0]), `${q.id}: the win isn't in the table`);
+    }
+    if (q.skill === 'year') checkSum(q, (m[0] - m[1]) * 52);
+    if (q.skill === 'kept') checkSum(q, (m[0] * (100 - Number(said.match(/(\d+)%/)![1]))) / 100);
+    if (q.skill === 'average') checkSum(q, m[0] * Number(said.match(/1 box in (\d+)/)![1]));
+  }
+});
+
+test('charts: right when worked out again from the bars and the words, and every scale is honest about itself', () => {
+  for (const q of made('charts')) {
+    const said = q.scene.join(' ');
+    const c = q.chart;
+    const texts = q.options.map((o: any) => o.text);
+    assert.equal(new Set(texts).size, texts.length, `${q.id}: ${texts}`);
+    assert.ok(texts.length >= 3, `${q.id}: ${texts}`);
+    assert.equal(rightOf(q).length, 1, q.id);
+    assert.ok(texts.every((t: string) => !/-\d|\.\d/.test(t)), `${q.id}: ${texts}`);
+    const right = rightOf(q)[0].text;
+    if (c) {
+      assert.ok(Number.isInteger(c.from) && c.from >= 0 && c.to > c.from, `${q.id}: ${c.from} to ${c.to}`);
+      for (const bar of c.bars) assert.ok(Number.isInteger(bar.value) && bar.value > c.from && bar.value <= c.to, `${q.id}: ${bar.value} is off the chart`);
+      assert.equal(new Set(c.bars.map((b: any) => b.label)).size, c.bars.length, q.id);
+      if (c.unit === '%') assert.ok(c.to <= 100, `${q.id}: more than all of them`);
+    }
+    const [low, high] = c?.bars.map((b: any) => b.value) ?? [];
+    if (q.skill === 'read') {
+      const [a, b] = c.bars.filter((bar: any) => q.ask.includes(bar.label)).sort((x: any, y: any) => q.ask.indexOf(x.label) - q.ask.indexOf(y.label));
+      assert.equal(c.from, 0, q.id);
+      assert.equal(num(right), a.value - b.value, q.id);
+    }
+    if (q.skill === 'start') {
+      const looks = (high - c.from) / (low - c.from);
+      assert.ok([2, 3, 4].includes(looks), `${q.id}: one bar is ${looks} times the other`);
+      const said = { 2: 'twice', 3: 'three times', 4: 'four times' }[looks as 2 | 3 | 4];
+      assert.ok(c.from > 0 && JSON.stringify([q.ask, q.options]).toLowerCase().includes(said), `${q.id}: ${said}`);
+      assert.equal(Number(right.match(/\d+/)![0]), q.level === 3 ? ((high - low) / low) * 100 : high - low, q.id);
+    }
+    if (q.skill === 'share') {
+      const sizes = (said.match(/[\d,]+/g) ?? []).map(num);
+      const rates = c.bars.map((b: any, i: number) => b.value / sizes[i]);
+      const more = rates.indexOf(Math.max(...rates));
+      assert.notEqual(rates[0], rates[1], q.id);
+      assert.equal(right, c.bars[more].label, q.id);
+      assert.notEqual(c.bars.map((b: any) => b.value).indexOf(Math.max(low, high)), more, `${q.id}: the longer bar gives it away`);
+    }
+    if (q.skill === 'average') {
+      const paid = c.bars.map((b: any) => b.value).sort((a: number, b: number) => a - b);
+      assert.equal(moneyIn(said)[0], (total(paid) / paid.length) * 1000, q.id);
+      assert.ok(!paid.includes(total(paid) / paid.length), `${q.id}: somebody is paid the average`);
+      assert.equal(num(right), paid[(paid.length - 1) / 2] * 1000, q.id);
+    }
+    if (q.skill === 'risk') {
+      const [was, of, now, ofToo] = said.match(/from (\d+) in ([\d,]+) people to (\d+) in ([\d,]+)/)!.slice(1).map(num);
+      assert.equal(of, ofToo, q.id);
+      assert.equal(now / was, /doubles/.test(said) ? 2 : 3, q.id);
+      assert.equal(num(right), ((now - was) * num(q.ask.match(/If ([\d,]+) people/)![1])) / of, q.id);
+    }
+  }
+  spread('charts', 'share');
+});
+
 test('words: four different words, one of them right, and close ones at the hardest level', () => {
   for (const { id, skills } of g.games.filter((game: any) => g.isWords(game.id))) {
     assert.deepEqual(g.skillsAt(id, 1).sort(), Object.keys(skills).sort(), `${id}: a group with no words`);
@@ -296,7 +393,7 @@ test('written questions: ids are unique, one best answer, and every option has a
     }
   }
   // The best answer is not always in the same place.
-  for (const game of ['customers', 'emails', 'signals', 'safety', 'fairness']) {
+  for (const game of ['customers', 'emails', 'signals', 'safety', 'fairness', 'reframe', 'founder', 'labels', 'headlines']) {
     const choices = g.written[game].flatMap((w: any) => ['a', 'b', 'c', 'd', 'e', 'f'].map((s) => w.build(s)));
     const at = [0, 1, 2].map((i) => choices.filter((q: any) => q.options[i].call === 'best').length);
     assert.ok(Math.min(...at) > choices.length / 6, `${game}: best answers by place: ${at}`);
@@ -466,7 +563,7 @@ test('the daily mix: five different games, what is due first, and one finish a d
     mix.forEach((id: string) => kinds.add(id));
   }
   assert.deepEqual([...kinds].sort(), g.mixed.map((game: any) => game.id).sort(), 'every one of them turns up');
-  assert.ok(g.mixed.every((game: any) => ['work', 'money'].includes(game.space)), 'the mix is work and money');
+  assert.ok(g.mixed.every((game: any) => ['work', 'money', 'business'].includes(game.space)), 'the mix is work, money and business, as it says');
   record = p.mark(record, g.makeQuestion('rota', 'rule', 1, 'a'), false, today).record;
   assert.equal(p.mixGames(record, p.addDays(today, 1))[0], 'rota');
   for (let i = 0; i < 2; i++) {

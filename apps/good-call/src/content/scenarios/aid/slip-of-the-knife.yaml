@@ -1,0 +1,21 @@
+set: aid
+category: bleeding
+order: 1
+minAge: 13
+title: "The slip of a knife"
+topic: "Severe bleeding"
+draft: false
+scene: kitchen
+situation: "Your brother has cut his hand chopping onions. It's deep, and blood is running down his arm."
+question: "What is the best call?"
+options:
+  - text: "Cover it with a cloth, and lift it every so often to see if it's stopped."
+    call: risky
+    why: "Each time you look, you undo the work. Pressing without a break is what lets it stop."
+  - text: "Press hard on it with a clean cloth, and don't let go."
+    call: best
+    why: "Firm, steady pressure is the most important thing you can do. If it won't slow down, or there's a lot of blood, call 999 and keep pressing while you talk."
+  - text: "Hold it under the tap to clean it."
+    call: okay
+    why: "That's right for a small cut. With this much blood, water washes away what's trying to seal it, so press first."
+principle: "Heavy bleeding: press, hold and get help."

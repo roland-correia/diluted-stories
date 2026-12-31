@@ -1,0 +1,21 @@
+set: talking
+category: friends
+order: 3
+minAge: 13
+title: "Every night at two"
+topic: "Looking after yourself too"
+draft: false
+scene: bedroom
+situation: "For a month, a friend has messaged you most nights at 2am when they feel bad. You answer every time, and you're exhausted."
+question: "What is the best call?"
+options:
+  - text: "Keep going. You're all they've got."
+    call: risky
+    why: "You matter to them, and you can't be their only help. If you burn out, there are two people who need someone."
+  - text: "Put your phone on silent from now on, and hope they work out why you've stopped."
+    call: okay
+    why: "You do need the sleep. Going quiet without a word can feel like being dropped, so tell them first."
+  - text: "Tell them you care, and help them find someone else to talk to as well."
+    call: best
+    why: "You can be their friend without being their counsellor. Helplines are open at 2am, and they're trained for exactly this."
+principle: "You can care about someone without carrying all of it."

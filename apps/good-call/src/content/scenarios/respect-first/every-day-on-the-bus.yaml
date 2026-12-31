@@ -1,0 +1,21 @@
+set: respect
+category: bullying
+order: 1
+minAge: 13
+title: "Every day on the bus"
+topic: "Telling someone"
+draft: false
+scene: busstop
+situation: "Two people from school take your bag, copy how you talk and film it, most days on the bus. You've ignored them for a month, and it hasn't stopped."
+question: "What is the best call?"
+options:
+  - text: "Ask them, calmly, to leave you alone from now on."
+    call: okay
+    why: "It's worth one try, if you feel safe. In a big survey of bullied pupils, it made things better for about one in five, and worse for about one in three."
+  - text: "Tell an adult at school or home what happened, and when."
+    call: best
+    why: "They can act on what you can't. In England, a school can deal with bullying on the bus too. A few dates and names help them to do it."
+  - text: "Get a friend to help you take the bag back by force."
+    call: risky
+    why: "You could get hurt, or be the one in trouble. It gives them the scene they were after, and something else to film."
+principle: "If ignoring it hasn't worked, it isn't your fault. Tell someone who can act."

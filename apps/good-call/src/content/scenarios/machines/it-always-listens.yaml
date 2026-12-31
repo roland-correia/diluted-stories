@@ -1,0 +1,21 @@
+set: machines
+category: advice
+order: 2
+minAge: 13
+title: "It always listens"
+topic: "When you're struggling"
+draft: false
+scene: bedroom
+situation: "You've felt awful for weeks. The only one you've told is a chatbot. It answers at any hour, and always says something kind."
+question: "What is the best call?"
+options:
+  - text: "Stick with it, as it never judges you."
+    call: risky
+    why: "It never notices, either. It can't see that you look worn out, or knock on your door."
+  - text: "Ask it who else you could talk to."
+    call: okay
+    why: "A good use of it. The next step is the one that counts: actually getting in touch with them."
+  - text: "Carry on if it helps, and tell one real person as well."
+    call: best
+    why: "It's all right to have started there. Someone who knows you can sit with you, notice changes and help you get support."
+principle: "It can be the first one you tell. It shouldn't be the only one."

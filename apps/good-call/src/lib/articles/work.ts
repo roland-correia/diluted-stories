@@ -522,4 +522,48 @@ export const work: Article[] = [
     module: 'work-tests/tests',
     games: true,
   },
+  {
+    id: 'results-day',
+    icon: 'mend',
+    title: 'Not the results you wanted? What to do next',
+    summary: 'It feels as if everything has ended. It hasn\'t. Here is what you can do today, and what can wait until next week.',
+    spaces: ['work'],
+    minAge: 16,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'Before you do anything',
+        text: ['Have something to eat, and tell one person. Then sign in to UCAS and check, because universities sometimes take people who missed their grades by a little.'],
+      },
+      {
+        heading: 'If you still want to go this year',
+        text: ['Clearing is how universities fill the places they have left. More than 50,000 people a year find theirs that way. In 2026 it ran from 2 July to 19 October, and it opens at about the same time each summer.'],
+        list: ['Search the list on ucas.com.', 'Ring the university yourself. They want to hear from you, not from your mum.', 'Have your grades, your UCAS number and your questions in front of you.', 'Ask about somewhere to live before you say yes.'],
+      },
+      {
+        heading: 'If you want to try again',
+        list: ['Ask your school about having a paper marked again. There is a deadline, and it is soon.', 'Resit, and apply next year.', 'Apply with the grades you have, for something else.'],
+      },
+      {
+        heading: 'If you are having second thoughts',
+        text: ['Then this may be good news. You can do an apprenticeship at any level up to a full degree, and be paid while you do it. You can work for a year and apply later. Lots of people do, and arrive surer of what they want.'],
+      },
+      {
+        heading: 'What to leave alone today',
+        dos: ['Speak to a teacher or a careers adviser. They do this every year.', 'Sleep on anything that costs money.'],
+        donts: ['Don\'t say yes to the first place because you are scared.', 'Don\'t read everyone else\'s posts. The people who are upset aren\'t posting.', 'Don\'t use a chatbot to find places. It can\'t see what is left.'],
+      },
+      {
+        heading: 'If it is getting too much',
+        text: ['You are more than a grade, and you don\'t have to sort it out alone. Childline is on 0800 1111 if you are under 19, and Samaritans are on 116 123 at any age.'],
+      },
+    ],
+    sources: [
+      { name: 'UCAS: What is Clearing?', url: 'https://www.ucas.com/applying/after-you-apply/clearing-and-results-day/what-is-clearing' },
+      { name: 'UCAS: Results day', url: 'https://www.ucas.com/applying/after-you-apply/clearing-and-results-day/results-day' },
+      { name: 'GOV.UK: Become an apprentice', url: 'https://www.gov.uk/become-apprentice' },
+    ],
+    module: 'routes/changing',
+  },
 ];

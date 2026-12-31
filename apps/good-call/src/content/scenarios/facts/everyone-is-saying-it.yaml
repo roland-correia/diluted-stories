@@ -1,0 +1,21 @@
+set: facts
+category: theories
+order: 4
+minAge: 13
+title: "Everyone is saying it"
+topic: "When your feed agrees"
+draft: false
+scene: bedroom
+situation: "You watched one video about a secret plan. A week later your feed is full of them, and it feels as if everybody believes it."
+question: "What is the best call?"
+options:
+  - text: "Press \"Not interested\" on the next few."
+    call: okay
+    why: "That helps to clear them out. It doesn't tell you whether any of it was true."
+  - text: "Take it seriously. That many people can't all be wrong."
+    call: risky
+    why: "You're not seeing how many people believe it. You're seeing how many videos there are for someone who watched the first one."
+  - text: "Look at what people outside your feed say about it."
+    call: best
+    why: "We tend to think these ideas are more popular than they are. A search in a news app, or a chat with someone offline, brings back the real size of it."
+principle: "Your feed shows what you watched. It isn't a count of what people think."

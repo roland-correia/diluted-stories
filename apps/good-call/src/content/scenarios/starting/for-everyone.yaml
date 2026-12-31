@@ -1,0 +1,21 @@
+set: starting
+category: ideas
+order: 3
+minAge: 13
+title: "An app for everyone"
+topic: "Who it's for"
+draft: false
+scene: cafe
+situation: "Your idea is an app that helps people get organised. \"It's for everyone,\" you tell a friend."
+question: "What is the best call?"
+options:
+  - text: "Keep it for everyone, and see who turns up."
+    call: okay
+    why: "You'd learn who likes it, slowly. With nobody in mind, it's hard to know what to build first, or where to tell people about it."
+  - text: "Pick one kind of person, and find out how they do it now."
+    call: best
+    why: "\"Students who forget homework\" is something you can picture, ask and help. If it works for them, you can widen it later."
+  - text: "Build the whole app first, then find out what kind of person wants it."
+    call: risky
+    why: "Building is the slow and expensive part. Finding out that nobody wants it afterwards is the most common way to waste a year."
+principle: "If it's for everyone, it's hard to make it for anyone."

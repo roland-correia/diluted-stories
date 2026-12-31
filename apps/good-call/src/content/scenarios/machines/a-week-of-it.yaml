@@ -1,0 +1,21 @@
+set: machines
+category: advice
+order: 1
+minAge: 13
+title: "A week of it"
+topic: "Asking about your health"
+draft: false
+scene: bedroom
+situation: "You've had a rash for a week. You describe it to a chatbot, and it says there's nothing to worry about."
+question: "What is the best call?"
+options:
+  - text: "Show it to a pharmacist, or use 111 online."
+    call: best
+    why: "They can look at it and ask the right questions. A chatbot only knows what you thought to type."
+  - text: "Leave it, then."
+    call: risky
+    why: "It may be nothing. You've been told that by something that can't see you."
+  - text: "Ask the chatbot which signs would mean that it's something serious."
+    call: okay
+    why: "That's a better question, and it can help you explain it to someone. It still can't look at your skin."
+principle: "Use it to get ready for the conversation, not to replace it."

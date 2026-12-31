@@ -1,0 +1,21 @@
+set: lasting
+category: time
+order: 2
+minAge: 13
+title: "Messages at midnight"
+topic: "Setting hours"
+draft: false
+scene: bedroom
+situation: "Customers message you at all hours. You answered three last night after midnight."
+question: "What is the best call?"
+options:
+  - text: "Put your hours on your page, and answer in those hours."
+    call: best
+    why: "People mostly want to know when they'll hear back, not to hear back now. \"I reply between 4 and 6\" does that, and you get your evening."
+  - text: "Turn your phone off at ten every night, and catch up in the morning."
+    call: okay
+    why: "Good for your sleep. Customers don't know that you've done it, though, so tell them when you will answer."
+  - text: "Keep answering. Good service means always being there."
+    call: risky
+    why: "You can't be, and trying to will wear you out. A tired owner makes mistakes that no quick reply makes up for."
+principle: "Set your hours, say what they are, and keep them."

@@ -23,6 +23,90 @@ export const groupArt: Record<SetId, string> = {
     <path d="M100 54S76 40 76 26a12 12 0 0 1 24-5 12 12 0 0 1 24 5c0 14-24 28-24 28z" fill="#fff6ea" ${line}/>
     <path d="M12 174h176" ${thin}/>`,
 
+  // A page, looked at closely.
+  facts: `
+    <path d="M34 20h86l26 26v124H34z" fill="#fff6ea" ${line}/>
+    <path d="M120 20v26h26" ${thin}/>
+    <path d="M54 62h50M54 84h36M54 106h26" ${thin}/>
+    <path d="M140 146l36 36" fill="none" stroke="${INK}" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="114" cy="122" r="38" fill="#7db7ff" ${line}/>
+    <path d="m98 123 11 12 21-24" ${thin}/>`,
+
+  // A machine with a lot to say.
+  machines: `
+    <path d="M100 44V22" ${thin}/>
+    <circle cx="100" cy="18" r="9" fill="#ff7d92" ${line}/>
+    <path d="M44 44h112a18 18 0 0 1 18 18v66a18 18 0 0 1-18 18h-36l-26 32v-32H44a18 18 0 0 1-18-18V62a18 18 0 0 1 18-18z" fill="#7db7ff" ${line}/>
+    <circle cx="72" cy="88" r="13" fill="#fff6ea" ${line}/>
+    <circle cx="128" cy="88" r="13" fill="#fff6ea" ${line}/>
+    <path d="M78 120c12 9 32 9 44 0" ${thin}/>
+    <path d="M26 82H12v28h14M174 82h14v28h-14" ${thin}/>`,
+
+  // A magnet for your attention.
+  influence: `
+    <path d="M40 88a60 60 0 0 1 120 0v62h-38V90a22 22 0 0 0-44 0v60H40z" fill="#ff7d92" ${line}/>
+    <path d="M40 120h38v32H40zM122 120h38v32h-38z" fill="#fff6ea" ${line}/>
+    <path d="M59 168v14M100 160v22M141 168v14" ${thin}/>
+    <path d="M22 60 10 50M178 60l12-10M100 14V4" ${thin}/>`,
+
+  // A ball of thread, coming undone.
+  mind: `
+    <circle cx="86" cy="92" r="62" fill="#ff9db3" ${line}/>
+    <path d="M36 66c30-20 72-18 100 8M28 96c34-22 84-20 118 8M36 128c26-20 68-20 98 2M66 36c-18 34-18 78 2 114M104 34c18 34 18 78 2 114" ${thin}/>
+    <path d="M128 138c14 20 34 34 52 20s-2-38-16-24 2 44 26 38" ${thin}/>`,
+
+  // The moon, and something to move in.
+  body: `
+    <path d="M150 74A54 54 0 1 1 90 14a42 42 0 0 0 60 60z" fill="#ffd25e" ${line}/>
+    <path d="M22 112c12 10 28 8 40-6l40 30 46 12c18 4 30 16 30 34H22z" fill="#5fddb0" ${line}/>
+    <path d="M22 160h154" ${thin}/>
+    <path d="M78 120l-12 14M94 132l-12 14" ${thin}/>`,
+
+  // Something to hold on to.
+  talking: `
+    <circle cx="100" cy="100" r="82" fill="#fff6ea" ${line}/>
+    <path d="M58 30a82 82 0 0 1 84 0l-22 38a38 38 0 0 0-40 0zM170 58a82 82 0 0 1 0 84l-38-22a38 38 0 0 0 0-40zM142 170a82 82 0 0 1-84 0l22-38a38 38 0 0 0 40 0zM30 142a82 82 0 0 1 0-84l38 22a38 38 0 0 0 0 40z" fill="#ff7d92" ${line}/>
+    <circle cx="100" cy="100" r="38" fill="#7db7ff" ${line}/>`,
+
+  // A first aid box.
+  aid: `
+    <path d="M70 58V44a14 14 0 0 1 14-14h32a14 14 0 0 1 14 14v14" ${thin}/>
+    <path d="M32 58h136a14 14 0 0 1 14 14v90a14 14 0 0 1-14 14H32a14 14 0 0 1-14-14V72a14 14 0 0 1 14-14z" fill="#ff7d92" ${line}/>
+    <circle cx="100" cy="117" r="42" fill="#fff6ea" ${line}/>
+    <path d="M90 90h20v17h17v20h-17v17H90v-17H73v-20h17z" fill="#5fddb0" ${line}/>`,
+
+  // A post with a sign each way.
+  routes: `
+    <path d="M92 20h16v166H92z" fill="#ff9a4d" ${line}/>
+    <path d="M64 34h88l28 24-28 24H64z" fill="#ffd25e" ${line}/>
+    <path d="M136 94H48l-28 24 28 24h88z" fill="#5fddb0" ${line}/>
+    <path d="M84 58h52M64 118h52" ${thin}/>
+    <path d="M62 186h76" ${thin}/>`,
+
+  // An idea, taking root.
+  starting: `
+    <path d="M70 126c0-20-26-30-26-62a56 56 0 0 1 112 0c0 32-26 42-26 62z" fill="#ffd25e" ${line}/>
+    <path d="M100 124V84M100 92c-2-18-14-26-30-26 0 18 12 28 30 26zM100 84c2-16 12-24 28-24 0 16-10 26-28 24z" fill="#5fddb0" ${line}/>
+    <path d="M70 126h60v22H70z" fill="#fff6ea" ${line}/>
+    <path d="M78 148h44l-6 22H84z" fill="#fff6ea" ${line}/>
+    <path d="M92 184h16" ${thin}/>`,
+
+  // An order, packed and ready.
+  running: `
+    <path d="M22 66l78-36 78 36v88l-78 36-78-36z" fill="#ff9a4d" ${line}/>
+    <path d="M22 66l78 36 78-36M100 102v88" ${thin}/>
+    <path d="M60 48l78 36v34l24-11V73L84 37z" fill="#fff6ea" ${line}/>
+    <circle cx="58" cy="134" r="24" fill="#5fddb0" ${line}/>
+    <path d="m47 135 8 8 14-17" ${thin}/>`,
+
+  // The long way up, and a flag at the top.
+  lasting: `
+    <path d="M10 180l58-92 30 44 34-72 58 120z" fill="#7db7ff" ${line}/>
+    <path d="M132 60l-19 40 14 10 12-10 12 12 8-10z" fill="#fff6ea" ${line}/>
+    <path d="M132 60V16" ${thin}/>
+    <path d="M132 16h40l-10 14 10 14h-40z" fill="#ff7d92" ${line}/>
+    <path d="M44 180c10-24 40-18 50-34s26-10 32-28" fill="none" stroke="#fff6ea" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>`,
+
   // A phone, with a lock on it.
   online: `
     <path d="M58 12h84a16 16 0 0 1 16 16v144a16 16 0 0 1-16 16H58a16 16 0 0 1-16-16V28a16 16 0 0 1 16-16z" fill="#7db7ff" ${line}/>

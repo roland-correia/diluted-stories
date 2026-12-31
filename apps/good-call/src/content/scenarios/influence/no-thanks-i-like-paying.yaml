@@ -1,0 +1,21 @@
+set: influence
+category: nudges
+order: 4
+minAge: 13
+title: "\"No thanks, I like paying more\""
+topic: "Buttons that shame you"
+draft: false
+scene: bedroom
+situation: "A pop-up has a huge green button: \"YES, SEND ME DEALS!\" Under it, in tiny grey letters: \"No thanks, I like paying more.\""
+question: "What is the best call?"
+options:
+  - text: "Press the small one. It's only a button."
+    call: best
+    why: "It's worded to make you feel silly for saying no. Nobody is watching, and it means the same as \"No\"."
+  - text: "Press the big one, and unsubscribe later."
+    call: risky
+    why: "Now there's an email every day, each one with something to buy. Later has a way of not coming."
+  - text: "Close the whole tab."
+    call: okay
+    why: "That works too. You also lose the page you came for."
+principle: "If a button tries to make you feel bad for saying no, say no."

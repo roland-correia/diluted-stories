@@ -1,0 +1,21 @@
+set: facts
+category: numbers
+order: 4
+minAge: 13
+title: "Breakfast and grades"
+topic: "Cause"
+draft: false
+scene: school
+situation: "A post says teenagers who eat breakfast get better grades, \"so breakfast makes you smarter\"."
+question: "What is the best call?"
+options:
+  - text: "It's proved, then. Breakfast makes you smarter."
+    call: risky
+    why: "The two go together. That doesn't show that one makes the other happen."
+  - text: "Something else could be behind both."
+    call: best
+    why: "A calm home, enough sleep and enough money could each lead to breakfast and to better grades. To find out, you'd have to test it."
+  - text: "It can't be true. Loads of clever people skip breakfast."
+    call: okay
+    why: "A few people you know can't settle it either way. The breakfast part could be right, and it hasn't been shown here."
+principle: "Two things that go together don't always cause each other."

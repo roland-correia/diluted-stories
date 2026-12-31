@@ -1,0 +1,21 @@
+set: mind
+category: thoughts
+order: 3
+minAge: 13
+title: "The dropped tray"
+topic: "Being hard on yourself"
+draft: false
+scene: cafe
+situation: "You dropped a whole tray of glasses at work. An hour later, you're still calling yourself useless."
+question: "What is the best call?"
+options:
+  - text: "Turn it into a joke."
+    call: okay
+    why: "Laughing with people can break the tension. If you're still calling yourself useless underneath the joke, that part needs answering too."
+  - text: "Go back over how it happened, again and again, so that it can't happen next time."
+    call: risky
+    why: "Going over it doesn't teach your hands anything. It makes you tense, and tense people drop trays."
+  - text: "Ask what you'd say to a friend who dropped it, and say that to yourself."
+    call: best
+    why: "You'd probably say \"It happens, are you OK?\" You'd mean it, and it's just as true about you."
+principle: "Talk to yourself the way you'd talk to a friend."

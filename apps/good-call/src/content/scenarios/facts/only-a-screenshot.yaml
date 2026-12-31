@@ -1,0 +1,21 @@
+set: facts
+category: sources
+order: 4
+minAge: 13
+title: "Only a screenshot"
+topic: "Finding the original"
+draft: false
+scene: school
+situation: "Someone posts a screenshot of a BBC headline: every school in the country will close early on Friday. There's no link."
+question: "What is the best call?"
+options:
+  - text: "Ask the person who posted it where they got it."
+    call: okay
+    why: "A fair question. They probably got it from someone else, who got it from someone else."
+  - text: "Go to the BBC's own site, and look for it there."
+    call: best
+    why: "If it's real, it will be there. If it isn't, you've found out in less than a minute."
+  - text: "Send it on, as it has the BBC's logo on it."
+    call: risky
+    why: "Anyone can make a picture of a headline, logo and all. That's why there's no link."
+principle: "A screenshot isn't a source. Find the real page."

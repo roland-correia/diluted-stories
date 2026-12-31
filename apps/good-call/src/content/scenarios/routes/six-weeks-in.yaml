@@ -1,0 +1,21 @@
+set: routes
+category: changing
+order: 1
+minAge: 16
+title: "Six weeks in"
+topic: "The wrong choice"
+draft: false
+scene: school
+situation: "You're six weeks into college, and you dread going in every morning."
+question: "What is the best call?"
+options:
+  - text: "Tell your tutor you're thinking of switching, and ask what the deadline is."
+    call: best
+    why: "Colleges deal with this every autumn. There's often a cut-off for moving to something else, so ask while it's still open."
+  - text: "Stop going, and see what happens."
+    call: risky
+    why: "You'd lose your place and your options together. Switching keeps you in, and leaving on purpose is better than drifting out."
+  - text: "Give it until the end of term."
+    call: okay
+    why: "Some things do get better once you've settled. Find out the deadline first, though, or waiting will make the choice for you."
+principle: "Changing your mind early is cheap. Ask before the door closes."

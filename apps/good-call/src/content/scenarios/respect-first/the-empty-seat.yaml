@@ -1,0 +1,21 @@
+set: respect
+category: bullying
+order: 3
+minAge: 13
+title: "The empty seat"
+topic: "When it's someone else"
+draft: false
+scene: school
+situation: "When Idris sits down at lunch, everyone at your table gets up and moves. Nobody says anything to him. It has been going on for weeks."
+question: "What is the best call?"
+options:
+  - text: "Stay out of it. Nobody has actually said anything bad."
+    call: risky
+    why: "Leaving someone out on purpose is bullying too. If nobody does anything, he'll think that everyone agrees with it."
+  - text: "Tell your friends that what they're doing is cruel."
+    call: okay
+    why: "It's true, and it's brave. It can also turn into a row about you, while Idris still eats alone. Sit with him as well."
+  - text: "Go and sit with him, and talk about something normal."
+    call: best
+    why: "Bullied pupils said that company helped them more than someone taking on the bullies. You don't need a speech. You only need to be there."
+principle: "You don't have to take on a bully to help someone. Sit with them, listen, and help them to tell an adult."

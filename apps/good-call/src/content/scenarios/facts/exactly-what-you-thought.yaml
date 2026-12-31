@@ -1,0 +1,21 @@
+set: facts
+category: sharing
+order: 2
+minAge: 13
+title: "Exactly what you thought"
+topic: "Checking before you share"
+draft: false
+scene: bedroom
+situation: "A post makes people you can't stand look ridiculous. It's just what you always thought about them, and your thumb is on Share."
+question: "What is the best call?"
+options:
+  - text: "Share it, with \"not sure if this is true\"."
+    call: okay
+    why: "People remember the story and forget the note. If you're not sure, it's better to find out first."
+  - text: "Share it. It's too good not to."
+    call: risky
+    why: "We check the things we don't want to believe, and wave through the things we do. That makes this the one to check."
+  - text: "Stop, and ask yourself if it's true."
+    call: best
+    why: "One question helps. Across 20 studies, people reminded to think about whether news was true were less willing to share false headlines."
+principle: "The post you most want to share is the one to check."

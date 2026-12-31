@@ -1,0 +1,21 @@
+set: machines
+category: answers
+order: 2
+minAge: 13
+title: "\"Are you sure?\""
+topic: "When it changes its mind"
+draft: false
+scene: desk
+situation: "A chatbot tells you a fact. You type \"Are you sure?\" It says sorry, and gives you a different answer."
+question: "What have you learned?"
+options:
+  - text: "It goes along with you, so you need to check somewhere else."
+    call: best
+    why: "Researchers tested five of them, and all five tended to agree with the person, even when the person was wrong."
+  - text: "The second answer is the right one, because it thought about it again."
+    call: risky
+    why: "It changed because you doubted it, not because it looked anything up. The first might have been right."
+  - text: "You should ask it a third time."
+    call: okay
+    why: "Two out of three isn't a check when it's the same machine guessing each time."
+principle: "It changes its answer to suit you. A fact doesn't."

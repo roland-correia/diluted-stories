@@ -1,0 +1,21 @@
+set: facts
+category: theories
+order: 3
+minAge: 13
+title: "Chips in the vaccine"
+topic: "Talking about it"
+draft: false
+scene: kitchen
+situation: "Over dinner, your uncle says that vaccines have tracking chips in them. Everyone goes quiet."
+question: "What is the best call?"
+options:
+  - text: "Tell him that's the stupidest thing you've ever heard."
+    call: risky
+    why: "Now he has to defend it in front of everyone, and it's about pride. He'll leave more sure than he came."
+  - text: "Read him a fact-check from your phone."
+    call: okay
+    why: "The facts are on your side. Facts alone rarely shift a belief like this, because it's often about feeling safe or in control."
+  - text: "Later, ask him how he came across it, and listen."
+    call: best
+    why: "Asking first tells you what he's really worried about. People think again with someone they trust, and hardly ever in front of a crowd."
+principle: "Ask before you argue. You're trying to reach him, not to win."

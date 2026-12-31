@@ -1,0 +1,21 @@
+set: lasting
+category: setbacks
+order: 2
+minAge: 13
+title: "Closing down"
+topic: "Stopping well"
+draft: false
+scene: desk
+situation: "You've decided to stop. You have six orders to send, and you owe a printer £40."
+question: "What is the best call?"
+options:
+  - text: "Take your page down today, so that nobody else can send you an order."
+    call: okay
+    why: "It's a relief, and people who have paid will think you've run off with their money. Finish the orders first."
+  - text: "Leave the page up and stop answering."
+    call: risky
+    why: "Someone will order, pay and wait. You'd owe them their money back, and an explanation."
+  - text: "Send the orders, pay the printer, and write down what you learned."
+    call: best
+    why: "People will remember how you finished. In the UK, about six in ten new businesses close within five years, and plenty of their owners start another one, better."
+principle: "Finish it properly. You may want to do it again."

@@ -1,0 +1,21 @@
+set: starting
+category: funding
+order: 2
+minAge: 13
+title: "Money from your uncle"
+topic: "Borrowing from family"
+draft: false
+scene: living
+situation: "Your uncle offers to lend you £300 to get started. \"Don't worry about the details,\" he says."
+question: "What is the best call?"
+options:
+  - text: "Take it, and don't mention that it might not work."
+    call: risky
+    why: "He'll find out the hard way, and you'll be avoiding him at weddings. Tell him the risk before he says yes."
+  - text: "Take it, and pay him back when you can."
+    call: okay
+    why: "You mean it, and so does he. \"When you can\" is how families end up not speaking, because each of you has a different date in mind."
+  - text: "Write down how much, when you'll pay it back, and what happens if it fails."
+    call: best
+    why: "Half a page is enough. It protects the money, and it protects the two of you even more."
+principle: "Write it down, most of all with people you love."

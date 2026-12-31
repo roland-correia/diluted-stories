@@ -101,6 +101,14 @@ test('everyday words find the right thing', () => {
     dyslexia: 'disability/adjustments',
     wheelchair: 'disability/access',
     racist: 'racism/everyday',
+    bullied: 'respect/bullying',
+    vape: 'body/drugs',
+    drugs: 'body/drugs',
+    weed: 'body/drugs',
+    cyberbullying: 'respect/bullying',
+    propaganda: 'facts/sharing',
+    doomscrolling: 'influence/feeds',
+    cooking: 'running/rules',
     tantrum: 'parent-toddler/feelings',
     tantrums: 'parent-toddler/feelings',
     'potty training': 'parent-toddler/growing',
@@ -121,6 +129,9 @@ test('the closest comes first', () => {
   assert.equal(ids('exam')[0], 'study/exams');
   assert.equal(ids('debt')[0], 'budgeting/debt');
   assert.equal(ids('interview')[0].split('/')[0], 'interview');
+  // The words together come before the same words apart: "fake texts" and "news".
+  assert.equal(ids('fake news')[0], 'facts/sources');
+  assert.equal(ids('bullying')[0], 'respect/bullying');
 });
 
 test('a word has to be the start of a word', () => {
@@ -180,6 +191,7 @@ test('someone in trouble is shown who to call', () => {
   assert.equal(find('suicidl', adult).items.length, 0);
   const numbers = HELP_NOW.text.flatMap((line: string) => pieces(line).flatMap(({ phone }: { phone?: string }) => (phone ? [phone] : [])));
   assert.deepEqual(numbers, ['116123', '08001111']);
+  assert.ok(HELP_NOW.text.some((line: string) => pieces(line).some(({ web }: { web?: string }) => web === 'https://findahelpline.com/')), 'somewhere to turn outside the UK');
 });
 
 test('a search is quick', () => {

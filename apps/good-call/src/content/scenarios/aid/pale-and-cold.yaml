@@ -1,0 +1,21 @@
+set: aid
+category: bleeding
+order: 3
+minAge: 13
+title: "Pale and cold"
+topic: "Shock"
+draft: false
+scene: street
+situation: "You've been pressing on a bad cut, and the bleeding has slowed. Now she's gone pale, cold and clammy, and she's breathing fast."
+question: "What is the best call?"
+options:
+  - text: "Sit her up, and put a coat round her shoulders."
+    call: okay
+    why: "Keeping her warm is right. Lying down with her legs raised helps the blood get to where it's needed most."
+  - text: "Get her a hot, sweet drink, and wait for the colour to come back to her face."
+    call: risky
+    why: "These are signs of shock, which can kill. It won't pass by itself, and she may need an operation, so nothing to eat or drink."
+  - text: "Lay her down with her legs raised, keep her warm, and call 999."
+    call: best
+    why: "After losing blood, the body can go into shock. It's an emergency, even if the cut looks better. Tell the call handler exactly what you see."
+principle: "Pale, cold and clammy after bleeding is an emergency. Lie them down and call 999."

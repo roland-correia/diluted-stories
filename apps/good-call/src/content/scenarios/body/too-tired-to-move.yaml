@@ -1,0 +1,21 @@
+set: body
+category: moving
+order: 2
+minAge: 13
+title: "Too tired to move"
+topic: "Getting started"
+draft: false
+scene: living
+situation: "It's been a bad day, and you feel drained. All you want is the sofa."
+question: "What is the best call?"
+options:
+  - text: "Go for ten minutes, and stop there if you want to."
+    call: best
+    why: "Ten minutes is small enough to start, even on a bad day. A short walk can lift your mood, and most people find they carry on."
+  - text: "Skip it until you have more energy."
+    call: risky
+    why: "Doing nothing doesn't always rest you. After a hard day, moving a little often gives you energy back."
+  - text: "Rest now, and promise yourself a full hour tomorrow to make up for it."
+    call: okay
+    why: "Rest is fine. An hour is a big ask of someone this tired, though, and big promises are the easiest to break."
+principle: "Make it small enough that you can do it on your worst day."

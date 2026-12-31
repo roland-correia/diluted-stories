@@ -1,0 +1,21 @@
+set: machines
+category: answers
+order: 3
+minAge: 13
+title: "Why make it up?"
+topic: "How chatbots work"
+draft: false
+scene: school
+situation: "A chatbot tells you about a book that doesn't exist. You wonder why it would do that."
+question: "What is going on?"
+options:
+  - text: "It's broken, and somebody will have to fix it before you can use it again."
+    call: okay
+    why: "They are getting better. Even a working one does this, because of how it's made."
+  - text: "It's lying to you."
+    call: risky
+    why: "Lying means knowing the truth. It isn't hiding anything from you: it can't tell that it's wrong."
+  - text: "It writes what is likely to come next, and guesses when it isn't sure."
+    call: best
+    why: "It learned from being marked on its answers, and a guess scores more than \"I don't know\". So it guesses, and sounds just as sure."
+principle: "It's built to answer. Checking is your job."

@@ -1,0 +1,21 @@
+set: respect
+category: bullying
+order: 4
+minAge: 13
+title: "Forty messages"
+topic: "Online"
+draft: false
+scene: bedroom
+situation: "An account with no name messages you every night to say that nobody likes you. There are forty messages now, and you just want them gone."
+question: "What is the best call?"
+options:
+  - text: "Take screenshots, then block it, report it and tell someone."
+    call: best
+    why: "The screenshots are your proof, and blocking stops more from arriving. Telling someone means that you aren't dealing with it on your own at night."
+  - text: "Block the account, and delete every message it sent."
+    call: okay
+    why: "Blocking is right. Once the messages are gone, though, it's harder for a school, an app or the police to do anything about them."
+  - text: "Write back, and try to find out which of them it is."
+    call: risky
+    why: "Of course you want to know. But a reply shows them that it's working, and anything you write can be passed around too."
+principle: "Keep it, block it, and tell someone. Don't delete the proof."

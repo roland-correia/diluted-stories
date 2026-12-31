@@ -1,0 +1,21 @@
+set: machines
+category: answers
+order: 1
+minAge: 13
+title: "The box at the top"
+topic: "AI summaries"
+draft: false
+scene: train
+situation: "You need to know if your railcard works before 10am. You search, and an AI summary at the top says yes."
+question: "What is the best call?"
+options:
+  - text: "Go by that, as it's at the top of the page."
+    call: risky
+    why: "In 2026, nearly half of 8 to 17-year-olds who read these thought they were always right. They aren't, and it's you who pays the fare."
+  - text: "Open the railcard's own page and check."
+    call: best
+    why: "The summary is a quick guess at what the pages say. The page that sets the rule is one tap further down."
+  - text: "Search again, using different words."
+    call: okay
+    why: "You'd get another summary, made the same way. If the two disagree, you still need the page itself."
+principle: "A summary tells you where to look. The page tells you the answer."

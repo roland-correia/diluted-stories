@@ -5,21 +5,21 @@ uses them as a person would: it taps every space, tab, module, answer, game, art
 setting, and checks what shows, what is saved, that nothing is cut off or wider than the screen, that nothing
 is too small to tap, and that there are no errors.
 
-**34,378 checks passed, 0 failed.**
+**51,372 checks passed, 0 failed.**
 
 | What | Passed | Failed |
 | --- | --- | --- |
-| Website: every page, at three sizes | 549 | 0 |
+| Website: every page, at three sizes | 834 | 0 |
 | Website: a first visit, a teenager, old addresses | 122 | 0 |
 | Website: the reader's own text up to twice its size, on phones | 528 | 0 |
-| App: every space, tab, article, opportunity, scam and setting (375, dark) | 1,498 | 0 |
-| App: every space, tab, article, opportunity, scam and setting (320, light) | 1,498 | 0 |
-| App: every module, start to finish (375, dark, part 0/3) | 778 | 0 |
-| App: every module, start to finish (375, dark, part 1/3) | 765 | 0 |
-| App: every module, start to finish (375, dark, part 2/3) | 791 | 0 |
-| App: every module, start to finish (320, light, part 0/3) | 778 | 0 |
-| App: every module, start to finish (320, light, part 1/3) | 765 | 0 |
-| App: every module, start to finish (320, light, part 2/3) | 791 | 0 |
+| App: every space, tab, article, opportunity, scam and setting (375, dark) | 2,121 | 0 |
+| App: every space, tab, article, opportunity, scam and setting (320, light) | 2,121 | 0 |
+| App: every module, start to finish (375, dark, part 0/3) | 1,227 | 0 |
+| App: every module, start to finish (375, dark, part 1/3) | 1,187 | 0 |
+| App: every module, start to finish (375, dark, part 2/3) | 1,200 | 0 |
+| App: every module, start to finish (320, light, part 0/3) | 1,227 | 0 |
+| App: every module, start to finish (320, light, part 1/3) | 1,187 | 0 |
+| App: every module, start to finish (320, light, part 2/3) | 1,200 | 0 |
 | App: games, every level, right and wrong: patterns,numbers (375, dark) | 782 | 0 |
 | App: games, every level, right and wrong: patterns,numbers (320, light) | 782 | 0 |
 | App: games with the phone's own text at twice its size: patterns,numbers (320, light) | 782 | 0 |
@@ -41,12 +41,24 @@ is too small to tap, and that there are no errors.
 | App: games, every level, right and wrong: detective,signals,safety (375, dark) | 1,173 | 0 |
 | App: games, every level, right and wrong: detective,signals,safety (320, light) | 1,173 | 0 |
 | App: games with the phone's own text at twice its size: detective,signals,safety (320, light) | 1,173 | 0 |
+| App: games, every level, right and wrong: odds,profit (375, dark) | 782 | 0 |
+| App: games, every level, right and wrong: odds,profit (320, light) | 782 | 0 |
+| App: games with the phone's own text at twice its size: odds,profit (320, light) | 782 | 0 |
+| App: games, every level, right and wrong: founder,reframe,rescue (375, dark) | 1,173 | 0 |
+| App: games, every level, right and wrong: founder,reframe,rescue (320, light) | 1,173 | 0 |
+| App: games with the phone's own text at twice its size: founder,reframe,rescue (320, light) | 1,173 | 0 |
 | App: games, every level, right and wrong: fairness,words-relationships,words-money (375, dark) | 1,173 | 0 |
 | App: games, every level, right and wrong: fairness,words-relationships,words-money (320, light) | 1,173 | 0 |
 | App: games with the phone's own text at twice its size: fairness,words-relationships,words-money (320, light) | 1,173 | 0 |
 | App: games, every level, right and wrong: words-work,words-parenting,words-equality (375, dark) | 1,173 | 0 |
 | App: games, every level, right and wrong: words-work,words-parenting,words-equality (320, light) | 1,173 | 0 |
 | App: games with the phone's own text at twice its size: words-work,words-parenting,words-equality (320, light) | 1,173 | 0 |
+| App: games, every level, right and wrong: words-wellbeing,words-business,words-media (375, dark) | 1,173 | 0 |
+| App: games, every level, right and wrong: words-wellbeing,words-business,words-media (320, light) | 1,173 | 0 |
+| App: games with the phone's own text at twice its size: words-wellbeing,words-business,words-media (320, light) | 1,173 | 0 |
+| App: games, every level, right and wrong: charts,labels,headlines (375, dark) | 1,173 | 0 |
+| App: games, every level, right and wrong: charts,labels,headlines (320, light) | 1,173 | 0 |
+| App: games with the phone's own text at twice its size: charts,labels,headlines (320, light) | 1,173 | 0 |
 | App: the largest text, roomy and still (320, light) | 146 | 0 |
 | App: the phone's own text at twice its size (375, dark) | 146 | 0 |
 | App: the phone's own text at twice its size, and the largest here (320, light) | 146 | 0 |

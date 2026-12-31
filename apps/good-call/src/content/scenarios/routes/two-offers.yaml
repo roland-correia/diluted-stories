@@ -1,0 +1,21 @@
+set: routes
+category: apprenticeships
+order: 3
+minAge: 16
+title: "Two offers"
+topic: "Choosing between them"
+draft: false
+scene: desk
+situation: "You've been offered two apprenticeships in the same trade. One pays 90p an hour more."
+question: "What is the best way to choose?"
+options:
+  - text: "Take the one that pays more."
+    call: risky
+    why: "The extra 90p is real. If the training is poor, though, you could finish with a certificate and not much else."
+  - text: "Take the one that's closer to home, as you'll be going there every day."
+    call: okay
+    why: "Travel costs time and money, so it counts. It shouldn't be the only thing that does."
+  - text: "Ask both what past apprentices are doing now."
+    call: best
+    why: "It's the best clue to what you'll get out of it. If most were kept on, or left for good jobs, the training works. If nobody can tell you, that's an answer too."
+principle: "Choose where it takes you, then look at the pay."

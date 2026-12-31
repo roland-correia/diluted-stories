@@ -1,0 +1,21 @@
+set: talking
+category: friends
+order: 1
+minAge: 13
+title: "\"I'm fine\""
+topic: "Noticing a change"
+draft: false
+scene: park
+situation: "Your friend has gone quiet and stopped coming out. When you ask, they say, \"I'm fine.\""
+question: "What is the best call?"
+options:
+  - text: "\"You don't seem yourself lately. I'm around if you want to talk, or just hang out.\""
+    call: best
+    why: "You've said what you noticed, without pushing. Now they know the door is open, and that they don't have to talk to walk through it."
+  - text: "\"Cheer up, it can't be that bad!\""
+    call: risky
+    why: "It's meant kindly, and it tells them you'd rather they were fine. People who hear that tend to say less next time."
+  - text: "Leave them to it until they're ready."
+    call: okay
+    why: "Giving space is kind. They may take it to mean that nobody noticed, though, so say something first, then give them space."
+principle: "Say what you noticed, then stay around."

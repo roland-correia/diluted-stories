@@ -1,0 +1,21 @@
+set: influence
+category: nudges
+order: 2
+minAge: 16
+title: "Free for a week"
+topic: "Free trials"
+draft: false
+scene: living
+situation: "A music app is free for seven days, and then £10.99 a month. It wants your card now."
+question: "What is the best call?"
+options:
+  - text: "Wait for the email that says the trial is ending."
+    call: okay
+    why: "From 1 January 2027, UK firms have to send one for most new subscriptions. It's still easy to miss."
+  - text: "Sign up. You'll remember to cancel it before the week is over."
+    call: risky
+    why: "Nearly everybody thinks so. Two forgotten months is £21.98."
+  - text: "Put the last free day in your calendar before you sign up."
+    call: best
+    why: "Now you'll decide on time, whatever they send you. If you haven't used it much by then, that's your answer."
+principle: "Before you start a free trial, know the day it stops being free."

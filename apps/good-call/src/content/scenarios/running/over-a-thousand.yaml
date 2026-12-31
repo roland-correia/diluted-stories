@@ -1,0 +1,21 @@
+set: running
+category: records
+order: 2
+minAge: 13
+title: "Over a thousand"
+topic: "Telling the tax office"
+draft: false
+scene: desk
+situation: "You live in the UK. You've made £1,240 from tutoring since April, on top of nothing else."
+question: "What do you need to do?"
+options:
+  - text: "Nothing. It's only pocket money."
+    call: risky
+    why: "It has gone past the point where you have to tell HMRC. Being young, or doing it part-time, doesn't change that."
+  - text: "Register for Self Assessment, and keep records of what came in and out."
+    call: best
+    why: "In the UK, you have to register if you take more than £1,000 from trading in a tax year. That doesn't always mean paying tax. The government plans to raise it to £3,000 from April 2027, so check GOV.UK for the limit now."
+  - text: "Wait for HMRC to write to you, as they'll know if you've gone over the limit."
+    call: okay
+    why: "They might, and by then it could be late. It's your job to tell them, and there can be a penalty if you don't."
+principle: "Past the limit, you tell them. They don't have to find you."

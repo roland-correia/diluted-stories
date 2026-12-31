@@ -1,0 +1,21 @@
+set: routes
+category: choosing
+order: 1
+minAge: 13
+title: "What everyone expects"
+topic: "Your family's plan"
+draft: false
+scene: kitchen
+situation: "Everyone in your family expects you to go to university. You're not sure you want to, and you haven't told them."
+question: "What is the best call?"
+options:
+  - text: "Find out about two or three routes, then show them what you found."
+    call: best
+    why: "It's easier to talk about a plan than about a no. Real pay, real entry requirements and a real next step answer most of what they're worried about."
+  - text: "Go along with it for now, and hope that you'll like it once you've started."
+    call: risky
+    why: "Three years and a lot of money is a big way to avoid one awkward talk. It's far easier to change direction now than later."
+  - text: "Tell them you're not going."
+    call: okay
+    why: "It's honest. Without anything in its place, though, all they'll hear is no. Bring what you might do instead."
+principle: "Bring a plan, not only a no."

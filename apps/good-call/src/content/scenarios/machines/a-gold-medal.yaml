@@ -1,0 +1,21 @@
+set: machines
+category: pictures
+order: 4
+minAge: 13
+title: "Put her in it"
+topic: "Using someone's face"
+draft: false
+scene: bedroom
+situation: "You've made an AI picture of your friend Priya winning a gold medal. It's funny, and it's kind. You want to post it."
+question: "What is the best call?"
+options:
+  - text: "Post it. It's a nice picture."
+    call: risky
+    why: "It's her face, and she hasn't seen it. She may not want it out there, however kind it is."
+  - text: "Ask her first, and say it was made with AI."
+    call: best
+    why: "It's her face, so it's her choice. Saying it's made up means that nobody is misled further down the line."
+  - text: "Post it with a laughing face, so that everybody knows it's a joke."
+    call: okay
+    why: "Your friends will get it. Once it's shared, the laughing face doesn't always go with it."
+principle: "Ask before you use someone's face, and say when a picture is made up."

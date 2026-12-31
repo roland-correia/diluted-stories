@@ -1,0 +1,21 @@
+set: routes
+category: choosing
+order: 2
+minAge: 13
+title: "No idea at all"
+topic: "Not knowing what you want"
+draft: false
+scene: school
+situation: "Everyone keeps asking what you want to be. You have no idea."
+question: "What is the best call?"
+options:
+  - text: "Take a careers quiz online."
+    call: okay
+    why: "It can throw up a job you'd never heard of. Treat it as a list of things to look into, not as an answer."
+  - text: "Pick something that sounds impressive, so that they're happy and stop asking you."
+    call: risky
+    why: "It ends the questions and starts a plan you don't care about. \"I'm still finding out\" is a perfectly good answer."
+  - text: "Notice what you like doing, and try one thing connected to it for a day."
+    call: best
+    why: "You find out what suits you by doing it, not by thinking about it. A day of helping out tells you more than a month of wondering."
+principle: "You don't need the answer yet. You need the next thing to try."

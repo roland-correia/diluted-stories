@@ -1,0 +1,21 @@
+set: influence
+category: ads
+order: 1
+minAge: 13
+title: "\"Thank you to...\""
+topic: "Hidden adverts"
+draft: false
+scene: bedroom
+situation: "A creator you like loves her new headphones. Right at the end, in small letters, it says: \"thank you to the brand #gifted\"."
+question: "What are you looking at?"
+options:
+  - text: "Her honest opinion. She seems to mean it."
+    call: okay
+    why: "She might. She also got something for saying it, and you should be told that first, not last."
+  - text: "Something she bought herself, as it doesn't say \"advert\"."
+    call: risky
+    why: "In the UK, a gift counts as payment, and the post has to say it's an ad. A hidden thank you isn't enough."
+  - text: "An advert. She was given them."
+    call: best
+    why: "Free things count as payment under UK rules, and \"Ad\" should be easy to see at the start. In a UK study in 2026, only around half of people were sure when they were looking at one."
+principle: "Ask what they got for saying it."

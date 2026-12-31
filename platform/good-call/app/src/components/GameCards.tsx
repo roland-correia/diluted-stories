@@ -70,7 +70,7 @@ export function GameList({ space, onResearch }: { space: SpaceId; onResearch?: (
   return (
     <>
       {mixed.some((game) => game.space === space) ? (
-        <Banner small colours={bannerOf(space)} art={art.mix} title="Mix" text={done ? 'Done for today' : 'Five questions about work and money'} onPress={() => nav.push({ name: 'game', id: 'mix' })} />
+        <Banner small colours={bannerOf(space)} art={art.mix} title="Mix" text={done ? 'Done for today' : 'Five questions on work, money and business'} onPress={() => nav.push({ name: 'game', id: 'mix' })} />
       ) : null}
       {gamesOf(space).map((game) => (
         <GameCard key={game.id} game={game} />

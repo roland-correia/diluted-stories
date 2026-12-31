@@ -22,6 +22,7 @@ import {
   art,
   challengeOf,
   challengeScore,
+  chartValue,
   dayKey,
   describe,
   explain,
@@ -252,6 +253,7 @@ export function GameScreen({ id }: { id: Play }) {
         </T>
       ))}
       {q.table ? <TableView table={q.table} /> : null}
+      {q.chart ? <ChartView chart={q.chart} /> : null}
       {q.chat ? <Talk chat={q.chat} message={q.game !== 'customers'} /> : null}
       {q.figures ? <Figures figures={q.figures} /> : null}
       {q.kind === 'rota' ? <Bullets items={q.clues.map((c) => c.text)} /> : null}
@@ -349,7 +351,7 @@ function Intro({ id }: { id: Play }) {
           ))}
         </Disclosure>
       ) : null}
-      {game && note && ['money', 'parenting'].includes(space) ? <Fine>{note}</Fine> : null}
+      {game && note && ['wellbeing', 'money', 'business', 'media', 'parenting'].includes(space) ? <Fine>{note}</Fine> : null}
     </>
   );
 }
@@ -470,6 +472,36 @@ function Figures({ figures: { items } }: { figures: { items: Figure[]; grid: boo
         <T size="xl" w={700} color={t.accent} lh={1.2}>
           ?
         </T>
+      </View>
+    </View>
+  );
+}
+
+/** Bars across, each with its number. A scale that doesn't start at 0 says where it does start. */
+function ChartView({ chart }: { chart: NonNullable<GameQuestion['chart']> }) {
+  const t = useTheme();
+  const small = { size: 'sm', lh: 1.4, color: t.muted } as const;
+  return (
+    <View style={{ borderRadius: 18, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface, paddingHorizontal: t.rem * 0.9, paddingVertical: 12, gap: t.rem * 0.7 }}>
+      <T size="sm" w={700} lh={1.4}>
+        {chart.caption}
+      </T>
+      {chart.bars.map((bar) => (
+        <View key={bar.label} accessible accessibilityLabel={`${bar.label}: ${chartValue(chart, bar.value)}`} style={{ gap: 3 }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: 12 }}>
+            <T lh={1.4}>{bar.label}</T>
+            <T lh={1.4} w={700}>
+              {chartValue(chart, bar.value)}
+            </T>
+          </View>
+          <View style={{ height: t.rem * 0.9, borderTopRightRadius: 7, borderBottomRightRadius: 7, backgroundColor: t.surface2, overflow: 'hidden' }}>
+            <View style={{ width: `${((bar.value - chart.from) / (chart.to - chart.from)) * 100}%`, height: '100%', borderTopRightRadius: 7, borderBottomRightRadius: 7, backgroundColor: t.accent }} />
+          </View>
+        </View>
+      ))}
+      <View accessible accessibilityLabel={`The scale goes from ${chart.from} to ${chartValue(chart, chart.to)}`} style={{ flexDirection: 'row', justifyContent: 'space-between', borderTopWidth: 2, borderTopColor: t.muted, paddingTop: 5, marginTop: -t.rem * 0.35 }}>
+        <T {...small}>{String(chart.from)}</T>
+        <T {...small}>{chartValue(chart, chart.to)}</T>
       </View>
     </View>
   );

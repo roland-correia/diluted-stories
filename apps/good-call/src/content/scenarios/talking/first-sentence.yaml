@@ -1,0 +1,21 @@
+set: talking
+category: asking
+order: 1
+minAge: 13
+title: "The first sentence"
+topic: "Starting to talk"
+draft: false
+scene: kitchen
+situation: "You've decided to tell someone that you're not doing well. You don't know how to start."
+question: "What is the best call?"
+options:
+  - text: "\"Never mind. It's nothing.\""
+    call: risky
+    why: "It isn't nothing, or you wouldn't have started. If it slips out, you can always go back: \"Actually, it isn't nothing.\""
+  - text: "\"Do you ever feel a bit rubbish?\""
+    call: okay
+    why: "A gentle way in. It's also easy to answer with \"Yeah, all the time\" and move on, so be ready to say that you mean yourself."
+  - text: "\"I haven't felt like myself lately. Can I talk to you about it?\""
+    call: best
+    why: "It's short, it's true, and it tells them what you need. You don't have to explain everything, or know why."
+principle: "You don't need the right words. You need the first ones."

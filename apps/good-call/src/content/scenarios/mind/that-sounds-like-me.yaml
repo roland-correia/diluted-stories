@@ -1,0 +1,21 @@
+set: mind
+category: mood
+order: 4
+minAge: 13
+title: "That sounds like me"
+topic: "Diagnosing yourself"
+draft: false
+scene: bedroom
+situation: "A video lists five signs of a condition. You have three of them, and now you're sure you've got it."
+question: "What is the best call?"
+options:
+  - text: "Order the supplement in the video's link, as so many comments say it works."
+    call: risky
+    why: "Someone is making money from how sure you feel. A list of signs in a video can't tell you what's going on, and neither can a tub of tablets."
+  - text: "Watch more videos about it, to be certain."
+    call: okay
+    why: "Videos can give you words for how you feel. When psychologists checked the 100 most-watched ADHD videos on TikTok, only about half of what they said about symptoms was right."
+  - text: "Write down what fits, and take it to a GP or school nurse."
+    call: best
+    why: "Your notes are useful, and they're the start of a conversation. The same signs can have several different causes, and working out which is what they're trained to do."
+principle: "A video can start the question. It can't give you the answer."

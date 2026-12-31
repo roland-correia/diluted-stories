@@ -1,0 +1,21 @@
+set: talking
+category: asking
+order: 4
+minAge: 13
+title: "Who will they tell?"
+topic: "What stays private"
+draft: false
+scene: school
+situation: "You want to talk to a counsellor, but you're scared that everything you say will get back to your family."
+question: "What is the best call?"
+options:
+  - text: "Go, but leave out the part you're most worried about."
+    call: okay
+    why: "Talking about some of it is a start. The part you leave out is often the part they could help with most."
+  - text: "Ask them first: \"What stays between us, and when would you have to tell someone?\""
+    call: best
+    why: "It's a normal question, and they'll have an answer. Most of what you say stays private. They would tell someone if they thought you, or someone else, was at risk of serious harm."
+  - text: "Don't go."
+    call: risky
+    why: "You'd be giving up the help because of a guess. One question tells you exactly where you stand."
+principle: "You can ask what stays private before you say anything private."

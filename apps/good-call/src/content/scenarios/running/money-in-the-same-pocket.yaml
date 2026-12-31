@@ -1,0 +1,21 @@
+set: running
+category: records
+order: 1
+minAge: 13
+title: "All in one pocket"
+topic: "Keeping money separate"
+draft: false
+scene: street
+situation: "You sell at a market on Saturdays. The money goes in your pocket with everything else, and you're never sure how you've done."
+question: "What is the best call?"
+options:
+  - text: "You'll remember. It's only a small stall."
+    call: risky
+    why: "By Tuesday, nobody remembers. You could be losing money every week and feel as if you're doing fine."
+  - text: "Keep every receipt in a box, and add it up at the end of the year."
+    call: okay
+    why: "Keeping them is a good start. A year is a long time to wait to find out that something isn't working."
+  - text: "Keep it separate, and write down each sale and cost the same day."
+    call: best
+    why: "A tin and a notebook are enough. Money in, money out and what it was for tells you whether you're making anything, and it's what you'll need for tax."
+principle: "Keep it apart, and write it down the same day."

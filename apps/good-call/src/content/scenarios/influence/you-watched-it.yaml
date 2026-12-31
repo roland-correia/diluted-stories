@@ -1,0 +1,21 @@
+set: influence
+category: feeds
+order: 1
+minAge: 13
+title: "You watched to the end"
+topic: "How feeds learn"
+draft: false
+scene: bedroom
+situation: "You watched a video of a street fight to the end, because you couldn't look away. Now there are more of them."
+question: "What is the best call?"
+options:
+  - text: "Press \"Not interested\", and scroll past the next ones fast."
+    call: best
+    why: "Apps learn from what you watch, how much of it, and what you turn down. Skipping quickly tells them something as well."
+  - text: "Watch a few more of them, until the app gets bored and stops showing you them."
+    call: risky
+    why: "It doesn't get bored. Each one you finish is a request for the next."
+  - text: "Close the app for tonight, and do something else for a while."
+    call: okay
+    why: "Good for tonight. They'll be waiting tomorrow, because nothing has told it to stop."
+principle: "A feed learns from what you watch, not from what you meant to watch."

@@ -1,0 +1,21 @@
+set: facts
+category: numbers
+order: 3
+minAge: 13
+title: "Twice as tall"
+topic: "Charts"
+draft: false
+scene: living
+situation: "An advert has a chart of battery life. Their phone's bar is twice as tall as the other one. The side of the chart starts at 18 hours, not at 0."
+question: "What is the best call?"
+options:
+  - text: "Read the numbers: it's 20 hours against 19."
+    call: best
+    why: "One extra hour, dressed up as double. When a chart starts at 18, a small gap looks huge."
+  - text: "Buy theirs, as the battery lasts twice as long."
+    call: risky
+    why: "The bar is twice as tall. The battery isn't twice as good, and the chart is hoping you'll mix the two up."
+  - text: "Decide that charts can't be trusted."
+    call: okay
+    why: "Most are fine, and they're a quick way to see a lot. You only need to look at where the numbers start."
+principle: "Read the numbers, not the height of the bars."

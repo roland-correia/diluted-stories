@@ -1,0 +1,21 @@
+set: facts
+category: sources
+order: 1
+minAge: 13
+title: "It looks official"
+topic: "Checking a website"
+draft: false
+scene: desk
+situation: "A site called the Teen Health Institute says a popular drink \"damages your brain\". It has a smart logo, and its address ends in .org."
+question: "What is the best call?"
+options:
+  - text: "Read the About page to see who they are."
+    call: okay
+    why: "Worth a look, but it's the site describing itself. If they had something to hide, that isn't where they'd put it."
+  - text: "Trust it, as only charities can have a .org address."
+    call: risky
+    why: "Anyone who pays the fee can have one. A smart logo is just as easy to come by."
+  - text: "Leave the site, and search for who runs it."
+    call: best
+    why: "This is what fact-checkers do. In a study at Stanford, students who practised it for six lessons became twice as likely to spot a doubtful website."
+principle: "Don't study the page. Leave it, and find out who is behind it."

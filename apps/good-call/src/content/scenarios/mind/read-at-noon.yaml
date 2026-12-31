@@ -1,0 +1,21 @@
+set: mind
+category: thoughts
+order: 2
+minAge: 13
+title: "Read at noon"
+topic: "Guessing what people think"
+draft: false
+scene: bedroom
+situation: "Your friend read your message three hours ago and hasn't answered. You think: \"They're angry with me.\""
+question: "What is the best call?"
+options:
+  - text: "Think of three other reasons they might not have answered."
+    call: best
+    why: "They could be in a lesson, out of battery, or not sure what to say. Finding other explanations loosens the grip of the first one."
+  - text: "Put your phone in another room, and do something else for the evening."
+    call: okay
+    why: "Good for your evening. The thought may still be there when you come back, so it helps to answer it as well."
+  - text: "Send \"What have I done?\""
+    call: risky
+    why: "Now there's a problem where there may not have been one. You'd be answering a thought, not something your friend said."
+principle: "A thought is a guess. Look for other explanations before you act on it."

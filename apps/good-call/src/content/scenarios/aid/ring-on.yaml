@@ -1,0 +1,21 @@
+set: aid
+category: burns
+order: 2
+minAge: 13
+title: "The ring"
+topic: "Before it swells"
+draft: false
+scene: kitchen
+situation: "Your friend's burnt hand is under the tap. He's still wearing a ring, and a sleeve is close to the burn."
+question: "What is the best call?"
+options:
+  - text: "Take the ring off now, and move the sleeve, unless it's stuck to his skin."
+    call: best
+    why: "Burns swell, and a ring can cut off the blood. Anything stuck to the burn stays where it is, for a nurse or doctor to deal with."
+  - text: "Wait until the 20 minutes are up."
+    call: okay
+    why: "By then his finger may have swollen, and the ring may not come off. Do it while the water is running."
+  - text: "Pull everything off, even the part that's stuck."
+    call: risky
+    why: "That can take skin with it. Cut or lift away what's loose, and leave the rest."
+principle: "Rings and watches off early. Anything stuck stays."

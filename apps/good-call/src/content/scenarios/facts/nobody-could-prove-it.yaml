@@ -1,0 +1,21 @@
+set: facts
+category: theories
+order: 1
+minAge: 13
+title: "Nobody could prove it"
+topic: "Spotting a conspiracy theory"
+draft: false
+scene: bedroom
+situation: "A video says the moon landings were filmed in a studio. Anyone who says they weren't is \"in on it\"."
+question: "What should make you stop and think?"
+options:
+  - text: "The space agency says it isn't true."
+    call: okay
+    why: "Good to know. The video has already told you they'd say that, though, so it won't settle it."
+  - text: "There's no evidence that could ever change its mind."
+    call: best
+    why: "Every fact against it becomes proof of the plot. An idea that can't be wrong isn't being tested."
+  - text: "Nothing. It's only asking questions."
+    call: risky
+    why: "Questions are good. This one has decided on its answer, and that anyone who disagrees is lying."
+principle: "A good idea can say what would prove it wrong. Be careful with one that can't."

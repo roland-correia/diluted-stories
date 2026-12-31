@@ -1,0 +1,21 @@
+set: body
+category: sleep
+order: 2
+minAge: 13
+title: "Up at noon"
+topic: "A regular time"
+draft: false
+scene: bedroom
+situation: "You get up at half six for school, and at noon at weekends. Every Sunday night, you can't get to sleep."
+question: "What is the best call?"
+options:
+  - text: "Get up closer to your weekday time at weekends too."
+    call: best
+    why: "Your body clock likes a pattern. Getting up at noon is a bit like changing time zone every weekend, and Sunday night is when you land."
+  - text: "Go to bed earlier on Sundays."
+    call: okay
+    why: "A sensible idea, but if you got up at noon, your body isn't tired yet. The time you get up matters as much as the time you go to bed."
+  - text: "Catch up with a long nap after school on Monday."
+    call: risky
+    why: "It helps for an hour or two, then makes Monday night harder as well."
+principle: "The same time every day, more or less, is the best sleep aid there is."

@@ -1,0 +1,21 @@
+set: routes
+category: university
+order: 1
+minAge: 16
+title: "At the open day"
+topic: "Comparing universities"
+draft: false
+scene: school
+situation: "You're at a university open day, and you have five minutes with a student on the degree you like."
+question: "What should you ask?"
+options:
+  - text: "\"What's the nightlife like?\""
+    call: okay
+    why: "You'll live there, so it's a fair question. Anyone in the street could answer it, though. This person knows the degree."
+  - text: "\"How much of the week are you taught, and what do people do afterwards?\""
+    call: best
+    why: "Two degrees with the same name can be very different. How it's taught, how it's marked and where it leads are the things you can't see from a brochure."
+  - text: "Nothing. It's all on the website."
+    call: risky
+    why: "The website tells you what they want you to know. A student will tell you what surprised them."
+principle: "Ask the people who are doing it now."

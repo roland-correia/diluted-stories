@@ -308,9 +308,74 @@ support.disability = {
     { name: 'IPSEA', detail: 'Free legal advice about support for children with special educational needs, in England.', url: 'https://www.ipsea.org.uk/' },
   ],
 };
+support.aid = {
+  summary: 'Help',
+  lead: "In an emergency, call 999 in the UK, 112 across the EU, or your own country's number. Reading this isn't the same as a class: many are short, and some are free.",
+  services: [
+    { name: 'NHS 111', detail: "Urgent health advice in the UK when it isn't an emergency, day or night, online or by phone.", url: 'https://111.nhs.uk/' },
+    { name: 'St John Ambulance', detail: 'First aid advice for almost anything, with videos, and classes across England.', url: 'https://www.sja.org.uk/first-aid-advice/' },
+    { name: 'British Red Cross', detail: 'Free first aid advice, and classes across the UK.', url: 'https://www.redcross.org.uk/first-aid' },
+    { name: 'RevivR', detail: 'Learn CPR in 15 minutes with your phone and a cushion, from the British Heart Foundation. Free.', url: 'https://www.bhf.org.uk/revivr' },
+    { name: 'Defib Finder', detail: 'A map of the defibrillators near you, in the UK.', url: 'https://www.defibfinder.uk/' },
+  ],
+};
+support.routes = {
+  summary: 'Help',
+  lead: 'These services are free, and none of them minds if you have no idea yet.',
+  services: [
+    { name: 'National Careers Service', detail: 'Free advice in England, by phone, chat or online. 0800 100 900.', url: 'https://nationalcareers.service.gov.uk/' },
+    { name: 'Careers in Wales, Scotland and Northern Ireland', detail: 'Careers Wales has links to the services in the other nations too.', url: 'https://careerswales.gov.wales/' },
+    { name: 'Find an apprenticeship', detail: 'Every apprenticeship advertised by the government service in England.', url: 'https://www.gov.uk/apply-apprenticeship' },
+    { name: 'Discover Uni', detail: 'Compare UK degrees: what students thought, and what they did next.', url: 'https://discoveruni.gov.uk/' },
+    { name: 'UCAS', detail: 'How to apply to a UK university or college, and how Clearing works.', url: 'https://www.ucas.com/' },
+  ],
+};
 
 // Every module in these spaces shares one list.
 const spaceSupport: Partial<Record<SpaceId, Help>> = {
+  wellbeing: {
+    summary: 'Help',
+    lead: "You don't have to be in a crisis to use these. They are free and confidential. If someone's life is at risk, call 999, or your own country's emergency number.",
+    services: [
+      { name: 'Samaritans', detail: 'Someone to talk to, day or night, about anything. 116 123.', url: 'https://www.samaritans.org/' },
+      { name: 'Childline', detail: 'For anyone under 19, about anything, day or night. 0800 1111.', url: 'https://www.childline.org.uk/' },
+      { name: 'Shout', detail: "If you'd rather type than talk. Text SHOUT to 85258, day or night.", url: 'https://giveusashout.org/' },
+      { name: 'NHS urgent mental health help', detail: 'Call 111 and choose the mental health option, or go online.', url: 'https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/' },
+      {
+        name: 'NHS Talking Therapies',
+        detail: 'For worry, stress and low mood. In England you can refer yourself from 18, or from 16 in some areas.',
+        url: 'https://www.nhs.uk/mental-health/talking-therapies-medicine-treatments/talking-therapies-and-counselling/nhs-talking-therapies/',
+      },
+      { name: 'YoungMinds', detail: 'What helps with how you feel, written with young people.', url: 'https://www.youngminds.org.uk/young-person/' },
+      { name: 'FRANK', detail: 'The facts about vapes, alcohol and drugs, without the lecture. 0300 123 6600, day or night.', url: 'https://www.talktofrank.com/' },
+      { name: 'Cruse', detail: 'Support when someone has died, at any age. 0808 808 1677.', url: 'https://www.cruse.org.uk/' },
+      { name: 'Student Space', detail: 'Support for students at university in England and Wales.', url: 'https://studentspace.org.uk/' },
+    ],
+  },
+  media: {
+    summary: 'Help',
+    lead: 'Places that check things for a living, and people to tell when something isn\'t right. All free.',
+    services: [
+      { name: 'Full Fact', detail: 'The UK\'s independent fact-checkers, and a toolkit for doing it yourself.', url: 'https://fullfact.org/toolkit/' },
+      { name: 'Fact Check Explorer', detail: 'Type in a claim, and see what fact-checkers around the world have found.', url: 'https://toolbox.google.com/factcheck/explorer' },
+      { name: 'Google Lens', detail: 'Give it a picture, and it shows you where else it has been.', url: 'https://lens.google/' },
+      { name: 'Advertising Standards Authority', detail: 'Tell them about a UK advert that misleads, or doesn\'t say it is one.', url: 'https://www.asa.org.uk/make-a-complaint.html' },
+      { name: 'Citizens Advice consumer helpline', detail: 'When a shop or a subscription won\'t play fair, in the UK. 0808 223 1133.', url: 'https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/' },
+      { name: 'Childline', detail: 'When something online has upset you, and you\'re under 19. 0800 1111.', url: 'https://www.childline.org.uk/' },
+    ],
+  },
+  business: {
+    summary: 'Help',
+    lead: 'These services are free, or have a free part. Nobody needs a big fee up front to help you start.',
+    services: [
+      { name: 'Set up a business', detail: "The UK government's own guide, one step at a time.", url: 'https://www.gov.uk/set-up-business' },
+      { name: 'Get business support', detail: 'Free advice by phone or online, wherever you are in the UK.', url: 'https://www.gov.uk/get-business-support' },
+      { name: "The King's Trust", detail: 'Help for young people in the UK to start a business, learn a skill or find work.', url: 'https://www.kingstrust.org.uk/' },
+      { name: 'Start Up Loans', detail: 'A government-backed personal loan for new businesses, from 18, with a mentor.', url: 'https://www.gov.uk/apply-start-up-loan' },
+      { name: 'Business and IP Centre', detail: 'Free workshops and market research in libraries across the UK.', url: 'https://www.bl.uk/business-and-ip-centre' },
+      { name: 'JA Worldwide', detail: 'Programmes that help young people start something, in more than 100 countries.', url: 'https://www.jaworldwide.org/' },
+    ],
+  },
   money: {
     summary: 'Help',
     lead: 'Tell your bank first: call 159, or the number on your card. Then report it. It is not your fault. If you are in danger, call 999.',
@@ -334,6 +399,11 @@ const spaceSupport: Partial<Record<SpaceId, Help>> = {
         name: 'FCA Firm Checker',
         detail: 'Check whether a financial firm is allowed to offer what it is offering.',
         url: 'https://www.fca.org.uk/consumers/fca-firm-checker',
+      },
+      {
+        name: 'National Gambling Helpline',
+        detail: "Free help with your own gambling, or someone else's, day or night. 0808 8020 133.",
+        url: 'https://www.gamcare.org.uk/',
       },
       {
         name: 'JobsAware',
@@ -420,5 +490,18 @@ const spaceSupport: Partial<Record<SpaceId, Help>> = {
   },
 };
 
+// Most of these services are for the UK. A list with someone to talk to on it ends with a way
+// to find the same thing anywhere else.
+const LISTENERS = ['Samaritans', 'Childline'];
+export const WORLDWIDE: Service = {
+  name: 'Find A Helpline',
+  detail: 'Not in the UK? Free helplines in more than 175 countries, by phone, text or chat.',
+  url: 'https://findahelpline.com/',
+};
+
 /** The help list for a group's modules: its own, or its space's, or none. */
-export const helpFor = (set: SetId): Help | undefined => support[set] ?? spaceSupport[sets[set].space];
+export const helpFor = (set: SetId): Help | undefined => {
+  const help = support[set] ?? spaceSupport[sets[set].space];
+  if (!help?.services.some(({ name }) => LISTENERS.includes(name))) return help;
+  return { ...help, services: [...help.services, WORLDWIDE] };
+};

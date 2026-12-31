@@ -1,0 +1,21 @@
+set: influence
+category: ads
+order: 3
+minAge: 13
+title: "Which one are you?"
+topic: "Quizzes that sell"
+draft: false
+scene: bedroom
+situation: "A quiz promises to tell you your skin type. Six questions later it has the answer, and the three products you need."
+question: "What is the best call?"
+options:
+  - text: "Buy only the cheapest of the three."
+    call: okay
+    why: "That's less to lose. It's still their answer to a question they wrote."
+  - text: "Buy all three. It's made for your skin."
+    call: risky
+    why: "Try it again with different answers. You'll probably be shown something to buy every time."
+  - text: "Close it. The quiz is the advert."
+    call: best
+    why: "Answering questions about yourself makes the result feel like yours. A pharmacist can tell you about your skin, and isn't paid by the brand."
+principle: "If every answer ends in a basket, it's an advert."

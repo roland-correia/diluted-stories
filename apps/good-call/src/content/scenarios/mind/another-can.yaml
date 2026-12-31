@@ -1,0 +1,21 @@
+set: mind
+category: stress
+order: 3
+minAge: 13
+title: "Another can"
+topic: "Caffeine and stress"
+draft: false
+scene: busstop
+situation: "You're tired and behind with everything. A friend gets through weeks like this on energy drinks, and offers you one."
+question: "What is the best call?"
+options:
+  - text: "Have it now, but none later in the day."
+    call: okay
+    why: "Better than drinking them all evening. Caffeine can still make a racing heart and a worried head worse, and it doesn't replace the rest you're missing."
+  - text: "Get through the week on them, like your friend does."
+    call: risky
+    why: "Caffeine keeps you awake at night, so you're more tired the next day and want another. It feels like it's helping while it makes the week harder."
+  - text: "Say no thanks, and take ten minutes outside instead."
+    call: best
+    why: "When you're worn out, a short break and some fresh air do more than caffeine. Being active helps clear your head, even if it's only a walk round the block."
+principle: "Rest is what tired needs. Caffeine only hides it."

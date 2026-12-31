@@ -1,0 +1,21 @@
+set: lasting
+category: partners
+order: 1
+minAge: 13
+title: "\"We'll split everything\""
+topic: "Agreeing before you start"
+draft: false
+scene: cafe
+situation: "You and your best friend are starting a clothes page. \"We'll just split everything,\" they say."
+question: "What is the best call?"
+options:
+  - text: "Write down who does what, who puts in what, and what happens if one of you stops."
+    call: best
+    why: "It takes one afternoon, and it's far easier while you still agree. Most fallings-out are about something nobody had talked about."
+  - text: "Agree out loud that it's half and half."
+    call: okay
+    why: "It's a start. Half of the money, the work or the clothes left over? Each of you will remember it differently in a year."
+  - text: "Leave it. You trust each other."
+    call: risky
+    why: "It isn't about trust. You trust them, so it should be easy to write down."
+principle: "Write it down while you still agree."

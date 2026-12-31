@@ -6,6 +6,43 @@ const day = '2026-12-31';
 
 export const equality: Article[] = [
   {
+    id: 'young-carers',
+    icon: 'family',
+    title: 'Looking after someone at home? You have rights',
+    summary: 'If you are under 18 and help to care for someone in your family, you are a young carer. In England, the council has to look at what help you need.',
+    spaces: ['equality', 'wellbeing'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'Many people don\'t know that they are one',
+        text: ['You might cook, clean, help someone get dressed, or look after your brothers and sisters. You might be the one who listens when they are low. It might be because of a disability, an illness, their mental health, or drink or drugs.', 'If it feels normal to you, it still counts.'],
+      },
+      {
+        heading: 'What you can ask for',
+        text: ['Ask the council for a young carer\'s assessment. You can ask, or your parents can, and the council has to do one. If things change, you can ask again.'],
+        list: ['They ask what you do, and if you want to do it.', 'They look at school, friends, free time and what you want in the future.', 'You all get the answer in writing, with what to do if you don\'t agree.'],
+      },
+      {
+        heading: 'You can say no',
+        text: ['You shouldn\'t be doing what an adult carer does, or missing school to do it. The person you look after has a right to support of their own, so it shouldn\'t all rest on you.', 'Asking for help isn\'t letting them down. It is how the help gets there.'],
+      },
+      {
+        heading: 'Tell school',
+        text: ['Choose one teacher, and tell them what mornings are like. They can give you more time, let you keep your phone on, or find you a quiet place. They can\'t help with what they don\'t know.'],
+      },
+      {
+        heading: 'Who to call',
+        text: ['Carers Direct is on 0300 123 1053. If you want to talk about how it feels, Childline is on 0800 1111. In other countries, ask your school or your local council what there is for young carers.'],
+      },
+    ],
+    sources: [
+      { name: 'NHS: Being a young carer: your rights', url: 'https://www.nhs.uk/social-care-and-support/support-and-benefits-for-carers/being-a-young-carer-your-rights/' },
+    ],
+    module: 'talking/asking',
+  },
+  {
     id: 'equality-act-in-plain-words',
     icon: 'hall',
     title: 'The Equality Act, in plain words',
@@ -253,5 +290,49 @@ export const equality: Article[] = [
       { name: 'Victim Support', url: 'https://www.victimsupport.org.uk/' },
     ],
     module: 'racism/everyday',
+  },
+  {
+    id: 'your-first-vote',
+    icon: 'paper',
+    title: 'Your first vote: when you can, and how to get ready',
+    summary: 'You can sign up years before you are old enough. It takes about five minutes, and it is free. Here is how voting works in the UK.',
+    spaces: ['equality'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'How old you have to be',
+        list: ['To choose the UK Parliament: 18.', 'Local councils in England: 18.', 'Local councils in Scotland and Wales: 16.', 'The Scottish Parliament and the Senedd in Wales: 16.'],
+        after: 'Parliament has been looking at a law to make it 16 across the UK. It had not passed when we checked, on 31 December 2026.',
+      },
+      {
+        heading: 'Sign up early',
+        text: ['You have to be on the list of voters first. In England and Northern Ireland, you can sign up from 16. In Scotland and Wales, it is 14.', 'Do it on GOV.UK. It asks for your National Insurance number, but you can still sign up without one. You do it once, and again only if you move, or change your name or nationality.'],
+      },
+      {
+        heading: 'Who can sign up',
+        text: ['British and Irish citizens can. So can many people from Commonwealth countries, and from some countries in Europe, if they are allowed to live here. The rules are different for each kind of election, so check yours on GOV.UK.'],
+      },
+      {
+        heading: 'What to bring',
+        text: ['For many elections in the UK, you have to show photo ID to vote in person. A passport, a provisional driving licence or a PASS card all work, even if they are out of date, as long as the photo still looks like you. A picture on your phone does not.', 'No ID? You can ask for a free Voter Authority Certificate.'],
+      },
+      {
+        heading: 'On the day',
+        text: ['Go to the place on your poll card, between 7am and 10pm. Give your name and address, take your paper into the booth, and follow the instructions at the top. Staff will help if you ask.', 'You can also apply to vote by post. If you can\'t get there on the day, you may be able to have someone you trust vote for you. Apply for either one early.'],
+      },
+      {
+        heading: 'Who to vote for is up to you',
+        text: ['Nobody can make you say who you chose, or tell you who to choose. Look at what each person says they will do, then check it somewhere else.', 'If you live in another country, look for its official election office: the ages and rules will be different.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Register to vote', url: 'https://www.gov.uk/register-to-vote' },
+      { name: 'GOV.UK: Types of election, and who can vote', url: 'https://www.gov.uk/elections-in-the-uk' },
+      { name: 'GOV.UK: Photo ID you will need', url: 'https://www.gov.uk/how-to-vote/photo-id-youll-need' },
+      { name: 'GOV.UK: Voting in person', url: 'https://www.gov.uk/how-to-vote/voting-in-person' },
+    ],
+    module: 'facts/sources',
   },
 ];

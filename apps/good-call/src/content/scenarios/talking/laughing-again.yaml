@@ -1,0 +1,21 @@
+set: talking
+category: loss
+order: 2
+minAge: 13
+title: "Laughing again"
+topic: "Feeling guilty"
+draft: false
+scene: park
+situation: "Your grandad died last month. Today something made you laugh out loud, and then you felt terrible."
+question: "What is the best call?"
+options:
+  - text: "Stop yourself next time. It's too soon."
+    call: risky
+    why: "There's no rule about when you're allowed to laugh. Holding it back doesn't show love. It only makes the day heavier."
+  - text: "Let it be all right. You can laugh and still miss him."
+    call: best
+    why: "Grief comes and goes, sometimes in the same hour. A good moment isn't forgetting."
+  - text: "Keep yourself as busy as you can, so you don't have to think about it."
+    call: okay
+    why: "Being busy can carry you through a bad day. If it's every day, the sadness tends to wait for you, so leave some room for it as well."
+principle: "You can miss someone and have a good day. Both are true."

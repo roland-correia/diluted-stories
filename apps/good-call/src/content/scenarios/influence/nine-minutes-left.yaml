@@ -1,0 +1,21 @@
+set: influence
+category: nudges
+order: 1
+minAge: 13
+title: "Nine minutes left"
+topic: "Countdown clocks"
+draft: false
+scene: shop
+situation: "You're not sure about a jacket. At the checkout, a clock appears: \"Offer ends in 09:58!\""
+question: "What is the best call?"
+options:
+  - text: "Buy it now, before the price goes up."
+    call: risky
+    why: "That's what the clock is for. The UK's regulator took on one site because, it said, nearly everything stayed at a similar price once the clock ran out."
+  - text: "Let it run out, and look again tomorrow."
+    call: best
+    why: "If the price is the same, you've learned something about the shop. If it's gone up, you still have your money."
+  - text: "Quickly check the price in another shop first."
+    call: okay
+    why: "A good instinct. The clock is there to make sure that you do it in a hurry."
+principle: "A clock on a sale is there to stop you thinking. Think anyway."

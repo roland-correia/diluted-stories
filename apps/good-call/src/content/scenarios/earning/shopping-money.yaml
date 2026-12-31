@@ -1,0 +1,21 @@
+set: earning
+category: betting
+order: 4
+minAge: 13
+title: "The shopping money"
+topic: "When someone at home gambles"
+draft: false
+scene: kitchen
+situation: "Your dad bets on his phone most nights. He gets angry when he loses, and lately there hasn't been enough money for food."
+question: "What is the best call?"
+options:
+  - text: "Tell an adult you trust, or call Childline or the National Gambling Helpline."
+    call: best
+    why: "It isn't your fault, and it isn't yours to fix. Gambling can take over like an addiction, and there's free help for families as well as for him."
+  - text: "Talk to him about it when he's calm."
+    call: okay
+    why: "It can help him to know that you've noticed. It's a lot to carry alone, and he may not be ready to hear it, so tell someone else too."
+  - text: "Lend him your savings until things get better."
+    call: risky
+    why: "It comes from love. Money usually goes the same way as the rest did, and then you have nothing either."
+principle: "It isn't yours to fix, and you don't have to keep it secret."

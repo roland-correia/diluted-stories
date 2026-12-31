@@ -115,7 +115,9 @@ export function find<Item extends Findable>(query: string, all: readonly Item[])
   // The start of a word is enough, as it may still be being typed. But next to other words, a
   // short one has to be the whole word: the "off" of "a day off" isn't the start of "offers".
   const fits = (words: string, term: string) => (terms.length > 1 && term.length < 4 ? is(words, term) : has(words, term));
-  const counted = all.map((item) => ({ item, matched: terms.filter((term) => fits(item.words, term)).length, named: terms.filter((term) => fits(item.name, term)).length, near: terms.filter((term) => is(item.name, term)).length * 2 + terms.filter((term) => is(item.words, term)).length }));
+  // The words together, as they were typed, are closer than the same words apart: "fake news".
+  const phrase = ` ${terms.join(' ')} `;
+  const counted = all.map((item) => ({ item, together: terms.length > 1 && item.words.includes(phrase), matched: terms.filter((term) => fits(item.words, term)).length, named: terms.filter((term) => fits(item.name, term)).length, near: terms.filter((term) => is(item.name, term)).length * 2 + terms.filter((term) => is(item.words, term)).length }));
   // Every word if anything has them all. If not, whatever has the most of them: two at least,
   // or one that is in its name, so "revision tips" finds Revision.
   const most = Math.max(0, ...counted.map(({ matched }) => matched));
@@ -124,7 +126,7 @@ export function find<Item extends Findable>(query: string, all: readonly Item[])
   return {
     items: counted
       .filter(({ matched, named }) => matched === most && (matched >= Math.min(terms.length, 2) || named > 0))
-      .sort((a, b) => b.near - a.near || b.named - a.named)
+      .sort((a, b) => Number(b.together) - Number(a.together) || b.near - a.near || b.named - a.named)
       .map(({ item }) => item),
     ...(instead ? { instead } : {}),
   };
@@ -153,8 +155,9 @@ export const needsHelp = (query: string): boolean => {
 export const HELP_NOW = {
   title: 'Talk to someone now',
   text: [
-    "If you're in danger, call 999.",
+    "If you're in danger, call 999, or your own country's emergency number.",
     'Samaritans listen for free, day or night, on 116 123. If you are under 19, Childline is free on 0800 1111.',
     "If you can't talk out loud, text SHOUT to 85258.",
+    'Not in the UK? Find a free helpline near you at findahelpline.com.',
   ],
 };

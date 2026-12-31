@@ -5,9 +5,11 @@ import type { GameId, Level } from './types';
 
 export const GAME_IDS: GameId[] = [
   'patterns', 'numbers', 'checking', 'reading', 'rota', 'inbox', 'customers', 'interview', 'emails',
-  'budget', 'deals', 'payslip', 'detective',
+  'budget', 'deals', 'payslip', 'detective', 'odds',
+  'profit', 'founder', 'reframe', 'rescue',
   'signals', 'safety', 'fairness',
-  'words-relationships', 'words-money', 'words-work', 'words-parenting', 'words-equality',
+  'charts', 'labels', 'headlines',
+  'words-relationships', 'words-wellbeing', 'words-money', 'words-work', 'words-business', 'words-media', 'words-parenting', 'words-equality',
 ];
 export const isGame = (id: unknown): id is GameId => (GAME_IDS as unknown[]).includes(id);
 

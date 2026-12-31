@@ -1,0 +1,21 @@
+set: aid
+category: choking
+order: 2
+minAge: 13
+title: "Still coughing"
+topic: "When to wait"
+draft: false
+scene: cafe
+situation: "Someone is coughing hard on a crisp. They're red in the face, but they can still get words out."
+question: "What is the best call?"
+options:
+  - text: "Put your fingers in their mouth to find it."
+    call: risky
+    why: "You could push it further down, or get bitten. If you can't see it, leave it alone."
+  - text: "Tell them to keep coughing, and stay with them."
+    call: best
+    why: "A strong cough is better at clearing it than anything you can do. Stay close, because if the coughing stops and they can't breathe, you need to act."
+  - text: "Start hitting their back straight away."
+    call: okay
+    why: "Right idea, too early. While they can still cough, coughing is what works. Save the back blows for when it doesn't."
+principle: "While they can cough, let them. When they can't, step in."

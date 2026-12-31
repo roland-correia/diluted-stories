@@ -1,0 +1,21 @@
+set: mind
+category: mood
+order: 1
+minAge: 13
+title: "Flat"
+topic: "Low mood"
+draft: false
+scene: living
+situation: "You've felt flat for a few days. Nothing has happened. You just don't feel like doing anything."
+question: "What is the best call?"
+options:
+  - text: "Do one small thing you usually enjoy, and tell someone how you're feeling."
+    call: best
+    why: "When you feel low, wanting to do things often comes after you start, not before. Small counts: a song, a shower, a walk with a friend."
+  - text: "Wait and see if it lifts by itself."
+    call: okay
+    why: "It often does, within a few days or a couple of weeks. Doing something small and telling someone usually helps it on its way."
+  - text: "Cancel everything until you feel like yourself again."
+    call: risky
+    why: "Rest is fine. Cutting out everything you enjoy, and everyone you like, usually makes a low mood last longer."
+principle: "You don't have to feel like it first. Start small, and let the feeling catch up."

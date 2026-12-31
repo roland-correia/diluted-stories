@@ -3,9 +3,11 @@
 
 export type GameId =
   | 'patterns' | 'numbers' | 'checking' | 'reading' | 'rota' | 'inbox' | 'customers' | 'interview' | 'emails'
-  | 'budget' | 'deals' | 'payslip' | 'detective'
+  | 'budget' | 'deals' | 'payslip' | 'detective' | 'odds'
+  | 'profit' | 'founder' | 'reframe' | 'rescue'
   | 'signals' | 'safety' | 'fairness'
-  | 'words-relationships' | 'words-money' | 'words-work' | 'words-parenting' | 'words-equality';
+  | 'charts' | 'labels' | 'headlines'
+  | 'words-relationships' | 'words-wellbeing' | 'words-money' | 'words-work' | 'words-business' | 'words-media' | 'words-parenting' | 'words-equality';
 
 /** Easy, medium, hard. */
 export type Level = 1 | 2 | 3;
@@ -30,6 +32,16 @@ export interface Table {
   rows: string[][];
 }
 
+/** Bars side by side. The scale can start above 0, as it does in a chart that wants to impress. */
+export interface Chart {
+  caption: string;
+  /** What is counted: "hours", "%", or "£000" for thousands of pounds. */
+  unit: string;
+  from: number;
+  to: number;
+  bars: { label: string; value: number }[];
+}
+
 /** One line of a conversation. */
 export interface Line {
   from: 'them' | 'me';
@@ -48,6 +60,7 @@ interface Base {
   /** What to know first, a paragraph each. */
   scene?: string[];
   table?: Table;
+  chart?: Chart;
   chat?: { with: string; lines: Line[] };
   /** Figures in order, with a gap at the end. `grid` is three across. */
   figures?: { items: Figure[]; grid: boolean };

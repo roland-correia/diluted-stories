@@ -1,0 +1,21 @@
+set: mind
+category: thoughts
+order: 1
+minAge: 13
+title: "\"I mess everything up\""
+topic: "Fairer thoughts"
+draft: false
+scene: school
+situation: "You got a bad mark, and the first thought that came was: \"I mess everything up.\""
+question: "What is a fairer way to see it?"
+options:
+  - text: "\"It's true. There's no point trying.\""
+    call: risky
+    why: "One mark can't tell you that. This is one bad day turned into a rule about your whole life."
+  - text: "\"This one went badly. My last two were fine.\""
+    call: best
+    why: "It doesn't pretend the mark was good. It puts it beside the rest of the evidence, which the first thought left out."
+  - text: "\"I'm brilliant at everything, and that mark doesn't count.\""
+    call: okay
+    why: "Kinder, but you won't believe it, so it won't last. A fairer thought has to be true."
+principle: "You're not looking for a nicer thought. You're looking for a truer one."

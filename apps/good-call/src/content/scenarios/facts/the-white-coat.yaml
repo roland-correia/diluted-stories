@@ -1,0 +1,21 @@
+set: facts
+category: sources
+order: 3
+minAge: 13
+title: "The white coat"
+topic: "Checking an expert"
+draft: false
+scene: living
+situation: "In a video, a man in a white coat says there's a cheap seed oil that \"doctors don't want you to know about\"."
+question: "What is the best call?"
+options:
+  - text: "Believe him. He's a doctor, so he should know."
+    call: risky
+    why: "A white coat costs less than a pair of trainers. So far, all you know is what he's wearing."
+  - text: "Look up his name, and what the NHS says about it."
+    call: best
+    why: "Two quick searches: is he who he says he is, and do others who know the subject agree with him?"
+  - text: "Read the comments, in case a real doctor has replied."
+    call: okay
+    why: "One might have. You'd have the same problem again, though: you can't tell who is writing."
+principle: "Check the person, then check the claim."

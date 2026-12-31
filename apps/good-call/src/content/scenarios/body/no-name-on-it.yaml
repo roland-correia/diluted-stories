@@ -1,0 +1,21 @@
+set: body
+category: drugs
+order: 2
+minAge: 13
+title: "No name on it"
+topic: "What's in it"
+draft: false
+scene: street
+situation: "A friend bought a cheap vape from someone's older brother. There's no brand on it, and it tastes odd. \"It's just mango,\" they say. \"Try it.\""
+question: "What is the best call?"
+options:
+  - text: "Leave it alone, and tell them why you think they should too."
+    call: best
+    why: "Vapes sold illegally have been found with other drugs in them, such as Spice and ketamine. You can't see, smell or taste the difference for certain."
+  - text: "Say no for yourself, and leave them to it."
+    call: okay
+    why: "You've kept yourself safe, which comes first. But they may not know what can be in these, and it only takes a sentence to tell them."
+  - text: "Have a small puff first, to see if it tastes and feels normal."
+    call: risky
+    why: "There's no safe way to test it on yourself. If there is something else in it, one puff can be enough to make you very ill."
+principle: "If you don't know who made it, you don't know what's in it."

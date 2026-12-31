@@ -6,6 +6,49 @@ const day = '2026-12-31';
 
 export const parenting: Article[] = [
   {
+    id: 'when-your-teenager-worries',
+    icon: 'cloud',
+    title: 'When your teenager won\'t tell you what\'s wrong',
+    summary: 'Moods come and go. Worry that stops them from living their life is different. Here is how to tell, and how to get them talking.',
+    spaces: ['parenting'],
+    minAge: 18,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'What is usual, and what isn\'t',
+        text: ['Nerves before an exam, a slammed door, a day in bed: most of it passes. It is time to act when a worry is very strong or keeps getting worse, or when it stops them from doing what they used to enjoy.'],
+        list: ['They have stopped seeing friends, or going to school.', 'They are sleeping or eating very differently.', 'They are tearful, hopeless or angry most days.', 'They keep expecting the worst.'],
+      },
+      {
+        heading: 'Pick your moment',
+        text: ['Talk in the car, over the washing-up, or on a walk. It is easier when nobody has to look at anybody.', 'Try "You don\'t seem like yourself, and I wondered what is going on." It leaves room. "Are you being bullied?" only lets them say no.'],
+      },
+      {
+        heading: 'When they do talk',
+        dos: ['Assume that they had a reason for what they did.', 'Ask what they think would help.', 'Thank them for telling you.'],
+        donts: ['Don\'t fix it in the first five minutes.', 'Don\'t say that it is nothing. It isn\'t nothing to them.', 'Don\'t answer "I hate you" with a row. It is rarely about you.'],
+      },
+      {
+        heading: 'Save your battles',
+        text: ['If all they ever hear is nagging, they stop listening. Let the clothes and the bedroom go for now, so that you are still talking when it matters.'],
+      },
+      {
+        heading: 'Getting help',
+        text: ['Speak to a doctor, or to someone at school. You can go without them at first. Both can put you in touch with children and young people\'s mental health services.', 'If they are hurting themselves, or you think that they might, get help today: call 111, or 999 if they are in danger now.'],
+      },
+      {
+        heading: 'And you',
+        text: ['It is frightening to watch, and it doesn\'t mean that you have failed. Talk to someone yourself. They will notice that you do.'],
+      },
+    ],
+    sources: [
+      { name: 'NHS: Anxiety in children', url: 'https://www.nhs.uk/mental-health/children-and-young-adults/advice-for-parents/anxiety-in-children/' },
+      { name: 'NHS: Worried about your teenager?', url: 'https://www.nhs.uk/mental-health/children-and-young-adults/advice-for-parents/worried-about-your-teenager/' },
+      { name: 'NHS: Talking to your teenager', url: 'https://www.nhs.uk/mental-health/children-and-young-adults/advice-for-parents/talk-to-your-teenager/' },
+    ],
+  },
+  {
     id: 'first-phone',
     icon: 'phone',
     title: 'A first phone: what to agree before you hand it over',

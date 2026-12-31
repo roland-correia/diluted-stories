@@ -1,0 +1,21 @@
+set: influence
+category: feeds
+order: 3
+minAge: 13
+title: "Why is it free?"
+topic: "How apps make money"
+draft: false
+scene: busstop
+situation: "A video app costs nothing. It has thousands of people working for it."
+question: "Where does most of the money come from?"
+options:
+  - text: "Nowhere. Some things are just free."
+    call: risky
+    why: "Somebody pays those thousands of people. If you can't see who, it's worth asking."
+  - text: "From adverts, so it needs you to keep watching."
+    call: best
+    why: "The longer you stay, the more adverts it can show you. That's why there is always another video."
+  - text: "From the things it sells in its shop."
+    call: okay
+    why: "Some have one, and it brings in money. For most of the big ones, adverts bring in far more."
+principle: "If you aren't paying with money, you're paying with your time."
