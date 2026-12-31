@@ -9,7 +9,7 @@ import { Animated, Easing, Pressable, View, type StyleProp, type ViewStyle } fro
 import { SvgXml } from 'react-native-svg';
 import { useTheme } from '../theme';
 import { spoken, T, useRoom } from '../ui';
-import { bannerOf, castArt, GREEN, ownBanner, type BannerColours } from '../website';
+import { bannerOf, GREEN, ownBanner, type BannerColours } from '../website';
 import { Icon } from './art';
 import { artOf } from './Character';
 
@@ -24,7 +24,6 @@ export const Drawing = memo(function Drawing({ art, size }: { art: string; size:
 export function Stage({
   colours,
   me,
-  who,
   art,
   icon,
   size,
@@ -37,9 +36,7 @@ export function Stage({
   colours: BannerColours;
   /** The learner's own character, standing on the bottom edge. */
   me?: string;
-  /** Someone on Search, standing the same way. */
-  who?: string;
-  /** A drawing of a thing (space-art.ts). */
+  /** A drawing of a thing (space-art.ts, group-art.ts). */
   art?: string;
   /** A line icon. */
   icon?: string;
@@ -58,7 +55,7 @@ export function Stage({
   const circle = t.scale > 1.2 && ink === '#ffffff' ? deep : light;
   // With the largest text the words need all the room, so the drawing goes. With no words, as on Profile, it stays.
   const drawn = t.scale <= 1.3 || !children;
-  const person = me ? artOf(me) : who ? castArt[who] : undefined;
+  const person = me ? artOf(me) : undefined;
   const d = size * 1.12;
   return (
     <View style={[{ overflow: 'hidden', borderRadius: radius, backgroundColor: back }, style]}>
@@ -157,15 +154,15 @@ export function Banner({
   );
 }
 
-/** The top of a card: a group of modules, with its icon. */
-export function BannerTop({ colours, icon, title, text }: { colours: BannerColours; icon: string; title: string; text: string }) {
+/** The top of a card: a group of modules, with its picture. */
+export function BannerTop({ colours, art, title, text }: { colours: BannerColours; art: string; title: string; text: string }) {
   const t = useTheme();
   const room = useRoom();
   const size = Math.min(t.rem * 5.9, room * 0.36);
   const padding = t.rem * 1.1;
   const words = useWords(size, padding);
   return (
-    <Stage colours={colours} icon={icon} size={size} radius={0}>
+    <Stage colours={colours} art={art} size={size} radius={0}>
       <View style={{ width: padding + words, minHeight: t.rem * 5.4, justifyContent: 'center', gap: 2, paddingLeft: padding, paddingVertical: t.rem * 0.8 }}>
         <T size="xl" w={800} lh={1.15} header color={colours.ink} fit={words} close>
           {title}
@@ -207,23 +204,27 @@ export function Hero({ colours, me, art, icon, kicker, title, text, celebrate }:
   );
 }
 
-/** One of the tiles on Search. */
-export function WallTile({ colours, who, icon, name, width, hint, onPress }: { colours: BannerColours; who?: string; icon?: string; name: string; width: number; hint?: string; onPress: () => void }) {
+/** A topic on Search: its name, what is inside and its drawing. */
+export function TopicTile({ colours, art, name, text, width, onPress }: { colours: BannerColours; art: string; name: string; text: string; width: number; onPress: () => void }) {
   const t = useTheme();
-  const padding = t.rem * 0.9;
   const large = t.scale > 1.3;
+  const size = Math.min(t.rem * 4.5, width * 0.5);
+  const inside = width - t.rem * 1.7;
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={name}
-      accessibilityHint={hint}
+      accessibilityLabel={spoken(name, text)}
       onPress={onPress}
       style={({ pressed }) => ({ width, borderRadius: 20, opacity: pressed ? 0.92 : 1, transform: [{ scale: pressed && !t.reduced ? 0.97 : 1 }] })}
     >
-      <Stage colours={colours} who={who} icon={icon} size={Math.min(t.rem * 5.1, width * 0.66)} radius={20} ring={false}>
-        <View style={{ minHeight: large ? t.rem * 4 : t.rem * 7.1, paddingHorizontal: padding, paddingVertical: t.rem * 0.8, justifyContent: large ? 'center' : 'flex-start' }}>
-          <T size="md" w={700} lh={1.2} color={colours.ink} fit={width - padding * 2}>
+      <Stage colours={colours} art={art} size={size} radius={20} ring={false} style={{ flexGrow: 1 }}>
+        {/* The words stop above the drawing, however long they run. */}
+        <View style={{ gap: 2, paddingLeft: t.rem * 0.9, paddingRight: t.rem * 0.8, paddingTop: t.rem * 0.8, paddingBottom: large ? t.rem * 0.8 : size }}>
+          <T size="md" w={700} lh={1.2} color={colours.ink} fit={inside}>
             {name}
+          </T>
+          <T size="sm" lh={1.35} color={colours.ink} fit={inside}>
+            {text}
           </T>
         </View>
       </Stage>

@@ -1,0 +1,21 @@
+set: rights
+category: hours
+order: 3
+minAge: 16
+title: "Sick at six in the morning"
+topic: "Being off sick"
+draft: false
+scene: bedroom
+situation: "It's 6am, you've been sick all night, and your shift starts at nine."
+question: "What is the best call?"
+options:
+  - text: "Ring in before your shift, the way your workplace asks you to."
+    call: best
+    why: "Telling them in time helps them to cover you, and protects your sick pay. Employees can get Statutory Sick Pay from the first full day they're too ill to work."
+  - text: "Message a colleague and ask them to pass it on."
+    call: okay
+    why: "It's better than silence, but it may not reach the right person, and it may not count as telling your employer."
+  - text: "Go in. You can't afford to lose the money."
+    call: risky
+    why: "You could make everyone else ill, and in a kitchen or a care home that's serious. You may be able to get sick pay for the day instead."
+principle: "Learn how to report being ill before you need to: who to tell, how, and by what time."

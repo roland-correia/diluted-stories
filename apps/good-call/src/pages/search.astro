@@ -2,9 +2,8 @@
 // Search: every module, article, scam and game, found by its words. A module is also found
 // by its questions' titles, so "hug" finds Touch and "tantrum" finds a toddler's Feelings;
 // only the titles written for the visitor's age count. It runs in the browser
-// (src/scripts/search.ts); nothing is sent anywhere. Until something is typed, there is a
-// wall of everything to open, by colour and face (src/lib/explore.ts). Nobody on it can be
-// chosen as a character, so a visitor's own never turns up here.
+// (src/scripts/search.ts); nothing is sent anywhere. Until something is typed, every topic
+// is there to open, under the space it belongs to (src/lib/explore.ts).
 import Base from '../layouts/Base.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import GameCard from '../components/GameCard.astro';
@@ -13,7 +12,7 @@ import StageArt from '../components/StageArt.astro';
 import '../styles/spaces.css';
 import { AGE_BANDS, suits } from '../lib/ages';
 import { articles } from '../lib/articles';
-import { wall, type Tile } from '../lib/explore';
+import { shelves, type Shelf, type Tile } from '../lib/explore';
 import { games } from '../lib/games/index';
 import { href } from '../lib/paths';
 import { SCAM_GROUPS, scams } from '../lib/scam-library';
@@ -33,14 +32,15 @@ const titles = (module: Module) =>
         .join(' '),
     ]),
   );
-// What there is to open before anything is typed: a wall of tiles for each age group, as
-// neither the page nor its order can wait for a script. Groups that would be the same share one.
-const walls: { ages: string; tiles: Tile[] }[] = [];
+// What there is to open before anything is typed, for each age, as the page can't wait for a
+// script. Ages that would see the same share one.
+const views: { ages: string; shelves: Shelf[] }[] = [];
 for (const { age } of AGE_BANDS) {
-  const tiles = wall((tile) => spaceOf(tile.space).minAge <= age && (!tile.group || modules.some((module) => module.set === tile.group && module.ages.includes(age))));
-  const same = walls.find((other) => other.tiles.map((tile) => tile.id).join() === tiles.map((tile) => tile.id).join());
+  const mine = shelves((tile) => spaceOf(tile.space).minAge <= age && (!tile.group || modules.some((module) => module.set === tile.group && module.ages.includes(age))));
+  const key = (list: Shelf[]) => list.flatMap((shelf) => shelf.tiles.map((tile) => tile.id)).join();
+  const same = views.find((other) => key(other.shelves) === key(mine));
   if (same) same.ages += ` ${age}`;
-  else walls.push({ ages: String(age), tiles });
+  else views.push({ ages: String(age), shelves: mine });
 }
 const linkOf = ({ space, group, channel }: Tile) => href(channel ? `/spaces/${space}/${channel}/` : `/spaces/${space}/#${groupSlug(group!)}`);
 ---
@@ -119,23 +119,27 @@ const linkOf = ({ space, group, channel }: Tile) => href(channel ? `/spaces/${sp
   <p class="no-results" data-no-results hidden>Nothing found. Try another word, or pick something below.</p>
 
   <div class="explore" data-explore>
-    <section class="group" aria-labelledby="explore-title">
-      <h2 id="explore-title">Explore</h2>
-      {
-        walls.map(({ ages, tiles }) => (
-          <ul class="wall" data-ages={ages}>
-            {tiles.map((tile) => (
-              <li data-section={tile.channel && isSection(tile.channel) ? tile.channel : undefined}>
-                <a class:list={['stage', 'tile', `hue-${tile.space}`]} href={linkOf(tile)}>
-                  <StageArt face={tile.face} icon={tile.icon} />
-                  <b>{tile.name}</b>
-                </a>
-              </li>
-            ))}
-          </ul>
-        ))
-      }
-    </section>
+    {
+      views.map(({ ages, shelves }) => (
+        <div class="shelves" data-ages={ages}>
+          {shelves.map(({ space, tiles }) => (
+            <section class="group" aria-label={spaceOf(space).name}>
+              <h2>{spaceOf(space).name}</h2>
+              <ul class="wall">
+                {tiles.map((tile) => (
+                  <li data-section={tile.channel && isSection(tile.channel) ? tile.channel : undefined}>
+                    <a class:list={['stage', 'tile', `hue-${tile.space}`]} href={linkOf(tile)}>
+                      <StageArt art={tile.art} />
+                      <span class="tile-words"><b>{tile.name}</b><small>{tile.blurb}</small></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      ))
+    }
   </div>
 
   <script>

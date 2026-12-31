@@ -1,0 +1,21 @@
+set: rights
+category: contracts
+order: 2
+minAge: 16
+title: "From Monday"
+topic: "Changing your hours"
+draft: false
+scene: kitchen
+situation: "Your contract says you work Tuesday to Friday. A text from your manager says, \"You're on weekends from Monday.\""
+question: "What is the best call?"
+options:
+  - text: "Say yes for this week, and see how it goes."
+    call: okay
+    why: "Being helpful is good, if you say it's only for this week. Without that, it can look as though you've agreed to it for good."
+  - text: "Ignore it, and turn up on Tuesday as usual."
+    call: risky
+    why: "You may be in the right, but they'll have nobody on Saturday, and you'll have an argument that one message would have saved."
+  - text: "Reply that you'd like to talk before anything changes."
+    call: best
+    why: "A change to your contract usually needs you both to agree. Check whether yours has a flexibility clause, then talk about what you can do."
+principle: "Your hours are part of your contract. Changing them is a conversation, not an announcement."

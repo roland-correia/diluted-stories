@@ -1,0 +1,21 @@
+set: rights
+category: pay
+order: 1
+minAge: 16
+title: "The trial shift"
+topic: "Unpaid trials"
+draft: false
+scene: cafe
+situation: "A café likes you. They ask you to work three full days, unpaid, \"so we can see how you get on\"."
+question: "What is the best call?"
+options:
+  - text: "Do all three for free. That's how you get a foot in the door."
+    call: risky
+    why: "Three days of real shifts is real work. Some employers fill a rota this way, and never hire anyone."
+  - text: "Offer a couple of hours, and ask to be paid for anything longer."
+    call: best
+    why: "A short, watched trial can be fair. The government's view is that one lasting more than a day will nearly always be work, and work has to be paid."
+  - text: "Do the three days, then ask about pay."
+    call: okay
+    why: "It's good that you mean to ask. It's much harder to do afterwards, when they already have what they wanted."
+principle: "A trial is for them to see you work, not for you to work for free."

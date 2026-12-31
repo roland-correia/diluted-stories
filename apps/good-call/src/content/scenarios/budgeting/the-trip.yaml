@@ -1,0 +1,21 @@
+set: budgeting
+category: planning
+order: 2
+minAge: 13
+title: "The trip"
+topic: "Saving for a bill"
+draft: false
+scene: school
+situation: "A trip costs £120, and it has to be paid for in eight weeks. You have nothing saved for it yet."
+question: "What is the best call?"
+options:
+  - text: "Save whatever is left at the end of each week."
+    call: okay
+    why: "It might work, but what's left over is often nothing. Move the money first, then spend what remains."
+  - text: "Wait, and borrow it from a friend in the last week."
+    call: risky
+    why: "It puts the whole £120 on someone else, all at once, with nothing saved to pay them back."
+  - text: "Put £15 aside every week, starting now."
+    call: best
+    why: "£120 split over eight weeks is £15. A big bill feels smaller in pieces, and starting now means every piece stays the same size."
+principle: "Turn a big bill into small ones: what it costs, divided by the weeks you have left."

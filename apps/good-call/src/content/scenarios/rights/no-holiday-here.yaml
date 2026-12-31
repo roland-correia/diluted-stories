@@ -1,0 +1,21 @@
+set: rights
+category: hours
+order: 2
+minAge: 16
+title: "\"You don't get holiday\""
+topic: "Paid holiday"
+draft: false
+scene: bar
+situation: "You work different hours each week at a bar. When you ask about a week off, they say, \"You're casual, so you don't get holiday.\""
+question: "What is the best call?"
+options:
+  - text: "Take the week off without pay."
+    call: okay
+    why: "You'd get your rest. You'd also be giving up money that you have already earned by working."
+  - text: "Cancel your plans."
+    call: risky
+    why: "They're wrong about this one. Believing it could cost you weeks of paid holiday every year."
+  - text: "Say that casual workers get paid holiday too, and ask how yours is worked out."
+    call: best
+    why: "Nearly all workers have a right to paid holiday, up to 5.6 weeks a year. With changing hours, it builds up as you work."
+principle: "Different hours, same right: paid holiday builds up with the hours you work."

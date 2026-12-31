@@ -1,0 +1,21 @@
+set: rights
+category: contracts
+order: 1
+minAge: 16
+title: "\"We don't do contracts\""
+topic: "Terms in writing"
+draft: false
+scene: meeting
+situation: "You start on Monday. When you ask about a contract, the manager laughs and says, \"We're all friends here. We don't do contracts.\""
+question: "What is the best call?"
+options:
+  - text: "Let it go. With no contract, neither of you is tied to anything."
+    call: risky
+    why: "There is a contract from the moment you accept the job, even if nobody wrote it down. You just can't prove what's in it."
+  - text: "Ask for your pay, hours and holiday in writing by Monday."
+    call: best
+    why: "You're entitled to the main terms in writing from your first day. Asking kindly before you start is the easiest time to do it."
+  - text: "Start, and bring it up after a month."
+    call: okay
+    why: "It's fine to settle in first. But a month is long enough for two people to remember different things about your hours or your pay."
+principle: "You have rights from day one, whether or not anything is signed. Writing makes them easier to use."

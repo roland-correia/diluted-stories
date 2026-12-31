@@ -20,7 +20,7 @@ import { useModuleStates } from '../progress';
 import { useSession } from '../session';
 import { useSpaces } from '../spaces';
 import { hue, useSettings, useTheme } from '../theme';
-import { Button, COLUMN, Screen, T, Title, useRoom } from '../ui';
+import { Button, COLUMN, Notice, Screen, T, Title, useRoom } from '../ui';
 import { articlesIn, channels, isSection, type ChannelId, type Space, type SpaceId } from '../website';
 
 export function SpaceScreen({ id, channel, group, scam, opening }: { id: SpaceId; channel?: ChannelId; group?: string; scam?: string; opening?: string }) {
@@ -170,7 +170,10 @@ export function SectionOff({ id }: { id: ChannelId }) {
 function Modules({ space, group: asked }: { space: Space; group?: string }) {
   const { me } = useRecord();
   const library = useLibrary();
-  const groups = library.groupsIn(space.id);
+  // Only what can be read today. A class's teacher opens the rest when it gets there.
+  const all = library.groupsIn(space.id);
+  const groups = all.map((g) => ({ ...g, modules: g.modules.filter((m) => m.open) })).filter((g) => g.modules.length > 0);
+  const waiting = all.some((g) => g.modules.some((m) => !m.open));
   const states = useModuleStates();
   // A child's age stays the same from one visit to the next, so Parenting remembers it.
   const remembers = space.id === 'parenting';
@@ -189,10 +192,11 @@ function Modules({ space, group: asked }: { space: Space; group?: string }) {
         .map((g) => (
           <GroupCard key={g.id} group={g} total={g.modules.length} done={g.modules.filter((module) => states.get(module.key)?.complete).length}>
             {g.modules.map((module) => (
-              <ModuleCard key={module.key} module={module} locked={!module.open} row />
+              <ModuleCard key={module.key} module={module} row />
             ))}
           </GroupCard>
         ))}
+      {waiting ? <Notice>{groups.length ? 'Your teacher will open more here.' : "Your teacher hasn't opened anything here yet."}</Notice> : null}
       {space.note ? <Fine>{space.note}</Fine> : null}
     </>
   );

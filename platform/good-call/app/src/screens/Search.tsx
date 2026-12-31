@@ -2,11 +2,11 @@
 // module, article, scam and game, found by its words. A module is also found by its
 // questions' titles, but only those written for this person's age. Nothing is sent anywhere,
 // and past searches aren't kept or shown: a phone can be shared. Until something is typed,
-// there is a wall of everything to open, by colour and face.
+// every topic is there to open, under the space it belongs to.
 
 import { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { bannerOf, WallTile } from '../components/banners';
+import { bannerOf, TopicTile } from '../components/banners';
 import { ArticleCard, Group, ModuleCard } from '../components/cards';
 import { GameCard } from '../components/GameCards';
 import { LibraryNotice } from '../components/LibraryNotice';
@@ -17,7 +17,7 @@ import { useNav } from '../nav';
 import { useSpaces } from '../spaces';
 import { useTheme } from '../theme';
 import { T, Title, useRoom } from '../ui';
-import { articles, channels, games, SCAM_GROUPS, scams, spaceOf, wall, type Article, type Game, type Scam } from '../website';
+import { articles, games, SCAM_GROUPS, scams, shelves, spaceOf, type Article, type Game, type Scam } from '../website';
 
 /** Lower case, without accents or punctuation, so "Pre-school" matches "preschool" and "pre school". */
 const normal = (text: string) => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ');
@@ -116,16 +116,16 @@ export function Search() {
   );
 }
 
-/** A tile for everything there is. */
+/** Every topic they can open, under the space it belongs to. */
 function Explore() {
   const t = useTheme();
   const nav = useNav();
   const room = useRoom();
   const { groupsIn } = useLibrary();
   const { open, channelsOf } = useSpaces();
-  const tiles = useMemo(
+  const list = useMemo(
     () =>
-      wall(({ space, group, channel }) => {
+      shelves(({ space, group, channel }) => {
         const home = open.find((s) => s.id === space);
         if (!home) return false;
         if (channel) return channelsOf(home).includes(channel);
@@ -140,24 +140,15 @@ function Explore() {
 
   return (
     <>
-      {tiles.length ? (
-        <Group title="Explore">
+      {list.map(({ space, tiles }) => (
+        <Group key={space} title={spaceOf(space).name}>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
-            {tiles.map(({ id, name, space, group, channel, face, icon }) => (
-              <WallTile
-                key={id}
-                name={name}
-                hint={channel ? channels[channel].blurb : `In ${spaceOf(space).name}`}
-                colours={bannerOf(space)}
-                who={face}
-                icon={icon}
-                width={width}
-                onPress={() => nav.push({ name: 'space', id: space, group, channel })}
-              />
+            {tiles.map(({ id, name, blurb, group, channel, art }) => (
+              <TopicTile key={id} name={name} text={blurb} art={art} colours={bannerOf(space)} width={width} onPress={() => nav.push({ name: 'space', id: space, group, channel })} />
             ))}
           </View>
         </Group>
-      ) : null}
+      ))}
     </>
   );
 }

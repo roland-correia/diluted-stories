@@ -269,14 +269,16 @@ const jobs = {
     await p.click('Search');
     await p.sleep(200);
     await look(p, 'search');
-    const wall = E.wall(() => true);
+    const wall = E.shelves(() => true).flatMap(shelf => shelf.tiles);
+    // A tile is read out with the line under its name.
+    const named = tile => `${tile.name}. ${tile.blurb}`;
     for (const tile of wall) {
-      check('tile ' + tile.name, await p.there(tile.name));
+      check('tile ' + tile.name, await p.there(named(tile)));
     }
     await p.shot(out + `search-${width}.png`);
     // A group's tile opens its space, and a section's opens the section.
     for (const tile of [wall.find(t => t.id === 'dating'), wall.find(t => t.channel === 'library'), wall.find(t => t.channel === 'games')]) {
-      await p.click(tile.name);
+      await p.click(named(tile));
       await p.sleep(400);
       check(`tile ${tile.name} opens`, await p.has(S.spaceOf(tile.space).name));
       check(`tile ${tile.name} lands`, tile.channel ? await p.js(`${by(tile.name).js}?.getAttribute('aria-selected')==='true'`) : (await p.there('Messages.', true)) || (await p.there('Dates.', true)));
@@ -294,7 +296,7 @@ const jobs = {
     }
     await p.click('Clear');
     await p.sleep(300);
-    check('cleared, and the wall is back', !(await p.there('Clear')) && await p.there(wall[0].name) && await p.js(`document.activeElement?.tagName==='INPUT'`));
+    check('cleared, and the topics are back', !(await p.there('Clear')) && await p.there(named(wall[0])) && await p.js(`document.activeElement?.tagName==='INPUT'`));
     for (const [t, want] of [['growing up online', 'Privacy'], ['hug', 'Touch'], ['zzqx', 'Nothing'], ['parcel', 'Parcel'], ['payslip', 'Numbers']]) {
       await p.tap('input');
       await p.js(`document.querySelector('input').select()`);

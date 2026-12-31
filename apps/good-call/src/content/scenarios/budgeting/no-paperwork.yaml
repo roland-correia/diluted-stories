@@ -1,0 +1,21 @@
+set: budgeting
+category: borrowing
+order: 3
+minAge: 16
+title: "No paperwork"
+topic: "Loan sharks"
+draft: false
+scene: street
+situation: "You're short this month. Someone on your street says a friend of theirs can lend you £200 today, with no paperwork. They'd just hold on to your bank card."
+question: "What is the best call?"
+options:
+  - text: "Say no, and ask a free debt charity what your options are."
+    call: best
+    why: "No paperwork and keeping your card are signs of a loan shark. A debt charity such as StepChange is free, and can look at everything with you."
+  - text: "Ask how much interest they charge first."
+    call: okay
+    why: "It's a fair question to ask any lender. This one isn't a real lender, though, so whatever they say, nothing holds them to it."
+  - text: "Take it, just this once."
+    call: risky
+    why: "It's rarely once. Loan sharks add charges as they like, and some use threats to be paid. If you've already borrowed from one, Stop Loan Sharks can help you: 0300 555 2222 in England, day or night."
+principle: "A real lender is on the FCA's register, gives you the terms in writing, and never holds your card."

@@ -1,0 +1,21 @@
+set: disability
+category: adjustments
+order: 3
+minAge: 16
+title: "\"Do you need anything for the interview?\""
+topic: "Interview adjustments"
+draft: false
+scene: desk
+situation: "An application form asks if you need any adjustments for the interview. You're autistic, and questions with no warning make your mind go blank."
+question: "What is the best call?"
+options:
+  - text: "Say what would help, such as seeing the questions beforehand."
+    call: best
+    why: "Employers have to make reasonable adjustments for people who apply, not only for staff. Saying exactly what helps makes it easy for them to do."
+  - text: "Tick yes, and leave the box empty."
+    call: okay
+    why: "It tells them something is needed, but not what. They may guess wrong, or not get back to you in time."
+  - text: "Tick no, in case it counts against you."
+    call: risky
+    why: "It's an understandable worry, and it's your choice who you tell. But turning you down because you're disabled is against the law, and without the change they won't see you at your best."
+principle: "Ask for the change, not for a favour. You can say what helps without giving your whole history."

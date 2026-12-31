@@ -251,6 +251,41 @@ const support: Partial<Record<SetId, Help>> = {
   },
 };
 
+// Money's own list is about scams, so the modules on debt and budgets have another.
+support.budgeting = {
+  summary: 'Help',
+  lead: 'Debt advice from these services is free and confidential. They have heard it all before.',
+  services: [
+    { name: 'StepChange', detail: 'Free debt advice, online or by phone, for anyone in the UK.', url: 'https://www.stepchange.org/' },
+    { name: 'National Debtline', detail: 'Free advice and letters to send, for England, Wales and Scotland.', url: 'https://nationaldebtline.org/' },
+    { name: 'MoneyHelper', detail: 'Free guidance on money and pensions from a service backed by government, and a way to find debt advice near you.', url: 'https://www.moneyhelper.org.uk/' },
+    { name: 'Stop Loan Sharks', detail: 'If you have borrowed from a loan shark in England. 0300 555 2222, day or night.', url: 'https://www.stoploansharks.co.uk/' },
+    { name: 'Turn2us', detail: 'Check which benefits and grants you could get.', url: 'https://www.turn2us.org.uk/' },
+    { name: 'Samaritans', detail: 'Someone to talk to, day or night. Money worries can feel very heavy.', url: 'https://www.samaritans.org/' },
+  ],
+};
+support.rights = {
+  summary: 'Help',
+  lead: 'These services are free, and asking them commits you to nothing.',
+  services: [
+    { name: 'Acas', detail: 'Free advice on your rights at work, in England, Scotland and Wales. 0300 123 1100.', url: 'https://www.acas.org.uk/contact' },
+    { name: 'Labour Relations Agency', detail: 'The same kind of advice, for Northern Ireland.', url: 'https://www.lra.org.uk/' },
+    { name: 'Citizens Advice', detail: 'Help with work, benefits, housing and money.', url: 'https://www.citizensadvice.org.uk/work/' },
+    { name: 'TUC', detail: 'What unions do, and how to find the right one for your job.', url: 'https://www.tuc.org.uk/join-a-union' },
+  ],
+};
+support.disability = {
+  summary: 'Help',
+  lead: 'These services are free to use.',
+  services: [
+    { name: 'Scope', detail: 'Information and support on all parts of life for disabled people and their families.', url: 'https://www.scope.org.uk/' },
+    { name: 'Equality Advisory and Support Service', detail: 'Advice if you have been treated unfairly outside work, by a shop, a school or a landlord.', url: 'https://www.equalityadvisoryservice.com/' },
+    { name: 'Acas', detail: 'Free advice on adjustments and discrimination at work.', url: 'https://www.acas.org.uk/reasonable-adjustments' },
+    { name: 'Access to Work', detail: 'A government grant towards extra support at work.', url: 'https://www.gov.uk/access-to-work' },
+    { name: 'IPSEA', detail: 'Free legal advice about support for children with special educational needs, in England.', url: 'https://www.ipsea.org.uk/' },
+  ],
+};
+
 // Every module in these spaces shares one list.
 const spaceSupport: Partial<Record<SpaceId, Help>> = {
   money: {

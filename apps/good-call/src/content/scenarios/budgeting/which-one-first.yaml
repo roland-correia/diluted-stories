@@ -1,0 +1,21 @@
+set: budgeting
+category: debt
+order: 2
+minAge: 16
+title: "Which one first?"
+topic: "Priority debts"
+draft: false
+scene: kitchen
+situation: "You have £400 until payday. You owe £350 in rent, £80 on a credit card and £60 to a catalogue. The catalogue keeps ringing."
+question: "What is the best call?"
+options:
+  - text: "Share the £400 fairly between the three."
+    call: okay
+    why: "It feels fair, but it leaves you behind on all of them, including the one that keeps a roof over your head."
+  - text: "Pay the catalogue. It's the one that won't stop ringing."
+    call: risky
+    why: "The loudest debt is not the most serious one. Rent, energy and council tax have worse consequences, however quiet they are."
+  - text: "Pay the rent, then tell the other two what you can afford."
+    call: best
+    why: "Rent is a priority because missing it can cost you your home. Tell the others early: most will try to work with you if you say you're struggling."
+principle: "Pay first what keeps you housed, warm and out of court. Rent, council tax and energy come before cards."

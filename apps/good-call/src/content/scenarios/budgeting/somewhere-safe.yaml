@@ -1,0 +1,21 @@
+set: budgeting
+category: saving
+order: 2
+minAge: 13
+title: "Somewhere safe"
+topic: "Where to keep savings"
+draft: false
+scene: living
+situation: "You've saved £400. It could go in a savings account at a UK bank, in a drawer at home, or into an app you saw online that promises 12% a month."
+question: "Where is it safest?"
+options:
+  - text: "The drawer at home."
+    call: okay
+    why: "It's easy to get at, and nobody can freeze your account. But it earns nothing, and if it's lost or stolen, it's gone."
+  - text: "The app that promises 12% a month."
+    call: risky
+    why: "No honest investment can promise a return, and 12% a month is a warning on its own. Check any firm on the FCA's Firm Checker first."
+  - text: "The savings account at a UK bank."
+    call: best
+    why: "If a bank with UK authorisation goes under, your savings are protected up to £120,000. You also earn some interest."
+principle: "Check two things before you hand over savings: is the firm authorised, and is the promise believable?"

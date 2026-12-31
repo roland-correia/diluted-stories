@@ -44,7 +44,7 @@
   html .stage.pick { padding-bottom: 0.4rem; }
   html :is(.stage-name, .pick-words b, .tile b) { font-size: var(--t-lg); }
   html .wall, html .duo { grid-template-columns: minmax(0, 1fr); }
-  html .tile { min-height: 0; }
+  html .tile { padding-bottom: 0.8rem; }
   html .dos li { overflow-wrap: anywhere; }
   html .stat b { font-size: var(--t-xl); }
   html .seg, html .seg:has(label:nth-of-type(4)) { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); }

@@ -1,0 +1,21 @@
+set: rights
+category: hours
+order: 1
+minAge: 16
+title: "No time for a break"
+topic: "Breaks"
+draft: false
+scene: shop
+situation: "You're on an eight-hour shift. It's busy, and the supervisor says nobody is getting a break today."
+question: "What is the best call?"
+options:
+  - text: "Skip it, and say nothing."
+    call: risky
+    why: "One busy day is easy to forgive. But tired people make mistakes, and a rule that nobody mentions soon stops being kept."
+  - text: "Ask what time you can take yours."
+    call: best
+    why: "If you work more than six hours, you have a right to at least a 20-minute break, away from where you work. Asking when, not whether, keeps it friendly."
+  - text: "Work through, and leave 20 minutes early."
+    call: okay
+    why: "It seems fair, but the break is meant to come during the shift, when you need it. Leaving early could also look like a mistake on your part."
+principle: "Over six hours means a 20-minute break. If you're under 18, it's 30 minutes after four and a half."

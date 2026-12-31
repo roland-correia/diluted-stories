@@ -1,0 +1,21 @@
+set: rights
+category: contracts
+order: 3
+minAge: 16
+title: "Walking out"
+topic: "Leaving a job"
+draft: false
+scene: office
+situation: "You've had enough. You want to walk out today and never come back."
+question: "What is the best call?"
+options:
+  - text: "Check your notice, then give it in writing and keep a copy."
+    call: best
+    why: "After a month in a job, you have to give at least a week, and your contract may say more. Leaving well also protects your last pay and your reference."
+  - text: "Tell your manager today, and finish on Friday."
+    call: okay
+    why: "Telling them face to face is respectful. Check your contract first, though: it may ask for longer, or for it to be in writing."
+  - text: "Go now, and block their number."
+    call: risky
+    why: "It feels wonderful for an hour. It can break your contract, and this may be the place your next employer rings. If you aren't safe there, that's different: leave, and call Acas on 0300 123 1100."
+principle: "Leave the way you'd want to be talked about."

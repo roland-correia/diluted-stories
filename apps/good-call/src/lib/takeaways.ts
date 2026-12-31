@@ -434,6 +434,118 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'you-owe-us', text: 'A sudden debt is a trap, not your fault. Tell an adult, or call 999 if you are in danger.' },
     ],
   },
+  'budgeting/planning': {
+    words: [
+      { term: 'Budget', meaning: 'A plan for what comes in and what goes out.' },
+      { term: 'Fixed cost', meaning: 'A bill that is about the same every month, such as rent.' },
+      { term: 'Net pay', meaning: 'What reaches your account, after tax and anything else is taken off.' },
+    ],
+    learned: [
+      { from: 'gone-by-the-tenth', text: 'Look back at last month before you plan the next one.' },
+      { from: 'the-trip', text: 'Divide a big bill by the weeks you have left.' },
+      { from: 'four-days', text: 'Leave a little for fun, so the plan lasts.' },
+    ],
+  },
+  'budgeting/borrowing': {
+    words: [
+      { term: 'APR', meaning: 'The yearly cost of borrowing, with interest and standard fees, as a percentage.' },
+      { term: 'Buy now, pay later', meaning: 'Borrowing at the checkout and paying it back in parts.' },
+      { term: 'Credit union', meaning: 'A not-for-profit organisation, owned by its members, for saving and borrowing.' },
+      { term: 'Loan shark', meaning: 'Someone who lends money illegally, without being authorised.' },
+    ],
+    learned: [
+      { from: 'pay-in-three', text: 'If you owe it, it is borrowing. Add all your plans together.' },
+      { from: 'the-cheap-one', text: 'Compare the total you pay back, not the payment.' },
+      { from: 'no-paperwork', text: 'A real lender puts it in writing, and never keeps your bank card.' },
+    ],
+  },
+  'budgeting/debt': {
+    words: [
+      { term: 'Priority debt', meaning: 'One with the worst consequences if you miss it, such as rent or council tax.' },
+      { term: 'Creditor', meaning: 'A person or company you owe money to.' },
+      { term: 'Breathing Space', meaning: 'Up to 60 days of protection in England and Wales while you get debt advice.' },
+    ],
+    learned: [
+      { from: 'unopened', text: 'Open it, list it and tell someone.' },
+      { from: 'which-one-first', text: 'Pay for your home, council tax and energy before cards and catalogues.' },
+      { from: 'wipe-it', text: 'Good debt advice is free, and never needs an answer today.' },
+    ],
+  },
+  'budgeting/saving': {
+    words: [
+      { term: 'Emergency fund', meaning: 'Money kept back for something you could not plan for.' },
+      { term: 'Interest', meaning: 'What a bank pays you for keeping money there, or charges you for borrowing it.' },
+      { term: 'FSCS', meaning: 'The scheme that protects savings, up to £120,000, if an authorised firm fails.' },
+    ],
+    learned: [
+      { from: 'only-ten', text: 'Start small, and make it automatic.' },
+      { from: 'somewhere-safe', text: 'Check the firm is authorised, and that the promise is believable.' },
+      { from: 'the-trainers', text: 'Keep a separate pot for what you want, and leave the emergency one alone.' },
+    ],
+  },
+  'rights/pay': {
+    words: [
+      { term: 'Gross pay', meaning: 'What you earn before anything is taken off.' },
+      { term: 'Net pay', meaning: 'What you are left with.' },
+      { term: 'Minimum wage', meaning: 'The least you can legally be paid an hour. It depends on your age, and whether you are an apprentice.' },
+      { term: 'Acas', meaning: 'A free, independent service that gives advice about rights at work.' },
+    ],
+    learned: [
+      { from: 'the-trial-shift', text: 'A short trial can be fair. Days of unpaid shifts are work.' },
+      { from: 'six-hours-short', text: 'Keep your own note of your hours, and ask in writing.' },
+      { from: 'you-agreed-to-it', text: 'Nobody can agree to less than the minimum wage.' },
+    ],
+  },
+  'rights/hours': {
+    words: [
+      { term: 'Rest break', meaning: 'Time away from work during a shift.' },
+      { term: 'Holiday entitlement', meaning: 'The paid holiday you have a right to: at least 5.6 weeks a year.' },
+      { term: 'Statutory Sick Pay', meaning: 'The least an employer has to pay an employee who is too ill to work.' },
+      { term: 'Fit note', meaning: 'A note from a health professional, for when you are ill for more than seven days.' },
+    ],
+    learned: [
+      { from: 'no-time-for-a-break', text: 'Ask when your break is, not whether you have one.' },
+      { from: 'no-holiday-here', text: 'Paid holiday builds up, even when your hours change.' },
+      { from: 'sick-at-six', text: 'Ring in before your shift, the way they ask you to.' },
+    ],
+  },
+  'rights/contracts': {
+    words: [
+      { term: 'Contract', meaning: 'An agreement between you and your employer. It does not have to be written down.' },
+      { term: 'Written statement', meaning: 'A document with your main terms. You should have it by your first day.' },
+      { term: 'Notice', meaning: 'How long you carry on working after you say you are leaving.' },
+    ],
+    learned: [
+      { from: 'we-dont-do-contracts', text: 'Ask for your main terms in writing by day one.' },
+      { from: 'from-monday', text: 'Changing your contract usually needs you both to agree.' },
+      { from: 'walking-out', text: 'Check your notice, and put it in writing.' },
+    ],
+  },
+  'disability/adjustments': {
+    words: [
+      { term: 'Reasonable adjustment', meaning: 'A change that removes a barrier for a disabled person.' },
+      { term: 'SENCO', meaning: 'The person at a school who arranges support for pupils who need it.' },
+      { term: 'Access to Work', meaning: 'A government grant that helps to pay for extra support at work.' },
+    ],
+    learned: [
+      { from: 'extra-time', text: 'Support gives you a fair chance, not a head start.' },
+      { from: 'the-lunch-hall', text: 'Tell someone what is hard. They can\'t fix what they don\'t know.' },
+      { from: 'do-you-need-anything', text: 'Say exactly what would help.' },
+      { from: 'treat-everyone-the-same', text: 'The same for everyone can still shut someone out.' },
+    ],
+  },
+  'disability/access': {
+    words: [
+      { term: 'Accessible', meaning: 'Something that everyone can use, including disabled people.' },
+      { term: 'Hidden disability', meaning: 'One you can\'t see, such as epilepsy, autism or bowel disease.' },
+      { term: 'Assistance dog', meaning: 'A dog trained to help a disabled person.' },
+    ],
+    learned: [
+      { from: 'at-the-crossing', text: 'Ask first, and let them decide.' },
+      { from: 'you-dont-look-disabled', text: 'You can\'t see most disabilities.' },
+      { from: 'the-step-at-the-door', text: 'Ask what someone needs before you book.' },
+    ],
+  },
   'racism/everyday': {
     words: [
       { term: 'Microaggression', meaning: 'A small, everyday remark or action that singles someone out because of their race, often without meaning to.' },

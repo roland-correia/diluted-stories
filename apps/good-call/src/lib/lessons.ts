@@ -186,6 +186,220 @@ export const lessons: Record<string, Lesson> = {
     ],
     habit: { name: 'Ring the employer', text: 'Before you send ID or bank details for a job, ring the company on the number from its own website and ask if the job is real.' },
   },
+  // ---------------------------------------------------------------- budgeting (13+ and 16+)
+  'budgeting/planning': {
+    opener: ['A budget is a plan for your money, made before it goes.', "It isn't about spending nothing. It's about choosing what you spend it on."],
+    sections: [
+      {
+        heading: 'A budget in four lines',
+        points: [
+          { term: 'What comes in.', text: 'Pay after tax, benefits, a student loan, or money from family. Use the lowest month if it changes.' },
+          { term: 'What has to go out.', text: 'Rent, bills, travel, food and anything you have to pay back.' },
+          { term: 'What only comes up sometimes.', text: 'Birthdays, a haircut, a yearly bill. Add up a year of them and divide by twelve.' },
+          { term: "What's left.", text: 'Split it between saving and fun. Give both of them something.' },
+        ],
+      },
+      {
+        heading: 'Make it look after itself',
+        points: [
+          { term: 'Move money on payday.', text: 'Bills and savings first, so what you can see is yours to spend.' },
+          { term: 'Think in weeks.', text: "£200 for a month is about £46 a week. That's easier to feel." },
+          { term: 'Look once a week.', text: 'Two minutes on the same day beats an hour of dread at the end of the month.' },
+        ],
+      },
+    ],
+    habit: { name: 'The two-minute look', text: "Pick one day a week. Open your bank app, see what's left, and divide it by the weeks until payday." },
+  },
+  'budgeting/borrowing': {
+    opener: ['Every way of borrowing has a price. Good lenders show it to you first.', "Borrowing isn't bad. Not knowing what it costs is."],
+    sections: [
+      {
+        heading: 'What the words mean',
+        table: {
+          head: ['You see', 'It means'],
+          rows: [
+            ['APR', 'What borrowing costs over a year, with interest and standard fees. Lower is cheaper.'],
+            ['Representative', "At least 51% of the people who are accepted get this rate or better. You may not."],
+            ['0% interest', 'No interest, often only until a certain date. Look for what happens after it.'],
+            ['Minimum payment', 'The least you must pay on a card. Pay only that, and it can take years to clear.'],
+          ],
+        },
+      },
+      {
+        heading: 'Before you borrow',
+        ordered: true,
+        items: ['I know the total I will pay back, not only the monthly amount.', 'I could still pay it in a bad month.', "I've checked that the firm is on the FCA's register.", 'I know what happens if I miss a payment.'],
+      },
+    ],
+    habit: { name: 'Multiply it out', text: 'Before you agree to pay in parts, multiply the payment by how many there are. Decide on the total.' },
+  },
+  'budgeting/debt': {
+    opener: ['Debt feels bigger when you face it alone.', 'Open it, list it and tell someone. Free help is there from the first day.'],
+    sections: [
+      {
+        heading: 'What to pay first',
+        table: {
+          head: ['Pay first', 'Because you could'],
+          rows: [
+            ['Rent or mortgage', 'Lose your home.'],
+            ['Council tax', 'Be taken to court, and have bailiffs visit.'],
+            ['Gas and electricity', 'Be cut off, or moved to a prepayment meter.'],
+            ['Court fines', 'Have bailiffs visit. In some cases, people go to prison.'],
+          ],
+        },
+        after: 'Credit cards, catalogues and most loans come after these. Tell them what you can afford.',
+      },
+      {
+        heading: 'Where to get help, for free',
+        points: [
+          { term: 'StepChange.', text: 'Free debt advice online or by phone, across the UK.' },
+          { term: 'National Debtline.', text: 'Free advice by phone and chat in England, Wales and Scotland.' },
+          { term: 'Breathing Space.', text: "In England and Wales, up to 60 days when interest stops and the companies can't chase you. A debt adviser applies for it." },
+        ],
+      },
+    ],
+    habit: { name: 'Open it the same day', text: 'When a letter about money comes, open it that day and write down the date you need to act by.' },
+  },
+  'budgeting/saving': {
+    opener: ["The first saving to aim for isn't a house. It's one bad day.", 'A broken phone, a missed shift or a train home: a small pot turns a crisis into a nuisance.'],
+    sections: [
+      {
+        heading: 'Three pots',
+        points: [
+          { term: 'The bad day pot.', text: 'Start with £50 or £100, then build towards a month of bills. Keep it where you can get at it quickly.' },
+          { term: 'The soon pot.', text: 'Things you know are coming: a trip, a birthday, a new coat.' },
+          { term: 'The later pot.', text: 'A deposit, a car or a course. This one can go in an account that pays more for being left alone.' },
+        ],
+      },
+      {
+        heading: 'Keeping it safe',
+        points: [
+          { term: 'Authorised.', text: "Look the firm up on the FCA's Firm Checker before you pay anything in." },
+          { term: 'Protected.', text: 'Savings with a UK-authorised bank, building society or credit union are covered up to £120,000 for each person.' },
+          { term: 'Believable.', text: 'If one account pays far more than all the others, ask why.' },
+        ],
+      },
+    ],
+    habit: { name: 'Pay yourself first', text: 'Set up an automatic payment to savings for the day after payday, even if it is £5.' },
+  },
+  // ---------------------------------------------------------------- your rights at work (16+)
+  'rights/pay': {
+    opener: ['A payslip is a receipt for your time. Read it like one.', 'Your employer has to give you one on or before the day you are paid.'],
+    sections: [
+      {
+        heading: 'The minimum wage, until April 2027',
+        table: {
+          head: ['You are', 'An hour, at least'],
+          rows: [
+            ['21 or over', '£12.71'],
+            ['18 to 20', '£10.85'],
+            ['Under 18', '£8.00'],
+            ['An apprentice under 19, or in the first year', '£8.00'],
+          ],
+        },
+        after: 'It changes every April. From April 2027 the four rates are £13.21, £11.27, £8.31 and £8.31.',
+      },
+      {
+        heading: 'What to check on a payslip',
+        ordered: true,
+        items: ['The hours are the hours I worked.', 'The rate is right for my age.', 'I know what each deduction is for.', 'My tax code looks right. For most people in 2026 it is 1257L.'],
+      },
+    ],
+    habit: { name: 'Note it down', text: 'After each shift, write the start, the finish and the break in your phone. Compare it with your payslip.' },
+  },
+  'rights/hours': {
+    opener: ['Rest is part of the job, and the law says so.', "These apply to nearly everyone who works, including on a zero-hours contract."],
+    sections: [
+      {
+        heading: 'How much rest you should get',
+        table: {
+          head: ['', '18 or over', 'Under 18'],
+          rows: [
+            ['A break in the shift', '20 minutes, if you work over 6 hours', '30 minutes, if you work over 4½ hours'],
+            ['Between two days', '11 hours', '12 hours'],
+            ['Every week', '24 hours', '48 hours'],
+          ],
+        },
+        after: 'A few jobs have different rules. A break only has to be paid if your contract says so.',
+      },
+      {
+        heading: 'Time off',
+        points: [
+          { term: 'Holiday.', text: 'At least 5.6 weeks a year, paid. For a five-day week that is 28 days, which can include bank holidays.' },
+          { term: 'Sickness.', text: 'Employees can get Statutory Sick Pay from the first full day. After seven days you need a fit note.' },
+          { term: 'Asking to work flexibly.', text: 'Employees can ask from their first day. Your employer has to consider it, and give a reason if it is a no.' },
+        ],
+      },
+    ],
+    habit: { name: 'Know the number', text: "Save the number to ring when you're ill, and write down how much notice they want for holiday." },
+  },
+  'rights/contracts': {
+    opener: ['You have a contract as soon as you say yes to a job.', 'It counts even if nobody has written it down.'],
+    sections: [
+      {
+        heading: 'In writing, by day one',
+        ordered: true,
+        items: ['How much I am paid, and how often.', 'My hours and days, and whether they can change.', 'How much holiday I get.', 'Where I will work, and what my job is.', 'How much notice each of us has to give.'],
+        after: 'If something is missing, ask for it. They have two months to give you the rest, such as details of training and pensions.',
+      },
+      {
+        heading: 'If something goes wrong',
+        points: [
+          { term: 'Talk first.', text: 'Most problems are fixed with one calm conversation.' },
+          { term: 'Then write.', text: 'Say what happened, when, and what you would like. Keep a copy.' },
+          { term: 'Then ask Acas.', text: 'Free advice on 0300 123 1100. There is a time limit for going to a tribunal, so ask early.' },
+        ],
+      },
+    ],
+    habit: { name: 'Get it in a message', text: 'When something is agreed out loud, send one line afterwards: "Just to check I have this right..."' },
+  },
+  // ---------------------------------------------------------------- disability (13+ and 16+)
+  'disability/adjustments': {
+    opener: ['A reasonable adjustment is a change that removes a barrier.', 'Schools, employers and services all have to make them.'],
+    sections: [
+      {
+        heading: 'Small changes that make a big difference',
+        table: {
+          head: ['What gets in the way', 'What can help'],
+          rows: [
+            ['Reading quickly in a test', 'Extra time, or a reader'],
+            ['Questions with no warning', 'Seeing them before the interview'],
+            ['A noisy room', 'A quieter desk, or a different place to work'],
+            ['Tiredness that comes and goes', 'Breaks spread out, or different hours'],
+            ['Stairs', 'A room on the ground floor'],
+          ],
+        },
+      },
+      {
+        heading: 'How to ask',
+        points: [
+          { term: 'Say what is hard.', text: '"When the office is noisy, I miss what people say."' },
+          { term: 'Say what would help.', text: '"Could I sit by the wall, away from the phones?"' },
+          { term: 'Leave out what you like.', text: "You don't have to share a diagnosis with everyone, or your whole history." },
+        ],
+      },
+    ],
+    habit: { name: 'One line, ready', text: 'Write one sentence that says what helps you, or someone you care for. Keep it on your phone.' },
+  },
+  'disability/access': {
+    opener: ["Most barriers aren't in people. They're in steps, forms and habits.", 'That means that you can move some of them.'],
+    sections: [
+      {
+        heading: 'Good manners, made clearer',
+        table: {
+          head: ['Instead of', 'Try'],
+          rows: [
+            ['Helping without asking', '"Would you like a hand?"'],
+            ['Talking to the person with them', 'Talking to them'],
+            ['Leaning on or moving a wheelchair', "Leaving it alone. It's part of their space."],
+            ['Patting an assistance dog', 'Letting it work, and saying hello to its owner'],
+            ['"What happened to you?"', 'Whatever you would ask anyone else'],
+          ],
+        },
+      },
+    ],
+    habit: { name: 'Ask before you book', text: 'When you plan something for a group, ask everyone, "Is there anything you need for this to work for you?"' },
+  },
   // ---------------------------------------------------------------- consent
   'consent/asking': {
     opener: [

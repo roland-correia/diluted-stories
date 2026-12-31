@@ -1,0 +1,21 @@
+set: disability
+category: adjustments
+order: 2
+minAge: 13
+title: "The lunch hall"
+topic: "Support at school"
+draft: false
+scene: school
+situation: "You're autistic, and the lunch hall is so loud that you've stopped eating at school. Your form tutor asks how things are going."
+question: "What is the best call?"
+options:
+  - text: "Say you'd like to spend lunch in the library."
+    call: okay
+    why: "It gets you out of the noise, which helps. But it doesn't tell them why, so nobody knows that you aren't eating."
+  - text: "Say everything's fine."
+    call: risky
+    why: "It ends the conversation, and nothing changes. You'd carry on going hungry over something that's easy to put right."
+  - text: "Tell them about the hall, and ask if there's somewhere quieter to eat."
+    call: best
+    why: "Schools have to make reasonable adjustments, and a quiet place to eat is a simple one. They can't fix what they don't know about."
+principle: "Say what's hard and what would help. The people who can change it are often waiting to be told."

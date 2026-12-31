@@ -229,17 +229,18 @@ await Promise.all([
     await p.go('/search/');
     const tiles = await p.js(`[...document.querySelectorAll('.tile')].filter(e=>e.checkVisibility()).map(e=>e.getAttribute('href'))`);
     ok(tiles.length >= 20 && new Set(tiles).size === tiles.length, 'a tile for everything, once: ' + tiles.length);
-    ok(await p.js(`[...document.querySelectorAll('.tile img')].every(e=>e.src.includes('/cast/'))`), 'nobody on Search can be chosen');
+    ok(await p.js(`[...document.querySelectorAll('.tile')].filter(e=>e.checkVisibility()).every(e=>e.querySelector('svg')&&!e.querySelector('img')&&e.querySelector('small').textContent.length>9)`), 'a drawing and a line on each, and no faces');
+    ok(await p.js(`[...document.querySelectorAll('.shelves')].filter(e=>e.checkVisibility()).length===1`), 'one list of topics, for their age');
     await p.go('/');
     await p.tap('[data-surprise]');
     await p.sleep(700);
     ok(await p.js(`Boolean(document.querySelector('[data-deck]'))`), 'surprise opens a module: ' + await p.js('location.pathname'));
     for (const word of ['interview', 'scams', 'friends', 'consent', 'racism', 'toddler', 'hug', 'payslip']) {
       await p.go('/search/?q=' + word);
-      ok(await p.js(`[...document.querySelectorAll('[data-words]')].some(e=>e.checkVisibility())&&!document.querySelector('.tile').checkVisibility()`), 'finds ' + word);
+      ok(await p.js(`[...document.querySelectorAll('[data-words]')].some(e=>e.checkVisibility())&&![...document.querySelectorAll('.tile')].some(e=>e.checkVisibility())`), 'finds ' + word);
     }
     await p.go('/search/?q=zzqx');
-    ok(await p.js(`document.querySelector('[data-no-results]').checkVisibility()&&document.querySelector('.wall').parentElement.checkVisibility()`), 'nothing found, and the wall');
+    ok(await p.js(`document.querySelector('[data-no-results]').checkVisibility()&&[...document.querySelectorAll('.wall')].some(e=>e.checkVisibility())`), 'nothing found, and the topics');
     if (p.errors.length) {
       bad++;
       console.log(p.errors);

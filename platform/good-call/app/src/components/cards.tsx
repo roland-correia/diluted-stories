@@ -8,7 +8,7 @@ import { useNav } from '../nav';
 import { describe, useModuleStates } from '../progress';
 import { hue, mix, useTheme } from '../theme';
 import { Beside, Inset, spoken, T, useTight } from '../ui';
-import { groupIcon, iconOf, minutesToRead, moduleIcon, spaceArt, spaceOf, type Article, type SetId, type Space, type SpaceId } from '../website';
+import { groupArt, iconOf, minutesToRead, moduleIcon, spaceArt, spaceOf, type Article, type SetId, type Space, type SpaceId } from '../website';
 import { Icon, Ring, Tile } from './art';
 import { Banner, bannerOf, BannerTop } from './banners';
 import { Chevron, openLink } from './shell';
@@ -134,34 +134,31 @@ export function GroupCard({ group, children, done, total }: { group: GroupInfo; 
   const t = useTheme();
   return (
     <View style={{ borderRadius: 24, overflow: 'hidden', backgroundColor: t.surface, borderWidth: 1, borderColor: t.line }}>
-      <BannerTop colours={bannerOf(group.space)} icon={groupIcon(group.id as SetId)} title={group.name} text={done ? `${done} of ${total} finished` : `${total} ${total === 1 ? 'module' : 'modules'}`} />
+      <BannerTop colours={bannerOf(group.space)} art={groupArt[group.id as SetId]} title={group.name} text={done ? `${done} of ${total} finished` : `${total} ${total === 1 ? 'module' : 'modules'}`} />
       {children}
     </View>
   );
 }
 
 /** A module, in a list. `where` names its space when it is shown outside it; `row` is one line of a GroupCard. */
-export function ModuleCard({ module, where, locked, row }: { module: ModuleInfo; where?: string; locked?: boolean; row?: boolean }) {
+export function ModuleCard({ module, where, row }: { module: ModuleInfo; where?: string; row?: boolean }) {
   const t = useTheme();
   const nav = useNav();
   const state = useModuleStates().get(module.key);
   const { c } = hue(t, module.space);
-  const said = locked ? 'Not open yet' : state ? describe(state) : '';
+  const said = state ? describe(state) : '';
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={spoken(module.name, where, module.blurb, said)}
-      accessibilityState={{ disabled: Boolean(locked) }}
-      aria-disabled={Boolean(locked)}
-      disabled={locked}
       onPress={() => nav.push({ name: 'reader', id: module.key })}
-      style={({ pressed }) => ({ justifyContent: 'center', minHeight: t.rem * 4.5, paddingVertical: t.rem * 0.8, paddingLeft: t.rem * 0.8, paddingRight: t.rem, opacity: locked ? 0.6 : 1, ...(row ? { borderTopWidth: 1, borderTopColor: t.line, backgroundColor: pressed ? mix(c, 8, t.surface) : t.surface } : { borderRadius: 18, borderWidth: 1, borderColor: pressed ? c : t.line, backgroundColor: t.surface }) })}
+      style={({ pressed }) => ({ justifyContent: 'center', minHeight: t.rem * 4.5, paddingVertical: t.rem * 0.8, paddingLeft: t.rem * 0.8, paddingRight: t.rem, ...(row ? { borderTopWidth: 1, borderTopColor: t.line, backgroundColor: pressed ? mix(c, 8, t.surface) : t.surface } : { borderRadius: 18, borderWidth: 1, borderColor: pressed ? c : t.line, backgroundColor: t.surface }) })}
     >
       <Beside
         gap={t.rem * 0.9}
         inset={t.rem * 1.8 + 4}
         picture={<Tile svg={moduleIcon(module.group, module.id)} color={mix(c, 18, t.surface)} ink={c} size={t.rem * 2.9} />}
-        end={locked ? <Icon name="lock" size={t.rem * 1.2} color={t.muted} /> : <Ring value={state ? state.answered / state.total : 0} color={c} />}
+        end={<Ring value={state ? state.answered / state.total : 0} color={c} />}
       >
         {where ? (
           <T size="sm" lh={1.4} w={600} color={c}>
@@ -174,11 +171,6 @@ export function ModuleCard({ module, where, locked, row }: { module: ModuleInfo;
         <T size="sm" lh={1.4} color={t.muted}>
           {module.blurb}
         </T>
-        {locked ? (
-          <T size="sm" lh={1.4} w={600} color={t.muted}>
-            Not open yet
-          </T>
-        ) : null}
       </Beside>
     </Pressable>
   );

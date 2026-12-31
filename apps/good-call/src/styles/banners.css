@@ -127,15 +127,19 @@ html[data-size='lg'] .hero :is(h1, h2) { font-size: min(var(--t-2xl), 7vw); }
 .portrait .stage-figure img { right: auto; left: 6.3%; }
 .portrait .stage-art::after { left: 12%; }
 
-/* Search: a tile for everything there is. */
-.explore { display: flex; flex-direction: column; gap: 1.6rem; }
+/* Search: a tile for every topic, under its space. */
 .explore[hidden] { display: none; }
+.shelves { display: flex; flex-direction: column; gap: 1.6rem; }
 .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 40vw), 1fr)); gap: 0.65rem; list-style: none; padding: 0; }
 .wall li { display: flex; }
-.tile { --size: 5.1rem; --most: 66%; flex: 1; align-items: flex-start; min-height: 7.1rem; border-radius: 20px; }
+/* The words stop above the drawing, however long they run. */
+.tile { --size: 4.5rem; --most: 50%; flex: 1; flex-direction: column; align-items: flex-start; border-radius: 20px; padding-bottom: 4.5rem; }
 .tile .stage-art::after { display: none; }
-.tile b { padding: 0.8rem 0.9rem; font-size: min(var(--t-md), 4.5vw); font-weight: 700; line-height: 1.2; }
-html[data-size='lg'] .tile b { font-size: min(var(--t-md), 4.3vw); padding-inline: 0.7rem; }
+.tile-words { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.8rem 0.8rem 0 0.9rem; }
+.tile b { font-size: min(var(--t-md), 4.5vw); font-weight: 700; line-height: 1.2; }
+.tile small { font-size: var(--t-sm); line-height: 1.35; text-wrap: pretty; }
+html[data-size='lg'] .tile b { font-size: min(var(--t-md), 4.3vw); }
+html[data-size='lg'] .tile-words { padding-inline: 0.7rem; }
 @media (min-width: 40rem) { .wall { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); } }
 
 /* A group of modules: its banner, then each module as a row. */

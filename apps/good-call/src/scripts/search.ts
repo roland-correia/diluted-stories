@@ -1,5 +1,5 @@
 // The Search tab. Everything is already on the page with its searchable words; this shows
-// what matches, and the wall of tiles when nothing does. The search is kept in the address (?q=...), so it survives a reload and the
+// what matches, and every topic when nothing does. The search is kept in the address (?q=...), so it survives a reload and the
 // browser's Back button. Nothing is sent anywhere.
 
 import { AGE_EVENT } from './ages';

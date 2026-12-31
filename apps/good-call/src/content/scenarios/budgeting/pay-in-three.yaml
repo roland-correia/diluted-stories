@@ -1,0 +1,21 @@
+set: budgeting
+category: borrowing
+order: 1
+minAge: 16
+title: "Pay in three"
+topic: "Buy now, pay later"
+draft: false
+scene: bedroom
+situation: "You're at the checkout with £90 of clothes. It offers three payments of £30, with no interest. You already have two plans like this on the go."
+question: "What is the best call?"
+options:
+  - text: "Go ahead. With no interest, it isn't really borrowing."
+    call: risky
+    why: "It is borrowing. Since July 2026 most of these plans are regulated as credit, and lenders have to check that you can afford to repay."
+  - text: "Add up what you already owe this month, then decide."
+    call: best
+    why: "No interest still means you owe it. Several small plans together can take more from your account than you expect, and missing one can mean a late fee."
+  - text: "Go ahead, and set a reminder for each payment."
+    call: okay
+    why: "Reminders help you to pay on time. They don't tell you whether you can afford a third plan on top of the other two."
+principle: "If you owe it, it's borrowing. Count every plan together, not one at a time."
