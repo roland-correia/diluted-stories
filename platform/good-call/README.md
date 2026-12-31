@@ -386,8 +386,8 @@ invitations, new flags), and Google, Microsoft or Apple sign-in. Rate limits are
 - The Anthropic provider has not been called: there is no key, and the SDK isn't
   installed. The gateway around it is tested with a stand-in model.
 - Since the change to spaces, the app has been tried in its web version (`npm run screens`,
-  and at iPad widths) and in Expo Go on the iPhone 18 Pro simulator: Home, a space, a
-  module's first screen and a question. The version before it was also tried by hand on the
+  and on a wide screen) and in Expo Go on the iPhone 18 Pro simulator: Home, Search, a space,
+  Profile, changing age with a date of birth, and Journey. The version before spaces was also tried by hand on the
   iPad Pro 11-inch simulator and an Android 16 emulator (a Pixel 8), including answering
   offline, the Back button and twice the text size; those need doing again. It hasn't run
   on a real phone, or as an EAS build, yet.
