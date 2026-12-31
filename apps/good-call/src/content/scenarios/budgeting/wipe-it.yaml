@@ -15,7 +15,7 @@ options:
   - text: "Ask a friend who has been through it what they did."
     call: okay
     why: "Talking about it is brave, and it helps. But their way out depended on what they owed and earned, and yours may be different."
-  - text: "Sign up before the offer ends."
+  - text: "Sign up today, before the offer comes to an end."
     call: risky
     why: "A rush and a big promise are how people are pushed into plans that cost more than they save. Real advice doesn't run out today."
 principle: "Good debt advice is free. Anyone who needs an answer today is selling something."

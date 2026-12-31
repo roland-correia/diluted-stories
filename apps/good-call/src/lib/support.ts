@@ -264,6 +264,18 @@ support.budgeting = {
     { name: 'Samaritans', detail: 'Someone to talk to, day or night. Money worries can feel very heavy.', url: 'https://www.samaritans.org/' },
   ],
 };
+support.renting = {
+  summary: 'Help',
+  lead: 'These services are free. If you have been told to leave, contact one of them the same day.',
+  services: [
+    { name: 'Shelter', detail: 'Advice on renting in England, with letters to send and a free helpline on weekdays.', url: 'https://england.shelter.org.uk/housing_advice' },
+    { name: 'Citizens Advice', detail: 'Free advice on your home, your landlord and your rent, across the UK.', url: 'https://www.citizensadvice.org.uk/housing/' },
+    { name: 'Shelter Scotland', detail: 'The same help, under the rules in Scotland.', url: 'https://scotland.shelter.org.uk/housing_advice' },
+    { name: 'Shelter Cymru', detail: 'The same help, under the rules in Wales.', url: 'https://sheltercymru.org.uk/' },
+    { name: 'Housing Rights', detail: 'Housing advice in Northern Ireland.', url: 'https://www.housingrights.org.uk/' },
+    { name: 'StepChange', detail: 'Free debt advice if you are behind with the rent.', url: 'https://www.stepchange.org/' },
+  ],
+};
 support.rights = {
   summary: 'Help',
   lead: 'These services are free, and asking them commits you to nothing.',

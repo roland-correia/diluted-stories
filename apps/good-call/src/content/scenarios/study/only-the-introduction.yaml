@@ -9,7 +9,7 @@ scene: desk
 situation: "Your coursework is due on Monday. A friend says AI could write the introduction, and you'd do the rest."
 question: "What is the best call?"
 options:
-  - text: "Write it yourself, and ask your friend to read it over."
+  - text: "Write it yourself, and ask your friend to read it."
     call: okay
     why: "A reader can spot what isn't clear. Let them point to it, not fix it: the words still have to be yours."
   - text: "Let AI write it, and say so at the end."

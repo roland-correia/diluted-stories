@@ -9,7 +9,7 @@ scene: bedroom
 situation: "It's 6am, you've been sick all night, and your shift starts at nine."
 question: "What is the best call?"
 options:
-  - text: "Ring in before your shift, the way your workplace asks you to."
+  - text: "Ring in, the way your workplace asks."
     call: best
     why: "Telling them in time helps them to cover you, and protects your sick pay. Employees can get Statutory Sick Pay from the first full day they're too ill to work."
   - text: "Message a colleague and ask them to pass it on."

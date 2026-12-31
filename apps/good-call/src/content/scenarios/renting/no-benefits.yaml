@@ -1,0 +1,21 @@
+set: renting
+category: finding
+order: 4
+minAge: 16
+title: "No benefits"
+topic: "Being turned down"
+draft: false
+scene: street
+situation: "You find a flat you can afford. The advert says, \"Professionals only, no benefits.\" You work part-time, and you get Universal Credit."
+question: "What is the best call?"
+options:
+  - text: "Apply, and ask for a reason in writing if they say no."
+    call: best
+    why: "Landlords in England can't turn you down because you get benefits or have children. They can still check that you can afford the rent, so show them your numbers."
+  - text: "Apply, and leave out the Universal Credit."
+    call: okay
+    why: "It might get you a viewing. But they can ask about your income, and then it looks as if you hid it."
+  - text: "Leave it, and look for one that would have you."
+    call: risky
+    why: "You can always move on if you'd rather. But you'd be giving up a home you can afford because of a line that isn't allowed."
+principle: "\"No benefits\" in an advert doesn't make it a rule."

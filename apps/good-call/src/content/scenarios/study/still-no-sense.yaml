@@ -15,7 +15,7 @@ options:
   - text: "Look for someone who explains it another way."
     call: okay
     why: "A new explanation can be all it takes. If it still doesn't click, ask a person, who can see where you went wrong."
-  - text: "Learn that part by heart, and hope it doesn't come up."
+  - text: "Learn it by heart, and hope it doesn't come up."
     call: risky
     why: "You might get a mark for repeating it. Most questions ask you to use it, and that needs it to make sense."
 principle: "Being stuck isn't failing. Find the exact line where it stops making sense, and ask about that."

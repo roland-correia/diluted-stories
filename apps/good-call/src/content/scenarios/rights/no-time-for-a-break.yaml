@@ -9,7 +9,7 @@ scene: shop
 situation: "You're on an eight-hour shift. It's busy, and the supervisor says nobody is getting a break today."
 question: "What is the best call?"
 options:
-  - text: "Skip it, and say nothing."
+  - text: "Skip it, as everybody else is doing the same."
     call: risky
     why: "One busy day is easy to forgive. But tired people make mistakes, and a rule that nobody mentions soon stops being kept."
   - text: "Ask what time you can take yours."

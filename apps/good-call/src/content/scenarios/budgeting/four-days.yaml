@@ -15,7 +15,7 @@ options:
   - text: "Start the same budget again, and try harder."
     call: okay
     why: "Trying again is good. But the budget was the problem, not you, so the same one is likely to break in the same place."
-  - text: "Stop budgeting. It clearly isn't for you."
+  - text: "Stop budgeting, as it clearly isn't for you."
     call: risky
     why: "One bad week says nothing about you. It says the first version needed changing, as most first versions do."
 principle: "A budget you can keep to beats a perfect one you can't."

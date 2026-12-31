@@ -9,7 +9,7 @@ scene: desk
 situation: "You've worked for three hours without stopping. You've just read the same line four times."
 question: "What is the best call?"
 options:
-  - text: "Stop for the day."
+  - text: "Stop for the day, as nothing more will go in now."
     call: okay
     why: "If you're worn out, that can be right. If there's still time, a short break may be all you need."
   - text: "Have an energy drink, and push on to the end."

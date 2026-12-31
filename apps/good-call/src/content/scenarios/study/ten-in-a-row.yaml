@@ -12,7 +12,7 @@ options:
   - text: "Mix them with questions from other topics."
     call: best
     why: "In an exam, nobody tells you which method to use. Mixing makes you practise choosing it, not only doing it."
-  - text: "Do ten more percentages questions, to be sure."
+  - text: "Do ten more of the same, to be sure."
     call: okay
     why: "It isn't wasted. But you already know which method each one needs, and that's often the hard part."
   - text: "Cross percentages off the list for good."

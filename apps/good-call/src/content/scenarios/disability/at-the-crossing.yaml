@@ -9,13 +9,13 @@ scene: road
 situation: "Someone with a white cane is standing at the crossing. You're not sure if they need help."
 question: "What is the best call?"
 options:
-  - text: "Take their arm, and walk them across."
+  - text: "Take their arm, and walk them across the road."
     call: risky
     why: "Being grabbed by a stranger is frightening, and pulling someone can make them lose their balance. They may not even want to cross."
   - text: "Say hello, and ask if they'd like any help."
     call: best
     why: "Asking lets them decide. If they say yes, ask how they like to be guided, and tell them before you walk away."
-  - text: "Stay close by, in case."
+  - text: "Stay close by, in case they turn out to need you."
     call: okay
     why: "It's kind, but they may not know you're there, or what you're waiting for. A few words are clearer."
 principle: "Ask first, then listen. The person in front of you is the expert."

@@ -52,6 +52,18 @@ const facts: Record<string, Fact> = {
     text: 'Since December 2025, savings are protected up to £120,000 for each person, for each authorised firm. Before that it was £85,000.',
     source: { name: 'Financial Services Compensation Scheme', url: 'https://www.fscs.org.uk/what-we-cover/banks-building-societies-credit-unions/' },
   },
+  'renting/finding': {
+    text: 'In England, once you have signed, the most rent you can be asked to pay before you move in is one month.',
+    source: { name: "GOV.UK, Renters' Rights Act overview for tenants", url: 'https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants' },
+  },
+  'renting/living': {
+    text: 'Your landlord has to put a smoke alarm on every floor, and have the gas checked by a registered engineer each year.',
+    source: { name: 'GOV.UK, Private renting', url: 'https://www.gov.uk/private-renting' },
+  },
+  'renting/leaving': {
+    text: 'Since 1 May 2026, private landlords in England have to give a reason when they ask you to leave.',
+    source: { name: "GOV.UK, Renters' Rights Act overview for tenants", url: 'https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants' },
+  },
   'rights/pay': {
     text: 'The government\'s view is that someone on an unpaid trial of more than a day is nearly always entitled to the minimum wage.',
     source: { name: 'GOV.UK, Calculating the minimum wage', url: 'https://www.gov.uk/guidance/calculating-the-minimum-wage/eligibility-for-the-minimum-wage' },

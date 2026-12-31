@@ -15,7 +15,7 @@ options:
   - text: "Say everything's fine."
     call: risky
     why: "It ends the conversation, and nothing changes. You'd carry on going hungry over something that's easy to put right."
-  - text: "Tell them about the hall, and ask if there's somewhere quieter to eat."
+  - text: "Tell them about the hall, and ask for a quieter place."
     call: best
     why: "Schools have to make reasonable adjustments, and a quiet place to eat is a simple one. They can't fix what they don't know about."
 principle: "Say what's hard and what would help. The people who can change it are often waiting to be told."

@@ -1,0 +1,21 @@
+set: renting
+category: living
+order: 1
+minAge: 16
+title: "The burn"
+topic: "Moving in"
+draft: false
+scene: living
+situation: "You've just been given the keys. There's a burn on the carpet and a crack in the sink."
+question: "What is the best call?"
+options:
+  - text: "Take photos, and send them to the landlord."
+    call: best
+    why: "They show what was there before you. If you're given an inventory too, check it, and add anything that's missing."
+  - text: "Mention it the next time that you see the landlord."
+    call: okay
+    why: "It's worth saying. But when you move out, nobody will remember what was said on the stairs."
+  - text: "Leave it. Anyone can see that it's an old burn."
+    call: risky
+    why: "Perhaps they can. When you leave, though, you may be asked to pay for it, and you'd have nothing to show."
+principle: "Ten minutes of photos on the first day can save your deposit on the last."

@@ -9,7 +9,7 @@ scene: office
 situation: "Your payslip says 30 hours. You worked 36."
 question: "What is the best call?"
 options:
-  - text: "Mention it the next time you see your manager."
+  - text: "Mention it to your manager the next time you're both on shift."
     call: okay
     why: "It's a start, and it may be enough. A chat is easy to forget, though, and it leaves you with nothing in writing."
   - text: "Leave it. You don't want to seem difficult."

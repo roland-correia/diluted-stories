@@ -1,0 +1,21 @@
+set: renting
+category: living
+order: 5
+minAge: 16
+title: "The organised one"
+topic: "Bills"
+draft: false
+scene: kitchen
+situation: "Four of you share a house. The others want the energy bill in your name, because you're the organised one."
+question: "What is the best call?"
+options:
+  - text: "Say yes, and collect the money from them each month."
+    call: okay
+    why: "It can work. But if someone pays late or moves out, the company will come to you."
+  - text: "Say yes. You're friends, so it'll work out."
+    call: risky
+    why: "It might. If it doesn't, you'd owe all of it, and have to get it back from your friends."
+  - text: "Ask for everyone's name to be on it."
+    call: best
+    why: "The people named on a bill are usually the ones who have to pay it. With all four names, it isn't only your problem if someone stops paying."
+principle: "Don't be the only name on something that four people use."

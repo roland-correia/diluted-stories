@@ -71,6 +71,16 @@ export const groupArt: Record<SetId, string> = {
     <circle cx="118" cy="104" r="17" fill="#ffd25e" ${line}/>
     <path d="M56 156h88" ${thin}/>`,
 
+  // A front door, and the key to it.
+  renting: `
+    <path d="M34 92v88h118V92" fill="#fff6ea" ${line}/>
+    <path d="M18 98 93 30l75 68" ${thin}/>
+    <path d="M34 90 93 37l59 53z" fill="#ff9a4d" ${line}/>
+    <path d="M72 180v-46a21 21 0 0 1 42 0v46z" fill="#7db7ff" ${line}/>
+    <circle cx="146" cy="132" r="23" fill="#ffd25e" ${line}/>
+    <circle cx="146" cy="132" r="7" fill="#fff6ea" ${line}/>
+    <path d="M146 155v36M146 176h14M146 190h14" ${thin}/>`,
+
   // A microphone, and your turn.
   interview: `
     <path d="M100 14a34 34 0 0 1 34 34v44a34 34 0 0 1-68 0V48a34 34 0 0 1 34-34z" fill="#ff7d92" ${line}/>

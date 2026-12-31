@@ -1,0 +1,21 @@
+set: renting
+category: living
+order: 4
+minAge: 16
+title: "Up by £120"
+topic: "Rent rises"
+draft: false
+scene: bedroom
+situation: "You moved in five months ago. Your landlord texts to say that the rent goes up by £120 next month."
+question: "What is the best call?"
+options:
+  - text: "Say you could manage £60 more, if that would help."
+    call: okay
+    why: "It's generous. But you'd be agreeing to pay more than you have to."
+  - text: "Pay it, or he might ask you to leave."
+    call: risky
+    why: "He needs a reason that the law accepts to make you leave, and turning this down isn't one of them."
+  - text: "Reply that it can't go up in your first year."
+    call: best
+    why: "In England, rent can't go up in the first 12 months. After that it's once a year at most, with two months' notice on a form called 4A."
+principle: "Once a year at most, never in the first, and always on the form."

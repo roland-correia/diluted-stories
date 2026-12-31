@@ -483,6 +483,46 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'the-trainers', text: 'Keep a separate pot for what you want, and leave the emergency one alone.' },
     ],
   },
+  'renting/finding': {
+    words: [
+      { term: 'Guarantor', meaning: "Someone who agrees to pay the rent if you can't." },
+      { term: 'Joint tenancy', meaning: 'One agreement that several people sign. They are all responsible for all of the rent.' },
+      { term: 'Right to rent', meaning: 'A check that landlords in England have to make on every adult before they move in.' },
+    ],
+    learned: [
+      { from: 'a-bit-higher', text: 'The rent in the advert is the most you can be asked for.' },
+      { from: 'six-months-up-front', text: 'Sign first, then pay one month at most, and the deposit.' },
+      { from: 'three-names', text: 'On a joint agreement, everyone is responsible for all of it.' },
+      { from: 'no-benefits', text: "You can't be turned down for getting benefits." },
+    ],
+  },
+  'renting/living': {
+    words: [
+      { term: 'Inventory', meaning: 'A list of what is in your home, and the condition it was in when you came.' },
+      { term: 'Rent arrears', meaning: 'Rent that you owe, because it is late or was never paid.' },
+      { term: 'Environmental health', meaning: 'The team at your council that can inspect a home, and make a landlord act.' },
+    ],
+    learned: [
+      { from: 'the-burn', text: 'Take photos on the day you move in, and send them.' },
+      { from: 'the-mould', text: 'Ask for repairs in writing, and keep paying the rent.' },
+      { from: 'at-the-boiler', text: 'You should get 24 hours of notice before a visit.' },
+      { from: 'up-by-120', text: 'Rent can go up once a year at most, and not in the first year.' },
+      { from: 'the-organised-one', text: 'Put every name on a bill that everyone uses.' },
+    ],
+  },
+  'renting/leaving': {
+    words: [
+      { term: 'Deposit scheme', meaning: 'A service, approved by the government, that protects your deposit and helps settle arguments about it.' },
+      { term: 'Eviction', meaning: 'When a landlord makes someone leave their home. There are steps that the law says they have to follow.' },
+      { term: 'Reference', meaning: 'What a past landlord or employer says about you to the next one.' },
+    ],
+    learned: [
+      { from: 'free-in-two-weeks', text: 'Give notice in writing, and ask if you could go sooner.' },
+      { from: 'for-cleaning', text: 'Ask for reasons before anyone keeps your deposit.' },
+      { from: 'out-by-friday', text: "If you're told to go, stay and get free advice that day." },
+      { from: 'which-scheme', text: 'Your deposit should be in a scheme within 30 days.' },
+    ],
+  },
   'rights/pay': {
     words: [
       { term: 'Gross pay', meaning: 'What you earn before anything is taken off.' },

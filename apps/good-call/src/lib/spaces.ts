@@ -82,7 +82,7 @@ export const spaces: Space[] = [
   {
     id: 'money',
     name: 'Money',
-    blurb: 'Budgeting, borrowing, scams and schemes',
+    blurb: 'Budgeting, renting, scams and schemes',
     colour: { light: '#8a5a00', dark: '#f2bd57' },
     banner: { back: '#ffc845', ink: '#2b1d00', light: '#ffd878', deep: '#f0b01f' },
     icon: '<path d="M12 3.5l7 2.8v5.2c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6.3z"/><path d="M14.2 9.3c-.4-.8-1.2-1.2-2.1-1.2-1.3 0-2.2.9-2.2 2.2v4.5M8.8 12h4M8.8 14.8h5.6"/>',

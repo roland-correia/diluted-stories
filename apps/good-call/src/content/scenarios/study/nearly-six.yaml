@@ -9,7 +9,7 @@ scene: bedroom
 situation: "You said you'd start at four. It's nearly six, and the pile looks bigger than ever."
 question: "What is the best call?"
 options:
-  - text: "Choose one small piece, and do ten minutes of it."
+  - text: "Do ten minutes of one small piece."
     call: best
     why: "A small piece is easy to begin, and beginning is often the hardest part. After ten minutes you can stop, or carry on."
   - text: "Write a full plan for the week before you start."

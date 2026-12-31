@@ -36,6 +36,26 @@ test('every question is in a module, once', () => {
   assert.deepEqual(twice, [], 'the same title is used twice');
 });
 
+// Someone who only looks at how long the answers are should do no better than guessing.
+// Assessments is let off until its answers are recorded again: a clip has to match its words.
+test('the length of an answer never gives away the best one', () => {
+  const waiting = ['work-tests'];
+  for (const set of Object.keys(sets).filter((id) => !waiting.includes(id))) {
+    const entries = live.filter((m) => m.set === set).flatMap((m) => m.entries);
+    if (entries.length < 7) continue;
+    const place = (e: Entry) => {
+      const size = (o: any) => o.text.length;
+      const best = size(e.data.options.find((o: any) => o.call === 'best'));
+      const rest = e.data.options.filter((o: any) => o.call !== 'best').map(size);
+      return best > Math.max(...rest) ? 'longest' : best < Math.min(...rest) ? 'shortest' : 'between';
+    };
+    for (const where of ['longest', 'shortest']) {
+      const share = entries.filter((e) => place(e) === where).length / entries.length;
+      assert.ok(share <= 0.5, `${set}: the best answer is the ${where} in ${Math.round(share * 100)}%`);
+    }
+  }
+});
+
 test('every module has an icon, a scene, an idea, a habit, key words and something to remember', () => {
   for (const { key, set, module, entries } of live) {
     assert.match(moduleIcon(set, module), /^</, key);

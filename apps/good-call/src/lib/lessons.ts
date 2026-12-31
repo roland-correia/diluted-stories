@@ -282,6 +282,76 @@ export const lessons: Record<string, Lesson> = {
     ],
     habit: { name: 'Pay yourself first', text: 'Set up an automatic payment to savings for the day after payday, even if it is £5.' },
   },
+  // ---------------------------------------------------------------- renting (16+)
+  'renting/finding': {
+    opener: ['In England, there are limits on what a landlord can ask you for.', 'This is about renting from a private landlord in England. Lodgers, student halls and council homes have other rules, and so do Scotland, Wales and Northern Ireland.'],
+    sections: [
+      {
+        heading: 'The most you can be asked for',
+        table: {
+          head: ['For', 'The most'],
+          rows: [
+            ['Holding it for you', 'One week of rent.'],
+            ['Rent up front', 'One month, and only once you have signed.'],
+            ['The deposit', 'Five weeks of rent, or six if the rent is £50,000 a year or more.'],
+            ['Beating other offers', 'Nothing. The rent in the advert is the rent.'],
+          ],
+        },
+      },
+      {
+        heading: 'At the viewing',
+        ordered: true,
+        items: ["I've been inside, or someone I trust has.", "I've run the taps, and asked about the heating.", "I've looked for damp and mould.", "I've seen a smoke alarm on each floor.", 'I know what the rent includes, and what it leaves out.'],
+      },
+    ],
+    habit: { name: 'Go inside first', text: "Don't pay anything until you, or someone you trust, has been inside." },
+  },
+  'renting/living': {
+    opener: ["It's their building, but it's your home.", 'It helps to know whose job is whose.'],
+    sections: [
+      {
+        heading: 'Whose job is it?',
+        table: {
+          head: ['The job', 'Whose it is'],
+          rows: [
+            ['The roof, walls, pipes and heating', "Your landlord's."],
+            ['A cooker that came with the flat', "Your landlord's, to keep it safe."],
+            ['Something you or a guest broke', 'Yours.'],
+            ['The rent, while you wait for a repair', 'Yours. Keep paying it.'],
+          ],
+        },
+      },
+      {
+        heading: 'When something breaks',
+        points: [
+          { term: 'Send it in writing.', text: 'A photo, the date, and what you would like them to do.' },
+          { term: 'Let them in.', text: 'They should give you at least 24 hours of notice, unless it is an emergency.' },
+          { term: 'Go further.', text: 'If nothing happens, ask the environmental health team at your council to look.' },
+        ],
+      },
+    ],
+    habit: { name: 'Put it in a message', text: 'Whenever you ask your landlord for something, send it as a message, with a photo if you can.' },
+  },
+  'renting/leaving': {
+    opener: ['Leaving well protects your deposit.', "And if you're told to go, you often have more time than it sounds."],
+    sections: [
+      {
+        heading: 'Before you hand back the keys',
+        ordered: true,
+        items: ["I've given notice in writing.", 'The rent is paid up to the last day.', "It's as clean as it was when I came.", "I've taken photos of every room.", "I've read the meters."],
+      },
+      {
+        heading: "If you're told to leave",
+        points: [
+          { term: 'Notice.', text: 'It has to be on the right form, with a reason the law accepts. It is usually four months, but it can be shorter, for example if you owe rent.' },
+          { term: 'Court.', text: "If you're still there when it ends, your landlord has to go to court. Only court bailiffs can make you leave." },
+          { term: 'Advice.', text: 'Shelter and Citizens Advice are free. Contact them the same day.' },
+        ],
+        after: 'Lodgers who live with their landlord have fewer rights, so they should ask for advice early.',
+      },
+    ],
+    habit: { name: 'Photos on the way out', text: 'On your last day, take a photo of every room and every meter before you hand back the keys.' },
+  },
   // ---------------------------------------------------------------- your rights at work (16+)
   'rights/pay': {
     opener: ['A payslip is a receipt for your time. Read it like one.', 'Your employer has to give you one on or before the day you are paid.'],

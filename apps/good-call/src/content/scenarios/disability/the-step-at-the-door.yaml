@@ -9,7 +9,7 @@ scene: cafe
 situation: "You're booking a birthday meal for eight. One friend, Priya, uses a wheelchair."
 question: "What is the best call?"
 options:
-  - text: "Ask Priya what she needs, then ring the place before you book."
+  - text: "Ask Priya what she needs, then ring the place."
     call: best
     why: "She knows what works, and a call finds what a website leaves out: a step at the door, or a toilet that's down the stairs. She gets to come, not to wonder."
   - text: "Pick somewhere that looks flat in the photos."

@@ -1,0 +1,21 @@
+set: renting
+category: leaving
+order: 2
+minAge: 16
+title: "£200 for cleaning"
+topic: "Your deposit"
+draft: false
+scene: living
+situation: "You left the flat as clean as you found it. The landlord wants to keep £200 of your deposit for cleaning."
+question: "What is the best call?"
+options:
+  - text: "Let it go. Landlords always keep some of it."
+    call: risky
+    why: "They can only keep it for a reason, such as damage or rent you owe. If you never ask, you'll never know what it was."
+  - text: "Ask what it's for, and go to the deposit scheme if you can't agree."
+    call: best
+    why: "The scheme has a free service for this. It looks at what you both send, such as photos and the inventory, and decides."
+  - text: "Offer to split it, so that it's over with."
+    call: okay
+    why: "It's quick. But if the flat was clean, you'd be paying £100 for nothing."
+principle: "It's your money. Ask them to show why they should keep it."

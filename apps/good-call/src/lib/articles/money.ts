@@ -354,7 +354,7 @@ export const money: Article[] = [
       { name: 'GOV.UK: Renters\' Rights Act, an overview for tenants', url: 'https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants' },
       { name: 'GOV.UK: Private renting', url: 'https://www.gov.uk/private-renting' },
     ],
-    module: 'scams/shopping',
+    module: 'renting/finding',
   },
   {
     id: 'why-anyone-can-be-scammed',

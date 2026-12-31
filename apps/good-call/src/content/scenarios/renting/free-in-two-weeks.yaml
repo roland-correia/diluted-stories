@@ -1,0 +1,21 @@
+set: renting
+category: leaving
+order: 1
+minAge: 16
+title: "Free in two weeks"
+topic: "Giving notice"
+draft: false
+scene: living
+situation: "You've found a better place, and it's free in two weeks. Your agreement says that you give two months' notice."
+question: "What is the best call?"
+options:
+  - text: "Ask in writing if you can leave early."
+    call: best
+    why: "You can both agree to end it sooner, as long as it's in writing. They may have someone else who wants it."
+  - text: "Give your two months' notice, and pay for both homes."
+    call: okay
+    why: "It's the safe way, and it's what you'd do if they say no. But asking first costs nothing."
+  - text: "Move out on the day, and stop paying the rent."
+    call: risky
+    why: "You'd still owe the rent for your notice, and they could keep your deposit to cover it."
+principle: "Give notice in writing, and keep paying until it ends."

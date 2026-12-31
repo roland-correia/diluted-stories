@@ -15,7 +15,7 @@ options:
   - text: "Ignore it, and turn up on Tuesday as usual."
     call: risky
     why: "You may be in the right, but they'll have nobody on Saturday, and you'll have an argument that one message would have saved."
-  - text: "Reply that you'd like to talk before anything changes."
+  - text: "Reply that you'd like to talk first."
     call: best
     why: "A change to your contract usually needs you both to agree. Check whether yours has a flexibility clause, then talk about what you can do."
 principle: "Your hours are part of your contract. Changing them is a conversation, not an announcement."

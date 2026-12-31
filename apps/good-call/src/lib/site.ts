@@ -32,6 +32,7 @@ export const sets = {
   porn: { name: 'Porn', full: 'Pornography, habits and relationships', blurb: 'What it leaves out', space: 'relationships' },
   // Money
   budgeting: { name: 'Budgeting', full: 'Planning, borrowing, debt and saving', blurb: 'Plan, borrow and save', space: 'money' },
+  renting: { name: 'Renting', full: 'Renting a home in England: finding one, living there and leaving', blurb: 'Your home, and your rights', space: 'money' },
   scams: { name: 'Scams', full: 'Scams, and what to do if it happens', blurb: 'Spot them and stop them', space: 'money' },
   earning: { name: 'Schemes', full: 'Earning money: get-rich-quick schemes, fake jobs and exploitation', blurb: 'Get rich quick, and fake jobs', space: 'money' },
   // Career
@@ -118,6 +119,11 @@ export const categories: Record<SetId, Record<string, Category>> = {
     borrowing: { name: 'Borrowing', full: 'Loans, credit cards and buy now, pay later', blurb: 'Pay in three, loans and loan sharks' },
     debt: { name: 'Debt', full: 'Dealing with debt, and free advice', blurb: 'Unopened letters, and what to pay first' },
     saving: { name: 'Saving', full: 'Starting to save, and keeping it safe', blurb: 'Starting small, and for a bad day' },
+  },
+  renting: {
+    finding: { name: 'Finding', full: 'Finding a place, and what you can be asked to pay', blurb: 'What you can be asked for' },
+    living: { name: 'Living', full: 'Repairs, visits, bills and rent rises', blurb: 'Repairs, visits, bills and rent rises' },
+    leaving: { name: 'Leaving', full: 'Notice, deposits and being asked to go', blurb: 'Notice, deposits and being asked to go' },
   },
   scams: {
     tricks: { name: 'Tricks', full: 'How scams work', blurb: 'Hurry, secrecy and borrowed trust' },

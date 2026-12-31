@@ -15,7 +15,7 @@ options:
   - text: "Turn off the sound and the buzzing, and leave it there."
     call: okay
     why: "That stops most of it. Out of reach is better still, so you don't pick it up without thinking."
-  - text: "Leave it on, and only answer what matters."
+  - text: "Leave it on, and only answer the messages that matter."
     call: risky
     why: "You have to stop and look to find out what matters, and each look breaks your train of thought."
 principle: "Make the phone hard to reach, so you don't have to be strong."
