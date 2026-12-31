@@ -138,6 +138,7 @@ dialog { margin: auto; }
 html { font-size: var(--fs); -webkit-text-size-adjust: 100%; }
 
 body {
+  font-size: var(--t-base);
   --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--ground));
   background: var(--ground);
   color: var(--ink);
@@ -161,11 +162,11 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 .skip-link {
-  position: absolute; left: 1rem; top: -4rem; z-index: 30;
+  position: absolute; left: 1rem; top: 1rem; translate: 0 calc(-100% - 2rem); z-index: 30;
   background: var(--ink); color: var(--ground);
   padding: 0.75rem 1rem; border-radius: 10px; font-weight: 600;
 }
-.skip-link:focus { top: 1rem; }
+.skip-link:focus { translate: none; }
 
 .shell {
   max-width: var(--column); margin: 0 auto;

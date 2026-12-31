@@ -11,6 +11,7 @@ const everything = 'start,home,spaces,settings,off,search,articles,opps,scams,co
 const runs = [
   ['Website: every page, at three sizes', 'pages.mjs'],
   ['Website: a first visit, a teenager, old addresses', 'website.mjs'],
+  ["Website: the reader's own text up to twice its size, on phones", 'website-large.mjs'],
   ['App: every space, tab, article, opportunity, scam and setting (375, dark)', 'spaces.mjs', '375', 'd', everything],
   ['App: every space, tab, article, opportunity, scam and setting (320, light)', 'spaces.mjs', '320', 'l', everything],
   ...['0/3', '1/3', '2/3'].map((shard) => [`App: every module, start to finish (375, dark, part ${shard})`, 'spaces.mjs', '375', 'd', 'modules', shard]),

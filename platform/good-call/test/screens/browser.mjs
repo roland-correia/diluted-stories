@@ -76,7 +76,7 @@ export async function launch() {
       await c('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: dark ? 'dark' : 'light' }, { name: 'prefers-reduced-motion', value: reduced ? 'reduce' : 'no-preference' }] });
       // The reader's own text size, from the browser's settings.
       if (text !== 1)
-        await c('Page.setFontSizes', { fontSizes: { standard: 16 * text, fixed: 13 * text } });
+        await c('Page.setFontSizes', { fontSizes: { standard: Math.round(16 * text), fixed: Math.round(13 * text) } });
       // A phone's page grows its own window when something is too wide, so checks compare with the size asked for.
       await c('Page.addScriptToEvaluateOnNewDocument', { source: `window.WIDTH=${width}` });
       if (age !== null)

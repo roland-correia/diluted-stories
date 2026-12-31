@@ -3,13 +3,12 @@
 //   node test/screens/large.mjs [width] [d|l] [lg|md] [1|2: the phone's own text size, twice as large]
 import { app } from './app.mjs';
 import { SHOTS as out } from './browser.mjs';
+import { split } from './words.mjs';
 const width = +(process.argv[2] || 320), dark = process.argv[3] === 'd', size = process.argv[4] || 'lg', text = +(process.argv[5] || 1);
 let ok = 0;
 const bad = [];
 // Any word whose box passes the screen's edge, or the edge of something that would cut it off.
 const cut = `(()=>{const out=[];const w=window.WIDTH;const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(walk.nextNode()){const n=walk.currentNode;const e=n.parentElement;if(!n.data.trim()||!e||e.closest('[aria-hidden=true],script,style,noscript')||!e.checkVisibility())continue;const range=document.createRange();range.selectNodeContents(n);for(const r of range.getClientRects()){if(r.width<2)continue;let edge=w;let scrolls=false;for(let a=e;a&&a!==document.body;a=a.parentElement){const s=getComputedStyle(a);if(/auto|scroll/.test(s.overflowX)&&a.scrollWidth>a.clientWidth+1){scrolls=true;break}if(s.overflowX!=='visible')edge=Math.min(edge,a.getBoundingClientRect().right)}if(!scrolls&&r.right>edge+1){out.push(n.data.trim().slice(0,40)+' '+Math.round(r.right)+'>'+Math.round(edge));break}}}return [...new Set(out)].slice(0,4)})()`;
-// Any word broken in two across lines. A hyphen is a fair place to break, and so is a web address.
-const split = `(()=>{const out=[];const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(walk.nextNode()){const n=walk.currentNode;const e=n.parentElement;if(!n.data.trim()||!e||e.closest('[aria-hidden=true],script,style,noscript')||!e.checkVisibility())continue;for(const m of n.data.matchAll(/[^\\s\\-\u2010\u2013\u2014\\/]+/g)){if(/[.@]\\w/.test(m[0]))continue;const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const tops=new Set([...r.getClientRects()].filter(b=>b.width>1).map(b=>Math.round(b.top)));if(tops.size>1)out.push(m[0])}}return [...new Set(out)].slice(0,8)})()`;
 const a = await app();
 const settings = { size, space: 'roomy', motion: 'still' };
 const shot = (p, n) => p.shot(`${out}large-${n}-${width}-${size}${text === 1 ? '' : '-x' + text}.png`);
@@ -18,7 +17,7 @@ async function look(p, n) {
   const c = await p.js(cut);
   c.length ? bad.push(n + ': ' + c.join(' | ')) : ok++;
   const s = await p.js(split);
-  s.length ? bad.push(n + ' splits: ' + s.join(' | ')) : ok++;
+  s.length ? bad.push(n + ' splits: ' + s.slice(0, 8).join(' | ')) : ok++;
   const o = await p.over();
   o.length ? bad.push(n + ' too wide: ' + o.join(' | ')) : ok++;
   await shot(p, n);

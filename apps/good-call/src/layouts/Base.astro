@@ -5,6 +5,7 @@
 //   way back.
 import '@fontsource-variable/lexend';
 import '../styles/global.css';
+import '../styles/large-text.css';
 import Wordmark from '../components/Wordmark.astro';
 import SettingsDialog from '../components/SettingsDialog.astro';
 import TabBar, { type Tab } from '../components/TabBar.astro';
@@ -76,6 +77,22 @@ const sectionIds = SECTIONS.map((section) => section.id);
         }
         var off = String(saved.off || '').split(' ').filter(function (id) { return sectionIds.indexOf(id) > -1; });
         document.documentElement.setAttribute('data-off', off.join(' '));
+      } catch (e) {}
+      // How much larger than usual the reader's own text is, in their browser or phone, for
+      // src/styles/large-text.css. Only looked up when it is large for the screen.
+      try {
+        var narrow = matchMedia('(max-width: 19.4em)');
+        var measure = function () {
+          if (!narrow.matches) return;
+          var probe = document.createElement('i');
+          probe.style.fontSize = 'medium';
+          document.documentElement.appendChild(probe);
+          var k = parseFloat(getComputedStyle(probe).fontSize) / 16;
+          probe.remove();
+          document.documentElement.style.setProperty('--k', String(Math.min(2, Math.max(1, k || 1))));
+        };
+        measure();
+        narrow.addEventListener('change', measure);
       } catch (e) {}
     </script>
 
