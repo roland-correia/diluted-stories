@@ -7,6 +7,7 @@ import { existsSync } from 'node:fs';
 import { lessons, nextSteps, stages } from '../lib/journey';
 import { bannerStyle, ownBanner } from '../lib/banners';
 import { href } from '../lib/paths';
+import { art } from '../lib/space-art';
 import { spaces } from '../lib/spaces';
 
 const day = (date: string) => new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -17,7 +18,7 @@ for (const { file } of stages.flatMap((stage) => stage.shots)) {
 
 <Base asks={false} title="Journey" description="How this site has changed since its first version, with screenshots and the reasons behind each decision." path="/journey/">
   <div class="stage hero" style={bannerStyle(ownBanner('#bfe6d5'))}>
-    <StageArt face="afro" eager />
+    <StageArt art={art.journey} eager />
     <div class="stage-words">
       <h1>Journey</h1>
       <p>How Good Call has changed since its first version, and why</p>

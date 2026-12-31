@@ -7,8 +7,7 @@ import { setSection } from './sections';
 import { toast } from './toast';
 import { AGE_EVENT } from './ages';
 import { readProfile, updateProfile, visitorAge } from './store';
-
-const DAY = 24 * 60 * 60 * 1000;
+import { daysUntil, timeLeft } from '../lib/today';
 
 // ------------------------------------------------------------ groups of modules
 
@@ -53,10 +52,8 @@ function refreshOpportunities() {
       return;
     }
     const left = card.querySelector<HTMLElement>('[data-left]')!;
-    // Whole days between calendar dates, so "tomorrow" means tomorrow.
-    const days = Math.round((new Date(closes).setHours(0, 0, 0, 0) - new Date(now).setHours(0, 0, 0, 0)) / DAY);
-    left.textContent = opens > now ? 'Not open yet' : days <= 0 ? 'Closes today' : days === 1 ? 'Closes tomorrow' : `${days} days left`;
-    left.dataset.soon = String(opens <= now && days <= 7);
+    left.textContent = opens > now ? 'Not open yet' : timeLeft(card.dataset.closes!);
+    left.dataset.soon = String(opens <= now && daysUntil(card.dataset.closes!) <= 7);
     left.hidden = false;
     if (opens && opens <= now) card.querySelector('[data-opens-row]')?.remove();
   });
@@ -64,26 +61,72 @@ function refreshOpportunities() {
 }
 
 const kindButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-kind]'));
+const where = document.querySelector<HTMLSelectElement>('[data-opp-area]');
+const more = document.querySelector<HTMLButtonElement>('[data-opp-more]');
+/** Enough to choose from without a wall of cards. */
+const AT_ONCE = 12;
 let kind = '';
+let most = AT_ONCE;
+/** The one someone tapped on Home (#its-id): first in the list and open, until they choose what to see. */
+let wanted: HTMLElement | undefined;
+let itsPlace: Element | null = null;
+function bringForward() {
+  const card = location.hash && document.getElementById(location.hash.slice(1));
+  if (!(card instanceof HTMLDetailsElement) || !card.matches('[data-opp]') || Number(card.dataset.minAge) > visitorAge()) return;
+  const item = card.closest('li')!;
+  wanted = card;
+  itsPlace = item.nextElementSibling;
+  item.parentElement!.prepend(item);
+  card.open = true;
+}
+function letGo() {
+  const item = wanted?.closest('li');
+  if (item) item.parentElement!.insertBefore(item, itsPlace?.isConnected ? itsPlace : null);
+  wanted = undefined;
+}
 function applyKind() {
   const list = document.querySelector<HTMLElement>('[data-opp-list]');
   if (!list) return;
   const age = visitorAge();
-  let shown = 0;
+  let matches = 0;
   list.querySelectorAll<HTMLElement>('[data-opp]').forEach((card) => {
-    const match = !kind || card.dataset.opp === kind;
-    (card.closest('li') as HTMLElement).hidden = !match;
-    if (match && Number(card.dataset.minAge) <= age) shown += 1;
+    const { opp, area, minAge } = card.dataset;
+    const match = Number(minAge) <= age && (card === wanted || ((!kind || opp === kind) && (!where?.value || area === where.value || area === 'uk')));
+    if (match) matches += 1;
+    (card.closest('li') as HTMLElement).hidden = !match || matches > most;
   });
   kindButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.kind === kind)));
-  document.querySelector<HTMLElement>('[data-opp-none]')!.hidden = shown > 0;
+  if (more) more.hidden = matches <= most;
+  document.querySelector<HTMLElement>('[data-opp-none]')!.hidden = matches > 0;
 }
 kindButtons.forEach((button) =>
   button.addEventListener('click', () => {
     kind = button.dataset.kind!;
+    most = AT_ONCE;
+    letGo();
     applyKind();
   }),
 );
+if (where) {
+  // Most people look near home, so the next visit starts there.
+  const last = readProfile().area ?? '';
+  if (Array.from(where.options).some((option) => option.value === last)) where.value = last;
+  where.addEventListener('change', () => {
+    most = AT_ONCE;
+    letGo();
+    updateProfile((profile) => {
+      profile.area = where.value || undefined;
+    });
+    applyKind();
+  });
+}
+more?.addEventListener('click', () => {
+  const first = document.querySelectorAll<HTMLElement>('[data-opp-list] > li:not([hidden])').length;
+  most += AT_ONCE;
+  applyKind();
+  // The keyboard goes on from the first of the new ones.
+  document.querySelectorAll<HTMLElement>('[data-opp-list] > li:not([hidden])')[first]?.querySelector<HTMLElement>('summary')?.focus();
+});
 
 document.querySelectorAll<HTMLButtonElement>('[data-remind]').forEach((button) =>
   button.addEventListener('click', () => {
@@ -98,6 +141,9 @@ document.querySelectorAll<HTMLButtonElement>('[data-remind]').forEach((button) =
 );
 
 refreshOpportunities();
+bringForward();
+applyKind();
+if (wanted) wanted.scrollIntoView({ block: 'center' });
 document.addEventListener(AGE_EVENT, applyKind);
 // A page left open past a deadline catches up when it is looked at again.
 document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && refreshOpportunities());

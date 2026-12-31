@@ -40,6 +40,8 @@ export interface Profile {
   plans: Plan[];
   /** The group last chosen in Parenting: a child's age, or 'parents'. */
   parenting?: string;
+  /** Where they last looked for opportunities: a part of the UK (src/lib/opportunities-list.ts). */
+  area?: string;
   /** The visitor's age group, from their date of birth, so they only see what is written for their age (src/lib/ages.ts). */
   age?: AgeBand;
   /** Under 18: the day they move up to the next group, YYYY-MM-DD. It is their birthday, and it never leaves the device. */

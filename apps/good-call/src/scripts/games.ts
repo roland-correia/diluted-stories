@@ -52,6 +52,7 @@ function setUp(root: HTMLElement) {
   let stopClock = () => {};
 
   form.hidden = false;
+  form.inert = false;
   const showSetup = () => {
     const record = readGames();
     clockBox.checked = record.clock;

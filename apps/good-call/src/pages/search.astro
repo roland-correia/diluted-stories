@@ -3,7 +3,8 @@
 // by its questions' titles, so "hug" finds Touch and "tantrum" finds a toddler's Feelings;
 // only the titles written for the visitor's age count. It runs in the browser
 // (src/scripts/search.ts); nothing is sent anywhere. Until something is typed, there is a
-// wall of everything to open, by colour and face (src/lib/explore.ts).
+// wall of everything to open, by colour and face (src/lib/explore.ts). Nobody on it can be
+// chosen as a character, so a visitor's own never turns up here.
 import Base from '../layouts/Base.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import GameCard from '../components/GameCard.astro';
@@ -12,7 +13,6 @@ import StageArt from '../components/StageArt.astro';
 import '../styles/spaces.css';
 import { AGE_BANDS, suits } from '../lib/ages';
 import { articles } from '../lib/articles';
-import { bannerStyle, GREEN } from '../lib/banners';
 import { wall, type Tile } from '../lib/explore';
 import { games } from '../lib/games/index';
 import { href } from '../lib/paths';
@@ -119,13 +119,6 @@ const linkOf = ({ space, group, channel }: Tile) => href(channel ? `/spaces/${sp
   <p class="no-results" data-no-results hidden>Nothing found. Try another word, or pick something below.</p>
 
   <div class="explore" data-explore>
-    <button type="button" class="stage small" style={bannerStyle(GREEN)} data-surprise>
-      <StageArt eager />
-      <span class="stage-words">
-        <b class="stage-name">Surprise me</b>
-        <span class="stage-text">Opens a module picked at random</span>
-      </span>
-    </button>
     <section class="group" aria-labelledby="explore-title">
       <h2 id="explore-title">Explore</h2>
       {

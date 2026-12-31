@@ -12,15 +12,8 @@ import { PROGRESS_EVENT } from './progress';
 import { facts, moduleStates, PROFILE_EVENT, readProfile, readStats, type ModuleState } from './store';
 import { DAILY_GOAL, dayKey } from '../lib/game';
 import { ownBanner } from '../lib/banners';
+import { greeting, skyAt } from '../lib/sky';
 import { artOf, avatarSvg, backgroundColour } from './avatar';
-
-/** "Good morning" before noon, "Good afternoon" until 5pm, then "Good evening", by the device's own clock. */
-export function greeting(now = new Date()): string {
-  const hour = now.getHours();
-  if (hour >= 5 && hour < 12) return 'Good morning';
-  if (hour >= 12 && hour < 17) return 'Good afternoon';
-  return 'Good evening';
-}
 
 export const describe = (state: ModuleState): string =>
   state.complete ? 'Finished' : state.answered === 0 ? 'Not started' : `${state.answered} of ${state.total} answered`;
@@ -76,6 +69,7 @@ function render() {
 
   const name = profile.character.name.trim();
   document.querySelectorAll<HTMLElement>('[data-greeting]').forEach((el) => (el.textContent = greeting()));
+  document.querySelectorAll<HTMLElement>('[data-sky]').forEach((el) => (el.dataset.sky = skyAt()));
   document.querySelectorAll<HTMLElement>('[data-hello]').forEach((el) => (el.textContent = name));
 
   // Today's goal. Shown from the first visit, so there is something to aim for.
@@ -86,7 +80,7 @@ function render() {
     today.hidden = false;
     setBar(today, (count / DAILY_GOAL) * 100);
     today.querySelector<HTMLElement>('[data-today-count]')!.textContent =
-      (count >= DAILY_GOAL ? `${count} today` : `${count} of ${DAILY_GOAL} today`) + (streak > 1 ? ` · ${streak} days in a row` : '');
+      (count >= DAILY_GOAL ? `${count} today` : `${count} of ${DAILY_GOAL} today`) + (streak > 1 ? `\n${streak} days in a row` : '');
   }
 
   const card = document.querySelector<HTMLAnchorElement>('[data-continue]');
@@ -95,12 +89,12 @@ function render() {
     card.hidden = !state;
     if (!state) return;
     card.href = state.module.path;
-    card.className = `stage small hue-${state.module.space}`;
-    const set = state.module.key.split('/')[0];
-    card.querySelectorAll<HTMLElement>('[data-continue-art]').forEach((art) => (art.hidden = art.dataset.continueArt !== set));
+    card.className = `continue hue-${state.module.space}`;
+    // SVG elements have no `hidden` of their own.
+    card.querySelectorAll<SVGElement>('[data-continue-icon]').forEach((icon) => icon.toggleAttribute('hidden', icon.dataset.continueIcon !== state.module.key));
     card.querySelector<HTMLElement>('[data-continue-name]')!.textContent = state.module.name;
     card.querySelector<HTMLElement>('[data-continue-state]')!.textContent = describe(state);
-    setBar(card, percentOf(state));
+    card.querySelector<HTMLElement>('.continue-ring')!.style.setProperty('--p', String(Math.min(100, percentOf(state))));
   }
 }
 

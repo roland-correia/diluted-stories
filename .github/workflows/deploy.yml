@@ -2,11 +2,16 @@ name: Build and deploy
 
 # Every pull request builds the site (so a broken story or a type error shows
 # up before merging). Only a push to main also deploys it to GitHub Pages.
+#
+# It also runs early every morning, so Good Call's list of opportunities is looked up again
+# and published without anyone committing anything (apps/good-call/finder/README.md).
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * *'
 
 permissions:
   contents: read
@@ -34,6 +39,19 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
+
+      # Today's opportunities, in place of the ones in the repository. Whatever happens here,
+      # the site is still published: without a new list it goes out with the last one.
+      - name: Find opportunities for Good Call
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          BRAVE_SEARCH_KEY: ${{ secrets.BRAVE_SEARCH_KEY }}
+          # The free searches are for the morning run; other builds use a few.
+          FIND_SEARCHES: ${{ github.event_name == 'schedule' && '30' || '4' }}
+        run: node apps/good-call/finder/find.ts
 
       # Each folder in apps/ is its own Astro project (our products and projects
       # under development). Each is built the same way and served from

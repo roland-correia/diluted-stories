@@ -31,7 +31,9 @@ Stop it with `Ctrl+C`. `npm run dev` also shows **draft** scenarios.
 | `npm run dev` | Live preview while you write. Drafts are visible. |
 | `npm run check` | Type-checks the code. Run it before you commit. |
 | `npm run build` | Builds the real site into `dist/`. Drafts are left out. |
-| `npm run check-opportunities` | Reads every opportunity, article and scam-library link again, and says what has closed, broken or changed. |
+| `npm run check-pages` | Reads every built page: its title, headings, sharing picture, and that each link within the site leads somewhere. GitHub runs it on each pull request. |
+| `npm run find-opportunities` | Looks for opportunities, checks them and writes the list. It runs by itself every day: see [`finder/README.md`](finder/README.md). |
+| `npm run check-opportunities` | Reads the links in the articles, the scam library and the opportunities a person chose, and says what has closed, broken or changed. |
 | `npm run preview` | Serves what `build` produced. |
 
 ## Add a scenario
@@ -143,6 +145,17 @@ The line under it says exactly what is inside, so nothing depends on guessing wh
 - Say a thing once. If a label, a heading and a sentence all say the same, keep one. Detail that only some people
   need sits behind an "i" button (`src/components/InfoTip.astro`).
 
+## Home
+
+From the top, and nothing else:
+
+1. **The visitor**, in a view of the sky at their time of day (`src/lib/sky.ts`), with today's goal. Theirs is the
+   only character on the page.
+2. **Continue**, plain and outlined, so it is never mistaken for a space. Only there once something is started.
+3. **Something picked for them**: "Surprise me" (any module they haven't finished) and the day's mix of games.
+4. **The spaces**, each with a drawing of a thing (`src/lib/space-art.ts`).
+5. **Today**: one article and one opportunity that closes soon, chosen again each day (`src/lib/today.ts`).
+
 ## Spaces
 
 Home lists the spaces. A space opens on its modules, with its other sections as tabs along the top. On a wide
@@ -155,10 +168,12 @@ screen the list of spaces also stands beside the page. The spaces, their colours
   that leads to a hidden section says so, and offers to show it again.
 - **Articles** (`src/lib/articles.ts`): in our own words, with every source linked and the date the facts
   were checked. `draft: true` keeps one off the site while a specialist reviews it.
-- **Opportunities** (`src/lib/opportunities.ts`): each one is read on the organisation's own page, with its
-  deadline. The organisation is also searched for on LinkedIn, and a listing found there is left out. The page
-  hides anything past its deadline by itself, but **new ones are added by hand**: run
-  `npm run check-opportunities` at least once a week, and remove what it says has closed.
+- **Opportunities** (`src/lib/opportunities.ts`) look after themselves. Every day the finder (`finder/`) reads
+  employers' own pages and the government's list of school jobs, keeps what is open, paid properly and has a
+  deadline, leaves out what it finds on LinkedIn, and publishes the list. Nothing is committed for a listing, and
+  one that has closed, gone or changed drops out. **New ones wait until a search key is set**, because without it
+  nobody has checked them against LinkedIn: [`finder/README.md`](finder/README.md) says how to add one, and how to
+  add an employer. The app reads the same list from `data/opportunities.json`.
 - **The scam library** (`src/lib/scam-library.ts`, shown as "Library"): every entry names its source. No list can hold every scam,
   and the page says so.
 - **The community** (`src/lib/community.ts`, `src/lib/post-filter.ts`): the rules, and the filter that looks
@@ -256,9 +271,13 @@ as the British Dyslexia Association recommends; "Justified" is an option in the 
 
 ## Colour and faces
 
-- Each space has its own colour and its own character, in `src/lib/spaces.ts`; each of its groups has another, in
-  `src/lib/site.ts`. No character is used twice, and `platform/good-call/test/banners.test.ts` checks that, and that
-  words on every colour have a contrast of at least 4.5.
+- Each space has its own colour (`src/lib/spaces.ts`) and its own drawing (`src/lib/space-art.ts`).
+- **A visitor's character is theirs.** They choose it at the start, and it appears only where they do: on Home, on
+  Profile and when they finish something. The people on Search are a separate set (`public/cast/`) that nobody can
+  choose, one for each group, in `src/lib/site.ts`.
+- `platform/good-call/test/banners.test.ts` checks both, and that words on every colour have a contrast of at least 4.5.
+- Numbers and achievements on Profile use the spaces' colours too, as solid as the banners. A pale tint of a colour
+  is only for small icons in a list.
 - `src/styles/banners.css` draws them: `.stage` (a banner), `.hero` (the first thing on a page), `.tile` (Search) and
   `.pic` (a small picture). A page has one hero at most, and lists of text stay plain, so colour marks where you are.
 - Search shows a wall of tiles before anything is typed (`src/lib/explore.ts`), one space's colour after another.
@@ -282,6 +301,8 @@ as the British Dyslexia Association recommends; "Justified" is an option in the 
   only. Text on every one of them passes WCAG AA.
 - **The logo** is two paths, a speech bubble and a tick, in `src/lib/logo.ts`. The favicon, the app icons and the
   app's opening image are all drawn from them: `node tools/icons/make.mjs`.
+- **The picture shown when a link is shared**, one for each space and one for the rest: after changing a
+  space's name, words, colour or drawing, run `node tools/share/make.mjs`.
 
 ## Character, points, streaks and achievements
 
@@ -299,8 +320,9 @@ site lists every key (`src/data/storage.ts` in the repository root); keep it in 
   commercial participator rules apply).
 - **The characters** are still, flat portraits (`public/characters/`, listed in `src/data/characters.json`). They
   were made with [DiceBear](https://www.dicebear.com/styles/jonna/)'s online generator in its "Jonna" style, which
-  is [CC0 1.0](https://www.dicebear.com/licenses/), so they are free to use. Everyone can choose any of them. To
-  change or add one, edit `tools/characters/generate.mjs` and run it: it asks the generator for each drawing.
+  is [CC0 1.0](https://www.dicebear.com/licenses/), so they are free to use. Everyone can choose any of them, and
+  nobody is chosen for them at the start. To change or add one, or one of the people on Search, edit
+  `tools/characters/generate.mjs` and run it: it asks the generator for each drawing.
 - **Portraits are centred on the eyes.** Every drawing has its eyes in the same place, and `src/lib/characters.ts`
   cuts the circle around that point.
 - **Ads are not used.** They would need an ad network account, a cookie consent banner and changes to the privacy
@@ -315,13 +337,15 @@ src/lib/site.ts          the groups, their modules and the three verdicts
 src/lib/spaces.ts        the spaces and their sections
 src/lib/ages.ts          who sees what
 src/lib/modules.ts       each module's idea and habit; lessons.ts, takeaways.ts, facts.ts and talk.ts add to it
-src/lib/banners.ts       the banner colours; explore.ts the wall of tiles on Search
+src/lib/banners.ts       the banner colours; explore.ts the wall of tiles on Search; space-art.ts the drawings
+src/lib/sky.ts           the view on Home and the greeting; today.ts what is picked for the day
 src/lib/module-icons.ts  each module's icon; icons.ts has the rest, logo.ts the mark
 src/lib/moved.ts         where old modules, questions and addresses went
 src/lib/support.ts       where to get help, by group
 src/lib/game.ts          points, achievements, streak and time rules; characters.ts the characters
 src/lib/games/           the work games
 src/lib/articles.ts      articles; opportunities.ts, scam-library.ts and community.ts the other sections
+finder/                  finds the opportunities every day, and checks them
 src/lib/option-order.ts  the fixed shuffle each scenario shows its answers in
 src/lib/scenes.ts        the illustrated scenes; scene-map.ts says which one each question uses
 src/lib/narration.ts     what Listen says; speech.ts (pronunciation), voice-clips.ts (the recorded clips)
@@ -332,7 +356,7 @@ src/scripts/             splash.ts (opening), mine.ts (what depends on the visit
                          deck.ts (the reader), scenario.ts (make the call), habits.ts, listen.ts and voice.ts,
                          store.ts (profile and stats), progress.ts (answers), activity.ts (time and streak)
 src/styles/global.css    colours, type and layout; banners.css, spaces.css and games.css the parts they name
-tools/                   makes the characters and icons, and records the voice (run by hand, never in CI)
+tools/                   makes the characters, icons and sharing pictures, and records the voice (run by hand, never in CI)
 ```
 
 Choices worth knowing about:

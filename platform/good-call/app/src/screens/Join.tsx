@@ -30,6 +30,7 @@ export function Join() {
 
 function Return({ onBack }: { onBack: () => void }) {
   const t = useTheme();
+  const nav = useNav();
   const session = useSession();
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
@@ -44,7 +45,7 @@ function Return({ onBack }: { onBack: () => void }) {
       const profile: Profile = { mode: 'pupil', ageBand: me.ageBand, name: me.displayName };
       await saveProfile(profile);
       await session.ready(profile);
-      nameCharacter(me.displayName);
+      if (nameCharacter(me.displayName)) nav.push({ name: 'choose' });
     } catch (e) {
       setError(messageFor(e, "Couldn't connect. Check your connection and try again."));
       setBusy(false);
@@ -67,9 +68,11 @@ function Return({ onBack }: { onBack: () => void }) {
   );
 }
 
-/** The class's own record: Good Call talks to them by their first name. */
-function nameCharacter(name: string) {
-  if (!getRecord().me.character.name) updateMe((me) => ({ ...me, character: { ...me.character, name: name.trim().split(/\s+/)[0].slice(0, 20) } }));
+/** The class's own record: Good Call talks to them by their first name. True the first time on this device, when they choose a character next. */
+function nameCharacter(name: string): boolean {
+  if (getRecord().me.character.name) return false;
+  updateMe((me) => ({ ...me, character: { ...me.character, name: name.trim().split(/\s+/)[0].slice(0, 20) } }));
+  return true;
 }
 
 function JoinClass({ onReturn }: { onReturn: () => void }) {
@@ -94,7 +97,7 @@ function JoinClass({ onReturn }: { onReturn: () => void }) {
       const profile: Profile = { mode: 'pupil', ageBand: band, name: name.trim() };
       await saveProfile(profile);
       await session.ready(profile);
-      nameCharacter(name);
+      if (nameCharacter(name)) nav.push({ name: 'choose' });
     } catch (e) {
       const c = e instanceof Error ? e.message : '';
       setError(messages[c] ?? messageFor(e, "Couldn't connect. Check your connection and try again."));

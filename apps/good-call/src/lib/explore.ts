@@ -17,10 +17,13 @@ export interface Tile {
   icon?: string;
 }
 
-/** A group's picture: someone, or its first module's icon. */
+/** A group's line icon: its first module's. */
+export const groupIcon = (id: SetId): string => moduleIcon(id, Object.keys(categories[id])[0]);
+
+/** A group's picture on Search: someone, or its icon. People are only here, so that they stay special. */
 export function pictureOf(id: SetId): { face?: string; icon?: string } {
   const { face }: Group = sets[id];
-  return face ? { face } : { icon: moduleIcon(id, Object.keys(categories[id])[0]) };
+  return face ? { face } : { icon: groupIcon(id) };
 }
 
 // Sections with things to look up or play. Articles belong to every space, so they are

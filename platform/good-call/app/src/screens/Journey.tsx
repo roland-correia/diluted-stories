@@ -11,8 +11,8 @@ import { Footer, longDate, RoundButton, TabBar, Ticks, useOpenSettings } from '.
 import { pictures } from '../content/journey';
 import { useNav } from '../nav';
 import { useTheme } from '../theme';
-import { Button, COLUMN, Screen, T, useRoom } from '../ui';
-import { lessons, nextSteps, spaces, stages, type Stage as JourneyStage } from '../website';
+import { Button, COLUMN, Inset, Screen, T, useRoom } from '../ui';
+import { art, lessons, nextSteps, spaces, stages, type Stage as JourneyStage } from '../website';
 
 type Shot = JourneyStage['shots'][number];
 
@@ -40,7 +40,7 @@ export function Journey() {
       }
       bottom={<TabBar onTab={(tab) => nav.reset({ name: 'tabs', tab })} />}
     >
-      <Hero colours={ownBanner('#bfe6d5')} face="afro" title="Journey" text="How Good Call has changed since its first version, and why" />
+      <Hero colours={ownBanner('#bfe6d5')} art={art.journey} title="Journey" text="How Good Call has changed since its first version, and why" />
 
       <View>
         {stages.map((stage, i) => (
@@ -51,31 +51,33 @@ export function Journey() {
               {i < stages.length - 1 ? <View style={{ flex: 1, width: 3, marginTop: 6, borderRadius: 2, backgroundColor: t.line }} /> : null}
             </View>
             <View style={{ flex: 1, gap: t.rem * 0.55, paddingBottom: t.rem * 2.2 }}>
-              <T size="sm" w={600} lh={1.4} color={t.muted}>
-                {longDate(stage.date)}
-              </T>
-              <T size="lg" w={700} lh={1.25} header>
-                {stage.title}
-              </T>
-              <T reading>{stage.changed}</T>
-              <T reading color={t.muted}>
-                <T w={700}>Why. </T>
-                {stage.why}
-              </T>
-              <View style={{ flexDirection: 'row', gap, marginTop: t.rem * 0.35 }}>
-                {stage.shots.map((shot) => (
-                  <Pressable
-                    key={shot.file}
-                    accessibilityRole="imagebutton"
-                    accessibilityLabel={shot.alt}
-                    accessibilityHint="Shows it larger"
-                    onPress={() => setShown(shot)}
-                    style={({ pressed }) => ({ width: picture, height: picture * TALL, borderRadius: 18, overflow: 'hidden', borderWidth: 1, borderColor: pressed ? t.accent : t.line, backgroundColor: t.surface2 })}
-                  >
-                    <Image source={pictures[shot.file]} style={{ width: '100%', height: '100%' }} resizeMode="cover" accessible={false} />
-                  </Pressable>
-                ))}
-              </View>
+              <Inset less={t.rem * 1.5}>
+                <T size="sm" w={600} lh={1.4} color={t.muted}>
+                  {longDate(stage.date)}
+                </T>
+                <T size="lg" w={700} lh={1.25} header>
+                  {stage.title}
+                </T>
+                <T reading>{stage.changed}</T>
+                <T reading color={t.muted}>
+                  <T w={700}>Why. </T>
+                  {stage.why}
+                </T>
+                <View style={{ flexDirection: 'row', gap, marginTop: t.rem * 0.35 }}>
+                  {stage.shots.map((shot) => (
+                    <Pressable
+                      key={shot.file}
+                      accessibilityRole="imagebutton"
+                      accessibilityLabel={shot.alt}
+                      accessibilityHint="Shows it larger"
+                      onPress={() => setShown(shot)}
+                      style={({ pressed }) => ({ width: picture, height: picture * TALL, borderRadius: 18, overflow: 'hidden', borderWidth: 1, borderColor: pressed ? t.accent : t.line, backgroundColor: t.surface2 })}
+                    >
+                      <Image source={pictures[shot.file]} style={{ width: '100%', height: '100%' }} resizeMode="cover" accessible={false} />
+                    </Pressable>
+                  ))}
+                </View>
+              </Inset>
             </View>
           </View>
         ))}

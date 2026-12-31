@@ -1,7 +1,7 @@
 // The rules for the opportunities list the app reads from the website (app/src/opportunities.ts),
 // kept apart from the app so the tests can run them.
 
-import { KINDS, type Opportunity } from '../../../../apps/good-call/src/lib/opportunities.ts';
+import { AREAS, KINDS, type Opportunity } from '../../../../apps/good-call/src/lib/opportunities-list.ts';
 
 /** Only entries that are whole and link to a secure page; anything else is left out. */
 export function cleanOpportunities(list: unknown): Opportunity[] {
@@ -13,6 +13,7 @@ export function cleanOpportunities(list: unknown): Opportunity[] {
       typeof o === 'object' &&
       words.every((key) => typeof o[key] === 'string' && o[key].length < 600) &&
       Object.keys(KINDS).includes(o.kind) &&
+      Object.keys(AREAS).includes(o.area) &&
       typeof o.minAge === 'number' &&
       o.url.startsWith('https://') &&
       !Number.isNaN(Date.parse(o.closes)) &&

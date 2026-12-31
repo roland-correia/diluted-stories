@@ -49,9 +49,17 @@ await Promise.all([
     await born(p, '.splash', 30);
     ok(await p.js(`document.querySelector('.splash [data-birth-note]').textContent==="You're 30"`), 'says the age');
     await p.tap({ js: `document.querySelector('.splash button[type=submit]')` });
+    await p.sleep(500);
+    ok(await p.js(`(()=>{const r=[...document.querySelectorAll('[data-splash-choose] input[type=radio]')];return r.length===24&&!r.some(e=>e.checked)})()`), 'every character, none chosen');
+    await p.tap('[data-splash-choose] button[type=submit]');
+    ok(await p.js(`!document.querySelector('[data-splash-choose-error]').hidden`), 'asks for a character');
+    await p.tap({ js: `document.querySelectorAll('[data-splash-choose] label')[6]` });
+    const chosen = await p.js(`document.querySelector('[data-splash-choose] input:checked').value`);
+    await p.tap('[data-splash-choose] button[type=submit]');
     await p.sleep(1500);
     ok(/Priya/.test(await p.js(`document.querySelector('.hello').textContent`)), 'greets');
     ok(await p.js(`document.documentElement.dataset.age==='18'`), 'age set');
+    ok(await p.js(`document.querySelector('.hello-me').src.endsWith(${JSON.stringify(`/characters/${chosen}.svg`)})&&document.querySelectorAll('main img').length===1`), 'their character, and nobody else, on Home');
     // Home -> Relationships -> Consent chip -> Touch
     await p.tap('a.stage[href$="/spaces/relationships/"]');
     await p.sleep(700);
@@ -194,11 +202,35 @@ await Promise.all([
       console.log(p.errors);
     }
   }),
+  run('today', async () => {
+    // The opening under Today: first in the list and open, until they choose what to see.
+    const p = await b.page({ width: 320, age: 'adult', dark: true });
+    await p.go('/');
+    const title = await p.js(`document.querySelector('.today-card[href*="/opportunities/#"] b')?.textContent`);
+    ok(Boolean(title), 'an opening on Home');
+    await p.tap('.today-card[href*="/opportunities/#"]');
+    await p.sleep(700);
+    const list = () => p.js(`[...document.querySelectorAll('[data-opp-list] > li:not([hidden]) [data-opp]')].map(e=>[e.id,e.querySelector('.opp-title').textContent,e.open])`);
+    const [first, ...rest] = await list();
+    ok(first[1] === title && first[2] === true, 'it is first and open: ' + first.join(' | '));
+    ok(rest.length === 11 && rest.every(([id, , open]) => id !== first[0] && !open), 'the rest are closed, twelve in all: ' + (rest.length + 1));
+    ok(await p.js(`(()=>{const r=document.getElementById(${JSON.stringify(first[0])}).getBoundingClientRect();return r.top>=0&&r.top<innerHeight*0.8})()`), 'and on screen');
+    const closes = `[...document.querySelectorAll('[data-opp-list] [data-opp]')].map(e=>Date.parse(e.dataset.closes))`;
+    await p.tap('[data-kind="job"]');
+    await p.sleep(100);
+    ok(await p.js(`(${closes}).every((t,i,all)=>!i||all[i-1]<=t)`), 'then the list is in order again');
+    // An address for one that has gone is just the list.
+    await p.go('/about/');
+    await p.go('/spaces/work/opportunities/#gone-long-ago');
+    ok((await list()).length === 12 && !(await list()).some(([, , open]) => open), 'one that has gone opens nothing');
+  }),
   run('search', async () => {
     const p = await b.page({ width: 320, height: 640, dark: false });
     await p.go('/search/');
     const tiles = await p.js(`[...document.querySelectorAll('.tile')].filter(e=>e.checkVisibility()).map(e=>e.getAttribute('href'))`);
     ok(tiles.length >= 20 && new Set(tiles).size === tiles.length, 'a tile for everything, once: ' + tiles.length);
+    ok(await p.js(`[...document.querySelectorAll('.tile img')].every(e=>e.src.includes('/cast/'))`), 'nobody on Search can be chosen');
+    await p.go('/');
     await p.tap('[data-surprise]');
     await p.sleep(700);
     ok(await p.js(`Boolean(document.querySelector('[data-deck]'))`), 'surprise opens a module: ' + await p.js('location.pathname'));

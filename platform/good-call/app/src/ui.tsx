@@ -20,8 +20,9 @@ import {
   type ViewInstance,
   type ViewStyle,
   useWindowDimensions,
+  type LayoutChangeEvent,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LEXEND_HEIGHT, MAX_SCALE, grown, textSize, wholeWords } from '../../client/src/text-scale';
 import { useTheme, type Size, type Weight } from './theme';
 
@@ -33,6 +34,56 @@ export function useRoom() {
   const t = useTheme();
   const { width } = useWindowDimensions();
   return Math.min(width, COLUMN + t.rem * 2.3) - t.rem * 2.3;
+}
+
+/** A line too short for a picture and words side by side: large text on a small phone. */
+export function useTight(): boolean {
+  const t = useTheme();
+  return useRoom() / t.text(t.size('base')).fontSize < 14;
+}
+
+/** How wide a line is, once lines are short (useTight): text then shrinks just enough to keep its longest word whole. */
+const LineContext = createContext<number | undefined>(undefined);
+
+/** The width of a page's lines, for a page or a sheet. */
+export function Lines({ children }: { children: ReactNode }) {
+  const room = useRoom();
+  return <LineContext.Provider value={useTight() ? room : undefined}>{children}</LineContext.Provider>;
+}
+
+/** Something with its own margins, such as a card: its lines are shorter by `less`, both sides together. */
+export function Inset({ less, children }: { less: number; children: ReactNode }) {
+  const line = useContext(LineContext);
+  return <LineContext.Provider value={line && Math.max(60, line - less)}>{children}</LineContext.Provider>;
+}
+
+/**
+ * A picture beside words, with something after them if need be, as in most lists. When the line is
+ * too short, the picture goes above the words, so no word is broken in two. `inset` is the card's
+ * own margins, both sides together.
+ */
+export function Beside({ picture, end, gap, align = 'center', space = 2, inset, children }: { picture?: ReactNode; end?: ReactNode; gap: number; align?: 'center' | 'flex-start'; space?: number; inset: number; children: ReactNode }) {
+  if (useTight())
+    return (
+      <View style={{ gap: gap * 0.7 }}>
+        {picture || end ? (
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: picture ? 'space-between' : 'flex-end' }}>
+            {picture}
+            {end}
+          </View>
+        ) : null}
+        <View style={{ gap: space }}>
+          <Inset less={inset}>{children}</Inset>
+        </View>
+      </View>
+    );
+  return (
+    <View style={{ flexDirection: 'row', alignItems: align, gap }}>
+      {picture}
+      <View style={{ flex: 1, gap: space }}>{children}</View>
+      {end}
+    </View>
+  );
 }
 
 // ---------------------------------------------------------------- text
@@ -91,7 +142,11 @@ export function T({
   const t = useTheme();
   const ls = close ? -0.012 : t.ls;
   const full = textSize(t.size(size), lh ?? t.lh, Math.min(t.scale, max), Platform.OS === 'android');
-  const fontSize = fit && typeof children === 'string' ? wholeWords(full.fontSize, children, fit, ls) : full.fontSize;
+  const line = useContext(LineContext);
+  const room = fit ?? line;
+  // A sentence can come in pieces, such as a number in the middle.
+  const words = !room ? '' : typeof children === 'string' ? children : Array.isArray(children) ? children.filter((x) => typeof x === 'string').join(' ') : '';
+  const fontSize = room && words.trim() ? wholeWords(full.fontSize, words, room, ls) : full.fontSize;
   const lineHeight = fontSize === full.fontSize ? full.lineHeight : Math.ceil(fontSize * Math.max(lh ?? t.lh, LEXEND_HEIGHT));
   const textAlign = align ?? (reading && t.settings.align === 'justify' ? 'justify' : undefined);
   return (
@@ -126,6 +181,9 @@ export function T({
  */
 const RevealContext = createContext<((box: ViewInstance) => void) | null>(null);
 
+/** Where a screen says how far up its bottom bar reaches, so messages sit above it at any text size. */
+export const BarContext = createContext<(height: number) => void>(() => undefined);
+
 export function Screen({
   children,
   footer,
@@ -134,6 +192,7 @@ export function Screen({
   padded = true,
   scrollRef,
   bottom,
+  onScrolled,
 }: {
   children: ReactNode;
   footer?: ReactNode;
@@ -144,12 +203,18 @@ export function Screen({
   edges?: ('top' | 'left' | 'right' | 'bottom')[];
   padded?: boolean;
   scrollRef?: React.RefObject<ScrollViewInstance | null>;
+  /** How far down the page has been scrolled, each time it moves. */
+  onScrolled?: (y: number) => void;
 }) {
   const t = useTheme();
   const own = useRef<ScrollViewInstance>(null);
   const scroll = scrollRef ?? own;
   const content = useRef<ViewInstance>(null);
   const view = useRef({ offset: 0, height: 0 });
+  const insets = useSafeAreaInsets();
+  const barReaches = useContext(BarContext);
+  const below = edges.includes('bottom') ? insets.bottom : 0;
+  const measure = (e: LayoutChangeEvent) => barReaches(e.nativeEvent.layout.height + below);
   const reveal = useCallback(
     (box: ViewInstance) => {
       if (!content.current) return;
@@ -182,22 +247,25 @@ export function Screen({
           keyboardShouldPersistTaps="handled"
           automaticallyAdjustKeyboardInsets
           scrollEventThrottle={32}
-          onScroll={(e) => (view.current.offset = e.nativeEvent.contentOffset.y)}
+          onScroll={(e) => {
+            view.current.offset = e.nativeEvent.contentOffset.y;
+            onScrolled?.(view.current.offset);
+          }}
           onLayout={(e) => (view.current.height = e.nativeEvent.layout.height)}
         >
           <RevealContext.Provider value={reveal}>
             <View ref={content} style={[styles.column, { gap: t.rem * 1.1, flexGrow: 1 }]}>
-              {children}
+              <Lines>{children}</Lines>
             </View>
           </RevealContext.Provider>
         </ScrollView>
         {footer ? (
-          <View style={[styles.footer, { borderTopColor: t.line, backgroundColor: t.ground, paddingHorizontal: t.rem * 1.15 }]}>
+          <View onLayout={measure} style={[styles.footer, { borderTopColor: t.line, backgroundColor: t.ground, paddingHorizontal: t.rem * 1.15 }]}>
             <View style={[styles.column, { gap: 10 }]}>{footer}</View>
           </View>
         ) : null}
       </KeyboardAvoidingView>
-      {bottom}
+      {bottom ? <View onLayout={measure}>{bottom}</View> : null}
     </SafeAreaView>
   );
 }

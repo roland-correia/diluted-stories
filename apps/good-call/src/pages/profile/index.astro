@@ -10,6 +10,7 @@ import StageArt from '../../components/StageArt.astro';
 import { achievements, POINTS } from '../../lib/game';
 import { badgeIcons } from '../../lib/icons';
 import { href } from '../../lib/paths';
+import { spaces } from '../../lib/spaces';
 ---
 
 <Base title="Your profile" description="Your character, progress, habits and achievements, kept in your browser only." path="/profile/" tab="profile">
@@ -89,8 +90,8 @@ import { href } from '../../lib/paths';
     <p class="meta" data-achievement-count>{achievements.length} to collect</p>
     <ul class="badges few">
       {
-        achievements.map((a) => (
-          <li class="badge-card locked" data-achievement={a.id}>
+        achievements.map((a, i) => (
+          <li class:list={['badge-card', 'locked', `hue-${spaces[i % spaces.length].id}`]} data-achievement={a.id}>
             <span class="badge-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" set:html={badgeIcons[a.icon]} />
             </span>
@@ -104,8 +105,8 @@ import { href } from '../../lib/paths';
     <button type="button" class="btn ghost block" data-badges-all hidden>Show all</button>
   </section>
 
-  <section class="group" aria-labelledby="settings-title">
-    <h2 id="settings-title">Settings</h2>
+  <section class="group" aria-labelledby="your-settings">
+    <h2 id="your-settings">Settings</h2>
     <div class="age-row" id="your-age" data-age-setting hidden>
       <p><small>Age</small> <b data-age-label></b></p>
       <button type="button" class="btn ghost" data-age-change aria-haspopup="dialog" aria-label="Change age">Change</button>

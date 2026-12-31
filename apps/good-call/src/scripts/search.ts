@@ -3,7 +3,7 @@
 // browser's Back button. Nothing is sent anywhere.
 
 import { AGE_EVENT } from './ages';
-import { moduleStates, visitorAge } from './store';
+import { visitorAge } from './store';
 
 const form = document.querySelector<HTMLFormElement>('[data-search-form]');
 
@@ -62,13 +62,6 @@ if (form) {
     event.preventDefault();
     // Closes the on-screen keyboard so the results can be seen.
     input.blur();
-  });
-  // Any module for their age that isn't finished; once they all are, any of them.
-  explore.querySelector('[data-surprise]')!.addEventListener('click', () => {
-    const all = moduleStates();
-    const fresh = all.filter((state) => !state.complete);
-    const from = fresh.length ? fresh : all;
-    if (from.length) location.href = from[Math.floor(Math.random() * from.length)].module.path;
   });
   document.addEventListener(AGE_EVENT, () => {
     build();

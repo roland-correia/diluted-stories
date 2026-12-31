@@ -1,23 +1,27 @@
-// Home, as on the website: the learner and today's goal, "Did you try it?" for a habit
-// they planned, the module to carry on with, and the spaces to choose from.
+// Home, as on the website: the learner, out in a view of the sky at their time of day, with
+// today's goal; the module to carry on with; "Did you try it?" for a habit they planned;
+// something picked for them; the spaces to choose from; and what is worth a look today.
 
-import { useEffect, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { Pressable, useWindowDimensions, View } from 'react-native';
+import { Circle, Svg, SvgXml } from 'react-native-svg';
 import { client } from '../api';
-import { Banner, Bar, bannerOf, ownBanner, Stage, trackOn } from '../components/banners';
+import { Icon, Tile } from '../components/art';
+import { Bar, bannerOf, Drawing, GREEN, PickTile } from '../components/banners';
 import { Group, SpaceCard } from '../components/cards';
-import { backgroundColour } from '../components/Character';
+import { artOf } from '../components/Character';
 import { LibraryNotice } from '../components/LibraryNotice';
 import { Footer } from '../components/shell';
 import { dueCheckIn, updateMe, useRecord, type Plan } from '../learner';
 import { useLibrary } from '../library';
 import { useNav } from '../nav';
-import { describe, greeting, toContinue, useFacts, useModuleStates } from '../progress';
+import { useOpportunities } from '../opportunities';
+import { describe, toContinue, useFacts, useModuleStates } from '../progress';
 import { useSession } from '../session';
 import { useSpaces } from '../spaces';
-import { useTheme } from '../theme';
-import { Button, Notice, T, TextButton, useRoom } from '../ui';
-import { DAILY_GOAL, dayKey, pictureOf, POINTS, type SetId } from '../website';
+import { hue, mix, useTheme } from '../theme';
+import { Beside, Button, Notice, spoken, T, TextButton, useRoom } from '../ui';
+import { art, articles, closingSoon, DAILY_GOAL, dayKey, greeting, iconOf, KIND_LOOK, minutesToRead, moduleIcon, pickOfDay, POINTS, skies, skyArt, skyAt, SUN_BOX, sunArt, timeLeft, VIEW_BOX, type SpaceId } from '../website';
 
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
@@ -34,6 +38,7 @@ export function Home() {
 
   return (
     <>
+      <Hello />
       {profile?.mode === 'staff' ? (
         <View style={{ gap: 10 }}>
           <Notice>Preview: what pupils see. Your answers here aren't saved.</Notice>
@@ -42,10 +47,9 @@ export function Home() {
       ) : null}
       {waiting > 0 ? <Notice>Some answers are saved on this device. They'll be sent when you're back online.</Notice> : null}
 
-      <Hello />
-      <CheckIn />
-
       {pick ? <Continue moduleKey={pick.key} /> : null}
+      <CheckIn />
+      <Picks />
 
       {coach ? <Button kind="secondary" label="Ask the coach" onPress={() => nav.push({ name: 'coach' })} /> : null}
 
@@ -56,6 +60,7 @@ export function Home() {
         ))}
         {open.length === 0 && library.status === 'ready' ? <T color={t.muted}>There is nothing here for your age group yet.</T> : null}
       </Group>
+      <Today />
       <Footer />
     </>
   );
@@ -82,56 +87,186 @@ function useWaiting(pupil: boolean, progress: unknown): number {
   return pupil ? waiting : 0;
 }
 
-/** "Good morning", "Sam", with today's goal under it, on the learner's own colour beside their character. */
+/**
+ * "Good morning", "Sam" and today's goal, with the learner standing in the view. It runs from
+ * edge to edge and joins the bar at the top (Tabs.tsx), so it is nothing like the cards below.
+ */
 function Hello() {
   const t = useTheme();
   const nav = useNav();
   const room = useRoom();
+  const { width } = useWindowDimensions();
   const record = useRecord();
   const { streak } = useFacts();
   const { open } = useSpaces();
   const { character } = record.me;
   const name = character.name.trim();
   const today = record.stats.counts[dayKey()] ?? 0;
-  const line = (today >= DAILY_GOAL ? `${today} today` : `${today} of ${DAILY_GOAL} today`) + (streak > 1 ? ` · ${streak} days in a row` : '');
-  const colours = ownBanner(backgroundColour(character.background));
-  const { ink } = colours;
-  const size = Math.min(t.rem * 9, room * 0.46);
-  const padding = t.rem * 1.15;
-  const words = t.scale > 1.3 ? room - padding * 2 : room - padding - size * 0.92;
+  const line = (today >= DAILY_GOAL ? `${today} today` : `${today} of ${DAILY_GOAL} today`) + (streak > 1 ? `\n${streak} days in a row` : '');
+  const sky = skyAt();
+  const { back, ink, bar, track } = skies[sky];
+  const view = useMemo(() => `<svg viewBox="${VIEW_BOX}" preserveAspectRatio="xMaxYMax slice">${skyArt(sky)}</svg>`, [sky]);
+  const sun = useMemo(() => `<svg viewBox="${SUN_BOX}">${sunArt(sky)}</svg>`, [sky]);
+  const side = (width - room) / 2;
+  const size = Math.min(t.rem * 10.5, room * 0.5);
+  // With the largest text, the words need all of it.
+  const alone = t.scale > 1.3;
+  const words = alone ? room : room - size * 0.84;
+  // Tall enough for the whole sun and its glow.
+  const tall = Math.max(t.rem * 14, alone ? 0 : size * 1.5);
   return (
-    <Stage colours={colours} face={character.cast} size={size} ring={false}>
-      <View style={{ width: padding + words, minHeight: t.rem * 9.2, justifyContent: 'center', gap: 2, paddingLeft: padding, paddingVertical: t.rem }}>
+    <View style={{ marginHorizontal: -side, marginTop: -t.rem * 1.1, minHeight: tall, justifyContent: 'center', overflow: 'hidden', borderBottomLeftRadius: t.rem * 2.2, borderBottomRightRadius: t.rem * 2.2, backgroundColor: back }}>
+      <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ position: 'absolute', inset: 0 }}>
+        {alone ? null : (
+          <View style={{ position: 'absolute', right: side - t.rem * 0.8 - size * 0.17, bottom: size * 0.14 }}>
+            <SvgXml xml={sun} width={size * 1.34} height={size * 1.34} />
+          </View>
+        )}
+        <SvgXml xml={view} width="100%" height="100%" />
+        {alone ? null : (
+          <View style={{ position: 'absolute', right: side - t.rem * 0.8, bottom: -1 }}>
+            <Drawing art={artOf(character.cast)} size={size} />
+          </View>
+        )}
+      </View>
+      <View style={{ width: side + words, paddingLeft: side, paddingTop: t.rem * 0.5, paddingBottom: t.rem * 2.6, gap: 2 }}>
         <View accessible accessibilityRole="header" accessibilityLabel={name ? `${greeting()}, ${name}` : greeting()}>
-          <T size={name ? 'base' : 'xl'} w={name ? 600 : 800} lh={1.3} color={ink}>
+          <T size={name ? 'base' : 'xl'} w={name ? 600 : 800} lh={1.35} color={ink}>
             {greeting()}
           </T>
           {name ? (
-            <T size="2xl" w={800} lh={1.15} color={ink} fit={words} close>
+            <T size="3xl" w={800} lh={1.12} color={ink} fit={words} close>
               {name}
             </T>
           ) : null}
         </View>
         {t.settings.rewards === 'show' && open.length > 0 ? (
-          <Pressable accessibilityRole="button" accessibilityLabel={line} onPress={() => nav.reset({ name: 'tabs', tab: 'profile', focus: 'stats' })} hitSlop={{ top: 4, bottom: 4 }} style={{ gap: 5, marginTop: t.rem * 0.5, minHeight: 40, justifyContent: 'center' }}>
-            <Bar value={today / DAILY_GOAL} colour={ink === '#ffffff' ? ink : '#0a7a57'} track={ink === '#ffffff' ? trackOn(ink) : 'rgba(255, 255, 255, 0.75)'} width={t.rem * 8} />
+          <Pressable accessibilityRole="button" accessibilityLabel={line.replace('\n', ', ')} onPress={() => nav.reset({ name: 'tabs', tab: 'profile', focus: 'stats' })} hitSlop={{ top: 4, bottom: 4 }} style={{ gap: 5, marginTop: t.rem * 0.5, minHeight: 40, justifyContent: 'center' }}>
+            <Bar value={today / DAILY_GOAL} colour={bar} track={track} width={t.rem * 8} />
             <T size="sm" w={600} color={ink} lh={1.35} style={{ fontVariant: ['tabular-nums'] }}>
               {line}
             </T>
           </Pressable>
         ) : null}
       </View>
-    </Stage>
+    </View>
   );
 }
 
+/** The way back into a module: plain, with a ring for how far they are, so it is never mistaken for a space. */
 function Continue({ moduleKey }: { moduleKey: string }) {
+  const t = useTheme();
   const nav = useNav();
   const module = useLibrary().byKey(moduleKey);
   const state = useModuleStates().get(moduleKey);
   if (!module || !state) return null;
+  const { c, ink } = hue(t, module.space);
+  const size = t.rem * 3.7;
+  // On the smallest phones with larger text, the name needs the arrow's room.
+  const arrow = useRoom() > t.rem * Math.max(1, t.scale) * 14;
+  const round = 2 * Math.PI * 19.5;
   return (
-    <Banner small colours={bannerOf(module.space)} {...pictureOf(module.group as SetId)} kicker="Continue" title={module.name} value={state.answered / state.total} note={describe(state)} onPress={() => nav.push({ name: 'reader', id: module.key })} />
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={spoken('Continue', module.name, describe(state))}
+      onPress={() => nav.push({ name: 'reader', id: module.key })}
+      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: t.rem * 0.95, minHeight: t.rem * 5.2, paddingVertical: t.rem * 0.8, paddingHorizontal: t.rem * 0.9, borderRadius: 24, borderWidth: 2, borderColor: c, backgroundColor: pressed ? mix(c, 8, t.surface) : t.surface, transform: [{ scale: pressed && !t.reduced ? 0.985 : 1 }] })}
+    >
+      <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        <Svg width={size} height={size} viewBox="0 0 44 44" style={{ position: 'absolute', transform: [{ rotate: '-90deg' }] }}>
+          <Circle cx={22} cy={22} r={19.5} fill="none" stroke={t.surface2} strokeWidth={5} />
+          <Circle cx={22} cy={22} r={19.5} fill="none" stroke={c} strokeWidth={5} strokeLinecap="round" strokeDasharray={[(round * state.answered) / state.total, round]} />
+        </Svg>
+        <Icon svg={moduleIcon(module.group, module.id)} size={t.rem * 1.7} color={c} width={1.8} />
+      </View>
+      <View style={{ flex: 1 }}>
+        <T size="sm" lh={1.4} color={t.muted}>
+          Continue
+        </T>
+        <T size="lg" w={700} lh={1.25}>
+          {module.name}
+        </T>
+        <T size="sm" lh={1.4} color={t.muted}>
+          {describe(state)}
+        </T>
+      </View>
+      {arrow ? (
+        <View style={{ width: t.rem * 2.75, height: t.rem * 2.75, borderRadius: t.rem * 1.4, alignItems: 'center', justifyContent: 'center', backgroundColor: c }}>
+          <Icon name="next" size={t.rem * 1.3} color={ink} width={2.6} />
+        </View>
+      ) : null}
+    </Pressable>
+  );
+}
+
+/** Something picked for them, for anyone who came without a plan. */
+function Picks() {
+  const t = useTheme();
+  const nav = useNav();
+  const room = useRoom();
+  const { modules } = useLibrary();
+  const { open, channelsOf } = useSpaces();
+  const states = useModuleStates();
+  const mixed = useRecord().games.mixes.includes(dayKey());
+  const ready = modules.filter((m) => m.open);
+  const work = open.find((s) => s.id === 'work');
+  const games = work !== undefined && channelsOf(work).includes('games');
+  if (ready.length === 0 && !games) return null;
+  const gap = t.rem * 0.75;
+  const both = ready.length > 0 && games && t.scale <= 1.3;
+  const width = both ? Math.floor((room - gap) / 2) : room;
+
+  /** Any module that isn't finished; once they all are, any of them. */
+  function surprise() {
+    const fresh = ready.filter((m) => !states.get(m.key)?.complete);
+    const from = fresh.length ? fresh : ready;
+    nav.push({ name: 'reader', id: from[Math.floor(Math.random() * from.length)].key });
+  }
+
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
+      {ready.length ? <PickTile colours={GREEN} art={art.surprise} name="Surprise me" text="Any module" width={width} onPress={surprise} /> : null}
+      {games ? <PickTile colours={bannerOf('work')} art={art.mix} name="Mix" text={mixed ? 'Done for today' : 'Five questions'} width={width} onPress={() => nav.push({ name: 'game', id: 'mix' })} /> : null}
+    </View>
+  );
+}
+
+/** One article and one opportunity, chosen again each day. */
+function Today() {
+  const nav = useNav();
+  const { age, open, shows, channelsOf, read } = useSpaces();
+  const openings = useOpportunities(age);
+  const work = open.find((s) => s.id === 'work');
+  const article = shows('articles') ? pickOfDay(read(articles).filter((a) => a.spaces.some((id) => open.some((s) => s.id === id)))) : undefined;
+  const opening = work && channelsOf(work).includes('opportunities') ? closingSoon(openings) : undefined;
+  if (!article && !opening) return null;
+  return (
+    <Group title="Today">
+      {article ? <TodayCard space={article.spaces[0]} icon={iconOf(article.icon)} title={article.title} note={`${minutesToRead(article)} min read`} onPress={() => nav.push({ name: 'article', id: article.id })} /> : null}
+      {opening ? <TodayCard space={KIND_LOOK[opening.kind].colour} icon={iconOf(KIND_LOOK[opening.kind].icon)} title={opening.title} note={`${opening.org}. ${timeLeft(opening.closes)}`} onPress={() => nav.push({ name: 'space', id: 'work', channel: 'opportunities', opening: opening.id })} /> : null}
+    </Group>
+  );
+}
+
+function TodayCard({ space, icon, title, note, onPress }: { space: SpaceId; icon: string; title: string; note: string; onPress: () => void }) {
+  const t = useTheme();
+  const { back, ink } = bannerOf(space);
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={spoken(title, note)}
+      onPress={onPress}
+      style={({ pressed }) => ({ justifyContent: 'center', minHeight: t.rem * 4.6, paddingVertical: t.rem * 0.8, paddingHorizontal: t.rem * 0.9, borderRadius: 20, borderWidth: 1, borderColor: pressed ? back : t.line, backgroundColor: t.surface })}
+    >
+      <Beside gap={t.rem * 0.9} inset={t.rem * 1.8 + 2} space={3} picture={<Tile svg={icon} color={back} ink={ink} size={t.rem * 3} />}>
+        <T w={700} lh={1.35}>
+          {title}
+        </T>
+        <T size="sm" lh={1.4} color={t.muted}>
+          {note}
+        </T>
+      </Beside>
+    </Pressable>
   );
 }
 

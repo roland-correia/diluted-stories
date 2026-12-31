@@ -1,0 +1,51 @@
+/* ==========================================================================
+   VERY LARGE TEXT: the reader's own text size, set in their browser or phone, is large for
+   their screen. (In a media query an em is that size, so 19.4em is a 375px phone at a fifth
+   larger.) Then only the words grow, as in the app: reading text in full, headings less, and
+   margins, icons and bars not at all (platform/good-call/client/src/text-scale.ts).
+   --k is how much larger the reader's text is, from layouts/Base.astro.
+   Rules start with html (or name :root twice), so they win wherever the page's own styles come in.
+   ========================================================================== */
+@media (max-width: 19.4em) {
+  :root:root {
+    font-size: calc(var(--fs) / var(--k, 1));
+    --grow: calc(var(--k, 1) - 1);
+    /* The vw limits only matter on the very smallest screens, where they keep most words whole. */
+    --t-xs: min(0.75rem * var(--k, 1), 7.2vw);
+    --t-sm: min(0.875rem * var(--k, 1), 8.4vw);
+    --t-base: min(1rem * (1 + var(--grow) * 0.91), 9.4vw);
+    --t-md: min(1.125rem * (1 + var(--grow) * 0.8), 9.8vw);
+    --t-lg: min(1.25rem * (1 + var(--grow) * 0.7), 10.2vw);
+    --t-xl: min(1.5rem * (1 + var(--grow) * 0.5), 10.6vw);
+    --t-2xl: min(1.875rem * (1 + var(--grow) * 0.2), 11.4vw);
+    --t-3xl: min(2.25rem * (1 + var(--grow) * 0.2), 12.5vw);
+  }
+  html .appbar .wm > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  html .tabbar a { font-size: min(var(--t-xs), 4.4vw); }
+  html .iconbtn { font-size: min(var(--t-sm), 1.25rem); }
+  /* Only a word longer than its line is broken, rather than widening the page. */
+  html body { overflow-wrap: break-word; }
+  html .dos { grid-template-columns: minmax(0, 1fr); }
+  html .select-line select { min-width: 0; max-width: 100%; }
+}
+
+/* Too little room for words beside a picture: the picture goes above them. */
+@media (max-width: 17em) {
+  html :is(.today-card, .game-card, .article-top, .module-card, .feature, .opp summary) { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+  html :is(.module-text, .opp-main, .article-card b) { flex: none; width: 100%; }
+  html .age-row { flex-direction: column; align-items: stretch; }
+  html .stats { grid-template-columns: minmax(0, 1fr); }
+  html .opp dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  /* Drawings give way to words. On Profile there are none to give way to, so that one stays. */
+  html .hello-figure, html .stage:not(.portrait) .stage-figure > * { display: none; }
+  html .stage-figure::before { background: var(--b-deep, rgb(20 32 27 / 0.08)); }
+  html :is(.hello-words, .stage-words) { width: 100%; padding-right: 1.15rem; }
+  html .stage-words { min-height: 0; }
+  html .stage.pick { padding-bottom: 0.4rem; }
+  html :is(.stage-name, .pick-words b, .tile b) { font-size: var(--t-lg); }
+  html .wall, html .duo { grid-template-columns: minmax(0, 1fr); }
+  html .tile { min-height: 0; }
+  html .dos li { overflow-wrap: anywhere; }
+  html .stat b { font-size: var(--t-xl); }
+  html .seg, html .seg:has(label:nth-of-type(4)) { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); }
+}

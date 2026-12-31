@@ -9,8 +9,8 @@ export async function app() {
       b.close();
       setTimeout(() => process.exit(), 300);
     },
-    async open({ width = 375, height = width < 360 ? 690 : 812, dark = true, age = 'adult', name = 'Sam', settings = {}, me = {}, store = {}, reduced = false, profile } = {}) {
-      const p = await b.page({ width, height, dark, age: null, reduced });
+    async open({ width = 375, height = width < 360 ? 690 : 812, dark = true, age = 'adult', name = 'Sam', settings = {}, me = {}, store = {}, reduced = false, text = 1, profile } = {}) {
+      const p = await b.page({ width, height, dark, age: null, reduced, text });
       const items = { 'gc-settings': settings, ...store };
       if (age)
         items['gc-profile'] = profile ?? { mode: 'trial', ageBand: age };

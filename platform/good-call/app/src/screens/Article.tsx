@@ -10,7 +10,7 @@ import { useNav } from '../nav';
 import { useSession } from '../session';
 import { useSpaces } from '../spaces';
 import { useTheme } from '../theme';
-import { Button, COLUMN, Kicker, Screen, T } from '../ui';
+import { Button, COLUMN, Inset, Kicker, Screen, T } from '../ui';
 import { speak, stopSpeaking, useVoiceStatus } from '../voice';
 import { articles, articlesIn, minutesToRead, type Article } from '../website';
 import { NotForYou, SectionOff } from './Space';
@@ -56,9 +56,11 @@ export function ArticleScreen({ id }: { id: string }) {
         </View>
       </View>
       <View style={{ paddingVertical: t.rem, paddingHorizontal: t.rem * 1.05, borderRadius: 18, backgroundColor: t.accentSoft }}>
-        <T size="md" w={500} lh={1.6} reading>
-          {article.summary}
-        </T>
+        <Inset less={t.rem * 2.1}>
+          <T size="md" w={500} lh={1.6} reading>
+            {article.summary}
+          </T>
+        </Inset>
       </View>
       {article.parts.map((part) => (
         <View key={part.heading} style={{ gap: t.rem * 0.75, marginTop: t.rem * 0.6 }}>
@@ -123,9 +125,11 @@ function DoList({ title, mark, items, tone }: { title: string; mark: string; ite
           <T w={800} color={tone.ink} importantForAccessibility="no">
             {mark}
           </T>
-          <T color={tone.ink} lh={1.5} style={{ flex: 1 }}>
-            {item}
-          </T>
+          <Inset less={t.rem * 3.6 + 2}>
+            <T color={tone.ink} lh={1.5} style={{ flex: 1 }}>
+              {item}
+            </T>
+          </Inset>
         </View>
       ))}
     </View>

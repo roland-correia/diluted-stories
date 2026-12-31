@@ -3,8 +3,10 @@
 // to themselves or send to a computer.
 
 import { File, Paths } from 'expo-file-system';
+import { startActivityAsync } from 'expo-intent-launcher';
 import * as Sharing from 'expo-sharing';
 import { Platform, Share } from 'react-native';
+import { alreadyOpening, NEW_EVENT, newEvent } from '../../client/src/calendar-event';
 import { icsText, type Reminder } from './website';
 
 const utis: Record<string, string> = {
@@ -48,8 +50,23 @@ export async function saveText(filename: string, text: string, type = 'text/plai
   return result.action !== Share.dismissedAction;
 }
 
-/** Hands a reminder to the calendar, as the website does, as an .ics file. */
-export const addToCalendar = (reminder: Reminder, filename = 'good-call-reminder.ics') => saveText(filename, icsText(reminder), 'text/calendar');
+/**
+ * Hands a reminder to the calendar. On Android its "new event" screen opens, filled in. An
+ * iPhone and the web take an .ics file, as on the website, and so does an Android phone with
+ * no calendar app.
+ */
+export async function addToCalendar(reminder: Reminder, filename = 'good-call-reminder.ics'): Promise<boolean> {
+  if (Platform.OS === 'android') {
+    try {
+      await startActivityAsync(NEW_EVENT, newEvent(reminder));
+      return true;
+    } catch (error) {
+      // Tapped twice: the calendar is already opening. Anything else, such as no calendar app: share a file instead.
+      if (alreadyOpening(error)) return false;
+    }
+  }
+  return saveText(filename, icsText(reminder), 'text/calendar');
+}
 
 /** Rows as CSV, quoted so commas, quotes and line breaks in names survive. */
 export function csv(rows: (string | number | null | undefined)[][]): string {

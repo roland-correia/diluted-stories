@@ -1,0 +1,55 @@
+# The opportunities finder
+
+Finds real openings on employers' own pages and publishes them to the website and the app,
+every morning, without anyone committing anything.
+
+## How it works
+
+`.github/workflows/deploy.yml` runs `finder/find.ts` at about 5:17 UTC each day, just before
+the website is built, and whenever something is merged. It writes
+`src/data/opportunities-live.json` for that build only. The app reads the same list from the
+website, at most twice a day.
+
+1. **Read.** The pages in `employers.ts`; [Teaching Vacancies](https://teaching-vacancies.service.gov.uk/),
+   the Department for Education's service, for support jobs and apprenticeships in schools and
+   colleges; and the page behind each opportunity a person chose (`src/lib/opportunities-list.ts`).
+   Only public pages, one at a time from each site, and never one its robots.txt rules out.
+2. **Check.** Each needs one clear closing date that agrees with its weekday, a title that names
+   a role, and pay that is legal and makes sense. Senior, commission-only and unsafe-looking ones
+   are left out (`rules.ts`). A fact that isn't plainly on the page is never guessed.
+3. **Look on LinkedIn.** LinkedIn doesn't allow programs to read it, so a search service is asked
+   instead (`linkedin.ts`). What is found there is left out. **Anything not yet looked for is held
+   back, not shown.**
+4. **Publish.** The nearest deadline first. A page that has closed, gone or changed its date takes
+   its listing with it the same day. A page that just didn't open keeps its listings for three days.
+   If too little can be read to be trusted, the last list stays.
+
+Each run writes a report in its summary, under the repository's **Actions** tab: what is new,
+what has gone, what is waiting, and what a person should look at.
+
+## Set up, once
+
+New openings are only published once there is a key for a search service. Either is free for
+this much use:
+
+- [Tavily](https://app.tavily.com): 1,000 searches a month, no card needed. Add its key as a
+  repository secret called `TAVILY_API_KEY`.
+- [Brave Search](https://brave.com/search/api/): needs a card. Add its key as `BRAVE_SEARCH_KEY`.
+
+Secrets are under **Settings > Secrets and variables > Actions**. Without a key the morning run
+still removes what has closed, gone or changed.
+
+GitHub pauses timed runs in a public repository after 60 days without a commit, and emails first.
+**Enable workflow** on the Actions tab starts them again.
+
+## By hand
+
+```bash
+npm run find-opportunities -- --dry    # reads everything, writes nothing
+npm run find-opportunities -- --local  # starts from the list in the repository, and writes it
+npm run check-opportunities            # opens the page behind each one a person chose
+```
+
+To add an employer, look at its pages first (who it is, that it gives closing dates, that its
+robots.txt allows it), add a line to `employers.ts`, then run with `--dry`. The tests are in
+`platform/good-call/test/finder.test.ts`.

@@ -4,6 +4,9 @@
 // question to talk about at home for each module. Linked from the footer.
 import Base from '../layouts/Base.astro';
 import OnThisPage from '../components/OnThisPage.astro';
+import StageArt from '../components/StageArt.astro';
+import { bannerStyle, ownBanner } from '../lib/banners';
+import { art } from '../lib/space-art';
 import { href } from '../lib/paths';
 import { ageLabel } from '../lib/ages';
 import { getModules } from '../lib/scenarios';
@@ -26,7 +29,13 @@ const groups = [...new Set(labelled.map((module) => module.set))].map((set) => (
   description="What Good Call teaches, which parts count as sex education, how answers are judged, and questions to talk about at home."
   path="/parents/"
 >
-  <h1>Parents</h1>
+  <div class="stage hero" style={bannerStyle(ownBanner('#f7cdbf'))}>
+    <StageArt art={art.parents} />
+    <div class="stage-words">
+      <h1>Parents</h1>
+      <p>What it teaches, and what to talk about at home</p>
+    </div>
+  </div>
   <OnThisPage
     sections={[
       { id: 'see-title', name: 'See it yourself' },

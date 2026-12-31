@@ -8,7 +8,7 @@ import { Footer, openLink, RoundButton, TabBar, useOpenSettings } from '../compo
 import { useNav } from '../nav';
 import { useSession } from '../session';
 import { calls, mix, useTheme } from '../theme';
-import { Button, COLUMN, Screen, T, useRoom } from '../ui';
+import { Beside, Button, COLUMN, Screen, T, useRoom, useTight } from '../ui';
 import { POINTS } from '../website';
 
 const icon = {
@@ -37,6 +37,7 @@ export function About() {
   const t = useTheme();
   const nav = useNav();
   const room = useRoom();
+  const tight = useTight();
   const openSettings = useOpenSettings();
   const { profile } = useSession();
   const steps = [
@@ -77,19 +78,26 @@ export function About() {
       <Group title="How it works">
         <View style={{ borderRadius: 24, backgroundColor: t.surface, borderWidth: 1, borderColor: t.line, padding: t.rem * 1.05, gap: t.rem * 1.1 }}>
           {steps.map((step, i) => (
-            <View key={step.title} style={{ flexDirection: 'row', gap: t.rem * 0.9, alignItems: 'flex-start' }}>
-              {i < steps.length - 1 ? <View style={{ position: 'absolute', left: t.rem * 1.3 - 1, top: t.rem * 2.8, bottom: -t.rem, width: 2, borderRadius: 2, backgroundColor: mix(t.accent, 30, t.line) }} /> : null}
-              <View style={{ width: t.rem * 2.6, height: t.rem * 2.6, borderRadius: t.rem * 1.3, alignItems: 'center', justifyContent: 'center', backgroundColor: t.accentSoft }}>
-                <Icon svg={step.icon} size={t.rem * 1.35} color={t.accent} width={1.9} />
-              </View>
-              <View style={{ flex: 1, gap: 3 }}>
+            <View key={step.title}>
+              {i < steps.length - 1 && !tight ? <View style={{ position: 'absolute', left: t.rem * 1.3 - 1, top: t.rem * 2.8, bottom: -t.rem, width: 2, borderRadius: 2, backgroundColor: mix(t.accent, 30, t.line) }} /> : null}
+              <Beside
+                gap={t.rem * 0.9}
+                inset={t.rem * 2.1 + 2}
+                align="flex-start"
+                space={3}
+                picture={
+                  <View style={{ width: t.rem * 2.6, height: t.rem * 2.6, borderRadius: t.rem * 1.3, alignItems: 'center', justifyContent: 'center', backgroundColor: t.accentSoft }}>
+                    <Icon svg={step.icon} size={t.rem * 1.35} color={t.accent} width={1.9} />
+                  </View>
+                }
+              >
                 <T size="md" w={700} lh={1.3} header>
                   {step.title}
                 </T>
                 <T size="sm" color={t.muted} lh={1.55}>
                   {step.text}
                 </T>
-              </View>
+              </Beside>
             </View>
           ))}
         </View>
@@ -98,20 +106,27 @@ export function About() {
       <Group title="Verdicts">
         <View style={{ gap: t.rem * 0.6 }}>
           {(['best', 'okay', 'risky'] as const).map((call) => (
-            <View key={call} style={{ flexDirection: 'row', gap: t.rem * 0.85, alignItems: 'flex-start', paddingVertical: t.rem * 0.95, paddingHorizontal: t.rem * 1.05, borderRadius: 18, borderWidth: 1, borderColor: t[call].line, backgroundColor: t[call].bg }}>
-              <View style={{ width: t.rem * 2.2, height: t.rem * 2.2, borderRadius: t.rem * 1.1, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center' }}>
-                <T w={800} lh={1} color={t[call].ink}>
-                  {calls[call].mark}
-                </T>
-              </View>
-              <View style={{ flex: 1, gap: 3 }}>
+            <View key={call} style={{ paddingVertical: t.rem * 0.95, paddingHorizontal: t.rem * 1.05, borderRadius: 18, borderWidth: 1, borderColor: t[call].line, backgroundColor: t[call].bg }}>
+              <Beside
+                gap={t.rem * 0.85}
+                inset={t.rem * 2.1 + 2}
+                align="flex-start"
+                space={3}
+                picture={
+                  <View style={{ width: t.rem * 2.2, height: t.rem * 2.2, borderRadius: t.rem * 1.1, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center' }}>
+                    <T w={800} lh={1} color={t[call].ink}>
+                      {calls[call].mark}
+                    </T>
+                  </View>
+                }
+              >
                 <T size="md" w={700} lh={1.3} color={t[call].ink} header>
                   {calls[call].label}
                 </T>
                 <T size="sm" lh={1.55} color={t[call].ink}>
                   {verdictText[call]}
                 </T>
-              </View>
+              </Beside>
             </View>
           ))}
         </View>
@@ -120,7 +135,7 @@ export function About() {
       <Group title="Points">
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
           {points.map((item) => (
-            <View key={item.label} accessible accessibilityLabel={`${item.value} points for ${item.label === 'could be better' ? 'an answer that could be better' : item.label}`} style={{ width: Math.floor((room - gap) / 2), gap: 3, paddingVertical: t.rem * 0.9, paddingHorizontal: t.rem, borderRadius: 18, backgroundColor: t.surface, borderWidth: 1, borderColor: t.line }}>
+            <View key={item.label} accessible accessibilityLabel={`${item.value} points for ${item.label === 'could be better' ? 'an answer that could be better' : item.label}`} style={{ width: tight ? room : Math.floor((room - gap) / 2), gap: 3, paddingVertical: t.rem * 0.9, paddingHorizontal: t.rem, borderRadius: 18, backgroundColor: t.surface, borderWidth: 1, borderColor: t.line }}>
               <T size="lg" w={700} lh={1.2} color={t.gold}>
                 {item.value}
               </T>

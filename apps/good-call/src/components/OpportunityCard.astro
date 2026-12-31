@@ -5,7 +5,7 @@
 import '../styles/banners.css';
 import { iconOf } from '../lib/module-icons';
 import { KIND_LOOK } from '../lib/kind-look';
-import { KINDS, type Opportunity } from '../lib/opportunities';
+import { factsOf, isSchoolJob, KINDS, type Opportunity } from '../lib/opportunities';
 
 interface Props {
   item: Opportunity;
@@ -19,7 +19,7 @@ const opens = item.opens
   : undefined;
 ---
 
-<details class="opp" data-opp={item.kind} data-closes={item.closes} data-opens={item.opens} data-min-age={item.minAge}>
+<details class="opp" id={item.id} data-opp={item.kind} data-closes={item.closes} data-opens={item.opens} data-area={item.area} data-min-age={item.minAge}>
   <summary>
     <span class:list={['pic', `hue-${look.colour}`]} aria-hidden="true"><svg viewBox="0 0 24 24" set:html={iconOf(look.icon)} /></span>
     <span class="opp-main">
@@ -34,14 +34,12 @@ const opens = item.opens
   </summary>
   <div class="opp-body">
     <dl>
-      <div><dt>When</dt><dd>{item.when}</dd></div>
-      <div><dt>Pay</dt><dd>{item.pay}</dd></div>
-      <div><dt>Who</dt><dd>{item.who}</dd></div>
+      {factsOf(item).map(([name, words]) => <div><dt>{name}</dt><dd>{words}</dd></div>)}
       {opens && <div data-opens-row><dt>Opens</dt><dd>{opens}</dd></div>}
       <div><dt>Apply by</dt><dd><b>{item.deadline}</b></dd></div>
     </dl>
     <div class="opp-actions">
-      <a class="btn" href={item.url} target="_blank" rel="noopener noreferrer">See it on their site<span class="visually-hidden">: {item.title}, {item.org} (opens in a new tab)</span></a>
+      <a class="btn" href={item.url} target="_blank" rel="noopener noreferrer">{isSchoolJob(item) ? 'See it on GOV.UK' : 'See it on their site'}<span class="visually-hidden">: {item.title}, {item.org} (opens in a new tab)</span></a>
       <button type="button" class="btn ghost" data-remind={JSON.stringify({ title: `Apply: ${item.title}, ${item.org}`, url: item.url, deadline: item.deadline })}>
         Remind me<span class="visually-hidden"> about {item.title}, {item.org}</span>
       </button>

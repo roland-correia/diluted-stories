@@ -18,7 +18,7 @@ import { clearProfile, client, get, loadProfile, onSignedOut, saveProfile, type 
 import { grownUp } from './src/age';
 import { ThemeProvider, useTheme } from './src/theme';
 import { ActivityArea, useActivity } from './src/activity';
-import { eraseRecord, mergeAnswers, openRecord, type Answer } from './src/learner';
+import { eraseRecord, mergeAnswers, openRecord, updateMe, type Answer } from './src/learner';
 import { forgetLibrary, LibraryProvider, useLibrary } from './src/library';
 import { NavContext, type Nav, type Route } from './src/nav';
 import { SessionContext, type Session } from './src/session';
@@ -26,6 +26,7 @@ import { SettingsProvider, ToastProvider } from './src/components/shell';
 import { Opening } from './src/components/Opening';
 import { stopSpeaking } from './src/voice';
 import { Start } from './src/screens/Start';
+import { Choose } from './src/screens/Choose';
 import { Join } from './src/screens/Join';
 import { StaffStart } from './src/screens/StaffStart';
 import { Tabs } from './src/screens/Tabs';
@@ -264,12 +265,14 @@ function Screens({ route, profile }: { route: Route; profile: Profile | null }) 
       return <Join />;
     case 'staff-start':
       return <StaffStart onBack={() => nav.reset({ name: 'start' })} onReady={session.ready} />;
+    case 'choose':
+      return <Choose onDone={(cast) => (updateMe((me) => ({ ...me, character: { ...me.character, cast } })), nav.back())} />;
     case 'tabs':
       return profile ? <Tabs tab={route.tab} focus={route.focus} /> : <Start />;
     case 'reader':
       return <Reader id={route.id} />;
     case 'space':
-      return <SpaceScreen key={`${route.id}/${route.scam ?? ''}`} id={route.id} channel={route.channel} group={route.group} scam={route.scam} />;
+      return <SpaceScreen key={`${route.id}/${route.scam ?? route.opening ?? ''}`} id={route.id} channel={route.channel} group={route.group} scam={route.scam} opening={route.opening} />;
     case 'article':
       return <ArticleScreen id={route.id} />;
     case 'game':

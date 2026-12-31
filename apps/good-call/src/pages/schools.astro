@@ -7,6 +7,9 @@
 // whenever a law it lists changes.
 import Base from '../layouts/Base.astro';
 import OnThisPage from '../components/OnThisPage.astro';
+import StageArt from '../components/StageArt.astro';
+import { bannerStyle, ownBanner } from '../lib/banners';
+import { art } from '../lib/space-art';
 import { href } from '../lib/paths';
 import { ageLabel } from '../lib/ages';
 import { getModules } from '../lib/scenarios';
@@ -45,7 +48,13 @@ const covered: [string, string][] = [
   description="How Good Call's modules map to the RSHE statutory guidance: what is covered, which modules are sex education, and what is not covered."
   path="/schools/"
 >
-  <h1>Schools</h1>
+  <div class="stage hero" style={bannerStyle(ownBanner('#c4d8f5'))}>
+    <StageArt art={art.schools} />
+    <div class="stage-words">
+      <h1>Schools</h1>
+      <p>What it covers, and how it fits your lessons</p>
+    </div>
+  </div>
 
   <OnThisPage
     sections={[

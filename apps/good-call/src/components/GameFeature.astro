@@ -1,12 +1,12 @@
 ---
 // The day's mix of games, as a banner. src/scripts/game-cards.ts says when it is done.
 import StageArt from './StageArt.astro';
-import { channels } from '../lib/spaces';
 import { href } from '../lib/paths';
+import { art } from '../lib/space-art';
 ---
 
 <a class="stage small hue-work" href={href('/games/mix/')} data-section="games">
-  <StageArt icon={channels.games.icon} />
+  <StageArt art={art.mix} />
   <span class="stage-words">
     <b class="stage-name">Mix</b>
     <span class="stage-text" data-mix-state>Five questions from five games</span>

@@ -133,8 +133,11 @@ privacy answers and the steps to publish are in [`store/`](store/README.md).
 What the app does:
 - **Starting:** use it with no account (give a name and a date of birth; everything
   for that age is open, and everything stays on the phone), or join a class with its
-  code, a first name and initial, and a date of birth. A pupil who signed out or changed
+  code, a first name and initial, and a date of birth. Either way, you then choose your
+  character. A pupil who signed out or changed
   phone gets a return code from their teacher, which opens their own account again.
+- **Home:** the greeting, the module to carry on with, something picked for you, the
+  spaces, and an article and an opportunity for today.
 - **Spaces and modules:** Home lists the spaces, a space lists its modules, and each shows
   only what suits the pupil's age, school and class. Modules not open yet say so.
 - **A module:** the same questions, order and steps as the website. There's a 3-second pause
@@ -176,8 +179,9 @@ The app shows the website's spaces, modules, games, articles, opportunities and 
 library from the same files, in the same colours, type and icons (`app/src/theme.tsx`).
 The community isn't open yet, and is for adults only. Sections can be hidden under Aa.
 A pupil sees a space only if their school shows them something in it. The opportunities
-list is read from the website's `data/opportunities.json` at most twice a day, so it
-stays current without an app update; offline, the last copy stands.
+list, which the website's finder renews every day, is read from the website's
+`data/opportunities.json` at most twice a day, so it stays current without an app
+update; offline, the last copy stands.
 
 Scenes move gently for about twenty seconds, then settle, and stay still for anyone who
 has asked for less motion. The UI shows no numbering.
@@ -385,14 +389,14 @@ invitations, new flags), and Google, Microsoft or Apple sign-in. Rate limits are
   They haven't been applied to Supabase itself.
 - The Anthropic provider has not been called: there is no key, and the SDK isn't
   installed. The gateway around it is tested with a stand-in model.
-- Since the change to spaces, the app has been tried in its web version (`npm run screens`,
-  and on a wide screen) and in Expo Go on the iPhone 18 Pro simulator: Home, Search, a space,
-  Profile, changing age with a date of birth, and Journey. The version before spaces was also tried by hand on the
-  iPad Pro 11-inch simulator and an Android 16 emulator (a Pixel 8), including answering
-  offline, the Back button and twice the text size; those need doing again. It hasn't run
-  on a real phone, or as an EAS build, yet.
-- On Android, "Remind me" opens a share sheet that calendar apps don't appear in: they
-  only take a file that is opened, which needs `expo-intent-launcher`.
+- The app has been tried in its web version (`npm run screens`, and on a wide screen) and by hand
+  in Expo Go: on the iPhone 18 Pro simulator, on an Android 16 emulator (a Pixel 8), and Home and
+  Profile on the iPad Pro 11-inch simulator. On Android that covered Home, Search, a space, a
+  module, Profile, the Back button, twice the text size, and a games mix finished in aeroplane
+  mode. It hasn't run on a real phone, or as an EAS build, yet.
+- On Android, "Remind me" opens the phone's calendar (`expo-intent-launcher`). On the emulator
+  Google Calendar opened and asked for an account, which it doesn't have, so the filled-in
+  event itself hasn't been seen there.
 - "Millions at once" for the free version is worked out from the public server's
   speed on one Mac (above), not tested with millions of devices. It relies on a CDN
   in front, which isn't set up yet.

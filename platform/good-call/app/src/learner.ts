@@ -46,6 +46,8 @@ export interface Me {
   plans: Plan[];
   /** The group last chosen in Parenting: a child's age, or 'parent-you'. */
   parenting?: string;
+  /** Where they last looked for opportunities: a part of the UK. */
+  area?: string;
 }
 
 export interface Stats {
@@ -111,6 +113,7 @@ function clean(saved: Partial<Record<keyof Record_, unknown>>): Record_ {
       plans: Array.isArray(me.plans) ? me.plans.map((plan) => ({ ...plan, key: keyNow(plan.key) })) : [],
       ...(typeof me.lastModule === 'string' ? { lastModule: me.lastModule } : {}),
       ...(typeof me.parenting === 'string' ? { parenting: me.parenting } : {}),
+      ...(typeof me.area === 'string' ? { area: me.area } : {}),
     };
   }
   const stats = saved.stats as Partial<Stats> | undefined;

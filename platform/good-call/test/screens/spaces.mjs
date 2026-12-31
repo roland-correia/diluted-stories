@@ -60,20 +60,29 @@ const jobs = {
       await p.click('Start');
       await p.sleep(200);
       await look(p, n + ' ask');
-      await p.click('Start');
+      await p.click('Next');
       await has(p, n + ' asks for a name', 'Type your first name or a nickname.');
       await p.tap('input');
       await p.type('Jo');
-      await p.click('Start');
+      await p.click('Next');
       await has(p, n + ' asks for a date', 'Fill in the day, month and year.');
       await p.born(200);
-      await p.click('Start');
+      await p.click('Next');
       await has(p, n + ' checks the date', "That date doesn't look right.");
       await look(p, n + ' wrong date');
       await p.born(years);
       await has(p, n + ' says the age', `You're ${years}`);
       if (band === 'adult')
         await p.shot(out + `ask-${width}.png`);
+      await p.click('Next');
+      await has(p, n + ' offers characters', 'Choose your character');
+      check(n + ' every character, none chosen', await p.js(`(()=>{const r=[...document.querySelectorAll('[role=radio]')];return r.length===${C.characters.length}&&!r.some(e=>e.getAttribute('aria-checked')==='true')})()`));
+      await look(p, n + ' characters');
+      await p.click('Start');
+      await has(p, n + ' asks for one', 'Tap the one you like.');
+      await p.click(C.characters[7].label);
+      if (band === 'adult')
+        await p.shot(out + `choose-${width}.png`);
       await p.click('Start');
       await has(p, n + ' greets', 'Jo');
       await p.sleep(300);
@@ -83,7 +92,7 @@ const jobs = {
         check(`${n} ${s.name}`, (await p.there(s.name, true)) === want.includes(s));
       }
       await look(p, n + ' home');
-      check(n + ' kept', await p.js(`(()=>{const g=JSON.parse(localStorage.getItem('gc-profile'));return g.ageBand===${JSON.stringify(band)}&&Boolean(g.until)===${band !== 'adult'}&&JSON.parse(localStorage.getItem('gc-me')).character.name==='Jo'})()`));
+      check(n + ' kept', await p.js(`(()=>{const g=JSON.parse(localStorage.getItem('gc-profile'));return g.ageBand===${JSON.stringify(band)}&&Boolean(g.until)===${band !== 'adult'}&&JSON.parse(localStorage.getItem('gc-me')).character.name==='Jo'&&JSON.parse(localStorage.getItem('gc-me')).character.cast===${JSON.stringify(C.characters[7].id)}})()`));
       await end(p, n);
     }
     // Under 13: told so, and another date can't be tried straight away.
@@ -92,7 +101,7 @@ const jobs = {
     await p.tap('input');
     await p.type('Lee');
     await p.born(11);
-    await p.click('Start');
+    await p.click('Next');
     await has(p, 'under 13 is told', 'You can start at 13');
     await look(p, 'under 13');
     check('under 13 has someone to talk to', await p.there('Childline: 0800 1111', true));
@@ -101,6 +110,56 @@ const jobs = {
     await has(p, 'under 13 waits', 'You can try again tomorrow.');
     check('under 13 keeps nothing', await p.js(`!localStorage.getItem('gc-profile')`));
     await end(p, 'under 13');
+  },
+  /** Home: the greeting, the way back, what is picked for you, and today's article and opportunity. */
+  async home() {
+    const p = await a.open(opt);
+    await look(p, 'home');
+    check('home has no way back yet', !(await p.there('Continue', true)));
+    const people = await p.js(`document.querySelectorAll('svg').length`);
+    check('home is drawn', people > 5, people);
+    for (let i = 0; i < 4; i++) {
+      await p.click('Surprise me', true);
+      check('surprise opens a module', await p.wait(() => p.there("Let's go"), 40));
+      await p.click('Close, and go back to ', true);
+      await p.click('Home');
+      await p.sleep(150);
+    }
+    await p.click('Mix', true);
+    check('the mix opens', await p.wait(() => p.there('Start'), 40));
+    await p.click('Back');
+    await p.click('Home');
+    await has(p, 'today', 'Today');
+    const [article, opening] = await p.js(`(()=>{const all=[...document.querySelectorAll('[role=button]')].map(e=>e.getAttribute('aria-label')||'');return [all.find(l=>/ min read$/.test(l)),all.find(l=>/(days left|Closes today|Closes tomorrow)$/.test(l))]})()`);
+    check("today's article is one of ours", A.articles.some(x => article?.startsWith(x.title)), article);
+    check("today's opportunity is open", O.current().some(x => opening?.startsWith(x.title)), opening);
+    await p.click(article);
+    await p.sleep(400);
+    check("today's article opens", await p.has(A.articles.find(x => article.startsWith(x.title)).title) && !(await p.has('Surprise me')));
+    await p.click('Back');
+    await p.click(opening);
+    await p.sleep(400);
+    check("today's opportunity opens the list", await p.js(`${by('Opportunities').js}?.getAttribute('aria-selected')==='true'`));
+    // The one that was tapped comes first, already open. Choosing what to see puts the list back in order.
+    const listed = () => p.js(`[...document.querySelectorAll('[role=button][aria-expanded]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>[e.getAttribute('aria-label')||'',e.getAttribute('aria-expanded')]).filter(([l])=>!l.startsWith('Where: '))`);
+    const its = opening.split('. ')[0];
+    const [top] = await listed();
+    check('the one that was tapped is first and open', top[0].startsWith(its) && top[1] === 'true', top.join(' | '));
+    check('and is there once', (await listed()).filter(([l]) => l === top[0]).length === 1);
+    await p.click('Jobs');
+    await p.sleep(150);
+    await p.click('All');
+    await p.sleep(150);
+    check('then the list is in order again', (await listed())[0][0].startsWith(O.current().filter(x => x.minAge <= 18)[0].title), (await listed())[0][0]);
+    await end(p, 'home');
+    // One question in, the way back is there.
+    const m = cat.modules.find(x => x.key === 'consent/asking');
+    const q = await a.open({ ...opt, store: { 'gc-progress': { [m.questions[0].id]: { call: 'best', choice: 0 } } } });
+    await has(q, 'a way back', 'Continue');
+    await look(q, 'home, started');
+    await q.click('Continue. ' + m.name, true);
+    check('continue opens it', await q.wait(() => q.there('Close, and go back to ', true), 40));
+    await end(q, 'continue');
   },
   async spaces() {
     await Promise.all([[13, '13to15'], [16, '16to17'], [18, 'adult']].map(async ([age, band]) => {
@@ -225,24 +284,17 @@ const jobs = {
       await p.click('Search');
       await p.sleep(200);
     }
-    for (let i = 0; i < 3; i++) {
-      await p.click('Surprise me', true);
-      check('surprise opens a module', await p.wait(() => p.there("Let's go"), 40));
-      await p.click('Close, and go back to ', true);
-      await p.click('Search');
-      await p.sleep(150);
-    }
     for (const word of ['interview', 'scams', 'friends', 'consent', 'racism', 'toddler']) {
       await p.tap('input');
       await p.js(`document.querySelector('input').select()`);
       await p.type(word);
       await p.sleep(300);
-      check('finds ' + word, !(await p.has('Nothing found')) && !(await p.has('Surprise me')));
+      check('finds ' + word, !(await p.has('Nothing found')) && (await p.there('Clear')));
       await look(p, 'search ' + word);
     }
     await p.click('Clear');
     await p.sleep(300);
-    check('cleared, and the wall is back', !(await p.there('Clear')) && await p.there('Surprise me', true) && await p.js(`document.activeElement?.tagName==='INPUT'`));
+    check('cleared, and the wall is back', !(await p.there('Clear')) && await p.there(wall[0].name) && await p.js(`document.activeElement?.tagName==='INPUT'`));
     for (const [t, want] of [['growing up online', 'Privacy'], ['hug', 'Touch'], ['zzqx', 'Nothing'], ['parcel', 'Parcel'], ['payslip', 'Numbers']]) {
       await p.tap('input');
       await p.js(`document.querySelector('input').select()`);
@@ -297,14 +349,23 @@ const jobs = {
     await p.click('Career', true);
     await p.click('Opportunities');
     await p.sleep(300);
-    const cards = () => p.js(`[...document.querySelectorAll('[role=button][aria-expanded]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.getAttribute('aria-label'))`);
-    const all = await cards();
-    check('opportunities', all.length > 20, all.length);
+    const cards = () => p.js(`[...document.querySelectorAll('[role=button][aria-expanded]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.getAttribute('aria-label')).filter(l=>!l.startsWith('Where: '))`);
+    const everyCard = async () => {
+      while (await p.there('Show more')) {
+        await p.click('Show more');
+        await p.sleep(150);
+      }
+      return cards();
+    };
+    const first = (await cards()).length;
+    const all = await everyCard();
+    check('opportunities', all.length > 20 && all.length >= first, all.length);
+    check('opportunities, all of them', all.length === O.current().length, `${all.length} of ${O.current().length}`);
     for (const l of all) {
       await p.click(l);
-      check('opens ' + l, await p.there('See it on their site') && await p.has('Apply by'));
+      check('opens ' + l, (await p.there('See it on their site') || await p.there('See it on GOV.UK')) && await p.has('Apply by'));
       await p.click(l);
-      check('closes ' + l, !(await p.there('See it on their site')));
+      check('closes ' + l, !(await p.there('See it on their site')) && !(await p.there('See it on GOV.UK')));
     }
     await p.click(all[0]);
     await look(p, 'opportunity');
@@ -315,11 +376,30 @@ const jobs = {
         continue;
       await p.click(k);
       await p.sleep(120);
-      const n = (await cards()).length;
+      const n = (await everyCard()).length;
       check('kind ' + k, n > 0);
       sum += n;
     }
     check('kinds add up', sum === all.length, sum + ' of ' + all.length);
+    // Where: each part of the UK shows what is there, and it is remembered.
+    await p.click('All');
+    for (const [id, name] of Object.entries(O.AREAS).filter(([id]) => id !== 'uk')) {
+      const there = O.current().filter(o => O.isIn(o, id)).length;
+      await p.click('Where: ', true);
+      await p.sleep(120);
+      await p.click(name);
+      await p.sleep(150);
+      const n = (await everyCard()).length;
+      check('where ' + name, n === there, `${n} of ${there}`);
+      if (!there)
+        await has(p, `where ${name} says so`, 'Nothing open here today.');
+    }
+    await look(p, 'opportunities, one place');
+    await p.boot();
+    await p.click('Career', true);
+    await p.click('Opportunities');
+    await p.sleep(300);
+    check('where is remembered', !(await p.there('Where: Anywhere')), (await p.labels()).find(l => l.startsWith('Where')));
     await end(p, 'opps');
   },
   async scams() {
@@ -327,7 +407,8 @@ const jobs = {
     await p.click('Money', true);
     await p.click('Library');
     await p.sleep(300);
-    const cards = () => p.js(`[...document.querySelectorAll('[role=button][aria-expanded]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.getAttribute('aria-label')||e.innerText)`);
+    // The folded "For" list isn't a scam, so it is left out of the count.
+    const cards = () => p.js(`[...document.querySelectorAll('[role=button][aria-expanded]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.getAttribute('aria-label')||e.innerText).filter(l=>!l.startsWith('For: '))`);
     const groups = await cards();
     check('seven groups', groups.length === 7, groups.join('|'));
     let n = 0;
@@ -346,12 +427,18 @@ const jobs = {
       await p.sleep(60);
     }
     check('every scam', n === Lib.scams.length, n + ' of ' + Lib.scams.length);
+    let shown = 'Everyone';
     for (const r of ['Teenagers', 'Students', 'Jobseekers', 'Parents', 'Retirees', 'Daters']) {
+      await p.click('For: ' + shown);
+      await p.sleep(80);
       await p.click(r);
+      shown = r;
       await p.sleep(100);
       check('for ' + r, (await cards()).length > 0);
       await look(p, 'scams for ' + r);
     }
+    await p.click('For: ' + shown);
+    await p.sleep(80);
     await p.click('Everyone');
     await p.tap('input');
     await p.type('parcel');

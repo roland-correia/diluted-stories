@@ -75,8 +75,16 @@ try {
     await p.click('Join');
     return p;
   };
+  // Everyone chooses a character once they are in.
+  const choose = async (p, n) => {
+    await has(p, n + ' chooses', 'Choose your character');
+    await look(p, n + ' characters');
+    await p.click({ js: `document.querySelectorAll('[role=radio]')[3]` });
+    await p.click('Start');
+  };
   const kids = await Promise.all([join('Ada K', code), join('Ben L', code.toLowerCase().replace(/^(...)/, '$1 ')), join('Cy M', code, 17)]);
   for (const [i, p] of kids.entries()) {
+    await choose(p, 'pupil ' + i);
     await has(p, 'pupil ' + i + ' home', ['Ada', 'Ben', 'Cy'][i]);
     await p.sleep(500);
     await look(p, 'pupil home ' + i);
@@ -97,6 +105,7 @@ try {
   await has(late, 'old code says so', 'Your teacher has made a new code');
   await field(late, 'Class code', code2);
   await late.click('Join');
+  await choose(late, 'late pupil');
   await has(late, 'new code joins', 'Dee');
   const p = kids[0];
   await p.click('Touch.', true);
@@ -151,6 +160,7 @@ try {
   await back.click("I've joined before");
   await field(back, 'Return code', rc);
   await back.click('Open my account');
+  await choose(back, 'returning pupil');
   await has(back, 'comes back', who);
   await back.click('Profile');
   await back.click('Account');

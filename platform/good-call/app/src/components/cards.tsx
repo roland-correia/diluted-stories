@@ -1,17 +1,17 @@
 // The cards that lead somewhere, and the small pieces around them, as on the website
 // (components/ModuleCard and ArticleCard.astro, styles/spaces.css).
 
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 import type { GroupInfo, ModuleInfo } from '../content-types';
 import { useNav } from '../nav';
 import { describe, useModuleStates } from '../progress';
 import { hue, mix, useTheme } from '../theme';
-import { spoken, T } from '../ui';
-import { iconOf, minutesToRead, moduleIcon, pictureOf, spaceOf, type Article, type SetId, type Space, type SpaceId } from '../website';
+import { Beside, Inset, spoken, T, useTight } from '../ui';
+import { groupIcon, iconOf, minutesToRead, moduleIcon, spaceArt, spaceOf, type Article, type SetId, type Space, type SpaceId } from '../website';
 import { Icon, Ring, Tile } from './art';
 import { Banner, bannerOf, BannerTop } from './banners';
-import { openLink } from './shell';
+import { Chevron, openLink } from './shell';
 
 /** A heading and what belongs under it. */
 export function Group({ title, children }: { title: string; children: ReactNode }) {
@@ -45,6 +45,48 @@ export function Fine({ children, link, onLink }: { children: string; link?: stri
   );
 }
 
+/** One choice from many, folded away until it is wanted: the website has a drop-down list here. */
+export function Choice<V extends string>({ label, options, value, onChange }: { label: string; options: [V, string][]; value: V; onChange: (value: V) => void }) {
+  const [open, setOpen] = useState(false);
+  const t = useTheme();
+  const tight = useTight();
+  const name = options.find(([id]) => id === value)?.[1] ?? '';
+  return (
+    <View style={{ gap: 9 }}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`${label}: ${name}`}
+        accessibilityState={{ expanded: open }}
+        aria-expanded={open}
+        onPress={() => setOpen(!open)}
+        style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: Math.max(48, t.rem * 3), paddingHorizontal: t.rem * 0.9, borderRadius: 14, borderWidth: 1, borderColor: open ? t.accent : t.line, backgroundColor: t.surface }}
+      >
+        {/* One above the other when the line is short. */}
+        <View style={{ flex: 1, flexDirection: tight ? 'column' : 'row', gap: tight ? 0 : 10, paddingVertical: tight ? 8 : 0 }}>
+          <T size="sm" color={t.muted}>
+            {label}
+          </T>
+          <T size="sm" w={600} style={tight ? undefined : { flex: 1 }}>
+            {name}
+          </T>
+        </View>
+        <Chevron open={open} />
+      </Pressable>
+      {open ? (
+        <Chips
+          label={label}
+          options={options}
+          value={value}
+          onChange={(id) => {
+            onChange(id);
+            setOpen(false);
+          }}
+        />
+      ) : null}
+    </View>
+  );
+}
+
 /** Pills that narrow a list. One is always chosen. */
 export function Chips<V extends string>({ label, options, value, onChange }: { label: string; options: [V, string][]; value: V; onChange: (value: V) => void }) {
   const t = useTheme();
@@ -62,9 +104,11 @@ export function Chips<V extends string>({ label, options, value, onChange }: { l
             onPress={() => onChange(id)}
             style={{ minHeight: Math.max(44, t.rem * 2.75), paddingHorizontal: t.rem * 0.86, borderRadius: 999, borderWidth: 1, justifyContent: 'center', borderColor: on ? t.ink : t.line, backgroundColor: on ? t.ink : t.surface }}
           >
-            <T size="sm" w={600} lh={1.3} color={on ? t.ground : t.ink}>
-              {name}
-            </T>
+            <Inset less={t.rem * 1.72 + 2}>
+              <T size="sm" w={600} lh={1.3} color={on ? t.ground : t.ink}>
+                {name}
+              </T>
+            </Inset>
           </Pressable>
         );
       })}
@@ -82,7 +126,7 @@ export function SpaceTile({ space, size }: { space: Space; size?: number }) {
 export function SpaceCard({ space }: { space: Space }) {
   const nav = useNav();
   const finished = [...useModuleStates().values()].filter((s) => s.space === space.id && s.complete).length;
-  return <Banner colours={space.banner} face={space.face} title={space.name} text={space.blurb} note={finished ? `${finished} finished` : undefined} onPress={() => nav.push({ name: 'space', id: space.id })} />;
+  return <Banner colours={space.banner} art={spaceArt[space.id]} title={space.name} text={space.blurb} note={finished ? `${finished} finished` : undefined} onPress={() => nav.push({ name: 'space', id: space.id })} />;
 }
 
 /** A group of modules, in one card: its banner, then each module as a row. */
@@ -90,7 +134,7 @@ export function GroupCard({ group, children, done, total }: { group: GroupInfo; 
   const t = useTheme();
   return (
     <View style={{ borderRadius: 24, overflow: 'hidden', backgroundColor: t.surface, borderWidth: 1, borderColor: t.line }}>
-      <BannerTop colours={bannerOf(group.space)} {...pictureOf(group.id as SetId)} title={group.name} text={done ? `${done} of ${total} finished` : `${total} ${total === 1 ? 'module' : 'modules'}`} />
+      <BannerTop colours={bannerOf(group.space)} icon={groupIcon(group.id as SetId)} title={group.name} text={done ? `${done} of ${total} finished` : `${total} ${total === 1 ? 'module' : 'modules'}`} />
       {children}
     </View>
   );
@@ -111,10 +155,14 @@ export function ModuleCard({ module, where, locked, row }: { module: ModuleInfo;
       aria-disabled={Boolean(locked)}
       disabled={locked}
       onPress={() => nav.push({ name: 'reader', id: module.key })}
-      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: t.rem * 0.9, minHeight: t.rem * 4.5, paddingVertical: t.rem * 0.8, paddingLeft: t.rem * 0.8, paddingRight: t.rem, opacity: locked ? 0.6 : 1, ...(row ? { borderTopWidth: 1, borderTopColor: t.line, backgroundColor: pressed ? mix(c, 8, t.surface) : t.surface } : { borderRadius: 18, borderWidth: 1, borderColor: pressed ? c : t.line, backgroundColor: t.surface }) })}
+      style={({ pressed }) => ({ justifyContent: 'center', minHeight: t.rem * 4.5, paddingVertical: t.rem * 0.8, paddingLeft: t.rem * 0.8, paddingRight: t.rem, opacity: locked ? 0.6 : 1, ...(row ? { borderTopWidth: 1, borderTopColor: t.line, backgroundColor: pressed ? mix(c, 8, t.surface) : t.surface } : { borderRadius: 18, borderWidth: 1, borderColor: pressed ? c : t.line, backgroundColor: t.surface }) })}
     >
-      <Tile svg={moduleIcon(module.group, module.id)} color={mix(c, 18, t.surface)} ink={c} size={t.rem * 2.9} />
-      <View style={{ flex: 1, gap: 2 }}>
+      <Beside
+        gap={t.rem * 0.9}
+        inset={t.rem * 1.8 + 4}
+        picture={<Tile svg={moduleIcon(module.group, module.id)} color={mix(c, 18, t.surface)} ink={c} size={t.rem * 2.9} />}
+        end={locked ? <Icon name="lock" size={t.rem * 1.2} color={t.muted} /> : <Ring value={state ? state.answered / state.total : 0} color={c} />}
+      >
         {where ? (
           <T size="sm" lh={1.4} w={600} color={c}>
             {where}
@@ -131,8 +179,7 @@ export function ModuleCard({ module, where, locked, row }: { module: ModuleInfo;
             Not open yet
           </T>
         ) : null}
-      </View>
-      {locked ? <Icon name="lock" size={t.rem * 1.2} color={t.muted} /> : <Ring value={state ? state.answered / state.total : 0} color={c} />}
+      </Beside>
     </Pressable>
   );
 }
@@ -150,18 +197,19 @@ export function ArticleCard({ article, space = article.spaces[0] }: { article: A
       onPress={() => nav.push({ name: 'article', id: article.id })}
       style={({ pressed }) => ({ gap: t.rem * 0.6, padding: t.rem, borderRadius: 20, borderWidth: 1, borderColor: pressed ? back : t.line, backgroundColor: t.surface, transform: [{ scale: pressed && !t.reduced ? 0.985 : 1 }] })}
     >
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.rem * 0.85 }}>
-        <Tile svg={iconOf(article.icon)} color={back} ink={ink} size={t.rem * 3} />
-        <T size="md" w={700} lh={1.3} style={{ flex: 1 }}>
-          {article.title}
+      <Inset less={t.rem * 2 + 2}>
+        <Beside gap={t.rem * 0.85} inset={0} picture={<Tile svg={iconOf(article.icon)} color={back} ink={ink} size={t.rem * 3} />}>
+          <T size="md" w={700} lh={1.3}>
+            {article.title}
+          </T>
+        </Beside>
+        <T size="sm" color={t.muted} lh={1.55}>
+          {article.summary}
         </T>
-      </View>
-      <T size="sm" color={t.muted} lh={1.55}>
-        {article.summary}
-      </T>
-      <T size="xs" w={600} color={t.muted}>
-        {minutes}
-      </T>
+        <T size="xs" w={600} color={t.muted}>
+          {minutes}
+        </T>
+      </Inset>
     </Pressable>
   );
 }
@@ -176,12 +224,14 @@ export function Feature({ title, text, urgent, onPress }: { title: string; text:
       onPress={onPress}
       style={({ pressed }) => ({ gap: 3, padding: t.rem, borderRadius: 18, borderWidth: 1, borderColor: pressed ? t.accent : urgent ? t.risky.line : t.line, backgroundColor: urgent ? t.risky.bg : t.surface })}
     >
-      <T w={700} lh={1.35} color={urgent ? t.risky.ink : t.ink}>
-        {title}
-      </T>
-      <T size="sm" lh={1.5} color={urgent ? t.risky.ink : t.muted}>
-        {text}
-      </T>
+      <Inset less={t.rem * 2 + 2}>
+        <T w={700} lh={1.35} color={urgent ? t.risky.ink : t.ink}>
+          {title}
+        </T>
+        <T size="sm" lh={1.5} color={urgent ? t.risky.ink : t.muted}>
+          {text}
+        </T>
+      </Inset>
     </Pressable>
   );
 }
@@ -214,9 +264,11 @@ export function Bullets({ items, size = 'base' }: { items: string[]; size?: 'bas
           <T size={size} color={t.accent} w={800}>
             •
           </T>
-          <T size={size} reading style={{ flex: 1 }}>
-            {item}
-          </T>
+          <Inset less={t.rem * 1.6}>
+            <T size={size} reading style={{ flex: 1 }}>
+              {item}
+            </T>
+          </Inset>
         </View>
       ))}
     </View>
@@ -230,12 +282,14 @@ export function TermList({ items }: { items: { title: string; text: string }[] }
     <View style={{ borderRadius: 18, backgroundColor: t.surface, borderWidth: 1, borderColor: t.line, paddingHorizontal: t.rem }}>
       {items.map((item, i) => (
         <View key={item.title} style={{ gap: 3, paddingVertical: t.rem * 0.8, borderTopWidth: i ? 1 : 0, borderTopColor: t.line }}>
-          <T w={700} lh={1.4}>
-            {item.title}
-          </T>
-          <T size="sm" color={t.muted} lh={1.55}>
-            {item.text}
-          </T>
+          <Inset less={t.rem * 2 + 2}>
+            <T w={700} lh={1.4}>
+              {item.title}
+            </T>
+            <T size="sm" color={t.muted} lh={1.55}>
+              {item.text}
+            </T>
+          </Inset>
         </View>
       ))}
     </View>

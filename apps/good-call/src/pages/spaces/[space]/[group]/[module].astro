@@ -20,7 +20,7 @@ import { moduleNarration } from '../../../../lib/module-narration';
 import { teachingOf } from '../../../../lib/modules';
 import { href } from '../../../../lib/paths';
 import { getModules, groupsIn, slugOf, type Module } from '../../../../lib/scenarios';
-import { groupSlug } from '../../../../lib/site';
+import { groupSlug, sets } from '../../../../lib/site';
 import { spaceOf } from '../../../../lib/spaces';
 import { say } from '../../../../lib/voice-clips';
 
@@ -40,7 +40,7 @@ const back = `/spaces/${space.id}/${(await groupsIn(space.id)).length > 1 ? `#${
 const spoken = (pieces: string[]) => say(pieces) || undefined;
 ---
 
-<Base title={module.full} description={module.blurb} path={module.path} chrome="bare">
+<Base title={`${module.full}: ${sets[module.set].name}`} description={module.blurb} path={module.path} chrome="bare">
   <AgeGate ages={module.ages} />
   <div class:list={['reader', `hue-${space.id}`]} data-ages={module.ages.join(' ')}>
     <div class="deck" data-deck data-module={module.key} data-space={space.id} data-space-name={space.name} data-back={href(back)}>

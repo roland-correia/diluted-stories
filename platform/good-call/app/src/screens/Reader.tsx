@@ -22,7 +22,7 @@ import { useNav } from '../nav';
 import { useFacts, useModuleStates } from '../progress';
 import { useSession } from '../session';
 import { useTheme } from '../theme';
-import { Button, COLUMN, Notice, Screen, T } from '../ui';
+import { Button, COLUMN, Notice, Screen, T, useRoom } from '../ui';
 import { speak, stopSpeaking, useVoiceStatus } from '../voice';
 import { POINTS, spaceOf, suits } from '../website';
 
@@ -257,7 +257,10 @@ function Deck({ module, file, full }: { module: LibraryModule; file: GroupFile; 
 
   // ---------------------------------------------------------------- drawing
   const narrow = width < 360;
+  const room = useRoom();
   const round = narrow ? 48 : Math.max(52, t.rem * 3.2);
+  // What the main button's words have between Back and Listen.
+  const words = room - (round + (narrow ? 7 : 11)) * 2 - 24;
   const cast = record.me.character.cast;
   const reached = Math.round(((index + 1) / steps.length) * 100);
 
@@ -305,7 +308,7 @@ function Deck({ module, file, full }: { module: LibraryModule; file: GroupFile; 
           onPress={pressNext}
           style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: round, borderRadius: 18, backgroundColor: t.accent, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12, paddingVertical: 5, opacity: waiting ? 0.6 : 1, transform: [{ scale: pressed && !waiting && !t.reduced ? 0.98 : 1 }] })}
         >
-          <T w={700} lh={1.2} color={t.accentInk} align="center">
+          <T w={700} lh={1.2} color={t.accentInk} align="center" fit={words}>
             {label}
           </T>
         </Pressable>

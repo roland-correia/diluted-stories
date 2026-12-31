@@ -5,15 +5,16 @@ import { useState, type ReactNode } from 'react';
 import { Platform, Pressable, View } from 'react-native';
 import { timeLeft } from '../../../client/src/opportunities';
 import { addToCalendar } from '../files';
+import { updateMe, useRecord } from '../learner';
 import { useNav } from '../nav';
 import { useOpportunities } from '../opportunities';
 import { useSpaces } from '../spaces';
 import { useTheme } from '../theme';
-import { Button, spoken, T } from '../ui';
-import { finders, iconOf, KIND_LOOK, KINDS, type Kind, type Opportunity } from '../website';
+import { Beside, Button, spoken, T, useTight } from '../ui';
+import { AREAS, factsOf, finders, iconOf, isIn, isSchoolJob, KIND_LOOK, KINDS, type Area, type Kind, type Opportunity } from '../website';
 import { Tile } from './art';
 import { bannerOf } from './banners';
-import { Chips, Fine, Group, LinkRow } from './cards';
+import { Chips, Choice, Fine, Group, LinkRow } from './cards';
 import { Chevron, longDate, openLink, useToast } from './shell';
 
 function Tag({ children, soon }: { children: ReactNode; soon?: boolean }) {
@@ -28,8 +29,9 @@ function Tag({ children, soon }: { children: ReactNode; soon?: boolean }) {
 }
 
 /** Closed, what helps someone decide whether to look; the rest on opening. */
-function OpportunityCard({ item }: { item: Opportunity }) {
-  const [open, setOpen] = useState(false);
+function OpportunityCard({ item, start }: { item: Opportunity; start: boolean }) {
+  const [open, setOpen] = useState(start);
+  const tight = useTight();
   const t = useTheme();
   const toast = useToast();
   const left = timeLeft(item);
@@ -37,9 +39,7 @@ function OpportunityCard({ item }: { item: Opportunity }) {
   const { back, ink } = bannerOf(look.colour);
   const notOpen = item.opens && Date.parse(item.opens) > Date.now();
   const rows: [string, string][] = [
-    ['When', item.when],
-    ['Pay', item.pay],
-    ['Who', item.who],
+    ...factsOf(item),
     ...(notOpen ? ([['Opens', new Date(item.opens!).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })]] as [string, string][]) : []),
     ['Apply by', item.deadline],
   ];
@@ -65,10 +65,20 @@ function OpportunityCard({ item }: { item: Opportunity }) {
         accessibilityState={{ expanded: open }}
         aria-expanded={open}
         onPress={() => setOpen(!open)}
-        style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12, padding: t.rem }}
+        style={{ padding: t.rem }}
       >
-        <Tile svg={iconOf(look.icon)} color={back} ink={ink} size={t.rem * 2.8} />
-        <View style={{ flex: 1, gap: 4 }}>
+        <Beside
+          gap={12}
+          inset={t.rem * 2 + 2}
+          align="flex-start"
+          space={4}
+          picture={<Tile svg={iconOf(look.icon)} color={back} ink={ink} size={t.rem * 2.8} />}
+          end={
+            <View style={{ marginTop: t.rem * 0.5 }}>
+              <Chevron open={open} />
+            </View>
+          }
+        >
           <T size="md" w={700} lh={1.3}>
             {item.title}
           </T>
@@ -82,27 +92,24 @@ function OpportunityCard({ item }: { item: Opportunity }) {
             <Tag>{KINDS[item.kind]}</Tag>
             <Tag soon={left.soon}>{left.text}</Tag>
           </View>
-        </View>
-        <View style={{ marginTop: t.rem * 0.5 }}>
-          <Chevron open={open} />
-        </View>
+        </Beside>
       </Pressable>
       {open ? (
         <View style={{ gap: t.rem * 0.8, paddingHorizontal: t.rem, paddingBottom: t.rem }}>
           <View style={{ gap: 7 }}>
             {rows.map(([name, value]) => (
-              <View key={name} style={{ flexDirection: 'row', gap: 10 }} accessible accessibilityLabel={`${name}: ${value}`}>
-                <T size="sm" color={t.muted} lh={1.5} style={{ width: t.rem * 4.6 * t.scale }}>
+              <View key={name} style={{ flexDirection: tight ? 'column' : 'row', gap: tight ? 0 : 10 }} accessible accessibilityLabel={`${name}: ${value}`}>
+                <T size="sm" color={t.muted} lh={1.5} style={tight ? undefined : { width: t.rem * 4.6 * t.scale }}>
                   {name}
                 </T>
-                <T size="sm" lh={1.5} w={name === 'Apply by' ? 700 : 400} style={{ flex: 1 }}>
+                <T size="sm" lh={1.5} w={name === 'Apply by' ? 700 : 400} style={tight ? undefined : { flex: 1 }}>
                   {value}
                 </T>
               </View>
             ))}
           </View>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-            <Button label="See it on their site" hint={`${item.title}, ${item.org}. Opens in your browser`} onPress={() => openLink(item.url)} style={{ flexGrow: 1, flexBasis: t.rem * 9 }} />
+            <Button label={isSchoolJob(item) ? 'See it on GOV.UK' : 'See it on their site'} hint={`${item.title}, ${item.org}. Opens in your browser`} onPress={() => openLink(item.url)} style={{ flexGrow: 1, flexBasis: t.rem * 9 }} />
             <Button kind="secondary" label="Remind me" hint={`Adds the deadline for ${item.title} to your calendar`} onPress={remind} style={{ flexGrow: 1, flexBasis: t.rem * 9 }} />
           </View>
         </View>
@@ -111,30 +118,63 @@ function OpportunityCard({ item }: { item: Opportunity }) {
   );
 }
 
-export function Opportunities() {
+/** Enough to choose from without a wall of cards, as on the website. */
+const AT_ONCE = 12;
+const areas = (Object.keys(AREAS) as Area[]).filter((id) => id !== 'uk');
+
+/** `opening` is the one someone tapped on Home: it comes first, already open. */
+export function Opportunities({ opening }: { opening?: string }) {
   const t = useTheme();
   const nav = useNav();
+  const { me } = useRecord();
   const { age, shows } = useSpaces();
   const all = useOpportunities(age);
   const [chosen, setKind] = useState<Kind | ''>('');
+  const [most, setMost] = useState(AT_ONCE);
+  // Until they choose what to see: then the list is in its own order again.
+  const [first, setFirst] = useState(opening);
   const kinds = (Object.keys(KINDS) as Kind[]).filter((k) => all.some((o) => o.kind === k));
   const kind = chosen && kinds.includes(chosen) ? chosen : '';
-  const shown = kind ? all.filter((o) => o.kind === kind) : all;
+  const area = areas.find((id) => id === me.area) ?? '';
+  const wanted = all.find((o) => o.id === first);
+  const matches = [...(wanted ? [wanted] : []), ...all.filter((o) => o !== wanted && (!kind || o.kind === kind) && isIn(o, area))];
   const checkedOn = all.map((o) => o.checked).sort()[0];
   return (
     <>
-      {kinds.length > 1 ? <Chips label="Show" options={[['', 'All'], ...kinds.map((k): [Kind, string] => [k, KINDS[k]])]} value={kind} onChange={setKind} /> : null}
-      {shown.map((item) => (
-        <OpportunityCard key={item.id} item={item} />
+      {kinds.length > 1 ? (
+        <Chips
+          label="Show"
+          options={[['', 'All'], ...kinds.map((k): [Kind, string] => [k, KINDS[k]])]}
+          value={kind}
+          onChange={(id) => {
+            setKind(id);
+            setFirst(undefined);
+            setMost(AT_ONCE);
+          }}
+        />
+      ) : null}
+      <Choice
+        label="Where"
+        options={[['', 'Anywhere'], ...areas.map((id): [Area, string] => [id, AREAS[id]])]}
+        value={area}
+        onChange={(id) => {
+          updateMe(({ area: _, ...rest }) => (id ? { ...rest, area: id } : rest));
+          setFirst(undefined);
+          setMost(AT_ONCE);
+        }}
+      />
+      {matches.slice(0, most).map((item) => (
+        <OpportunityCard key={item.id} item={item} start={item === wanted} />
       ))}
-      {shown.length === 0 ? <T color={t.muted}>Nothing open here today.</T> : null}
+      {matches.length > most ? <Button kind="secondary" label="Show more" onPress={() => setMost(most + AT_ONCE)} /> : null}
+      {matches.length === 0 ? <T color={t.muted}>Nothing open here today.</T> : null}
       <Group title="More">
         {finders.map((finder) => (
           <LinkRow key={finder.name} name={finder.name} url={finder.url} text={finder.text} />
         ))}
       </Group>
       <Fine link={shows('articles') ? 'Check if a job is real' : undefined} onLink={() => nav.push({ name: 'article', id: 'is-this-job-real' })}>
-        {`${checkedOn ? `Checked on each organisation's own page on or after ${longDate(checkedOn)}. ` : ''}We leave out any we also find on LinkedIn, and nobody pays to be listed.`}
+        {`Looked up every day. ${checkedOn ? `Each was last checked where it is posted, on or after ${longDate(checkedOn)}. ` : ''}We leave out any we find on LinkedIn, and nobody pays to be listed.${all.some(isSchoolJob) ? ' School jobs come from Teaching Vacancies on GOV.UK, under the Open Government Licence v3.0.' : ''}`}
       </Fine>
     </>
   );
