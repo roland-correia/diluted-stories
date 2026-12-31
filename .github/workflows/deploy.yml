@@ -49,6 +49,7 @@ jobs:
         env:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           BRAVE_SEARCH_KEY: ${{ secrets.BRAVE_SEARCH_KEY }}
+          APPRENTICESHIPS_API_KEY: ${{ secrets.APPRENTICESHIPS_API_KEY }}
           # The free searches are for the morning run; other builds use a few.
           FIND_SEARCHES: ${{ github.event_name == 'schedule' && '30' || '4' }}
         run: node apps/good-call/finder/find.ts

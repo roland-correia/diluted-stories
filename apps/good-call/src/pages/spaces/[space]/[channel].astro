@@ -9,7 +9,7 @@ import Community from '../../../components/Community.astro';
 import GameList from '../../../components/GameList.astro';
 import { channels, spaces, type ChannelId, type Space } from '../../../lib/spaces';
 import { articlesIn } from '../../../lib/articles';
-import { AREAS, KINDS, current, isSchoolJob, finders, type Kind } from '../../../lib/opportunities';
+import { AREAS, KINDS, current, finders, servicesIn, type Kind } from '../../../lib/opportunities';
 import { href } from '../../../lib/paths';
 
 export function getStaticPaths() {
@@ -79,12 +79,12 @@ const kinds = (Object.keys(KINDS) as Kind[]).filter((kind) => opportunities.some
           </section>
           <p class="fine">
             Looked up every day. Each was last checked where it is posted, on or after {checkedOn}. We leave out any we find on
-            LinkedIn, and nobody pays to be listed.{opportunities.some(isSchoolJob) && (
+            LinkedIn, and nobody pays to be listed.{servicesIn(opportunities).map(({ what, name, url }) => (
               <>
-                {' '}School jobs come from <a href="https://teaching-vacancies.service.gov.uk/" target="_blank" rel="noopener noreferrer">Teaching Vacancies</a>, under
+                {' '}{what} come from <a href={url} target="_blank" rel="noopener noreferrer">{name}</a> on GOV.UK, under
                 the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>.
               </>
-            )}{' '}
+            ))}{' '}
             <a href={href('/articles/is-this-job-real/')}>Check if a job is real</a>
           </p>
         </>
