@@ -123,7 +123,7 @@ const jobs = {
     for (let i = 0; i < 4; i++) {
       await p.click('Surprise me', true);
       check('surprise opens a module', await p.wait(() => p.there("Let's go"), 40));
-      await p.click('Close, and go back to ', true);
+      await p.click('Close');
       await p.click('Home');
       await p.sleep(150);
     }
@@ -170,7 +170,7 @@ const jobs = {
     await has(q, 'a way back', 'Continue');
     await look(q, 'home, started');
     await q.click('Continue. ' + m.name, true);
-    check('continue opens it', await q.wait(() => q.there('Close, and go back to ', true), 40));
+    check('continue opens it', await q.wait(() => q.there('Close'), 40));
     await end(q, 'continue');
   },
   async spaces() {
@@ -693,7 +693,7 @@ const jobs = {
             await p.sleep(80);
             check(n + ' picks a time', await p.there("I'll try it") || await p.there('Add to calendar'));
           }
-          await p.click(`Close, and go back to ${s.name}`);
+          await p.click('Close');
           await p.sleep(80);
         }
         catch (e) {

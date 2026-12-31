@@ -40,7 +40,8 @@ jobs take turns between areas in the same way.
 What limits the list is the month's searches. Before each run Tavily is asked how many are left.
 20 are kept for each day still to come, and the rest can be used now, up to 450 a run. So the list
 grows quickly at the start of a month, and keeps up with new openings after that. An opening is
-looked for again after 30 days.
+looked for again after 30 days. An answer is kept by employer, job and closing day, and it follows a
+job whose name we have tidied (`carried`), so better rules for names never take a job off the list.
 
 ## Set up, once
 

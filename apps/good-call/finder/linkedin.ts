@@ -25,6 +25,39 @@ export type LookedList = Record<string, Looked>;
 /** One opening, however its page's address changes. */
 export const keyOf = (c: Pick<Candidate, 'org' | 'title' | 'closes'>) => `${plain(c.org)}|${plain(c.title)}|${c.closes.slice(0, 10)}`;
 
+/** Words that name no job: "ref", "83977", "j3519", "e". Not a lone figure, as in "level 3". */
+const CODE = /^(?:ref|[a-z]|[a-z]*\d{2,}[a-z\d]*)$/;
+
+/**
+ * Our rules for names get better, and an opening's key changes with its name. What was found out
+ * under the old one still holds, so nothing disappears until it can be looked for again:
+ * - at the same address, if it is the only opening there, closing on the same day
+ * - or under a name that has only lost a code or its employer: "Apprentice Chef J3519"
+ */
+export function carried(looked: LookedList, shown: (Pick<Candidate, 'org' | 'title' | 'closes'> & { url: string })[], list: Candidate[]): LookedList {
+  const next: LookedList = { ...looked };
+  const day = (closes: string) => closes.slice(0, 10);
+  const alone = <T extends { url: string }>(all: T[]) => new Map([...Map.groupBy(all, ({ url }) => url)].flatMap(([url, some]) => (some.length === 1 ? [[url, some[0]] as const] : [])));
+  const [then, now] = [alone(shown), alone(list)];
+  const names = Map.groupBy(Object.keys(looked), (key) => `${key.split('|')[0]}|${key.split('|')[2]}`);
+  for (const c of list) {
+    if (next[keyOf(c)]) continue;
+    const old = now.has(c.url) ? then.get(c.url) : undefined;
+    if (old && day(old.closes) === day(c.closes) && looked[keyOf(old)]) {
+      next[keyOf(c)] = looked[keyOf(old)];
+      continue;
+    }
+    const [title, own] = [plain(c.title).split(' '), new Set(plain(c.org).split(' '))];
+    const before = names.get(`${plain(c.org)}|${day(c.closes)}`)?.find((key) => {
+      let i = 0;
+      const lost = key.split('|')[1].split(' ').filter((word) => (word === title[i] ? ((i += 1), false) : true));
+      return i === title.length && lost.every((word) => CODE.test(word) || own.has(word));
+    });
+    if (before) next[keyOf(c)] = looked[before];
+  }
+  return next;
+}
+
 export interface Result {
   url: string;
   title: string;

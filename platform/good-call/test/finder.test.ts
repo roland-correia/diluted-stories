@@ -8,7 +8,7 @@ import { deadlinesIn, inWords, readDate, ukMoment } from '../../../apps/good-cal
 import { readEmployer, shortPlace } from '../../../apps/good-call/finder/extract.ts';
 import { kindOf, payIn, realPay, SEE, titleOf, whenOf, whoOf } from '../../../apps/good-call/finder/facts.ts';
 import { find, idOf, shareOut } from '../../../apps/good-call/finder/find.ts';
-import { allowance, brave, count, isAbout, keyOf, look, queryForAll, searchFrom, tavily, type LookedList, type Search } from '../../../apps/good-call/finder/linkedin.ts';
+import { allowance, brave, carried, count, isAbout, keyOf, look, queryForAll, searchFrom, tavily, type LookedList, type Search } from '../../../apps/good-call/finder/linkedin.ts';
 import { allowedBy, reader, type Read } from '../../../apps/good-call/finder/read.ts';
 import { plain, reasonToLeaveOut, same, wrongWith, type Candidate } from '../../../apps/good-call/finder/rules.ts';
 import { fromSchool, isStarter, townOf } from '../../../apps/good-call/finder/schools.ts';
@@ -455,6 +455,27 @@ test('an employer is looked for once a month, and an answer is only a no when th
   assert.deepEqual([short.asked, short.looked[keyOf(elsewhere)]], [2, undefined], 'never more than it may, and what is left goes on waiting');
 });
 
+test('a job whose name we tidied is still known, and a different job never is', () => {
+  const no = { on: '2026-12-31', found: false };
+  const old = (title: string, org = good.org, url = good.url) => ({ ...good, title, org, url });
+  const answer = (then: ReturnType<typeof old>, now: ReturnType<typeof old>, shown = [then], list = [now]) => carried({ [keyOf(then)]: no }, shown, list)[keyOf(now)];
+  // The same page and closing day, whatever it is called now.
+  assert.deepEqual(answer(old('Gallery Asst. (ACG 27)'), old('Gallery Assistant')), no);
+  assert.deepEqual(answer(old('Cook', 'Example Gallery(Trading)Limited'), old('Cook', 'Example Gallery')), no);
+  assert.equal(answer(old('Cook'), { ...old('Usher'), closes: '2027-03-01T23:59:00Z' }), undefined, 'the same page, for another day');
+  // A page with several jobs says nothing about which is which.
+  assert.equal(answer(old('Cook'), old('Usher'), [old('Cook'), old('Joiner')], [old('Usher')]), undefined);
+  assert.equal(answer(old('Cook'), old('Usher'), [old('Cook')], [old('Usher'), old('Gardener')]), undefined);
+  // No longer shown, but remembered: only a code or the employer's own name may be missing.
+  const [then, now] = ['https://example.org/then', 'https://example.org/now'];
+  const later = (before: string, after: string) => answer(old(before, good.org, then), old(after, good.org, now), []);
+  for (const before of ['Cook - REF 83977', 'Cook J3519', 'Cook (E)', '26-0153 Cook', 'Cook (Example Gallery)']) assert.deepEqual(later(before, 'Cook'), no, before);
+  for (const [before, after] of [['Head Cook', 'Cook'], ['Cook', 'Head Cook'], ['Teaching Assistant Level 2', 'Teaching Assistant Level 3'], ['Teaching Assistant Level 2', 'Teaching Assistant'], ['Cook Level 3', 'Cook']]) assert.equal(later(before, after), undefined, `${before}, ${after}`);
+  // What has an answer of its own keeps it.
+  const own = { [keyOf(good)]: { on: '2026-12-30', found: true } };
+  assert.deepEqual(carried(own, [good], [good]), own);
+});
+
 test('when an employer has more on LinkedIn than one search can show, it is asked about in smaller parts', async () => {
   const jobs = ['Cook', 'Usher', 'Joiner', 'Gardener'].map((title) => ({ ...good, title }));
   const asked: string[] = [];
@@ -530,6 +551,15 @@ test('an opening is published only once it has been looked for on LinkedIn', asy
   assert.ok(!('words' in shown.opportunities[0]), "none of the page's own words are published");
   const there = await run({ search: async (words) => (words.includes('Wildlife Trusts') ? [known] : [result('/jobs/view/1', 'Example Gallery hiring Gallery Assistant')]) });
   assert.equal(there.opportunities.length, 0);
+});
+
+test('a better name for a job does not take it off the list', async () => {
+  const shown = await run({ search: working });
+  const renamed = { ...shown, opportunities: shown.opportunities.map((o) => ({ ...o, title: 'Gallery Assistant ref 83977' })), looked: Object.fromEntries(Object.entries(shown.looked).map(([key, value]) => [key.replace('gallery assistant', 'gallery assistant ref 83977'), value])) };
+  assert.ok(!(keyOf(good) in renamed.looked));
+  // No searches are left, so it can't be looked for again.
+  const after = await run({ before: renamed });
+  assert.deepEqual(after.opportunities.map((o) => o.title), [good.title]);
 });
 
 test('apprenticeships are looked for like everything else, and stay a while if their feed is down', async () => {

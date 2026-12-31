@@ -5,38 +5,53 @@ uses them as a person would: it taps every space, tab, module, answer, game, art
 setting, and checks what shows, what is saved, that nothing is cut off or wider than the screen, that nothing
 is too small to tap, and that there are no errors.
 
-**16,711 checks passed, 0 failed.**
+**34,378 checks passed, 0 failed.**
 
 | What | Passed | Failed |
 | --- | --- | --- |
-| Website: every page, at three sizes | 363 | 0 |
-| Website: a first visit, a teenager, old addresses | 89 | 0 |
+| Website: every page, at three sizes | 549 | 0 |
+| Website: a first visit, a teenager, old addresses | 122 | 0 |
 | Website: the reader's own text up to twice its size, on phones | 528 | 0 |
-| App: every space, tab, article, opportunity, scam and setting (375, dark) | 1,179 | 0 |
-| App: every space, tab, article, opportunity, scam and setting (320, light) | 1,179 | 0 |
-| App: every module, start to finish (375, dark, part 0/3) | 612 | 0 |
-| App: every module, start to finish (375, dark, part 1/3) | 615 | 0 |
-| App: every module, start to finish (375, dark, part 2/3) | 623 | 0 |
-| App: every module, start to finish (320, light, part 0/3) | 612 | 0 |
-| App: every module, start to finish (320, light, part 1/3) | 615 | 0 |
-| App: every module, start to finish (320, light, part 2/3) | 623 | 0 |
-| App: games, every level, right and wrong: patterns,numbers (375, dark) | 770 | 0 |
-| App: games, every level, right and wrong: patterns,numbers (320, light) | 770 | 0 |
-| App: games with the phone's own text at twice its size: patterns,numbers (320, light) | 770 | 0 |
-| App: games, every level, right and wrong: checking,reading,mix (375, dark) | 879 | 0 |
-| App: games, every level, right and wrong: checking,reading,mix (320, light) | 879 | 0 |
-| App: games with the phone's own text at twice its size: checking,reading,mix (320, light) | 879 | 0 |
-| App: games, every level, right and wrong: rota,inbox (375, dark) | 530 | 0 |
-| App: games, every level, right and wrong: rota,inbox (320, light) | 530 | 0 |
-| App: games with the phone's own text at twice its size: rota,inbox (320, light) | 530 | 0 |
-| App: games, every level, right and wrong: customers,interview (375, dark) | 770 | 0 |
-| App: games, every level, right and wrong: customers,interview (320, light) | 770 | 0 |
-| App: games with the phone's own text at twice its size: customers,interview (320, light) | 770 | 0 |
+| App: every space, tab, article, opportunity, scam and setting (375, dark) | 1,498 | 0 |
+| App: every space, tab, article, opportunity, scam and setting (320, light) | 1,498 | 0 |
+| App: every module, start to finish (375, dark, part 0/3) | 778 | 0 |
+| App: every module, start to finish (375, dark, part 1/3) | 765 | 0 |
+| App: every module, start to finish (375, dark, part 2/3) | 791 | 0 |
+| App: every module, start to finish (320, light, part 0/3) | 778 | 0 |
+| App: every module, start to finish (320, light, part 1/3) | 765 | 0 |
+| App: every module, start to finish (320, light, part 2/3) | 791 | 0 |
+| App: games, every level, right and wrong: patterns,numbers (375, dark) | 782 | 0 |
+| App: games, every level, right and wrong: patterns,numbers (320, light) | 782 | 0 |
+| App: games with the phone's own text at twice its size: patterns,numbers (320, light) | 782 | 0 |
+| App: games, every level, right and wrong: checking,reading,mix (375, dark) | 905 | 0 |
+| App: games, every level, right and wrong: checking,reading,mix (320, light) | 905 | 0 |
+| App: games with the phone's own text at twice its size: checking,reading,mix (320, light) | 905 | 0 |
+| App: games, every level, right and wrong: rota,inbox (375, dark) | 542 | 0 |
+| App: games, every level, right and wrong: rota,inbox (320, light) | 542 | 0 |
+| App: games with the phone's own text at twice its size: rota,inbox (320, light) | 542 | 0 |
+| App: games, every level, right and wrong: customers,interview (375, dark) | 782 | 0 |
+| App: games, every level, right and wrong: customers,interview (320, light) | 782 | 0 |
+| App: games with the phone's own text at twice its size: customers,interview (320, light) | 782 | 0 |
+| App: games, every level, right and wrong: emails,budget,challenge (375, dark) | 917 | 0 |
+| App: games, every level, right and wrong: emails,budget,challenge (320, light) | 917 | 0 |
+| App: games with the phone's own text at twice its size: emails,budget,challenge (320, light) | 917 | 0 |
+| App: games, every level, right and wrong: deals,payslip (375, dark) | 782 | 0 |
+| App: games, every level, right and wrong: deals,payslip (320, light) | 782 | 0 |
+| App: games with the phone's own text at twice its size: deals,payslip (320, light) | 782 | 0 |
+| App: games, every level, right and wrong: detective,signals,safety (375, dark) | 1,173 | 0 |
+| App: games, every level, right and wrong: detective,signals,safety (320, light) | 1,173 | 0 |
+| App: games with the phone's own text at twice its size: detective,signals,safety (320, light) | 1,173 | 0 |
+| App: games, every level, right and wrong: fairness,words-relationships,words-money (375, dark) | 1,173 | 0 |
+| App: games, every level, right and wrong: fairness,words-relationships,words-money (320, light) | 1,173 | 0 |
+| App: games with the phone's own text at twice its size: fairness,words-relationships,words-money (320, light) | 1,173 | 0 |
+| App: games, every level, right and wrong: words-work,words-parenting,words-equality (375, dark) | 1,173 | 0 |
+| App: games, every level, right and wrong: words-work,words-parenting,words-equality (320, light) | 1,173 | 0 |
+| App: games with the phone's own text at twice its size: words-work,words-parenting,words-equality (320, light) | 1,173 | 0 |
 | App: the largest text, roomy and still (320, light) | 146 | 0 |
 | App: the phone's own text at twice its size (375, dark) | 146 | 0 |
 | App: the phone's own text at twice its size, and the largest here (320, light) | 146 | 0 |
 | App: a wide screen (1100, dark) | 146 | 0 |
-| App: a school, its classes, codes and pupils (375, dark) | 121 | 0 |
-| App: a school, its classes, codes and pupils (320, light) | 121 | 0 |
+| App: a school, its classes, codes and pupils (375, dark) | 122 | 0 |
+| App: a school, its classes, codes and pupils (320, light) | 122 | 0 |
 
 It does not cover phones: real taps in Expo Go are listed in the README, under "Not tested".

@@ -20,7 +20,7 @@ import { ADVERTS, fairShare, keyIn, readApprenticeships, type Draft } from './ap
 import { deadlinesIn, inWords } from './dates.ts';
 import { employers, type Employer } from './employers.ts';
 import { readEmployer } from './extract.ts';
-import { allowance, BETWEEN, count, keyOf, look, searchFrom, type LookedList, type Search, type Used } from './linkedin.ts';
+import { allowance, BETWEEN, carried, count, keyOf, look, searchFrom, type LookedList, type Search, type Used } from './linkedin.ts';
 import { blocksOf } from './page.ts';
 import { reader, type Read } from './read.ts';
 import { reasonToLeaveOut, same, plain, wrongWith, type Candidate } from './rules.ts';
@@ -151,6 +151,7 @@ export async function find({ before, read, search, now, register = employers, pi
 
   // LinkedIn: employers first, then the schools' jobs and the apprenticeships that would be shown.
   let looked: LookedList = Object.fromEntries(Object.entries(before.looked).filter(([key]) => key.slice(-10) >= today(now - DAY)));
+  looked = carried(looked, before.opportunities, [...candidates, ...fine, ...training.map((d) => d.listing)]);
   const shares = fairShare(training, looked);
   let asked = 0;
   if (search) {
