@@ -2,12 +2,12 @@
 // caused, or one that would send someone to the wrong place, on the wrong day.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fairShare, fromAdvert, readApprenticeships, wageOf, type Advert } from '../../../apps/good-call/finder/apprenticeships.ts';
+import { fairShare, fromAdvert, keyIn, readApprenticeships, wageOf, type Advert } from '../../../apps/good-call/finder/apprenticeships.ts';
 import { deadlinesIn, inWords, readDate, ukMoment } from '../../../apps/good-call/finder/dates.ts';
 import { readEmployer, shortPlace } from '../../../apps/good-call/finder/extract.ts';
 import { kindOf, payIn, realPay, SEE, titleOf, whenOf, whoOf } from '../../../apps/good-call/finder/facts.ts';
 import { find, idOf, shareOut } from '../../../apps/good-call/finder/find.ts';
-import { allowance, brave, isAbout, keyOf, look, queryForAll, searchFrom, tavily, type LookedList, type Search } from '../../../apps/good-call/finder/linkedin.ts';
+import { allowance, brave, count, isAbout, keyOf, look, queryForAll, searchFrom, tavily, type LookedList, type Search } from '../../../apps/good-call/finder/linkedin.ts';
 import { allowedBy, reader, type Read } from '../../../apps/good-call/finder/read.ts';
 import { reasonToLeaveOut, same, wrongWith, type Candidate } from '../../../apps/good-call/finder/rules.ts';
 import { fromSchool, isStarter, townOf } from '../../../apps/good-call/finder/schools.ts';
@@ -221,7 +221,7 @@ test('school jobs: only ones to start in, said in full', () => {
   assert.equal(reasonToLeaveOut(made, NOW), undefined);
   assert.equal(fromSchool({ ...school, url: 'https://elsewhere.example/jobs/1' }, NOW), undefined);
   assert.equal(fromSchool({ ...school, validThrough: undefined }, NOW), undefined);
-  for (const title of ['Head of Maths', 'Teacher of French', 'Apprenticeship Skills Tutor', 'Apprenticeship Assessor', 'Senior Site Assistant', 'HLTA']) assert.equal(isStarter(title), false, title);
+  for (const title of ['Head of Maths', 'Teacher of French', 'Apprenticeship Skills Tutor', 'Apprenticeship Assessor', 'Apprenticeship Practitioner – Construction', 'Senior Site Assistant', 'HLTA']) assert.equal(isStarter(title), false, title);
   for (const title of ['Cleaner', 'Exam Invigilators', 'IT Apprentice', 'Midday Supervisor']) assert.equal(isStarter(title), true, title);
 });
 
@@ -282,6 +282,16 @@ test('apprenticeships are shared out: a few from each employer, and every part o
   // One already looked for keeps its place, so the list doesn't change for no reason; one found on LinkedIn goes.
   assert.equal(fairShare(small, { [keyOf(small[0].listing)]: { on: '2026-12-31', found: false } })[0][0], small[0].listing);
   assert.equal(fairShare(small, { [keyOf(small[0].listing)]: { on: '2026-12-31', found: true } }).length, 2);
+});
+
+test('the key is found in whatever was saved, and never printed', async () => {
+  const [one, two] = ['0123456789abcdef0123456789ABCDEF', 'f'.repeat(32)];
+  for (const secret of [one, ` ${one}\n`, `${one}\n\n${two}`, `Primary key: ${one}\nSecondary key: ${two}`]) assert.equal(keyIn(secret), one);
+  for (const nothing of [undefined, '', '  \n', 'to do']) assert.equal(keyIn(nothing), undefined);
+  const broken = (async () => {
+    throw new Error(`could not send ${one}`);
+  }) as unknown as typeof fetch;
+  assert.equal((await readApprenticeships({ key: one, now: NOW, fetcher: broken, pause: 0 })).note, 'stopped after 0 adverts: could not send the key');
 });
 
 test('the feed is read to the end, with the key going only to the Department', async () => {
@@ -366,16 +376,21 @@ test("the month's searches are spread out, and what is left over is used", async
   const used = (n: number) => says({ key: { usage: n, limit: null }, account: { plan_usage: n, plan_limit: 1000 } });
   const env = { TAVILY_API_KEY: 'k' };
   const on = (day: string) => Date.parse(`${day}T12:00:00Z`);
-  assert.equal((await allowance(env, on('2026-12-31'), used(8))).searches, 450, 'the last day: whatever is left, as fast as a run can');
-  assert.equal((await allowance(env, on('2026-12-31'), used(900))).searches, 100);
-  assert.equal((await allowance(env, on('2027-01-01'), used(0))).searches, 400, 'twenty a day are kept for the other thirty');
-  assert.equal((await allowance(env, on('2027-01-10'), used(700))).searches, 5, 'the least');
-  assert.equal((await allowance(env, on('2027-01-10'), used(1000))).searches, 0, 'none left');
-  assert.equal((await allowance({ ...env, FIND_SEARCHES: '40' }, on('2026-12-31'), used(8))).searches, 40, 'or as many as it is told');
-  const quiet = await allowance(env, on('2027-01-10'), says({}, 500));
+  assert.equal((await allowance(env, on('2026-12-31'), undefined, used(8))).searches, 450, 'the last day: whatever is left, as fast as a run can');
+  assert.equal((await allowance(env, on('2026-12-31'), undefined, used(900))).searches, 100);
+  assert.equal((await allowance(env, on('2027-01-01'), undefined, used(0))).searches, 400, 'twenty a day are kept for the other thirty');
+  assert.equal((await allowance(env, on('2027-01-10'), undefined, used(700))).searches, 5, 'the least');
+  assert.equal((await allowance(env, on('2027-01-10'), undefined, used(1000))).searches, 0, 'none left');
+  assert.equal((await allowance({ ...env, FIND_SEARCHES: '40' }, on('2026-12-31'), undefined, used(8))).searches, 40, 'or as many as it is told');
+  const quiet = await allowance(env, on('2027-01-10'), undefined, says({}, 500));
   assert.equal(quiet.searches, 5);
   assert.match(quiet.note, /500/);
   assert.equal((await allowance({}, NOW)).searches, 30);
+  // Tavily's count can be behind, so the finder keeps its own, and starts again each month.
+  const ours = count(count(undefined, 300, on('2027-01-01')), 100, on('2027-01-02'));
+  assert.deepEqual(ours, { month: '2027-01', searches: 400 });
+  assert.equal((await allowance(env, on('2027-01-02'), ours, used(0))).searches, 20);
+  assert.equal(count(ours, 7, on('2027-02-01')).searches, 7);
 });
 
 test('both search services are asked for linkedin.com only, and their answers are read', async () => {

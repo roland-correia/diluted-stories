@@ -7,7 +7,7 @@
 
 export const KINDS = {
   job: 'Jobs',
-  training: 'Training',
+  training: 'Apprenticeships',
   volunteering: 'Volunteering',
   experience: 'Experience',
   voice: 'Panels',

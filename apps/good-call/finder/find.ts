@@ -16,11 +16,11 @@
 
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { chosen, type Opportunity } from '../src/lib/opportunities-list.ts';
-import { ADVERTS, fairShare, readApprenticeships, type Draft } from './apprenticeships.ts';
+import { ADVERTS, fairShare, keyIn, readApprenticeships, type Draft } from './apprenticeships.ts';
 import { deadlinesIn, inWords } from './dates.ts';
 import { employers, type Employer } from './employers.ts';
 import { readEmployer } from './extract.ts';
-import { allowance, BETWEEN, keyOf, look, searchFrom, type LookedList, type Search } from './linkedin.ts';
+import { allowance, BETWEEN, count, keyOf, look, searchFrom, type LookedList, type Search, type Used } from './linkedin.ts';
 import { blocksOf } from './page.ts';
 import { reader, type Read } from './read.ts';
 import { reasonToLeaveOut, same, plain, wrongWith, type Candidate } from './rules.ts';
@@ -40,6 +40,8 @@ const GRACE = 3 * DAY;
 export interface Before {
   opportunities: Opportunity[];
   looked: LookedList;
+  /** Searches made so far, and the month they were made in: 2027-01. */
+  used?: Used;
 }
 export interface Outcome extends Before {
   report: string[];
@@ -198,7 +200,7 @@ export async function find({ before, read, search, now, register = employers, pi
   list('Waiting for a LinkedIn check', waiting.map(line));
   list('Left out: on LinkedIn too', onLinkedIn.map(line));
   list('Left out, or for a person to look at', left, 300);
-  return { opportunities, looked, report, trusted: true };
+  return { opportunities, looked, used: count(before.used, asked, now), report, trusted: true };
 }
 
 // ---------------------------------------------------------------- run
@@ -213,9 +215,9 @@ async function liveNow(): Promise<Before> {
   };
   const own: Before = { opportunities: local(FILES.list).opportunities, looked: local(FILES.looked).looked };
   try {
-    const [{ opportunities }, { looked }] = await Promise.all([get('opportunities.json'), get('opportunities-looked.json')]);
+    const [{ opportunities }, { looked, used }] = await Promise.all([get('opportunities.json'), get('opportunities-looked.json')]);
     // The repository's own checks count too: a person may have added some since.
-    return { opportunities, looked: { ...own.looked, ...looked } };
+    return { opportunities, looked: { ...own.looked, ...looked }, used };
   } catch {
     return own;
   }
@@ -224,10 +226,11 @@ async function liveNow(): Promise<Before> {
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').slice(-2).join('/'))) {
   const now = Date.now();
   const dry = process.argv.includes('--dry');
-  const before = process.argv.includes('--local') ? { opportunities: local(FILES.list).opportunities, looked: local(FILES.looked).looked } : await liveNow();
-  const key = process.env.APPRENTICESHIPS_API_KEY?.trim();
-  const { searches, note } = await allowance(process.env, now);
-  const { opportunities, looked, report } = await find({
+  const before: Before = process.argv.includes('--local') ? { opportunities: local(FILES.list).opportunities, looked: local(FILES.looked).looked } : await liveNow();
+  const key = keyIn(process.env.APPRENTICESHIPS_API_KEY);
+  if (process.env.APPRENTICESHIPS_API_KEY?.trim() && !key) console.log('APPRENTICESHIPS_API_KEY is set, but nothing in it looks like a key.');
+  const { searches, note } = await allowance(process.env, now, before.used);
+  const { opportunities, looked, used, report } = await find({
     before,
     read: reader(),
     search: searchFrom(process.env),
@@ -240,7 +243,7 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').slice
   if (!dry) {
     const made = new Date(now).toISOString();
     writeFileSync(FILES.list, `${JSON.stringify({ made, opportunities }, null, 1)}\n`);
-    writeFileSync(FILES.looked, `${JSON.stringify({ made, looked: Object.fromEntries(Object.entries(looked).sort()) }, null, 1)}\n`);
+    writeFileSync(FILES.looked, `${JSON.stringify({ made, used, looked: Object.fromEntries(Object.entries(looked).sort()) }, null, 1)}\n`);
   }
   const text = `# Opportunities, ${today(now)}\n\n${report.join('\n')}\n`;
   console.log(text);

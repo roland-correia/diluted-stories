@@ -26,7 +26,7 @@ const REGIONS: Record<string, Area> = {
 };
 
 const APPRENTICE = /\bapprentice\b|\bapprenticeship\b/i;
-const NOT_APPRENTICE = /\bapprenticeships?\b.*\b(?:assessor|trainer|officer|co-?ordinator|manager|administrator|advis\w+|support|tutor|coach|teacher|lecturer|programme)\b|\b(?:assessor|tutor|lecturer)\b/i;
+const NOT_APPRENTICE = /\bapprenticeships?\b.*\b(?:assessor|trainer|officer|co-?ordinator|manager|administrator|advis\w+|support|tutor|coach|teacher|lecturer|programme|practitioner|instructor|adviser)\b|\b(?:assessor|tutor|lecturer)\b/i;
 const STARTERS =
   /\b(?:teaching assistant|learning support assistant|classroom assistant|cleaner|cleaning assistant|midday (?:meals? )?(?:supervisor|supervisory|assistant)|lunchtime (?:supervisor|assistant)|mealtime assistant|breakfast club|after[- ]school club|playworker|catering assistant|kitchen assistant|cook|receptionist|admin(?:istration|istrative)? assistant|school administrator|site assistant|premises assistant|caretaker|(?:science|ict|it|art|design|lab(?:oratory)?|food) technician|library assistant|librarian|exam(?:ination)?s? invigilator|minibus driver|nursery assistant|grounds(?:person|keeper))s?\b/i;
 const TRAINED = /\b(?:level [3-9]|hlta|higher level|lead|leader|senior|qualified|manager|head)\b/i;

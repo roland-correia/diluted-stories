@@ -189,6 +189,15 @@ async function placed(drafts: Draft[], fetcher: typeof fetch): Promise<Draft[]> 
   });
 }
 
+/**
+ * The key out of whatever was saved as the secret: the page that gives it shows two, and
+ * either works. Nothing else in there is used, and none of it is ever printed.
+ */
+export function keyIn(secret: string | undefined): string | undefined {
+  const parts = (secret ?? '').split(/[\s"',:=]+/).filter(Boolean);
+  return parts.find((part) => /^[0-9a-f]{32}$/i.test(part)) ?? parts.find((part) => /^[\w-]{20,}$/.test(part));
+}
+
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Every page of the feed, once: each advert that can be shown, and where it is. */
@@ -221,6 +230,6 @@ export async function readApprenticeships({ key, now, fetcher = fetch, pause = 3
     const ok = read >= pages && total > 0;
     return { drafts: all, ok, note: `${total} adverts read, ${all.length} that can be shown${ok ? '' : `, but only ${read} of ${pages} pages`}` };
   } catch (error) {
-    return { drafts: [], ok: false, note: `stopped after ${total} adverts: ${(error as Error).message}` };
+    return { drafts: [], ok: false, note: `stopped after ${total} adverts: ${(error as Error).message.replaceAll(key, 'the key')}` };
   }
 }

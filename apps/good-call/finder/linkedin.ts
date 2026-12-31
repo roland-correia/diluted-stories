@@ -179,17 +179,26 @@ const A_DAY = 20;
 const LEAST = 5;
 const MOST = 450;
 
+/** Searches made this month, by our own count. */
+export interface Used {
+  month: string;
+  searches: number;
+}
+const monthOf = (now: number) => new Date(now).toISOString().slice(0, 7);
+export const count = (used: Used | undefined, more: number, now: number): Used => ({ month: monthOf(now), searches: (used?.month === monthOf(now) ? used.searches : 0) + more });
+
 /**
  * How many searches this run may make. Tavily says how many of the month's are used, and its
  * month starts on the 1st: whatever isn't needed for the days to come can be used now.
  */
-export async function allowance(env: Record<string, string | undefined>, now: number, fetcher: typeof fetch = fetch): Promise<{ searches: number; note: string }> {
+export async function allowance(env: Record<string, string | undefined>, now: number, ours?: Used, fetcher: typeof fetch = fetch): Promise<{ searches: number; note: string }> {
   const most = Number(env.FIND_SEARCHES) || 0;
   const key = env.TAVILY_API_KEY?.trim();
   if (!key) return { searches: most || 30, note: '' };
   try {
     const { key: used, account } = (await ask(fetcher, 'https://api.tavily.com/usage', { headers: { authorization: `Bearer ${key}` } })) as { key?: { usage?: number; limit?: number | null }; account?: { plan_usage?: number; plan_limit?: number | null } };
-    const [spent, limit] = [Math.max(account?.plan_usage ?? 0, used?.usage ?? 0), Math.min(account?.plan_limit ?? 1000, used?.limit ?? Infinity)];
+    // Its count can be some hours behind, so ours counts too.
+    const [spent, limit] = [Math.max(account?.plan_usage ?? 0, used?.usage ?? 0, count(ours, 0, now).searches), Math.min(account?.plan_limit ?? 1000, used?.limit ?? Infinity)];
     const left = Math.max(0, limit - spent);
     const date = new Date(now);
     const days = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate() - date.getUTCDate();
