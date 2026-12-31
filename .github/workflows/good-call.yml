@@ -1,0 +1,53 @@
+name: Good Call platform
+
+# The app and its server, checked on every pull request that touches them: the types, then
+# every test. (deploy.yml builds the website.) Nothing here is published.
+on:
+  pull_request:
+    paths:
+      - 'platform/good-call/**'
+      - 'apps/good-call/**'
+      - '.github/workflows/good-call.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: good-call-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: platform/good-call
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            apps/good-call/package-lock.json
+            platform/good-call/package-lock.json
+            platform/good-call/app/package-lock.json
+
+      # The content is made from the website's, so the website's packages are needed too.
+      - name: Install
+        run: |
+          npm --prefix ../../apps/good-call ci
+          npm ci
+          npm --prefix app ci
+
+      - name: Make the content
+        run: npm run import-content && npm run app-content
+
+      - name: Types
+        run: npm run typecheck && npm --prefix app run typecheck
+
+      - name: Tests
+        run: npm test

@@ -21,7 +21,7 @@ import { readEmployer } from './extract.ts';
 import { keyOf, look, searchFrom, type LookedList, type Search } from './linkedin.ts';
 import { blocksOf } from './page.ts';
 import { reader, type Read } from './read.ts';
-import { reasonToLeaveOut, same, plain, type Candidate } from './rules.ts';
+import { reasonToLeaveOut, same, plain, wrongWith, type Candidate } from './rules.ts';
 import { readSchools } from './schools.ts';
 
 const DAY = 86_400_000;
@@ -155,7 +155,15 @@ export async function find({ before, read, search, now, register = employers, pi
       (reached.get(o.org) === false || (!schoolsNow.ok && o.url.startsWith('https://teaching-vacancies.service.gov.uk/'))),
   );
   const chosenClear = kept.filter((o) => !looked[keyOf(o)]?.found);
-  const opportunities = [...chosenClear, ...found, ...held].sort((a, b) => Date.parse(a.closes) - Date.parse(b.closes) || a.id.localeCompare(b.id));
+  const ids = new Set<string>();
+  const opportunities = [...chosenClear, ...found, ...held]
+    .filter((o) => {
+      const wrong = ids.has(o.id) ? 'its id is taken' : wrongWith(o, now);
+      if (wrong) left.push(`${o.org}: ${o.title}: ${wrong}`);
+      else ids.add(o.id);
+      return !wrong;
+    })
+    .sort((a, b) => Date.parse(a.closes) - Date.parse(b.closes) || a.id.localeCompare(b.id));
 
   const was = new Set(before.opportunities.map((o) => o.id));
   const is = new Set(opportunities.map((o) => o.id));

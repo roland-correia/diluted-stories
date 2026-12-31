@@ -1,7 +1,7 @@
 // What may be shown. Every rule gives its reason, so the daily report can say why something
 // was left out.
 
-import type { Opportunity } from '../src/lib/opportunities-list.ts';
+import { AREAS, KINDS, type Opportunity } from '../src/lib/opportunities-list.ts';
 import { leastPay, type Pay } from './facts.ts';
 
 const DAY = 86_400_000;
@@ -74,3 +74,24 @@ export function same(a: Pick<Opportunity, 'title' | 'org' | 'closes'>, b: Pick<O
 export const plain = (text: string) => text.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const EMPTY = new Set(['a', 'an', 'and', 'at', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'with', 'x1', 'x2', 'part', 'full', 'time']);
 export const words = (text: string) => new Set(plain(text).split(' ').filter((word) => word && !EMPTY.has(word)));
+
+/**
+ * What is wrong with a finished listing, or nothing. The last look before anything is written:
+ * the website is built from this list, so one bad line must never reach it.
+ */
+export function wrongWith(o: Opportunity, now: number): string | undefined {
+  const text = ['id', 'title', 'org', 'place', 'when', 'pay', 'who', 'deadline', 'url', 'closes', 'checked'] as const;
+  const missing = text.find((field) => typeof o?.[field] !== 'string' || !o[field].trim());
+  if (missing) return `it has no ${missing}`;
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(o.id)) return 'its id is not plain letters and numbers';
+  if (!Object.hasOwn(KINDS, o.kind)) return `"${o.kind}" is not a kind`;
+  if (!Object.hasOwn(AREAS, o.area)) return `"${o.area}" is not a part of the UK`;
+  if (![13, 16, 18].includes(o.minAge)) return `${o.minAge} is not an age group`;
+  if (!o.url.startsWith('https://') || !URL.canParse(o.url)) return 'its link is not a secure one';
+  if (/(?:^|\.)linkedin\.com$/.test(new URL(o.url).hostname)) return 'its link goes to LinkedIn';
+  if (!/T\d\d:\d\d:\d\d[+-]\d\d:\d\d$/.test(o.closes) || !(Date.parse(o.closes) > now)) return 'it has closed, or its deadline makes no sense';
+  if (!/^\d{4}-\d\d-\d\d$/.test(o.checked)) return 'the day it was checked makes no sense';
+  const odd = text.find((field) => /[<>\n]|&(?:amp|nbsp|#\d+);|undefined|NaN/.test(o[field]));
+  if (odd) return `its ${odd} has bits of the page's code in it`;
+  return undefined;
+}

@@ -42,6 +42,12 @@ const lengths = [...counts].map(([questions, ages]) => ({ questions, ages: count
   <p class="lead-big">{big}</p>
   {rest.map((line) => <p class="lead-more">{line}</p>)}
   <p class="lead-more" data-first-time hidden>Your first answer counts. Every answer is explained.</p>
+  <script is:inline>
+    // Before the page paints, so the line doesn't push the rest down. src/scripts/deck.ts keeps it right.
+    try {
+      document.querySelector('[data-first-time]').hidden = Object.keys(JSON.parse(localStorage.getItem('gc-progress') || '{}')).length > 0;
+    } catch (e) {}
+  </script>
   <details class="open-card words">
     <summary>Key words</summary>
     <dl>

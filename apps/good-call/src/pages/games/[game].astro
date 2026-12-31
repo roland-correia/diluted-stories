@@ -61,6 +61,13 @@ const tips = game?.tips ?? ['Work out which kind of question it is before you st
         <label class="game-clock"><input type="checkbox" name="clock" /><span><b>Use a clock</b><small>You can carry on if time runs out.</small></span></label>
         <button class="btn block">Start</button>
       </form>
+      <script is:inline>
+        // In its place from the start, so the tips below it don't jump. src/scripts/games.ts brings it to life.
+        (function (form) {
+          form.hidden = false;
+          form.inert = true;
+        })(document.querySelector('[data-game-setup]'));
+      </script>
       <div class="game-tips">
         <h2>Tips</h2>
         <ul class="signs">{tips.map((tip) => <li>{tip}</li>)}</ul>

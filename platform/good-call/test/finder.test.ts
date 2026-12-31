@@ -8,8 +8,9 @@ import { kindOf, payIn, realPay, SEE, titleOf, whenOf, whoOf } from '../../../ap
 import { find, idOf, shareOut } from '../../../apps/good-call/finder/find.ts';
 import { brave, isAbout, keyOf, look, searchFrom, tavily, type LookedList, type Search } from '../../../apps/good-call/finder/linkedin.ts';
 import { allowedBy, reader, type Read } from '../../../apps/good-call/finder/read.ts';
-import { reasonToLeaveOut, same, type Candidate } from '../../../apps/good-call/finder/rules.ts';
+import { reasonToLeaveOut, same, wrongWith, type Candidate } from '../../../apps/good-call/finder/rules.ts';
 import { fromSchool, isStarter, townOf } from '../../../apps/good-call/finder/schools.ts';
+import live from '../../../apps/good-call/src/data/opportunities-live.json' with { type: 'json' };
 import type { Employer } from '../../../apps/good-call/finder/employers.ts';
 import type { Opportunity } from '../../../apps/good-call/src/lib/opportunities-list.ts';
 
@@ -333,4 +334,35 @@ test('one a person chose is read again each day', async () => {
   const shut = await run({ picked: [listed({ url: 'https://shut.example/job' })], read: async (url) => (url.startsWith('https://shut') ? { status: 403, url, text: '' } : site({ [jobs]: list })(url)) });
   assert.equal(shut.opportunities.length, 1);
   assert.equal(shut.opportunities[0].checked, '2026-12-30', 'and still says when it was last read');
+});
+
+test('the list in the repository is sound, line by line', () => {
+  const made = Date.parse(live.made);
+  for (const o of live.opportunities as Opportunity[]) assert.equal(wrongWith(o, made), undefined, o.id);
+  assert.equal(new Set(live.opportunities.map((o) => o.id)).size, live.opportunities.length, 'no id twice');
+});
+
+test('a bad line is left out, so it can never stop the website being built', async () => {
+  const fine = listed();
+  assert.equal(wrongWith(fine, NOW), undefined);
+  const bad: [Partial<Record<keyof Opportunity, unknown>>, RegExp][] = [
+    [{ title: '' }, /no title/],
+    [{ pay: undefined }, /no pay/],
+    [{ id: '../x' }, /id/],
+    [{ kind: 'gig' }, /kind/],
+    [{ area: 'mars' }, /part of the UK/],
+    [{ minAge: 12 }, /age group/],
+    [{ url: 'http://example.org/job' }, /secure/],
+    [{ url: 'https://uk.linkedin.com/jobs/view/1' }, /LinkedIn/],
+    [{ closes: '2026-12-30T23:59:00+00:00' }, /closed/],
+    [{ closes: 'soon' }, /deadline/],
+    [{ checked: 'today' }, /checked/],
+    [{ title: 'Cook &amp; Cleaner' }, /code/],
+    [{ place: '<b>Leeds</b>' }, /code/],
+  ];
+  for (const [over, why] of bad) assert.match(wrongWith({ ...fine, ...over } as Opportunity, NOW) ?? 'nothing', why, JSON.stringify(over));
+  // The same through a whole run: the good one is published, and the report says why the other isn't.
+  const out = await run({ search: working, picked: [listed({ id: 'kept', url: `${jobs}/gallery-assistant`, area: 'mars' as never })] });
+  assert.ok(out.opportunities.every((o) => o.area !== ('mars' as never)));
+  assert.match(out.report.join('\n'), /not a part of the UK/);
 });

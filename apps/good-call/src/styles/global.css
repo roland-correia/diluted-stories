@@ -460,6 +460,12 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 
 .deck { display: flex; flex-direction: column; flex: 1; }
 .reader-foot { display: flex; flex-direction: column; gap: 0.75rem; padding: 2.5rem 0 calc(6.4rem + env(safe-area-inset-bottom)); }
+/* Until the script has the steps in hand, only the first is shown, so nothing below it jumps
+   into view. If the script never comes, everything appears after five seconds. */
+@media (scripting: enabled) {
+  .deck:not(.js-deck) .deck-card:not(:first-child), .deck:not(.js-deck) + .reader-foot { animation: until-ready 5s step-end both; }
+}
+@keyframes until-ready { from { visibility: hidden; } to { visibility: visible; } }
 .deck-stage { display: flex; flex-direction: column; gap: 2.5rem; padding-top: 0.6rem; touch-action: pan-y; }
 .deck-card { display: flex; flex-direction: column; gap: 1.1rem; scroll-margin-top: 6rem; will-change: transform; }
 .deck-card h2:focus { outline: none; }

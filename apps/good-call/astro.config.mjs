@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { preloadScripts } from './tools/build/preload-scripts.mjs';
 
 // The site is served from dilutedstories.com/projects/good-call/, so every URL
 // has to sit under that base path. Internal links go through href() in
@@ -12,6 +13,7 @@ export default defineConfig({
   // The development toolbar sits over the bottom of the screen, where the flashcard
   // buttons are. It only ever appears in `npm run dev`, never on the live site.
   devToolbar: { enabled: false },
+  integrations: [preloadScripts()],
   build: {
     // One small stylesheet per page: inline it so there is no render-blocking request.
     inlineStylesheets: 'always',

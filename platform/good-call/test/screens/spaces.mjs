@@ -396,7 +396,8 @@ const jobs = {
     await p.click('Money', true);
     await p.click('Library');
     await p.sleep(300);
-    const cards = () => p.js(`[...document.querySelectorAll('[role=button][aria-expanded]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.getAttribute('aria-label')||e.innerText)`);
+    // The folded "For" list isn't a scam, so it is left out of the count.
+    const cards = () => p.js(`[...document.querySelectorAll('[role=button][aria-expanded]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.getAttribute('aria-label')||e.innerText).filter(l=>!l.startsWith('For: '))`);
     const groups = await cards();
     check('seven groups', groups.length === 7, groups.join('|'));
     let n = 0;
@@ -415,12 +416,18 @@ const jobs = {
       await p.sleep(60);
     }
     check('every scam', n === Lib.scams.length, n + ' of ' + Lib.scams.length);
+    let shown = 'Everyone';
     for (const r of ['Teenagers', 'Students', 'Jobseekers', 'Parents', 'Retirees', 'Daters']) {
+      await p.click('For: ' + shown);
+      await p.sleep(80);
       await p.click(r);
+      shown = r;
       await p.sleep(100);
       check('for ' + r, (await cards()).length > 0);
       await look(p, 'scams for ' + r);
     }
+    await p.click('For: ' + shown);
+    await p.sleep(80);
     await p.click('Everyone');
     await p.tap('input');
     await p.type('parcel');
