@@ -5,14 +5,14 @@ uses them as a person would: it taps every space, tab, module, answer, game, art
 setting, and checks what shows, what is saved, that nothing is cut off or wider than the screen, that nothing
 is too small to tap, and that there are no errors.
 
-**12,383 checks passed, 0 failed.**
+**12,738 checks passed, 0 failed.**
 
 | What | Passed | Failed |
 | --- | --- | --- |
 | Website: every page, at three sizes | 363 | 0 |
-| Website: a first visit, a teenager, old addresses | 76 | 0 |
-| App: every space, tab, article, opportunity, scam and setting (375, dark) | 1,022 | 0 |
-| App: every space, tab, article, opportunity, scam and setting (320, light) | 1,022 | 0 |
+| Website: a first visit, a teenager, old addresses | 83 | 0 |
+| App: every space, tab, article, opportunity, scam and setting (375, dark) | 1,176 | 0 |
+| App: every space, tab, article, opportunity, scam and setting (320, light) | 1,176 | 0 |
 | App: every module, start to finish (375, dark, part 0/3) | 612 | 0 |
 | App: every module, start to finish (375, dark, part 1/3) | 615 | 0 |
 | App: every module, start to finish (375, dark, part 2/3) | 623 | 0 |
@@ -29,7 +29,7 @@ is too small to tap, and that there are no errors.
 | App: games, every level, right and wrong: customers,interview (320, light) | 770 | 0 |
 | App: the largest text, roomy and still (320, light) | 50 | 0 |
 | App: a wide screen (1100, dark) | 50 | 0 |
-| App: a school, its classes, codes and pupils (375, dark) | 101 | 0 |
-| App: a school, its classes, codes and pupils (320, light) | 101 | 0 |
+| App: a school, its classes, codes and pupils (375, dark) | 121 | 0 |
+| App: a school, its classes, codes and pupils (320, light) | 121 | 0 |
 
 It does not cover phones: real taps in Expo Go are listed in the README, under "Not tested".
