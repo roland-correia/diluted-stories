@@ -122,8 +122,8 @@ export function fromAdvert(advert: Advert, now: number): Draft | undefined {
   return reasonToLeaveOut(listing, now) ? undefined : { listing, postcode, others: (advert.addresses?.length ?? 1) - 1, confident: Boolean(advert.isDisabilityConfident) };
 }
 
-/** At most this many from one employer, and this many with the same name, so no one fills the list. */
-const FROM_ONE = 6;
+/** At most this many from one employer, and this many of the same job in one part of England, so no one fills the list. */
+const FROM_ONE = 12;
 const ALIKE = 2;
 
 /**
@@ -146,7 +146,7 @@ export function fairShare(drafts: Draft[], looked: LookedList): Candidate[][] {
     return all
       .sort((a, b) => known(b) - known(a) || late(b) - late(a) || a.listing.url.localeCompare(b.listing.url))
       .filter(({ listing }) => {
-        const name = jobKind(listing.title);
+        const name = `${listing.area}/${jobKind(listing.title)}`;
         names.set(name, (names.get(name) ?? 0) + 1);
         return names.get(name)! <= ALIKE;
       })

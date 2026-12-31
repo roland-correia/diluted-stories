@@ -274,11 +274,11 @@ test('apprenticeships are shared out: a few from each employer, and every part o
   const jobs = ['Chef', 'Dental Nurse', 'Plumber', 'Joiner', 'Welder', 'Gardener', 'Cook', 'Driver'];
   const chain = at('london', adverts(30, (i) => ({ employerName: 'A Big Chain', title: jobs[i % 8], closingDate: `2027-01-${10 + (i % 15)}T23:59:59Z` })));
   const [share] = fairShare(chain, {});
-  assert.equal(share.length, 6, 'no more than six from one employer');
+  assert.equal(share.length, 12, 'no more than twelve from one employer');
   assert.ok(share.every((c) => share.filter((d) => d.title === c.title).length <= 2), 'and only two of a kind');
   const small = at('yorkshire', adverts(3, (i) => ({ isDisabilityConfident: i === 2 })));
   const shares = fairShare([...chain, ...small], {});
-  assert.deepEqual(shares.map((all) => [all[0].area, all.length]), [['london', 6], ['yorkshire', 1], ['yorkshire', 1], ['yorkshire', 1]]);
+  assert.deepEqual(shares.map((all) => [all[0].area, all.length]), [['london', 12], ['yorkshire', 1], ['yorkshire', 1], ['yorkshire', 1]]);
   assert.equal(shares[1][0], small[2].listing, 'Disability Confident first');
   // One already looked for keeps its place, so the list doesn't change for no reason; one found on LinkedIn goes.
   assert.equal(fairShare(small, { [keyOf(small[0].listing)]: { on: '2026-12-31', found: false } })[0][0], small[0].listing);
@@ -396,12 +396,21 @@ test('an employer is looked for once a month, and an answer is only a no when th
   };
   const cook = { ...good, title: 'Cook' };
   const first = await look([good, cook], {}, working, 30, NOW);
-  assert.deepEqual([first.looked[keyOf(good)].found, first.looked[keyOf(cook)].found, first.asked], [false, true, 2], 'one search for both of its jobs');
-  assert.ok(asked[1].includes('Example Gallery') && asked[1].includes('Gallery Assistant') && asked[1].includes('Cook'));
+  assert.deepEqual([first.looked[keyOf(good)].found, first.looked[keyOf(cook)].found, first.asked], [false, true, 1], 'one search for both of its jobs');
+  assert.ok(['Example Gallery', 'Gallery Assistant', 'Cook'].every((words) => asked[0].includes(words)));
   const again = await look([good, cook], first.looked, working, 30, NOW + 86_400_000);
   assert.equal(again.asked, 0);
   assert.equal((await look([good, cook], first.looked, working, 30, NOW + 31 * 86_400_000)).asked, 2, 'only the one not found is due');
 
+  // The same job in ten towns has one answer, so it takes one search.
+  const towns = Array.from({ length: 10 }, (_, i) => ({ ...cook, closes: `2027-02-${10 + i}T23:59:00Z`, place: `Town ${i}` }));
+  const everywhere = await look(towns, {}, working, 30, NOW);
+  assert.deepEqual([everywhere.asked, Object.values(everywhere.looked).filter((l) => l.found).length], [1, 10]);
+  // Nothing found is only believed once the service has shown that it knows LinkedIn: by any
+  // result from there, or by finding a page that certainly is.
+  asked.length = 0;
+  const quiet = await look([good], {}, working, 30, NOW);
+  assert.deepEqual([quiet.asked, asked[1].includes('Wildlife Trusts'), quiet.looked[keyOf(good)].found], [2, true, false]);
   // A service that finds nothing at all, or says no, proves nothing.
   for (const broken of [async () => [], async () => Promise.reject(new Error('the search service answered 401'))] as Search[]) {
     const none = await look([good], {}, broken, 30, NOW);

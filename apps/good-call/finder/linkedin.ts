@@ -106,7 +106,7 @@ export const searchFrom = (env: Record<string, string | undefined>): Search | un
 /** Something that is certainly on LinkedIn. If the service can't find this, its "nothing found" means nothing. */
 const KNOWN = '"The Wildlife Trusts" job';
 
-/** How many of one employer's openings a search asks about. */
+/** How many of one employer's jobs a search asks about. */
 const TOGETHER = 6;
 /** A search gives back this many results at most. */
 const RESULTS = 20;
@@ -122,6 +122,8 @@ export const queryForAll = (list: Pick<Candidate, 'org' | 'title'>[]): string =>
   return tidy(`${query.replace(/,$/, '')} jobs`);
 };
 
+const onLinkedIn = (results: Result[]) => results.some((result) => /\/\/(?:[\w-]+\.)?linkedin\.com\//.test(result.url));
+
 /**
  * Looks for openings on LinkedIn, an employer at a time: those waiting for a first look, in
  * the order given, before those due another. Uses at most `most` searches.
@@ -129,53 +131,48 @@ export const queryForAll = (list: Pick<Candidate, 'org' | 'title'>[]): string =>
 export async function look(list: Candidate[], looked: LookedList, search: Search, most: number, now: number, pause = 0): Promise<{ looked: LookedList; asked: number; problem?: string }> {
   const next: LookedList = { ...looked };
   const on = new Date(now).toISOString().slice(0, 10);
-  const inGroups = (due: Candidate[]): Candidate[][] => {
-    const byOrg = new Map<string, Map<string, Candidate>>();
-    for (const c of due) {
-      const org = plain(c.org);
-      if (!byOrg.has(org)) byOrg.set(org, new Map());
-      // The same job in two towns has one answer.
-      byOrg.get(org)!.set(keyOf(c), c);
-    }
-    return [...byOrg.values()].flatMap((all) => {
-      const each = [...all.values()];
-      return Array.from({ length: Math.ceil(each.length / TOGETHER) }, (_, i) => each.slice(i * TOGETHER, (i + 1) * TOGETHER));
+  /** An employer's openings, by name: the same job in ten towns has one answer. Up to six names to a search. */
+  const inGroups = (due: Candidate[]): Candidate[][][] =>
+    [...Map.groupBy(due, (c) => plain(c.org)).values()].flatMap((all) => {
+      const jobs = [...Map.groupBy(all, (c) => plain(c.title)).values()];
+      return Array.from({ length: Math.ceil(jobs.length / TOGETHER) }, (_, i) => jobs.slice(i * TOGETHER, (i + 1) * TOGETHER));
     });
-  };
   const first = list.filter((c) => !next[keyOf(c)]);
   const again = list.filter((c) => next[keyOf(c)] && !next[keyOf(c)].found && now - Date.parse(next[keyOf(c)].on) >= AGAIN);
   const waiting = [...inGroups(first), ...inGroups(again)];
   let asked = 0;
-  if (!waiting.length || most < 2) return { looked: next, asked };
-  try {
-    asked += 1;
-    if (!(await search(KNOWN)).some((result) => /\/\/(?:[\w-]+\.)?linkedin\.com\//.test(result.url))) return { looked: next, asked, problem: 'it could not find a page that is certainly on LinkedIn, so its answers were not used' };
-  } catch (error) {
-    return { looked: next, asked, problem: (error as Error).message };
-  }
+  // Nothing found only means something once the service has shown it knows LinkedIn's pages.
+  let works = false;
   while (waiting.length && asked < most) {
     const group = waiting.shift()!;
-    if (pause) await new Promise((resolve) => setTimeout(resolve, pause));
+    if (pause && asked) await new Promise((resolve) => setTimeout(resolve, pause));
     let results: Result[];
     try {
-      results = await search(queryForAll(group));
       asked += 1;
+      results = await search(queryForAll(group.map(([c]) => c)));
+      works ||= onLinkedIn(results);
+      if (!works) {
+        if (asked >= most) break;
+        asked += 1;
+        works = onLinkedIn(await search(KNOWN));
+        if (!works) return { looked: next, asked, problem: 'it could not find a page that is certainly on LinkedIn, so its answers were not used' };
+      }
     } catch (error) {
       // No answer is not a "no": what is waiting goes on waiting.
       return { looked: next, asked, problem: (error as Error).message };
     }
-    const there = group.filter((c) => results.some((result) => isAbout(c, result, now)));
+    const there = group.filter(([c]) => results.some((result) => isAbout(c, result, now)));
     // An employer that puts some of its apprenticeships on LinkedIn may well put the rest there.
-    const missing = group.filter((c) => !there.includes(c) && !(there.length && isPlenty(c)));
-    for (const c of group) if (!missing.includes(c)) next[keyOf(c)] = { on, found: true };
+    const missing = group.filter((job) => !there.includes(job) && !(there.length && isPlenty(job[0])));
+    for (const job of group) if (!missing.includes(job)) for (const c of job) next[keyOf(c)] = { on, found: true };
     // Every result was about this employer, so there may be more of its jobs than fitted: ask again about fewer at a time.
-    const full = results.length >= RESULTS && results.every((result) => namesOne(group[0].org, plain(`${result.title} ${result.text}`)));
+    const full = results.length >= RESULTS && results.every((result) => namesOne(group[0][0].org, plain(`${result.title} ${result.text}`)));
     if (full && group.length > 1 && missing.length) {
       const half = Math.ceil(missing.length / 2);
       waiting.unshift(...[missing.slice(0, half), missing.slice(half)].filter((part) => part.length));
       continue;
     }
-    for (const c of missing) next[keyOf(c)] = { on, found: false };
+    for (const c of missing.flat()) next[keyOf(c)] = { on, found: false };
   }
   return { looked: next, asked };
 }

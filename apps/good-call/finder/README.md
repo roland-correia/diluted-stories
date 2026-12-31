@@ -22,7 +22,7 @@ website, every three hours at most.
 3. **Look on LinkedIn.** LinkedIn doesn't allow programs to read it, so a search service is asked
    instead (`linkedin.ts`), by the names an employer goes by (`names.ts`). What is found there is
    left out. **Anything not yet looked for is held back, not shown.** One search asks about up to
-   six of an employer's openings. Apprenticeships are many, so a doubtful one is left out, and so
+   six of an employer's jobs, in however many towns. Apprenticeships are many, so a doubtful one is left out, and so
    are all of an employer's when any of them is found.
 4. **Publish.** The nearest deadline first. A page that has closed, gone or changed its date takes
    its listing with it the same day. A page that just didn't open keeps its listings for three days.
@@ -33,8 +33,8 @@ what has gone, what is waiting, and what a person should look at.
 
 ## How many
 
-There are thousands of apprenticeships, so a fair share is chosen: up to six from each employer
-and two with the same name, taking turns between the parts of England, up to 1,500 in all. School
+There are thousands of apprenticeships, so a fair share is chosen: up to twelve from each
+employer and two of the same job in one part of England, taking turns between the parts of England, up to 1,500 in all. School
 jobs take turns between areas in the same way.
 
 What limits the list is the month's searches. Before each run Tavily is asked how many are left.
