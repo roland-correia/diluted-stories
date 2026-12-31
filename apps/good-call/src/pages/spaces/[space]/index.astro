@@ -6,7 +6,7 @@ import ModuleCard from '../../../components/ModuleCard.astro';
 import StageArt from '../../../components/StageArt.astro';
 import SpaceShell from '../../../components/SpaceShell.astro';
 import { agesText } from '../../../lib/ages';
-import { groupIcon } from '../../../lib/explore';
+import { groupArt } from '../../../lib/group-art';
 import { groupsIn } from '../../../lib/scenarios';
 import { groupSlug } from '../../../lib/site';
 import { spaces, type Space } from '../../../lib/spaces';
@@ -43,7 +43,7 @@ const groups = (await groupsIn(space.id)).map((group) => ({
         groups.map((group) => (
           <section class:list={['group-card', `hue-${space.id}`]} id={group.id} aria-labelledby={`${group.id}-title`} data-group={group.id} data-ages={group.ages}>
             <div class="stage">
-              <StageArt icon={groupIcon(group.set)} />
+              <StageArt art={groupArt[group.set]} />
               <div class="stage-words">
                 <h2 class="stage-name" id={`${group.id}-title`}>{group.name}</h2>
                 <span class="stage-note" data-group-done={group.set} />

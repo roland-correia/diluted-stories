@@ -118,7 +118,7 @@ const firstFew = [...new Set(AGE_BANDS.flatMap(({ age }) => matching(opportuniti
       )
     }
 
-    {channel === 'games' && <GameList />}
+    {channel === 'games' && <GameList space={space.id} />}
     {channel === 'library' && <ScamLibrary />}
     {channel === 'community' && <Community space={space} />}
   </SpaceShell>

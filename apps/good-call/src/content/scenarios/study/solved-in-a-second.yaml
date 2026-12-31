@@ -1,0 +1,21 @@
+set: study
+category: ai
+order: 2
+minAge: 13
+title: "Solved in a second"
+topic: "Learning with AI"
+draft: false
+scene: bedroom
+situation: "You're stuck on a maths question for homework. Your school lets you use an AI tool, and it could solve it in a second."
+question: "What is the best call?"
+options:
+  - text: "Copy the answer, and move on."
+    call: risky
+    why: "The homework gets done, and you learn nothing from it. In the exam, you won't have the tool."
+  - text: "Ask it for a hint, then do the rest yourself."
+    call: best
+    why: "In a trial with nearly a thousand pupils, those whose chatbot gave them answers did 17% worse, once it was taken away, than those who never had one. A chatbot that gave hints mostly avoided that."
+  - text: "Get the whole answer, then try one like it on your own."
+    call: okay
+    why: "Seeing it worked out can help, if you really do the second one. That's the part that's easy to skip."
+principle: "Ask AI for a hint, not the answer. The part you do yourself is the part you learn."

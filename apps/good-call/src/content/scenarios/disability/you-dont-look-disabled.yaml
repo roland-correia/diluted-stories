@@ -1,0 +1,21 @@
+set: disability
+category: access
+order: 2
+minAge: 13
+title: "\"You don't look disabled\""
+topic: "Hidden disabilities"
+draft: false
+scene: shop
+situation: "A man walks out of the accessible toilet. Your friend says, loudly, \"Nothing wrong with him.\""
+question: "What is the best call?"
+options:
+  - text: "Change the subject."
+    call: okay
+    why: "It ends the moment, but he still heard it, and your friend still believes it."
+  - text: "Agree. People shouldn't use it if they don't need it."
+    call: risky
+    why: "You're guessing, and guesses like that keep people at home. Nobody owes a stranger their medical history."
+  - text: "Say quietly that you can't always see a disability."
+    call: best
+    why: "Many conditions don't show, from bowel disease to epilepsy. One calm sentence is enough to make your friend think, and to stop the man having to explain himself."
+principle: "You can't see most disabilities. Give people the benefit of the doubt."

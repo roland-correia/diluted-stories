@@ -39,7 +39,7 @@ export const FALLBACK_NAME = 'You';
 // Points are earned by answering and by finishing modules, and for now they are
 // simply collected. Turning them into real donations to charities is planned but
 // not released: until it is, nothing on the site may suggest that points are donated.
-export const POINTS = { best: 10, okay: 5, risky: 2, moduleComplete: 20, followThrough: 15, dailyMix: 10 } as const;
+export const POINTS = { best: 10, okay: 5, risky: 2, moduleComplete: 20, followThrough: 15, dailyMix: 10, weeklyChallenge: 20 } as const;
 
 /** Questions a day that count as a good session: about five minutes. */
 export const DAILY_GOAL = 5;
@@ -63,6 +63,8 @@ export interface Facts {
   habitsDone: number;
   /** Days on which the daily mix of games was finished (src/lib/games/practice.ts). */
   mixes: number;
+  /** Weekly challenges finished. */
+  challenges: number;
 }
 
 export interface Achievement {
@@ -181,6 +183,14 @@ export const achievements: Achievement[] = [
     praise: 'Five short sessions. Little and often is what makes it stick.',
     icon: 'grid',
     test: (f) => f.mixes >= 5,
+  },
+  {
+    id: 'challenger',
+    name: 'Challenger',
+    goal: 'Finish the weekly challenge in 4 different weeks.',
+    praise: 'Four challenges, each on something different.',
+    icon: 'target',
+    test: (f) => f.challenges >= 4,
   },
   {
     id: 'make-it-yours',

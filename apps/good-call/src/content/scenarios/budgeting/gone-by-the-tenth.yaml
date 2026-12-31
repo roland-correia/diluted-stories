@@ -1,0 +1,21 @@
+set: budgeting
+category: planning
+order: 1
+minAge: 13
+title: "Gone by the tenth"
+topic: "Budgeting"
+draft: false
+scene: bedroom
+situation: "You get paid on the 28th. It's the 10th, you have £30 left, and you can't say where the rest went."
+question: "What is the best call?"
+options:
+  - text: "Use your overdraft until payday and sort it out next month."
+    call: risky
+    why: "An overdraft is borrowing, and most charge interest. Next month starts with less money, so the same thing happens sooner."
+  - text: "Go through your bank app and write down what it went on."
+    call: best
+    why: "You can't plan money you can't see. Twenty minutes with last month's payments usually shows two or three things you didn't expect, and those are the easiest to change."
+  - text: "Give yourself a strict limit for next month."
+    call: okay
+    why: "A limit is a good idea, but a number with nothing behind it is a guess. Look at what you really spend first, then choose a limit you can keep."
+principle: "Look back before you plan forward. A budget starts with what you really spend."

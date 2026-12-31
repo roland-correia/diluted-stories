@@ -82,6 +82,14 @@ export const art = {
     <path d="M118 116h60a8 8 0 0 1 8 8v54a8 8 0 0 1-8 8h-60a8 8 0 0 1-8-8v-54a8 8 0 0 1 8-8z" fill="#fff6ea" ${line}/>
     <path d="M126 172v-14M148 172v-28M170 172v-42" ${thin}/>`,
 
+  // A cup, for having a go.
+  challenge: `
+    <path d="M58 40H36c-6 0-10 4-10 10 0 24 14 40 40 42M142 40h22c6 0 10 4 10 10 0 24-14 40-40 42" ${thin}/>
+    <path d="M54 22h92v52c0 30-18 50-46 50S54 104 54 74z" fill="#fff6ea" ${line}/>
+    <path d="M100 44l8.5 17.2 19 2.8-13.7 13.4 3.2 18.9-17-8.9-17 8.9 3.2-18.9L72.5 64l19-2.8z" fill="#ffd25e" ${line}/>
+    <path d="M88 122h24v28H88z" fill="#ffd25e" ${line}/>
+    <path d="M62 150h76a8 8 0 0 1 8 8v26H54v-26a8 8 0 0 1 8-8z" fill="#ff7d92" ${line}/>`,
+
   // The top of a hill, with more ahead.
   journey: `
     <path d="M4 190c22-54 44-84 66-84 26 0 38 48 60 48 16 0 26-20 38-20 12 0 22 22 28 56z" fill="#5fbb8e" ${line}/>

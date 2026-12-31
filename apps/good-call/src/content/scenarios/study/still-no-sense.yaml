@@ -1,0 +1,21 @@
+set: study
+category: revision
+order: 4
+minAge: 13
+title: "Still no sense"
+topic: "Getting unstuck"
+draft: false
+scene: school
+situation: "You've copied out your physics notes three times. One part still makes no sense."
+question: "What is the best call?"
+options:
+  - text: "Show a teacher the exact line where you get lost."
+    call: best
+    why: "A good question starts with where you're stuck. Teachers hear this every day, and it often takes them two minutes."
+  - text: "Look for someone who explains it another way."
+    call: okay
+    why: "A new explanation can be all it takes. If it still doesn't click, ask a person, who can see where you went wrong."
+  - text: "Learn it by heart, and hope it doesn't come up."
+    call: risky
+    why: "You might get a mark for repeating it. Most questions ask you to use it, and that needs it to make sense."
+principle: "Being stuck isn't failing. Find the exact line where it stops making sense, and ask about that."

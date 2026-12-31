@@ -1,0 +1,21 @@
+set: budgeting
+category: debt
+order: 1
+minAge: 16
+title: "Unopened"
+topic: "Facing a debt"
+draft: false
+scene: kitchen
+situation: "There are five letters on the side that you haven't opened. You know what they're about, and your stomach drops each time you see them."
+question: "What is the best call?"
+options:
+  - text: "Leave them until payday, when you can do something."
+    call: risky
+    why: "Waiting feels kinder today. Charges can be added while they sit there, and a letter from a court should never be left."
+  - text: "Open them all, and list who, how much and by when."
+    call: best
+    why: "The list is almost always less frightening than the pile. It's also the first thing any adviser will ask for, so you've already started."
+  - text: "Open the newest one and deal with that."
+    call: okay
+    why: "One is better than none. But the most serious one may be further down, and some letters have a date you need to act by."
+principle: "Open it, write it down, and tell someone. A debt you can see is one you can deal with."

@@ -1,0 +1,21 @@
+set: disability
+category: adjustments
+order: 1
+minAge: 13
+title: "More time"
+topic: "Exam support"
+draft: false
+scene: school
+situation: "You have dyslexia, and you never finish a test. A teacher says you might be able to get extra time. A friend says that's cheating."
+question: "What is the best call?"
+options:
+  - text: "Leave it. You don't want an unfair advantage."
+    call: risky
+    why: "It takes away a disadvantage, like glasses do. Nobody calls glasses cheating."
+  - text: "Ask who arranges it, and what you could have."
+    call: best
+    why: "Extra time doesn't make a test easier. It lets the test measure what you know, not how fast you read. It has to be set up early, so ask now."
+  - text: "See how the next test goes first."
+    call: okay
+    why: "Finding out more is sensible. But support has to be arranged in advance, so waiting could mean sitting the real exam without it."
+principle: "Fair doesn't mean the same for everyone. It means everyone gets a real chance."

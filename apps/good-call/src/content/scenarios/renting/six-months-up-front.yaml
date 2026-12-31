@@ -1,0 +1,21 @@
+set: renting
+category: finding
+order: 2
+minAge: 16
+title: "Six months up front"
+topic: "Paying in advance"
+draft: false
+scene: meeting
+situation: "You've found a flat, and you start a new job on Monday. You have no payslips yet, so the landlord wants six months' rent before you sign."
+question: "What is the best call?"
+options:
+  - text: "Say you'll pay one month once you've signed, as the law says."
+    call: best
+    why: "They can't take rent before you've signed. After that, one month is the most they can ask for before you move in. Someone who would be your guarantor may be another way to reassure them."
+  - text: "Offer three months' rent, and meet in the middle."
+    call: okay
+    why: "Meeting in the middle is often fair. Here, three months is still more than they're allowed to ask for."
+  - text: "Borrow it from your family, and pay it."
+    call: risky
+    why: "You'd be handing over a lot of money with nothing signed, and a landlord in England isn't allowed to ask for it."
+principle: "Sign first. Then it's one month's rent at most, and the deposit."

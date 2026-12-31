@@ -1,0 +1,21 @@
+set: rights
+category: pay
+order: 3
+minAge: 16
+title: "\"You agreed to it\""
+topic: "Minimum wage"
+draft: false
+scene: shop
+situation: "Your friend Ife is 19 and works in a shop. She isn't an apprentice. She's paid £9.50 an hour, and the minimum for her age is £10.85 until April 2027. Her manager says she agreed to it when she started. She asks what you'd do."
+question: "What is the best call?"
+options:
+  - text: "Show them the government's rates, and ask for what she's owed."
+    call: best
+    why: "Nobody can agree to less than the legal minimum, so it doesn't matter what she signed. If they won't put it right, Acas can tell her what to do next, for free."
+  - text: "Say nothing to them, and start looking for a job that pays more."
+    call: okay
+    why: "She may well find one. But she'd leave money behind that's already hers, and the next person will be paid the same."
+  - text: "Accept it. She did agree to it when she started."
+    call: risky
+    why: "The minimum wage is the law, not an offer. An agreement to be paid less than that doesn't count."
+principle: "The minimum wage goes by your age, and it changes each April. Check it once a year."

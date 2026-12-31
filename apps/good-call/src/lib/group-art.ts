@@ -1,0 +1,239 @@
+// The picture for each group of modules and each section, on Search and at the top of its
+// card: one thing that says what the group is about. Drawn for Good Call in the same style
+// as the spaces' own pictures (src/lib/space-art.ts), 200 x 200, for the website and the app.
+
+import type { SetId } from './site';
+
+const INK = '#2a2229';
+const line = `stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"`;
+const thin = `fill="none" ${line}`;
+
+export const groupArt: Record<SetId, string> = {
+  // A question, and a clear yes.
+  consent: `
+    <path d="M40 26h120a18 18 0 0 1 18 18v78a18 18 0 0 1-18 18h-46l-34 34v-34H40a18 18 0 0 1-18-18V44a18 18 0 0 1 18-18z" fill="#fff6ea" ${line}/>
+    <circle cx="100" cy="83" r="36" fill="#5fddb0" ${line}/>
+    <path d="m82 84 13 13 24-28" ${thin}/>`,
+
+  // Two drinks, one table.
+  dating: `
+    <path d="M22 78h62v52a24 24 0 0 1-24 24H46a24 24 0 0 1-24-24z" fill="#ff7d92" ${line}/>
+    <path d="M84 90h8a14 14 0 0 1 0 30h-8" ${thin}/>
+    <path d="M116 78h62v52a24 24 0 0 1-24 24h-14a24 24 0 0 1-24-24z" fill="#ffd25e" ${line}/>
+    <path d="M100 54S76 40 76 26a12 12 0 0 1 24-5 12 12 0 0 1 24 5c0 14-24 28-24 28z" fill="#fff6ea" ${line}/>
+    <path d="M12 174h176" ${thin}/>`,
+
+  // A phone, with a lock on it.
+  online: `
+    <path d="M58 12h84a16 16 0 0 1 16 16v144a16 16 0 0 1-16 16H58a16 16 0 0 1-16-16V28a16 16 0 0 1 16-16z" fill="#7db7ff" ${line}/>
+    <path d="M56 34h88v128H56z" fill="#fff6ea" ${line}/>
+    <path d="M82 92V78a18 18 0 0 1 36 0v14" ${thin}/>
+    <path d="M72 92h56v42H72z" fill="#ffd25e" ${line}/>
+    <path d="M100 108v10" ${thin}/>`,
+
+  // Speaking up.
+  respect: `
+    <path d="M40 78h34v56H40a18 18 0 0 1-18-18V96a18 18 0 0 1 18-18z" fill="#ff7d92" ${line}/>
+    <path d="M74 78l74-42v140l-74-42z" fill="#ffd25e" ${line}/>
+    <path d="M48 134h28l10 44H62z" fill="#e8607a" ${line}/>
+    <path d="M168 84c8 12 8 32 0 44" ${thin}/>`,
+
+  // A laptop, closed to anyone else.
+  porn: `
+    <path d="M42 34h116a10 10 0 0 1 10 10v92H32V44a10 10 0 0 1 10-10z" fill="#7db7ff" ${line}/>
+    <path d="M12 136h176v12a18 18 0 0 1-18 18H30a18 18 0 0 1-18-18z" fill="#fff6ea" ${line}/>
+    <path d="M56 86c22-30 66-30 88 0-22 30-66 30-88 0z" fill="#fff6ea" ${line}/>
+    <circle cx="100" cy="86" r="11" fill="${INK}"/>
+    <path d="M64 118 136 54" ${thin}/>`,
+
+  // A message, on a hook.
+  scams: `
+    <path d="M26 84h128a8 8 0 0 1 8 8v84a8 8 0 0 1-8 8H26a8 8 0 0 1-8-8V92a8 8 0 0 1 8-8z" fill="#fff6ea" ${line}/>
+    <path d="m22 90 68 54 68-54" ${thin}/>
+    <path d="M124 14v92a26 26 0 0 1-52 0l-14 14" fill="none" stroke="${INK}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M124 14v92a26 26 0 0 1-52 0l-14 14" fill="none" stroke="#ff7d92" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="124" cy="16" r="12" fill="#ffd25e" ${line}/>`,
+
+  // Coins, piling up faster than they should.
+  earning: `
+    <path d="M18 146h52v36H18z" fill="#ffd25e" ${line}/>
+    <path d="M74 110h52v72H74z" fill="#ffb84d" ${line}/>
+    <path d="M130 70h52v112h-52z" fill="#ffd25e" ${line}/>
+    <path d="M18 164h52M74 134h52M74 158h52M130 98h52M130 126h52M130 154h52" ${thin}/>
+    <path d="M24 96 92 34M92 34H62M92 34v30" ${thin}/>`,
+
+  // A jar for each job.
+  budgeting: `
+    <path d="M46 28h108v24H46z" fill="#7db7ff" ${line}/>
+    <path d="M52 52h96c18 14 24 28 24 48v64a22 22 0 0 1-22 22H50a22 22 0 0 1-22-22v-64c0-20 6-34 24-48z" fill="#fff6ea" ${line}/>
+    <path d="M29 122h142v42a22 22 0 0 1-22 22H51a22 22 0 0 1-22-22z" fill="#ffd25e" ${line}/>
+    <circle cx="74" cy="112" r="17" fill="#ffb84d" ${line}/>
+    <circle cx="118" cy="104" r="17" fill="#ffd25e" ${line}/>
+    <path d="M56 156h88" ${thin}/>`,
+
+  // A front door, and the key to it.
+  renting: `
+    <path d="M34 92v88h118V92" fill="#fff6ea" ${line}/>
+    <path d="M18 98 93 30l75 68" ${thin}/>
+    <path d="M34 90 93 37l59 53z" fill="#ff9a4d" ${line}/>
+    <path d="M72 180v-46a21 21 0 0 1 42 0v46z" fill="#7db7ff" ${line}/>
+    <circle cx="146" cy="132" r="23" fill="#ffd25e" ${line}/>
+    <circle cx="146" cy="132" r="7" fill="#fff6ea" ${line}/>
+    <path d="M146 155v36M146 176h14M146 190h14" ${thin}/>`,
+
+  // A microphone, and your turn.
+  interview: `
+    <path d="M100 14a34 34 0 0 1 34 34v44a34 34 0 0 1-68 0V48a34 34 0 0 1 34-34z" fill="#ff7d92" ${line}/>
+    <path d="M66 54h30M66 78h30" ${thin}/>
+    <path d="M42 86v8a58 58 0 0 0 116 0v-8M100 152v30M66 184h68" ${thin}/>`,
+
+  // A form, and a pencil.
+  'work-tests': `
+    <path d="M42 30h92a10 10 0 0 1 10 10v136a10 10 0 0 1-10 10H42a10 10 0 0 1-10-10V40a10 10 0 0 1 10-10z" fill="#fff6ea" ${line}/>
+    <path d="M66 16h44a6 6 0 0 1 6 6v20H60V22a6 6 0 0 1 6-6z" fill="#5fddb0" ${line}/>
+    <path d="m52 76 9 9 14-17M92 78h30M52 116l9 9 14-17M92 118h18" ${thin}/>
+    <path d="m172 70 16 16-66 68-24 8 8-24z" fill="#ffd25e" ${line}/>`,
+
+  // A desk lamp, and things filed.
+  administrator: `
+    <path d="M16 132h112v50H16z" fill="#ff9a4d" ${line}/>
+    <path d="M24 96h96v36H24z" fill="#fff6ea" ${line}/>
+    <path d="M58 158h28M44 114h56" ${thin}/>
+    <path d="M160 182V92l-34-32" ${thin}/>
+    <path d="M136 184h48" ${thin}/>
+    <path d="M94 62c0-26 20-44 46-44l10 34-32 30z" fill="#ffd25e" ${line}/>`,
+
+  // A headset, ready to listen.
+  'customer-service': `
+    <path d="M34 112V96a66 66 0 0 1 132 0v16" ${thin}/>
+    <path d="M22 100h34v54H40a18 18 0 0 1-18-18z" fill="#ff9a4d" ${line}/>
+    <path d="M144 100h34v36a18 18 0 0 1-18 18h-16z" fill="#ff9a4d" ${line}/>
+    <path d="M160 154c0 18-14 26-34 26" ${thin}/>
+    <path d="M92 168h30a8 8 0 0 1 8 8v2a8 8 0 0 1-8 8H92a8 8 0 0 1-8-8v-2a8 8 0 0 1 8-8z" fill="#ffd25e" ${line}/>`,
+
+  // What was agreed, signed.
+  rights: `
+    <path d="M36 16h86l40 40v120a10 10 0 0 1-10 10H36a10 10 0 0 1-10-10V26a10 10 0 0 1 10-10z" fill="#fff6ea" ${line}/>
+    <path d="M122 16v40h40" fill="#7db7ff" ${line}/>
+    <path d="M50 60h44M50 86h84M50 112h84M50 152c10-16 18-12 18 0 10-14 20-12 22 0" ${thin}/>
+    <circle cx="150" cy="150" r="28" fill="#5fddb0" ${line}/>
+    <path d="m138 151 9 9 16-19" ${thin}/>`,
+
+  // An open book, with a place kept.
+  study: `
+    <path d="M100 58C80 40 52 34 14 36v118c38-2 66 4 86 22 20-18 48-24 86-22V36c-38-2-66 4-86 22z" fill="#fff6ea" ${line}/>
+    <path d="M100 58v116" ${thin}/>
+    <path d="M36 70c16 0 30 3 42 9M36 96c16 0 30 3 42 9M36 122c16 0 30 3 42 9M122 104c12-6 26-8 42-8M122 130c12-6 26-8 42-8" ${thin}/>
+    <path d="M132 22h30v56l-15-13-15 13z" fill="#ff7d92" ${line}/>`,
+
+  // A bottle.
+  'parent-newborn': `
+    <path d="M84 30c0-10 6-18 16-18s16 8 16 18v14H84z" fill="#ffb84d" ${line}/>
+    <path d="M64 44h72v22H64z" fill="#ffd25e" ${line}/>
+    <path d="M62 66h76c8 10 12 20 12 34v66a20 20 0 0 1-20 20H70a20 20 0 0 1-20-20v-66c0-14 4-24 12-34z" fill="#fff6ea" ${line}/>
+    <path d="M50 116h100v50a20 20 0 0 1-20 20H70a20 20 0 0 1-20-20z" fill="#cfe4ff" ${line}/>
+    <path d="M122 94h28M122 138h28M122 160h28" ${thin}/>`,
+
+  // A rattle.
+  'parent-baby': `
+    <path d="m112 104 52 60" stroke="${INK}" stroke-width="22" stroke-linecap="round"/>
+    <path d="m112 104 52 60" stroke="#ffd25e" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="166" cy="166" r="18" fill="#7db7ff" ${line}/>
+    <circle cx="78" cy="70" r="54" fill="#5fddb0" ${line}/>
+    <path d="M28 52c34 16 66 16 100 0M26 84c34 16 70 16 104 0" ${thin}/>
+    <circle cx="78" cy="82" r="8" fill="${INK}"/>`,
+
+  // A duck, for the bath.
+  'parent-toddler': `
+    <path d="M24 120c0 38 30 60 78 60 46 0 74-24 74-62 0-10-4-18-10-22-8 14-26 20-48 14-8-2-14-6-18-12H40c-10 4-16 12-16 22z" fill="#ffd25e" ${line}/>
+    <circle cx="80" cy="66" r="42" fill="#ffd25e" ${line}/>
+    <path d="M42 62 12 72c4 12 18 16 32 12z" fill="#ff7a3d" ${line}/>
+    <circle cx="70" cy="56" r="6" fill="${INK}"/>
+    <path d="M98 134c10 14 34 14 44-2" ${thin}/>`,
+
+  // Paint, and something to paint with.
+  'parent-preschool': `
+    <path d="M96 22c52 0 86 32 86 72 0 30-22 40-42 38-14-2-24 6-20 20 4 16-8 28-28 28-46 0-76-34-76-78s34-80 80-80z" fill="#fff6ea" ${line}/>
+    <circle cx="62" cy="84" r="14" fill="#ff7d92" ${line}/>
+    <circle cx="98" cy="56" r="14" fill="#ffd25e" ${line}/>
+    <circle cx="140" cy="80" r="14" fill="#7db7ff" ${line}/>
+    <circle cx="64" cy="128" r="14" fill="#5fddb0" ${line}/>`,
+
+  // A school bag.
+  'parent-school': `
+    <path d="M76 38V28a16 16 0 0 1 16-16h16a16 16 0 0 1 16 16v10" ${thin}/>
+    <path d="M44 88a50 50 0 0 1 50-50h12a50 50 0 0 1 50 50v80a18 18 0 0 1-18 18H62a18 18 0 0 1-18-18z" fill="#7db7ff" ${line}/>
+    <path d="M44 118H30a8 8 0 0 0-8 8v34a8 8 0 0 0 8 8h14M156 118h14a8 8 0 0 1 8 8v34a8 8 0 0 1-8 8h-14" fill="#4f93ea" ${line}/>
+    <path d="M66 112h68v52H66z" fill="#ffd25e" ${line}/>
+    <path d="M66 130h68M100 124v14M74 80h52" ${thin}/>`,
+
+  // Headphones.
+  'parent-teen': `
+    <path d="M30 122v-20a70 70 0 0 1 140 0v20" fill="none" stroke="${INK}" stroke-width="20" stroke-linecap="round"/>
+    <path d="M30 122v-20a70 70 0 0 1 140 0v20" fill="none" stroke="#ff7d92" stroke-width="10" stroke-linecap="round"/>
+    <path d="M36 108h18a10 10 0 0 1 10 10v52a10 10 0 0 1-10 10H36a22 22 0 0 1-22-22v-28a22 22 0 0 1 22-22z" fill="#ffd25e" ${line}/>
+    <path d="M164 108h-18a10 10 0 0 0-10 10v52a10 10 0 0 0 10 10h18a22 22 0 0 0 22-22v-28a22 22 0 0 0-22-22z" fill="#ffd25e" ${line}/>`,
+
+  // A home, with someone's place in it.
+  'parent-adoption': `
+    <path d="M38 90h124v88a8 8 0 0 1-8 8H46a8 8 0 0 1-8-8z" fill="#fff6ea" ${line}/>
+    <path d="M14 98 94 26a9 9 0 0 1 12 0l80 72-13 14-73-66-73 66z" fill="#5fddb0" ${line}/>
+    <path d="M100 162s-32-17-32-39a17 17 0 0 1 32-8 17 17 0 0 1 32 8c0 22-32 39-32 39z" fill="#ff7d92" ${line}/>`,
+
+  // A plant, looked after.
+  'parent-you': `
+    <path d="M100 122V62" ${thin}/>
+    <path d="M100 96C60 98 36 78 34 44c40-2 64 18 66 52z" fill="#5fddb0" ${line}/>
+    <path d="M100 76c-2-34 20-58 62-62 4 40-20 62-62 62z" fill="#3fbf8f" ${line}/>
+    <path d="M52 122h96l-10 56a10 10 0 0 1-10 8H72a10 10 0 0 1-10-8z" fill="#ffd25e" ${line}/>
+    <path d="M42 108h116a6 6 0 0 1 6 6v18H36v-18a6 6 0 0 1 6-6z" fill="#ffb84d" ${line}/>`,
+
+  // A placard: equal.
+  racism: `
+    <path d="M92 118h16v68H92z" fill="#ffb84d" ${line}/>
+    <path d="M32 18h136a10 10 0 0 1 10 10v82a10 10 0 0 1-10 10H32a10 10 0 0 1-10-10V28a10 10 0 0 1 10-10z" fill="#fff6ea" ${line}/>
+    <path d="M66 54h68M66 86h68" fill="none" stroke="#ff7d92" stroke-width="18" stroke-linecap="round"/>`,
+
+  // A way in, for everyone.
+  disability: `
+    <path d="M14 180h172L186 96z" fill="#5fddb0" ${line}/>
+    <path d="M120 128V40h66v56" fill="#fff6ea" ${line}/>
+    <path d="M138 58h30v28h-30z" fill="#7db7ff" ${line}/>
+    <path d="M30 140 116 98M30 140v24M72 120v32" ${thin}/>
+    <circle cx="52" cy="64" r="26" fill="#ffd25e" ${line}/>
+    <path d="m41 65 8 8 14-17" ${thin}/>`,
+};
+
+export const sectionArt = {
+  // Something to play with.
+  games: `
+    <path d="M62 60h76c30 0 48 24 50 60 2 34-10 50-26 50-18 0-26-28-42-28H80c-16 0-24 28-42 28-16 0-28-16-26-50 2-36 20-60 50-60z" fill="#ffd25e" ${line}/>
+    <path d="M62 86v32M46 102h32" ${thin}/>
+    <circle cx="128" cy="112" r="9" fill="#ff7d92" ${line}/>
+    <circle cx="150" cy="90" r="9" fill="#5fddb0" ${line}/>
+    <path d="M100 60V42c0-12 8-20 22-20" ${thin}/>`,
+
+  // A door, open.
+  opportunities: `
+    <path d="M44 20h96v162H44z" fill="#2a2229" ${line}/>
+    <path d="M60 36h64v146H60z" fill="#ffe9a8"/>
+    <path d="M44 20l62 26v154l-62-18z" fill="#ff9a4d" ${line}/>
+    <circle cx="92" cy="118" r="6" fill="${INK}"/>
+    <path d="M12 182h176" ${thin}/>
+    <path d="M160 64h26M156 40l18-18M158 90l18 16" ${thin}/>`,
+
+  // Looking things up.
+  library: `
+    <path d="M24 36h62c10 0 14 6 14 14v120c0-8-6-14-14-14H24z" fill="#fff6ea" ${line}/>
+    <path d="M176 36h-62c-10 0-14 6-14 14v120c0-8 6-14 14-14h62z" fill="#fff6ea" ${line}/>
+    <path d="M42 66h38M42 90h38M42 114h24" ${thin}/>
+    <circle cx="134" cy="94" r="30" fill="#7db7ff" ${line}/>
+    <path d="m156 118 28 32" fill="none" stroke="${INK}" stroke-width="14" stroke-linecap="round"/>`,
+
+  // Something to read.
+  articles: `
+    <path d="M30 28h112a8 8 0 0 1 8 8v140H40a18 18 0 0 1-18-18V36a8 8 0 0 1 8-8z" fill="#fff6ea" ${line}/>
+    <path d="M150 74h26a6 6 0 0 1 6 6v78a18 18 0 0 1-18 18h-14z" fill="#ffd25e" ${line}/>
+    <path d="M42 52h48v42H42z" fill="#ff7d92" ${line}/>
+    <path d="M106 56h24M106 82h24M42 116h88M42 142h88" ${thin}/>`,
+} as const;

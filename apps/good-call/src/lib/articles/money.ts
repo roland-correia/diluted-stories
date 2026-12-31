@@ -1,0 +1,488 @@
+// Articles for Money. Facts read from their sources on the day in `checked`.
+
+import type { Article } from './types';
+
+const day = '2026-12-31';
+
+export const money: Article[] = [
+  {
+    id: 'one-month-worked-out',
+    icon: 'coins',
+    title: 'A budget, worked out line by line',
+    summary: 'A budget is one sum: what comes in, take away what goes out. Here is a whole month with real numbers, so you can swap in yours.',
+    spaces: ['money'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'What comes in',
+        text: [
+          'Ash is 19, lives with family and works part-time in a shop. Ash is made up, but the sums are the ones you would do.',
+          'Take-home pay is £190 a week. To turn a weekly amount into a monthly one, multiply by 52 and divide by 12. That makes about £823 a month.',
+          'It is more than four times £190, because most months are a little longer than four weeks.',
+        ],
+      },
+      {
+        heading: 'What goes out every month',
+        list: ['Money to family for board: £200', 'Food and lunches: £140', 'Bus pass: £70', 'Phone: £15', 'Music and films: £22'],
+        after: 'That comes to £447.',
+      },
+      {
+        heading: 'What only comes up sometimes',
+        text: [
+          'These are the costs that break a budget, because nobody writes them down. Add up a year of them, then divide by 12.',
+          'Ash counts £180 for birthdays and presents, £240 for clothes and £120 for a trip. That is £540 a year, or £45 a month.',
+        ],
+      },
+      {
+        heading: 'What is left',
+        text: [
+          '£823 take away £447 and £45 leaves £331. That is about £76 a week for going out, saving and everything else.',
+          'If your answer is below zero, more is going out than coming in. Look first at what you could change this month. If you cannot cover the basics, StepChange gives free debt advice on 0800 138 1111.',
+        ],
+      },
+      {
+        heading: 'Make it yours',
+        dos: ['Look at last month in your bank app, not in your memory.', 'If your pay changes, use a low month.', 'Do it again when something changes, such as a new job or a new bill.'],
+        donts: ['Do not aim for perfect. Close is good enough to start.', 'Do not leave out the fun. A budget with none in it rarely lasts.'],
+      },
+    ],
+    sources: [
+      { name: 'StepChange: How to make a budget', url: 'https://www.stepchange.org/debt-info/how-to-make-a-budget.aspx' },
+    ],
+    module: 'budgeting/planning',
+    game: 'budget',
+  },
+  {
+    id: 'first-payslip',
+    icon: 'paper',
+    title: 'Your first payslip, and where the money went',
+    summary: 'Your pay before anything comes off is called gross. What reaches your bank is called net. The lines in between are mostly tax, National Insurance and a pension.',
+    spaces: ['money', 'work'],
+    minAge: 16,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'Income Tax',
+        text: [
+          'Most people can earn £12,570 in a tax year before they pay any. A tax year runs from 6 April to 5 April. After that, the first rate is 20% in England, Wales and Northern Ireland. Scotland sets its own rates.',
+          'You only pay it on the part above £12,570, never on the whole lot.',
+        ],
+      },
+      {
+        heading: 'National Insurance',
+        text: [
+          'You pay this from the age of 16, and it goes by what you earn in each week or month. In 2026 to 2027 most employees pay nothing on the first £242 a week, then 8% on what is above it, up to £967.',
+          'So on £300 in one week, you would pay 8% of £58. That is £4.64.',
+          'It can come off even if you pay no Income Tax. That is not a mistake.',
+        ],
+      },
+      {
+        heading: 'Your tax code',
+        text: [
+          'The code tells your employer how much you can earn before tax. In 2026 to 2027 most people with one job have 1257L.',
+          'If yours ends in W1, M1, X or NONCUM, it is an emergency code. That often happens when you start a job and your new employer does not have your details. It is usually temporary, but you could pay too much until it is fixed.',
+        ],
+        list: ['Give your new employer the P45 from your last job.', 'If you never got one, ask your old employer for it.', 'Check your code in your personal tax account on GOV.UK.'],
+      },
+      {
+        heading: 'Pension',
+        text: [
+          'If you are 22 or over and earn at least £10,000 a year, your employer has to put you in a pension and pay into it too. You can choose to leave, but you would give up what they pay in.',
+          'Younger, or earning less? You can usually still ask to join.',
+        ],
+      },
+      {
+        heading: 'If a line looks wrong',
+        text: ['Ask whoever runs payroll, in writing, and keep the reply. Most mistakes are simple ones, and they can be put right. Acas gives free advice about pay at work in England, Scotland and Wales on 0300 123 1100.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Income Tax rates and Personal Allowances', url: 'https://www.gov.uk/income-tax-rates' },
+      { name: 'GOV.UK: National Insurance rates and categories', url: 'https://www.gov.uk/national-insurance-rates-letters' },
+      { name: 'GOV.UK: Tax codes', url: 'https://www.gov.uk/tax-codes' },
+      { name: 'GOV.UK: Workplace pensions', url: 'https://www.gov.uk/workplace-pensions' },
+    ],
+    module: 'rights/pay',
+    game: 'payslip',
+  },
+  {
+    id: 'student-loans',
+    icon: 'rise',
+    title: 'Student loans: what you really pay back',
+    summary: 'What you repay depends on what you earn, not on how much you borrowed. If you earn less than the threshold, you repay nothing.',
+    spaces: ['money'],
+    minAge: 16,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'How it works',
+        text: [
+          'If you start your first degree now and get your loan from Student Finance England, you will be on Plan 5. You repay 9% of what you earn above £25,000 a year, before tax. It comes out of your pay, like tax does.',
+          'The earliest you start is the April after you leave.',
+        ],
+      },
+      {
+        heading: 'With real numbers',
+        list: [
+          'Earn £25,000 or less: you repay nothing.',
+          'Earn £28,000: you repay 9% of £3,000. That is £270 a year, or about £22 a month.',
+          'Earn £33,300: you repay about £62 a month.',
+        ],
+        after: 'If your pay drops below the threshold, or you stop working, repayments stop by themselves.',
+      },
+      {
+        heading: 'The part people find worrying',
+        text: [
+          'Interest is added even while you are earning too little to repay. It is 4.1% on Plan 5 at the moment. The total can look frightening, but it does not change what you pay each month.',
+          'Whatever is left on Plan 5 is written off 40 years after the April you were first due to repay.',
+          'A student loan does not appear on your credit report. A mortgage lender may still ask about it, because it affects what you can afford each month.',
+        ],
+      },
+      {
+        heading: 'Before you pay extra',
+        text: ['You can pay more whenever you like, and nobody will charge you for it. You might not gain from it, though, if your loan would have been written off anyway. Look at when yours ends before you decide.'],
+      },
+      {
+        heading: 'If you are not from England',
+        text: ['Loans from Scotland, Wales and Northern Ireland work in the same way, but on other plans with other thresholds. Your online account tells you which plan you are on. Thresholds change every April.'],
+      },
+    ],
+    sources: [{ name: 'GOV.UK: Repaying your student loan', url: 'https://www.gov.uk/repaying-your-student-loan' }],
+    module: 'budgeting/borrowing',
+  },
+  {
+    id: 'buy-now-pay-later-rules',
+    icon: 'card',
+    title: 'Buy now, pay later: what you can expect since July 2026',
+    summary: 'Most interest-free pay-later lenders now have to follow rules. They must check that you can afford it, tell you the cost first, and help if you struggle.',
+    spaces: ['money'],
+    minAge: 16,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'What changed',
+        text: [
+          'Since 15 July 2026, the Financial Conduct Authority (FCA) has regulated interest-free credit that you pay back within a year, in 12 payments or fewer.',
+          'The rules apply when the lender is a different company from the shop. That is how most pay-later buttons at a checkout work.',
+        ],
+      },
+      {
+        heading: 'What the lender now has to do',
+        list: [
+          'Check that you can afford to pay it back before you agree.',
+          'Tell you first how much you are borrowing, when you pay, how much each time, and what a late fee would be.',
+          'Contact you if you miss a payment, and explain what it means.',
+          'Support you if you are struggling.',
+          'Look into a complaint. If you are not happy with the answer, you can go to the Financial Ombudsman Service.',
+        ],
+      },
+      {
+        heading: 'If what you bought goes wrong',
+        text: ['You may be able to get your money back from the lender. The same law that protects credit card shoppers, Section 75, now applies here too.'],
+      },
+      {
+        heading: 'What is not covered',
+        list: ['Credit that comes from the shop itself.', 'Anything you agreed to before 15 July 2026.'],
+      },
+      {
+        heading: 'Before you tap the button',
+        dos: ['Look the lender up on the FCA Firm Checker. A few are still working under temporary permission, which the FCA also lists.', 'Add up everything you already owe this way. Three small plans can make one big month.', 'Set a reminder a day before each payment.'],
+        donts: ['Do not use it because the shop offers it first. It is still borrowing.', 'Do not borrow somewhere else to keep up with it.'],
+      },
+    ],
+    sources: [{ name: 'FCA: Buy Now Pay Later', url: 'https://www.fca.org.uk/consumers/buy-now-pay-later' }],
+    module: 'budgeting/borrowing',
+    game: 'deals',
+  },
+  {
+    id: 'cannot-pay-a-bill',
+    icon: 'help',
+    title: 'Cannot pay a bill? What to say, and who to ring',
+    summary: 'Get in touch before the date, not after it. You can ask for a plan, a pause or a smaller payment, and free advice is there if there is more than one bill.',
+    spaces: ['money'],
+    minAge: 16,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'Why early is easier',
+        text: [
+          'After one or two missed payments you mostly get reminders, though charges can be added. After three or four, it goes on your credit file. After that it can be passed to a debt collector or go to court.',
+          'You can step in at any point. It is simply easier at the start.',
+        ],
+      },
+      {
+        heading: 'Words you can use',
+        list: [
+          'I cannot pay this in full on the 1st. I can pay £10 now. Can we agree a plan for the rest?',
+          'Can you pause my payments while I get advice?',
+          'Do you have a hardship fund, and how do I apply?',
+          'Could you send me what we agreed in writing?',
+        ],
+      },
+      {
+        heading: 'If it is gas or electricity',
+        text: ['Ask your supplier for a payment plan, a payment break or lower payments, and ask about hardship funds. If you need help with that:'],
+        list: ['England: Citizens Advice, 0808 144 8844', 'Scotland: Energyadvice.scot, 0808 196 8660', 'Wales: Advicelink Cymru, 0800 702 2020'],
+      },
+      {
+        heading: 'If there is more than one',
+        text: [
+          'StepChange is a charity and its debt advice is free, online or on 0800 138 1111.',
+          'In England and Wales, a debt adviser can apply for Breathing Space. For up to 60 days, companies cannot contact you about the debts in it or add interest. You still need to make your repayments during that time. Scotland has something similar, called a debt moratorium.',
+        ],
+      },
+      {
+        heading: 'Who not to turn to',
+        text: ['A loan shark lends money illegally, often at very high interest. If you have borrowed from one, you have done nothing wrong. You can report them without giving your name.'],
+        list: ['England: 0300 555 2222', 'Wales: 0300 123 3311', 'Scotland: 0800 074 0878', 'Northern Ireland: 0300 123 6262'],
+      },
+    ],
+    sources: [
+      { name: 'StepChange: How companies collect debt', url: 'https://www.stepchange.org/debt-info/debt-collection/priority-debts.aspx' },
+      { name: 'Ofgem: Get help with your energy bills', url: 'https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/get-help-your-home-or-business-energy-bills' },
+      { name: 'GOV.UK: Options for dealing with your debts', url: 'https://www.gov.uk/options-for-dealing-with-your-debts' },
+      { name: 'GOV.UK: Report a loan shark', url: 'https://www.gov.uk/report-loan-shark' },
+    ],
+    module: 'budgeting/debt',
+  },
+  {
+    id: 'savings-accounts-and-isas',
+    icon: 'jar',
+    title: 'Savings accounts and ISAs, in plain words',
+    summary: 'An ISA is a savings or investment account where you pay no tax on what you make. For small savings, an ordinary account may do the job just as well.',
+    spaces: ['money'],
+    minAge: 16,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'Do you need an ISA?',
+        text: [
+          'Savings pay you interest. Depending on what you earn, you may be able to make up to £1,000 of interest a year without paying tax on it, even outside an ISA. You would need a lot of savings to reach that.',
+          'So for a first pot of money, look at the interest rate and how quickly you can get your money out. The name on the account matters less.',
+        ],
+      },
+      {
+        heading: 'The kinds of ISA',
+        list: [
+          'Cash ISA: works like a savings account.',
+          'Stocks and shares ISA: your money is invested, so it can go down as well as up.',
+          'Innovative finance ISA: money lent out through certain firms. You could lose it.',
+          'Lifetime ISA: for a first home, or for after 60.',
+        ],
+        after: 'You need to be 18 to open one, and you can put in up to £20,000 a tax year across them all. Under 18, a parent can open a Junior ISA for you.',
+      },
+      {
+        heading: 'Read this before a Lifetime ISA',
+        text: [
+          'You can open one from 18 until you turn 40, and put in up to £4,000 a year. The government adds 25%, so £800 becomes £1,000.',
+          'If you take it out for anything except a first home or life after 60, you usually pay a 25% charge on everything you take. On that £1,000 the charge is £250, which leaves you £750. That is less than you put in.',
+          'For a first home, it has to cost £450,000 or less, and you need to have had the account for at least 12 months.',
+        ],
+      },
+      {
+        heading: 'Moving one',
+        text: ['To change to a better ISA, ask the new provider to transfer it. If you take the money out yourself and pay it in again, it can lose its tax-free place.'],
+      },
+      {
+        heading: 'Is it safe?',
+        text: ['Savings with an authorised UK bank, building society or credit union are protected up to £120,000 for each person, for each firm. Investments can still lose value. That protection does not stop them going down.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Individual Savings Accounts', url: 'https://www.gov.uk/individual-savings-accounts' },
+      { name: 'GOV.UK: Lifetime ISA', url: 'https://www.gov.uk/lifetime-isa' },
+      { name: 'GOV.UK: Tax on savings interest', url: 'https://www.gov.uk/apply-tax-free-interest-on-savings' },
+      { name: 'FSCS: Banks, building societies and credit unions', url: 'https://www.fscs.org.uk/what-we-cover/banks-building-societies-credit-unions/' },
+    ],
+    module: 'budgeting/saving',
+  },
+  {
+    id: 'renting-your-first-home',
+    icon: 'home',
+    title: 'Renting your first home in England: the rules since May 2026',
+    summary: 'Tenancies now roll on with no end date, and a landlord needs a valid reason to ask you to leave. There are limits on what you can be asked to pay up front.',
+    spaces: ['money'],
+    minAge: 16,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'Before you sign',
+        list: [
+          'The advert has to give one exact rent. A landlord or agent cannot ask for more, or accept a higher offer.',
+          'They can ask for up to one week of rent to hold the place for you.',
+          'They cannot ask for rent before you have signed. After that, they can ask for one month at most before you move in.',
+          'They cannot turn you down because you get benefits or have children.',
+          'They have to check that you have the right to rent in England. They must check everyone.',
+        ],
+      },
+      {
+        heading: 'Your deposit',
+        text: ['It can be up to five weeks of rent, if the rent is under £50,000 a year. Your landlord has to put it in an approved scheme within 30 days. When you leave, you should get it back within 10 days of agreeing how much.'],
+      },
+      {
+        heading: 'While you live there',
+        list: [
+          'Rent can go up once a year at most, and not in the first year. You should get two months of notice, on a form called 4A.',
+          'Your landlord looks after the structure, the heating and the hot water. Report a problem in writing.',
+          'They should give you at least 24 hours of notice before a visit.',
+          'You can ask to keep a pet. They have 28 days to answer, and need a good reason to say no.',
+          'Keep paying the rent, even if you are waiting for a repair. Stopping could put your home at risk.',
+        ],
+      },
+      {
+        heading: 'Leaving',
+        text: [
+          'To leave, give your notice in writing. Your agreement says how much, and it cannot be more than two months. If it does not say, give two months. A landlord needs a reason the law accepts, and has to give notice too, usually two to four months. "No-fault" notices under section 21 have ended.',
+          'If you are asked to leave, get advice before you go. Shelter and Citizens Advice both help for free.',
+        ],
+      },
+      {
+        heading: 'When it is different',
+        text: ['These rules are for most people who rent from a private landlord in England. Lodgers, student halls and council homes have other rules, and so do Scotland, Wales and Northern Ireland.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Assured periodic tenancies, a guide for tenants', url: 'https://www.gov.uk/assured-periodic-tenancies-tenants' },
+      { name: 'GOV.UK: Renters\' Rights Act, an overview for tenants', url: 'https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants' },
+      { name: 'GOV.UK: Private renting', url: 'https://www.gov.uk/private-renting' },
+    ],
+    module: 'renting/finding',
+  },
+  {
+    id: 'why-anyone-can-be-scammed',
+    icon: 'hook',
+    title: 'Why anyone can be scammed',
+    summary: 'Scams work on feelings, not on intelligence. Once you know the feeling they are pushing, the trick is easier to see.',
+    spaces: ['money'],
+    minAge: 13,
+    published: '2026-12-30',
+    checked: '2026-12-30',
+    parts: [
+      {
+        heading: 'What scammers push on',
+        list: [
+          'Hurry. "Your account closes in ten minutes." There is no time to think, and that is the point.',
+          'Fear. A fine, a crime, a child in trouble.',
+          'Trust. A bank, the police, a famous face, or a friend whose account was taken over.',
+          'Hope. A job, a partner, a win, a way out of debt.',
+          'Secrecy. "Do not tell anyone, not even your bank."',
+        ],
+      },
+      {
+        heading: 'One habit that beats most of them',
+        text: ['Stop, and check another way. Close the message or put the phone down. Then contact the bank, the company or the person yourself, using a number or website you already know. Anyone genuine will understand.'],
+      },
+      {
+        heading: 'Why learning the tricks helps',
+        text: ['Researchers have tested showing people common tricks before they meet them. A review of 42 studies found a small, steady gain: people got better at telling false information from true, and trusted true information a little more, not less. Those studies looked at false information in general, not only scams, but it is the same idea behind our Scams modules and the scam library.'],
+      },
+      {
+        heading: 'If someone you know was caught',
+        dos: ['Say "I am glad you told me."', 'Help them ring the bank straight away.'],
+        donts: ['Do not ask how they could fall for it.', 'Do not take over their money or their phone without asking.'],
+      },
+    ],
+    sources: [
+      { name: 'Stop! Think Fraud: how to spot fraud', url: 'https://stopthinkfraud.campaign.gov.uk/how-to-spot-fraud/' },
+      { name: 'Journal of Medical Internet Research, 2023: psychological inoculation, a meta-analysis', url: 'https://www.jmir.org/2023/1/e49255' },
+    ],
+    module: 'scams/tricks',
+  },
+  {
+    id: 'first-hour-after-a-scam',
+    icon: 'clock',
+    title: 'If you have just been scammed: what to do first',
+    summary: 'Call your bank now, on 159 or the number on your card. Then change your passwords, and then report it.',
+    spaces: ['money'],
+    minAge: 13,
+    published: '2026-12-30',
+    checked: '2026-12-30',
+    parts: [
+      {
+        heading: 'Straight away',
+        list: [
+          'Call your bank. For most UK banks you can dial 159, which takes you to your bank safely.',
+          'Stop talking to the person. Do not warn them.',
+          'If they were on your computer or phone, turn off its internet connection.',
+          'Change the password on your email first, then your bank and anything that shared the same password.',
+        ],
+      },
+      {
+        heading: 'Getting your money back',
+        text: [
+          'If you were tricked into sending a bank transfer from one UK account to another, your bank has to consider paying you back. The rule started on 7 October 2024. It covers up to £85,000, and you have 13 months from the last payment to claim.',
+          'Most claims should be settled within five working days, though a bank can take up to 35 if it needs more information. A bank can keep back up to £100, but not if you are vulnerable. If you paid by card, ask the bank about getting the payment reversed.',
+        ],
+      },
+      {
+        heading: 'Report it',
+        list: [
+          'In England, Wales or Northern Ireland: Report Fraud, online or on 0300 123 2040.',
+          'In Scotland: Police Scotland on 101.',
+          'Forward a scam text to 7726, and a scam email to report@phishing.gov.uk.',
+        ],
+      },
+      {
+        heading: 'Watch for the second scam',
+        text: ['People who have lost money are often contacted again by someone offering to get it back for a fee. That is the same scam with a new face. Nobody genuine calls out of the blue to do this.'],
+      },
+      {
+        heading: 'Be kind to yourself',
+        text: ['Feeling ashamed is common, and it is not your fault. Victim Support is free on 08 08 16 89 111, day or night, whether or not you have told the police.'],
+      },
+    ],
+    sources: [
+      { name: 'Stop! Think Fraud: reporting fraud', url: 'https://stopthinkfraud.campaign.gov.uk/reporting-fraud/' },
+      { name: 'Payment Systems Regulator: refunds for authorised push payment scams', url: 'https://www.psr.org.uk/our-work/app-scams/' },
+      { name: 'Stop Scams UK: 159', url: 'https://stopscamsuk.org.uk/159' },
+      { name: 'Age UK: AI scams', url: 'https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/ai-scams/' },
+      { name: 'Victim Support', url: 'https://www.victimsupport.org.uk/' },
+    ],
+    module: 'scams/help',
+  },
+  {
+    id: 'ai-voices-and-faces',
+    icon: 'sparkle',
+    title: 'AI voices and faces: check the request, not the picture',
+    summary: 'Fakes can now look and sound perfect. So stop looking for mistakes, and look at what you are being asked to do.',
+    spaces: ['money', 'relationships'],
+    minAge: 13,
+    published: '2026-12-30',
+    checked: '2026-12-30',
+    parts: [
+      {
+        heading: 'What has changed',
+        text: [
+          'It used to be good advice to ask someone on a video call to turn their head or wave a hand. Age UK now warns that fakes can pass those tests. Spelling mistakes have mostly gone from scam messages too.',
+          'That means seeing or hearing someone no longer proves who they are.',
+        ],
+      },
+      {
+        heading: 'What still works',
+        list: [
+          'Look at the request. Money, codes, passwords and secrecy are the warning signs, however real the person seems.',
+          'Hang up and ring back on a number you already have.',
+          'Agree a family safe word, and ask for it if a call feels wrong.',
+          'Be wary of any investment sold by a famous face online. Check the firm with the Financial Conduct Authority first.',
+        ],
+      },
+      {
+        heading: 'Protect your own voice and face',
+        text: ['Scammers can copy people from what they post. Think about who can see your videos. If your bank uses your voice to log you in and that worries you, you can ask it to turn that off.'],
+      },
+    ],
+    sources: [
+      { name: 'Age UK: AI scams', url: 'https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/ai-scams/' },
+      { name: 'Financial Conduct Authority: ScamSmart', url: 'https://www.fca.org.uk/scamsmart' },
+    ],
+    module: 'scams/impostors',
+  },
+];

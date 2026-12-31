@@ -1,0 +1,141 @@
+// "Signals": small moments with friends, family and people you like, and what they tell you.
+// Suitable from 13: nothing here is sexual, and nothing is described in detail.
+
+import { bankOf } from './written';
+
+export const signalSkills: Record<string, string> = {
+  yes: 'Noticing a real yes',
+  pressure: 'Spotting pressure',
+  boundaries: 'Saying no, and hearing it',
+  repair: 'Putting things right',
+  support: 'Being there for someone',
+};
+
+export const signalBank = bankOf('signals', 'What is the best thing to do?', [
+  {
+    id: 'hug', level: 1, skill: 'boundaries',
+    scene: 'You go to hug a friend. They step back and say, "I\'m not really a hugger."',
+    best: ['Smile and say, "No problem"', 'You heard it, and you didn\'t make it awkward. That makes them feel safe with you.'],
+    okay: ['Say sorry several times', 'You mean well, but now they have to look after your feelings. Once is enough.'],
+    risky: ['Hug them anyway. It\'s only a hug', 'It is their body, so it is their choice, even for something small.'],
+    tip: 'How you take a small no tells people how you\'d take a big one.',
+  },
+  {
+    id: 'if-you-cared', level: 1, skill: 'pressure',
+    scene: 'Someone you like wants a photo you don\'t want to send. They write, "If you cared about me, you would."',
+    ask: 'What is that message doing?',
+    best: ['Putting pressure on you', 'It turns a no into a test of whether you care. You can care about somebody and still say no.'],
+    okay: ['Being a bit needy', 'Perhaps. But it is also using your feelings to change your answer, and that has a name: pressure.'],
+    risky: ['Giving you a compliment', 'A compliment doesn\'t need anything back.'],
+    tip: '"If you loved me" is never a reason. A no is a whole answer.',
+  },
+  {
+    id: 'quiet', level: 1, skill: 'support',
+    scene: 'A friend who is usually loud has been quiet all week.',
+    best: ['Find a calm moment and ask, "How are you, really?"', 'It shows that you noticed, and gives them room to say as much or as little as they like.'],
+    okay: ['Send them something funny', 'It is kind, and it may help. It doesn\'t tell them that you noticed, though.'],
+    risky: ['Ask the group chat what\'s wrong with them', 'Now everyone is talking about them. Ask the person first.'],
+    tip: 'You don\'t need to fix it. Noticing is often enough.',
+  },
+  {
+    id: 'birthday', level: 1, skill: 'repair',
+    scene: 'You forgot your best friend\'s birthday. It was two days ago.',
+    best: ['"I forgot your birthday, and I\'m sorry. Can I take you for lunch on Saturday?"', 'It says what you did, says sorry, and does something about it.'],
+    okay: ['"Happy belated birthday!"', 'It is better than nothing, but it skips the part they may be hurt about.'],
+    risky: ['Say nothing, and hope they don\'t mention it', 'They noticed. Saying nothing makes it look as if you don\'t mind.'],
+    tip: 'A good sorry has three parts: what I did, sorry, and what I\'ll do now.',
+  },
+  {
+    id: 'maybe', level: 1, skill: 'yes',
+    scene: 'You ask someone to dance. They look at the floor and say, "Um, maybe later."',
+    ask: 'What is that?',
+    best: ['A no, said gently', 'Many people find it hard to say no out loud. "Maybe later", with no eye contact, usually means no.'],
+    okay: ['Something to ask about again in five minutes', 'They heard you the first time. If they want to, they know where you are.'],
+    risky: ['A yes, but shy', 'A yes looks like a yes. If you have to talk yourself into it, it isn\'t one.'],
+    tip: 'If it isn\'t clearly a yes, treat it as a no.',
+  },
+  // ---------------------------------------------------------------- medium
+  {
+    id: 'passcode', level: 2, skill: 'pressure',
+    scene: 'Your boyfriend or girlfriend wants the code to your phone. "If you\'ve got nothing to hide, why not?"',
+    best: ['"I trust you, and I\'d like my phone to stay private."', 'It is calm and clear. Wanting some privacy doesn\'t mean that you have a secret.'],
+    okay: ['"Only if you give me yours."', 'It feels fair, but now neither of you has any privacy, and the pressure worked.'],
+    risky: ['Give it to them, to keep the peace', 'The peace may not last. Checking up tends to grow once it starts.'],
+    tip: 'Trust is what you have when you can\'t check.',
+  },
+  {
+    id: 'group-photo', level: 2, skill: 'support',
+    scene: 'Someone posts an embarrassing photo of Ellie in the group chat. People are laughing.',
+    best: ['Don\'t pass it on. Ask them to take it down, and message Ellie', 'You stop it spreading, and Ellie knows that somebody is on their side.'],
+    okay: ['Leave the chat', 'You aren\'t part of it any more. But Ellie is still in it, on their own.'],
+    risky: ['Add a laughing face. It\'s only a joke', 'Every laugh makes it bigger. Ellie will read them all later.'],
+    tip: 'One person saying "take it down" is often all it takes.',
+  },
+  {
+    id: 'cancelled', level: 2, skill: 'support',
+    scene: 'Your friend has cancelled on you three times this month, each time at the last minute.',
+    best: ['"I miss you. Is everything all right?"', 'It says how you feel, and leaves room for a reason you haven\'t thought of.'],
+    okay: ['Stop asking, and wait for them', 'It gives them space, but they may think that you\'ve given up on them.'],
+    risky: ['"Wow. Thanks for nothing, again."', 'You are hurt, and that is fair. But if they are struggling, they\'ll hide it now.'],
+    tip: 'Ask before you decide what it means.',
+  },
+  {
+    id: 'only-joking', level: 2, skill: 'repair',
+    scene: 'You made a joke about a friend\'s weight. They went red and left early.',
+    ask: 'What would you send?',
+    best: ['"What I said was unkind, and I\'m sorry. I won\'t do it again."', 'It names what you did, and makes no excuses.'],
+    okay: ['"Are you OK? You left early."', 'It is kind to ask. But they may be waiting for you to say that you know why.'],
+    risky: ['"Sorry if you were offended. I was only joking."', '"If you were offended" puts the problem on them.'],
+    tip: 'Say sorry for what you did, not for how they took it.',
+  },
+  {
+    id: 'hands', level: 2, skill: 'yes',
+    scene: 'You are holding hands at the cinema. They were happy to at first. Now their hand has gone stiff, and they are leaning away.',
+    best: ['Let go, and quietly ask, "Is this OK?"', 'People can change their mind, and their body often says so before they do.'],
+    okay: ['Let go, and say nothing', 'Letting go is right. A word would tell them that it is fine to have changed their mind.'],
+    risky: ['Carry on. They said yes earlier', 'A yes can end at any time. What matters is how they feel now.'],
+    tip: 'Keep checking. Yes earlier isn\'t yes now.',
+  },
+  // ---------------------------------------------------------------- hard
+  {
+    id: 'just-us', level: 3, skill: 'pressure',
+    scene: 'Your friend\'s new partner sulks whenever your friend sees anyone else. "I just love you so much. I want it to be us."',
+    ask: 'What does it sound like?',
+    best: ['Control, dressed up as love', 'Love makes your life bigger. If somebody\'s world is getting smaller, that is a warning sign.'],
+    okay: ['Jealousy, which will pass', 'It is jealousy. But if they are giving up their friends to avoid the sulking, it is already working.'],
+    risky: ['Real love', 'It feels strong, so it is easy to mistake. Someone who loves you is glad you have friends.'],
+    tip: 'Stay in touch with a friend whose world is shrinking. You may be the one they call.',
+  },
+  {
+    id: 'location', level: 3, skill: 'boundaries',
+    scene: 'You turn off location sharing for an evening. Your partner texts, "Where are you? Why is it off? Turn it on."',
+    best: ['"I\'m fine, and I\'m out with friends. I don\'t want to share it all the time. Can we talk tomorrow?"', 'It tells them that you\'re safe, says what you want, and picks a better time to talk.'],
+    okay: ['Turn it on, and talk about it another day', 'It stops the messages. But it teaches them that asking harder works.'],
+    risky: ['Turn your phone off for two days', 'The worry and the argument will both be bigger. Unless you feel unsafe, a clear message is better.'],
+    tip: 'Sharing where you are should be a choice, every time.',
+  },
+  {
+    id: 'scared', level: 3, skill: 'support',
+    scene: 'A friend tells you that they are scared of their partner. "Promise you won\'t tell anyone."',
+    best: ['"I believe you, and it isn\'t your fault. I can\'t promise that, but I\'ll help you to find someone who can help."', 'It gives them the two things people most need to hear, and it doesn\'t leave the two of you on your own with it.'],
+    okay: ['Promise, and keep checking on them', 'You want to keep their trust. But if they are in danger, you may need to break that promise.'],
+    risky: ['Go and have it out with their partner', 'It could put your friend in more danger when you have gone home.'],
+    tip: 'Under 19, Childline is on 0800 1111. For adults, the National Domestic Abuse Helpline is on 0808 2000 247. If someone is in danger now, call 999.',
+  },
+  {
+    id: 'keeps-asking', level: 3, skill: 'boundaries',
+    scene: 'You told someone that you don\'t want to go out with them. Every few days they ask again, very politely.',
+    best: ['"I\'ve said no, and it won\'t change. Please stop asking."', 'It is clear, and it leaves no gap to try again. If they carry on, tell someone you trust, and keep the messages.'],
+    okay: ['"I\'m just really busy at the moment."', 'It is easier to say, but it sounds like "ask me later", so they will.'],
+    risky: ['Say yes once, so that they stop', 'You\'d be doing something you don\'t want to, and it shows that asking works.'],
+    tip: 'Being asked nicely again and again is still not being listened to.',
+  },
+  {
+    id: 'midnight', level: 3, skill: 'repair',
+    scene: 'It is midnight. You and a friend are arguing by text, and each message is sharper than the last.',
+    best: ['"I care about sorting this out. I\'m tired, and I\'ll say it badly. Can I ring you tomorrow?"', 'It stops the fight without walking away from the friend.'],
+    okay: ['Stop answering', 'It stops you making it worse, but they may lie awake wondering what it means.'],
+    risky: ['Send one last message that settles it', 'It never settles it. Nobody has won an argument by text at midnight.'],
+    tip: 'Say when you\'ll come back to it. Then come back to it.',
+  },
+]);

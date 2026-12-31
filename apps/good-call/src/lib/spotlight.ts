@@ -1,0 +1,66 @@
+// "This week" on Home: the challenge, then an article, a game and an opportunity, chosen
+// for the visitor's age (src/lib/week.ts). The website and the app both use it, so both show
+// the same ones. A new thing says so, and new things go first.
+
+import { suits } from './ages';
+import type { Article } from './articles';
+import type { Space, SpaceId } from './spaces';
+import { timeLeft } from './today';
+import { challengeGame, isNew, openingsOfWeek, pickOfWeek } from './week';
+import type { Game } from './games/index';
+import type { GameId } from './games/types';
+import type { Opportunity } from './opportunities';
+
+/** Something that may be picked: only what the card needs, as Home carries them all. */
+export interface Pick {
+  id: string;
+  title: string;
+  /** What is under the title, unless it depends on the day. */
+  note: string;
+  path: string;
+  /** Whose colour it wears. */
+  hue: SpaceId;
+  icon: string;
+  minAge: number;
+  /** The day it came out, or for an opportunity when it opens and closes. */
+  added?: string;
+  opens?: string;
+  closes?: string;
+}
+export interface Picks {
+  articles: Pick[];
+  games: Pick[];
+  openings: Pick[];
+}
+export interface Card extends Pick {
+  section: 'articles' | 'games' | 'opportunities';
+  /** "New article", "Game", "Opportunity": what it is. */
+  kind: string;
+}
+
+export const article = (a: Article, minutes: number, icon: string): Pick => ({ id: a.id, title: a.title, note: `${minutes} min read`, path: `/articles/${a.id}/`, hue: a.spaces[0], icon, minAge: a.minAge, added: a.published });
+export const game = (g: Game, space: Space): Pick => ({ id: g.id, title: g.name, note: g.blurb, path: `/games/${g.id}/`, hue: g.space, icon: g.icon, minAge: space.minAge, added: g.added });
+export const opening = (o: Opportunity, hue: SpaceId, icon: string): Pick => ({ id: o.id, title: o.title, note: o.org, path: `/spaces/work/opportunities/#${o.id}`, hue, icon, minAge: o.minAge, opens: o.opens, closes: o.closes });
+
+/** This week's for someone this age. There is no challenge if its game isn't among theirs, as a school may leave a space out. */
+export function chosen(picks: Picks, age: number, now = new Date()): { challenge?: { id: GameId; name: string; hue: SpaceId }; cards: Card[] } {
+  const mine = (list: Pick[]) => list.filter((pick) => suits(pick, age));
+  const id = challengeGame(now);
+  const challenge = picks.games.find((g) => g.id === id);
+  const read = pickOfWeek(mine(picks.articles), (a) => a.added!, now);
+  // Not the one the challenge is about, and not the words: those are for after some modules.
+  const play = pickOfWeek(mine(picks.games).filter((g) => g.id !== id && !g.id.startsWith('words-')), (g) => g.added!, now);
+  const apply = openingsOfWeek(mine(picks.openings) as (Pick & { closes: string })[], now)[0];
+  const kind = (name: string, added: string) => (isNew(added, now) ? `New ${name.toLowerCase()}` : name);
+  return {
+    challenge: challenge && { id, name: challenge.title, hue: challenge.hue },
+    cards: [
+      ...(read ? [{ ...read, section: 'articles' as const, kind: kind('Article', read.added!) }] : []),
+      ...(play ? [{ ...play, section: 'games' as const, kind: kind('Game', play.added!) }] : []),
+      ...(apply ? [{ ...apply, section: 'opportunities' as const, kind: 'Opportunity', note: `${apply.note}. ${timeLeft(apply.closes, now)}` }] : []),
+    ],
+  };
+}
+
+/** Under the challenge's name: what it is, or how it went. */
+export const challengeText = (done?: { right: number; of: number }): string => (done ? `You got ${done.right} of ${done.of}. New one on Monday` : 'Six questions, from easy to hard');

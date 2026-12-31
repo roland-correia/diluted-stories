@@ -1,0 +1,21 @@
+set: rights
+category: pay
+order: 2
+minAge: 16
+title: "Six hours short"
+topic: "Checking a payslip"
+draft: false
+scene: office
+situation: "Your payslip says 30 hours. You worked 36."
+question: "What is the best call?"
+options:
+  - text: "Mention it to your manager the next time you're both on shift."
+    call: okay
+    why: "It's a start, and it may be enough. A chat is easy to forget, though, and it leaves you with nothing in writing."
+  - text: "Leave it. You don't want to seem difficult."
+    call: risky
+    why: "Asking to be paid for hours you worked isn't difficult. Left alone, the same mistake can happen every month."
+  - text: "Send your manager the dates and hours, and ask for the rest."
+    call: best
+    why: "Most mistakes are only mistakes. A short message with the dates gives them what they need to fix it, and gives you a record that you asked."
+principle: "Keep your own note of the hours you work, and check it against every payslip."

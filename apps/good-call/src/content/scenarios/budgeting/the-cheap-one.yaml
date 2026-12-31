@@ -1,0 +1,21 @@
+set: budgeting
+category: borrowing
+order: 2
+minAge: 16
+title: "The cheap one"
+topic: "Comparing loans"
+draft: false
+scene: desk
+situation: "You need to borrow £300 for a laptop, and you could manage any of these. One is £55 a month for 6 months. One is £32 a month for 12 months. One is \"only £15 a week\" for 30 weeks."
+question: "Which one costs you the least?"
+options:
+  - text: "£32 a month for 12 months."
+    call: okay
+    why: "This comes to £384, so it costs £84. A smaller payment can be the safer choice if £55 would be a stretch, but you pay more for the extra time."
+  - text: "£15 a week for 30 weeks."
+    call: risky
+    why: "This comes to £450, so it costs £150. A weekly price sounds small because it hides the total."
+  - text: "£55 a month for 6 months."
+    call: best
+    why: "You pay back £330 in all, so the loan costs £30. It has the biggest payment and the smallest price."
+principle: "Multiply it out. The payment tells you what it feels like, and the total tells you what it costs."

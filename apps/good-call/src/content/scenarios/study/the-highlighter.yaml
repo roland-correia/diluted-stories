@@ -1,0 +1,21 @@
+set: study
+category: revision
+order: 1
+minAge: 13
+title: "The highlighter"
+topic: "Testing yourself"
+draft: false
+scene: bedroom
+situation: "There's a history test on Friday. You've read the chapter twice and highlighted most of it, and it all looks familiar."
+question: "What is the best call?"
+options:
+  - text: "Read the whole chapter a third time, but more slowly."
+    call: okay
+    why: "It will feel smoother. But in one study, people who read again felt surer, then remembered less a week later than people who had tested themselves."
+  - text: "Leave it there, as you know it now."
+    call: risky
+    why: "It's familiar while the page is in front of you. In the test, it won't be."
+  - text: "Close the book, and write down what you remember."
+    call: best
+    why: "Pulling it out of your memory is what makes it stick. Then check it: the gaps show you exactly what to go back to."
+principle: "If you can say it with the book closed, you know it."

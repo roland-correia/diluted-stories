@@ -1,0 +1,21 @@
+set: renting
+category: living
+order: 2
+minAge: 16
+title: "The mould"
+topic: "Repairs"
+draft: false
+scene: bedroom
+situation: "There's mould on your bedroom wall, and it's spreading. You told your landlord weeks ago, and nothing has happened."
+question: "What is the best call?"
+options:
+  - text: "Stop paying the rent until it's been put right."
+    call: risky
+    why: "It feels fair. But you could lose your home for not paying, even when the repair really is needed."
+  - text: "Send the landlord photos, and ask when it will be fixed."
+    call: best
+    why: "In writing, there's a date and a record. If they still do nothing, the environmental health team at your council can step in."
+  - text: "Clean it off, and open the window more."
+    call: okay
+    why: "It helps for now. If the cause is in the building, though, it will be back, and that repair is your landlord's job."
+principle: "Write it down, keep paying, and go to the council if nothing is done."

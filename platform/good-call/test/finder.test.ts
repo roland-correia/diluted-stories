@@ -105,6 +105,29 @@ test('a title is the name of the job and nothing else', () => {
   assert.equal(titleOf('Conservation Officer x2'), 'Conservation Officer');
   assert.equal(titleOf('SEASONAL IT TECHNICIAN'), 'Seasonal IT Technician');
   assert.equal(titleOf('Cleaner (Ref: ABC123)'), 'Cleaner');
+  // Codes that mean something only to the employer.
+  for (const [advert, shown] of [
+    ['26-0153 Apprentice Maintenance Technician', 'Apprentice Maintenance Technician'],
+    ['Ref: CS01 Customer Service Apprentice', 'Customer Service Apprentice'],
+    ['CC06 Early Years Apprentice', 'Early Years Apprentice'],
+    ['Apprentice Warehouse Assistant - REF 14978', 'Apprentice Warehouse Assistant'],
+    ['Apprentice Teaching Assistant J3519', 'Apprentice Teaching Assistant'],
+    ['Apprentice Fenestration Installer (36507)', 'Apprentice Fenestration Installer'],
+    ['Early Years Educator Level 3 Apprenticeship (ACG 27)', 'Early Years Educator Level 3 Apprenticeship'],
+    ['Childcare Apprenticeship (E)', 'Childcare Apprenticeship'],
+    ['Apprentice LEARNING SUPPORT ASSISTANT', 'Apprentice Learning Support Assistant'],
+    ['lean Manufacturing Apprenticeship', 'Lean Manufacturing Apprenticeship'],
+    ['Commis Chef - live in available', 'Commis Chef - Live in available'],
+    // And what only looks like one.
+    ['2027 Summer Internship', '2027 Summer Internship'],
+    ['Engineering Placement (2027)', 'Engineering Placement (2027)'],
+    ['HGV Driver (C)', 'HGV Driver (C)'],
+    ['Marketing Manager Degree Apprentice (PSCBU)', 'Marketing Manager Degree Apprentice (PSCBU)'],
+    ['iOS Developer', 'iOS Developer'],
+    ['Exam Invigilators – March 2027', 'Exam Invigilators – March 2027'],
+    ['Teaching Assistant KS2', 'Teaching Assistant KS2'],
+  ])
+    assert.equal(titleOf(advert), shown);
   assert.equal(titleOf('Instrumental Learning Team Tutor (Brass, 12 hours'), 'Instrumental Learning Team Tutor');
 });
 
@@ -302,6 +325,8 @@ test('employers and jobs are named as people know them, whatever the advert says
     ['Jacobs U.K. Limited', 'Jacobs UK', '"Jacobs"'],
     ["ST.JAMES'S PLACE PLC", "St. James's Place", '"St. James\'s Place"'],
     ['AtkinsRéalis', 'AtkinsRéalis', '"AtkinsRéalis"'],
+    ['Tees Esk and Wear Valleys nhs Foundation Trust', 'Tees Esk and Wear Valleys NHS Foundation Trust', '"Tees Esk and Wear Valleys NHS Foundation Trust"'],
+    ["James Hargreaves(Plumbers'Merchants)Limited", "James Hargreaves (Plumbers' Merchants)", '"James Hargreaves (Plumbers\' Merchants)"'],
   ];
   for (const [advert, shown, asked] of employers) assert.deepEqual([employerOf(advert), askedAs(employerOf(advert))], [shown, asked]);
   const jobs: [string, string, string, string, string | undefined][] = [
@@ -313,6 +338,9 @@ test('employers and jobs are named as people know them, whatever the advert says
     ['Civil Engineering, Apprenticeship Level 3, Water, Leeds', 'A Builder', 'Leeds, Yorkshire', 'LS1 1AA', 'Civil Engineering, Apprenticeship Level 3, Water'],
     ['Trade Supplier apprentice, Chelmsford 06LL', 'A Shop', 'Chelmsford, East of England', 'CM1 1AA', 'Trade Supplier Apprentice'],
     ['Chef (LS1 1AA)', 'A Hotel', 'Leeds, Yorkshire', 'LS1 1AA', 'Chef Apprentice'],
+    ['HR Apprentice (Sea Support Services)', 'Sea Support Services', 'Hull, Yorkshire', 'HU1 1AA', 'HR Apprentice'],
+    ['Butcher Apprentice at Smith and Sons Ltd', 'Smith and Sons', 'Leeds, Yorkshire', 'LS1 1AA', 'Butcher Apprentice'],
+    ['Catering Apprentice (Level 2)', 'A Hotel', 'Leeds, Yorkshire', 'LS1 1AA', 'Catering Apprentice (Level 2)'],
     ['Apprenticeship - Leeds', 'A Shop', 'Leeds, Yorkshire', 'LS1 1AA', undefined],
   ];
   for (const [advert, org, place, postcode, shown] of jobs) assert.equal(jobName(advert, org, place, postcode), shown);

@@ -240,7 +240,8 @@ export function pointsEarned(progress = readProgress(), profile = readProfile())
   for (const answer of Object.values(progress)) points += POINTS[answer.call];
   for (const state of moduleStates(progress)) if (state.complete) points += POINTS.moduleComplete;
   points += habitsDone(profile) * POINTS.followThrough;
-  points += readGames().mixes.length * POINTS.dailyMix;
+  const games = readGames();
+  points += games.mixes.length * POINTS.dailyMix + Object.keys(games.challenges).length * POINTS.weeklyChallenge;
   return points;
 }
 
@@ -265,6 +266,7 @@ export function facts(): Facts {
     customised: profile.customised,
     habitsDone: habitsDone(profile),
     mixes: readGames().mixes.length,
+    challenges: Object.keys(readGames().challenges).length,
   };
 }
 

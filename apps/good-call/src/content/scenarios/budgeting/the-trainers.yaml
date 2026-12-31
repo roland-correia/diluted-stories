@@ -1,0 +1,21 @@
+set: budgeting
+category: saving
+order: 3
+minAge: 13
+title: "The trainers"
+topic: "Emergency savings"
+draft: false
+scene: shop
+situation: "You've put £200 aside for emergencies. Trainers you've wanted all year are in the sale for £90."
+question: "What is the best call?"
+options:
+  - text: "Leave it alone, and start a second pot for things you want."
+    call: best
+    why: "An emergency fund works because it's there on the bad day. A separate pot lets you have the trainers too, a bit later, without feeling guilty."
+  - text: "Take the £90, and pay back £15 a week."
+    call: okay
+    why: "You have a plan to put it back, which is better than most. For six weeks, though, one broken phone would leave you short."
+  - text: "Buy them. You can always save it again."
+    call: risky
+    why: "That's true, but an emergency doesn't wait. This is how borrowing usually starts."
+principle: "Give each pot a job. It's easier to leave money alone when you know what it's for."

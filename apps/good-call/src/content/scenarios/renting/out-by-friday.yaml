@@ -1,0 +1,21 @@
+set: renting
+category: leaving
+order: 3
+minAge: 16
+title: "Out by Friday"
+topic: "Being told to leave"
+draft: false
+scene: street
+situation: "Your landlord rings. He's selling the flat, and he wants you out by Friday."
+question: "What is the best call?"
+options:
+  - text: "Ask for another month to find somewhere."
+    call: okay
+    why: "It buys some time. But you'd be bargaining for weeks, when the law gives you months."
+  - text: "Pack tonight, and sleep on a friend's sofa for now."
+    call: risky
+    why: "Once you've gone, it's much harder to go back. If he threatens you or changes the locks, that can be a crime, and Shelter can tell you what to do."
+  - text: "Stay where you are, and get free advice today."
+    call: best
+    why: "To sell, he has to give you notice in writing, usually four months, and not in your first year. Even then, only a court can make you leave. Shelter and Citizens Advice are free."
+principle: "\"Out by Friday\" isn't notice. Stay, and ask for advice the same day."

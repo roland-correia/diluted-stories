@@ -202,13 +202,13 @@ await Promise.all([
       console.log(p.errors);
     }
   }),
-  run('today', async () => {
-    // The opening under Today: first in the list and open, until they choose what to see.
+  run('opening', async () => {
+    // The opening under This week: first in the list and open, until they choose what to see.
     const p = await b.page({ width: 320, age: 'adult', dark: true });
     await p.go('/');
-    const title = await p.js(`document.querySelector('.today-card[href*="/opportunities/#"] b')?.textContent`);
+    const title = await p.js(`document.querySelector('.week-card[href*="/opportunities/#"] b')?.textContent`);
     ok(Boolean(title), 'an opening on Home');
-    await p.tap('.today-card[href*="/opportunities/#"]');
+    await p.tap('.week-card[href*="/opportunities/#"]');
     await p.sleep(700);
     const list = () => p.js(`[...document.querySelectorAll('[data-opp-list] > li:not([hidden]) [data-opp]')].map(e=>[e.id,e.querySelector('.opp-title').textContent,e.open])`);
     const [first, ...rest] = await list();
@@ -269,17 +269,25 @@ await Promise.all([
     await p.go('/search/');
     const tiles = await p.js(`[...document.querySelectorAll('.tile')].filter(e=>e.checkVisibility()).map(e=>e.getAttribute('href'))`);
     ok(tiles.length >= 20 && new Set(tiles).size === tiles.length, 'a tile for everything, once: ' + tiles.length);
-    ok(await p.js(`[...document.querySelectorAll('.tile img')].every(e=>e.src.includes('/cast/'))`), 'nobody on Search can be chosen');
+    ok(await p.js(`[...document.querySelectorAll('.tile')].filter(e=>e.checkVisibility()).every(e=>e.querySelector('svg')&&!e.querySelector('img')&&e.querySelector('small').textContent.length>9)`), 'a drawing and a line on each, and no faces');
+    ok(await p.js(`[...document.querySelectorAll('.shelves')].filter(e=>e.checkVisibility()).length===1`), 'one list of topics, for their age');
     await p.go('/');
     await p.tap('[data-surprise]');
     await p.sleep(700);
     ok(await p.js(`Boolean(document.querySelector('[data-deck]'))`), 'surprise opens a module: ' + await p.js('location.pathname'));
-    for (const word of ['interview', 'scams', 'friends', 'consent', 'racism', 'toddler', 'hug', 'payslip']) {
+    for (const word of ['interview', 'scams', 'friends', 'consent', 'racism', 'toddler', 'hug', 'payslip', 'landlords', 'tantrum', 'saturday job']) {
       await p.go('/search/?q=' + word);
-      ok(await p.js(`[...document.querySelectorAll('[data-words]')].some(e=>e.checkVisibility())&&!document.querySelector('.tile').checkVisibility()`), 'finds ' + word);
+      ok(await p.js(`[...document.querySelectorAll('[data-words]')].some(e=>e.checkVisibility())&&![...document.querySelectorAll('.tile')].some(e=>e.checkVisibility())`), 'finds ' + word);
     }
     await p.go('/search/?q=zzqx');
-    ok(await p.js(`document.querySelector('[data-no-results]').checkVisibility()&&document.querySelector('.wall').parentElement.checkVisibility()`), 'nothing found, and the wall');
+    ok(await p.js(`document.querySelector('[data-no-results]').checkVisibility()&&[...document.querySelectorAll('.wall')].some(e=>e.checkVisibility())`), 'nothing found, and the topics');
+    ok(await p.js(`document.querySelector('[data-help-now]').hidden`), 'no help card for an ordinary word');
+    await p.go('/search/?q=interveiw');
+    ok(await p.js(`document.querySelector('[data-search-instead]').innerText==='Showing results for interview'&&[...document.querySelectorAll('.module-card')].some(e=>e.checkVisibility())`), 'puts the spelling right, and says so');
+    await p.go('/search/?q=rent');
+    ok(await p.js(`[...document.querySelectorAll('.module-card')].filter(e=>e.checkVisibility()).every(e=>!e.classList.contains('hue-parenting'))`), 'rent is not in parenting');
+    await p.go('/search/?q=my+dad+hits+me');
+    ok(await p.js(`(()=>{const h=document.querySelector('[data-help-now]');return h.checkVisibility()&&h.querySelectorAll('a[href^="tel:"]').length===2&&!document.querySelector('[data-no-results]').checkVisibility()&&![...document.querySelectorAll('.wall')].some(e=>e.checkVisibility())})()`), 'someone in trouble sees who to call');
     if (p.errors.length) {
       bad++;
       console.log(p.errors);

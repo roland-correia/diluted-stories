@@ -1,7 +1,7 @@
 // Shared building blocks, in the website's look (apps/good-call/src/styles/global.css):
 // Lexend, soft-cornered buttons and cards, and text that follows the reading settings.
 
-import { createContext, useCallback, useContext, useEffect, useRef, type ReactNode } from 'react';
+import { Children, createContext, isValidElement, useCallback, useContext, useEffect, useRef, type ReactNode } from 'react';
 import {
   AccessibilityInfo,
   Keyboard,
@@ -93,6 +93,12 @@ export function Beside({ picture, end, gap, align = 'center', space = 2, inset, 
  * its line height and spacing (roomy or not). `reading` text also follows the
  * reader's alignment (left, or justified).
  */
+/** The words of a sentence, which can come in pieces: strings, or something that shows its `text` (Words, in cards.tsx). */
+const said = (children: ReactNode): string =>
+  Children.toArray(children)
+    .map((child) => (typeof child === 'string' ? child : isValidElement<{ text?: unknown }>(child) && typeof child.props.text === 'string' ? child.props.text : ''))
+    .join(' ');
+
 export function T({
   children,
   size = 'base',
@@ -144,8 +150,7 @@ export function T({
   const full = textSize(t.size(size), lh ?? t.lh, Math.min(t.scale, max), Platform.OS === 'android');
   const line = useContext(LineContext);
   const room = fit ?? line;
-  // A sentence can come in pieces, such as a number in the middle.
-  const words = !room ? '' : typeof children === 'string' ? children : Array.isArray(children) ? children.filter((x) => typeof x === 'string').join(' ') : '';
+  const words = room ? said(children) : '';
   const fontSize = room && words.trim() ? wholeWords(full.fontSize, words, room, ls) : full.fontSize;
   const lineHeight = fontSize === full.fontSize ? full.lineHeight : Math.ceil(fontSize * Math.max(lh ?? t.lh, LEXEND_HEIGHT));
   const textAlign = align ?? (reading && t.settings.align === 'justify' ? 'justify' : undefined);

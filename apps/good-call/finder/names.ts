@@ -2,6 +2,7 @@
 // name in capitals ("WM MORRISON SUPERMARKETS P L C") and an address in the job's name.
 // People should see the name they know, and LinkedIn has to be asked about that one too.
 
+import { begun } from './facts.ts';
 import { tidy } from './page.ts';
 import { plain, words } from './rules.ts';
 
@@ -28,7 +29,7 @@ const LEGAL = /[\s,]+(?:\(?(?:ltd|limited|plc|p\.? ?l\.? ?c|llp|l\.l\.p|c\.?i\.?
 
 /** The name to show: the one it trades under, if the advert says, without "Ltd". */
 export function employerOf(name: string): string {
-  let org = tidy(name).replace(/\bU\.K\.?(?!\w)/gi, 'UK').replace(/\b(ST)\.(?=[A-Z])/gi, '$1. ');
+  let org = tidy(name).replace(/\bU\.K\.?(?!\w)/gi, 'UK').replace(/\b(ST)\.(?=[A-Z])/gi, '$1. ').replace(/([\w.'])\(/g, '$1 (').replace(/\)(?=\w)/g, ') ').replace(/(s')(?=[A-Z][a-z])/g, '$1 ').replace(/,(?=[A-Za-z])/g, ', ').replace(/\bnhs\b/gi, 'NHS');
   const trading = /\b(?:t\/a|trading as)\s+(.{3,})$/i.exec(org);
   if (trading) org = trading[1];
   while (LEGAL.test(org)) org = org.replace(LEGAL, '');
@@ -104,9 +105,12 @@ export function jobName(title: string, org: string, place: string, postcode: str
   let name = tidy(kept.join(' - ').replace(new RegExp(`[\\s,(]*${POSTCODE.source}\\)?`, 'gi'), '').replace(/[\s,(-]+$/, ''));
   // A place after a comma: "Civil Engineering, Leeds", "Early Years Educator, Chelmsford 06LL".
   for (let tail = /^(.+), ([^,]+)$/.exec(name); tail && [...words(tail[2])].every((word) => known.has(word) || /^\d+[a-z]{2}$/.test(word)); tail = /^(.+), ([^,]+)$/.exec(name)) name = tail[1];
+  // The employer again, in brackets or after "at": "HR Apprentice (Sea Support Services)".
+  const again = /^(.+?)(?: \(([^()]+)\)| at (.+))$/.exec(name);
+  if (again && [...words(again[2] ?? again[3])].every((word) => known.has(word) || LEGAL.test(` ${word}`))) name = again[1];
   name = name.replace(/ apprentice(ship)?\b/g, ' Apprentice$1');
   if ([...words(name)].every((word) => PLAIN.test(word))) return undefined;
-  return /\bapprentic/i.test(name) ? name : `${name} Apprentice`;
+  return begun(/\bapprentic/i.test(name) ? name : `${name} Apprentice`);
 }
 
 /** Which job it is, whatever the town: two with the same one are the same work. */

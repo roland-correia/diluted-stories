@@ -1,12 +1,22 @@
-// Every work game, at every level, with right and wrong answers. The same round is worked out here from
-// the game's own code, so the check knows what the app should show and save.
-//   node test/screens/games.mjs <width> <dark|light> <game,game> [2: the phone's own text, twice as large]
+// Every game, at every level, with right and wrong answers, and the day's mix and the week's challenge.
+// The same round is worked out here from the game's own code, so the check knows what the app should
+// show and save.
+//   node test/screens/games.mjs <width> <dark|light> <game,game,mix,challenge> [2: the phone's own text, twice as large]
+import { readFileSync } from 'node:fs';
 const W = new URL('../../../../', import.meta.url).pathname;
 await import(W + 'platform/good-call/server/scripts/website-hooks.ts');
 const L = W + 'apps/good-call/src/lib/';
 const G = await import(L + 'games/practice.ts');
 const D = await import(L + 'game.ts');
 const X = await import(L + 'games/index.ts');
+const { spaceOf, spaces } = await import(L + 'spaces.ts');
+const { takeaways } = await import(L + 'takeaways.ts');
+const { finished, sittings } = await import(L + 'games/sittings.ts');
+// The word games are given an adult's words, as the app does.
+const cat = JSON.parse(readFileSync(W + 'platform/good-call/app/src/content/catalogue.json', 'utf8'));
+for (const { id } of spaces)
+  X.setWords('words-' + id, cat.modules.filter(m => m.space === id).flatMap(m => (takeaways[m.key]?.words ?? []).map(word => ({ ...word, group: m.group, ages: [18] }))));
+const isGame = g => g !== 'mix' && g !== 'challenge';
 const { launch, SHOTS: out } = await import('./browser.mjs');
 const [width, mode0, list, text = '1'] = process.argv.slice(2);
 const v = { width: +width, height: +width === 320 ? 690 : 812, dark: mode0 === 'dark', text: +text };
@@ -21,7 +31,7 @@ const small = `[...document.querySelectorAll('[role=button],button,[role=radio],
 const clipped = `[...document.querySelectorAll('div[dir=auto]')].filter(e=>e.scrollWidth>e.clientWidth+2&&e.clientWidth>0&&getComputedStyle(e).display!=='inline').map(e=>e.innerText.slice(0,30)).slice(0,3)`;
 const by = (label, starts) => ({ js: `[...document.querySelectorAll('[role=button],button,[role=radio],[role=checkbox],[role=tab]')].filter(e=>e.getBoundingClientRect().width>0).findLast(e=>{const l=(e.getAttribute('aria-label')||e.innerText||'').trim();return ${starts ? `l.startsWith(${JSON.stringify(label)})` : `l===${JSON.stringify(label)}`}})` });
 for (const g of list.split(',')) {
-  for (const level of g === 'mix' ? [1] : [1, 2, 3]) {
+  for (const level of isGame(g) ? [1, 2, 3] : [1]) {
     for (const mode of ['right', 'wrong']) {
       const tag = `${g}-${level}-${mode}-${width}`;
       const p = await b.page({ ...v, age: null });
@@ -45,14 +55,22 @@ for (const g of list.split(',')) {
           break;
         await p.sleep(150);
       }
-      await click(by('Career', true));
-      await click(by('Games'));
+      if (g !== 'challenge') {
+        await click(by(isGame(g) ? spaceOf(X.gameOf(g).space).name : 'Money', true));
+        await click(by('Games'));
+      }
       if (g === list.split(',')[0] && level === 1 && mode === 'right') {
         await p.sleep(300);
         await p.shot(out + `list-${width}.png`);
       }
-      await click(by(g === 'mix' ? 'Mix' : X.gameOf(g).name, true));
+      await click(by(isGame(g) ? X.gameOf(g).name + '. ' : sittings[g].name + '. ', true));
       await p.sleep(250);
+      check(tag + ' says what it is', await p.js(`document.body.innerText.includes(${JSON.stringify((isGame(g) ? X.gameOf(g) : sittings[g]).why)})`));
+      if (!isGame(g)) {
+        const inside = g === 'mix' ? G.mixGames(G.emptyGames(), D.dayKey()) : [G.challengeOf().game];
+        for (const item of inside)
+          check(tag + ' says what is in it: ' + item, await p.js(`document.body.innerText.includes(${JSON.stringify(X.gameOf(item).blurb)})`));
+      }
       if (level === 1 && mode === 'right') {
         await p.shot(out + `${g}-${width}-intro.png`);
         const w = await p.js(wide);
@@ -127,7 +145,9 @@ for (const g of list.split(',')) {
         await click(by(last ? 'Finish' : 'Next'));
         await p.sleep(150);
       }
-      check(tag + ' ends', await p.js(`document.body.innerText.includes(${JSON.stringify(G.roundUp(round.results).title)})`));
+      check(tag + ' ends', await p.js(`document.body.innerText.includes(${JSON.stringify(G.roundUp(round.results, g).title)})`));
+      if (!isGame(g))
+        check(tag + ' says it is done', await p.js(`document.body.innerText.includes(${JSON.stringify(finished[g].text)})`));
       await p.sleep(100);
       const saved = await p.js(`localStorage.getItem('gc-games')`);
       check(tag + ' saved the same', JSON.stringify(G.cleanGames(JSON.parse(saved || 'null'))) === JSON.stringify(rec), `${saved} / ${JSON.stringify(rec)}`.slice(0, 300));

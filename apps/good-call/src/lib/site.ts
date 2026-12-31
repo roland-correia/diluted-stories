@@ -18,40 +18,42 @@ export const DESCRIPTION =
 export interface Group {
   name: string;
   full: string;
+  /** What is inside, in a few words: the line under its name on Search. */
+  blurb: string;
   space: SpaceId;
-  /**
-   * Who is on its banner (src/lib/characters.ts). Left out for Porn and Racism, which
-   * have a picture instead: no one's face should stand for either.
-   */
-  face?: string;
 }
 
 export const sets = {
   // Relationships
-  consent: { name: 'Consent', full: 'Consent, sex and sexual health', space: 'relationships', face: 'halfup' },
-  dating: { name: 'Dating', full: 'Dating, apps and meeting up', space: 'relationships', face: 'undercut' },
-  online: { name: 'Online', full: 'Privacy, nudes, feeds and fakes', space: 'relationships', face: 'bobpart' },
-  respect: { name: 'Respect', full: 'Harassment, and speaking up among friends', space: 'relationships', face: 'mop' },
-  porn: { name: 'Porn', full: 'Pornography, habits and relationships', space: 'relationships' },
+  consent: { name: 'Consent', full: 'Consent, sex and sexual health', blurb: 'What a real yes sounds like', space: 'relationships' },
+  dating: { name: 'Dating', full: 'Dating, apps and meeting up', blurb: 'Messages, apps and first dates', space: 'relationships' },
+  online: { name: 'Online', full: 'Privacy, nudes, feeds and fakes', blurb: 'Privacy, nudes and feeds', space: 'relationships' },
+  respect: { name: 'Respect', full: 'Harassment, and speaking up among friends', blurb: 'Speaking up among friends', space: 'relationships' },
+  porn: { name: 'Porn', full: 'Pornography, habits and relationships', blurb: 'What it leaves out', space: 'relationships' },
   // Money
-  scams: { name: 'Scams', full: 'Scams, and what to do if it happens', space: 'money', face: 'receding' },
-  earning: { name: 'Earning', full: 'Get-rich-quick schemes, fake jobs and exploitation', space: 'money', face: 'curlybob' },
+  budgeting: { name: 'Budgeting', full: 'Planning, borrowing, debt and saving', blurb: 'Plan, borrow and save', space: 'money' },
+  renting: { name: 'Renting', full: 'Renting a home in England: finding one, living there and leaving', blurb: 'Your home, and your rights', space: 'money' },
+  scams: { name: 'Scams', full: 'Scams, and what to do if it happens', blurb: 'Spot them and stop them', space: 'money' },
+  earning: { name: 'Schemes', full: 'Earning money: get-rich-quick schemes, fake jobs and exploitation', blurb: 'Get rich quick, and fake jobs', space: 'money' },
   // Career
-  interview: { name: 'Interviews', full: 'Interview skills', space: 'work', face: 'lowbun' },
-  'work-tests': { name: 'Assessments', full: "Employers' tests and judgement questions", space: 'work', face: 'fringe' },
-  administrator: { name: 'Office', full: 'Office and administration', space: 'work', face: 'balding' },
-  'customer-service': { name: 'Customers', full: 'Customer service', space: 'work', face: 'headband' },
+  interview: { name: 'Interviews', full: 'Interview skills', blurb: 'What to say, and how', space: 'work' },
+  'work-tests': { name: 'Assessments', full: "Employers' tests and judgement questions", blurb: "Employers' online tests", space: 'work' },
+  administrator: { name: 'Office', full: 'Office and administration', blurb: 'Working in an office', space: 'work' },
+  'customer-service': { name: 'Customers', full: 'Customer service', blurb: 'Staying calm and helping', space: 'work' },
+  rights: { name: 'Rights', full: 'Your rights at work: pay, breaks, holiday, sick pay and contracts', blurb: 'Pay, breaks and contracts', space: 'work' },
+  study: { name: 'Study', full: 'Studying: revision, focus, exams and AI', blurb: 'Revise, focus and sit exams', space: 'work' },
   // Parenting
-  'parent-newborn': { name: 'Newborn', full: 'Birth to 3 months', space: 'parenting', face: 'headwrap' },
-  'parent-baby': { name: 'Baby', full: '3 to 12 months', space: 'parenting', face: 'scrubs' },
-  'parent-toddler': { name: 'Toddler', full: '1 to 3 years', space: 'parenting', face: 'braid' },
-  'parent-preschool': { name: 'Pre-school', full: '3 to 5 years', space: 'parenting', face: 'buckethat' },
-  'parent-school': { name: 'Primary', full: '5 to 11 years', space: 'parenting', face: 'sunhat' },
-  'parent-teen': { name: 'Teens', full: '11 to 18 years', space: 'parenting', face: 'longbeanie' },
-  'parent-adoption': { name: 'Adoption', full: 'Adoption, fostering and kinship care', space: 'parenting', face: 'beret' },
-  'parent-you': { name: 'You', full: 'Looking after yourself as a parent', space: 'parenting', face: 'elder' },
+  'parent-newborn': { name: 'Newborn', full: 'Birth to 3 months', blurb: 'Birth to 3 months', space: 'parenting' },
+  'parent-baby': { name: 'Baby', full: '3 to 12 months', blurb: '3 to 12 months', space: 'parenting' },
+  'parent-toddler': { name: 'Toddler', full: '1 to 3 years', blurb: '1 to 3 years', space: 'parenting' },
+  'parent-preschool': { name: 'Pre-school', full: '3 to 5 years', blurb: '3 to 5 years', space: 'parenting' },
+  'parent-school': { name: 'Primary', full: '5 to 11 years', blurb: '5 to 11 years', space: 'parenting' },
+  'parent-teen': { name: 'Teens', full: '11 to 18 years', blurb: '11 to 18 years', space: 'parenting' },
+  'parent-adoption': { name: 'Adoption', full: 'Adoption, fostering and kinship care', blurb: 'Fostering and kinship too', space: 'parenting' },
+  'parent-you': { name: 'Self-care', full: 'Looking after yourself as a parent', blurb: 'Looking after you, too', space: 'parenting' },
   // Equality
-  racism: { name: 'Racism', full: 'Racism and colourism', space: 'equality' },
+  racism: { name: 'Racism', full: 'Racism and colourism', blurb: 'What to say, and what helps', space: 'equality' },
+  disability: { name: 'Disability', full: 'Disability: adjustments, access and hidden conditions', blurb: 'Access, support and rights', space: 'equality' },
 } as const satisfies Record<string, Group>;
 
 export type SetId = keyof typeof sets;
@@ -112,6 +114,17 @@ export const categories: Record<SetId, Record<string, Category>> = {
     sites: { name: 'Sites', full: 'Adult sites, age checks and illegal content', blurb: 'Age checks, scams and what to report', strand: 'sex' },
     couples: { name: 'Couples', full: 'Porn in a relationship', blurb: 'Talking about it with a partner', strand: 'sex' },
   },
+  budgeting: {
+    planning: { name: 'Planning', full: 'Making a budget', blurb: 'Where money goes, and a plan that lasts' },
+    borrowing: { name: 'Borrowing', full: 'Loans, credit cards and buy now, pay later', blurb: 'Pay in three, loans and loan sharks' },
+    debt: { name: 'Debt', full: 'Dealing with debt, and free advice', blurb: 'Unopened letters, and what to pay first' },
+    saving: { name: 'Saving', full: 'Starting to save, and keeping it safe', blurb: 'Starting small, and for a bad day' },
+  },
+  renting: {
+    finding: { name: 'Finding', full: 'Finding a place, and what you can be asked to pay', blurb: 'What you can be asked for' },
+    living: { name: 'Living', full: 'Repairs, visits, bills and rent rises', blurb: 'Repairs, visits, bills and rent rises' },
+    leaving: { name: 'Leaving', full: 'Notice, deposits and being asked to go', blurb: 'Notice, deposits and being asked to go' },
+  },
   scams: {
     tricks: { name: 'Tricks', full: 'How scams work', blurb: 'Hurry, secrecy and borrowed trust' },
     messages: { name: 'Messages', full: 'Fake texts, emails and calls', blurb: 'Parcels, banks, accounts and "Hi Mum"' },
@@ -146,6 +159,17 @@ export const categories: Record<SetId, Record<string, Category>> = {
   'customer-service': {
     complaints: { name: 'Complaints', full: 'Complaints and honesty', blurb: 'Refunds, mistakes and bad reviews' },
     pressure: { name: 'Pressure', full: 'Pressure and professionalism', blurb: 'Abuse, queues and awkward moments' },
+  },
+  rights: {
+    pay: { name: 'Pay', full: 'Trial shifts, payslips and the minimum wage', blurb: 'Trial shifts, payslips and minimum wage' },
+    hours: { name: 'Hours', full: 'Breaks, holiday and sick pay', blurb: 'Breaks, holiday and being off sick' },
+    contracts: { name: 'Contracts', full: 'Starting, changing and leaving a job', blurb: 'Starting, changing and leaving a job' },
+  },
+  study: {
+    revision: { name: 'Revision', full: 'Ways to revise that work', blurb: 'What works, and what only feels like it' },
+    focus: { name: 'Focus', full: 'Getting started, phones and breaks', blurb: 'Getting started, phones and breaks' },
+    exams: { name: 'Exams', full: 'Nerves, sleep and the day itself', blurb: 'Nerves, sleep and the day itself' },
+    ai: { name: 'AI', full: 'Using AI to learn, and the rules for coursework', blurb: 'Help that helps, and the rules' },
   },
   'parent-newborn': {
     safety: { name: 'Safety', full: 'Health and safety', blurb: 'Safer sleep, crying and a high temperature' },
@@ -194,6 +218,10 @@ export const categories: Record<SetId, Record<string, Category>> = {
     online: { name: 'Online', full: 'Online abuse', blurb: 'Memes, comments and games' },
     work: { name: 'Work', full: 'Discrimination at work', blurb: 'Names, CVs and customers' },
     family: { name: 'Family', full: 'Children and colourism', blurb: 'What children hear, and repeat' },
+  },
+  disability: {
+    adjustments: { name: 'Adjustments', full: 'Reasonable adjustments in exams, interviews and work', blurb: 'In exams, interviews and at work' },
+    access: { name: 'Access', full: 'Offering help, hidden disabilities and planning together', blurb: 'Offering help, and planning together' },
   },
 };
 

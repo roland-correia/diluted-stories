@@ -2,13 +2,14 @@
 // saves how it went (gc-games). The questions, the marking and what comes back are in
 // src/lib/games, which the app runs too. Nothing is sent anywhere.
 
-import { describe, gameOf, LEVELS, spoken, type Figure, type Level, type OrderQuestion, type Question, type RotaQuestion } from '../lib/games/index';
-import { explain, howTo, levelOf, Round, roundUp, setLevel, wraps, type Answer, type Feedback } from '../lib/games/practice';
+import { describe, gameOf, isWords, LEVELS, setWords, spoken, type Figure, type Level, type OrderQuestion, type Question, type RotaQuestion, type SpaceWord } from '../lib/games/index';
+import { challengeOf, explain, howTo, levelOf, mixGames, Round, roundUp, setLevel, wraps, type Answer, type Feedback, type Play } from '../lib/games/practice';
 import { isGame } from '../lib/games/record';
 import { figureSvg } from '../lib/games/figures';
-import { dayKey, POINTS } from '../lib/game';
+import { challengeScore, finished } from '../lib/games/sittings';
+import { dayKey } from '../lib/game';
 import { href } from '../lib/paths';
-import { markAnsweredToday, PROFILE_EVENT, readGames, readProfile, writeGames } from './store';
+import { markAnsweredToday, PROFILE_EVENT, readGames, readProfile, visitorAge, writeGames } from './store';
 import { artOf } from './avatar';
 import { celebrate } from './confetti';
 import { CELEBRATE_EVENT } from './activity';
@@ -42,7 +43,7 @@ if (root) setUp(root);
 
 function setUp(root: HTMLElement) {
   const id = root.dataset.game!;
-  const game = isGame(id) ? id : 'mix';
+  const game: Play = isGame(id) ? id : id === 'challenge' ? id : 'mix';
   const intro = root.querySelector<HTMLElement>('[data-game-intro]')!;
   const play = root.querySelector<HTMLElement>('[data-game-play]')!;
   const form = root.querySelector<HTMLFormElement>('[data-game-setup]')!;
@@ -56,8 +57,26 @@ function setUp(root: HTMLElement) {
   const showSetup = () => {
     const record = readGames();
     clockBox.checked = record.clock;
-    if (game !== 'mix') form.querySelectorAll<HTMLInputElement>('[name=level]').forEach((input) => (input.checked = Number(input.value) === levelOf(record, game)));
+    if (isGame(game)) form.querySelectorAll<HTMLInputElement>('[name=level]').forEach((input) => (input.checked = Number(input.value) === levelOf(record, game)));
   };
+  /** What is in today's mix, or this week's challenge, and how the challenge went. */
+  const showInside = () => {
+    if (isGame(game)) return;
+    const record = readGames();
+    const { week, game: subject } = challengeOf();
+    const inside: string[] = game === 'mix' ? mixGames(record, dayKey()) : [subject];
+    const list = root.querySelector<HTMLElement>('[data-game-inside]')!;
+    const rows = Array.from(list.children) as HTMLElement[];
+    rows.forEach((row) => (row.hidden = !inside.includes(row.dataset.inside!)));
+    list.append(...rows.sort((a, b) => inside.indexOf(a.dataset.inside!) - inside.indexOf(b.dataset.inside!)));
+    if (game !== 'challenge') return;
+    root.className = `game hue-${gameOf(subject).space}`;
+    const score = root.querySelector<HTMLElement>('[data-challenge-score]')!;
+    const done = record.challenges[week];
+    score.hidden = !done;
+    if (done) score.textContent = challengeScore(done);
+  };
+  showInside();
   showSetup();
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -72,8 +91,11 @@ function setUp(root: HTMLElement) {
   function start() {
     let record = { ...readGames(), clock: clockBox.checked };
     const chosen = Number(new FormData(form).get('level')) as Level;
-    if (game !== 'mix' && chosen && chosen !== levelOf(record, game)) record = setLevel(record, game, chosen);
+    if (isGame(game) && chosen && chosen !== levelOf(record, game)) record = setLevel(record, game, chosen);
     save(record);
+    // The key words, for the visitor's age.
+    const words = document.querySelector('[data-words]')?.textContent;
+    if (words && isGame(game) && isWords(game)) setWords(game, (JSON.parse(words) as SpaceWord[]).filter((word) => word.ages.includes(visitorAge())));
     round = new Round(game, record, dayKey(), String(Date.now()));
     inTime = 0;
     intro.hidden = true;
@@ -196,9 +218,11 @@ function setUp(root: HTMLElement) {
 
   function chat(q: Question) {
     const { with: who, lines } = q.chat!;
-    const name = who.split(',')[0];
-    return h('figure', { class: 'chat', 'aria-label': `Talking with ${name}` }, h('ol', { class: 'chat-thread' },
-      ...lines.map((line) => h('li', { class: `chat-msg ${line.from === 'me' ? 'mine' : 'theirs'}` }, hidden(line.from === 'me' ? 'You: ' : `${name}: `), line.text)),
+    // In a conversation the scene has said who it is. Otherwise the message does.
+    const talk = q.game === 'customers';
+    const name = talk ? who.split(',')[0] : who;
+    return h('figure', { class: 'chat', 'aria-label': talk ? `Talking with ${name}` : `Message from ${name}` }, h('ol', { class: 'chat-thread' },
+      ...lines.map((line) => h('li', { class: `chat-msg ${line.from === 'me' ? 'mine' : 'theirs'}` }, talk ? hidden(line.from === 'me' ? 'You: ' : `${name}: `) : h('b', { class: 'chat-name' }, name), line.text)),
     ));
   }
 
@@ -401,7 +425,7 @@ function setUp(root: HTMLElement) {
 
   function finish() {
     stopClock();
-    const { title, text, strong, again } = roundUp(round.results);
+    const { title, text, strong, again } = roundUp(round.results, game);
     const record = readGames();
     const list = (name: string, items: string[]) => items.length > 0 && h('div', { class: 'group' }, h('h3', {}, name), h('ul', { class: 'signs' }, ...items.map((item) => h('li', {}, item))));
     const hero = root.querySelector<HTMLTemplateElement>('[data-game-hero]')!.content.firstElementChild!.cloneNode(true) as HTMLElement;
@@ -411,15 +435,16 @@ function setUp(root: HTMLElement) {
     hero.querySelector('img')!.src = artOf(readProfile().character.cast);
     play.replaceChildren(h('section', { class: 'game-end' },
       hero,
-      game === 'mix' && h('p', { class: 'notice' }, "Today's mix is done.", h('span', { 'data-reward': true }, ` It earns ${POINTS.dailyMix} points, once a day.`)),
+      !isGame(game) && h('p', { class: 'notice' }, finished[game].text, h('span', { 'data-reward': true }, ` ${finished[game].earned}`)),
       list('Going well', strong),
-      list('Coming back tomorrow', again),
+      list(game === 'challenge' ? 'To go over' : 'Coming back tomorrow', again),
       record.clock && h('p', { class: 'fine' }, `Right and inside the time: ${inTime} of ${round.results.length}.`),
       h('button', { type: 'button', class: 'btn block', onclick: () => {
         showSetup();
         start();
       } }, 'Play again'),
-      h('a', { class: 'btn ghost block', href: href('/spaces/work/games/') }, 'Choose another game'),
+      game === 'challenge' && h('a', { class: 'btn ghost block', href: href(`/games/${round.results[0].question.game}/`) }, `Play ${gameOf(round.results[0].question.game).name}`),
+      h('a', { class: 'btn ghost block', href: href(`/spaces/${isGame(game) ? gameOf(game).space : 'work'}/games/`) }, 'Choose another game'),
     ));
     goTo(head, 'center');
     // Nothing to come back to tomorrow: paper falls.

@@ -144,6 +144,16 @@ export const stages: Stage[] = [
     changed: 'You choose a character before you begin, and Home opens on them, under a sky that follows your time of day. New jobs, training and volunteering are now looked for every day.',
     why: 'With a face on every banner, your own was lost among them, and the greeting looked like one more card. Now the only person on Home is you. It also has something for days when you come without a plan. And a list of openings is only useful if it is still true this morning.',
   },
+  {
+    date: '2026-12-31',
+    title: 'Something new each week',
+    shots: [
+      { file: 'm16-home', alt: "The home page: a morning greeting, then This week, with a challenge called Budget and a new article below it." },
+      { file: 'm16-challenge', alt: "The challenge: a trophy, this week's game, and a Start button." },
+    ],
+    changed: 'Home now has a challenge, an article, a game and an opportunity that change every Monday. Every space has its own games. There are modules on budgeting, renting, studying, rights at work and disability, and far more openings and articles. Search knows everyday words, and puts a slip in the spelling right.',
+    why: 'Home looked the same every day, so there was little reason to come back. Four fresh things are enough to be useful without being too much. The games bring back what the modules teach a little later, when remembering it takes some effort, because that is what helps it stay.',
+  },
 ];
 
 export const lessons: { title: string; text: string }[] = [

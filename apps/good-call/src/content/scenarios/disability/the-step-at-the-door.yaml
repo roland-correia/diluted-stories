@@ -1,0 +1,21 @@
+set: disability
+category: access
+order: 3
+minAge: 13
+title: "The step at the door"
+topic: "Planning together"
+draft: false
+scene: cafe
+situation: "You're booking a birthday meal for eight. One friend, Priya, uses a wheelchair."
+question: "What is the best call?"
+options:
+  - text: "Ask Priya what she needs, then ring the place."
+    call: best
+    why: "She knows what works, and a call finds what a website leaves out: a step at the door, or a toilet that's down the stairs. She gets to come, not to wonder."
+  - text: "Pick somewhere that looks flat in the photos."
+    call: okay
+    why: "You're thinking about her, which matters. Photos don't show the toilets, or a table she can't get near."
+  - text: "Book your favourite. There'll be enough people to lift her."
+    call: risky
+    why: "Being lifted by friends isn't safe, or dignified, and it makes her the evening's problem. Pick somewhere she can just arrive."
+principle: "Plan access in from the start. It takes one question and one phone call."

@@ -1,0 +1,21 @@
+set: renting
+category: leaving
+order: 4
+minAge: 16
+title: "Which scheme?"
+topic: "Deposit protection"
+draft: false
+scene: desk
+situation: "You're moving out next month. Nobody has ever told you where your deposit is kept."
+question: "What is the best call?"
+options:
+  - text: "Wait until you've moved out, and then ask for it back."
+    call: okay
+    why: "It may come back with no trouble. If it doesn't, you'll be chasing it from somewhere else."
+  - text: "Don't pay the last month's rent, and call it even."
+    call: risky
+    why: "It's tempting. But you'd owe a month's rent, and that's a bigger problem than the one you started with."
+  - text: "Ask the three deposit schemes if they have it."
+    call: best
+    why: "It should have gone into one of them within 30 days. If none of them has it, you may be owed more than the deposit, so get free advice from Shelter or Citizens Advice."
+principle: "Your landlord has 30 days to protect your deposit, and to tell you where it is."

@@ -9,7 +9,7 @@ import { useSpaces } from '../spaces';
 import { useTheme } from '../theme';
 import { Inset, T, TextButton } from '../ui';
 import { SCAM_GROUPS, SCAM_READERS, scams, SCAMS_CHECKED, scamSources, type Scam, type ScamGroup, type ScamReader } from '../website';
-import { Bullets, Choice, Feature, Fine, LinkRow } from './cards';
+import { Bullets, Choice, Feature, Fine, LinkRow, Words } from './cards';
 import { SearchBox } from './SearchBox';
 import { Chevron, Fold, longDate } from './shell';
 
@@ -98,7 +98,9 @@ function Entry({ scam, open: initial }: { scam: Scam; open: boolean }) {
             <Label>Signs</Label>
             <Bullets items={scam.signs} />
             <Label>What to do</Label>
-            <T reading>{scam.act}</T>
+            <T reading>
+              <Words text={scam.act} />
+            </T>
             <LinkRow name={scamSources[scam.source].name} url={scamSources[scam.source].url} />
           </Inset>
         </View>

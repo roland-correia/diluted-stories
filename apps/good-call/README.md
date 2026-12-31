@@ -32,7 +32,7 @@ Stop it with `Ctrl+C`. `npm run dev` also shows **draft** scenarios.
 | `npm run check` | Type-checks the code. Run it before you commit. |
 | `npm run build` | Builds the real site into `dist/`. Drafts are left out. |
 | `npm run check-pages` | Reads every built page: its title, headings, sharing picture, and that each link within the site leads somewhere. GitHub runs it on each pull request. |
-| `npm run find-opportunities` | Looks for opportunities, checks them and writes the list. It runs by itself every day: see [`finder/README.md`](finder/README.md). |
+| `npm run find-opportunities` | Looks for opportunities, checks them and writes the list. It runs by itself four times a day: see [`finder/README.md`](finder/README.md). |
 | `npm run check-opportunities` | Reads the links in the articles, the scam library and the opportunities a person chose, and says what has closed, broken or changed. |
 | `npm run preview` | Serves what `build` produced. |
 
@@ -94,7 +94,9 @@ To add a module:
    before the questions, for things people need to know first.
 4. Give it key words and what to remember in `src/lib/takeaways.ts`. Each thing to remember comes from one of
    its questions (`from` is the scenario's file name), so it is only shown to people who saw that question.
-5. Add its scenarios.
+5. Give it the other words people would type for its subject in `src/lib/also.ts`, so Search finds it: "landlord"
+   for Renting. They are searched for everyone who can see the module, so they have to suit its youngest reader.
+6. Add its scenarios.
 
 To add a group, add it to `sets` and `categories` in `site.ts`, with the space it belongs to. If the subject can
 bring things up for the reader, give it places to get help in `src/lib/support.ts`: Help then shows in the reader.
@@ -166,12 +168,13 @@ screen the list of spaces also stands beside the page. The spaces, their colours
   library or the community everywhere. The choice is `off` in `gc-settings`. `Base.astro` puts it on
   `<html data-off>` before the page paints, and anything marked `data-section="<id>"` is hidden. A link
   that leads to a hidden section says so, and offers to show it again.
-- **Articles** (`src/lib/articles.ts`): in our own words, with every source linked and the date the facts
-  were checked. `draft: true` keeps one off the site while a specialist reviews it.
-- **Opportunities** (`src/lib/opportunities.ts`) look after themselves. Every day the finder (`finder/`) reads
-  employers' own pages and the government's list of school jobs, keeps what is open, paid properly and has a
+- **Articles** (`src/lib/articles/`, a file for each space): in our own words, with every source linked and the
+  date the facts were checked. `draft: true` keeps one off the site while a specialist reviews it. A phone number
+  in one becomes a link that calls it (`phones.ts`).
+- **Opportunities** (`src/lib/opportunities.ts`) look after themselves. Four times a day the finder (`finder/`)
+  reads employers' own pages and the government's lists of apprenticeships and school jobs, keeps what is open, paid properly and has a
   deadline, leaves out what it finds on LinkedIn, and publishes the list. Nothing is committed for a listing, and
-  one that has closed, gone or changed drops out. **New ones wait until a search key is set**, because without it
+  one that has closed, gone or changed drops out. **New ones need a search key**, because without it
   nobody has checked them against LinkedIn: [`finder/README.md`](finder/README.md) says how to add one, and how to
   add an employer. The app reads the same list from `data/opportunities.json`.
 - **The scam library** (`src/lib/scam-library.ts`, shown as "Library"): every entry names its source. No list can hold every scam,
@@ -339,13 +342,15 @@ src/lib/ages.ts          who sees what
 src/lib/modules.ts       each module's idea and habit; lessons.ts, takeaways.ts, facts.ts and talk.ts add to it
 src/lib/banners.ts       the banner colours; explore.ts the wall of tiles on Search; space-art.ts the drawings
 src/lib/sky.ts           the view on Home and the greeting; today.ts what is picked for the day
+src/lib/week.ts          the week's challenge, and which article, game and opportunity Home shows; spotlight.ts the cards
+src/lib/find.ts          how Search matches what is typed, and who to call if it sounds like trouble; also.ts the other words
 src/lib/module-icons.ts  each module's icon; icons.ts has the rest, logo.ts the mark
 src/lib/moved.ts         where old modules, questions and addresses went
 src/lib/support.ts       where to get help, by group
 src/lib/game.ts          points, achievements, streak and time rules; characters.ts the characters
-src/lib/games/           the work games
-src/lib/articles.ts      articles; opportunities.ts, scam-library.ts and community.ts the other sections
-finder/                  finds the opportunities every day, and checks them
+src/lib/games/           the games, by space
+src/lib/articles/        articles; opportunities.ts, scam-library.ts and community.ts the other sections
+finder/                  finds the opportunities four times a day, and checks them
 src/lib/option-order.ts  the fixed shuffle each scenario shows its answers in
 src/lib/scenes.ts        the illustrated scenes; scene-map.ts says which one each question uses
 src/lib/narration.ts     what Listen says; speech.ts (pronunciation), voice-clips.ts (the recorded clips)

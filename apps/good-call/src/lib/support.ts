@@ -251,6 +251,64 @@ const support: Partial<Record<SetId, Help>> = {
   },
 };
 
+// Money's own list is about scams, so the modules on debt and budgets have another.
+support.budgeting = {
+  summary: 'Help',
+  lead: 'Debt advice from these services is free and confidential. They have heard it all before.',
+  services: [
+    { name: 'StepChange', detail: 'Free debt advice, online or by phone, for anyone in the UK.', url: 'https://www.stepchange.org/' },
+    { name: 'National Debtline', detail: 'Free advice and letters to send, for England, Wales and Scotland.', url: 'https://nationaldebtline.org/' },
+    { name: 'MoneyHelper', detail: 'Free guidance on money and pensions from a service backed by government, and a way to find debt advice near you.', url: 'https://www.moneyhelper.org.uk/' },
+    { name: 'Stop Loan Sharks', detail: 'If you have borrowed from a loan shark in England. 0300 555 2222, day or night.', url: 'https://www.stoploansharks.co.uk/' },
+    { name: 'Turn2us', detail: 'Check which benefits and grants you could get.', url: 'https://www.turn2us.org.uk/' },
+    { name: 'Samaritans', detail: 'Someone to talk to, day or night. Money worries can feel very heavy.', url: 'https://www.samaritans.org/' },
+  ],
+};
+support.renting = {
+  summary: 'Help',
+  lead: 'These services are free. If you have been told to leave, contact one of them the same day.',
+  services: [
+    { name: 'Shelter', detail: 'Advice on renting in England, with letters to send and a free helpline on weekdays.', url: 'https://england.shelter.org.uk/housing_advice' },
+    { name: 'Citizens Advice', detail: 'Free advice on your home, your landlord and your rent, across the UK.', url: 'https://www.citizensadvice.org.uk/housing/' },
+    { name: 'Shelter Scotland', detail: 'The same help, under the rules in Scotland.', url: 'https://scotland.shelter.org.uk/housing_advice' },
+    { name: 'Shelter Cymru', detail: 'The same help, under the rules in Wales.', url: 'https://sheltercymru.org.uk/' },
+    { name: 'Housing Rights', detail: 'Housing advice in Northern Ireland.', url: 'https://www.housingrights.org.uk/' },
+    { name: 'StepChange', detail: 'Free debt advice if you are behind with the rent.', url: 'https://www.stepchange.org/' },
+  ],
+};
+support.rights = {
+  summary: 'Help',
+  lead: 'These services are free, and asking them commits you to nothing.',
+  services: [
+    { name: 'Acas', detail: 'Free advice on your rights at work, in England, Scotland and Wales. 0300 123 1100.', url: 'https://www.acas.org.uk/contact' },
+    { name: 'Labour Relations Agency', detail: 'The same kind of advice, for Northern Ireland.', url: 'https://www.lra.org.uk/' },
+    { name: 'Citizens Advice', detail: 'Help with work, benefits, housing and money.', url: 'https://www.citizensadvice.org.uk/work/' },
+    { name: 'TUC', detail: 'What unions do, and how to find the right one for your job.', url: 'https://www.tuc.org.uk/join-a-union' },
+  ],
+};
+support.study = {
+  summary: 'Help',
+  lead: 'These services are free, and they hear about exams and studying all year.',
+  services: [
+    { name: 'Childline', detail: 'For anyone under 19, about anything, day or night. 0800 1111.', url: 'https://www.childline.org.uk/' },
+    { name: 'YoungMinds', detail: 'What helps when exams feel like too much.', url: 'https://www.youngminds.org.uk/young-person/coping-with-life/exam-stress/' },
+    { name: 'BBC Bitesize', detail: 'Free lessons and quizzes for school subjects across the UK.', url: 'https://www.bbc.co.uk/bitesize' },
+    { name: 'Student Space', detail: 'Support for students at university in England and Wales.', url: 'https://studentspace.org.uk/' },
+    { name: 'National Careers Service', detail: 'Free advice in England on what to do next, whatever your results. 0800 100 900.', url: 'https://nationalcareers.service.gov.uk/' },
+  ],
+};
+support.disability = {
+  summary: 'Help',
+  lead: 'These services are free to use.',
+  services: [
+    { name: 'Scope', detail: 'Information and support on all parts of life for disabled people and their families.', url: 'https://www.scope.org.uk/' },
+    { name: 'Equality Advisory and Support Service', detail: 'Advice if you have been treated unfairly outside work, by a shop, a school or a landlord.', url: 'https://www.equalityadvisoryservice.com/' },
+    { name: 'Acas', detail: 'Free advice on adjustments and discrimination at work.', url: 'https://www.acas.org.uk/reasonable-adjustments' },
+    { name: 'Access to Work', detail: 'A government grant towards extra support at work.', url: 'https://www.gov.uk/access-to-work' },
+    { name: 'IPSEA', detail: 'Free legal advice about support for children with special educational needs, in England.', url: 'https://www.ipsea.org.uk/' },
+  ],
+};
+
 // Every module in these spaces shares one list.
 const spaceSupport: Partial<Record<SpaceId, Help>> = {
   money: {

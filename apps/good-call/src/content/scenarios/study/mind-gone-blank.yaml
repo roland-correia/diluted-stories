@@ -1,0 +1,21 @@
+set: study
+category: exams
+order: 2
+minAge: 13
+title: "Mind gone blank"
+topic: "Nerves"
+draft: false
+scene: school
+situation: "You turn the paper over. Your heart is racing, and your mind goes blank."
+question: "What is the best call?"
+options:
+  - text: "Start writing anything, as fast as you can."
+    call: risky
+    why: "Rushing makes it easy to misread the question, and then you answer one that nobody asked."
+  - text: "Breathe out slowly a few times, then find a question you can do."
+    call: best
+    why: "Slow breaths help your body settle, and one answer on the page makes the next one easier. Nerves are normal. They don't mean it's going badly."
+  - text: "Read the whole paper again until something comes back."
+    call: okay
+    why: "It's good to see what's there. If you're still stuck after one read, writing something small will help more."
+principle: "Slow your breathing first. Then start with something you can do."

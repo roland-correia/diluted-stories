@@ -1,0 +1,21 @@
+set: study
+category: focus
+order: 1
+minAge: 13
+title: "The buzz"
+topic: "Notifications"
+draft: false
+scene: desk
+situation: "You're revising. Your phone is face down beside you, and it keeps buzzing."
+question: "What is the best call?"
+options:
+  - text: "Put it in another room until your next break."
+    call: best
+    why: "You don't have to pick it up for it to cost you. In one study, a buzz on its own put people off about as much as using the phone did."
+  - text: "Turn off the sound and the buzzing, and leave it there."
+    call: okay
+    why: "That stops most of it. Out of reach is better still, so you don't pick it up without thinking."
+  - text: "Leave it on, and only answer the messages that matter."
+    call: risky
+    why: "You have to stop and look to find out what matters, and each look breaks your train of thought."
+principle: "Make the phone hard to reach, so you don't have to be strong."

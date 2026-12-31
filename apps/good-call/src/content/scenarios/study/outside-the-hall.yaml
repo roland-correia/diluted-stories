@@ -1,0 +1,21 @@
+set: study
+category: exams
+order: 4
+minAge: 13
+title: "Outside the hall"
+topic: "Afterwards"
+draft: false
+scene: school
+situation: "The exam is over. Everyone is comparing answers, and you think you got the last one wrong. You have another exam tomorrow."
+question: "What is the best call?"
+options:
+  - text: "Go through the whole paper in the group chat."
+    call: risky
+    why: "Your friends can be wrong too. You could spend the night worrying about an answer you got right."
+  - text: "Leave them to it, and think about tomorrow's."
+    call: best
+    why: "You can't change this one now. Going over it only takes energy from the next, which you can still do something about."
+  - text: "Check that one answer in your notes, then stop."
+    call: okay
+    why: "If not knowing would bother you all evening, a quick look can settle it. One answer, not the whole paper."
+principle: "When it's over, it's over. The only exam you can still change is the next one."

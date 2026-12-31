@@ -1,0 +1,21 @@
+set: study
+category: ai
+order: 4
+minAge: 13
+title: "Getting to know you"
+topic: "Your details"
+draft: false
+scene: bedroom
+situation: "A new revision app has an AI tutor. To get to know you, it asks for your full name, your school and a photo."
+question: "What is the best call?"
+options:
+  - text: "Fill it all in, because it's only an app."
+    call: risky
+    why: "Your name, school and photo together tell a stranger who you are and where to find you."
+  - text: "Leave them out, and see if it still works."
+    call: best
+    why: "It doesn't need any of that to help you revise. Once you've typed something in, it can be hard to get it back."
+  - text: "Give a nickname, and only the subjects you study."
+    call: okay
+    why: "That's enough for it to help you. Before you add more, look at what the app says it does with it."
+principle: "Only tell an AI tool what you'd be happy for a stranger to read."

@@ -302,6 +302,11 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 }
 .search input::placeholder { color: var(--muted); opacity: 1; }
 .search input:focus { outline: 3px solid var(--accent); outline-offset: 2px; }
+.results { display: flex; flex-direction: column; gap: 1.75rem; }
+.search-instead { color: var(--muted); }
+.search-instead b { color: var(--ink); }
+.help-now { display: grid; gap: 0.6rem; padding: 1.2rem; border-radius: var(--r); background: var(--surface); border: 2px solid var(--accent); }
+.help-now h2 { font-size: var(--t-md); }
 .no-results { padding: 1.2rem; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); text-align: center; color: var(--muted); }
 
 /* ==========================================================================

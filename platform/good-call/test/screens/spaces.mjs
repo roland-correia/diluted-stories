@@ -15,6 +15,7 @@ const C = await import(L + 'characters.ts');
 const Ages = await import(L + 'ages.ts');
 const site = await import(L + 'site.ts');
 const E = await import(L + 'explore.ts');
+const Week = await import(L + 'week.ts');
 const cat = JSON.parse(readFileSync(W + 'platform/good-call/app/src/content/catalogue.json', 'utf8'));
 const { app, by } = await import('./app.mjs');
 const { SHOTS: out } = await import('./browser.mjs');
@@ -112,7 +113,7 @@ const jobs = {
     check('under 13 keeps nothing', await p.js(`!localStorage.getItem('gc-profile')`));
     await end(p, 'under 13');
   },
-  /** Home: the greeting, the way back, what is picked for you, and today's article and opportunity. */
+  /** Home: the greeting, the way back, what is on this week, and what is picked for you. */
   async home() {
     const p = await a.open(opt);
     await look(p, 'home');
@@ -130,20 +131,28 @@ const jobs = {
     check('the mix opens', await p.wait(() => p.there('Start'), 40));
     await p.click('Back');
     await p.click('Home');
-    await has(p, 'today', 'Today');
-    const [article, opening] = await p.js(`(()=>{const all=[...document.querySelectorAll('[role=button]')].map(e=>e.getAttribute('aria-label')||'');return [all.find(l=>/ min read$/.test(l)),all.find(l=>/(days left|Closes today|Closes tomorrow)$/.test(l))]})()`);
-    check("today's article is one of ours", A.articles.some(x => article?.startsWith(x.title)), article);
-    check("today's opportunity is open", O.current().some(x => opening?.startsWith(x.title)), opening);
+    await has(p, 'this week', 'This week');
+    check("the week's challenge", await p.there('Challenge. ' + G.gameOf(Week.challengeGame()).name + '. Six questions, from easy to hard'));
+    const [article, game, opening] = await p.js(`(()=>{const all=[...document.querySelectorAll('[role=button]')].map(e=>e.getAttribute('aria-label')||'');return [/^(New a|A)rticle\\. /,/^(New g|G)ame\\. /,/^Opportunity\\. /].map(k=>all.find(l=>k.test(l)))})()`);
+    const title = label => label.slice(label.indexOf('. ') + 2);
+    check("the week's article is one of ours", A.articles.some(x => title(article).startsWith(x.title)), article);
+    check("the week's game is one of ours", G.games.some(x => title(game) === `${x.name}. ${x.blurb}`), game);
+    // The app shows the website's live list once it has read it.
+    const live = (await p.js(`JSON.parse(localStorage.getItem('gc-opportunities')||'null')?.items`)) ?? O.current();
+    check("the week's opportunity is open", live.some(x => title(opening).startsWith(x.title) && Date.parse(x.closes) > Date.now()), opening);
+    await p.click(game);
+    check("the week's game opens", await p.wait(() => p.there('Start'), 40));
+    await p.click('Back');
     await p.click(article);
     await p.sleep(400);
-    check("today's article opens", await p.has(A.articles.find(x => article.startsWith(x.title)).title) && !(await p.has('Surprise me')));
+    check("the week's article opens", await p.has(A.articles.find(x => title(article).startsWith(x.title)).title) && !(await p.has('Surprise me')));
     await p.click('Back');
     await p.click(opening);
     await p.sleep(400);
-    check("today's opportunity opens the list", await p.js(`${by('Opportunities').js}?.getAttribute('aria-selected')==='true'`));
+    check("the week's opportunity opens the list", await p.js(`${by('Opportunities').js}?.getAttribute('aria-selected')==='true'`));
     // The one that was tapped comes first, already open. Choosing what to see puts the list back in order.
-    const listed = () => p.js(`[...document.querySelectorAll('[role=button][aria-expanded]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>[e.getAttribute('aria-label')||'',e.getAttribute('aria-expanded')]).filter(([l])=>!l.startsWith('Where: '))`);
-    const its = opening.split('. ')[0];
+    const listed = () => p.js(`[...document.querySelectorAll('[role=button][aria-expanded]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>[e.getAttribute('aria-label')||'',e.getAttribute('aria-expanded')]).filter(([l])=>!/^(Where|Work): /.test(l))`);
+    const its = title(opening).split('. ')[0];
     const [top] = await listed();
     check('the one that was tapped is first and open', top[0].startsWith(its) && top[1] === 'true', top.join(' | '));
     check('and is there once', (await listed()).filter(([l]) => l === top[0]).length === 1);
@@ -151,7 +160,9 @@ const jobs = {
     await p.sleep(150);
     await p.click('All');
     await p.sleep(150);
-    check('then the list is in order again', (await listed())[0][0].startsWith(O.current().filter(x => x.minAge <= 18)[0].title), (await listed())[0][0]);
+    // The app reads the live list, so this looks at the days left and not at which ones they are.
+    const days = (await listed()).map(([l]) => /Closes today$/.test(l) ? 0 : /Closes tomorrow$/.test(l) ? 1 : +(/(\d+) days left$/.exec(l)?.[1] ?? NaN));
+    check('then the list is in order again', days.length > 1 && days.every((d, i) => !i || days[i - 1] <= d), days.join(' '));
     await end(p, 'home');
     // One question in, the way back is there.
     const m = cat.modules.find(x => x.key === 'consent/asking');
@@ -270,14 +281,16 @@ const jobs = {
     await p.click('Search');
     await p.sleep(200);
     await look(p, 'search');
-    const wall = E.wall(() => true);
+    const wall = E.shelves(() => true).flatMap(shelf => shelf.tiles);
+    // A tile is read out with the line under its name.
+    const named = tile => `${tile.name}. ${tile.blurb}`;
     for (const tile of wall) {
-      check('tile ' + tile.name, await p.there(tile.name));
+      check('tile ' + tile.name, await p.there(named(tile)));
     }
     await p.shot(out + `search-${width}.png`);
     // A group's tile opens its space, and a section's opens the section.
     for (const tile of [wall.find(t => t.id === 'dating'), wall.find(t => t.channel === 'library'), wall.find(t => t.channel === 'games')]) {
-      await p.click(tile.name);
+      await p.click(named(tile));
       await p.sleep(400);
       check(`tile ${tile.name} opens`, await p.has(S.spaceOf(tile.space).name));
       check(`tile ${tile.name} lands`, tile.channel ? await p.js(`${by(tile.name).js}?.getAttribute('aria-selected')==='true'`) : (await p.there('Messages.', true)) || (await p.there('Dates.', true)));
@@ -295,8 +308,8 @@ const jobs = {
     }
     await p.click('Clear');
     await p.sleep(300);
-    check('cleared, and the wall is back', !(await p.there('Clear')) && await p.there(wall[0].name) && await p.js(`document.activeElement?.tagName==='INPUT'`));
-    for (const [t, want] of [['growing up online', 'Privacy'], ['hug', 'Touch'], ['zzqx', 'Nothing'], ['parcel', 'Parcel'], ['payslip', 'Numbers']]) {
+    check('cleared, and the topics are back', !(await p.there('Clear')) && await p.there(named(wall[0])) && await p.js(`document.activeElement?.tagName==='INPUT'`));
+    for (const [t, want] of [['growing up online', 'Privacy'], ['hug', 'Touch'], ['zzqx', 'Nothing'], ['parcel', 'Parcel'], ['payslip', 'Numbers'], ['landlords', 'Leaving'], ['interveiw', 'Showing results for interview'], ['saturday job', 'Openings'], ['self harm', 'Talk to someone now'], ['my dad hits me', '0800']]) {
       await p.tap('input');
       await p.js(`document.querySelector('input').select()`);
       await p.type(t);
@@ -304,6 +317,22 @@ const jobs = {
       check(`search ${t}`, (await p.js(`document.body.innerText.toLowerCase()`)).includes(want.toLowerCase()), (await p.js(`document.body.innerText.slice(0,300)`)));
       await look(p, 'search ' + t);
     }
+    // "Rent" isn't in the middle of "parenting", and someone in trouble isn't told "nothing found".
+    check('trouble shows who to call', !(await p.has('Nothing found')));
+    await p.js(`document.querySelector('input').select()`);
+    await p.type('rent');
+    await p.sleep(350);
+    check('rent finds only renting', (await p.has('Renting')) && !(await p.has('Toddlers')));
+    await p.js(`document.querySelector('input').select()`);
+    await p.type('saturday job');
+    await p.sleep(350);
+    await p.click('Openings. Jobs, training and volunteering');
+    await p.sleep(500);
+    check('search opens the openings', await p.js(`${by('Opportunities').js}?.getAttribute('aria-selected')==='true'`));
+    await p.click('Back');
+    await p.click('Search');
+    await p.sleep(300);
+    await p.tap('input');
     await p.js(`document.querySelector('input').select()`);
     await p.type('hug');
     await p.sleep(300);
@@ -335,6 +364,10 @@ const jobs = {
         }
         if (art.games)
           check(n + ' games', await p.there('Games', true));
+        if (art.game) {
+          const g = G.games.find(g => g.id === art.game);
+          check(n + ' game', await p.there(g.name + '.', true) || await p.there(g.name, true), g.name);
+        }
         if (i < 2) {
           check(n + ' listen', await p.there('Listen'));
         }

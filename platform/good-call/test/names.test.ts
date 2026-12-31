@@ -9,7 +9,7 @@ import { lib } from '../server/scripts/website-content.ts';
 
 const { sets, categories } = await lib('site.ts');
 const { channels, spaces, SECTIONS } = await lib('spaces.ts');
-const { games, LEVELS } = await lib('games/index.ts');
+const { games, gamesIn, LEVELS } = await lib('games/index.ts');
 const { KINDS } = await lib('opportunities.ts');
 const { SCAM_GROUPS, SCAM_READERS } = await lib('scam-library.ts');
 const { achievements } = await lib('game.ts');
@@ -24,7 +24,7 @@ const lists: Record<string, string[]> = {
   sections: names(Object.values(channels)),
   switches: names(SECTIONS),
   groups: names(Object.values(sets)),
-  games: names(games),
+  ...Object.fromEntries(spaces.map((space: any) => [`games of ${space.id}`, names(gamesIn(space.id))])),
   levels: Object.values(LEVELS),
   opportunities: Object.values(KINDS),
   'scam groups': Object.values(SCAM_GROUPS),

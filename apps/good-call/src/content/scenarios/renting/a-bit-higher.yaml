@@ -1,0 +1,21 @@
+set: renting
+category: finding
+order: 1
+minAge: 16
+title: "A bit higher"
+topic: "Rent bidding"
+draft: false
+scene: office
+situation: "A flat is advertised at £900 a month. After the viewing, the agent says other people are keen, and asks if you could go a bit higher."
+question: "What is the best call?"
+options:
+  - text: "Ask what the others have offered, and then decide."
+    call: okay
+    why: "It feels sensible. But there shouldn't be an auction at all, so what the others said doesn't matter."
+  - text: "Offer £50 a month more, before somebody else does."
+    call: risky
+    why: "That's £600 a year, and they aren't allowed to take it. If you're pushed to go higher, your local council can look into it."
+  - text: "Say you'd like it at the rent in the advert."
+    call: best
+    why: "In England, an agent or a landlord can't ask for more than the advertised rent, or take it if you offer. You aren't being difficult by keeping to the price."
+principle: "The rent in the advert is the rent."

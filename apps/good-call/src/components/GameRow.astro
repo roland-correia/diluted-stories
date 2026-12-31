@@ -1,0 +1,15 @@
+---
+// A game, small and not a link: what is in the day's mix or the week's challenge.
+import '../styles/games.css';
+import type { Game } from '../lib/games/index';
+
+interface Props {
+  game: Game;
+}
+const { game } = Astro.props;
+---
+
+<span class:list={['game-row', `hue-${game.space}`]}>
+  <span class="pic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={game.icon} /></span>
+  <span><b>{game.name}</b> <small>{game.blurb}</small></span>
+</span>

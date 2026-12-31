@@ -40,6 +40,66 @@ const facts: Record<string, Fact> = {
     text: 'The name comes from Charles Ponzi, who promised people in 1920s America a 50% return. Most of the money went to pay earlier investors, until it ran out.',
     source: { name: 'Financial Conduct Authority', url: 'https://www.fca.org.uk/consumers/get-rich-quick-ponzi-and-pyramid-schemes' },
   },
+  'budgeting/borrowing': {
+    text: 'Since 15 July 2026, most interest-free buy now, pay later lenders have to check that you can afford it, and support you if you struggle to pay.',
+    source: { name: 'Financial Conduct Authority', url: 'https://www.fca.org.uk/consumers/buy-now-pay-later' },
+  },
+  'budgeting/debt': {
+    text: 'Someone in England or Wales can get up to 60 days of Breathing Space, when interest stops and the companies they owe can\'t contact them about it.',
+    source: { name: 'GOV.UK, Options for dealing with your debts', url: 'https://www.gov.uk/options-for-dealing-with-your-debts/breathing-space' },
+  },
+  'budgeting/saving': {
+    text: 'Since December 2025, savings are protected up to £120,000 for each person, for each authorised firm. Before that it was £85,000.',
+    source: { name: 'Financial Services Compensation Scheme', url: 'https://www.fscs.org.uk/what-we-cover/banks-building-societies-credit-unions/' },
+  },
+  'renting/finding': {
+    text: 'In England, once you have signed, the most rent you can be asked to pay before you move in is one month.',
+    source: { name: "GOV.UK, Renters' Rights Act overview for tenants", url: 'https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants' },
+  },
+  'renting/living': {
+    text: 'Your landlord has to put a smoke alarm on every floor, and have the gas checked by a registered engineer each year.',
+    source: { name: 'GOV.UK, Private renting', url: 'https://www.gov.uk/private-renting' },
+  },
+  'renting/leaving': {
+    text: 'Since 1 May 2026, private landlords in England have to give a reason when they ask you to leave.',
+    source: { name: "GOV.UK, Renters' Rights Act overview for tenants", url: 'https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants' },
+  },
+  'rights/pay': {
+    text: 'The government\'s view is that someone on an unpaid trial of more than a day is nearly always entitled to the minimum wage.',
+    source: { name: 'GOV.UK, Calculating the minimum wage', url: 'https://www.gov.uk/guidance/calculating-the-minimum-wage/eligibility-for-the-minimum-wage' },
+  },
+  'rights/hours': {
+    text: 'A 20-minute break has to come during the working day, not at the very start or the very end of it.',
+    source: { name: 'Acas, Rest breaks', url: 'https://www.acas.org.uk/rest-breaks' },
+  },
+  'rights/contracts': {
+    text: 'From 1 January 2027, employees can claim unfair dismissal after six months in a job. Before that it took two years.',
+    source: { name: 'Acas, Dismissals: law changes', url: 'https://www.acas.org.uk/dismissals/law-changes' },
+  },
+  'study/revision': {
+    text: 'A review of ten ways to study rated two of them highest: testing yourself, and spreading it out. Highlighting and rereading were among the lowest.',
+    source: { name: 'Dunlosky (2013), Strengthening the Student Toolbox', url: 'https://www.aft.org/ae/fall2013/dunlosky' },
+  },
+  'study/focus': {
+    text: 'In one study, a phone notification disturbed people about as much as using the phone did, even though they never picked it up.',
+    source: { name: 'Stothart and others (2015)', url: 'https://pubmed.ncbi.nlm.nih.gov/26121498/' },
+  },
+  'study/exams': {
+    text: 'Most teenagers need 8 to 10 hours of sleep a night.',
+    source: { name: 'NHS, Help your child beat exam stress', url: 'https://www.nhs.uk/mental-health/children-and-young-adults/advice-for-parents/help-your-child-beat-exam-stress/' },
+  },
+  'study/ai': {
+    text: 'If you have already used AI in your coursework, tell your teacher now. It is easier before you hand it in than after.',
+    source: { name: 'Ofqual, AI and your coursework', url: 'https://www.gov.uk/government/publications/ai-in-coursework-resources-for-schools' },
+  },
+  'disability/adjustments': {
+    text: 'Employers have to make reasonable adjustments for people applying for a job, as well as for the people who already work there.',
+    source: { name: 'Acas, Reasonable adjustments at work', url: 'https://www.acas.org.uk/reasonable-adjustments' },
+  },
+  'disability/access': {
+    text: 'When you guide someone into a seat, place their hand on the back of it first, so they can tell where it is.',
+    source: { name: 'RNIB, Guiding a blind or partially sighted person', url: 'https://www.rnib.org.uk/living-with-sight-loss/supporting-others/guiding-a-blind-or-partially-sighted-person/' },
+  },
   'scams/messages': {
     text: 'The number 159 connects customers of almost all UK banks to their own bank. Unlike an ordinary number, it can\'t be faked by a caller.',
     source: { name: 'Stop Scams UK', url: 'https://stopscamsuk.org.uk/159' },

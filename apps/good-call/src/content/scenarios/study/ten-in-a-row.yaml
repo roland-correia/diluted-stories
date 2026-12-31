@@ -1,0 +1,21 @@
+set: study
+category: revision
+order: 3
+minAge: 13
+title: "Ten in a row"
+topic: "Mixing topics"
+draft: false
+scene: school
+situation: "You're practising maths. You've just got ten percentages questions right, one after another."
+question: "What is the best call?"
+options:
+  - text: "Mix them with questions from other topics."
+    call: best
+    why: "In an exam, nobody tells you which method to use. Mixing makes you practise choosing it, not only doing it."
+  - text: "Do ten more of the same, to be sure."
+    call: okay
+    why: "It isn't wasted. But you already know which method each one needs, and that's often the hard part."
+  - text: "Cross percentages off the list for good."
+    call: risky
+    why: "It's fresh because you've only just done it. Come back in a few days, and see if it's still there."
+principle: "Mix your topics, so you practise choosing the method as well as using it."

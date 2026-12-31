@@ -1,18 +1,19 @@
-// The coloured banners and the wall of tiles on Search, which the website and the app both
-// draw: words that can be read on every colour, a different face for each, and nothing missing. And that the
-// character someone chose is never on anything else.
+// The coloured banners and the topics on Search, which the website and the app both draw:
+// words that can be read on every colour, a drawing for each topic, and nothing missing. And
+// that the character someone chose is never on anything else.
 
 import '../server/scripts/website-hooks.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { lib } from '../server/scripts/website-content.ts';
 
 const { GREEN, luminance, ownBanner } = await lib('banners.ts');
-const { groupIcon, pictureOf, wall } = await lib('explore.ts');
+const { shelves } = await lib('explore.ts');
+const { groupArt, sectionArt } = await lib('group-art.ts');
 const { art, spaceArt } = await lib('space-art.ts');
 const { skies } = await lib('sky.ts');
-const { castFile, characters, isCharacter } = await lib('characters.ts');
+const { characters } = await lib('characters.ts');
 const { spaces, channels, isSection } = await lib('spaces.ts');
 const { sets } = await lib('site.ts');
 const { backgrounds, bonusBackgrounds } = await lib('game.ts');
@@ -37,43 +38,46 @@ test('every space has a drawing of its own, and no space or group shows a charac
   for (const [i, svg] of drawn.entries()) assert.ok(svg?.length > 100, spaces[i].name);
   assert.equal(new Set(drawn).size, spaces.length);
   for (const id of ['surprise', 'mix', 'journey']) assert.ok(art[id]?.length > 100, id);
-  for (const space of spaces) assert.equal(space.face, undefined);
-  for (const id of Object.keys(sets)) assert.ok(groupIcon(id), `${id} has an icon`);
 });
 
-test('the people on Search are each there once, and are nobody a learner can choose', () => {
-  const cast = drawings('cast-art.json');
-  const chosen = new Set(Object.values(drawings('character-art.json')));
-  const faces = Object.keys(sets).map((id) => pictureOf(id).face).filter(Boolean);
-  assert.equal(new Set(faces).size, faces.length, 'nobody appears twice');
-  assert.equal(faces.length, Object.keys(cast).length, 'everyone drawn is used');
-  for (const face of faces) {
-    assert.ok(!isCharacter(face), `${face} can't be chosen`);
-    assert.ok(cast[face] && !chosen.has(cast[face]), `${face} is drawn, and drawn differently`);
-    assert.ok(existsSync(new URL(`public${castFile(face)}`, website)), `${face} has a file`);
+test('every group and section has its own drawing, and nobody a learner could choose is in one', () => {
+  const all = { ...groupArt, ...sectionArt } as Record<string, string>;
+  for (const id of Object.keys(sets)) assert.ok(all[id], `${id} has a drawing`);
+  assert.deepEqual(Object.keys(groupArt).filter((id) => !(id in sets)), [], 'no drawing is left over');
+  assert.equal(new Set(Object.values(all)).size, Object.keys(all).length, 'no two are the same');
+  const people = Object.values(drawings('character-art.json'));
+  assert.equal(new Set(people).size, characters.length, 'every character is different');
+  for (const [id, art] of Object.entries(all)) {
+    assert.ok(!people.includes(art), id);
+    assert.ok(!/undefined|NaN|<image|href=|<script/.test(art), id);
+    // Every shape is closed, so one drawing can't break the next.
+    assert.equal((art.match(/<(path|circle|g)\b/g) ?? []).length, (art.match(/\/>|<\/g>/g) ?? []).length, `${id} is well formed`);
   }
-  assert.equal(characters.length, chosen.size, 'every character is different');
-  for (const id of Object.keys(sets)) assert.ok(pictureOf(id).face || pictureOf(id).icon, `${id} has a face or an icon`);
 });
 
-test('the wall has a tile for every group and section, once, with colours mixed', () => {
-  const all = wall(() => true);
-  const ids = all.map((tile: any) => tile.id);
-  assert.equal(new Set(ids).size, ids.length);
-  for (const id of Object.keys(sets)) assert.ok(ids.includes(id), id);
-  assert.deepEqual(all.slice(0, spaces.length).map((tile: any) => tile.space), spaces.map((space: any) => space.id), 'one from each space first');
-  for (const tile of all) {
-    assert.ok(tile.name.length <= 14, `${tile.name} fits on a small tile`);
-    if (tile.channel) assert.ok(isSection(tile.channel) && channels[tile.channel], `${tile.channel} can be switched off`);
+test('Search has a tile for every group and section, once, under its space', () => {
+  const list = shelves(() => true);
+  assert.deepEqual(list.map((shelf: any) => shelf.space), spaces.map((space: any) => space.id), 'in the order Home has them');
+  const tiles = list.flatMap((shelf: any) => shelf.tiles);
+  assert.equal(new Set(tiles.map((tile: any) => tile.id)).size, tiles.length);
+  for (const id of Object.keys(sets)) assert.ok(tiles.some((tile: any) => tile.group === id), id);
+  for (const shelf of list) {
+    assert.equal(new Set(shelf.tiles.map((tile: any) => tile.name)).size, shelf.tiles.length, `${shelf.space}: every name is different`);
+    for (const tile of shelf.tiles) {
+      assert.equal(tile.space, shelf.space);
+      assert.ok(tile.name.length <= 14, `${tile.name} fits on a small tile`);
+      assert.ok(tile.blurb.length >= 10 && tile.blurb.length <= 32, `${tile.name}: "${tile.blurb}" is a few words`);
+      assert.ok(tile.art, tile.name);
+      if (tile.channel) assert.ok(isSection(tile.channel) && channels[tile.channel] && spaces.find((s: any) => s.id === tile.space).channels.includes(tile.channel), `${tile.channel} is there, and can be switched off`);
+    }
   }
-  // Side by side, two of the same colour only when nothing else is left.
-  const pairs = all.slice(1).filter((tile: any, i: number) => tile.space === all[i].space).length;
-  assert.ok(pairs <= 2, `${pairs} neighbours share a colour`);
 });
 
-test('the wall leaves out what someone cannot open', () => {
-  const young = wall((tile: any) => tile.space !== 'parenting' && tile.id !== 'porn' && tile.channel !== 'games');
-  assert.ok(young.length > 5);
-  assert.ok(!young.some((tile: any) => tile.space === 'parenting' || tile.id === 'porn' || tile.channel === 'games'));
-  assert.deepEqual(wall(() => false), []);
+test('Search leaves out what someone cannot open', () => {
+  const young = shelves((tile: any) => tile.space !== 'parenting' && tile.id !== 'porn' && tile.channel !== 'games');
+  const tiles = young.flatMap((shelf: any) => shelf.tiles);
+  assert.ok(tiles.length > 5);
+  assert.ok(!young.some((shelf: any) => shelf.space === 'parenting'), 'no heading with nothing under it');
+  assert.ok(!tiles.some((tile: any) => tile.id === 'porn' || tile.channel === 'games'));
+  assert.deepEqual(shelves(() => false), []);
 });

@@ -111,13 +111,14 @@ html[data-size='lg'] .hero :is(h1, h2) { font-size: min(var(--t-2xl), 7vw); }
 .pick-words b { font-size: min(var(--t-lg), 5vw); font-weight: 800; line-height: 1.2; }
 .pick-words small { font-size: var(--t-sm); line-height: 1.4; }
 
-/* Home: worth a look today. */
-.today-list { display: grid; gap: 0.65rem; list-style: none; padding: 0; }
-.today-card { display: flex; align-items: center; gap: 0.9rem; min-height: 4.6rem; padding: 0.8rem 0.9rem; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; }
-.today-card:hover { border-color: var(--b); }
-.today-card > span:last-child { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
-.today-card b { line-height: 1.35; text-wrap: pretty; }
-.today-card small { color: var(--muted); font-size: var(--t-sm); line-height: 1.4; }
+/* Home: what is on this week. */
+.week-list { display: grid; gap: 0.65rem; list-style: none; padding: 0; }
+.week-card { display: flex; align-items: center; gap: 0.9rem; min-height: 5.6rem; padding: 0.8rem 0.9rem; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; }
+.week-card:hover { border-color: var(--b); }
+.week-card > span:last-child { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.week-card b { line-height: 1.35; text-wrap: pretty; }
+.week-card small { color: var(--muted); font-size: var(--t-sm); line-height: 1.4; }
+.week-card small:first-child { color: var(--c); font-weight: 700; }
 
 /* Profile: the visitor in the middle, with their eyes on the middle line. */
 .stage.portrait { --size: 11rem; --most: 60%; height: 11.8rem; border-radius: 28px; }
@@ -127,15 +128,19 @@ html[data-size='lg'] .hero :is(h1, h2) { font-size: min(var(--t-2xl), 7vw); }
 .portrait .stage-figure img { right: auto; left: 6.3%; }
 .portrait .stage-art::after { left: 12%; }
 
-/* Search: a tile for everything there is. */
-.explore { display: flex; flex-direction: column; gap: 1.6rem; }
+/* Search: a tile for every topic, under its space. */
 .explore[hidden] { display: none; }
+.shelves { display: flex; flex-direction: column; gap: 1.6rem; }
 .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 40vw), 1fr)); gap: 0.65rem; list-style: none; padding: 0; }
 .wall li { display: flex; }
-.tile { --size: 5.1rem; --most: 66%; flex: 1; align-items: flex-start; min-height: 7.1rem; border-radius: 20px; }
+/* The words stop above the drawing, however long they run. */
+.tile { --size: 4.5rem; --most: 50%; flex: 1; flex-direction: column; align-items: flex-start; border-radius: 20px; padding-bottom: 4.5rem; }
 .tile .stage-art::after { display: none; }
-.tile b { padding: 0.8rem 0.9rem; font-size: min(var(--t-md), 4.5vw); font-weight: 700; line-height: 1.2; }
-html[data-size='lg'] .tile b { font-size: min(var(--t-md), 4.3vw); padding-inline: 0.7rem; }
+.tile-words { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.8rem 0.8rem 0 0.9rem; }
+.tile b { font-size: min(var(--t-md), 4.5vw); font-weight: 700; line-height: 1.2; }
+.tile small { font-size: var(--t-sm); line-height: 1.35; text-wrap: pretty; }
+html[data-size='lg'] .tile b { font-size: min(var(--t-md), 4.3vw); }
+html[data-size='lg'] .tile-words { padding-inline: 0.7rem; }
 @media (min-width: 40rem) { .wall { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); } }
 
 /* A group of modules: its banner, then each module as a row. */

@@ -1,0 +1,21 @@
+set: budgeting
+category: debt
+order: 3
+minAge: 16
+title: "Wipe 80% of it"
+topic: "Free debt advice"
+draft: false
+scene: desk
+situation: "You owe money to six companies. An advert says it can \"wipe 80% of your debt\" if you sign up today. There's a fee."
+question: "What is the best call?"
+options:
+  - text: "Close it, and talk to a free debt charity first."
+    call: best
+    why: "StepChange and National Debtline give debt advice for free. If you live in England or Wales, an adviser can also ask for Breathing Space: up to 60 days in which interest stops and the companies can't chase you."
+  - text: "Ask a friend who has been through it what they did."
+    call: okay
+    why: "Talking about it is brave, and it helps. But their way out depended on what they owed and earned, and yours may be different."
+  - text: "Sign up today, before the offer comes to an end."
+    call: risky
+    why: "A rush and a big promise are how people are pushed into plans that cost more than they save. Real advice doesn't run out today."
+principle: "Good debt advice is free. Anyone who needs an answer today is selling something."

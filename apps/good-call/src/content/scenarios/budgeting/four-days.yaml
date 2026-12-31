@@ -1,0 +1,21 @@
+set: budgeting
+category: planning
+order: 3
+minAge: 13
+title: "It lasted four days"
+topic: "Keeping to a budget"
+draft: false
+scene: cafe
+situation: "You wrote a budget with nothing in it for going out. It lasted four days, and now you feel like giving up."
+question: "What is the best call?"
+options:
+  - text: "Add a small amount for fun, and start again."
+    call: best
+    why: "A plan with no room for real life breaks the first time real life turns up. A little money that's yours to enjoy makes the rest easier to keep to."
+  - text: "Start the same budget again, and try harder."
+    call: okay
+    why: "Trying again is good. But the budget was the problem, not you, so the same one is likely to break in the same place."
+  - text: "Stop budgeting, as it clearly isn't for you."
+    call: risky
+    why: "One bad week says nothing about you. It says the first version needed changing, as most first versions do."
+principle: "A budget you can keep to beats a perfect one you can't."

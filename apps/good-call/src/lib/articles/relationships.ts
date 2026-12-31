@@ -1,0 +1,289 @@
+// Articles for Relationships. Facts read from their sources on the day in `checked`.
+
+import type { Article } from './types';
+
+const day = '2026-12-31';
+
+export const relationships: Article[] = [
+  {
+    id: 'how-long-friendship-takes',
+    icon: 'cup',
+    title: 'Feeling lonely? Friendship takes more hours than you think',
+    summary: 'If a new place still feels lonely after a few weeks, that is normal. One study put it at about 50 hours together to become casual friends.',
+    spaces: ['relationships'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'You are not the odd one out',
+        text: ['The NHS says people aged 16 to 34 are one of the groups most likely to feel lonely. It often comes with a change: a new school, university, a break-up, a baby, or becoming a carer. Sometimes there is no reason at all.'],
+      },
+      {
+        heading: 'What the hours look like',
+        text: ['A researcher at the University of Kansas asked people who had just moved, and new students, how their friendships grew. His estimates were:'],
+        list: ['About 50 hours together to go from someone you know to a casual friend.', 'About 90 hours to become a friend.', 'More than 200 hours to become close.'],
+      },
+      {
+        heading: 'What that means for you',
+        text: [
+          'Time spent working side by side counted for less. Hanging out, joking and playing games counted for more.',
+          'So choose something that happens every week with the same people. A club that meets for two hours gets you further than one big party. It is an estimate from a few hundred people in the United States, not a rule, so do not count the hours.',
+        ],
+      },
+      {
+        heading: 'Small steps',
+        dos: [
+          'Message one person you have lost touch with. Most people love hearing from someone.',
+          'Invite someone to a thing you were going to do anyway.',
+          'Meet new people somewhere public.',
+          'Tell someone you trust how you have been feeling.',
+        ],
+        donts: ['Do not measure your life against what other people post. They mostly share the good bits.', 'Do not take one "no" as the final answer. People get busy.'],
+      },
+      {
+        heading: 'If it will not lift',
+        text: ['Loneliness that lasts can affect your health, so it is worth telling a doctor. Samaritans are there day or night on 116 123. If you are under 19, Childline is on 0800 1111. Both are free.'],
+      },
+    ],
+    sources: [
+      { name: 'NHS: Loneliness', url: 'https://www.nhs.uk/every-mind-matters/lifes-challenges/loneliness/' },
+      { name: 'University of Kansas: How many hours it takes to make a friend', url: 'https://news.ku.edu/news/article/2018/03/06/study-reveals-number-hours-it-takes-make-friend' },
+      { name: 'Childline', url: 'https://www.childline.org.uk/' },
+    ],
+  },
+  {
+    id: 'how-to-listen',
+    icon: 'ask',
+    title: 'How to listen when a friend is struggling',
+    summary: 'You do not need the right words, and you do not need to fix it. Samaritans teach five simple things that make it easier for someone to talk.',
+    spaces: ['relationships', 'parenting'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'Five things, one word',
+        text: ['Samaritans call it SHUSH.'],
+        list: [
+          'Show you care. Put your phone away and give them your attention.',
+          'Have patience. It can take a few tries before someone is ready.',
+          'Use open questions, the kind that need more than yes or no.',
+          'Say it back, to check you have understood.',
+          'Have courage. A silence is fine, and so is a "not now".',
+        ],
+      },
+      {
+        heading: 'Questions that open a door',
+        list: ['Instead of "Are you OK?", try "How are you feeling today?"', 'Instead of "Have you had a bad week?", try "What has been going on for you this week?"', 'Then, "Tell me more."'],
+      },
+      {
+        heading: 'What to hold back',
+        text: ['Try not to give advice, solve it, or tell the story of when it happened to you. It is kind, but it moves the talk away from them. If you are not sure what they want, ask: "Do you want ideas, or do you want me to listen?"'],
+      },
+      {
+        heading: 'If you are worried about their safety',
+        text: [
+          'If someone is in immediate danger, call 999.',
+          'Do not keep it to yourself, even if you promised. Tell an adult you trust. You can also ring Samaritans yourself, on 116 123, to talk about how to help. It is free, day or night.',
+        ],
+      },
+      {
+        heading: 'Look after yourself',
+        text: ['Listening is tiring. You can be a good friend and still say, "I want to hear this properly. Can we talk after college?"'],
+      },
+    ],
+    sources: [
+      { name: 'Samaritans: What to do if you think someone is struggling', url: 'https://www.samaritans.org/how-we-can-help/if-youre-worried-about-someone-else/how-support-someone-youre-worried-about/what-do-if-you-think-someone-struggling/' },
+    ],
+  },
+  {
+    id: 'saying-sorry',
+    icon: 'mend',
+    title: 'How to say sorry so that it lands',
+    summary: 'The part that matters most is the shortest: "It was my fault." The next is offering to put it right.',
+    spaces: ['relationships'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'What researchers found',
+        text: [
+          'A study in the United States showed 755 people different apologies and asked how good each one was. The best had more of these six parts, and some counted for more than others.',
+        ],
+        list: [
+          'Most important: saying it was your fault.',
+          'Next: offering to put it right.',
+          'Then: saying you regret it, explaining what went wrong, and saying you will not do it again.',
+          'Least important: asking to be forgiven.',
+        ],
+      },
+      {
+        heading: 'Hear the difference',
+        list: ['"I am sorry if you were upset" puts it on them.', '"I am sorry, but I was tired" takes it back.', '"I told someone your secret. That was wrong, and it was my fault. I have asked them not to pass it on." This one owns it, and does something.'],
+      },
+      {
+        heading: 'Before you say it',
+        dos: ['Say what you did, in plain words.', 'Offer one real thing you can do about it.', 'Give them time. They may still be angry, and that is allowed.'],
+        donts: ['Do not explain first. It sounds like an excuse.', 'Do not ask "Are we OK now?" straight away.'],
+      },
+      {
+        heading: 'Two things to know',
+        text: [
+          'In the study, people read about an apology for a mistake at work. Real life has history, faces and voices in it, so use this as a guide.',
+          'And an apology is not a reset button. If someone hurts you, says sorry and does it again, look at what they do, not what they say. The National Domestic Abuse Helpline is free, day or night, on 0808 2000 247.',
+        ],
+      },
+    ],
+    sources: [
+      { name: 'Ohio State University: The 6 elements of an effective apology', url: 'https://news.osu.edu/the-6-elements-of-an-effective-apology-according-to-science/' },
+      { name: 'National Domestic Abuse Helpline', url: 'https://www.nationaldahelpline.org.uk/' },
+    ],
+    game: 'signals',
+  },
+  {
+    id: 'sharing-your-location',
+    icon: 'pin',
+    title: 'Sharing your location: a five-minute check',
+    summary: 'Your phone may be telling more people where you are than you realise. Check who can see it, and switch off what you do not need.',
+    spaces: ['relationships'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'Why it matters',
+        text: ['One pin on a map says little. The same places at the same times build a pattern: where you live, where you study, and when you are out. Childnet suggests asking yourself one question. Do I really want everyone to know this?'],
+      },
+      {
+        heading: 'The check',
+        list: [
+          'Open your phone settings and find the list of apps that can use your location.',
+          'Set each one to never, or only while you are using it.',
+          'If an app only needs your area, such as the weather, turn off precise location.',
+          'In each app with friends on it, look at who can see you on the map.',
+          'Look at the last few things you posted. Do any show where you were at that moment?',
+        ],
+      },
+      {
+        heading: 'With a partner or friends',
+        text: ['Sharing can be handy, and it can be a way to look after each other on a night out. It should be easy to stop. If someone gets angry when you turn it off, checks where you are all the time, or asks you to prove it, that is control, not care.'],
+      },
+      {
+        heading: 'Good habits',
+        dos: ['Post about a place after you have left it.', 'Ask before you tag a friend, or show their home.', 'Use your real age on apps. Some switch location off for under-18s.'],
+        donts: ['Do not leave sharing on for someone you no longer trust.', 'Do not share where you are with people you only know online.'],
+      },
+      {
+        heading: 'If someone is tracking you',
+        text: ['If you feel unsafe, think before you switch it off, because they may notice. Get advice first. The National Domestic Abuse Helpline is on 0808 2000 247, and Childline is on 0800 1111. In an emergency, call 999.'],
+      },
+    ],
+    sources: [
+      { name: 'ICO: Location settings', url: 'https://ico.org.uk/switched-on-to-privacy/choosing-settings/location-settings/' },
+      { name: 'Childnet: Location services', url: 'https://www.childnet.com/?p=160' },
+      { name: 'National Domestic Abuse Helpline', url: 'https://www.nationaldahelpline.org.uk/' },
+    ],
+    module: 'online/location',
+    game: 'signals',
+  },
+  {
+    id: 'social-media-under-16',
+    icon: 'shout',
+    title: 'Social media and under-16s: what the draft rules would change',
+    summary: 'The government wants social media accounts to be for people aged 16 and over from 26 May 2027. Parliament has not approved it yet.',
+    spaces: ['relationships', 'parenting'],
+    minAge: 13,
+    published: '2026-12-30',
+    checked: '2026-12-30',
+    parts: [
+      {
+        heading: 'Where it has got to',
+        text: [
+          'Draft rules were put before Parliament on 8 December 2026. They still need to be approved. If they are, services will have to be ready by 26 May 2027.',
+          'The duty is on the companies. They would have to check ages in a way that works, and take reasonable steps to stop people getting round it.',
+        ],
+      },
+      {
+        heading: 'What would be covered',
+        text: [
+          'It depends on how a service works, such as whether it has an endless feed. Ofcom, the regulator, is due to publish the list in May 2027.',
+          'Services mainly for messaging, calls, playing games, listening to audio, maps, or buying and selling would not be included. Educational and health services would be left out too.',
+          'The government has said more rules will follow on livestreaming and on strangers contacting children.',
+        ],
+      },
+      {
+        heading: 'If you are under 16',
+        list: [
+          'Save photos and messages you want to keep, in good time.',
+          'Swap numbers with friends you know in real life but only talk to in an app.',
+          'Think about what you use it for, and where else you could get that.',
+          'If something bad happens online, you can still tell someone. You will not be in trouble for asking for help. Childline is free on 0800 1111.',
+        ],
+      },
+      {
+        heading: 'If you are a parent',
+        dos: ['Ask what they would miss, and listen to the answer.', 'Plan the change together, before the date.'],
+        donts: ['Do not treat it as a punishment.', 'Do not assume every risk goes away. Games and messages are not covered.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Raising the age of access to social media, explanatory memorandum', url: 'https://www.gov.uk/government/publications/raising-the-age-of-access-to-social-media-explanatory-memorandum' },
+      { name: 'CMS: Under 16s to be banned from social media from May 2027', url: 'https://cms.law/en/gbr/legal-updates/under-16s-to-be-banned-from-social-media-from-may-2027' },
+      { name: 'Childline', url: 'https://www.childline.org.uk/' },
+    ],
+    module: 'online/feeds',
+  },
+  {
+    id: 'chatbots-as-company',
+    icon: 'hello',
+    title: 'Chatbots as company: what the research found',
+    summary: 'Most children in the UK have used an AI chatbot. A smaller number use one for company. Here is how to think about it, and how to talk about it.',
+    spaces: ['relationships', 'parenting'],
+    minAge: 13,
+    published: '2026-12-30',
+    checked: '2026-12-30',
+    parts: [
+      {
+        heading: 'What Ofcom found in 2026',
+        list: [
+          '81% of 8 to 17 year olds had used an AI chatbot in the last six months, compared with 64% of adults.',
+          'Around half of the children who use one do so for schoolwork.',
+          '9% of children who use one have turned to it for company or someone to talk to.',
+          'Of those who use one for advice or to talk, three in ten said it was because it is always there, or quicker to reply than friends.',
+        ],
+      },
+      {
+        heading: 'Good to know',
+        text: [
+          'A chatbot is built to sound like a person, but nobody is there. It can be wrong and still sound sure. Ofcom found that the longer adults use one, the more human it can seem.',
+          'What you type may be kept. Leave out names, addresses, your school and anything you would not want repeated.',
+        ],
+      },
+      {
+        heading: 'A check for yourself',
+        list: [
+          'Have I told a person about this too?',
+          'Do I feel better afterwards, or more alone?',
+          'Would I act on this advice if a stranger had said it?',
+        ],
+      },
+      {
+        heading: 'If you are talking to a child about it',
+        dos: ['Ask them to show you how they use it.', 'Ask what it does well, before what worries you.'],
+        donts: ['Do not laugh at them for liking it.', 'Do not read their chats in secret, unless you believe they are in danger.'],
+      },
+      {
+        heading: 'If things feel heavy',
+        text: ['Talk to a person. Childline is free for under-19s on 0800 1111. Samaritans are free for anyone on 116 123, day or night.'],
+      },
+    ],
+    sources: [
+      { name: 'Ofcom: Eight in 10 UK children now using AI chatbots', url: 'https://www.ofcom.org.uk/online-safety/protecting-children/eight-in-10-uk-children-now-using-ai-chatbots-vs.-two-thirds-of-adults' },
+      { name: 'Childline', url: 'https://www.childline.org.uk/' },
+      { name: 'Samaritans', url: 'https://www.samaritans.org/' },
+    ],
+    module: 'online/fakes',
+  },
+];

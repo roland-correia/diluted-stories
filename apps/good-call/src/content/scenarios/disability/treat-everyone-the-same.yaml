@@ -1,0 +1,21 @@
+set: disability
+category: adjustments
+order: 4
+minAge: 16
+title: "\"We treat everyone the same\""
+topic: "Adjustments at work"
+draft: false
+scene: office
+situation: "You wear hearing aids, and the noise by your desk wears you out. You ask to move. Your manager says, \"We treat everyone the same here.\""
+question: "What is the best call?"
+options:
+  - text: "Drop it. They've said no, and that's that."
+    call: risky
+    why: "They've said what they think is fair. They may not know the law, and Acas can explain it to either of you for free."
+  - text: "Put what would help in writing."
+    call: best
+    why: "Treating everyone the same isn't enough. An employer has to make reasonable adjustments for a disabled worker, and pays for them. Writing it down gives you both something to work from."
+  - text: "Buy some headphones, and try to get on with it."
+    call: okay
+    why: "It might take the edge off. But it leaves you to solve it, and pay for it, when that's your employer's job."
+principle: "Same treatment can still shut someone out. Reasonable adjustments are the law, not a kindness."

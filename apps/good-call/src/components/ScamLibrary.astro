@@ -1,6 +1,7 @@
 ---
 // The scam library (src/lib/scam-library.ts): every entry opens to show how it works,
 // the signs and what to do. Without JavaScript the search is left out and all are listed.
+import Words from './Words.astro';
 import { SCAM_GROUPS, SCAM_READERS, SCAMS_CHECKED, scamSources, scams, type ScamGroup, type ScamReader } from '../lib/scam-library';
 import { href } from '../lib/paths';
 import { modulePath } from '../lib/site';
@@ -63,7 +64,7 @@ const checked = new Date(SCAMS_CHECKED).toLocaleDateString('en-GB', { day: 'nume
               ))}
             </ul>
             <h3>What to do</h3>
-            <p>{scam.act}</p>
+            <p><Words text={scam.act} /></p>
             <p class="fine">
               Source:{' '}
               <a href={scamSources[scam.source].url} target="_blank" rel="noopener noreferrer">

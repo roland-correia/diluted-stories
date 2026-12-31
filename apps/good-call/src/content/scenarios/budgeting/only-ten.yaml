@@ -1,0 +1,21 @@
+set: budgeting
+category: saving
+order: 1
+minAge: 13
+title: "Only ten pounds"
+topic: "Starting to save"
+draft: false
+scene: cafe
+situation: "You can save £10 a month. A friend says it's pointless until you can save hundreds."
+question: "What is the best call?"
+options:
+  - text: "Put it into the coin your friend is into. It grows faster."
+    call: risky
+    why: "It can fall just as fast, and you could lose all of it. That's not a place for the money you may need next month."
+  - text: "Carry on, and set it to move by itself on payday."
+    call: best
+    why: "£10 a month is £120 by this time next year, and you will have built the habit. Moving it automatically means you never have to decide again."
+  - text: "Wait until you earn more, then save properly."
+    call: okay
+    why: "It's sensible to think ahead. But spending tends to grow along with pay, so starting later rarely feels easier than starting now."
+principle: "Small and automatic beats big and someday."

@@ -237,7 +237,7 @@ export const takeaways: Record<string, Takeaways> = {
       { term: 'Deepfake', meaning: 'A video, picture or voice made or changed by AI to show someone doing or saying something they never did.' },
       { term: '"Nudify" app', meaning: 'An app that makes fake nude images from ordinary photos. Making one of anyone under 18 is a crime.' },
       { term: 'AI companion', meaning: 'A chatbot designed to act like a friend or partner. It can sound caring, but it has no feelings.' },
-      { term: 'Source', meaning: 'Where something first came from. Checking the source is one of the best ways to spot a fake.' },
+      { term: 'Source', meaning: 'Where something first came from. Checking it is one of the best ways to spot a fake.' },
     ],
     learned: [
       { from: 'not-her-voice', text: "Voices and videos can be faked. Don't share something that could wreck someone's reputation." },
@@ -434,6 +434,210 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'you-owe-us', text: 'A sudden debt is a trap, not your fault. Tell an adult, or call 999 if you are in danger.' },
     ],
   },
+  'budgeting/planning': {
+    words: [
+      { term: 'Budget', meaning: 'A plan for what comes in and what goes out.' },
+      { term: 'Fixed cost', meaning: 'A bill that is about the same every month, such as rent.' },
+      { term: 'Net pay', meaning: 'What reaches your account, after tax and anything else is taken off.' },
+    ],
+    learned: [
+      { from: 'gone-by-the-tenth', text: 'Look back at last month before you plan the next one.' },
+      { from: 'the-trip', text: 'Divide a big bill by the weeks you have left.' },
+      { from: 'four-days', text: 'Leave a little for fun, so the plan lasts.' },
+    ],
+  },
+  'budgeting/borrowing': {
+    words: [
+      { term: 'APR', meaning: 'The yearly cost of borrowing, with interest and standard fees, as a percentage.' },
+      { term: 'Buy now, pay later', meaning: 'Borrowing at the checkout and paying it back in parts.' },
+      { term: 'Credit union', meaning: 'A not-for-profit organisation, owned by its members, for saving and borrowing.' },
+      { term: 'Loan shark', meaning: 'Someone who lends money illegally, without being authorised.' },
+    ],
+    learned: [
+      { from: 'pay-in-three', text: 'If you owe it, it is borrowing. Add all your plans together.' },
+      { from: 'the-cheap-one', text: 'Compare the total you pay back, not the payment.' },
+      { from: 'no-paperwork', text: 'A real lender puts it in writing, and never keeps your bank card.' },
+    ],
+  },
+  'budgeting/debt': {
+    words: [
+      { term: 'Priority debt', meaning: 'One with the worst consequences if you miss it, such as rent or council tax.' },
+      { term: 'Creditor', meaning: 'A person or company you owe money to.' },
+      { term: 'Breathing Space', meaning: 'Up to 60 days of protection in England and Wales while you get debt advice.' },
+    ],
+    learned: [
+      { from: 'unopened', text: 'Open it, list it and tell someone.' },
+      { from: 'which-one-first', text: 'Pay for your home, council tax and energy before cards and catalogues.' },
+      { from: 'wipe-it', text: 'Good debt advice is free, and never needs an answer today.' },
+    ],
+  },
+  'budgeting/saving': {
+    words: [
+      { term: 'Emergency fund', meaning: 'Money kept back for something you could not plan for.' },
+      { term: 'Interest', meaning: 'What a bank pays you for keeping money there, or charges you for borrowing it.' },
+      { term: 'FSCS', meaning: 'The scheme that protects savings, up to £120,000, if an authorised firm fails.' },
+    ],
+    learned: [
+      { from: 'only-ten', text: 'Start small, and make it automatic.' },
+      { from: 'somewhere-safe', text: 'Check the firm is authorised, and that the promise is believable.' },
+      { from: 'the-trainers', text: 'Keep a separate pot for what you want, and leave the emergency one alone.' },
+    ],
+  },
+  'renting/finding': {
+    words: [
+      { term: 'Guarantor', meaning: "Someone who agrees to pay the rent if you can't." },
+      { term: 'Joint tenancy', meaning: 'One agreement that several people sign. They are all responsible for all of the rent.' },
+      { term: 'Right to rent', meaning: 'A check that landlords in England have to make on every adult before they move in.' },
+    ],
+    learned: [
+      { from: 'a-bit-higher', text: 'The rent in the advert is the most you can be asked for.' },
+      { from: 'six-months-up-front', text: 'Sign first, then pay one month at most, and the deposit.' },
+      { from: 'three-names', text: 'On a joint agreement, everyone is responsible for all of it.' },
+      { from: 'no-benefits', text: "You can't be turned down for getting benefits." },
+    ],
+  },
+  'renting/living': {
+    words: [
+      { term: 'Inventory', meaning: 'A list of what is in your home, and the condition it was in when you came.' },
+      { term: 'Rent arrears', meaning: 'Rent that you owe, because it is late or was never paid.' },
+      { term: 'Environmental health', meaning: 'The team at your council that can inspect a home, and make a landlord act.' },
+    ],
+    learned: [
+      { from: 'the-burn', text: 'Take photos on the day you move in, and send them.' },
+      { from: 'the-mould', text: 'Ask for repairs in writing, and keep paying the rent.' },
+      { from: 'at-the-boiler', text: 'You should get 24 hours of notice before a visit.' },
+      { from: 'up-by-120', text: 'Rent can go up once a year at most, and not in the first year.' },
+      { from: 'the-organised-one', text: 'Put every name on a bill that everyone uses.' },
+    ],
+  },
+  'renting/leaving': {
+    words: [
+      { term: 'Deposit scheme', meaning: 'A service, approved by the government, that protects your deposit and helps settle arguments about it.' },
+      { term: 'Eviction', meaning: 'When a landlord makes someone leave their home. There are steps that the law says they have to follow.' },
+      { term: 'Reference', meaning: 'What a past landlord or employer says about you to the next one.' },
+    ],
+    learned: [
+      { from: 'free-in-two-weeks', text: 'Give notice in writing, and ask if you could go sooner.' },
+      { from: 'for-cleaning', text: 'Ask for reasons before anyone keeps your deposit.' },
+      { from: 'out-by-friday', text: "If you're told to go, stay and get free advice that day." },
+      { from: 'which-scheme', text: 'Your deposit should be in a scheme within 30 days.' },
+    ],
+  },
+  'rights/pay': {
+    words: [
+      { term: 'Gross pay', meaning: 'What you earn before anything is taken off.' },
+      { term: 'Net pay', meaning: 'What you are left with.' },
+      { term: 'Minimum wage', meaning: 'The least you can legally be paid an hour. It depends on your age, and whether you are an apprentice.' },
+      { term: 'Acas', meaning: 'A free, independent service that gives advice about rights at work.' },
+    ],
+    learned: [
+      { from: 'the-trial-shift', text: 'A short trial can be fair. Days of unpaid shifts are work.' },
+      { from: 'six-hours-short', text: 'Keep your own note of your hours, and ask in writing.' },
+      { from: 'you-agreed-to-it', text: 'Nobody can agree to less than the minimum wage.' },
+    ],
+  },
+  'rights/hours': {
+    words: [
+      { term: 'Rest break', meaning: 'Time away from work during a shift.' },
+      { term: 'Holiday entitlement', meaning: 'The paid holiday you have a right to: at least 5.6 weeks a year.' },
+      { term: 'Statutory Sick Pay', meaning: 'The least an employer has to pay an employee who is too ill to work.' },
+      { term: 'Fit note', meaning: 'A note from a health professional, for when you are ill for more than seven days.' },
+    ],
+    learned: [
+      { from: 'no-time-for-a-break', text: 'Ask when your break is, not whether you have one.' },
+      { from: 'no-holiday-here', text: 'Paid holiday builds up, even when your hours change.' },
+      { from: 'sick-at-six', text: 'Ring in before your shift, the way they ask you to.' },
+    ],
+  },
+  'rights/contracts': {
+    words: [
+      { term: 'Contract', meaning: 'An agreement between you and your employer. It does not have to be written down.' },
+      { term: 'Written statement', meaning: 'A document with your main terms. You should have it by your first day.' },
+      { term: 'Notice', meaning: 'How long you carry on working after you say you are leaving.' },
+    ],
+    learned: [
+      { from: 'we-dont-do-contracts', text: 'Ask for your main terms in writing by day one.' },
+      { from: 'from-monday', text: 'Changing your contract usually needs you both to agree.' },
+      { from: 'walking-out', text: 'Check your notice, and put it in writing.' },
+    ],
+  },
+  'study/revision': {
+    words: [
+      { term: 'Retrieval practice', meaning: 'Testing yourself, to bring something back from memory.' },
+      { term: 'Spacing', meaning: 'Spreading your practice over several days.' },
+      { term: 'Interleaving', meaning: 'Mixing topics, or kinds of question, while you practise.' },
+      { term: 'Cramming', meaning: 'Trying to learn a lot in one go, just before you need it.' },
+    ],
+    learned: [
+      { from: 'the-highlighter', text: 'Close the book and test yourself. Then check.' },
+      { from: 'four-hours', text: 'Spread the same hours over several days.' },
+      { from: 'ten-in-a-row', text: 'Mix topics, so you practise choosing the method.' },
+      { from: 'still-no-sense', text: 'Find the exact line where you get lost, and ask about that.' },
+    ],
+  },
+  'study/focus': {
+    words: [
+      { term: 'Notification', meaning: 'A buzz, sound or message that asks for your attention.' },
+      { term: 'Procrastination', meaning: 'Putting off something you mean to do, though it will make things harder.' },
+      { term: 'Caffeine', meaning: 'What keeps you awake in coffee, tea, cola and energy drinks.' },
+    ],
+    learned: [
+      { from: 'the-buzz', text: 'Put your phone where you would have to stand up for it.' },
+      { from: 'nearly-six', text: 'Start with ten minutes of one small thing.' },
+      { from: 'the-same-line', text: 'Take short breaks before you are worn out.' },
+    ],
+  },
+  'study/exams': {
+    words: [
+      { term: 'Past paper', meaning: 'A real exam from an earlier year, to practise with.' },
+      { term: 'Mark scheme', meaning: 'The list of what examiners give marks for.' },
+      { term: 'Invigilator', meaning: 'The person who looks after the exam room, and can explain the instructions.' },
+    ],
+    learned: [
+      { from: 'one-more-topic', text: 'The night before, choose sleep.' },
+      { from: 'mind-gone-blank', text: 'Breathe slowly, then find a question you can do.' },
+      { from: 'five-marks', text: 'Divide the minutes by the marks, and move on when a question has had its share.' },
+      { from: 'outside-the-hall', text: 'Leave the last exam behind, and think about the next.' },
+    ],
+  },
+  'study/ai': {
+    words: [
+      { term: 'Hallucination', meaning: 'When AI states something false as if it were a fact.' },
+      { term: 'Coursework', meaning: 'Work that counts towards a qualification, done outside an exam.' },
+      { term: 'Declare', meaning: 'To say openly what you used, as exam boards ask you to.' },
+    ],
+    learned: [
+      { from: 'only-the-introduction', text: 'Coursework has to be your own thinking and your own words.' },
+      { from: 'solved-in-a-second', text: 'Ask for a hint, not the answer.' },
+      { from: 'page-94', text: 'Check what AI tells you somewhere else.' },
+      { from: 'getting-to-know-you', text: 'Tell an AI tool only what a stranger could read.' },
+    ],
+  },
+  'disability/adjustments': {
+    words: [
+      { term: 'Reasonable adjustment', meaning: 'A change that removes a barrier for a disabled person.' },
+      { term: 'SENCO', meaning: 'The person at a school who arranges support for pupils who need it.' },
+      { term: 'Access to Work', meaning: 'A government grant that helps to pay for extra support at work.' },
+    ],
+    learned: [
+      { from: 'extra-time', text: 'Support gives you a fair chance, not a head start.' },
+      { from: 'the-lunch-hall', text: 'Tell someone what is hard. They can\'t fix what they don\'t know.' },
+      { from: 'do-you-need-anything', text: 'Say exactly what would help.' },
+      { from: 'treat-everyone-the-same', text: 'The same for everyone can still shut someone out.' },
+    ],
+  },
+  'disability/access': {
+    words: [
+      { term: 'Accessible', meaning: 'Something that everyone can use, including disabled people.' },
+      { term: 'Hidden disability', meaning: 'One you can\'t see, such as epilepsy, autism or bowel disease.' },
+      { term: 'Assistance dog', meaning: 'A dog trained to help a disabled person.' },
+    ],
+    learned: [
+      { from: 'at-the-crossing', text: 'Ask first, and let them decide.' },
+      { from: 'you-dont-look-disabled', text: 'You can\'t see most disabilities.' },
+      { from: 'the-step-at-the-door', text: 'Ask what someone needs before you book.' },
+    ],
+  },
   'racism/everyday': {
     words: [
       { term: 'Microaggression', meaning: 'A small, everyday remark or action that singles someone out because of their race, often without meaning to.' },
@@ -543,7 +747,7 @@ export const takeaways: Record<string, Takeaways> = {
       { term: 'Choking hazard', meaning: "Small, round or hard foods and objects that can block a young child's airway, such as whole grapes." },
       { term: 'Childproofing', meaning: "Making your home safer from a baby's height: gates, secured furniture and dangerous things up high." },
       { term: 'Car seat law', meaning: 'Children must use a suitable car seat until they are 12 or 135cm tall, on every journey.' },
-      { term: 'Scald', meaning: 'A burn from hot liquid or steam. A hot drink can scald a baby badly, even some time after it was made.' },
+      { term: 'Scald', meaning: 'A burn from hot liquid or steam. A drink can still cause one some time after it was made.' },
     ],
     learned: [
       { from: 'grapes', text: 'Cut small round foods into quarters, lengthways, and stay with babies while they eat.' },
@@ -634,7 +838,7 @@ export const takeaways: Record<string, Takeaways> = {
       { term: 'PANTS', meaning: "The NSPCC's simple rules for teaching children that their body belongs to them and which secrets to tell." },
       { term: 'Safe adult', meaning: 'A person a lost child can ask for help, such as a shop worker in uniform or a parent with children.' },
       { term: 'Stop, look, listen', meaning: 'The road safety routine to practise with young children on every walk.' },
-      { term: 'SPF', meaning: 'Sun protection factor. The NHS advises at least SPF 30, with four or five stars for UVA.' },
+      { term: 'SPF', meaning: 'Sun protection factor. The NHS advises at least 30, with four or five stars for UVA.' },
     ],
     learned: [
       { from: 'body-safety', text: 'Teach the correct names for private parts, calmly. A child with the words can tell you if something is wrong.' },
@@ -712,7 +916,7 @@ export const takeaways: Record<string, Takeaways> = {
       { term: 'SENCo', meaning: 'Special educational needs coordinator: the person in every school who organises support for children who learn differently.' },
       { term: 'Dyslexia', meaning: 'A common learning difference that mainly affects reading and spelling. It is not about intelligence.' },
       { term: 'Puberty', meaning: 'The body changes of growing up. For some children it starts at eight or nine.' },
-      { term: 'Sight test', meaning: 'An eye check at an optician. NHS sight tests are free for under-16s.' },
+      { term: 'Sight test', meaning: 'An eye check at an optician. The NHS pays for these until a child is 16.' },
     ],
     learned: [
       { from: 'reading-struggles', text: 'If your child is struggling to learn, trust your instinct and ask the SENCo early.' },

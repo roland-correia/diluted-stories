@@ -5,7 +5,7 @@ import { useMemo } from 'react';
 import { useLibrary } from './library';
 import { useSession } from './session';
 import { useSettings } from './theme';
-import { COMMUNITY_AGE, isSection, spaces, type Article, type ChannelId, type Space } from './website';
+import { COMMUNITY_AGE, gamesIn, isSection, isWords, mixed, spaces, takeaways, type Article, type ChannelId, type Game, type Space, type SpaceId, type SpaceWord } from './website';
 
 export function useSpaces() {
   const { age, modules } = useLibrary();
@@ -20,6 +20,12 @@ export function useSpaces() {
     const tabsOf = (space: Space): ChannelId[] => space.channels.filter((id) => id !== 'community' || age >= COMMUNITY_AGE);
     const channelsOf = (space: Space) => tabsOf(space).filter((id) => !isSection(id) || shows(id));
     const read = (list: Article[]) => list.filter((a) => a.minAge <= age);
-    return { age, shows, open, tabsOf, channelsOf, read };
+    /** The key words of a space's modules, for its Words game: only from modules this person can open. */
+    const wordsOf = (id: SpaceId): SpaceWord[] => modules.filter((m) => m.space === id && m.open).flatMap((m) => (takeaways[m.key]?.words ?? []).map((word) => ({ ...word, group: m.group as SpaceWord['group'], ages: [age] })));
+    /** A space's games. Its words need four to choose between. */
+    const gamesOf = (id: SpaceId): Game[] => (shows('games') && open.some((s) => s.id === id) ? gamesIn(id).filter((game) => !isWords(game.id) || wordsOf(id).length >= 4) : []);
+    /** The day's mix is made from Career and Money. */
+    const mixes = mixed.some((game) => gamesOf(game.space).length > 0);
+    return { age, shows, open, tabsOf, channelsOf, read, wordsOf, gamesOf, mixes };
   }, [age, modules, profile?.mode, settings.off]);
 }

@@ -1,0 +1,21 @@
+set: renting
+category: finding
+order: 3
+minAge: 16
+title: "Three names"
+topic: "Sharing"
+draft: false
+scene: living
+situation: "You and two friends are about to sign for a house. It's one agreement, with all three names on it."
+question: "What is the best call?"
+options:
+  - text: "Sign. You'd each only owe your own share."
+    call: risky
+    why: "It's an easy thing to think. On a joint agreement, the landlord can ask any of you for the whole amount."
+  - text: "Agree now what you'd all do if one of you left."
+    call: best
+    why: "With one agreement, you're all responsible for all of the rent. If one of you stops paying, the landlord can ask the other two for it, so talk about it while it's easy."
+  - text: "Save up some extra, in case you have to cover for someone."
+    call: okay
+    why: "A cushion is a good idea. It's easier to save the right amount once you've agreed who would do what."
+principle: "One agreement means one rent, and you're all in it together."
