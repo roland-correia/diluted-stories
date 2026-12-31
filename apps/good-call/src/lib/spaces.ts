@@ -23,7 +23,7 @@ export const MODULES_ICON = '<path d="M5 6.5h14M5 12h14M5 17.5h9"/>';
 export const channels: Record<ChannelId, Channel> = {
   games: {
     name: 'Games',
-    blurb: "Practice for employers' tests and the first weeks of a job.",
+    blurb: 'Short practice that brings back what you have learned.',
     icon: '<rect x="4" y="4" width="7" height="7" rx="1.6"/><circle cx="16.5" cy="7.5" r="3.5"/><path d="M7.5 13.6l3.6 6.2H3.9z"/><path d="M14 16.8l2 2 3.6-4.2"/>',
   },
   articles: {
@@ -76,7 +76,7 @@ export const spaces: Space[] = [
     banner: { back: '#cf2e63', ink: '#ffffff', light: '#dd5a86', deep: '#b02350' },
     icon: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
     minAge: 13,
-    channels: ['articles'],
+    channels: ['games', 'articles'],
     note: 'Nothing is described in detail. Where the law is mentioned, it is the law in England and Wales.',
   },
   {
@@ -87,7 +87,7 @@ export const spaces: Space[] = [
     banner: { back: '#ffc845', ink: '#2b1d00', light: '#ffd878', deep: '#f0b01f' },
     icon: '<path d="M12 3.5l7 2.8v5.2c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6.3z"/><path d="M14.2 9.3c-.4-.8-1.2-1.2-2.1-1.2-1.3 0-2.2.9-2.2 2.2v4.5M8.8 12h4M8.8 14.8h5.6"/>',
     minAge: 13,
-    channels: ['library', 'articles', 'community'],
+    channels: ['games', 'library', 'articles', 'community'],
     note: 'General information, not financial advice.',
     community: 'Scams people have seen, and how they felt about it afterwards.',
   },
@@ -111,7 +111,7 @@ export const spaces: Space[] = [
     banner: { back: '#c4461c', ink: '#ffffff', light: '#d96a43', deep: '#a53a16' },
     icon: '<circle cx="9" cy="7.5" r="3"/><path d="M3.5 19c.3-3.6 2.5-5.7 5.5-5.7 1.3 0 2.5.4 3.4 1.2"/><circle cx="16.5" cy="13" r="2.2"/><path d="M12.8 20c.3-2.2 1.7-3.4 3.7-3.4s3.4 1.2 3.7 3.4"/>',
     minAge: 18,
-    channels: ['articles', 'community'],
+    channels: ['games', 'articles', 'community'],
     note: "General guidance, not medical advice. If you are worried about your child's health, call NHS 111. In an emergency, call 999.",
     community: 'The hard parts of raising children, with people who know them.',
   },
@@ -123,7 +123,7 @@ export const spaces: Space[] = [
     banner: { back: '#6b40cf', ink: '#ffffff', light: '#8660de', deep: '#5832b3' },
     icon: '<path d="M12 4.5v15M7 19.5h10M5 8h14M5 8l-2.3 5.5a2.7 2.7 0 0 0 4.6 0zM19 8l-2.3 5.5a2.7 2.7 0 0 0 4.6 0z"/>',
     minAge: 13,
-    channels: ['articles'],
+    channels: ['games', 'articles'],
     note: 'Describes racist remarks and behaviour. No slurs are repeated.',
   },
 ];

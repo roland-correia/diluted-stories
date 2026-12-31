@@ -3,7 +3,7 @@
 // Money is worked out in pence, so nothing is ever rounded.
 
 import type { Random } from './random';
-import type { ChoiceQuestion, Level, Option, Table } from './types';
+import type { ChoiceQuestion, GameId, Level, Option, Table } from './types';
 
 export const numberSkills: Record<string, string> = {
   percent: 'Percentages of an amount',
@@ -44,7 +44,7 @@ function percentSteps(price: number, pct: number): string[] {
   return [start, `Multiply by ${pct / 10} for ${pct}%: ${part}.`];
 }
 
-interface Draft {
+export interface Draft {
   scene: string[];
   ask: string;
   table?: Table;
@@ -283,8 +283,8 @@ const makers: Record<string, (level: Level, r: Random) => Draft> = {
   },
 };
 
-export function makeNumber(skill: string, level: Level, r: Random, id: string): ChoiceQuestion {
-  const d = makers[skill](level, r);
+/** Turns a sum into a question: the answer, and three different mistakes to choose between. */
+export function fromDraft(game: GameId, skill: string, level: Level, r: Random, id: string, d: Draft): ChoiceQuestion {
   const used = new Set([d.right.text]);
   const wrong: Option[] = [];
   for (const w of d.wrong) {
@@ -296,5 +296,7 @@ export function makeNumber(skill: string, level: Level, r: Random, id: string): 
   // Packs and branches stay in the table's order; numbers are mixed up.
   const place = new Map((d.table?.rows ?? []).map((row, i) => [row[0], i]));
   const ordered = options.every((o) => place.has(o.text!)) ? options.sort((a, b) => place.get(a.text!)! - place.get(b.text!)!) : r.shuffle(options);
-  return { kind: 'choice', id, game: 'numbers', skill, level, scene: d.scene, table: d.table, ask: d.ask, options: ordered, method: d.method };
+  return { kind: 'choice', id, game, skill, level, scene: d.scene, table: d.table, ask: d.ask, options: ordered, method: d.method };
 }
+
+export const makeNumber = (skill: string, level: Level, r: Random, id: string): ChoiceQuestion => fromDraft('numbers', skill, level, r, id, makers[skill](level, r));

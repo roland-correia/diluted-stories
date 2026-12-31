@@ -1,41 +1,60 @@
-// The games: practice for employers' tests, interviews and the first weeks of a job. Each
-// one copies the real task, because practice mostly improves the thing you practise
-// (src/lib/articles.ts, "What practice can do for employers' tests", lists the research).
+// The games: practice for employers' tests and the first weeks of a job, for money, for the
+// people around you and for keeping children safe. Each one copies the real task, because
+// practice mostly improves the thing you practise (src/lib/articles.ts, "What practice can
+// do for employers' tests", lists the research).
 //
 // The website and the app run this same code, so a game is the same on both.
 //   types.ts      what a question is made of
-//   patterns, numbers, checking, rota      made fresh each time, from a seed
-//   reading, inbox, customers, interview   written, with a reason for every answer
+//   patterns, numbers, checking, rota, budget, deals, payslip    made fresh each time, from a seed
+//   reading, inbox, customers, interview, emails, detective,
+//   signals, fairness, safety                                    written, with a reason for every answer
+//   words                                                        the key words from the modules
 //   practice.ts   what to ask next, how hard, and what comes back
 //   record.ts     what is kept on the device
 //   figures.ts    the drawings
 
+import { sets } from '../site';
+import type { SpaceId } from '../spaces';
+import { budgetLevels, budgetSkills, makeBudget } from './budget';
 import { checkLevels, checkSkills, makeCheck } from './checking';
 import { customerBank, customerSkills } from './customers';
+import { dealLevels, dealSkills, makeDeal } from './deals';
+import { detectiveBank, detectiveSkills } from './detective';
+import { emailBank, emailSkills } from './emails';
+import { fairnessBank, fairnessSkills } from './fairness';
 import { inboxBank, inboxSkills } from './inbox';
 import { interviewChoices, interviewOrders, interviewSkills } from './interview';
 import { numberLevels, numberSkills, makeNumber } from './numbers';
 import { describe, makePattern, patternLevels, patternSkills } from './patterns';
+import { makePayslip, payslipLevels, payslipSkills } from './payslip';
 import { randomFrom } from './random';
 import { readingBank, readingSkills } from './reading';
 import { makeRota, rotaLevels, rotaSkills } from './rota';
-import type { GameId, Level, Question } from './types';
+import { safetyBank, safetySkills } from './safety';
+import { signalBank, signalSkills } from './signals';
+import type { ChoiceQuestion, GameId, Level, Question } from './types';
+import { isWords, makeWord, wordSkills } from './words';
 
 export * from './types';
 export { describe } from './patterns';
 export { randomFrom } from './random';
+export { isWords, setWords, type SpaceWord } from './words';
 
 export interface Game {
   id: GameId;
   name: string;
+  /** The space it is in. */
+  space: SpaceId;
+  /** The day it was added: new games are shown first on Home for a while. */
+  added: string;
   /** What you do, in one line. */
   blurb: string;
   /** Where it comes up in real life. */
   why: string;
   /** How to do it well: shown before the first question. */
   tips: string[];
-  /** The module it goes with: its key in src/lib/site.ts. */
-  module: string;
+  /** The module it goes with: its key in src/lib/site.ts. The word games go with a whole space. */
+  module?: string;
   /** A 24 x 24 line icon. */
   icon: string;
   skills: Record<string, string>;
@@ -43,12 +62,31 @@ export interface Game {
   round: number;
   /** Seconds a question, against the clock. Our own limits, not any employer's. */
   seconds: number;
+  /** Where its facts come from, read on the day it was added. */
+  sources?: { name: string; url: string }[];
 }
+
+const words = (space: SpaceId, icon: string): Game => ({
+  id: `words-${space}`,
+  name: 'Words',
+  space,
+  added: '2026-12-31',
+  blurb: 'Bring back the key words from the modules here.',
+  why: 'Trying to remember something helps it stay with you, more than reading it again.',
+  tips: ['Say the answer in your head before you look at the choices.', 'If you guess, read the meaning twice.', 'Come back in a few days. A little forgetting is part of it.'],
+  icon,
+  skills: Object.fromEntries(Object.entries(sets).filter(([, set]) => set.space === space).map(([id, set]) => [id, set.name])),
+  round: 5,
+  seconds: 30,
+});
+const WORDS_ICON = '<path d="M4 7.5C4 6.1 5.1 5 6.5 5h11C18.9 5 20 6.1 20 7.5v6c0 1.4-1.1 2.5-2.5 2.5H11l-4 3.5V16h-.5C5.1 16 4 14.9 4 13.5z"/><path d="M9.2 13l2.8-6 2.8 6M10.2 11h3.6"/>';
 
 export const games: Game[] = [
   {
     id: 'patterns',
     name: 'Patterns',
+    space: 'work',
+    added: '2026-12-26',
     blurb: 'Spot the rule in a row of shapes, then find the one that follows.',
     why: 'Abstract reasoning tests ask this. They look at how you find a rule, not what you already know.',
     tips: ['Follow one thing at a time: number, shading, shape, direction.', 'Say the rule in words before you look at the answers.', 'If two are left, check which one breaks the rule.'],
@@ -61,6 +99,8 @@ export const games: Game[] = [
   {
     id: 'numbers',
     name: 'Numbers',
+    space: 'work',
+    added: '2026-12-26',
     blurb: 'Pay, discounts, averages and tables: the sums that come up at work.',
     why: 'Numerical reasoning tests use these, and so do rotas, orders and payslips.',
     tips: ['Use a calculator and paper if you like. Many tests allow both.', 'Work out what is being asked before you touch the numbers.', 'Check that the size of your answer makes sense.'],
@@ -73,6 +113,8 @@ export const games: Game[] = [
   {
     id: 'checking',
     name: 'Checking',
+    space: 'work',
+    added: '2026-12-26',
     blurb: 'Compare a record with its copy, and find what was typed wrongly.',
     why: 'Error checking tests are common for office and data entry jobs, and one wrong digit can send a payment to the wrong place.',
     tips: ['Check in small chunks, two or three characters at a time.', 'Look at the middle and end of words, not just the start.', 'Slow is smooth: one careful look beats two quick ones.'],
@@ -85,6 +127,8 @@ export const games: Game[] = [
   {
     id: 'reading',
     name: 'Reading',
+    space: 'work',
+    added: '2026-12-26',
     blurb: 'Read a short passage, then decide what it really says.',
     why: 'Verbal reasoning tests use this. It also helps with contracts, policies and long emails.',
     tips: ['Go only by the passage, even if you know better.', '"Can\'t tell" means it does not say, not that you are unsure.', 'Watch for some, most, all, only and unless.'],
@@ -97,6 +141,8 @@ export const games: Game[] = [
   {
     id: 'rota',
     name: 'Rota',
+    space: 'work',
+    added: '2026-12-26',
     blurb: 'Work out who covers which day, from a handful of clues.',
     why: 'Planning a real week means fitting people around leave, college and each other. Logic tests ask for the same thinking.',
     tips: ['Start with the clue that rules out the most.', 'Mark the days somebody cannot do. What is left is often the answer.', 'Stuck? Ask for a step. It shows you which clue to use.'],
@@ -109,6 +155,8 @@ export const games: Game[] = [
   {
     id: 'inbox',
     name: 'Priorities',
+    space: 'work',
+    added: '2026-12-26',
     blurb: 'Too much to do? Put the jobs in the order you would do them.',
     why: 'In-tray exercises ask this, and so does every busy morning.',
     tips: ['Could anyone be hurt? That goes first.', 'Look for real times, not loud words.', 'Ask who is stuck until you act.'],
@@ -121,6 +169,8 @@ export const games: Game[] = [
   {
     id: 'customers',
     name: 'Complaints',
+    space: 'work',
+    added: '2026-12-26',
     blurb: 'Someone is unhappy. Choose what to say, and see where it goes.',
     why: 'Judgement tests and interviews both ask how you deal with people who are upset.',
     tips: ['Hear the person before you fix the problem.', 'Say what happens next, and when.', 'You can be kind and still say no.'],
@@ -133,6 +183,8 @@ export const games: Game[] = [
   {
     id: 'interview',
     name: 'Answers',
+    space: 'work',
+    added: '2026-12-26',
     blurb: 'Put interview answers together, and find what is missing.',
     why: 'The STAR method is a clear way to answer "Tell me about a time when". It gets easier with practice.',
     tips: ['STAR stands for Situation, Task, Action, Result.', 'Say "I", not "we", for what you did.', 'Finish with what changed and what you learned.'],
@@ -142,7 +194,164 @@ export const games: Game[] = [
     round: 5,
     seconds: 45,
   },
+  {
+    id: 'emails',
+    name: 'Emails',
+    space: 'work',
+    added: '2026-12-31',
+    blurb: 'Choose the line that gets the right thing done.',
+    why: 'Most jobs run on short messages, and nobody teaches you how to write them.',
+    tips: ['Put what you need at the top.', 'Say when you need it by.', 'Read it as if you were the person getting it.'],
+    module: 'administrator/people',
+    icon: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>',
+    skills: emailSkills,
+    round: 5,
+    seconds: 45,
+  },
+  words('work', WORDS_ICON),
+
+  // ---------------------------------------------------------------- money
+  {
+    id: 'budget',
+    name: 'Budget',
+    space: 'money',
+    added: '2026-12-31',
+    blurb: 'Bills, savings and what is left: make the money last.',
+    why: 'These are the sums behind every plan for your money. A few minutes now saves a bad week later.',
+    tips: ['Take off the bills first, and spend from what is left.', 'Turn everything into the same length of time: a week, or a month.', 'Use a calculator. You would in real life.'],
+    module: 'budgeting/planning',
+    icon: '<rect x="3.5" y="6.5" width="17" height="12.5" rx="2.5"/><path d="M3.5 10.5h17"/><path d="M15 15h2.5"/><path d="M7 6.5V5.2c0-.7.6-1.2 1.3-1.2h7.4c.7 0 1.3.5 1.3 1.2v1.3"/>',
+    skills: budgetSkills,
+    round: 5,
+    seconds: 90,
+  },
+  {
+    id: 'deals',
+    name: 'Deals',
+    space: 'money',
+    added: '2026-12-31',
+    blurb: 'Work out what an offer really costs.',
+    why: 'Shops, phone companies and lenders all choose which number to show you. This is practice at finding the others.',
+    tips: ['Ask what it costs in all, not what it costs a month.', 'Look for fees, and for what happens at the end.', 'An offer on something you don\'t need is not a saving.'],
+    module: 'budgeting/borrowing',
+    icon: '<path d="M4 11.5V5.5C4 4.7 4.7 4 5.5 4h6L20 12.5 12.5 20z"/><circle cx="8.3" cy="8.3" r="1.2"/><path d="M10.5 14.5l4-4"/>',
+    skills: dealSkills,
+    round: 5,
+    seconds: 100,
+  },
+  {
+    id: 'payslip',
+    name: 'Payslip',
+    space: 'money',
+    added: '2026-12-31',
+    blurb: 'Pay, tax, holiday and hours: is it right?',
+    why: 'Mistakes in pay are common, and the person most likely to notice is you.',
+    tips: ['Keep your own note of the hours you work.', 'Gross is before anything comes off. Net is what you get.', 'The minimum wage goes by age, and changes every April.'],
+    module: 'rights/pay',
+    icon: '<path d="M6 3.5h12v17l-2.4-1.5-2.4 1.5L12 19.7l-1.2.8-2.4-1.5L6 20.5z"/><path d="M9 8h6M9 11.5h6M9 15h3"/>',
+    skills: payslipSkills,
+    round: 5,
+    seconds: 90,
+    sources: [
+      { name: 'GOV.UK, National Minimum Wage rates', url: 'https://www.gov.uk/national-minimum-wage-rates' },
+      { name: 'GOV.UK, Income Tax rates', url: 'https://www.gov.uk/income-tax-rates' },
+      { name: 'GOV.UK, Holiday entitlement', url: 'https://www.gov.uk/holiday-entitlement-rights' },
+    ],
+  },
+  {
+    id: 'detective',
+    name: 'Detective',
+    space: 'money',
+    added: '2026-12-31',
+    blurb: 'Real, or a scam? Weigh up the clues.',
+    why: 'Scams work by rushing you. Practice makes the signs quicker to see, and some of these are genuine, so you have to look.',
+    tips: ['Ask what it wants from you.', 'A rush is a reason to slow down.', 'If you can\'t tell, check it another way.'],
+    module: 'scams/tricks',
+    icon: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><path d="M8.3 10.7l1.6 1.6 3-3.4"/>',
+    skills: detectiveSkills,
+    round: 5,
+    seconds: 45,
+    sources: [
+      { name: 'Stop! Think Fraud', url: 'https://stopthinkfraud.campaign.gov.uk/' },
+      { name: 'Stop Scams UK, 159', url: 'https://stopscamsuk.org.uk/159' },
+      { name: 'FCA, Firm Checker', url: 'https://www.fca.org.uk/consumers/fca-firm-checker' },
+    ],
+  },
+  words('money', WORDS_ICON),
+
+  // ---------------------------------------------------------------- relationships
+  {
+    id: 'signals',
+    name: 'Signals',
+    space: 'relationships',
+    added: '2026-12-31',
+    blurb: 'Read the moment, and choose what to do next.',
+    why: 'Most of what people tell us isn\'t said out loud. Noticing it is a skill, and it grows with practice.',
+    tips: ['Look at what they do, not only what they say.', 'If it isn\'t clearly a yes, treat it as a no.', 'There is often more than one kind answer. Look for the clearest.'],
+    module: 'consent/touch',
+    icon: '<path d="M12 19s-6-3.7-6-8.5A3.4 3.4 0 0 1 12 8.3a3.4 3.4 0 0 1 6 2.2C18 15.3 12 19 12 19z"/><path d="M3.5 7.5c.4-1.6 1.3-2.9 2.6-3.8M20.5 7.5c-.4-1.6-1.3-2.9-2.6-3.8"/>',
+    skills: signalSkills,
+    round: 5,
+    seconds: 45,
+  },
+  words('relationships', WORDS_ICON),
+
+  // ---------------------------------------------------------------- parenting
+  {
+    id: 'safety',
+    name: 'Safety',
+    space: 'parenting',
+    added: '2026-12-31',
+    blurb: 'A child is hurt or ill. What do you do first?',
+    why: 'In a real emergency there is no time to look it up. Going over it when you are calm helps you to remember.',
+    tips: ['If you are ever unsure, call 111. If it is an emergency, call 999.', 'Picture your own kitchen, stairs and bathroom.', 'It is practice, not a first aid course. Do one of those too, if you can.'],
+    module: 'parent-newborn/safety',
+    icon: '<path d="M12 3.5l7 2.8v5.2c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6.3z"/><path d="M12 8.5v6.5M8.7 11.7h6.6"/>',
+    skills: safetySkills,
+    round: 5,
+    seconds: 45,
+    sources: [
+      { name: 'NHS, Baby and toddler safety', url: 'https://www.nhs.uk/baby/first-aid-and-safety/safety/baby-and-toddler-safety/' },
+      { name: 'NHS, How to stop a child from choking', url: 'https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/' },
+      { name: 'NHS, Burns and scalds', url: 'https://www.nhs.uk/conditions/burns-and-scalds/' },
+      { name: 'NHS, High temperature in children', url: 'https://www.nhs.uk/conditions/fever-in-children/' },
+      { name: 'NHS, Head injury', url: 'https://www.nhs.uk/conditions/minor-head-injury/' },
+      { name: 'NHS, Poisoning', url: 'https://www.nhs.uk/conditions/poisoning/' },
+      { name: 'NHS, Safer sleep', url: 'https://www.nhs.uk/baby/caring-for-a-newborn/reduce-the-risk-of-sudden-infant-death-syndrome/' },
+      { name: 'Child Accident Prevention Trust, Button batteries', url: 'https://capt.org.uk/button-battery-safety/' },
+    ],
+  },
+  words('parenting', WORDS_ICON),
+
+  // ---------------------------------------------------------------- equality
+  {
+    id: 'fairness',
+    name: 'Fairness',
+    space: 'equality',
+    added: '2026-12-31',
+    blurb: 'What the law says, and what helps in the moment.',
+    why: 'It is hard to think of the right words when something unfair happens in front of you. Having tried before helps.',
+    tips: ['Start with the person it happened to.', 'A calm question often works better than an argument.', 'You are not on your own: Acas and others give free advice.'],
+    module: 'racism/everyday',
+    icon: '<path d="M12 4.5v15M7 19.5h10M5 8h14M5 8l-2.3 5.5a2.7 2.7 0 0 0 4.6 0zM19 8l-2.3 5.5a2.7 2.7 0 0 0 4.6 0z"/>',
+    skills: fairnessSkills,
+    round: 5,
+    seconds: 45,
+    sources: [
+      { name: 'Acas, Discrimination and the law', url: 'https://www.acas.org.uk/discrimination-and-the-law' },
+      { name: 'Acas, Harassment at work', url: 'https://www.acas.org.uk/harassment-at-work' },
+      { name: 'Acas, Tribunal time limits', url: 'https://www.acas.org.uk/employment-tribunal-time-limits' },
+      { name: 'GOV.UK, Disability rights', url: 'https://www.gov.uk/rights-disabled-person' },
+      { name: 'Neighbourhood Watch, The 5Ds', url: 'https://ourwatch.org.uk/5Ds' },
+    ],
+  },
+  words('equality', WORDS_ICON),
 ];
+
+/** A space's games. */
+export const gamesIn = (space: SpaceId): Game[] => games.filter((game) => game.space === space);
+/** The day's mix is drawn from these: the practical ones, which suit everybody from 13. */
+export const mixed = games.filter((game) => ['work', 'money'].includes(game.space) && !isWords(game.id));
 
 export const gameOf = (id: GameId): Game => games.find((g) => g.id === id)!;
 
@@ -154,15 +363,20 @@ const made: Partial<Record<GameId, { at: Record<Level, string[]>; make: (skill: 
   numbers: { at: numberLevels, make: (skill, level, seed) => makeNumber(skill, level, randomFrom(seed), seed) },
   checking: { at: checkLevels, make: (skill, level, seed) => makeCheck(skill, level, randomFrom(seed), seed) },
   rota: { at: rotaLevels, make: (skill, level, seed) => makeRota(skill, level, randomFrom(seed), seed) },
+  budget: { at: budgetLevels, make: (skill, level, seed) => makeBudget(skill, level, randomFrom(seed), seed) },
+  deals: { at: dealLevels, make: (skill, level, seed) => makeDeal(skill, level, randomFrom(seed), seed) },
+  payslip: { at: payslipLevels, make: (skill, level, seed) => makePayslip(skill, level, randomFrom(seed), seed) },
 };
 
 type Written = { id: string; skill: string; level: Level; build: (seed: string) => Question };
-const mixed = <T>(items: T[], seed: string) => randomFrom(seed).shuffle(items);
+const shuffled = <T>(items: T[], seed: string) => randomFrom(seed).shuffle(items);
+/** Written questions with their answers in a new order each time. */
+const choices = (bank: ChoiceQuestion[]): Written[] => bank.map((q) => ({ id: q.id, skill: q.skill, level: q.level, build: (seed) => ({ ...q, options: shuffled(q.options, `${q.id}/${seed}`) }) }));
 /** Never shown already in the right order. */
 function jumbled(length: number, seed: string): number[] {
   const inOrder = Array.from({ length }, (_, i) => i);
   for (let i = 0; ; i++) {
-    const out = mixed(inOrder, `${seed}/${i}`);
+    const out = shuffled(inOrder, `${seed}/${i}`);
     if (out.some((n, at) => n !== at)) return out;
   }
 }
@@ -170,19 +384,26 @@ function jumbled(length: number, seed: string): number[] {
 export const written: Partial<Record<GameId, Written[]>> = {
   reading: readingBank.map((q) => ({ id: q.id, skill: q.skill, level: q.level, build: () => q })),
   inbox: inboxBank.map((q) => ({ id: q.id, skill: q.skill, level: q.level, build: (seed) => ({ ...q, shown: jumbled(q.items.length, `${q.id}/${seed}`) }) })),
-  customers: customerBank.map((q) => ({ id: q.id, skill: q.skill, level: q.level, build: (seed) => ({ ...q, options: mixed(q.options, `${q.id}/${seed}`) }) })),
+  customers: choices(customerBank),
+  emails: choices(emailBank),
+  signals: choices(signalBank),
+  safety: choices(safetyBank),
+  fairness: choices(fairnessBank),
+  // Scam, genuine or can't tell: always in the same order.
+  detective: detectiveBank.map((q) => ({ id: q.id, skill: q.skill, level: q.level, build: () => q })),
   interview: [
     ...interviewOrders.map((q) => ({ id: q.id, skill: q.skill, level: q.level, build: (seed: string): Question => ({ ...q, shown: jumbled(q.items.length, `${q.id}/${seed}`) }) })),
     // "Which part is missing?" keeps its order: Situation, Task, Action, Result.
-    ...interviewChoices.map((q) => ({ id: q.id, skill: q.skill, level: q.level, build: (seed: string): Question => (q.skill === 'missing' ? q : { ...q, options: mixed(q.options, `${q.id}/${seed}`) }) })),
+    ...interviewChoices.map((q) => ({ id: q.id, skill: q.skill, level: q.level, build: (seed: string): Question => (q.skill === 'missing' ? q : { ...q, options: shuffled(q.options, `${q.id}/${seed}`) }) })),
   ],
 };
 
 /** The skills a game practises at a level. */
-export const skillsAt = (game: GameId, level: Level): string[] => [...new Set(made[game]?.at[level] ?? written[game]!.filter((q) => q.level === level).map((q) => q.skill))];
+export const skillsAt = (game: GameId, level: Level): string[] => isWords(game) ? wordSkills(game) : [...new Set(made[game]?.at[level] ?? written[game]!.filter((q) => q.level === level).map((q) => q.skill))];
 
 /** A question made fresh from a seed: the same seed is always the same question. */
 export function makeQuestion(game: GameId, skill: string, level: Level, seed: string): Question {
+  if (isWords(game)) return makeWord(game, skill, level, randomFrom(`${game}/${skill}/${level}/${seed}`), `${game}/${skill}/${level}/${seed}`);
   const maker = made[game];
   if (maker) return maker.make(skill, level, `${game}/${skill}/${level}/${seed}`);
   const pool = written[game]!;

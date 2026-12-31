@@ -303,7 +303,7 @@ export function pointsEarned(modules: ModuleIds, r = record): number {
   let points = 0;
   for (const answer of Object.values(r.progress)) points += POINTS[answer.call];
   for (const state of moduleStates(modules, r.progress)) if (state.complete) points += POINTS.moduleComplete;
-  return points + habitsDone(r.me) * POINTS.followThrough + r.games.mixes.length * POINTS.dailyMix;
+  return points + habitsDone(r.me) * POINTS.followThrough + r.games.mixes.length * POINTS.dailyMix + Object.keys(r.games.challenges).length * POINTS.weeklyChallenge;
 }
 
 export function factsOf(modules: ModuleIds, r = record): Facts {
@@ -322,6 +322,7 @@ export function factsOf(modules: ModuleIds, r = record): Facts {
     customised: r.me.customised,
     habitsDone: habitsDone(r.me),
     mixes: r.games.mixes.length,
+    challenges: Object.keys(r.games.challenges).length,
   };
 }
 

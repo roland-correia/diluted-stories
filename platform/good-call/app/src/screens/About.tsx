@@ -31,6 +31,7 @@ const points = [
   { value: POINTS.moduleComplete, label: 'finishing a module' },
   { value: POINTS.followThrough, label: 'trying a habit' },
   { value: POINTS.dailyMix, label: 'a daily mix of games' },
+  { value: POINTS.weeklyChallenge, label: 'the weekly challenge' },
 ];
 
 export function About() {

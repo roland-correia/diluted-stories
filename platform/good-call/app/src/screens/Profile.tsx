@@ -92,7 +92,7 @@ export function Profile({ focus, scroll }: { focus?: 'stats' | 'settings'; scrol
                   value={String(facts.points)}
                   label="Points"
                   about={[
-                    `${POINTS.best} for a good call, ${POINTS.okay} for one that could be better, ${POINTS.risky} for trying, ${POINTS.moduleComplete} for finishing a module, ${POINTS.followThrough} for trying a habit and ${POINTS.dailyMix} for a daily mix of games.`,
+                    `${POINTS.best} for a good call, ${POINTS.okay} for one that could be better, ${POINTS.risky} for trying, ${POINTS.moduleComplete} for finishing a module, ${POINTS.followThrough} for trying a habit, ${POINTS.dailyMix} for a daily mix of games and ${POINTS.weeklyChallenge} for the weekly challenge.`,
                     'We plan to turn points into donations to charity. That has not started, so for now they add up.',
                   ]}
                 />

@@ -13,10 +13,24 @@ const g = await lib('games/index.ts');
 const p = await lib('games/practice.ts');
 const { sameFigure } = await lib('games/patterns.ts');
 const { sets, categories } = await lib('site.ts');
+const { spaces } = await lib('spaces.ts');
+const { takeaways } = await lib('takeaways.ts');
+const w = await lib('week.ts');
+const { wagesOn } = await lib('wages.ts');
+
+// The word games are given their words before they start, as the pages and the app do.
+for (const space of spaces) {
+  const words = Object.entries(takeaways as Record<string, { words: { term: string; meaning: string }[] }>).flatMap(([key, { words }]) => {
+    const group = key.split('/')[0];
+    return sets[group].space === space.id ? words.map((word) => ({ ...word, group, ages: [13, 16, 18] })) : [];
+  });
+  g.setWords(`words-${space.id}`, words);
+}
 
 const SEEDS = 400;
 const LEVELS = [1, 2, 3];
 const today = '2026-12-30';
+const perSpace = (id: string) => g.games.filter((game: any) => game.space === id);
 
 function* made(game: string, seeds = SEEDS) {
   for (const level of LEVELS) for (const skill of g.skillsAt(game, level)) for (let i = 0; i < seeds; i++) yield g.makeQuestion(game, skill, level, `t${i}`);
@@ -118,6 +132,114 @@ test('numbers: the answer is right when worked out again from the words on scree
   }
 });
 
+// Reads the money and numbers back out of the words on screen, and works each one out again.
+const num = (s: string) => Number(s.replace(/[£,%]/g, ''));
+const moneyIn = (s: string) => (s.match(/£[\d,]+(\.\d\d)?/g) ?? []).map(num);
+const total = (list: number[]) => list.reduce((a, b) => a + b, 0);
+function checkSum(q: any, expected: number | string) {
+  const texts = q.options.map((o: any) => o.text);
+  assert.equal(new Set(texts).size, 4, `${q.id}: ${texts}`);
+  assert.equal(rightOf(q).length, 1, q.id);
+  assert.ok(texts.every((t: string) => !/-\d|\.\d{3}/.test(t)), `${q.id}: ${texts}`);
+  const right = rightOf(q)[0].text;
+  if (typeof expected === 'string') assert.equal(right, expected, q.id);
+  else assert.ok(Math.abs(num(right) - expected) < 1e-6, `${q.id}: ${right} is not ${expected}. ${q.scene.join(' ')}`);
+}
+/** Where the best answer comes in the list: it must not always be in one place. */
+function spread(game: string, skill: string) {
+  const at = [0, 0, 0, 0];
+  for (const q of made(game)) if (q.skill === skill) at[q.options.findIndex((o: any) => o.call === 'best')]++;
+  const all = total(at);
+  assert.ok(Math.max(...at) < all * 0.6, `${game}/${skill}: the answer is too often in one place: ${at}`);
+}
+
+test('budget: right when worked out again from the words on screen', () => {
+  for (const q of made('budget')) {
+    const said = q.scene.join(' ');
+    const [a, b] = moneyIn(said);
+    const rows = q.table?.rows.map((r: string[]) => moneyIn(r[1])[0]) ?? [];
+    const weeks = Number(said.match(/in (\d+) weeks/)?.[1]);
+    if (q.skill === 'left') checkSum(q, a - total(rows));
+    if (q.skill === 'weeks' || q.skill === 'goal') checkSum(q, (a - (b ?? 0)) / weeks);
+    if (q.skill === 'yearly') checkSum(q, total(rows) / 12);
+    if (q.skill === 'fair') checkSum(q, (moneyIn(said)[2] * a) / (a + b));
+    if (q.skill === 'gap') {
+      const month = q.table.rows.map(([name, saves]: string[]) => num(saves.match(/£[\d.]+/)![0]) * (saves.endsWith('a day') ? Number(name.match(/(\d) days/)![1]) * 4 : saves.endsWith('a week') ? 4 : 1));
+      assert.equal(month.filter((m: number) => m >= a).length, 1, `${q.id}: ${month} for ${a}`);
+      checkSum(q, q.table.rows[month.findIndex((m: number) => m >= a)][0]);
+    }
+  }
+  spread('budget', 'gap');
+});
+
+test('deals: right when worked out again from the words on screen', () => {
+  for (const q of made('deals')) {
+    const said = q.scene.join(' ');
+    const m = moneyIn(said);
+    const cheapest = (costs: number[]) => {
+      const low = Math.min(...costs);
+      assert.equal(costs.filter((c) => Math.abs(c - low) < 1e-9).length, 1, `${q.id}: ${costs}`);
+      checkSum(q, q.table.rows[costs.indexOf(low)][0]);
+    };
+    if (q.skill === 'offer') {
+      const n = /You need two/.test(said) ? 2 : 3;
+      cheapest(q.table.rows.map(([, offer]: string[]) =>
+        offer.endsWith('% off') ? n * m[0] * (1 - parseInt(offer, 10) / 100) : offer.startsWith('Buy one') ? (n === 2 ? 1.5 : 2.5) * m[0] : offer.startsWith('Three') ? 2 * m[0] : n * (m[0] - moneyIn(offer)[0])));
+    }
+    if (q.skill === 'contract') checkSum(q, m[0] * Number(said.match(/for (\d+) months/)![1]) + m[1]);
+    if (q.skill === 'trial') checkSum(q, m[0] * (Number(said.match(/end of month (\d+)/)![1]) - (/the first month/.test(said) ? 1 : Number(said.match(/free for (\d+) months/)![1]))));
+    if (q.skill === 'borrow') {
+      const back = q.table.rows.map((r: string[]) => num(r[1]) * Number(r[2]) + (r[3] && r[3] !== 'None' ? num(r[3]) : 0));
+      assert.ok(back.every((b: number) => b > m[0]), `${q.id}: a loan that costs nothing`);
+      cheapest(back);
+    }
+    if (q.skill === 'parts') checkSum(q, m[0] + m[2] * (/one of yours/.test(said) ? 1 : 2));
+    if (q.skill === 'phone') cheapest(q.table.rows.map((r: string[]) => (r[1] === 'Nothing' ? 0 : num(r[1])) + 24 * num(r[2])));
+  }
+  for (const skill of ['offer', 'borrow', 'phone']) spread('deals', skill);
+});
+
+test('payslip: right when worked out again, and the pay is lawful except where that is the question', () => {
+  const least = wagesOn().adult / 100;
+  for (const q of made('payslip')) {
+    const said = q.scene.join(' ');
+    const m = moneyIn(said);
+    const n = (said.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+    if (q.skill === 'gross') checkSum(q, (n[0] + n[1]) * m[0]);
+    if (q.skill === 'net') checkSum(q, m[0] - total(q.table.rows.map((r: string[]) => num(r[1]))));
+    if (q.skill === 'hours') checkSum(q, (total(q.table.rows.map((r: string[]) => Number(r[1]))) - n[0]) * m[0]);
+    if (['gross', 'hours'].includes(q.skill)) assert.ok(m[0] >= least, `${q.id}: ${m[0]} an hour is below the minimum wage`);
+    if (q.skill === 'wage') {
+      const age = n[0];
+      const line = num(q.table.rows[age >= 21 ? 0 : age >= 18 ? 1 : 2][1]);
+      const under = Math.round((line - m[0]) * 100);
+      assert.ok(under > 0, q.id);
+      checkSum(q, q.level === 2 ? `No, it is ${under}p an hour too low` : (under * Number(said.match(/for (\d+) hours/)![1])) / 100);
+    }
+    if (q.skill === 'holiday') checkSum(q, `${Math.round(n[0] * 56) / 10} days`);
+    if (q.skill === 'tax') {
+      assert.ok(m[0] < 50270, q.id);
+      checkSum(q, (m[0] - 12570) * 0.2);
+    }
+    if (q.skill === 'pension') checkSum(q, (m[0] * (Number(said.match(/(\d+)% of it/)![1]) + Number(said.match(/in (\d+)% as well/)![1]))) / 100);
+  }
+});
+
+test('words: four different words, one of them right, and close ones at the hardest level', () => {
+  for (const { id, skills } of g.games.filter((game: any) => g.isWords(game.id))) {
+    assert.deepEqual(g.skillsAt(id, 1).sort(), Object.keys(skills).sort(), `${id}: a group with no words`);
+    for (const q of made(id, 60)) {
+      assert.equal(q.options.length, 4, q.id);
+      assert.equal(rightOf(q).length, 1, q.id);
+      assert.equal(new Set(q.options.map((o: any) => o.text.toLowerCase())).size, 4, q.id);
+      // The word itself must not be sitting in its own meaning.
+      const right = rightOf(q)[0].text;
+      const shown = q.level === 2 ? q.ask : q.scene[0];
+      if (q.level !== 2) assert.ok(!shown.toLowerCase().includes(right.toLowerCase()), `${q.id}: "${right}" is in "${shown}"`);
+    }
+  }
+});
+
 test('checking: a line is marked different only when it is, and no copy could reach a real person', () => {
   let none = 0;
   for (const q of made('checking')) {
@@ -173,18 +295,90 @@ test('written questions: ids are unique, one best answer, and every option has a
       }
     }
   }
-  // The best answer is not always in the same place, or always the longest.
-  const choices = g.written.customers.flatMap((w: any) => ['a', 'b', 'c', 'd'].map((s) => w.build(s)));
-  const at = [0, 1, 2].map((i) => choices.filter((q: any) => q.options[i].call === 'best').length);
-  assert.ok(Math.min(...at) > 5, `best answers by place: ${at}`);
+  // The best answer is not always in the same place.
+  for (const game of ['customers', 'emails', 'signals', 'safety', 'fairness']) {
+    const choices = g.written[game].flatMap((w: any) => ['a', 'b', 'c', 'd', 'e', 'f'].map((s) => w.build(s)));
+    const at = [0, 1, 2].map((i) => choices.filter((q: any) => q.options[i].call === 'best').length);
+    assert.ok(Math.min(...at) > choices.length / 6, `${game}: best answers by place: ${at}`);
+  }
+  // Detective keeps its three answers in one order, and each of them is right often enough to be worth thinking about.
+  const verdicts = g.written.detective.map((w: any) => w.build('x').options.findIndex((o: any) => o.call === 'best'));
+  assert.ok([0, 1, 2].every((i) => verdicts.filter((v: number) => v === i).length >= 3), `${verdicts}`);
 });
 
-test('every game goes with a real module', () => {
+test('every game is in a real space, with a module from it, and every space has a tab for its games', () => {
   for (const game of g.games) {
+    assert.ok(/^\d{4}-\d\d-\d\d$/.test(game.added), game.id);
+    if (g.isWords(game.id)) continue;
     const [group, module] = game.module.split('/');
     assert.ok(categories[group]?.[module], `${game.id}: ${game.module}`);
-    assert.equal(sets[group].space, 'work', `${game.id}: ${game.module}`);
+    // Pay is taught in Career, and the game that goes with it is with the rest of the money games.
+    if (game.id !== 'payslip') assert.equal(sets[group].space, game.space, `${game.id}: ${game.module}`);
   }
+  for (const space of spaces) {
+    assert.ok(perSpace(space.id).length >= 2, `${space.id} has too few games`);
+    assert.ok(space.channels.includes('games'), space.id);
+  }
+  assert.deepEqual(g.games.map((game: any) => game.id).sort(), [...p.GAME_IDS].sort());
+});
+
+test("the week's challenge: the same six for everyone, easy to hard, and the first go is kept", () => {
+  const monday = new Date(2026, 11, 28, 9);
+  const sunday = new Date(2027, 0, 3, 23, 59);
+  assert.equal(w.weekKey(monday), '2026-12-28');
+  assert.equal(w.weekKey(sunday), '2026-12-28');
+  assert.equal(w.weekKey(new Date(2027, 0, 4, 0, 0)), '2027-01-04');
+  assert.deepEqual(JSON.stringify(p.challengeOf(monday)), JSON.stringify(p.challengeOf(sunday)));
+  const seen: string[] = [];
+  for (let i = 0; i < 60; i++) {
+    // Past both clock changes, and into another year.
+    const now = new Date(2026, 11, 28 + i * 7, i % 24);
+    const { game, questions } = p.challengeOf(now);
+    seen.push(game);
+    assert.deepEqual(questions.map((q: any) => q.level), [1, 1, 2, 2, 3, 3], `${game}, week ${i}`);
+    assert.equal(new Set(questions.map((q: any) => q.id)).size, 6, `${game}, week ${i}`);
+    assert.ok(questions.every((q: any) => q.game === game));
+    if (i) assert.notEqual(game, seen[i - 1]);
+  }
+  assert.deepEqual([...new Set(seen)].sort(), [...w.CHALLENGES].sort());
+  assert.ok(w.CHALLENGES.every((id: string) => g.gameOf(id).space !== 'parenting' && !g.isWords(id)), 'fine from 13, and the same for every age');
+
+  let record = p.setLevel(p.emptyGames(), 'budget', 3);
+  for (const misses of [2, 0]) {
+    const round = new p.Round('challenge', record, today, `s${misses}`, monday);
+    let n = 0;
+    for (let q = round.next(record); q; q = round.next(record)) record = round.answer(record, n++ >= misses).record;
+    assert.equal(round.results.length, 6);
+    assert.equal(round.right, 6 - misses);
+    assert.deepEqual(record.challenges, { '2026-12-28': { right: 4, of: 6 } }, 'the first go is kept');
+    assert.equal(p.levelOf(record, 'budget'), 3, "the challenge doesn't change a level");
+    assert.match(p.roundUp(round.results, 'challenge').title, misses ? /^4 of 6/ : /^6 of 6/);
+  }
+  assert.ok(p.dueSkills(record, '2027-01-02').length > 0, 'what was missed comes back in the game');
+  assert.deepEqual(p.cleanGames({ challenges: { '2026-12-28': { right: 7, of: 6 }, soon: { right: 1, of: 6 }, '2027-01-04': { right: 5, of: 6 }, '2027-01-11': null } }).challenges, { '2027-01-04': { right: 5, of: 6 } });
+});
+
+test("the week's picks: new things first, each in turn, and the same all week", () => {
+  const list = ['2026-12-31', '2026-12-30', '2026-10-01', '2027-02-01'].map((day, i) => ({ id: `i${i}`, day }));
+  const pick = (now: Date) => w.pickOfWeek(list, (x: any) => x.day, now)?.id;
+  const first = pick(new Date(2027, 0, 4));
+  assert.ok(['i0', 'i1'].includes(first));
+  assert.equal(pick(new Date(2027, 0, 10, 23)), first);
+  assert.notEqual(pick(new Date(2027, 0, 11)), first);
+  assert.notEqual(pick(new Date(2027, 0, 25)), 'i3', 'not before it is out');
+  assert.equal(pick(new Date(2027, 1, 8)), 'i3', 'new again');
+  assert.equal(new Set([0, 1, 2, 3].map((i) => pick(new Date(2027, 5, 7 + i * 7)))).size, 4, 'with nothing new, every one has a turn');
+  assert.equal(w.pickOfWeek([], () => '', new Date()), undefined);
+
+  const at = (days: number) => new Date(2027, 0, 4 + days, 23, 59).toISOString();
+  const openings = Array.from({ length: 40 }, (_, i) => ({ id: `o${i}`, closes: at(i) }));
+  const now = new Date(2027, 0, 6);
+  const picked = w.openingsOfWeek(openings, now);
+  assert.ok(picked.length > 0 && picked.every((o: any) => new Date(o.closes) >= new Date(2027, 0, 11)), 'none closes this week');
+  assert.deepEqual(w.openingsOfWeek(openings, new Date(2027, 0, 10, 20)).map((o: any) => o.id), picked.map((o: any) => o.id));
+  // One that goes leaves the rest where they were.
+  assert.deepEqual(w.openingsOfWeek(openings.filter((o) => o.id !== picked[0].id), now).map((o: any) => o.id), picked.slice(1).map((o: any) => o.id));
+  assert.equal(w.openingsOfWeek(openings.slice(3, 5), now)[0].id.length > 0, true, 'better one closing soon than none');
 });
 
 test('it gets harder after three in a row, and easier after two misses', () => {
@@ -271,7 +465,8 @@ test('the daily mix: five different games, what is due first, and one finish a d
     assert.equal(new Set(mix).size, 5);
     mix.forEach((id: string) => kinds.add(id));
   }
-  assert.equal(kinds.size, g.games.length, 'every game turns up');
+  assert.deepEqual([...kinds].sort(), g.mixed.map((game: any) => game.id).sort(), 'every one of them turns up');
+  assert.ok(g.mixed.every((game: any) => ['work', 'money'].includes(game.space)), 'the mix is work and money');
   record = p.mark(record, g.makeQuestion('rota', 'rule', 1, 'a'), false, today).record;
   assert.equal(p.mixGames(record, p.addDays(today, 1))[0], 'rota');
   for (let i = 0; i < 2; i++) {

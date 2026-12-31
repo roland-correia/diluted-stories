@@ -1,7 +1,11 @@
 // What a game question is made of. The website (src/scripts/games.ts) and the app
 // (platform/good-call/app/src/screens/Games.tsx) draw these; nothing here draws anything.
 
-export type GameId = 'patterns' | 'numbers' | 'checking' | 'reading' | 'rota' | 'inbox' | 'customers' | 'interview';
+export type GameId =
+  | 'patterns' | 'numbers' | 'checking' | 'reading' | 'rota' | 'inbox' | 'customers' | 'interview' | 'emails'
+  | 'budget' | 'deals' | 'payslip' | 'detective'
+  | 'signals' | 'safety' | 'fairness'
+  | 'words-relationships' | 'words-money' | 'words-work' | 'words-parenting' | 'words-equality';
 
 /** Easy, medium, hard. */
 export type Level = 1 | 2 | 3;

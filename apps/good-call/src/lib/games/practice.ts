@@ -10,7 +10,8 @@
 // It gets harder after three in a row, and easier after two misses. Nobody is ranked, a
 // missed day costs nothing, and the clock is off unless it is asked for.
 
-import { gameOf, games, makeQuestion, randomFrom, skillsAt, written, type GameId, type Level, type Option, type Question } from './index';
+import { challengeGame, weekKey } from '../week';
+import { gameOf, makeQuestion, mixed, randomFrom, skillsAt, written, type GameId, type Level, type Option, type Question } from './index';
 import type { GamesRecord, SkillRecord } from './record';
 
 export * from './record';
@@ -18,6 +19,9 @@ export * from './record';
 /** Days until something that went well comes back, by how many times in a row it has. */
 const GAPS = [1, 3, 7, 14, 30];
 export const MIX_LENGTH = 5;
+
+/** What can be played: a game, the day's mix, or the week's challenge. */
+export type Play = GameId | 'mix' | 'challenge';
 
 export function addDays(day: string, n: number): string {
   const [y, m, d] = day.split('-').map(Number);
@@ -42,8 +46,8 @@ export interface Marked {
   moved?: Level;
 }
 
-/** Saves how one answer went. */
-export function mark(record: GamesRecord, q: Question, right: boolean, today: string): Marked {
+/** Saves how one answer went. The challenge has questions at every level, so it never moves anyone up or down. */
+export function mark(record: GamesRecord, q: Question, right: boolean, today: string, keepLevel = false): Marked {
   const key = `${q.game}/${q.skill}`;
   const before = record.skills[key] ?? { seen: 0, right: 0, run: 0, due: today };
   const run = right ? before.run + 1 : 0;
@@ -52,7 +56,7 @@ export function mark(record: GamesRecord, q: Question, right: boolean, today: st
   let level = now.level;
   let streak = right ? Math.max(0, now.run) + 1 : Math.min(0, now.run) - 1;
   // Only an answer at this level says anything about it.
-  if (q.level !== level) streak = now.run;
+  if (keepLevel || q.level !== level) streak = now.run;
   else if (streak >= 3 && level < 3) [level, streak] = [(level + 1) as Level, 0];
   else if (streak <= -2 && level > 1) [level, streak] = [(level - 1) as Level, 0];
   const isWritten = written[q.game]?.some((w) => w.id === q.id);
@@ -60,7 +64,7 @@ export function mark(record: GamesRecord, q: Question, right: boolean, today: st
     record: {
       ...record,
       skills: { ...record.skills, [key]: skill },
-      levels: { ...record.levels, [q.game]: { level, run: streak } },
+      levels: keepLevel ? record.levels : { ...record.levels, [q.game]: { level, run: streak } },
       asked: isWritten ? [...record.asked.filter((id) => id !== q.id), q.id] : record.asked,
     },
     ...(level !== now.level ? { moved: level } : {}),
@@ -94,8 +98,25 @@ export function choose(record: GamesRecord, game: GameId, today: string, seed: s
 /** The games in a day's mix: those with something due, then a different few each day. */
 export function mixGames(record: GamesRecord, today: string): GameId[] {
   const due = new Set(dueSkills(record, today).map((key) => key.split('/')[0]));
-  const order = randomFrom(`mix/${today}`).shuffle(games.map((g) => g.id));
+  const order = randomFrom(`mix/${today}`).shuffle(mixed.map((g) => g.id));
   return order.sort((a, b) => Number(due.has(b)) - Number(due.has(a))).slice(0, MIX_LENGTH);
+}
+
+/**
+ * The week's challenge: one game, and six questions from easy to hard, the same for everyone.
+ * They depend only on the week, so the website and the app ask the same ones.
+ */
+export function challengeOf(now = new Date()): { week: string; game: GameId; questions: Question[] } {
+  const week = weekKey(now);
+  const game = challengeGame(now);
+  const r = randomFrom(`challenge/${week}`);
+  const pool = written[game];
+  const questions = ([1, 2, 3] as Level[]).flatMap((level) => {
+    if (pool) return r.shuffle(pool.filter((q) => q.level === level)).slice(0, 2).map((q) => q.build(`challenge/${week}`));
+    const skills = r.shuffle(skillsAt(game, level));
+    return [0, 1].map((i) => makeQuestion(game, skills[i % skills.length], level, `challenge/${week}/${i}`));
+  });
+  return { week, game, questions };
 }
 
 export interface Result {
@@ -103,23 +124,28 @@ export interface Result {
   right: boolean;
 }
 
-/** One sitting: a round of one game, or the daily mix. */
+/** One sitting: a round of one game, the daily mix or the week's challenge. */
 export class Round {
-  readonly game: GameId | 'mix';
+  readonly game: Play;
   readonly results: Result[] = [];
   /** Fills up as the round goes on; a question that comes back makes the round longer. */
   length: number;
   current: Question | null = null;
-  #plan: { game: GameId; skill?: string }[];
+  #plan: { game: GameId; skill?: string; question?: Question }[];
+  #week = '';
   #today: string;
   #seed: string;
   #again = 0;
 
-  constructor(game: GameId | 'mix', record: GamesRecord, today: string, seed: string) {
+  constructor(game: Play, record: GamesRecord, today: string, seed: string, now = new Date()) {
     this.game = game;
     this.#today = today;
     this.#seed = seed;
-    this.#plan = game === 'mix' ? mixGames(record, today).map((id) => ({ game: id })) : Array.from({ length: gameOf(game).round }, () => ({ game }));
+    if (game === 'challenge') {
+      const { week, questions } = challengeOf(now);
+      this.#week = week;
+      this.#plan = questions.map((question) => ({ game: question.game, question }));
+    } else this.#plan = game === 'mix' ? mixGames(record, today).map((id) => ({ game: id })) : Array.from({ length: gameOf(game).round }, () => ({ game }));
     this.length = this.#plan.length;
   }
 
@@ -128,6 +154,7 @@ export class Round {
     const last = this.current;
     const step = this.#plan.shift();
     if (!step) return (this.current = null);
+    if (step.question) return (this.current = step.question);
     const seed = `${this.#seed}/${this.results.length}`;
     // A conversation carries on to its end.
     if (this.game === 'customers' && last) {
@@ -139,20 +166,29 @@ export class Round {
     return (this.current = choose(record, step.game, this.#today, seed, { skill: step.skill, avoid: step.skill ? undefined : last?.skill, used }));
   }
 
+  /** How many were right. */
+  get right(): number {
+    return this.results.filter((r) => r.right).length;
+  }
+
   /** Saves the answer to the current question. A miss comes back before the round ends. */
   answer(record: GamesRecord, right: boolean): Marked & { back: boolean } {
     const q = this.current!;
     this.results.push({ question: q, right });
-    const marked = mark(record, q, right, this.#today);
-    // Up to two come back in a round. The mix, conversations and rotas keep their length.
-    const back = !right && this.#again < 2 && !['mix', 'customers', 'rota'].includes(this.game);
+    const marked = mark(record, q, right, this.#today, this.game === 'challenge');
+    // Up to two come back in a round. The mix, the challenge, conversations and rotas keep their length.
+    const back = !right && this.#again < 2 && !['mix', 'challenge', 'customers', 'rota'].includes(this.game);
     if (back) {
       this.#again += 1;
       this.#plan.push({ game: q.game, skill: q.skill });
       this.length += 1;
     }
-    const finished = this.#plan.length === 0;
-    const next = finished && this.game === 'mix' && !marked.record.mixes.includes(this.#today) ? { ...marked.record, mixes: [...marked.record.mixes, this.#today] } : marked.record;
+    const next = { ...marked.record };
+    if (this.#plan.length === 0) {
+      if (this.game === 'mix' && !next.mixes.includes(this.#today)) next.mixes = [...next.mixes, this.#today];
+      // The first go is the one that is kept.
+      if (this.game === 'challenge' && !next.challenges[this.#week]) next.challenges = { ...next.challenges, [this.#week]: { right: this.right, of: this.results.length } };
+    }
     return { ...marked, record: next, back };
   }
 }
@@ -244,11 +280,15 @@ export function explain(q: Question, given: Answer): Feedback {
 }
 
 /** What to say at the end of a round. */
-export function roundUp(results: Result[]): { title: string; text: string; strong: string[]; again: string[] } {
+export function roundUp(results: Result[], game?: Play): { title: string; text: string; strong: string[]; again: string[] } {
   const label = (r: Result) => (new Set(results.map((x) => x.question.game)).size > 1 ? gameOf(r.question.game).name : gameOf(r.question.game).skills[r.question.skill]);
   const missed = [...new Set(results.filter((r) => !r.right).map(label))];
   const strong = [...new Set(results.filter((r) => r.right).map(label))].filter((name) => !missed.includes(name));
   const right = results.filter((r) => r.right).length;
+  if (game === 'challenge') {
+    const text = right === results.length ? 'Every one right. There is a new challenge on Monday.' : 'What you missed will come back when you play this game. There is a new challenge on Monday.';
+    return { title: `${right} of ${results.length} right`, text, strong, again: missed };
+  }
   const title = right === results.length ? 'Every one right' : right >= results.length / 2 ? 'Good practice' : 'That was a tough one';
   const text =
     right === results.length

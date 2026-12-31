@@ -237,7 +237,7 @@ export const takeaways: Record<string, Takeaways> = {
       { term: 'Deepfake', meaning: 'A video, picture or voice made or changed by AI to show someone doing or saying something they never did.' },
       { term: '"Nudify" app', meaning: 'An app that makes fake nude images from ordinary photos. Making one of anyone under 18 is a crime.' },
       { term: 'AI companion', meaning: 'A chatbot designed to act like a friend or partner. It can sound caring, but it has no feelings.' },
-      { term: 'Source', meaning: 'Where something first came from. Checking the source is one of the best ways to spot a fake.' },
+      { term: 'Source', meaning: 'Where something first came from. Checking it is one of the best ways to spot a fake.' },
     ],
     learned: [
       { from: 'not-her-voice', text: "Voices and videos can be faked. Don't share something that could wreck someone's reputation." },
@@ -655,7 +655,7 @@ export const takeaways: Record<string, Takeaways> = {
       { term: 'Choking hazard', meaning: "Small, round or hard foods and objects that can block a young child's airway, such as whole grapes." },
       { term: 'Childproofing', meaning: "Making your home safer from a baby's height: gates, secured furniture and dangerous things up high." },
       { term: 'Car seat law', meaning: 'Children must use a suitable car seat until they are 12 or 135cm tall, on every journey.' },
-      { term: 'Scald', meaning: 'A burn from hot liquid or steam. A hot drink can scald a baby badly, even some time after it was made.' },
+      { term: 'Scald', meaning: 'A burn from hot liquid or steam. A drink can still cause one some time after it was made.' },
     ],
     learned: [
       { from: 'grapes', text: 'Cut small round foods into quarters, lengthways, and stay with babies while they eat.' },
@@ -746,7 +746,7 @@ export const takeaways: Record<string, Takeaways> = {
       { term: 'PANTS', meaning: "The NSPCC's simple rules for teaching children that their body belongs to them and which secrets to tell." },
       { term: 'Safe adult', meaning: 'A person a lost child can ask for help, such as a shop worker in uniform or a parent with children.' },
       { term: 'Stop, look, listen', meaning: 'The road safety routine to practise with young children on every walk.' },
-      { term: 'SPF', meaning: 'Sun protection factor. The NHS advises at least SPF 30, with four or five stars for UVA.' },
+      { term: 'SPF', meaning: 'Sun protection factor. The NHS advises at least 30, with four or five stars for UVA.' },
     ],
     learned: [
       { from: 'body-safety', text: 'Teach the correct names for private parts, calmly. A child with the words can tell you if something is wrong.' },
@@ -824,7 +824,7 @@ export const takeaways: Record<string, Takeaways> = {
       { term: 'SENCo', meaning: 'Special educational needs coordinator: the person in every school who organises support for children who learn differently.' },
       { term: 'Dyslexia', meaning: 'A common learning difference that mainly affects reading and spelling. It is not about intelligence.' },
       { term: 'Puberty', meaning: 'The body changes of growing up. For some children it starts at eight or nine.' },
-      { term: 'Sight test', meaning: 'An eye check at an optician. NHS sight tests are free for under-16s.' },
+      { term: 'Sight test', meaning: 'An eye check at an optician. The NHS pays for these until a child is 16.' },
     ],
     learned: [
       { from: 'reading-struggles', text: 'If your child is struggling to learn, trust your instinct and ask the SENCo early.' },
