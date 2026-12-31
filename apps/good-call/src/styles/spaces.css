@@ -137,13 +137,15 @@ html[data-off] .shell:has(.space-head) .tabs { margin-top: -1.25rem; }
 .opp summary::-webkit-details-marker { display: none; }
 .opp summary::after { content: ''; position: absolute; right: 1.2rem; top: 1.4rem; width: 0.6rem; height: 0.6rem; border: solid var(--muted); border-width: 0 2.5px 2.5px 0; rotate: 45deg; transition: rotate 0.2s ease; }
 .opp[open] summary::after { rotate: 225deg; top: 1.65rem; }
-.opp-main { flex: 1; display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.opp-main { flex: 1; display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; overflow-wrap: anywhere; }
 .opp .pic { width: 2.8rem; height: 2.8rem; }
 .opp-body { display: flex; flex-direction: column; gap: 0.6rem; padding: 0 1rem 1rem; }
 .opp-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.4rem; }
 .tag, .opp-left { padding: 0.2rem 0.65rem; border-radius: 999px; font-size: var(--t-xs); font-weight: 700; background: var(--surface-2); }
 .opp-left[data-soon='true'] { background: var(--okay-bg); color: var(--okay-ink); }
 .opp-title { font-size: var(--t-md); line-height: 1.3; }
+/* With the largest text, a long word in a job title is broken with a hyphen. */
+html[data-size='lg'] .opp-title { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 11 5 4; }
 .opp-org, .opp-place { color: var(--muted); font-size: var(--t-sm); }
 .opp dl { display: flex; flex-direction: column; gap: 0.35rem; margin: 0.2rem 0 0.4rem; font-size: var(--t-sm); line-height: 1.5; }
 .opp dl > div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 0.6rem; }

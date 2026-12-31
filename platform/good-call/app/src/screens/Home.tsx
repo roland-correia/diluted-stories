@@ -102,7 +102,7 @@ function Hello() {
   const { character } = record.me;
   const name = character.name.trim();
   const today = record.stats.counts[dayKey()] ?? 0;
-  const line = (today >= DAILY_GOAL ? `${today} today` : `${today} of ${DAILY_GOAL} today`) + (streak > 1 ? ` · ${streak} days in a row` : '');
+  const line = (today >= DAILY_GOAL ? `${today} today` : `${today} of ${DAILY_GOAL} today`) + (streak > 1 ? `\n${streak} days in a row` : '');
   const sky = skyAt();
   const { back, ink, bar, track } = skies[sky];
   const view = useMemo(() => `<svg viewBox="${VIEW_BOX}" preserveAspectRatio="xMaxYMax slice">${skyArt(sky)}</svg>`, [sky]);
@@ -112,8 +112,10 @@ function Hello() {
   // With the largest text, the words need all of it.
   const alone = t.scale > 1.3;
   const words = alone ? room : room - size * 0.84;
+  // Tall enough for the whole sun and its glow.
+  const tall = Math.max(t.rem * 14, alone ? 0 : size * 1.5);
   return (
-    <View style={{ marginHorizontal: -side, marginTop: -t.rem * 1.1, minHeight: t.rem * 14, justifyContent: 'center', overflow: 'hidden', borderBottomLeftRadius: t.rem * 2.2, borderBottomRightRadius: t.rem * 2.2, backgroundColor: back }}>
+    <View style={{ marginHorizontal: -side, marginTop: -t.rem * 1.1, minHeight: tall, justifyContent: 'center', overflow: 'hidden', borderBottomLeftRadius: t.rem * 2.2, borderBottomRightRadius: t.rem * 2.2, backgroundColor: back }}>
       <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ position: 'absolute', inset: 0 }}>
         {alone ? null : (
           <View style={{ position: 'absolute', right: side - t.rem * 0.8 - size * 0.17, bottom: size * 0.14 }}>
@@ -139,7 +141,7 @@ function Hello() {
           ) : null}
         </View>
         {t.settings.rewards === 'show' && open.length > 0 ? (
-          <Pressable accessibilityRole="button" accessibilityLabel={line} onPress={() => nav.reset({ name: 'tabs', tab: 'profile', focus: 'stats' })} hitSlop={{ top: 4, bottom: 4 }} style={{ gap: 5, marginTop: t.rem * 0.5, minHeight: 40, justifyContent: 'center' }}>
+          <Pressable accessibilityRole="button" accessibilityLabel={line.replace('\n', ', ')} onPress={() => nav.reset({ name: 'tabs', tab: 'profile', focus: 'stats' })} hitSlop={{ top: 4, bottom: 4 }} style={{ gap: 5, marginTop: t.rem * 0.5, minHeight: 40, justifyContent: 'center' }}>
             <Bar value={today / DAILY_GOAL} colour={bar} track={track} width={t.rem * 8} />
             <T size="sm" w={600} color={ink} lh={1.35} style={{ fontVariant: ['tabular-nums'] }}>
               {line}

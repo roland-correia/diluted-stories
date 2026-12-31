@@ -80,7 +80,7 @@ function render() {
     today.hidden = false;
     setBar(today, (count / DAILY_GOAL) * 100);
     today.querySelector<HTMLElement>('[data-today-count]')!.textContent =
-      (count >= DAILY_GOAL ? `${count} today` : `${count} of ${DAILY_GOAL} today`) + (streak > 1 ? ` · ${streak} days in a row` : '');
+      (count >= DAILY_GOAL ? `${count} today` : `${count} of ${DAILY_GOAL} today`) + (streak > 1 ? `\n${streak} days in a row` : '');
   }
 
   const card = document.querySelector<HTMLAnchorElement>('[data-continue]');

@@ -69,6 +69,7 @@ html[data-size='lg'] .hero :is(h1, h2) { font-size: min(var(--t-2xl), 7vw); }
 .hello h1 small { display: block; font-size: var(--t-base); font-weight: 600; letter-spacing: 0; line-height: 1.35; }
 .hello h1:has([data-hello]:empty) small { font-size: var(--t-xl); font-weight: 800; }
 .today { display: flex; flex-direction: column; justify-content: center; gap: 0.3rem; min-height: 2.75rem; margin-top: 0.4rem; text-decoration: none; font-size: var(--t-sm); font-weight: 600; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.today [data-today-count] { white-space: pre-line; }
 .today .stage-bar { width: 8rem; max-width: 100%; margin: 0; background: var(--track); }
 .today .stage-bar i { background: var(--bar); }
 @media (max-width: 59.99rem) {
