@@ -5,21 +5,21 @@ uses them as a person would: it taps every space, tab, module, answer, game, art
 setting, and checks what shows, what is saved, that nothing is cut off or wider than the screen, that nothing
 is too small to tap, and that there are no errors.
 
-**45,310 checks passed, 6 failed.**
+**51,372 checks passed, 0 failed.**
 
 | What | Passed | Failed |
 | --- | --- | --- |
-| Website: every page, at three sizes | 741 | 0 |
+| Website: every page, at three sizes | 834 | 0 |
 | Website: a first visit, a teenager, old addresses | 122 | 0 |
 | Website: the reader's own text up to twice its size, on phones | 528 | 0 |
-| App: every space, tab, article, opportunity, scam and setting (375, dark) | 1,855 | 1 |
-| App: every space, tab, article, opportunity, scam and setting (320, light) | 1,919 | 0 |
-| App: every module, start to finish (375, dark, part 0/3) | 1,061 | 0 |
-| App: every module, start to finish (375, dark, part 1/3) | 1,077 | 0 |
-| App: every module, start to finish (375, dark, part 2/3) | 1,074 | 0 |
-| App: every module, start to finish (320, light, part 0/3) | 1,061 | 0 |
-| App: every module, start to finish (320, light, part 1/3) | 1,077 | 0 |
-| App: every module, start to finish (320, light, part 2/3) | 1,074 | 0 |
+| App: every space, tab, article, opportunity, scam and setting (375, dark) | 2,121 | 0 |
+| App: every space, tab, article, opportunity, scam and setting (320, light) | 2,121 | 0 |
+| App: every module, start to finish (375, dark, part 0/3) | 1,227 | 0 |
+| App: every module, start to finish (375, dark, part 1/3) | 1,187 | 0 |
+| App: every module, start to finish (375, dark, part 2/3) | 1,200 | 0 |
+| App: every module, start to finish (320, light, part 0/3) | 1,227 | 0 |
+| App: every module, start to finish (320, light, part 1/3) | 1,187 | 0 |
+| App: every module, start to finish (320, light, part 2/3) | 1,200 | 0 |
 | App: games, every level, right and wrong: patterns,numbers (375, dark) | 782 | 0 |
 | App: games, every level, right and wrong: patterns,numbers (320, light) | 782 | 0 |
 | App: games with the phone's own text at twice its size: patterns,numbers (320, light) | 782 | 0 |
@@ -53,50 +53,17 @@ is too small to tap, and that there are no errors.
 | App: games, every level, right and wrong: words-work,words-parenting,words-equality (375, dark) | 1,173 | 0 |
 | App: games, every level, right and wrong: words-work,words-parenting,words-equality (320, light) | 1,173 | 0 |
 | App: games with the phone's own text at twice its size: words-work,words-parenting,words-equality (320, light) | 1,173 | 0 |
-| App: games, every level, right and wrong: words-wellbeing,words-business (375, dark) | 782 | 0 |
-| App: games, every level, right and wrong: words-wellbeing,words-business (320, light) | 782 | 0 |
-| App: games with the phone's own text at twice its size: words-wellbeing,words-business (320, light) | 782 | 0 |
-| App: the largest text, roomy and still (320, light) | 141 | 5 |
+| App: games, every level, right and wrong: words-wellbeing,words-business,words-media (375, dark) | 1,173 | 0 |
+| App: games, every level, right and wrong: words-wellbeing,words-business,words-media (320, light) | 1,173 | 0 |
+| App: games with the phone's own text at twice its size: words-wellbeing,words-business,words-media (320, light) | 1,173 | 0 |
+| App: games, every level, right and wrong: charts,labels,headlines (375, dark) | 1,173 | 0 |
+| App: games, every level, right and wrong: charts,labels,headlines (320, light) | 1,173 | 0 |
+| App: games with the phone's own text at twice its size: charts,labels,headlines (320, light) | 1,173 | 0 |
+| App: the largest text, roomy and still (320, light) | 146 | 0 |
 | App: the phone's own text at twice its size (375, dark) | 146 | 0 |
 | App: the phone's own text at twice its size, and the largest here (320, light) | 146 | 0 |
 | App: a wide screen (1100, dark) | 146 | 0 |
 | App: a school, its classes, codes and pupils (375, dark) | 122 | 0 |
 | App: a school, its classes, codes and pupils (320, light) | 122 | 0 |
-
-## Failed
-
-**App: every space, tab, article, opportunity, scam and setting (375, dark)**
-
-```
-no load event http://localhost:8081/
-no load event http://localhost:8081/
-no load event http://localhost:8081/
-no load event http://localhost:8081/
-no load event http://localhost:8081/
-no load event http://localhost:8081/
-no load event http://localhost:8081/
-no load event http://localhost:8081/
-no load event http://localhost:8081/
-no load event http://localhost:8081/
-no load event http://localhost:8081/
-no load event http://localhost:8081/
-no load event http://localhost:8081/
-no load event http://localhost:8081/
-no load event http://localhost:8081/
-no load event http://localhost:8081/
-passed 1855 failed 1
- - profile stopped: covered input[aria-label="Day you were born"]
-```
-
-**App: the largest text, roomy and still (320, light)**
-
-```
-passed 141 failed 5
- - home splits: Wellbeing
- - settings splits: Wellbeing
- - settings-Focus splits: Wellbeing
- - settings-Voice splits: Wellbeing
- - settings-Sections splits: Wellbeing
-```
 
 It does not cover phones: real taps in Expo Go are listed in the README, under "Not tested".
