@@ -25,9 +25,9 @@ export const sittings: Record<Sitting['id'], Sitting> = {
   challenge: {
     id: 'challenge',
     name: 'Challenge',
-    blurb: 'Six questions, from easy to hard, the same for everyone.',
-    why: 'There is a new one every Monday, on a different subject.',
-    earns: `It earns ${POINTS.weeklyChallenge} points.`,
+    blurb: 'Six questions, from easy to hard.',
+    why: 'New every Monday.',
+    earns: `Worth ${POINTS.weeklyChallenge} points.`,
     tips: ['Your first go is the one that is kept.', 'Read the explanation, even when you were right.', 'You can play it again, or try the full game.'],
   },
 };
