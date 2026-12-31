@@ -1,0 +1,21 @@
+set: study
+category: exams
+order: 1
+minAge: 13
+title: "One more topic"
+topic: "The night before"
+draft: false
+scene: bedroom
+situation: "It's 11 at night, and your exam is at nine. There's one topic you haven't looked at."
+question: "What is the best call?"
+options:
+  - text: "Go to sleep, and look at the main points at breakfast."
+    call: best
+    why: "Sleep helps you think, and it will do more for you than a few hours of worried cramming."
+  - text: "Look at the main points for ten minutes, and then go to sleep."
+    call: okay
+    why: "Ten minutes won't hurt, if it really is ten. It's easy for it to become an hour, and then a worried one."
+  - text: "Stay up until you've learned it."
+    call: risky
+    why: "You'd gain a bit of one topic, and be slower and more tired for all the others."
+principle: "The night before, sleep is the best revision left."

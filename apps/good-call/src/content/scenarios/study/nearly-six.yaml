@@ -1,0 +1,21 @@
+set: study
+category: focus
+order: 2
+minAge: 13
+title: "Nearly six"
+topic: "Getting started"
+draft: false
+scene: bedroom
+situation: "You said you'd start at four. It's nearly six, and the pile looks bigger than ever."
+question: "What is the best call?"
+options:
+  - text: "Choose one small piece, and do ten minutes of it."
+    call: best
+    why: "A small piece is easy to begin, and beginning is often the hardest part. After ten minutes you can stop, or carry on."
+  - text: "Write a full plan for the week before you start."
+    call: okay
+    why: "A plan does help. But making one can also be a way to put the work off, so do ten minutes first."
+  - text: "Leave it for tonight, and do twice as much tomorrow."
+    call: risky
+    why: "Tomorrow starts with a bigger pile, and that's what made today hard to start."
+principle: "Make the first step so small that it's easier to do it than to avoid it."

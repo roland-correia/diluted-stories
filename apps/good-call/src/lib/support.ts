@@ -274,6 +274,17 @@ support.rights = {
     { name: 'TUC', detail: 'What unions do, and how to find the right one for your job.', url: 'https://www.tuc.org.uk/join-a-union' },
   ],
 };
+support.study = {
+  summary: 'Help',
+  lead: 'These services are free, and they hear about exams and studying all year.',
+  services: [
+    { name: 'Childline', detail: 'For anyone under 19, about anything, day or night. 0800 1111.', url: 'https://www.childline.org.uk/' },
+    { name: 'YoungMinds', detail: 'What helps when exams feel like too much.', url: 'https://www.youngminds.org.uk/young-person/coping-with-life/exam-stress/' },
+    { name: 'BBC Bitesize', detail: 'Free lessons and quizzes for school subjects across the UK.', url: 'https://www.bbc.co.uk/bitesize' },
+    { name: 'Student Space', detail: 'Support for students at university in England and Wales.', url: 'https://studentspace.org.uk/' },
+    { name: 'National Careers Service', detail: 'Free advice in England on what to do next, whatever your results. 0800 100 900.', url: 'https://nationalcareers.service.gov.uk/' },
+  ],
+};
 support.disability = {
   summary: 'Help',
   lead: 'These services are free to use.',

@@ -521,6 +521,58 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'walking-out', text: 'Check your notice, and put it in writing.' },
     ],
   },
+  'study/revision': {
+    words: [
+      { term: 'Retrieval practice', meaning: 'Testing yourself, to bring something back from memory.' },
+      { term: 'Spacing', meaning: 'Spreading your practice over several days.' },
+      { term: 'Interleaving', meaning: 'Mixing topics, or kinds of question, while you practise.' },
+      { term: 'Cramming', meaning: 'Trying to learn a lot in one go, just before you need it.' },
+    ],
+    learned: [
+      { from: 'the-highlighter', text: 'Close the book and test yourself. Then check.' },
+      { from: 'four-hours', text: 'Spread the same hours over several days.' },
+      { from: 'ten-in-a-row', text: 'Mix topics, so you practise choosing the method.' },
+      { from: 'still-no-sense', text: 'Find the exact line where you get lost, and ask about that.' },
+    ],
+  },
+  'study/focus': {
+    words: [
+      { term: 'Notification', meaning: 'A buzz, sound or message that asks for your attention.' },
+      { term: 'Procrastination', meaning: 'Putting off something you mean to do, though it will make things harder.' },
+      { term: 'Caffeine', meaning: 'What keeps you awake in coffee, tea, cola and energy drinks.' },
+    ],
+    learned: [
+      { from: 'the-buzz', text: 'Put your phone where you would have to stand up for it.' },
+      { from: 'nearly-six', text: 'Start with ten minutes of one small thing.' },
+      { from: 'the-same-line', text: 'Take short breaks before you are worn out.' },
+    ],
+  },
+  'study/exams': {
+    words: [
+      { term: 'Past paper', meaning: 'A real exam from an earlier year, to practise with.' },
+      { term: 'Mark scheme', meaning: 'The list of what examiners give marks for.' },
+      { term: 'Invigilator', meaning: 'The person who looks after the exam room, and can explain the instructions.' },
+    ],
+    learned: [
+      { from: 'one-more-topic', text: 'The night before, choose sleep.' },
+      { from: 'mind-gone-blank', text: 'Breathe slowly, then find a question you can do.' },
+      { from: 'five-marks', text: 'Divide the minutes by the marks, and move on when a question has had its share.' },
+      { from: 'outside-the-hall', text: 'Leave the last exam behind, and think about the next.' },
+    ],
+  },
+  'study/ai': {
+    words: [
+      { term: 'Hallucination', meaning: 'When AI states something false as if it were a fact.' },
+      { term: 'Coursework', meaning: 'Work that counts towards a qualification, done outside an exam.' },
+      { term: 'Declare', meaning: 'To say openly what you used, as exam boards ask you to.' },
+    ],
+    learned: [
+      { from: 'only-the-introduction', text: 'Coursework has to be your own thinking and your own words.' },
+      { from: 'solved-in-a-second', text: 'Ask for a hint, not the answer.' },
+      { from: 'page-94', text: 'Check what AI tells you somewhere else.' },
+      { from: 'getting-to-know-you', text: 'Tell an AI tool only what a stranger could read.' },
+    ],
+  },
   'disability/adjustments': {
     words: [
       { term: 'Reasonable adjustment', meaning: 'A change that removes a barrier for a disabled person.' },

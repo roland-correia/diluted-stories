@@ -353,6 +353,107 @@ export const lessons: Record<string, Lesson> = {
     ],
     habit: { name: 'Get it in a message', text: 'When something is agreed out loud, send one line afterwards: "Just to check I have this right..."' },
   },
+  // ---------------------------------------------------------------- study (13+)
+  'study/revision': {
+    opener: ['Reading your notes feels like learning. Testing yourself is learning.', "It isn't about working for longer. It's about using the time on what works."],
+    sections: [
+      {
+        heading: 'Swap one for the other',
+        table: {
+          head: ['Instead of', 'Try'],
+          rows: [
+            ['Reading it again', 'Closing the book, and writing down what you remember.'],
+            ['Highlighting', 'Turning it into questions, and answering them tomorrow.'],
+            ['One long night', 'The same hours, spread over several days.'],
+            ['One topic at a time', 'A mix, so you have to choose the method too.'],
+          ],
+        },
+      },
+      {
+        heading: 'A week that works',
+        points: [
+          { term: 'Two short sessions.', text: 'For each subject, two short blocks a week can be enough to start with.' },
+          { term: 'Old before new.', text: "Test yourself on last week's work first. Then go on to something new." },
+          { term: 'Cards that come back.', text: 'If you miss one, put it at the back of the pile. If you get it right, try it again another day.' },
+        ],
+      },
+    ],
+    habit: { name: 'Book closed, five minutes', text: 'At the end of each session, close everything and write down what you remember. Check it, and start with the gaps next time.' },
+  },
+  'study/focus': {
+    opener: ['Focus is easier when less is asking for your attention.', "Change what's around you, and you need less willpower."],
+    sections: [
+      {
+        heading: 'Set it up once',
+        points: [
+          { term: 'Your phone.', text: 'In another room, or in a bag across the room. Anywhere you would have to stand up for it.' },
+          { term: 'One thing open.', text: 'Close every tab and book you are not using right now.' },
+          { term: 'A place that suits you.', text: 'Some people need silence. Others do better with quiet music, or a friend working beside them.' },
+        ],
+      },
+      {
+        heading: 'Before I start',
+        ordered: true,
+        items: ["I know the one thing I'm doing first.", 'My phone is out of reach.', "I know when my next break is.", 'I have water and everything I need.'],
+        after: 'If this is hard nearly every day, whatever you try, tell someone at school or work. There may be support for you.',
+      },
+    ],
+    habit: { name: 'Ten minutes, then choose', text: "When you don't feel like starting, set a timer for ten minutes. When it goes off, you can stop or carry on." },
+  },
+  'study/exams': {
+    opener: ["It's normal to feel nervous before an exam. It doesn't mean you aren't ready.", 'A lot of what helps is done before the day: sleep, your bag, and a plan for the time.'],
+    sections: [
+      {
+        heading: 'The night before',
+        ordered: true,
+        items: ['I know where it is, and when it starts.', 'My pens, calculator and water are packed.', "I'm stopping early enough to sleep.", "I know what I'm having for breakfast."],
+      },
+      {
+        heading: 'If your mind goes blank',
+        points: [
+          { term: 'Breathe.', text: 'In through your nose for four, hold for two, out for seven. Do it a few times.' },
+          { term: 'Find one you can do.', text: 'You can answer in any order, unless the paper says not to.' },
+          { term: 'Ask.', text: "If the instructions aren't clear, put your hand up. The staff are there to help." },
+        ],
+      },
+      {
+        heading: "When it's more than nerves",
+        text: "If worry is stopping you sleeping or eating, or you feel hopeless, you don't have to push through it. Tell someone you trust, your school or your GP. Childline is free on 0800 1111, day or night, for anyone under 19.",
+      },
+    ],
+    habit: { name: 'Minutes for marks', text: 'When you open a paper, divide the minutes by the marks. That is how long each mark is worth.' },
+  },
+  'study/ai': {
+    opener: ['AI can explain things, quiz you and give you a hint. It can also be wrong, and sound sure.', 'What matters most is who does the thinking.'],
+    sections: [
+      {
+        heading: 'Ask it something better',
+        table: {
+          head: ['Instead of', 'Ask'],
+          rows: [
+            ['"Solve this for me."', '"Give me a hint for the next step."'],
+            ['"Write my notes."', '"Ask me five questions on this."'],
+            ['"Write my answer."', '"Here is my answer. What have I missed?"'],
+          ],
+        },
+        after: 'For homework and practice, if your school allows it. Coursework has its own rules.',
+      },
+      {
+        heading: 'Coursework is different',
+        points: [
+          { term: 'All of it is yours.', text: 'At GCSE and A level, that means the research, the structure and the words.' },
+          { term: 'Any use has to be declared.', text: "But declaring it doesn't turn it into your own work." },
+          { term: 'If you have already used it.', text: 'Tell your teacher before you hand it in. It is much easier then than after.' },
+        ],
+      },
+      {
+        heading: 'Before I use what it says',
+        ordered: true,
+        items: ["I've found the same thing somewhere I trust.", "I've opened any book or page it named.", 'I could explain it without the screen.', "I haven't typed in anything private."],
+      },
+    ],
+    habit: { name: 'Hint first', text: 'Try for five minutes on your own. Then ask for one hint, not the whole answer.' },
+  },
   // ---------------------------------------------------------------- disability (13+ and 16+)
   'disability/adjustments': {
     opener: ['A reasonable adjustment is a change that removes a barrier.', 'Schools, employers and services all have to make them.'],

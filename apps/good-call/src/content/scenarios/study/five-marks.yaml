@@ -1,0 +1,21 @@
+set: study
+category: exams
+order: 3
+minAge: 13
+title: "Five marks"
+topic: "Using your time"
+draft: false
+scene: school
+situation: "The paper has 60 marks, and you have an hour. You've spent 15 minutes on a question worth five."
+question: "What is the best call?"
+options:
+  - text: "Give it five more minutes, then move on."
+    call: okay
+    why: "A limit is a good idea. But it has already had three times its share, and those five minutes could win five marks somewhere else."
+  - text: "Stay with it until it's finished, as you're nearly there."
+    call: risky
+    why: "Even if you get all five, you may run out of time for questions worth far more."
+  - text: "Leave a space, move on, and come back later."
+    call: best
+    why: "An hour for 60 marks is about a minute a mark. There are easier marks waiting, and the answer may come to you while you do them."
+principle: "Divide the minutes by the marks. When a question has had its share, move on."

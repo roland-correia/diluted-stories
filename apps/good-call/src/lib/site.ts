@@ -40,6 +40,7 @@ export const sets = {
   administrator: { name: 'Office', full: 'Office and administration', blurb: 'Working in an office', space: 'work' },
   'customer-service': { name: 'Customers', full: 'Customer service', blurb: 'Staying calm and helping', space: 'work' },
   rights: { name: 'Rights', full: 'Your rights at work: pay, breaks, holiday, sick pay and contracts', blurb: 'Pay, breaks and contracts', space: 'work' },
+  study: { name: 'Study', full: 'Studying: revision, focus, exams and AI', blurb: 'Revise, focus and sit exams', space: 'work' },
   // Parenting
   'parent-newborn': { name: 'Newborn', full: 'Birth to 3 months', blurb: 'Birth to 3 months', space: 'parenting' },
   'parent-baby': { name: 'Baby', full: '3 to 12 months', blurb: '3 to 12 months', space: 'parenting' },
@@ -157,6 +158,12 @@ export const categories: Record<SetId, Record<string, Category>> = {
     pay: { name: 'Pay', full: 'Trial shifts, payslips and the minimum wage', blurb: 'Trial shifts, payslips and minimum wage' },
     hours: { name: 'Hours', full: 'Breaks, holiday and sick pay', blurb: 'Breaks, holiday and being off sick' },
     contracts: { name: 'Contracts', full: 'Starting, changing and leaving a job', blurb: 'Starting, changing and leaving a job' },
+  },
+  study: {
+    revision: { name: 'Revision', full: 'Ways to revise that work', blurb: 'What works, and what only feels like it' },
+    focus: { name: 'Focus', full: 'Getting started, phones and breaks', blurb: 'Getting started, phones and breaks' },
+    exams: { name: 'Exams', full: 'Nerves, sleep and the day itself', blurb: 'Nerves, sleep and the day itself' },
+    ai: { name: 'AI', full: 'Using AI to learn, and the rules for coursework', blurb: 'Help that helps, and the rules' },
   },
   'parent-newborn': {
     safety: { name: 'Safety', full: 'Health and safety', blurb: 'Safer sleep, crying and a high temperature' },

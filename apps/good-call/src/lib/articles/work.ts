@@ -57,6 +57,55 @@ export const work: Article[] = [
     module: 'rights/contracts',
   },
   {
+    id: 'after-gcses',
+    icon: 'compass',
+    title: 'After GCSEs in England: what you can choose',
+    summary: 'A levels, T Levels, an apprenticeship, or one of the V Levels that start in September 2027. What each one is, and what has to happen until you are 18.',
+    spaces: ['work', 'parenting'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'The rule until 18',
+        text: ['You can leave school on the last Friday in June if you will be 16 by the end of the summer holidays. Then, until you are 18, you have to do one of these:'],
+        list: ['Stay in full-time education, such as at a college.', 'Start an apprenticeship.', 'Work or volunteer for 20 hours or more a week, with part-time education or training.'],
+        after: 'Scotland, Wales and Northern Ireland have their own rules.',
+      },
+      {
+        heading: 'What you can choose',
+        list: [
+          'A levels: academic subjects, in more depth.',
+          'T Levels: two years learning one kind of work, the size of three A levels, with a placement of at least 315 hours.',
+          'V Levels: new from September 2027, for trying out a kind of work before you settle on it. Each is the size of one A level, so you can mix the two. The first are in digital, education and early years, and finance and accounting.',
+          'An apprenticeship: a paid job with training. You can apply while you are still at school.',
+          'A Level 2 qualification: for getting ready for one of the others, or for a skilled job.',
+        ],
+      },
+      {
+        heading: 'English and maths',
+        text: ['If you do not have a grade 4 in English or maths, your school or college helps you keep working on it as part of your studies. Each school and college decides what grades it asks for, so look before you apply.'],
+      },
+      {
+        heading: 'Help with the cost',
+        text: ['At 16 to 19, at a publicly funded school or college in England, you may be able to get a bursary for travel, lunch, books or clothing. Ask the college. Scotland, Wales and Northern Ireland have the Education Maintenance Allowance.'],
+      },
+      {
+        heading: 'Choosing well',
+        dos: ['Go to open days, even for places you are not sure about.', 'Ask what people went on to do afterwards.', 'Apply for more than one thing.'],
+        donts: ['Do not choose something only because your friends have.', 'Do not keep quiet if it turns out to be wrong for you. Ask early about changing.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: School leaving age', url: 'https://www.gov.uk/know-when-you-can-leave-school' },
+      { name: 'The Education Hub: V Levels explained', url: 'https://educationhub.blog.gov.uk/2026/03/new-v-levels-and-post-16-qualifications-explained/' },
+      { name: 'GOV.UK: Introduction of T Levels', url: 'https://www.gov.uk/government/publications/introduction-of-t-levels/introduction-of-t-levels' },
+      { name: 'GOV.UK: How apprenticeships work', url: 'https://www.gov.uk/become-apprentice' },
+      { name: 'GOV.UK: 16 to 19 Bursary Fund', url: 'https://www.gov.uk/1619-bursary-fund' },
+    ],
+    module: 'study/revision',
+  },
+  {
     id: 'cv-with-no-experience',
     icon: 'person',
     title: 'A CV when you have never had a job',

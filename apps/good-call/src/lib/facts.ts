@@ -64,6 +64,22 @@ const facts: Record<string, Fact> = {
     text: 'From 1 January 2027, employees can claim unfair dismissal after six months in a job. Before that it took two years.',
     source: { name: 'Acas, Dismissals: law changes', url: 'https://www.acas.org.uk/dismissals/law-changes' },
   },
+  'study/revision': {
+    text: 'A review of ten ways to study rated two of them highest: testing yourself, and spreading it out. Highlighting and rereading were among the lowest.',
+    source: { name: 'Dunlosky (2013), Strengthening the Student Toolbox', url: 'https://www.aft.org/ae/fall2013/dunlosky' },
+  },
+  'study/focus': {
+    text: 'In one study, a phone notification disturbed people about as much as using the phone did, even though they never picked it up.',
+    source: { name: 'Stothart and others (2015)', url: 'https://pubmed.ncbi.nlm.nih.gov/26121498/' },
+  },
+  'study/exams': {
+    text: 'Most teenagers need 8 to 10 hours of sleep a night.',
+    source: { name: 'NHS, Help your child beat exam stress', url: 'https://www.nhs.uk/mental-health/children-and-young-adults/advice-for-parents/help-your-child-beat-exam-stress/' },
+  },
+  'study/ai': {
+    text: 'If you have already used AI in your coursework, tell your teacher now. It is easier before you hand it in than after.',
+    source: { name: 'Ofqual, AI and your coursework', url: 'https://www.gov.uk/government/publications/ai-in-coursework-resources-for-schools' },
+  },
   'disability/adjustments': {
     text: 'Employers have to make reasonable adjustments for people applying for a job, as well as for the people who already work there.',
     source: { name: 'Acas, Reasonable adjustments at work', url: 'https://www.acas.org.uk/reasonable-adjustments' },

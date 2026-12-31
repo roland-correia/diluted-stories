@@ -1,0 +1,21 @@
+set: study
+category: ai
+order: 3
+minAge: 13
+title: "Page 94"
+topic: "Checking facts"
+draft: false
+scene: desk
+situation: "You ask a chatbot for a quote for your essay. It gives you one, with the author, the book and page 94."
+question: "What is the best call?"
+options:
+  - text: "Ask the chatbot whether it's sure about the book and the page."
+    call: okay
+    why: "It might correct itself, or it might sound just as sure again. You need another source, not the same one twice."
+  - text: "Use it, because it gave you the page number."
+    call: risky
+    why: "A page number makes it look checked. All it shows is that the chatbot knows what a reference looks like."
+  - text: "Look for the quote in the book before you use it."
+    call: best
+    why: "AI can state something false as if it were a fact, and that includes books and page numbers. If you can't find it, leave it out."
+principle: "Sounding sure isn't the same as being right. Check it somewhere else before you use it."

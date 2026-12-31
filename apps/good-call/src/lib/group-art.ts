@@ -109,6 +109,13 @@ export const groupArt: Record<SetId, string> = {
     <circle cx="150" cy="150" r="28" fill="#5fddb0" ${line}/>
     <path d="m138 151 9 9 16-19" ${thin}/>`,
 
+  // An open book, with a place kept.
+  study: `
+    <path d="M100 58C80 40 52 34 14 36v118c38-2 66 4 86 22 20-18 48-24 86-22V36c-38-2-66 4-86 22z" fill="#fff6ea" ${line}/>
+    <path d="M100 58v116" ${thin}/>
+    <path d="M36 70c16 0 30 3 42 9M36 96c16 0 30 3 42 9M36 122c16 0 30 3 42 9M122 104c12-6 26-8 42-8M122 130c12-6 26-8 42-8" ${thin}/>
+    <path d="M132 22h30v56l-15-13-15 13z" fill="#ff7d92" ${line}/>`,
+
   // A bottle.
   'parent-newborn': `
     <path d="M84 30c0-10 6-18 16-18s16 8 16 18v14H84z" fill="#ffb84d" ${line}/>

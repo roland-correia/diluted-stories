@@ -1,0 +1,21 @@
+set: study
+category: focus
+order: 3
+minAge: 13
+title: "The same line"
+topic: "Breaks"
+draft: false
+scene: desk
+situation: "You've worked for three hours without stopping. You've just read the same line four times."
+question: "What is the best call?"
+options:
+  - text: "Stop for the day."
+    call: okay
+    why: "If you're worn out, that can be right. If there's still time, a short break may be all you need."
+  - text: "Have an energy drink, and push on to the end."
+    call: risky
+    why: "It might keep you awake, but it won't make that line go in. The caffeine can also spoil your sleep tonight."
+  - text: "Take a short break, away from the screen."
+    call: best
+    why: "Hours without a stop make you tired and spoil your concentration. A walk, some water or some air will do more than pushing on."
+principle: "Short breaks are part of the work, not time off from it."

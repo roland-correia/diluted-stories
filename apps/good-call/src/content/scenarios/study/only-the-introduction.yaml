@@ -1,0 +1,21 @@
+set: study
+category: ai
+order: 1
+minAge: 13
+title: "Only the introduction"
+topic: "Coursework"
+draft: false
+scene: desk
+situation: "Your coursework is due on Monday. A friend says AI could write the introduction, and you'd do the rest."
+question: "What is the best call?"
+options:
+  - text: "Write it yourself, and ask your friend to read it over."
+    call: okay
+    why: "A reader can spot what isn't clear. Let them point to it, not fix it: the words still have to be yours."
+  - text: "Let AI write it, and say so at the end."
+    call: risky
+    why: "Any use of AI does have to be declared. But saying so doesn't turn it into your work."
+  - text: "Write it yourself, and ask a teacher if you're stuck."
+    call: best
+    why: "Coursework has to be your own thinking and your own words, all of it. If AI does any part, you could lose the whole qualification, not only the marks for that piece."
+principle: "In coursework, the thinking and the words have to be yours. Ask your teacher before you use AI for any of it."

@@ -94,7 +94,7 @@ export const spaces: Space[] = [
   {
     id: 'work',
     name: 'Career',
-    blurb: 'Interviews, tests, your rights and openings',
+    blurb: 'Studying, interviews, rights and openings',
     colour: { light: '#1f5fa8', dark: '#8fbef8' },
     banner: { back: '#2458d3', ink: '#ffffff', light: '#4a78e6', deep: '#1c48b3' },
     icon: channels.opportunities.icon,

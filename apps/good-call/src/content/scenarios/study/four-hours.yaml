@@ -1,0 +1,21 @@
+set: study
+category: revision
+order: 2
+minAge: 13
+title: "Four hours"
+topic: "Spreading it out"
+draft: false
+scene: desk
+situation: "Your science test is in two weeks, and you can give it four hours in all."
+question: "What is the best call?"
+options:
+  - text: "Do an hour on four different days."
+    call: best
+    why: "The same four hours last longer when they're spread out. It feels harder, because you've started to forget. Bringing it back is what makes it last."
+  - text: "Do two hours this Sunday and two the next."
+    call: okay
+    why: "That's better than one long go, because you come back to it. Shorter and more often would do more with the same time."
+  - text: "Do all four hours the night before."
+    call: risky
+    why: "You might still know it in the morning. But what goes in quickly fades quickly, and you lose sleep that would help you more."
+principle: "Little and often beats one long night, even when the hours are the same."
