@@ -1,0 +1,35 @@
+name: Good Call openings, tried out
+
+# When the search for openings changes (apps/good-call/finder), it is run once on the pull
+# request, with the real feeds and a few searches, and its report is printed. Nothing is
+# published. Pull requests from anyone else's copy have no keys, so it runs without them.
+on:
+  pull_request:
+    paths:
+      - 'apps/good-call/finder/**'
+      - '.github/workflows/good-call-openings.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: good-call-openings-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Find opportunities, without publishing them
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          APPRENTICESHIPS_API_KEY: ${{ secrets.APPRENTICESHIPS_API_KEY }}
+          FIND_SEARCHES: '40'
+        run: node apps/good-call/finder/find.ts --dry

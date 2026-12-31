@@ -94,6 +94,7 @@ export function fromSchool(posting: Posting, now: number): Candidate | undefined
     deadline: closing.words,
     url: posting.url,
     minAge: apprentice ? 16 : 18,
+    work: 'children',
     words,
     payRead: pay,
   };

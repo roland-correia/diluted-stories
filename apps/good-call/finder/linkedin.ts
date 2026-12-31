@@ -6,13 +6,13 @@
 // website says it leaves out what it finds there, never that nothing is there.
 //
 // An opening nobody has looked for yet is held back, not shown. Every answer is kept with
-// its day (`looked`), so nothing is asked twice in a fortnight.
+// its day (`looked`), so nothing is asked twice in a month.
 
 import { tidy } from './page.ts';
 import { plain, words, type Candidate } from './rules.ts';
 
 const DAY = 86_400_000;
-export const AGAIN = 14 * DAY;
+export const AGAIN = 30 * DAY;
 
 export interface Looked {
   /** The day it was looked for. */
@@ -98,33 +98,105 @@ export const searchFrom = (env: Record<string, string | undefined>): Search | un
 /** Something that is certainly on LinkedIn. If the service can't find this, its "nothing found" means nothing. */
 const KNOWN = '"The Wildlife Trusts" job';
 
-/** Looks for up to `most` openings, those waiting longest for a first look before those due another. */
-export async function look(list: Candidate[], looked: LookedList, search: Search, most: number, now: number): Promise<{ looked: LookedList; asked: number; problem?: string }> {
+/** How many of one employer's openings a search asks about. */
+const TOGETHER = 6;
+/** A search gives back this many results at most. */
+const RESULTS = 20;
+/** The free plan allows 100 requests a minute. */
+const PAUSE = 650;
+
+/** One search about several openings at the same employer. */
+export const queryForAll = (list: Pick<Candidate, 'org' | 'title'>[]): string => {
+  if (list.length === 1) return queryFor(list[0]);
+  const titles = [...new Set(list.map((c) => c.title.replace(/["(),]/g, ' ')))];
+  let query = `"${list[0].org.split(',')[0]}"`;
+  for (const title of titles) if (query.length + title.length < 380) query += ` ${title},`;
+  return tidy(`${query.replace(/,$/, '')} jobs`);
+};
+
+/**
+ * Looks for openings on LinkedIn, an employer at a time: those waiting for a first look, in
+ * the order given, before those due another. Uses at most `most` searches.
+ */
+export async function look(list: Candidate[], looked: LookedList, search: Search, most: number, now: number, pause = 0): Promise<{ looked: LookedList; asked: number; problem?: string }> {
   const next: LookedList = { ...looked };
-  const due = list
-    .filter((c) => {
-      const held = next[keyOf(c)];
-      return !held || (!held.found && now - Date.parse(held.on) >= AGAIN);
-    })
-    .sort((a, b) => Number(Boolean(next[keyOf(a)])) - Number(Boolean(next[keyOf(b)])));
+  const on = new Date(now).toISOString().slice(0, 10);
+  const inGroups = (due: Candidate[]): Candidate[][] => {
+    const byOrg = new Map<string, Map<string, Candidate>>();
+    for (const c of due) {
+      const org = plain(c.org);
+      if (!byOrg.has(org)) byOrg.set(org, new Map());
+      // The same job in two towns has one answer.
+      byOrg.get(org)!.set(keyOf(c), c);
+    }
+    return [...byOrg.values()].flatMap((all) => {
+      const each = [...all.values()];
+      return Array.from({ length: Math.ceil(each.length / TOGETHER) }, (_, i) => each.slice(i * TOGETHER, (i + 1) * TOGETHER));
+    });
+  };
+  const first = list.filter((c) => !next[keyOf(c)]);
+  const again = list.filter((c) => next[keyOf(c)] && !next[keyOf(c)].found && now - Date.parse(next[keyOf(c)].on) >= AGAIN);
+  const waiting = [...inGroups(first), ...inGroups(again)];
   let asked = 0;
-  if (!due.length || most < 2) return { looked: next, asked };
+  if (!waiting.length || most < 2) return { looked: next, asked };
   try {
     asked += 1;
     if (!(await search(KNOWN)).some((result) => /\/\/(?:[\w-]+\.)?linkedin\.com\//.test(result.url))) return { looked: next, asked, problem: 'it could not find a page that is certainly on LinkedIn, so its answers were not used' };
   } catch (error) {
     return { looked: next, asked, problem: (error as Error).message };
   }
-  for (const c of due) {
-    if (asked >= most) break;
+  while (waiting.length && asked < most) {
+    const group = waiting.shift()!;
+    if (pause) await new Promise((resolve) => setTimeout(resolve, pause));
+    let results: Result[];
     try {
-      const results = await search(queryFor(c));
+      results = await search(queryForAll(group));
       asked += 1;
-      next[keyOf(c)] = { on: new Date(now).toISOString().slice(0, 10), found: results.some((result) => isAbout(c, result, now)) };
     } catch (error) {
       // No answer is not a "no": what is waiting goes on waiting.
       return { looked: next, asked, problem: (error as Error).message };
     }
+    const missing = group.filter((c) => !results.some((result) => isAbout(c, result, now)));
+    for (const c of group) if (!missing.includes(c)) next[keyOf(c)] = { on, found: true };
+    // Every result was about this employer, so there may be more of its jobs than fitted: ask again about fewer at a time.
+    const org = plain(group[0].org.split(',')[0]);
+    const full = results.length >= RESULTS && results.every((result) => plain(`${result.title} ${result.text}`).includes(org));
+    if (full && group.length > 1 && missing.length) {
+      const half = Math.ceil(missing.length / 2);
+      waiting.unshift(...[missing.slice(0, half), missing.slice(half)].filter((part) => part.length));
+      continue;
+    }
+    for (const c of missing) next[keyOf(c)] = { on, found: false };
   }
   return { looked: next, asked };
 }
+
+// ---------------------------------------------------------------- how many searches there are
+
+/** Kept back for each day left in the month, so that new openings can always be looked for. */
+const A_DAY = 20;
+/** The least a run makes while there are any left, and the most, so it ends in good time. */
+const LEAST = 5;
+const MOST = 450;
+
+/**
+ * How many searches this run may make. Tavily says how many of the month's are used, and its
+ * month starts on the 1st: whatever isn't needed for the days to come can be used now.
+ */
+export async function allowance(env: Record<string, string | undefined>, now: number, fetcher: typeof fetch = fetch): Promise<{ searches: number; note: string }> {
+  const most = Number(env.FIND_SEARCHES) || 0;
+  const key = env.TAVILY_API_KEY?.trim();
+  if (!key) return { searches: most || 30, note: '' };
+  try {
+    const { key: used, account } = (await ask(fetcher, 'https://api.tavily.com/usage', { headers: { authorization: `Bearer ${key}` } })) as { key?: { usage?: number; limit?: number | null }; account?: { plan_usage?: number; plan_limit?: number | null } };
+    const [spent, limit] = [Math.max(account?.plan_usage ?? 0, used?.usage ?? 0), Math.min(account?.plan_limit ?? 1000, used?.limit ?? Infinity)];
+    const left = Math.max(0, limit - spent);
+    const date = new Date(now);
+    const days = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate() - date.getUTCDate();
+    const searches = Math.min(left, MOST, most || MOST, Math.max(LEAST, left - days * A_DAY));
+    return { searches, note: `${spent} of this month's ${limit} searches were used before this run.` };
+  } catch (error) {
+    return { searches: Math.min(most || LEAST, LEAST), note: `The search service did not say how many searches are left: ${(error as Error).message}.` };
+  }
+}
+export const BETWEEN = PAUSE;
