@@ -267,7 +267,7 @@ function Deck({ module, file, full }: { module: LibraryModule; file: GroupFile; 
   const header = (
     <View style={{ width: '100%', maxWidth: COLUMN + t.rem * 2.3, alignSelf: 'center', paddingHorizontal: t.rem * 1.15 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: narrow ? 7 : 11, minHeight: t.rem * 4 }}>
-        <RoundButton label={`Close, and go back to ${space.name}`} icon="close" onPress={close} />
+        <RoundButton label="Close" icon="close" onPress={close} />
         <View accessible accessibilityRole="progressbar" accessibilityLabel="Progress" accessibilityValue={{ min: 0, max: 100, now: reached }} style={{ flex: 1, height: t.rem * 0.5, borderRadius: 99, backgroundColor: t.surface2, overflow: 'hidden' }}>
           <View style={{ width: `${reached}%`, height: '100%', borderRadius: 99, backgroundColor: t.accent }} />
         </View>
