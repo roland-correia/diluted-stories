@@ -43,6 +43,7 @@ export const also: Record<string, string> = {
   'mind/mood': 'depression depressed sad sadness lonely empty numb down unhappy gp doctor diagnosis',
   'mind/thoughts': 'confidence self esteem negative thinking cbt reframe perfectionism failure',
   'body/sleep': 'insomnia tired awake bedtime nap exhausted energy drink caffeine',
+  'body/drugs': 'vaping vape nicotine smoking smoke cigarettes weed cannabis spice ketamine cocaine drunk drinking addiction addicted',
   'body/moving': 'exercise fitness gym walking running sport workout active',
   'talking/asking': 'therapy therapist counselling counsellor camhs gp doctor mental health help helpline',
   'talking/friends': 'worried about a friend support listen secret mental health struggling',

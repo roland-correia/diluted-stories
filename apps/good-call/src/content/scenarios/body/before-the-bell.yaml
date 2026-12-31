@@ -1,0 +1,21 @@
+set: body
+category: drugs
+order: 4
+minAge: 13
+title: "Before the bell"
+topic: "Stopping"
+draft: false
+scene: school
+situation: "You can't get through a double lesson any more without thinking about your vape. You've tried to stop twice, and it lasted a day each time."
+question: "What is the best call?"
+options:
+  - text: "Swap to a few cigarettes at the weekend instead of vaping."
+    call: risky
+    why: "Cigarettes do far more harm than vapes, and they have nicotine in them too. You'd have the same problem, and a worse one."
+  - text: "Pick a day to stop, and ask a friend to keep you to it."
+    call: okay
+    why: "A date and a friend both help. Nicotine is hard to stop, though, and people who get some proper support as well have a better chance."
+  - text: "Tell the school nurse or a GP, and ask for help to stop."
+    call: best
+    why: "They hear this all the time, and they can help you to make a plan. Two tries that didn't last aren't failing. Most people need a few."
+principle: "Finding it hard to stop is what nicotine does. It says nothing about you. Ask for help."

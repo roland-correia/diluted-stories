@@ -303,6 +303,7 @@ export const cues: Record<string, [string, string]> = {
   'mind/mood': ['Tonight', 'On my next flat day'],
   'mind/thoughts': ['Next time I get something wrong', 'Next time I am hard on myself'],
   'body/sleep': ['Tomorrow morning', 'This weekend'],
+  'body/drugs': ['Before the next party', 'Next time someone offers'],
   'body/moving': ['After school or work today', 'On my next bad day'],
   'talking/asking': ['Right now', 'Next time I am asked how I am'],
   'talking/friends': ['Next time a friend goes quiet', 'Next time we walk home'],

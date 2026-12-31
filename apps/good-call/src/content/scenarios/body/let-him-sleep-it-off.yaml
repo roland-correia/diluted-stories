@@ -1,0 +1,21 @@
+set: body
+category: drugs
+order: 3
+minAge: 13
+title: "Let him sleep it off"
+topic: "Emergencies"
+draft: false
+scene: party
+situation: "At a party, Theo has drunk a lot and is lying on the sofa. You say his name and shake his shoulder, and he doesn't wake up. \"Just let him sleep it off,\" someone says."
+question: "What is the best call?"
+options:
+  - text: "Roll him on his side, and look in on him every few minutes."
+    call: okay
+    why: "On his side is right, if he's breathing. But someone who can't be woken needs an ambulance, and he could stop breathing while you're out of the room."
+  - text: "Put a blanket over him, and let him sleep until the morning."
+    call: risky
+    why: "It looks like sleep, but it isn't. Someone this drunk can choke on their own sick or stop breathing, and nobody would know."
+  - text: "Call 999, say what he has had, and stay with him."
+    call: best
+    why: "Not waking up is an emergency. The 999 operator will tell you what to do until help comes. FRANK says that in most cases they won't tell the police."
+principle: "If you can't wake them, call 999. Being in trouble tomorrow is better than being too late tonight."

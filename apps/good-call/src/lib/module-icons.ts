@@ -143,6 +143,7 @@ const chosen: Record<string, IconId> = {
   'mind/thoughts': 'remark',
   'body/sleep': 'moon',
   'body/moving': 'shoe',
+  'body/drugs': 'flask',
   'talking/asking': 'ask',
   'talking/friends': 'hello',
   'talking/loss': 'heart',

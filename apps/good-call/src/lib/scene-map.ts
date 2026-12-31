@@ -91,6 +91,7 @@ const byModule: Record<string, string> = {
   'mind/thoughts': 'school',
   'body/sleep': 'bedroom',
   'body/moving': 'park',
+  'body/drugs': 'party',
   'talking/asking': 'kitchen',
   'talking/friends': 'park',
   'talking/loss': 'living',

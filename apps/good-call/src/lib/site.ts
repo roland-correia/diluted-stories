@@ -32,7 +32,7 @@ export const sets = {
   porn: { name: 'Porn', full: 'Pornography, habits and relationships', blurb: 'What it leaves out', space: 'relationships' },
   // Wellbeing
   mind: { name: 'Mind', full: 'Stress, worry, low mood and harsh thoughts', blurb: 'Stress, worry and low days', space: 'wellbeing' },
-  body: { name: 'Body', full: 'Sleep, and being active', blurb: 'Sleep, and moving more', space: 'wellbeing' },
+  body: { name: 'Body', full: 'Sleep, being active, and drugs', blurb: 'Sleep, moving, and drugs', space: 'wellbeing' },
   talking: { name: 'Talking', full: 'Asking for help, being there for a friend, and loss', blurb: 'Asking for help, and giving it', space: 'wellbeing' },
   aid: { name: 'Emergencies', full: 'First aid: collapse, choking, bleeding and burns', blurb: 'First aid until help comes', space: 'wellbeing' },
   // Money
@@ -138,6 +138,7 @@ export const categories: Record<SetId, Record<string, Category>> = {
   body: {
     sleep: { name: 'Sleep', full: 'Falling asleep, waking up and late nights', blurb: 'Falling asleep, waking up and late nights' },
     moving: { name: 'Moving', full: 'Being active, and how it helps your mood', blurb: 'Small ways to move, and why they help' },
+    drugs: { name: 'Drugs', full: 'Vapes, alcohol and other drugs', blurb: 'Vapes, alcohol and other drugs' },
   },
   talking: {
     asking: { name: 'Asking', full: 'Asking for help with your mental health', blurb: 'What to say, and who to say it to' },

@@ -347,6 +347,7 @@ const spaceSupport: Partial<Record<SpaceId, Help>> = {
         url: 'https://www.nhs.uk/mental-health/talking-therapies-medicine-treatments/talking-therapies-and-counselling/nhs-talking-therapies/',
       },
       { name: 'YoungMinds', detail: 'What helps with how you feel, written with young people.', url: 'https://www.youngminds.org.uk/young-person/' },
+      { name: 'FRANK', detail: 'The facts about vapes, alcohol and drugs, without the lecture. 0300 123 6600, day or night.', url: 'https://www.talktofrank.com/' },
       { name: 'Cruse', detail: 'Support when someone has died, at any age. 0808 808 1677.', url: 'https://www.cruse.org.uk/' },
       { name: 'Student Space', detail: 'Support for students at university in England and Wales.', url: 'https://studentspace.org.uk/' },
     ],

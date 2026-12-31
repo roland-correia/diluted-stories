@@ -1487,6 +1487,35 @@ export const lessons: Record<string, Lesson> = {
     ],
     habit: { name: 'The same alarm', text: 'Pick a time to get up, and keep within an hour of it every day, including Sunday.' },
   },
+  'body/drugs': {
+    opener: [
+      'Fewer people do this than it seems.',
+      'Here are the facts, what to say, and what to do if something goes wrong.',
+    ],
+    sections: [
+      {
+        heading: 'The facts',
+        points: [
+          { term: 'Vapes.', text: 'Less harmful than smoking, but not harmless. Nicotine is hard to stop, and the NHS says that nobody under 18 should vape.' },
+          { term: 'Alcohol.', text: 'Drinking a lot, quickly, can poison you. It can also change what you agree to, and how safe you are.' },
+          { term: 'Other drugs.', text: 'You can\'t know what is in them or how strong they are. Mixing them, or having them with alcohol, makes them more dangerous.' },
+        ],
+      },
+      {
+        heading: 'The law in the UK',
+        items: ['It is illegal to sell vapes or alcohol to anyone under 18.', 'Having illegal drugs on you is a crime.', 'Giving or sharing them is a more serious one, even if no money changes hands.'],
+      },
+      {
+        heading: 'If someone is in trouble',
+        text: 'Call 999 if they won\'t wake up, can\'t breathe properly, have blue or grey lips, or are having a fit. Stay with them, and say what they took.',
+      },
+      {
+        heading: 'If you want to stop',
+        text: 'Talk to a GP, the school nurse, or FRANK on 0300 123 6600, day or night. You won\'t be the first person to ask.',
+      },
+    ],
+    habit: { name: 'A line ready', text: 'Decide now what you would say if someone offered. "No thanks, I\'m good" is enough.' },
+  },
   'body/moving': {
     opener: ["You don't have to be good at it for it to be good for you.", 'Moving helps your mood, your sleep and your concentration, whatever you look like doing it.'],
     sections: [

@@ -630,6 +630,21 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'coffee-at-five', text: 'What you drink at five can still be awake at eleven.' },
     ],
   },
+  'body/drugs': {
+    words: [
+      { term: 'Nicotine', meaning: 'The drug in cigarettes and most vapes that makes them hard to stop.' },
+      { term: 'Spice', meaning: 'A strong drug made in a lab. It has been found in vapes that were sold illegally.' },
+      { term: 'Supplying', meaning: 'Selling, giving or sharing drugs. In UK law it is more serious than having them.' },
+      { term: 'Alcohol poisoning', meaning: 'When someone drinks faster than their body can cope with. It is an emergency.' },
+    ],
+    learned: [
+      { from: 'everybody-does-it', text: 'It isn\'t everybody. A short no is enough.' },
+      { from: 'no-name-on-it', text: 'If you don\'t know who made it, you don\'t know what\'s in it.' },
+      { from: 'let-him-sleep-it-off', text: 'If you can\'t wake them, call 999, and stay with them.' },
+      { from: 'before-the-bell', text: 'Nicotine makes it hard to stop. Ask for help.' },
+      { from: 'get-me-some-too', text: 'Passing it on to a friend counts as supplying it.' },
+    ],
+  },
   'body/moving': {
     words: [
       { term: 'Being active', meaning: 'Anything that gets you moving, from a walk to a match.' },
