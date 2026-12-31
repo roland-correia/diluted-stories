@@ -8,8 +8,12 @@ import ScamLibrary from '../../../components/ScamLibrary.astro';
 import Community from '../../../components/Community.astro';
 import GameList from '../../../components/GameList.astro';
 import { channels, spaces, type ChannelId, type Space } from '../../../lib/spaces';
+import { AGE_BANDS } from '../../../lib/ages';
 import { articlesIn } from '../../../lib/articles';
-import { AREAS, KINDS, current, finders, servicesIn, type Kind } from '../../../lib/opportunities';
+import { KIND_LOOK } from '../../../lib/kind-look';
+import { iconOf } from '../../../lib/module-icons';
+import { ANYTHING, AT_ONCE, howMany, matching, worksIn } from '../../../lib/openings';
+import { AREAS, KINDS, WORKS, current, finders, servicesIn, type Kind } from '../../../lib/opportunities';
 import { href } from '../../../lib/paths';
 
 export function getStaticPaths() {
@@ -21,6 +25,8 @@ const opportunities = current();
 // The oldest check among them, so the page never claims a later one.
 const checkedOn = new Date(opportunities.map((o) => o.checked).sort()[0] ?? Date.now()).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const kinds = (Object.keys(KINDS) as Kind[]).filter((kind) => opportunities.some((o) => o.kind === kind));
+// The page carries the first few for each age. src/scripts/openings.ts reads the rest.
+const firstFew = [...new Set(AGE_BANDS.flatMap(({ age }) => matching(opportunities, ANYTHING, age).slice(0, AT_ONCE)))].sort((a, b) => a.closes.localeCompare(b.closes));
 ---
 
 <Base title={`${name}: ${space.name}`} description={`${space.name}. ${blurb}`} path={`/spaces/${space.id}/${channel}/`} tab="home">
@@ -40,6 +46,11 @@ const kinds = (Object.keys(KINDS) as Kind[]).filter((kind) => opportunities.some
     {
       channel === 'opportunities' && (
         <>
+          <form class="search" role="search" data-opp-search>
+            <label for="opp-words" class="visually-hidden">Search openings</label>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.2" /><path d="M15.6 15.6L20 20" /></svg>
+            <input id="opp-words" type="search" placeholder="Job, place or employer" autocomplete="off" enterkeyhint="search" />
+          </form>
           <div class="chips" role="group" aria-label="Show">
             <button type="button" class="chip" data-kind="" aria-pressed="true">All</button>
             {kinds.map((kind) => (
@@ -48,22 +59,38 @@ const kinds = (Object.keys(KINDS) as Kind[]).filter((kind) => opportunities.some
               </button>
             ))}
           </div>
-          <label class="select-line">
-            Where
-            <select data-opp-area>
-              <option value="">Anywhere</option>
-              {Object.entries(AREAS).filter(([id]) => id !== 'uk').map(([id, area]) => <option value={id}>{area}</option>)}
-            </select>
-          </label>
-          <ul class="opp-list" data-opp-list>
-            {opportunities.map((item) => (
+          <div class="select-pair">
+            <label class="select-line">
+              Where
+              <select data-opp-area>
+                <option value="">Anywhere</option>
+                {Object.entries(AREAS).filter(([id]) => id !== 'uk').map(([id, area]) => <option value={id}>{area}</option>)}
+              </select>
+            </label>
+            <label class="select-line">
+              Work
+              <select data-opp-work>
+                <option value="">Any kind</option>
+                {worksIn(opportunities).map((id) => <option value={id}>{WORKS[id]}</option>)}
+              </select>
+            </label>
+          </div>
+          <p class="opp-count" data-opp-count role="status">{howMany(opportunities.length)}</p>
+          <ul class="opp-list" data-opp-list data-src={href('/data/opportunities.json')}>
+            {firstFew.map((item) => (
               <li>
                 <OpportunityCard item={item} level="h2" />
               </li>
             ))}
           </ul>
+          <template data-opp-card>
+            <li>
+              <OpportunityCard item={{ ...(firstFew[0] ?? opportunities[0]), id: 'opening' }} level="h2" />
+            </li>
+          </template>
+          <template data-opp-looks set:html={(Object.keys(KIND_LOOK) as Kind[]).map((kind) => `<svg viewBox="0 0 24 24" data-look="${kind}" data-hue="${KIND_LOOK[kind].colour}">${iconOf(KIND_LOOK[kind].icon)}</svg>`).join('')} />
           <button type="button" class="btn ghost" data-opp-more hidden>Show more</button>
-          <p class="no-results" data-opp-none role="status" hidden>Nothing open here today.</p>
+          <p class="no-results" data-opp-none hidden>Nothing like that is open today. Try fewer words, or another place.</p>
           <section class="group" aria-labelledby="finders">
             <h2 id="finders">More</h2>
             <ul class="link-list">
@@ -78,7 +105,7 @@ const kinds = (Object.keys(KINDS) as Kind[]).filter((kind) => opportunities.some
             </ul>
           </section>
           <p class="fine">
-            Looked up every day. Each was last checked where it is posted, on or after {checkedOn}. We leave out any we find on
+            Looked up four times a day. Each was last checked where it is posted, on or after {checkedOn}. We leave out any we find on
             LinkedIn, and nobody pays to be listed.{servicesIn(opportunities).map(({ what, name, url }) => (
               <>
                 {' '}{what} come from <a href={url} target="_blank" rel="noopener noreferrer">{name}</a> on GOV.UK, under
@@ -95,4 +122,8 @@ const kinds = (Object.keys(KINDS) as Kind[]).filter((kind) => opportunities.some
     {channel === 'library' && <ScamLibrary />}
     {channel === 'community' && <Community space={space} />}
   </SpaceShell>
+
+  <script>
+    import '../../../scripts/openings.ts';
+  </script>
 </Base>

@@ -1,11 +1,12 @@
 ---
-// One opportunity. src/scripts/spaces.ts adds how long is left, and removes it once the
-// deadline has passed. Closed, it shows what helps someone decide whether to look: what,
+// One opportunity. src/scripts/openings.ts adds how long is left, and takes it away once the
+// deadline has passed. The same script fills in this card for the rest of the list. Closed, it shows what helps someone decide whether to look: what,
 // who, where and how long is left. The rest is a tap away.
 import '../styles/banners.css';
 import { iconOf } from '../lib/module-icons';
 import { KIND_LOOK } from '../lib/kind-look';
-import { factsOf, isOnGovUk, KINDS, type Opportunity } from '../lib/opportunities';
+import { tagOf } from '../lib/openings';
+import { factsOf, isOnGovUk, type Opportunity } from '../lib/opportunities';
 
 interface Props {
   item: Opportunity;
@@ -19,15 +20,15 @@ const opens = item.opens
   : undefined;
 ---
 
-<details class="opp" id={item.id} data-opp={item.kind} data-closes={item.closes} data-opens={item.opens} data-area={item.area} data-min-age={item.minAge}>
+<details class="opp" id={item.id} data-opp={item.kind} data-closes={item.closes} data-opens={item.opens} data-min-age={item.minAge}>
   <summary>
     <span class:list={['pic', `hue-${look.colour}`]} aria-hidden="true"><svg viewBox="0 0 24 24" set:html={iconOf(look.icon)} /></span>
     <span class="opp-main">
-      <Heading class="opp-title">{item.title}</Heading>
-      <span class="opp-org">{item.org}</span>
-      <span class="opp-place">{item.place}</span>
+      <Heading class="opp-title" data-title>{item.title}</Heading>
+      <span class="opp-org" data-org>{item.org}</span>
+      <span class="opp-place" data-place>{item.place}</span>
       <span class="opp-top">
-        <span class="tag">{KINDS[item.kind]}</span>
+        <span class="tag" data-tag>{tagOf(item)}</span>
         <span class="opp-left" data-left hidden></span>
       </span>
     </span>
@@ -39,7 +40,7 @@ const opens = item.opens
       <div><dt>Apply by</dt><dd><b>{item.deadline}</b></dd></div>
     </dl>
     <div class="opp-actions">
-      <a class="btn" href={item.url} target="_blank" rel="noopener noreferrer">{isOnGovUk(item) ? 'See it on GOV.UK' : 'See it on their site'}<span class="visually-hidden">: {item.title}, {item.org} (opens in a new tab)</span></a>
+      <a class="btn" data-link href={item.url} target="_blank" rel="noopener noreferrer">{isOnGovUk(item) ? 'See it on GOV.UK' : 'See it on their site'}<span class="visually-hidden">: {item.title}, {item.org} (opens in a new tab)</span></a>
       <button type="button" class="btn ghost" data-remind={JSON.stringify({ title: `Apply: ${item.title}, ${item.org}`, url: item.url, deadline: item.deadline })}>
         Remind me<span class="visually-hidden"> about {item.title}, {item.org}</span>
       </button>

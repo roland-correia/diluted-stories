@@ -1,17 +1,18 @@
 // The opportunities list. The app comes with the website's list as it was when the app was
-// made, and reads the website's current one at most twice a day, so new ones appear and
+// made, and reads the website's current one every few hours, so new ones appear and
 // closed ones go without an app update. The request says nothing about who is asking.
 // Offline, the last list it read stands. Anything past its deadline is left out here too.
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AppState } from 'react-native';
 import { WEBSITE } from './components/shell';
 import { cleanOpportunities, newestCheck, openTo } from '../../client/src/opportunities';
 import { opportunities as bundled, type Opportunity } from './website';
 
 const KEY = 'gc-opportunities';
-const HALF_DAY = 12 * 60 * 60 * 1000;
+/** The website's changes four times a day. */
+const STALE = 3 * 60 * 60 * 1000;
 /** After a read that didn't work, the wait before the next try. */
 const HALF_HOUR = 30 * 60 * 1000;
 
@@ -39,7 +40,7 @@ async function refresh() {
       .catch(() => undefined);
   }
   await started;
-  if (Math.abs(Date.now() - readAt) < HALF_DAY || Math.abs(Date.now() - triedAt) < HALF_HOUR) return;
+  if (Math.abs(Date.now() - readAt) < STALE || Math.abs(Date.now() - triedAt) < HALF_HOUR) return;
   triedAt = Date.now();
   try {
     const response = await fetch(`${WEBSITE}/data/opportunities.json`);
@@ -56,7 +57,7 @@ async function refresh() {
 
 /** What is open to this age now, the nearest deadline first. */
 export function useOpportunities(age: number): Opportunity[] {
-  const [, redraw] = useState(0);
+  const [drawn, redraw] = useState(0);
   useEffect(() => {
     const listener = () => redraw((n) => n + 1);
     listeners.add(listener);
@@ -72,5 +73,6 @@ export function useOpportunities(age: number): Opportunity[] {
       sub.remove();
     };
   }, []);
-  return openTo(list, age);
+  // Sorted again only when the list changes or the app is opened again: it can be long.
+  return useMemo(() => openTo(list, age), [age, drawn, list]);
 }

@@ -165,6 +165,11 @@ html[data-size='lg'] .opp-title { -webkit-hyphens: auto; hyphens: auto; hyphenat
 .library-find { display: flex; flex-direction: column; gap: 0.75rem; }
 .select-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; font-size: var(--t-sm); font-weight: 600; }
 .select-line select { flex: 1 1 11rem; min-height: 3rem; padding: 0 2.6rem 0 0.9rem; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; appearance: none; }
+/* Side by side with the name above, so the list starts higher; one above the other when that is too tight. */
+.select-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: 0.6rem 0.75rem; }
+.select-pair .select-line { flex-direction: column; align-items: stretch; gap: 0.3rem; }
+.select-pair .select-line select { flex: none; width: 100%; min-width: 0; text-overflow: ellipsis; }
+.opp-count { font-size: var(--t-sm); font-weight: 700; }
 /* An arrow like the other folds', with room beside it. */
 .select-line { position: relative; }
 .select-line::after { content: ''; position: absolute; right: 1.2rem; bottom: 1.35rem; width: 0.55rem; height: 0.55rem; border: solid var(--muted); border-width: 0 2.5px 2.5px 0; rotate: 45deg; pointer-events: none; }

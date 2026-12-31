@@ -7,7 +7,7 @@
 
 export const KINDS = {
   job: 'Jobs',
-  training: 'Training',
+  training: 'Apprenticeships',
   volunteering: 'Volunteering',
   experience: 'Experience',
   voice: 'Panels',
@@ -31,6 +31,24 @@ export const AREAS = {
   uk: 'Online or UK-wide',
 } as const;
 export type Area = keyof typeof AREAS;
+
+/** Kinds of work, to narrow the list by. */
+export const WORKS = {
+  nature: 'Animals and nature',
+  creative: 'Arts and media',
+  building: 'Building and trades',
+  digital: 'Computing and data',
+  engineering: 'Engineering',
+  food: 'Food and hotels',
+  beauty: 'Hair and beauty',
+  health: 'Health and care',
+  office: 'Office and finance',
+  public: 'Public services',
+  sales: 'Sales and customers',
+  children: 'Schools and children',
+  transport: 'Transport',
+} as const;
+export type Work = keyof typeof WORKS;
 
 export interface Opportunity {
   id: string;
@@ -56,6 +74,8 @@ export interface Opportunity {
   minAge: number;
   /** The day its page was last read. */
   checked: string;
+  /** Its kind of work, when whoever posted it says. */
+  work?: Work;
 }
 
 /** What the page tells us, row by row. A row that would only say to look at the page is left out: the link is right there. */
@@ -67,6 +87,29 @@ export const factsOf = (o: Pick<Opportunity, 'when' | 'pay' | 'who'>): [string, 
       ['Who', o.who],
     ] as [string, string][]
   ).filter(([, words]) => !/^(?:See the page|Hours are on the page|Who can apply is on the page)$/.test(words));
+
+// The first that fits, by the job's name and then by who it is with: an accounts assistant at a
+// theatre is office work, and an usher there is in the arts.
+const BY_TITLE: [RegExp, Work][] = [
+  [/\b(?:chef|cook|kitchen|catering|caf[eé]|barista|waiter|waiting|food|housekeep\w*|hospitality)/i, 'food'],
+  [/\b(?:teaching|teacher|learning support|classroom|midday|lunchtime|nursery|early years|playwork\w*|school|children|exam|invigilators?|tutors?)\b/i, 'children'],
+  [/\b(?:account(?:s|ant|ing)|finance|payroll|hr|human resources|admin(?:istrat\w+)?|receptionist|secretary|office|business (?:services|support)|clerk|governance|trustees?)\b/i, 'office'],
+  [/\b(?:data|digital|software|web|ict|it|developer|cyber)\b/i, 'digital'],
+  [/\b(?:marketing|fundrais\w+|sales|retail|shop|membership|customer|visitor|box office|partnerships?|supporter)\b/i, 'sales'],
+  [/\b(?:electrician|joiner|carpenter|plumber|builder|maintenance|facilities|caretaker|site|premises|cleaner|cleaning)\b/i, 'building'],
+  [/\b(?:ecolog\w+|rangers?|garden\w*|forest\w*|wildlife|conservation|nature|peatland|land|farm\w*|river|marine|woodland|species)\b/i, 'nature'],
+  [/\b(?:nurse|nursing|care|carer|health|dental|pharmacy)\b/i, 'health'],
+  [/\b(?:driver|transport|logistics|warehouse)\b/i, 'transport'],
+  [/\b(?:engineer\w*|mechanic|manufactur\w+)\b/i, 'engineering'],
+];
+const BY_ORG: [RegExp, Work][] = [
+  [/\b(?:theatre|opera|museum|gallery|galleries|arts?|playhouse|dance|ballet|music|academy|creative|cathedral|castle|abbey|film|library|libraries|stage|orchestra)\b/i, 'creative'],
+  [/\b(?:wildlife|national park|garden|nature|woodland|zoo|farm|landscapes?|rivers?)\b/i, 'nature'],
+  [/\b(?:school|college|nursery)\b/i, 'children'],
+];
+/** What kind of work it is, for the ones that don't say. */
+export const workOf = (o: Pick<Opportunity, 'title' | 'org' | 'work'>): Work =>
+  o.work ?? BY_TITLE.find(([words]) => words.test(o.title))?.[1] ?? BY_ORG.find(([words]) => words.test(o.org))?.[1] ?? 'public';
 
 /** Whether an opportunity is in, or open to, a part of the UK. Anything online or UK-wide is open to them all. */
 export const isIn = (o: Pick<Opportunity, 'area'>, area: Area | '') => !area || o.area === area || o.area === 'uk';

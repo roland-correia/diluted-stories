@@ -1,7 +1,7 @@
 // Career's opportunities (the website's pages/spaces/[space]/[channel].astro and
 // OpportunityCard.astro): each opens to show the details, the link and a reminder.
 
-import { useState, type ReactNode } from 'react';
+import { useDeferredValue, useMemo, useState, type ReactNode } from 'react';
 import { Platform, Pressable, View } from 'react-native';
 import { timeLeft } from '../../../client/src/opportunities';
 import { addToCalendar } from '../files';
@@ -11,10 +11,11 @@ import { useOpportunities } from '../opportunities';
 import { useSpaces } from '../spaces';
 import { useTheme } from '../theme';
 import { Beside, Button, spoken, T, useTight } from '../ui';
-import { AREAS, factsOf, finders, iconOf, isIn, isOnGovUk, KIND_LOOK, KINDS, servicesIn, type Area, type Kind, type Opportunity } from '../website';
+import { AREAS, AT_ONCE, factsOf, finders, howMany, iconOf, isOnGovUk, KIND_LOOK, KINDS, matching, servicesIn, tagOf, WORKS, worksIn, type Area, type Kind, type Opportunity, type Work } from '../website';
 import { Tile } from './art';
 import { bannerOf } from './banners';
 import { Chips, Choice, Fine, Group, LinkRow } from './cards';
+import { SearchBox } from './SearchBox';
 import { Chevron, longDate, openLink, useToast } from './shell';
 
 function Tag({ children, soon }: { children: ReactNode; soon?: boolean }) {
@@ -61,7 +62,7 @@ function OpportunityCard({ item, start }: { item: Opportunity; start: boolean })
     <View style={{ borderRadius: 20, borderWidth: 1, borderColor: open ? t.accent : t.line, backgroundColor: t.surface }}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={spoken(`${item.title}, ${item.org}, ${item.place}`, KINDS[item.kind], left.text)}
+        accessibilityLabel={spoken(`${item.title}, ${item.org}, ${item.place}`, tagOf(item), left.text)}
         accessibilityState={{ expanded: open }}
         aria-expanded={open}
         onPress={() => setOpen(!open)}
@@ -89,7 +90,7 @@ function OpportunityCard({ item, start }: { item: Opportunity; start: boolean })
             {item.place}
           </T>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 7, marginTop: 6 }}>
-            <Tag>{KINDS[item.kind]}</Tag>
+            <Tag>{tagOf(item)}</Tag>
             <Tag soon={left.soon}>{left.text}</Tag>
           </View>
         </Beside>
@@ -118,8 +119,6 @@ function OpportunityCard({ item, start }: { item: Opportunity; start: boolean })
   );
 }
 
-/** Enough to choose from without a wall of cards, as on the website. */
-const AT_ONCE = 12;
 const areas = (Object.keys(AREAS) as Area[]).filter((id) => id !== 'uk');
 
 /** `opening` is the one someone tapped on Home: it comes first, already open. */
@@ -129,18 +128,40 @@ export function Opportunities({ opening }: { opening?: string }) {
   const { me } = useRecord();
   const { age, shows } = useSpaces();
   const all = useOpportunities(age);
+  const [words, setWords] = useState('');
   const [chosen, setKind] = useState<Kind | ''>('');
+  const [chosenWork, setWork] = useState<Work | ''>('');
   const [most, setMost] = useState(AT_ONCE);
   // Until they choose what to see: then the list is in its own order again.
   const [first, setFirst] = useState(opening);
-  const kinds = (Object.keys(KINDS) as Kind[]).filter((k) => all.some((o) => o.kind === k));
+  const kinds = useMemo(() => (Object.keys(KINDS) as Kind[]).filter((k) => all.some((o) => o.kind === k)), [all]);
+  const works = useMemo(() => worksIn(all), [all]);
+  const checkedOn = useMemo(() => all.map((o) => o.checked).sort()[0], [all]);
   const kind = chosen && kinds.includes(chosen) ? chosen : '';
+  const work = chosenWork && works.includes(chosenWork) ? chosenWork : '';
   const area = areas.find((id) => id === me.area) ?? '';
-  const wanted = all.find((o) => o.id === first);
-  const matches = [...(wanted ? [wanted] : []), ...all.filter((o) => o !== wanted && (!kind || o.kind === kind) && isIn(o, area))];
-  const checkedOn = all.map((o) => o.checked).sort()[0];
+  // Typing stays quick with a long list: the cards catch up with the words.
+  const typed = useDeferredValue(words);
+  const matches = useMemo(() => {
+    const wanted = all.find((o) => o.id === first);
+    return [...(wanted ? [wanted] : []), ...matching(all, { words: typed, kind, area, work }, age).filter((o) => o !== wanted)];
+  }, [all, first, typed, kind, area, work, age]);
+  /** They chose what to see, so the list starts again in its own order. */
+  const again = () => {
+    setFirst(undefined);
+    setMost(AT_ONCE);
+  };
   return (
     <>
+      <SearchBox
+        label="Search openings"
+        placeholder="Job, place or employer"
+        value={words}
+        onChange={(text) => {
+          setWords(text);
+          again();
+        }}
+      />
       {kinds.length > 1 ? (
         <Chips
           label="Show"
@@ -148,33 +169,47 @@ export function Opportunities({ opening }: { opening?: string }) {
           value={kind}
           onChange={(id) => {
             setKind(id);
-            setFirst(undefined);
-            setMost(AT_ONCE);
+            again();
           }}
         />
       ) : null}
-      <Choice
-        label="Where"
-        options={[['', 'Anywhere'], ...areas.map((id): [Area, string] => [id, AREAS[id]])]}
-        value={area}
-        onChange={(id) => {
-          updateMe(({ area: _, ...rest }) => (id ? { ...rest, area: id } : rest));
-          setFirst(undefined);
-          setMost(AT_ONCE);
-        }}
-      />
+      <View style={{ gap: t.rem * 0.6 }}>
+        <Choice
+          label="Where"
+          options={[['', 'Anywhere'], ...areas.map((id): [Area, string] => [id, AREAS[id]])]}
+          value={area}
+          onChange={(id) => {
+            updateMe(({ area: _, ...rest }) => (id ? { ...rest, area: id } : rest));
+            again();
+          }}
+        />
+        <Choice
+          label="Work"
+          options={[['', 'Any kind'], ...works.map((id): [Work, string] => [id, WORKS[id]])]}
+          value={work}
+          onChange={(id) => {
+            setWork(id);
+            again();
+          }}
+        />
+      </View>
+      <View accessibilityLiveRegion="polite">
+        <T size="sm" w={700}>
+          {howMany(matches.length)}
+        </T>
+      </View>
       {matches.slice(0, most).map((item) => (
-        <OpportunityCard key={item.id} item={item} start={item === wanted} />
+        <OpportunityCard key={item.id} item={item} start={item.id === first} />
       ))}
       {matches.length > most ? <Button kind="secondary" label="Show more" onPress={() => setMost(most + AT_ONCE)} /> : null}
-      {matches.length === 0 ? <T color={t.muted}>Nothing open here today.</T> : null}
+      {matches.length === 0 ? <T color={t.muted}>Nothing like that is open today. Try fewer words, or another place.</T> : null}
       <Group title="More">
         {finders.map((finder) => (
           <LinkRow key={finder.name} name={finder.name} url={finder.url} text={finder.text} />
         ))}
       </Group>
       <Fine link={shows('articles') ? 'Check if a job is real' : undefined} onLink={() => nav.push({ name: 'article', id: 'is-this-job-real' })}>
-        {`Looked up every day. ${checkedOn ? `Each was last checked where it is posted, on or after ${longDate(checkedOn)}. ` : ''}We leave out any we find on LinkedIn, and nobody pays to be listed.${servicesIn(all).map(({ what, name }) => ` ${what} come from ${name} on GOV.UK, under the Open Government Licence v3.0.`).join('')}`}
+        {`Looked up four times a day. ${checkedOn ? `Each was last checked where it is posted, on or after ${longDate(checkedOn)}. ` : ''}We leave out any we find on LinkedIn, and nobody pays to be listed.${servicesIn(all).map(({ what, name }) => ` ${what} come from ${name} on GOV.UK, under the Open Government Licence v3.0.`).join('')}`}
       </Fine>
     </>
   );
