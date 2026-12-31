@@ -2,7 +2,7 @@
 // caused, or one that would send someone to the wrong place, on the wrong day.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { askedAs, employerOf, jobKind, jobName } from '../../../apps/good-call/finder/names.ts';
+import { askedAs, employerOf, hintsAt, jobKind, jobName } from '../../../apps/good-call/finder/names.ts';
 import { fairShare, fromAdvert, keyIn, readApprenticeships, wageOf, type Advert } from '../../../apps/good-call/finder/apprenticeships.ts';
 import { deadlinesIn, inWords, readDate, ukMoment } from '../../../apps/good-call/finder/dates.ts';
 import { readEmployer, shortPlace } from '../../../apps/good-call/finder/extract.ts';
@@ -10,7 +10,7 @@ import { kindOf, payIn, realPay, SEE, titleOf, whenOf, whoOf } from '../../../ap
 import { find, idOf, shareOut } from '../../../apps/good-call/finder/find.ts';
 import { allowance, brave, count, isAbout, keyOf, look, queryForAll, searchFrom, tavily, type LookedList, type Search } from '../../../apps/good-call/finder/linkedin.ts';
 import { allowedBy, reader, type Read } from '../../../apps/good-call/finder/read.ts';
-import { reasonToLeaveOut, same, wrongWith, type Candidate } from '../../../apps/good-call/finder/rules.ts';
+import { plain, reasonToLeaveOut, same, wrongWith, type Candidate } from '../../../apps/good-call/finder/rules.ts';
 import { fromSchool, isStarter, townOf } from '../../../apps/good-call/finder/schools.ts';
 import live from '../../../apps/good-call/src/data/opportunities-live.json' with { type: 'json' };
 import type { Employer } from '../../../apps/good-call/finder/employers.ts';
@@ -297,6 +297,10 @@ test('employers and jobs are named as people know them, whatever the advert says
     ['STRATFORD SCHOOLS (UK) LTD', 'Stratford Schools (UK)', '"Stratford Schools"'],
     ['ABC CARE LTD T/A Sunny Days Nursery', 'Sunny Days Nursery', '"Sunny Days Nursery"'],
     ['CARE GROUP LTD', 'Care Group', '"Care Group"'],
+    ['OVE ARUP & PARTNERS INTERNATIONAL LIMITED', 'Ove Arup & Partners International', '"Ove Arup & Partners"'],
+    ['FP MCCANN LTD', 'FP McCann', '"FP McCann"'],
+    ['Jacobs U.K. Limited', 'Jacobs UK', '"Jacobs"'],
+    ["ST.JAMES'S PLACE PLC", "St. James's Place", '"St. James\'s Place"'],
     ['AtkinsRéalis', 'AtkinsRéalis', '"AtkinsRéalis"'],
   ];
   for (const [advert, shown, asked] of employers) assert.deepEqual([employerOf(advert), askedAs(employerOf(advert))], [shown, asked]);
@@ -306,6 +310,8 @@ test('employers and jobs are named as people know them, whatever the advert says
     ['Apprenticeship Level 6 - Ecologist -Birmingham', 'Arup', 'Birmingham, West Midlands', 'B1 1AA', 'Apprenticeship Level 6 - Ecologist'],
     ['Dental Nurse Apprenticeship - Shipley', 'A Dentist', 'Bradford, Yorkshire', 'BD18 1AA', 'Dental Nurse Apprenticeship - Shipley'],
     ['Engineering Technical Apprenticeship 2027 - HS2', 'A Builder', 'Buckinghamshire, South East', 'HP18 0AA', 'Engineering Technical Apprenticeship 2027 - HS2'],
+    ['Civil Engineering, Apprenticeship Level 3, Water, Leeds', 'A Builder', 'Leeds, Yorkshire', 'LS1 1AA', 'Civil Engineering, Apprenticeship Level 3, Water'],
+    ['Trade Supplier apprentice, Chelmsford 06LL', 'A Shop', 'Chelmsford, East of England', 'CM1 1AA', 'Trade Supplier Apprentice'],
     ['Chef (LS1 1AA)', 'A Hotel', 'Leeds, Yorkshire', 'LS1 1AA', 'Chef Apprentice'],
     ['Apprenticeship - Leeds', 'A Shop', 'Leeds, Yorkshire', 'LS1 1AA', undefined],
   ];
@@ -318,6 +324,20 @@ test('employers and jobs are named as people know them, whatever the advert says
   assert.ok(there("Laing O'Rourke Services", 'Laing O’Rourke hiring Butcher Apprentice'));
   assert.ok(there('BAM Construct UK', 'BAM UK & Ireland hiring Butcher Apprentice'));
   assert.ok(!there('BAM Construct UK', 'Bamboo hiring Butcher Apprentice'));
+  // One of thousands is left out on a hint of the name. One of a few has to be named.
+  const [org, title] = ['Ove Arup & Partners International', 'Apprenticeship Level 6 - Ecologist'];
+  const page = result('/jobs/view/8', 'Apprenticeship Level 6 - Ecologist at Arup — London | LinkedIn Jobs');
+  assert.ok(isAbout({ org, title, url: 'https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/1' }, page, NOW));
+  assert.ok(!isAbout({ org, title, url: 'https://example.org/jobs' }, page, NOW));
+  assert.ok(!hintsAt('Bright Little Stars', plain('Bright Horizons hiring Nursery Apprentice')) && hintsAt('CMP Products', 'cmp products hiring'));
+});
+
+test('when some of an employer\'s apprenticeships are on LinkedIn, none are shown', async () => {
+  const three = ['Welder', 'Fitter', 'Planner'].map((name, i) => ({ ...good, org: 'Example Yard', title: `${name} Apprentice`, url: `https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/${i}` }));
+  const search: Search = async (words) => (words.includes('Wildlife Trusts') ? [known] : [result('/jobs/view/7', 'Example Yard hiring Welder Apprentice')]);
+  const found = async (list: typeof three) => Object.values((await look(list, {}, search, 9, NOW)).looked).map((l) => l.found);
+  assert.deepEqual(await found(three), [true, true, true]);
+  assert.deepEqual(await found(three.map((c) => ({ ...c, url: 'https://example.org/jobs' }))), [true, false, false], 'on its own pages, each is judged by itself');
 });
 
 test('the key is found in whatever was saved, and never printed', async () => {

@@ -179,7 +179,8 @@ async function placed(drafts: Draft[], fetcher: typeof fetch): Promise<Draft[]> 
     const { result } = (await response.json()) as { result?: { query: string; result: { region?: string | null; admin_district?: string | null } | null }[] };
     for (const { query, result: found } of result ?? []) {
       const area = REGIONS[found?.region ?? ''];
-      const town = tidy(found?.admin_district ?? '');
+      // "Bristol, City of" and "Herefordshire, County of" are Bristol and Herefordshire to everyone else.
+      const town = tidy(found?.admin_district ?? '').replace(/, (?:city|county) of$/i, '').replace(/^Kingston upon (?=Hull)/, '');
       if (area && town) where.set(query, { place: town === AREAS[area] ? town : `${town}, ${AREAS[area]}`, area });
     }
   }

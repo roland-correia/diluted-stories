@@ -7,7 +7,7 @@ import { plain, words } from './rules.ts';
 
 const SMALL = new Set(['and', 'at', 'by', 'for', 'in', 'is', 'of', 'on', 'or', 'the', 'to', 'with']);
 /** Short words that are words. Any other of three letters or fewer in a name in capitals is taken for initials: BAM, AWE, NHS. */
-const WORDS = new Set('dr mr st wm ace air all art ash bay bee ben big box boy bus can car cat city cut dan day dog eat elm end eve eye fit fox fun gem get go hub ice inn ivy jam joe joy key kid kit lab lee max may men new oak old one our out pet pie pub ray red roy run sam sea sky spa star sun tea ten tom top toy two van war way we wood zoo'.split(' '));
+const WORDS = new Set('dr mr st wm ace air all art ash bay bee ben big box boy bus can car cat city cut dan day dog eat elm end eve eye fit fox fun gem get go hub ice inn ivy jam joe joy key kid kit lab lee max may men new oak old one our out ove pet pie pub ray red roy run sam sea sky spa star sun tea ten tom top toy two van war way we wood zoo'.split(' '));
 
 /** How words begin with three consonants. MBDA doesn't. */
 const BEGINS = /^(?:chl|chr|phl|phr|sch|scl|scr|shr|sph|spl|spr|str|thr|thw)/;
@@ -19,7 +19,7 @@ export function inWords(name: string): string {
     const low = word.toLowerCase();
     if (/\d/.test(word)) return word;
     if (SMALL.has(low)) return at > 0 ? low : low[0].toUpperCase() + low.slice(1);
-    if (!WORDS.has(low) && (word.length <= 3 || !/[AEIOUY]/.test(word) || (/^[^aeiouy]{3}/.test(low) && !BEGINS.test(low)))) return word;
+    if (!WORDS.has(low) && (word.length <= 3 || !/[AEIOUY]/.test(word) || (/^(?!mc)[^aeiouy]{3}/.test(low) && !BEGINS.test(low)))) return word;
     return low.replace(/^(?:mc|o')?[a-z]/, (start) => start.replace(/^[a-z]/, (c) => c.toUpperCase()).replace(/[a-z]$/, (c) => (start.length > 1 ? c.toUpperCase() : c))).replace(/'(?=[a-z]{2})[a-z]/g, (c) => c.toUpperCase());
   });
 }
@@ -28,7 +28,7 @@ const LEGAL = /[\s,]+(?:\(?(?:ltd|limited|plc|p\.? ?l\.? ?c|llp|l\.l\.p|c\.?i\.?
 
 /** The name to show: the one it trades under, if the advert says, without "Ltd". */
 export function employerOf(name: string): string {
-  let org = tidy(name);
+  let org = tidy(name).replace(/\bU\.K\.?(?!\w)/gi, 'UK').replace(/\b(ST)\.(?=[A-Z])/gi, '$1. ');
   const trading = /\b(?:t\/a|trading as)\s+(.{3,})$/i.exec(org);
   if (trading) org = trading[1];
   while (LEGAL.test(org)) org = org.replace(LEGAL, '');
@@ -63,6 +63,17 @@ export function namesOne(org: string, text: string): boolean {
   const short = plain(shortName(org));
   return [short, ALSO[short]].some((name) => name && new RegExp(`\\b${name.replace(/ ?s$/, '')} ?s?\\b`).test(text));
 }
+// Words in many employers' names, which on their own say nothing about which it is.
+const ORDINARY = new Set('association borough bright brothers central children church construct county days design development early eastern energy equipment foundation garage green happy house infrastructure junior kids learning little management media metropolitan motor motors north northern nuclear optical park partners partnership place power primary products senior sons south southern stars street superstores systems training utilities water west western years'.split(' '));
+/** Whether a text has any part of the name that is this employer's own: "Arup", of "Ove Arup & Partners International". */
+export function hintsAt(org: string, text: string): boolean {
+  const own = org
+    .split(/[\s,()&/-]+/)
+    .filter((part) => part.length >= 4 || /^[A-Z0-9]{3}$/.test(part))
+    .map((part) => plain(part).replace(/ s$/, ''))
+    .filter((part) => part && !ENDINGS.has(part) && !COMMON.has(part) && !ORDINARY.has(part) && !SMALL.has(part));
+  return own.some((part) => new RegExp(`\\b${part.replace(/s$/, '')} ?s?\\b`).test(text));
+}
 /** What to ask a search service for. */
 export const askedAs = (org: string): string => {
   const short = shortName(org);
@@ -90,7 +101,10 @@ export function jobName(title: string, org: string, place: string, postcode: str
     const said = [...words(part)];
     return said.length > 0 && !said.every((word) => known.has(word));
   });
-  const name = tidy(kept.join(' - ').replace(new RegExp(`[\\s,(]*${POSTCODE.source}\\)?`, 'gi'), '').replace(/[\s,(-]+$/, ''));
+  let name = tidy(kept.join(' - ').replace(new RegExp(`[\\s,(]*${POSTCODE.source}\\)?`, 'gi'), '').replace(/[\s,(-]+$/, ''));
+  // A place after a comma: "Civil Engineering, Leeds", "Early Years Educator, Chelmsford 06LL".
+  for (let tail = /^(.+), ([^,]+)$/.exec(name); tail && [...words(tail[2])].every((word) => known.has(word) || /^\d+[a-z]{2}$/.test(word)); tail = /^(.+), ([^,]+)$/.exec(name)) name = tail[1];
+  name = name.replace(/ apprentice(ship)?\b/g, ' Apprentice$1');
   if ([...words(name)].every((word) => PLAIN.test(word))) return undefined;
   return /\bapprentic/i.test(name) ? name : `${name} Apprentice`;
 }

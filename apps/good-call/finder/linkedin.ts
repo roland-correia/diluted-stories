@@ -8,7 +8,7 @@
 // An opening nobody has looked for yet is held back, not shown. Every answer is kept with
 // its day (`looked`), so nothing is asked twice in a month.
 
-import { askedAs, namesOne } from './names.ts';
+import { askedAs, hintsAt, namesOne } from './names.ts';
 import { tidy } from './page.ts';
 import { plain, words, type Candidate } from './rules.ts';
 
@@ -38,8 +38,15 @@ export type Search = (words: string) => Promise<Result[]>;
 const FROM = 'linkedin.com';
 export const queryFor = (c: Pick<Candidate, 'org' | 'title'>) => tidy(`${askedAs(c.org)} ${c.title.replace(/["()]/g, ' ')} job`);
 
+/**
+ * There are thousands of apprenticeships on the government's service, more than can be shown,
+ * so one that might be on LinkedIn is left out. Openings found on an employer's own pages are
+ * few, and are left out when they are known to be there.
+ */
+const isPlenty = (c: Partial<Pick<Candidate, 'url'>>) => Boolean(c.url?.startsWith('https://www.findapprenticeship.service.gov.uk/'));
+
 /** Whether one result is about this opening: the organisation and nearly all of the job's name, in a post or a job page, from the last six months. */
-export function isAbout(c: Pick<Candidate, 'org' | 'title'>, result: Result, now: number): boolean {
+export function isAbout(c: Pick<Candidate, 'org' | 'title'> & Partial<Pick<Candidate, 'url'>>, result: Result, now: number): boolean {
   let url: URL;
   try {
     url = new URL(result.url);
@@ -50,7 +57,7 @@ export function isAbout(c: Pick<Candidate, 'org' | 'title'>, result: Result, now
   const old = result.at && now - Date.parse(result.at) > 183 * DAY;
   if (old) return false;
   const said = plain(`${result.title} ${result.text} ${decodeURIComponent(url.pathname)}`);
-  if (!namesOne(c.org, said)) return false;
+  if (!namesOne(c.org, said) && !(isPlenty(c) && hintsAt(c.org, plain(`${result.title} ${decodeURIComponent(url.pathname)}`)))) return false;
   const name = [...words(c.title)];
   const there = new Set(said.split(' '));
   return name.filter((word) => there.has(word)).length >= Math.ceil(name.length * 0.8);
@@ -157,7 +164,9 @@ export async function look(list: Candidate[], looked: LookedList, search: Search
       // No answer is not a "no": what is waiting goes on waiting.
       return { looked: next, asked, problem: (error as Error).message };
     }
-    const missing = group.filter((c) => !results.some((result) => isAbout(c, result, now)));
+    const there = group.filter((c) => results.some((result) => isAbout(c, result, now)));
+    // An employer that puts some of its apprenticeships on LinkedIn may well put the rest there.
+    const missing = group.filter((c) => !there.includes(c) && !(there.length && isPlenty(c)));
     for (const c of group) if (!missing.includes(c)) next[keyOf(c)] = { on, found: true };
     // Every result was about this employer, so there may be more of its jobs than fitted: ask again about fewer at a time.
     const full = results.length >= RESULTS && results.every((result) => namesOne(group[0].org, plain(`${result.title} ${result.text}`)));
