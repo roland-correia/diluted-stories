@@ -395,8 +395,9 @@ invitations, new flags), and Google, Microsoft or Apple sign-in. Rate limits are
   iPad Pro 11-inch simulator and an Android 16 emulator (a Pixel 8), including answering
   offline, the Back button and twice the text size; those need doing again. It hasn't run
   on a real phone, or as an EAS build, yet.
-- On Android, "Remind me" opens a share sheet that calendar apps don't appear in: they
-  only take a file that is opened, which needs `expo-intent-launcher`.
+- On Android, "Remind me" opens the phone's calendar (`expo-intent-launcher`). On the emulator
+  Google Calendar opened and asked for an account, which it doesn't have, so the filled-in
+  event itself hasn't been seen there.
 - "Millions at once" for the free version is worked out from the public server's
   speed on one Mac (above), not tested with millions of devices. It relies on a CDN
   in front, which isn't set up yet.

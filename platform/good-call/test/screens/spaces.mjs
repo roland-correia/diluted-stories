@@ -140,6 +140,17 @@ const jobs = {
     await p.click(opening);
     await p.sleep(400);
     check("today's opportunity opens the list", await p.js(`${by('Opportunities').js}?.getAttribute('aria-selected')==='true'`));
+    // The one that was tapped comes first, already open. Choosing what to see puts the list back in order.
+    const listed = () => p.js(`[...document.querySelectorAll('[role=button][aria-expanded]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>[e.getAttribute('aria-label')||'',e.getAttribute('aria-expanded')]).filter(([l])=>!l.startsWith('Where: '))`);
+    const its = opening.split('. ')[0];
+    const [top] = await listed();
+    check('the one that was tapped is first and open', top[0].startsWith(its) && top[1] === 'true', top.join(' | '));
+    check('and is there once', (await listed()).filter(([l]) => l === top[0]).length === 1);
+    await p.click('Jobs');
+    await p.sleep(150);
+    await p.click('All');
+    await p.sleep(150);
+    check('then the list is in order again', (await listed())[0][0].startsWith(O.current().filter(x => x.minAge <= 18)[0].title), (await listed())[0][0]);
     await end(p, 'home');
     // One question in, the way back is there.
     const m = cat.modules.find(x => x.key === 'consent/asking');

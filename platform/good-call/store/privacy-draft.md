@@ -41,8 +41,9 @@ address, as any website does. What you look at, search for or hide in Spaces sta
 on your phone. Links to an employer or a source open in your browser, on their own
 site.
 
-When you add a reminder to your calendar, the app hands a calendar file to your
-phone's share sheet. Where it goes from there is up to you.
+When you add a reminder to your calendar, the app hands it to your phone: a calendar
+file on an iPhone, or a new event in your calendar app on Android, which you save or
+not. The app never reads your calendar.
 
 ### What the app keeps on your phone
 

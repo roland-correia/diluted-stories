@@ -19,7 +19,7 @@ const opens = item.opens
   : undefined;
 ---
 
-<details class="opp" data-opp={item.kind} data-closes={item.closes} data-opens={item.opens} data-area={item.area} data-min-age={item.minAge}>
+<details class="opp" id={item.id} data-opp={item.kind} data-closes={item.closes} data-opens={item.opens} data-area={item.area} data-min-age={item.minAge}>
   <summary>
     <span class:list={['pic', `hue-${look.colour}`]} aria-hidden="true"><svg viewBox="0 0 24 24" set:html={iconOf(look.icon)} /></span>
     <span class="opp-main">

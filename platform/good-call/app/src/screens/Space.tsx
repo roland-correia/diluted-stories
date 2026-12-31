@@ -23,7 +23,7 @@ import { hue, useSettings, useTheme } from '../theme';
 import { Button, COLUMN, Screen, T, Title, useRoom } from '../ui';
 import { articlesIn, channels, isSection, type ChannelId, type Space, type SpaceId } from '../website';
 
-export function SpaceScreen({ id, channel, group, scam }: { id: SpaceId; channel?: ChannelId; group?: string; scam?: string }) {
+export function SpaceScreen({ id, channel, group, scam, opening }: { id: SpaceId; channel?: ChannelId; group?: string; scam?: string; opening?: string }) {
   const t = useTheme();
   const nav = useNav();
   const openSettings = useOpenSettings();
@@ -75,7 +75,7 @@ export function SpaceScreen({ id, channel, group, scam }: { id: SpaceId; channel
   else if (!current) page = <Modules key={space.id} space={space} group={group} />;
   else if (current === 'articles') page = read(articlesIn(space.id)).map((article) => <ArticleCard key={article.id} article={article} space={space.id} />);
   else if (current === 'games') page = <GameList onResearch={research} />;
-  else if (current === 'opportunities') page = <Opportunities />;
+  else if (current === 'opportunities') page = <Opportunities opening={opening} />;
   else if (current === 'library') page = <ScamLibrary scam={scam} />;
   else page = <Community space={space} />;
 

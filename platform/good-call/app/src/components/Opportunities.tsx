@@ -29,8 +29,8 @@ function Tag({ children, soon }: { children: ReactNode; soon?: boolean }) {
 }
 
 /** Closed, what helps someone decide whether to look; the rest on opening. */
-function OpportunityCard({ item }: { item: Opportunity }) {
-  const [open, setOpen] = useState(false);
+function OpportunityCard({ item, start }: { item: Opportunity; start: boolean }) {
+  const [open, setOpen] = useState(start);
   const t = useTheme();
   const toast = useToast();
   const left = timeLeft(item);
@@ -114,7 +114,8 @@ function OpportunityCard({ item }: { item: Opportunity }) {
 const AT_ONCE = 12;
 const areas = (Object.keys(AREAS) as Area[]).filter((id) => id !== 'uk');
 
-export function Opportunities() {
+/** `opening` is the one someone tapped on Home: it comes first, already open. */
+export function Opportunities({ opening }: { opening?: string }) {
   const t = useTheme();
   const nav = useNav();
   const { me } = useRecord();
@@ -122,10 +123,13 @@ export function Opportunities() {
   const all = useOpportunities(age);
   const [chosen, setKind] = useState<Kind | ''>('');
   const [most, setMost] = useState(AT_ONCE);
+  // Until they choose what to see: then the list is in its own order again.
+  const [first, setFirst] = useState(opening);
   const kinds = (Object.keys(KINDS) as Kind[]).filter((k) => all.some((o) => o.kind === k));
   const kind = chosen && kinds.includes(chosen) ? chosen : '';
   const area = areas.find((id) => id === me.area) ?? '';
-  const matches = all.filter((o) => (!kind || o.kind === kind) && isIn(o, area));
+  const wanted = all.find((o) => o.id === first);
+  const matches = [...(wanted ? [wanted] : []), ...all.filter((o) => o !== wanted && (!kind || o.kind === kind) && isIn(o, area))];
   const checkedOn = all.map((o) => o.checked).sort()[0];
   return (
     <>
@@ -136,6 +140,7 @@ export function Opportunities() {
           value={kind}
           onChange={(id) => {
             setKind(id);
+            setFirst(undefined);
             setMost(AT_ONCE);
           }}
         />
@@ -146,11 +151,12 @@ export function Opportunities() {
         value={area}
         onChange={(id) => {
           updateMe(({ area: _, ...rest }) => (id ? { ...rest, area: id } : rest));
+          setFirst(undefined);
           setMost(AT_ONCE);
         }}
       />
       {matches.slice(0, most).map((item) => (
-        <OpportunityCard key={item.id} item={item} />
+        <OpportunityCard key={item.id} item={item} start={item === wanted} />
       ))}
       {matches.length > most ? <Button kind="secondary" label="Show more" onPress={() => setMost(most + AT_ONCE)} /> : null}
       {matches.length === 0 ? <T color={t.muted}>Nothing open here today.</T> : null}

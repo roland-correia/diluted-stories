@@ -243,7 +243,7 @@ function Today() {
   return (
     <Group title="Today">
       {article ? <TodayCard space={article.spaces[0]} icon={iconOf(article.icon)} title={article.title} note={`${minutesToRead(article)} min read`} onPress={() => nav.push({ name: 'article', id: article.id })} /> : null}
-      {opening ? <TodayCard space={KIND_LOOK[opening.kind].colour} icon={iconOf(KIND_LOOK[opening.kind].icon)} title={opening.title} note={`${opening.org}. ${timeLeft(opening.closes)}`} onPress={() => nav.push({ name: 'space', id: 'work', channel: 'opportunities' })} /> : null}
+      {opening ? <TodayCard space={KIND_LOOK[opening.kind].colour} icon={iconOf(KIND_LOOK[opening.kind].icon)} title={opening.title} note={`${opening.org}. ${timeLeft(opening.closes)}`} onPress={() => nav.push({ name: 'space', id: 'work', channel: 'opportunities', opening: opening.id })} /> : null}
     </Group>
   );
 }

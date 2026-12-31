@@ -13,7 +13,7 @@ export type Route =
   | { name: 'choose' }
   | { name: 'tabs'; tab: Tab; focus?: 'stats' | 'settings' }
   // One of a space's channels, or its modules; `group` shows one group of them, and `scam` opens one in the library.
-  | { name: 'space'; id: SpaceId; channel?: ChannelId; group?: string; scam?: string }
+  | { name: 'space'; id: SpaceId; channel?: ChannelId; group?: string; scam?: string; opening?: string }
   // One module, by its key.
   | { name: 'reader'; id: string }
   | { name: 'article'; id: string }

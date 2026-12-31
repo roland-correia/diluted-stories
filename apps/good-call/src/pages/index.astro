@@ -28,7 +28,7 @@ const today = {
     org: o.org,
     closes: o.closes,
     opens: o.opens,
-    href: href('/spaces/work/opportunities/'),
+    href: `${href('/spaces/work/opportunities/')}#${o.id}`,
     hue: KIND_LOOK[o.kind].colour,
     icon: iconOf(KIND_LOOK[o.kind].icon),
     minAge: o.minAge,

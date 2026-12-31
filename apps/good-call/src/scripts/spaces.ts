@@ -67,6 +67,23 @@ const more = document.querySelector<HTMLButtonElement>('[data-opp-more]');
 const AT_ONCE = 12;
 let kind = '';
 let most = AT_ONCE;
+/** The one someone tapped on Home (#its-id): first in the list and open, until they choose what to see. */
+let wanted: HTMLElement | undefined;
+let itsPlace: Element | null = null;
+function bringForward() {
+  const card = location.hash && document.getElementById(location.hash.slice(1));
+  if (!(card instanceof HTMLDetailsElement) || !card.matches('[data-opp]') || Number(card.dataset.minAge) > visitorAge()) return;
+  const item = card.closest('li')!;
+  wanted = card;
+  itsPlace = item.nextElementSibling;
+  item.parentElement!.prepend(item);
+  card.open = true;
+}
+function letGo() {
+  const item = wanted?.closest('li');
+  if (item) item.parentElement!.insertBefore(item, itsPlace?.isConnected ? itsPlace : null);
+  wanted = undefined;
+}
 function applyKind() {
   const list = document.querySelector<HTMLElement>('[data-opp-list]');
   if (!list) return;
@@ -74,7 +91,7 @@ function applyKind() {
   let matches = 0;
   list.querySelectorAll<HTMLElement>('[data-opp]').forEach((card) => {
     const { opp, area, minAge } = card.dataset;
-    const match = (!kind || opp === kind) && (!where?.value || area === where.value || area === 'uk') && Number(minAge) <= age;
+    const match = Number(minAge) <= age && (card === wanted || ((!kind || opp === kind) && (!where?.value || area === where.value || area === 'uk')));
     if (match) matches += 1;
     (card.closest('li') as HTMLElement).hidden = !match || matches > most;
   });
@@ -86,6 +103,7 @@ kindButtons.forEach((button) =>
   button.addEventListener('click', () => {
     kind = button.dataset.kind!;
     most = AT_ONCE;
+    letGo();
     applyKind();
   }),
 );
@@ -95,6 +113,7 @@ if (where) {
   if (Array.from(where.options).some((option) => option.value === last)) where.value = last;
   where.addEventListener('change', () => {
     most = AT_ONCE;
+    letGo();
     updateProfile((profile) => {
       profile.area = where.value || undefined;
     });
@@ -122,6 +141,9 @@ document.querySelectorAll<HTMLButtonElement>('[data-remind]').forEach((button) =
 );
 
 refreshOpportunities();
+bringForward();
+applyKind();
+if (wanted) wanted.scrollIntoView({ block: 'center' });
 document.addEventListener(AGE_EVENT, applyKind);
 // A page left open past a deadline catches up when it is looked at again.
 document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && refreshOpportunities());
