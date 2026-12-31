@@ -136,7 +136,7 @@ export function Banner({
               {kicker}
             </T>
           ) : null}
-          <T size="xl" w={800} lh={1.15} color={ink} fit={words} style={{ letterSpacing: -0.3 }}>
+          <T size="xl" w={800} lh={1.15} color={ink} fit={words} close>
             {title}
           </T>
           {text ? (
@@ -170,7 +170,7 @@ export function BannerTop({ colours, face, icon, title, text }: { colours: Banne
   return (
     <Stage colours={colours} face={face} icon={icon} size={size} radius={0}>
       <View style={{ width: padding + words, minHeight: t.rem * 5.4, justifyContent: 'center', gap: 2, paddingLeft: padding, paddingVertical: t.rem * 0.8 }}>
-        <T size="xl" w={800} lh={1.15} header color={colours.ink} fit={words} style={{ letterSpacing: -0.3 }}>
+        <T size="xl" w={800} lh={1.15} header color={colours.ink} fit={words} close>
           {title}
         </T>
         <T size="sm" w={600} lh={1.4} color={colours.ink}>
@@ -196,7 +196,7 @@ export function Hero({ colours, face, icon, kicker, title, text, celebrate }: { 
             {kicker}
           </T>
         ) : null}
-        <T size="2xl" w={800} lh={1.12} color={colours.ink} fit={words} style={{ letterSpacing: -0.4 }}>
+        <T size="2xl" w={800} lh={1.12} color={colours.ink} fit={words} close>
           {title}
         </T>
         {text ? (

@@ -50,15 +50,15 @@ export function Start() {
     updateMe((me) => ({ ...me, character: { ...me.character, name: trimmed } }));
   }
 
+  // A key for each step, so the next one opens at its top.
   if (step === 'young') {
     return (
-      <Screen>
+      <Screen key="young">
         <View style={{ flex: 1, justifyContent: 'center', gap: t.rem * 1.1, paddingVertical: t.rem }}>
           <DrawnMark small />
           <T size="xl" w={700} lh={1.2} align="center" header>
-            Good Call starts at {YOUNGEST}
+            You can start at {YOUNGEST}
           </T>
-          <T align="center">Everything here is written for ages {YOUNGEST} and over.</T>
           <View style={{ padding: t.rem, borderRadius: 18, backgroundColor: t.accentSoft }}>
             <T>Want to talk to someone, about anything? Childline is free to call, for children and young people.</T>
             <LinkRow name="Childline: 0800 1111" url="https://www.childline.org.uk/" />
@@ -74,7 +74,7 @@ export function Start() {
 
   if (step === 'free') {
     return (
-      <Screen>
+      <Screen key="free">
         <View style={{ flex: 1, justifyContent: 'center', gap: t.rem * 1.1, paddingVertical: t.rem }}>
           <DrawnMark small />
           <T size="xl" w={700} lh={1.2} align="center" header>

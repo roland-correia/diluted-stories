@@ -10,9 +10,6 @@
 // which have passed, no longer open, or no longer mention their deadline.
 // Nothing is shown after its deadline (src/pages/spaces/, src/scripts/spaces.ts).
 
-import type { IconId } from './module-icons';
-import type { SpaceId } from './spaces';
-
 export const KINDS = {
   job: 'Jobs',
   training: 'Training',
@@ -21,15 +18,6 @@ export const KINDS = {
   voice: 'Panels',
 } as const;
 export type Kind = keyof typeof KINDS;
-
-/** Each kind's picture, and the space whose banner colour it borrows, so kinds can be told apart at a glance. */
-export const KIND_LOOK: Record<Kind, { icon: IconId; colour: SpaceId }> = {
-  job: { icon: 'work', colour: 'work' },
-  training: { icon: 'climb', colour: 'equality' },
-  volunteering: { icon: 'hand', colour: 'relationships' },
-  experience: { icon: 'star', colour: 'parenting' },
-  voice: { icon: 'shout', colour: 'money' },
-};
 
 export interface Opportunity {
   id: string;

@@ -67,7 +67,7 @@ export function Search() {
   return (
     <>
       <Title>Search</Title>
-      <SearchBox label="Search Good Call" placeholder="Try hug, parcel or CV" value={query} onChange={setQuery} />
+      <SearchBox label="Search Good Call" placeholder="Try hug or CV" value={query} onChange={setQuery} />
       <LibraryNotice />
       {terms.length > 0 ? (
         <View accessible accessibilityLiveRegion="polite" accessibilityLabel={`${count} ${count === 1 ? 'result' : 'results'}`}>

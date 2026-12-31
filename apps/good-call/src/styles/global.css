@@ -363,9 +363,10 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 .stat.good { --c: var(--accent); --c-ink: var(--accent-ink); }
 .stat b { font-size: min(var(--t-xl), 7vw); font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .stat small { color: var(--muted); font-size: var(--t-sm); }
+@media (max-width: 24rem) { html[data-size='lg'] .stat { padding-inline: 0.75rem; } }
 .stat.wide { grid-column: 1 / -1; }
 .stat-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
-.stat-icon { width: 2.3rem; height: 2.3rem; margin-bottom: 0.35rem; padding: 0.48rem; border-radius: 0.75rem; background: var(--c); fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.stat-icon { flex: none; width: 2.3rem; height: 2.3rem; margin-bottom: 0.35rem; padding: 0.48rem; border-radius: 0.75rem; background: var(--c); fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 .badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.6rem, 1fr)); gap: 0.7rem; list-style: none; padding: 0; }
 .badge-card { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; padding: 1rem 0.7rem; border-radius: 18px; background: color-mix(in srgb, #ffc845 18%, var(--surface)); border: 1px solid color-mix(in srgb, #ffc845 45%, var(--surface)); text-align: center; }

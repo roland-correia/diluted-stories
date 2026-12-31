@@ -46,7 +46,7 @@ export function SpaceScreen({ id, channel, group, scam }: { id: SpaceId; channel
         <RoundButton label="Back" icon="back" onPress={back} />
         <View style={{ flex: 1 }}>
           {of ? (
-            <T size="2xl" w={800} lh={1.2} header color={of.banner.ink} fit={room - t.rem * 8} style={{ letterSpacing: -0.4 }}>
+            <T size="2xl" w={800} lh={1.2} header color={of.banner.ink} fit={room - t.rem * 7} close>
               {of.name}
             </T>
           ) : null}

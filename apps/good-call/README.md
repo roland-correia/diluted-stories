@@ -254,10 +254,19 @@ as the British Dyslexia Association recommends; "Justified" is an option in the 
 (`html[data-align]`). Long-form pages (Privacy, Disclaimer) use `.longform` and
 `.page-section`: plain text, no cards, with space and a hairline between sections.
 
+## Colour and faces
+
+- Each space has its own colour and its own character, in `src/lib/spaces.ts`; each of its groups has another, in
+  `src/lib/site.ts`. No character is used twice, and `platform/good-call/test/banners.test.ts` checks that, and that
+  words on every colour have a contrast of at least 4.5.
+- `src/styles/banners.css` draws them: `.stage` (a banner), `.hero` (the first thing on a page), `.tile` (Search) and
+  `.pic` (a small picture). A page has one hero at most, and lists of text stay plain, so colour marks where you are.
+- Search shows a wall of tiles before anything is typed (`src/lib/explore.ts`), one space's colour after another.
+
 ## Calm by default
 
 - Characters, cards and the tab bar do not move. Scenes play for about twenty seconds, then settle: give a new
-  looping animation a count, not `infinite`.
+  looping animation a count, not `infinite`. Confetti falls once, only when something has just been finished.
 - `data-motion="still"` (Aa, "Focus") does what the device's reduced motion setting does. Scripts ask
   `still()` in `src/scripts/motion.ts`, never `matchMedia` directly.
 - `data-rewards="hide"` hides points, streaks, the daily goal and achievements. Give anything new of that kind
@@ -306,6 +315,7 @@ src/lib/site.ts          the groups, their modules and the three verdicts
 src/lib/spaces.ts        the spaces and their sections
 src/lib/ages.ts          who sees what
 src/lib/modules.ts       each module's idea and habit; lessons.ts, takeaways.ts, facts.ts and talk.ts add to it
+src/lib/banners.ts       the banner colours; explore.ts the wall of tiles on Search
 src/lib/module-icons.ts  each module's icon; icons.ts has the rest, logo.ts the mark
 src/lib/moved.ts         where old modules, questions and addresses went
 src/lib/support.ts       where to get help, by group
@@ -321,7 +331,7 @@ src/components/          cards, the parts of a module, the settings, the opening
 src/scripts/             splash.ts (opening), mine.ts (what depends on the visitor), spaces.ts and search.ts,
                          deck.ts (the reader), scenario.ts (make the call), habits.ts, listen.ts and voice.ts,
                          store.ts (profile and stats), progress.ts (answers), activity.ts (time and streak)
-src/styles/global.css    colours, type and layout, all in one place
+src/styles/global.css    colours, type and layout; banners.css, spaces.css and games.css the parts they name
 tools/                   makes the characters and icons, and records the voice (run by hand, never in CI)
 ```
 

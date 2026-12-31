@@ -23,6 +23,14 @@ const run = async (label, fn) => {
     console.log('FAIL', label, e.message.split('\n')[0]);
   }
 };
+/** Types a date of birth that makes someone this old today. */
+const born = async (p, root, years) => {
+  for (const [part, value] of [['day', '1'], ['month', '1'], ['year', String(new Date().getFullYear() - years)]]) {
+    await p.tap(`${root} [data-birth-part=${part}]`);
+    await p.js('document.activeElement.select()');
+    await p.type(value);
+  }
+};
 const sizes = [[375, 812, true], [320, 640, false]];
 await Promise.all([
   ...sizes.map(([width, height, dark]) => run('first visit ' + width, async () => {
@@ -36,13 +44,16 @@ await Promise.all([
       console.log(f);
     await p.tap({ js: `document.querySelector('.splash input[type=text],[data-splash] input[type=text]')` });
     await p.type('Priya');
-    await p.tap({ js: `document.querySelector('.splash label:has(input[value=adult])')||document.querySelector('.splash input[value=adult]')` });
+    await p.tap({ js: `document.querySelector('.splash button[type=submit]')` });
+    ok(await p.js(`!document.querySelector('[data-splash-error]').hidden`), 'asks for a date of birth');
+    await born(p, '.splash', 30);
+    ok(await p.js(`document.querySelector('.splash [data-birth-note]').textContent==="You're 30"`), 'says the age');
     await p.tap({ js: `document.querySelector('.splash button[type=submit]')` });
     await p.sleep(1500);
     ok(/Priya/.test(await p.js(`document.querySelector('.hello').textContent`)), 'greets');
     ok(await p.js(`document.documentElement.dataset.age==='18'`), 'age set');
     // Home -> Relationships -> Consent chip -> Touch
-    await p.tap('a.space-card[href$="/spaces/relationships/"]');
+    await p.tap('a.stage[href$="/spaces/relationships/"]');
     await p.sleep(700);
     ok(await p.js(`location.pathname.endsWith('/spaces/relationships/')`), 'space');
     await p.tap({ js: `[...document.querySelectorAll('.chips .chip')].find(c=>c.textContent.trim()==='Dating')` });
@@ -97,7 +108,7 @@ await Promise.all([
     await p.go('/');
     await p.sleep(500);
     await p.shot(SP + `home2-${width}.png`, 1400);
-    ok(await p.js(`!document.querySelector('[data-continue-section]').hidden`), 'continue shows');
+    ok(await p.js(`!document.querySelector('[data-continue]').hidden`), 'continue shows');
     await p.tap('[data-continue]');
     await p.sleep(900);
     ok(await p.js(`/consent\\/asking/.test(location.pathname)`), 'continue goes to ' + await p.js('location.pathname'));
@@ -125,7 +136,14 @@ await Promise.all([
       await p.shot(SP + `set${i}-${width}.png`);
     }
     ok(g === 4, 'four groups');
+    // Age: only with a date of birth.
     await p.go('/profile/');
+    await p.tap('[data-age-change]');
+    await p.sleep(250);
+    await born(p, '#age-dialog', 14);
+    await p.tap('#age-dialog button[value=save]');
+    await p.sleep(300);
+    ok(await p.js(`document.documentElement.dataset.age==='13'&&document.querySelector('[data-age-label]').textContent==='13 to 15'`), 'age changes');
     await p.tap('[data-wipe]');
     await p.sleep(300);
     await p.tap('#wipe-dialog button.danger');
@@ -155,6 +173,57 @@ await Promise.all([
       bad++;
       console.log(p.errors);
     }
+  }),
+  run('under 13', async () => {
+    const p = await b.page({ age: null });
+    await p.go('/');
+    await p.sleep(2200);
+    await p.tap('#splash-name');
+    await p.type('Lee');
+    await born(p, '.splash', 11);
+    await p.tap('.splash button[type=submit]');
+    await p.sleep(300);
+    const told = `(document.querySelector('[data-splash-young]').checkVisibility()&&!document.querySelector('[data-splash-form]').checkVisibility())`;
+    ok(await p.js(told), 'under 13 is told');
+    ok(await p.js(`!JSON.parse(localStorage.getItem('gc-profile')||'{}').age`), 'under 13 keeps no age');
+    await p.go('/search/');
+    await p.sleep(2200);
+    ok(await p.js(told), 'under 13 waits until tomorrow');
+    if (p.errors.length) {
+      bad++;
+      console.log(p.errors);
+    }
+  }),
+  run('search', async () => {
+    const p = await b.page({ width: 320, height: 640, dark: false });
+    await p.go('/search/');
+    const tiles = await p.js(`[...document.querySelectorAll('.tile')].filter(e=>e.checkVisibility()).map(e=>e.getAttribute('href'))`);
+    ok(tiles.length >= 20 && new Set(tiles).size === tiles.length, 'a tile for everything, once: ' + tiles.length);
+    await p.tap('[data-surprise]');
+    await p.sleep(700);
+    ok(await p.js(`Boolean(document.querySelector('[data-deck]'))`), 'surprise opens a module: ' + await p.js('location.pathname'));
+    for (const word of ['interview', 'scams', 'friends', 'consent', 'racism', 'toddler', 'hug', 'payslip']) {
+      await p.go('/search/?q=' + word);
+      ok(await p.js(`[...document.querySelectorAll('[data-words]')].some(e=>e.checkVisibility())&&!document.querySelector('.tile').checkVisibility()`), 'finds ' + word);
+    }
+    await p.go('/search/?q=zzqx');
+    ok(await p.js(`document.querySelector('[data-no-results]').checkVisibility()&&document.querySelector('.wall').parentElement.checkVisibility()`), 'nothing found, and the wall');
+    if (p.errors.length) {
+      bad++;
+      console.log(p.errors);
+    }
+  }),
+  run('journey and about', async () => {
+    const p = await b.page({ age: null });
+    for (const page of ['about', 'parents', 'schools', 'privacy', 'accessibility', 'disclaimer', 'journey']) {
+      await p.go(`/${page}/`);
+      ok(await p.js(`!document.documentElement.classList.contains('splash-ask')`), page + ' asks nothing');
+    }
+    await p.tap('[data-shot]');
+    await p.sleep(200);
+    ok(await p.js(`document.querySelector('[data-picture]').open`), 'a picture opens');
+    await p.tap('[data-picture] button');
+    ok(await p.js(`!document.querySelector('[data-picture]').open`), 'and closes');
   }),
   run('old links', async () => {
     const p = await b.page({});

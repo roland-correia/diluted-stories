@@ -19,6 +19,8 @@ const runs = [
     [`App: games, every level, right and wrong: ${games} (375, dark)`, 'games.mjs', '375', 'dark', games],
     [`App: games, every level, right and wrong: ${games} (320, light)`, 'games.mjs', '320', 'light', games],
   ]),
+  ['App: the largest text, roomy and still (320, light)', 'large.mjs', '320', 'l'],
+  ['App: a wide screen (1100, dark)', 'large.mjs', '1100', 'd', 'md'],
   // One after the other: they change the same made-up school's settings.
   [
     ['App: a school, its classes, codes and pupils (375, dark)', 'people.mjs', '375', 'd'],

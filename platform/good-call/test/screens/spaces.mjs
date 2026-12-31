@@ -13,6 +13,7 @@ const G = await import(L + 'games/index.ts');
 const C = await import(L + 'characters.ts');
 const Ages = await import(L + 'ages.ts');
 const site = await import(L + 'site.ts');
+const E = await import(L + 'explore.ts');
 const cat = JSON.parse(readFileSync(W + 'platform/good-call/app/src/content/catalogue.json', 'utf8'));
 const { app, by } = await import('./app.mjs');
 const { SHOTS: out } = await import('./browser.mjs');
@@ -50,7 +51,7 @@ const toSpace = async (p, s) => {
 };
 const jobs = {
   async start() {
-    for (const [band, label, spaces] of [['13to15', '13 to 15', null], ['16to17', '16 or 17', null], ['adult', '18 or over', null]]) {
+    for (const [band, years] of [['13to15', 14], ['16to17', 17], ['adult', 30]]) {
       const p = await a.open({ ...opt, age: null, name: '' });
       const n = 'start ' + band;
       await look(p, n + ' first');
@@ -59,15 +60,20 @@ const jobs = {
       await p.click('Start');
       await p.sleep(200);
       await look(p, n + ' ask');
-      if (band === 'adult')
-        await p.shot(out + `ask-${width}.png`);
       await p.click('Start');
       await has(p, n + ' asks for a name', 'Type your first name or a nickname.');
       await p.tap('input');
       await p.type('Jo');
       await p.click('Start');
-      await has(p, n + ' asks age', 'Choose your age group.');
-      await p.click(label);
+      await has(p, n + ' asks for a date', 'Fill in the day, month and year.');
+      await p.born(200);
+      await p.click('Start');
+      await has(p, n + ' checks the date', "That date doesn't look right.");
+      await look(p, n + ' wrong date');
+      await p.born(years);
+      await has(p, n + ' says the age', `You're ${years}`);
+      if (band === 'adult')
+        await p.shot(out + `ask-${width}.png`);
       await p.click('Start');
       await has(p, n + ' greets', 'Jo');
       await p.sleep(300);
@@ -77,9 +83,24 @@ const jobs = {
         check(`${n} ${s.name}`, (await p.there(s.name, true)) === want.includes(s));
       }
       await look(p, n + ' home');
-      check(n + ' kept', await p.js(`JSON.parse(localStorage.getItem('gc-profile')).ageBand===${JSON.stringify(band)}&&JSON.parse(localStorage.getItem('gc-me')).character.name==='Jo'`));
+      check(n + ' kept', await p.js(`(()=>{const g=JSON.parse(localStorage.getItem('gc-profile'));return g.ageBand===${JSON.stringify(band)}&&Boolean(g.until)===${band !== 'adult'}&&JSON.parse(localStorage.getItem('gc-me')).character.name==='Jo'})()`));
       await end(p, n);
     }
+    // Under 13: told so, and another date can't be tried straight away.
+    const p = await a.open({ ...opt, age: null, name: '' });
+    await p.click('Start');
+    await p.tap('input');
+    await p.type('Lee');
+    await p.born(11);
+    await p.click('Start');
+    await has(p, 'under 13 is told', 'You can start at 13');
+    await look(p, 'under 13');
+    check('under 13 has someone to talk to', await p.there('Childline: 0800 1111', true));
+    await p.click('Back');
+    await p.click('Start');
+    await has(p, 'under 13 waits', 'You can try again tomorrow.');
+    check('under 13 keeps nothing', await p.js(`!localStorage.getItem('gc-profile')`));
+    await end(p, 'under 13');
   },
   async spaces() {
     await Promise.all([[13, '13to15'], [16, '16to17'], [18, 'adult']].map(async ([age, band]) => {
@@ -174,6 +195,10 @@ const jobs = {
       }
     }
     await p.click('Search');
+    await p.sleep(200);
+    for (const tile of ['Library', 'Games', 'Opportunities']) {
+      check(`off: no ${tile} tile`, !(await p.there(tile)));
+    }
     await p.tap('input');
     await p.type('parcel');
     await p.sleep(400);
@@ -185,13 +210,35 @@ const jobs = {
     await p.click('Search');
     await p.sleep(200);
     await look(p, 'search');
-    for (const chip of ['Interview', 'Scams', 'Friends', 'Consent', 'Racism', 'Toddler']) {
-      await p.click(chip);
-      await p.sleep(300);
-      check('finds ' + chip, !(await p.has('Nothing found')));
-      await look(p, 'search ' + chip);
-      await p.js(`(()=>{const e=document.querySelector('input');const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(e,'');e.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+    const wall = E.wall(() => true);
+    for (const tile of wall) {
+      check('tile ' + tile.name, await p.there(tile.name));
+    }
+    await p.shot(out + `search-${width}.png`);
+    // A group's tile opens its space, and a section's opens the section.
+    for (const tile of [wall.find(t => t.id === 'dating'), wall.find(t => t.channel === 'library'), wall.find(t => t.channel === 'games')]) {
+      await p.click(tile.name);
+      await p.sleep(400);
+      check(`tile ${tile.name} opens`, await p.has(S.spaceOf(tile.space).name));
+      check(`tile ${tile.name} lands`, tile.channel ? await p.js(`${by(tile.name).js}?.getAttribute('aria-selected')==='true'`) : (await p.there('Messages.', true)) || (await p.there('Dates.', true)));
+      await p.click('Back');
+      await p.click('Search');
       await p.sleep(200);
+    }
+    for (let i = 0; i < 3; i++) {
+      await p.click('Surprise me', true);
+      check('surprise opens a module', await p.wait(() => p.there("Let's go"), 40));
+      await p.click('Close, and go back to ', true);
+      await p.click('Search');
+      await p.sleep(150);
+    }
+    for (const word of ['interview', 'scams', 'friends', 'consent', 'racism', 'toddler']) {
+      await p.tap('input');
+      await p.js(`document.querySelector('input').select()`);
+      await p.type(word);
+      await p.sleep(300);
+      check('finds ' + word, !(await p.has('Nothing found')) && !(await p.has('Surprise me')));
+      await look(p, 'search ' + word);
     }
     for (const [t, want] of [['growing up online', 'Privacy'], ['hug', 'Touch'], ['zzqx', 'Nothing'], ['parcel', 'Parcel'], ['payslip', 'Numbers']]) {
       await p.tap('input');
@@ -349,13 +396,35 @@ const jobs = {
     await p.sleep(150);
     check('all achievements', !(await p.there('Show all')));
     await look(p, 'achievements');
-    await p.click('13 to 15');
-    await p.sleep(200);
+    // Age only changes with a date of birth, and not up twice within 30 days.
+    const change = async years => {
+      await p.click('Change');
+      await p.sleep(400);
+      if (years === 14)
+        await look(p, 'change age');
+      await p.born(years);
+      await p.click('Save');
+      await p.sleep(400);
+    };
+    await change(14);
     await p.click('Home');
     await p.sleep(200);
     check('age changes the spaces', !(await p.there('Parenting', true)));
     await p.click('Profile');
-    await p.click('18 or over');
+    await p.sleep(200);
+    await change(30);
+    await p.click('Home');
+    await p.sleep(200);
+    check('and back up', await p.there('Parenting', true));
+    await p.click('Profile');
+    await p.sleep(200);
+    await change(14);
+    await change(30);
+    await has(p, 'not up twice', 'You moved up an age group not long ago.');
+    await look(p, 'too soon');
+    await p.click('Cancel');
+    await p.sleep(400);
+    check('stays as it was', await p.js(`JSON.parse(localStorage.getItem('gc-profile')).ageBand==='13to15'`));
     await p.click('Edit');
     await p.sleep(300);
     await look(p, 'character');
@@ -388,7 +457,7 @@ const jobs = {
     await p.sleep(300);
     await look(p, 'join');
     await p.click('Join');
-    await has(p, 'join asks', 'Fill in the code, your name and your age.');
+    await has(p, 'join asks', 'Fill in the code and your name.');
     await p.click("I've joined before");
     await p.sleep(200);
     await look(p, 'return');

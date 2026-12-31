@@ -30,6 +30,15 @@ export async function app() {
           }
         }
       };
+      /** Types a date of birth that makes someone this old today. */
+      p.born = async years => {
+        const parts = { Day: '1', Month: '1', Year: String(new Date().getFullYear() - years) };
+        for (const [part, value] of Object.entries(parts)) {
+          await p.tap(`input[aria-label="${part} you were born"]`);
+          await p.js('document.activeElement.select()');
+          await p.type(value);
+        }
+      };
       p.there = (l, s) => p.js(`Boolean(${by(l, s).js})`);
       p.has = t => p.js(`document.body.innerText.includes(${JSON.stringify(t)})`);
       p.wait = async (f, n = 100) => {

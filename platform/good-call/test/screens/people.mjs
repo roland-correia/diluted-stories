@@ -65,17 +65,17 @@ try {
   await look(t, 'class');
   const code = await t.js(`document.querySelector('[aria-label^="Class code"]').innerText.trim()`);
   check('a code', /^[A-Z0-9]{6}$/.test(code), code);
-  const join = async (who, c, band = '13 to 15', d = dark) => {
+  const join = async (who, c, years = 14, d = dark) => {
     const p = await a.open({ width, dark: d, age: null, name: '' });
     await p.click('Join my class');
     await p.sleep(200);
     await field(p, 'Class code', c);
     await field(p, 'First name and initial', who);
-    await p.click(band);
+    await p.born(years);
     await p.click('Join');
     return p;
   };
-  const kids = await Promise.all([join('Ada K', code), join('Ben L', code.toLowerCase().replace(/^(...)/, '$1 ')), join('Cy M', code, '16 or 17')]);
+  const kids = await Promise.all([join('Ada K', code), join('Ben L', code.toLowerCase().replace(/^(...)/, '$1 ')), join('Cy M', code, 17)]);
   for (const [i, p] of kids.entries()) {
     await has(p, 'pupil ' + i + ' home', ['Ada', 'Ben', 'Cy'][i]);
     await p.sleep(500);

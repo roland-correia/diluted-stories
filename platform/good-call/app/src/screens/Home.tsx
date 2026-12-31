@@ -107,7 +107,7 @@ function Hello() {
             {greeting()}
           </T>
           {name ? (
-            <T size="2xl" w={800} lh={1.15} color={ink} fit={words} style={{ letterSpacing: -0.4 }}>
+            <T size="2xl" w={800} lh={1.15} color={ink} fit={words} close>
               {name}
             </T>
           ) : null}
