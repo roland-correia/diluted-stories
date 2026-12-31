@@ -65,7 +65,7 @@ const makers: Record<string, (level: Level, r: Random) => Draft & { chart?: Char
     const [caption, unit, things, more] = r.pick([
       ['How long the battery lasts', 'hours', ['Zeno phone', 'Our phone'], 'longer'],
       ['How far it goes on one charge', 'miles', ['Other scooters', 'Our scooter'], 'further'],
-      ['Our students who pass first time', '%', ['Other schools', 'Our school'], 'more'],
+      ['Students who pass first time', '%', ['Other schools', 'Our school'], 'more'],
     ] as [string, string, string[], string][]);
     const say = (n: number) => (unit === '%' ? `${n} in every 100` : `${n} ${n === 1 ? unit.replace(/s$/, '') : unit}`);
     if (level === 3) {
