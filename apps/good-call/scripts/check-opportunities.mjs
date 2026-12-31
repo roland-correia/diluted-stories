@@ -3,7 +3,7 @@
 // opens, and which no longer mentions its deadline. It changes nothing: a person reads
 // the page and decides. Some official sites refuse scripts; those are listed to open by hand.
 
-import { opportunities } from '../src/lib/opportunities.ts';
+import { chosen as opportunities } from '../src/lib/opportunities-list.ts';
 import { articles } from '../src/lib/articles.ts';
 import { scamSources } from '../src/lib/scam-library.ts';
 

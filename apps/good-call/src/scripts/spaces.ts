@@ -64,26 +64,53 @@ function refreshOpportunities() {
 }
 
 const kindButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-kind]'));
+const where = document.querySelector<HTMLSelectElement>('[data-opp-area]');
+const more = document.querySelector<HTMLButtonElement>('[data-opp-more]');
+/** Enough to choose from without a wall of cards. */
+const AT_ONCE = 12;
 let kind = '';
+let most = AT_ONCE;
 function applyKind() {
   const list = document.querySelector<HTMLElement>('[data-opp-list]');
   if (!list) return;
   const age = visitorAge();
-  let shown = 0;
+  let matches = 0;
   list.querySelectorAll<HTMLElement>('[data-opp]').forEach((card) => {
-    const match = !kind || card.dataset.opp === kind;
-    (card.closest('li') as HTMLElement).hidden = !match;
-    if (match && Number(card.dataset.minAge) <= age) shown += 1;
+    const { opp, area, minAge } = card.dataset;
+    const match = (!kind || opp === kind) && (!where?.value || area === where.value || area === 'uk') && Number(minAge) <= age;
+    if (match) matches += 1;
+    (card.closest('li') as HTMLElement).hidden = !match || matches > most;
   });
   kindButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.kind === kind)));
-  document.querySelector<HTMLElement>('[data-opp-none]')!.hidden = shown > 0;
+  if (more) more.hidden = matches <= most;
+  document.querySelector<HTMLElement>('[data-opp-none]')!.hidden = matches > 0;
 }
 kindButtons.forEach((button) =>
   button.addEventListener('click', () => {
     kind = button.dataset.kind!;
+    most = AT_ONCE;
     applyKind();
   }),
 );
+if (where) {
+  // Most people look near home, so the next visit starts there.
+  const last = readProfile().area ?? '';
+  if (Array.from(where.options).some((option) => option.value === last)) where.value = last;
+  where.addEventListener('change', () => {
+    most = AT_ONCE;
+    updateProfile((profile) => {
+      profile.area = where.value || undefined;
+    });
+    applyKind();
+  });
+}
+more?.addEventListener('click', () => {
+  const first = document.querySelectorAll<HTMLElement>('[data-opp-list] > li:not([hidden])').length;
+  most += AT_ONCE;
+  applyKind();
+  // The keyboard goes on from the first of the new ones.
+  document.querySelectorAll<HTMLElement>('[data-opp-list] > li:not([hidden])')[first]?.querySelector<HTMLElement>('summary')?.focus();
+});
 
 document.querySelectorAll<HTMLButtonElement>('[data-remind]').forEach((button) =>
   button.addEventListener('click', () => {

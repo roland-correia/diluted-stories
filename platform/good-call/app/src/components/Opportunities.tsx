@@ -5,12 +5,13 @@ import { useState, type ReactNode } from 'react';
 import { Platform, Pressable, View } from 'react-native';
 import { timeLeft } from '../../../client/src/opportunities';
 import { addToCalendar } from '../files';
+import { updateMe, useRecord } from '../learner';
 import { useNav } from '../nav';
 import { useOpportunities } from '../opportunities';
 import { useSpaces } from '../spaces';
 import { useTheme } from '../theme';
 import { Button, spoken, T } from '../ui';
-import { finders, iconOf, KIND_LOOK, KINDS, type Kind, type Opportunity } from '../website';
+import { AREAS, factsOf, finders, iconOf, isIn, isSchoolJob, KIND_LOOK, KINDS, type Area, type Kind, type Opportunity } from '../website';
 import { Tile } from './art';
 import { bannerOf } from './banners';
 import { Chips, Fine, Group, LinkRow } from './cards';
@@ -37,9 +38,7 @@ function OpportunityCard({ item }: { item: Opportunity }) {
   const { back, ink } = bannerOf(look.colour);
   const notOpen = item.opens && Date.parse(item.opens) > Date.now();
   const rows: [string, string][] = [
-    ['When', item.when],
-    ['Pay', item.pay],
-    ['Who', item.who],
+    ...factsOf(item),
     ...(notOpen ? ([['Opens', new Date(item.opens!).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })]] as [string, string][]) : []),
     ['Apply by', item.deadline],
   ];
@@ -102,7 +101,7 @@ function OpportunityCard({ item }: { item: Opportunity }) {
             ))}
           </View>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-            <Button label="See it on their site" hint={`${item.title}, ${item.org}. Opens in your browser`} onPress={() => openLink(item.url)} style={{ flexGrow: 1, flexBasis: t.rem * 9 }} />
+            <Button label={isSchoolJob(item) ? 'See it on GOV.UK' : 'See it on their site'} hint={`${item.title}, ${item.org}. Opens in your browser`} onPress={() => openLink(item.url)} style={{ flexGrow: 1, flexBasis: t.rem * 9 }} />
             <Button kind="secondary" label="Remind me" hint={`Adds the deadline for ${item.title} to your calendar`} onPress={remind} style={{ flexGrow: 1, flexBasis: t.rem * 9 }} />
           </View>
         </View>
@@ -111,30 +110,93 @@ function OpportunityCard({ item }: { item: Opportunity }) {
   );
 }
 
+/** Enough to choose from without a wall of cards, as on the website. */
+const AT_ONCE = 12;
+const areas = (Object.keys(AREAS) as Area[]).filter((id) => id !== 'uk');
+
+/** Where to look, folded away until it is wanted: twelve parts of the UK. */
+function Where({ value, onChange }: { value: Area | ''; onChange: (value: Area | '') => void }) {
+  const [open, setOpen] = useState(false);
+  const t = useTheme();
+  const name = value ? AREAS[value] : 'Anywhere';
+  return (
+    <View style={{ gap: 9 }}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`Where: ${name}`}
+        accessibilityState={{ expanded: open }}
+        aria-expanded={open}
+        onPress={() => setOpen(!open)}
+        style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: Math.max(48, t.rem * 3), paddingHorizontal: t.rem * 0.9, borderRadius: 14, borderWidth: 1, borderColor: open ? t.accent : t.line, backgroundColor: t.surface }}
+      >
+        <T size="sm" color={t.muted}>
+          Where
+        </T>
+        <T size="sm" w={600} style={{ flex: 1 }}>
+          {name}
+        </T>
+        <Chevron open={open} />
+      </Pressable>
+      {open ? (
+        <Chips
+          label="Where"
+          options={[['', 'Anywhere'], ...areas.map((id): [Area, string] => [id, AREAS[id]])]}
+          value={value}
+          onChange={(id) => {
+            onChange(id);
+            setOpen(false);
+          }}
+        />
+      ) : null}
+    </View>
+  );
+}
+
 export function Opportunities() {
   const t = useTheme();
   const nav = useNav();
+  const { me } = useRecord();
   const { age, shows } = useSpaces();
   const all = useOpportunities(age);
   const [chosen, setKind] = useState<Kind | ''>('');
+  const [most, setMost] = useState(AT_ONCE);
   const kinds = (Object.keys(KINDS) as Kind[]).filter((k) => all.some((o) => o.kind === k));
   const kind = chosen && kinds.includes(chosen) ? chosen : '';
-  const shown = kind ? all.filter((o) => o.kind === kind) : all;
+  const area = areas.find((id) => id === me.area) ?? '';
+  const matches = all.filter((o) => (!kind || o.kind === kind) && isIn(o, area));
   const checkedOn = all.map((o) => o.checked).sort()[0];
   return (
     <>
-      {kinds.length > 1 ? <Chips label="Show" options={[['', 'All'], ...kinds.map((k): [Kind, string] => [k, KINDS[k]])]} value={kind} onChange={setKind} /> : null}
-      {shown.map((item) => (
+      {kinds.length > 1 ? (
+        <Chips
+          label="Show"
+          options={[['', 'All'], ...kinds.map((k): [Kind, string] => [k, KINDS[k]])]}
+          value={kind}
+          onChange={(id) => {
+            setKind(id);
+            setMost(AT_ONCE);
+          }}
+        />
+      ) : null}
+      <Where
+        value={area}
+        onChange={(id) => {
+          updateMe(({ area: _, ...rest }) => (id ? { ...rest, area: id } : rest));
+          setMost(AT_ONCE);
+        }}
+      />
+      {matches.slice(0, most).map((item) => (
         <OpportunityCard key={item.id} item={item} />
       ))}
-      {shown.length === 0 ? <T color={t.muted}>Nothing open here today.</T> : null}
+      {matches.length > most ? <Button kind="secondary" label="Show more" onPress={() => setMost(most + AT_ONCE)} /> : null}
+      {matches.length === 0 ? <T color={t.muted}>Nothing open here today.</T> : null}
       <Group title="More">
         {finders.map((finder) => (
           <LinkRow key={finder.name} name={finder.name} url={finder.url} text={finder.text} />
         ))}
       </Group>
       <Fine link={shows('articles') ? 'Check if a job is real' : undefined} onLink={() => nav.push({ name: 'article', id: 'is-this-job-real' })}>
-        {`${checkedOn ? `Checked on each organisation's own page on or after ${longDate(checkedOn)}. ` : ''}We leave out any we also find on LinkedIn, and nobody pays to be listed.`}
+        {`Looked up every day. ${checkedOn ? `Each was last checked where it is posted, on or after ${longDate(checkedOn)}. ` : ''}We leave out any we find on LinkedIn, and nobody pays to be listed.${all.some(isSchoolJob) ? ' School jobs come from Teaching Vacancies on GOV.UK, under the Open Government Licence v3.0.' : ''}`}
       </Fine>
     </>
   );

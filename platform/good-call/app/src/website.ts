@@ -31,7 +31,7 @@ export { lessons, nextSteps, stages, type Stage } from '../../../../apps/good-ca
 export { groupSlug, SITE_NAME, TAGLINE, type SetId } from '../../../../apps/good-call/src/lib/site';
 export { channels, isSection, SECTIONS, spaceOf, spaces, type Channel, type ChannelId, type Space, type SpaceId } from '../../../../apps/good-call/src/lib/spaces';
 export { articles, articlesIn, minutesToRead, type Article } from '../../../../apps/good-call/src/lib/articles';
-export { finders, KINDS, opportunities, type Kind, type Opportunity } from '../../../../apps/good-call/src/lib/opportunities';
+export { AREAS, factsOf, finders, isIn, isSchoolJob, KINDS, opportunities, type Area, type Kind, type Opportunity } from '../../../../apps/good-call/src/lib/opportunities';
 export { KIND_LOOK } from '../../../../apps/good-call/src/lib/kind-look';
 export { SCAM_GROUPS, SCAM_READERS, SCAMS_CHECKED, scams, scamSources, type Scam, type ScamGroup, type ScamReader } from '../../../../apps/good-call/src/lib/scam-library';
 export { care, COMMUNITY_AGE, rules, starters } from '../../../../apps/good-call/src/lib/community';

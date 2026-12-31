@@ -9,7 +9,7 @@ import Community from '../../../components/Community.astro';
 import GameList from '../../../components/GameList.astro';
 import { channels, spaces, type ChannelId, type Space } from '../../../lib/spaces';
 import { articlesIn } from '../../../lib/articles';
-import { KINDS, current, finders, type Kind } from '../../../lib/opportunities';
+import { AREAS, KINDS, current, isSchoolJob, finders, type Kind } from '../../../lib/opportunities';
 import { href } from '../../../lib/paths';
 
 export function getStaticPaths() {
@@ -48,6 +48,13 @@ const kinds = (Object.keys(KINDS) as Kind[]).filter((kind) => opportunities.some
               </button>
             ))}
           </div>
+          <label class="select-line">
+            Where
+            <select data-opp-area>
+              <option value="">Anywhere</option>
+              {Object.entries(AREAS).filter(([id]) => id !== 'uk').map(([id, area]) => <option value={id}>{area}</option>)}
+            </select>
+          </label>
           <ul class="opp-list" data-opp-list>
             {opportunities.map((item) => (
               <li>
@@ -55,6 +62,7 @@ const kinds = (Object.keys(KINDS) as Kind[]).filter((kind) => opportunities.some
               </li>
             ))}
           </ul>
+          <button type="button" class="btn ghost" data-opp-more hidden>Show more</button>
           <p class="no-results" data-opp-none role="status" hidden>Nothing open here today.</p>
           <section class="group" aria-labelledby="finders">
             <h2 id="finders">More</h2>
@@ -70,8 +78,14 @@ const kinds = (Object.keys(KINDS) as Kind[]).filter((kind) => opportunities.some
             </ul>
           </section>
           <p class="fine">
-            Checked on each organisation's own page on or after {checkedOn}. We leave out any we also find on LinkedIn, and nobody pays
-            to be listed. <a href={href('/articles/is-this-job-real/')}>Check if a job is real</a>
+            Looked up every day. Each was last checked where it is posted, on or after {checkedOn}. We leave out any we find on
+            LinkedIn, and nobody pays to be listed.{opportunities.some(isSchoolJob) && (
+              <>
+                {' '}School jobs come from <a href="https://teaching-vacancies.service.gov.uk/" target="_blank" rel="noopener noreferrer">Teaching Vacancies</a>, under
+                the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>.
+              </>
+            )}{' '}
+            <a href={href('/articles/is-this-job-real/')}>Check if a job is real</a>
           </p>
         </>
       )
