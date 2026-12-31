@@ -56,6 +56,7 @@ export function T({
   lines,
   max = MAX_SCALE,
   fit,
+  close,
   selectable,
   ...rest
 }: {
@@ -77,6 +78,8 @@ export function T({
   max?: number;
   /** For a name: the room it has, in points. It shrinks just enough to keep its longest word whole. */
   fit?: number;
+  /** Letters close together, even with roomy spacing: for a large name, which is easy to read already. */
+  close?: boolean;
   selectable?: boolean;
   accessibilityLabel?: string;
   accessible?: boolean;
@@ -86,8 +89,9 @@ export function T({
   onPress?: () => void;
 }) {
   const t = useTheme();
+  const ls = close ? -0.012 : t.ls;
   const full = textSize(t.size(size), lh ?? t.lh, Math.min(t.scale, max), Platform.OS === 'android');
-  const fontSize = fit && typeof children === 'string' ? wholeWords(full.fontSize, children, fit, t.ls) : full.fontSize;
+  const fontSize = fit && typeof children === 'string' ? wholeWords(full.fontSize, children, fit, ls) : full.fontSize;
   const lineHeight = fontSize === full.fontSize ? full.lineHeight : Math.ceil(fontSize * Math.max(lh ?? t.lh, LEXEND_HEIGHT));
   const textAlign = align ?? (reading && t.settings.align === 'justify' ? 'justify' : undefined);
   return (
@@ -101,7 +105,7 @@ export function T({
           color: color ?? t.ink,
           fontSize,
           lineHeight,
-          letterSpacing: fontSize * t.ls,
+          letterSpacing: fontSize * ls,
           textAlign,
         },
         t.font(w),
@@ -433,6 +437,7 @@ export function Field({ label, hint, onSubmit, ...props }: TextInputProps & { la
         </T>
       ) : null}
       <TextInput
+        keyboardAppearance={t.scheme}
         accessibilityLabel={label}
         accessibilityHint={hint}
         placeholderTextColor={t.muted}

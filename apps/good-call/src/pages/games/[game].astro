@@ -3,6 +3,7 @@
 // src/scripts/games.ts makes the questions and marks them, all on the device.
 import Base from '../../layouts/Base.astro';
 import SectionOff from '../../components/SectionOff.astro';
+import StageArt from '../../components/StageArt.astro';
 import '../../styles/spaces.css';
 import '../../styles/games.css';
 import { games, LEVELS, levels, type Game } from '../../lib/games/index';
@@ -31,9 +32,13 @@ const tips = game?.tips ?? ['Work out which kind of question it is before you st
     <a class="back-link" href={href('/spaces/work/games/')}>Games</a>
 
     <section class="game-intro" data-game-intro>
-      <span class="game-icon large" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={game?.icon ?? channels.games.icon} /></span>
-      <h1>{name}</h1>
-      <p class="lead">{blurb}</p>
+      <div class="stage hero">
+        <StageArt icon={game?.icon ?? channels.games.icon} />
+        <div class="stage-words">
+          <h1>{name}</h1>
+          <p>{blurb}</p>
+        </div>
+      </div>
       <p>{game?.why ?? 'Mixing the kinds is harder than doing one at a time, and it helps you remember for longer.'}{!game && <span data-reward>{` Finish a mix to collect ${POINTS.dailyMix} points, once a day.`}</span>}</p>
       <noscript><p class="notice">The games need JavaScript, because each question is made fresh on your device.</p></noscript>
       <form class="game-setup" data-game-setup hidden>
@@ -71,6 +76,16 @@ const tips = game?.tips ?? ['Work out which kind of question it is before you st
     </section>
 
     <div class="game-play" data-game-play hidden></div>
+    <!-- The top of the last screen: src/scripts/games.ts copies it and fills it in. -->
+    <template data-game-hero>
+      <div class="stage hero">
+        <StageArt eager />
+        <div class="stage-words">
+          <h2 tabindex="-1"></h2>
+          <p></p>
+        </div>
+      </div>
+    </template>
   </div>
   <script>
     import '../../scripts/spaces.ts';

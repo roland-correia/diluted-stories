@@ -1,16 +1,25 @@
 ---
+// An article in a list. Its picture is on the colour of `space`, or of the first space it
+// belongs to.
+import '../styles/banners.css';
 import { minutesToRead, type Article } from '../lib/articles';
+import { iconOf } from '../lib/module-icons';
 import { href } from '../lib/paths';
+import type { SpaceId } from '../lib/spaces';
 
 interface Props {
   article: Article;
+  space?: SpaceId;
 }
-const { article } = Astro.props;
+const { article, space = article.spaces[0] } = Astro.props;
 const minutes = minutesToRead(article);
 ---
 
-<a class="article-card" href={href(`/articles/${article.id}/`)} data-min-age={article.minAge}>
-  <b>{article.title}</b>
-  <span>{article.summary}</span>
+<a class:list={['article-card', `hue-${space}`]} href={href(`/articles/${article.id}/`)} data-min-age={article.minAge}>
+  <span class="article-top">
+    <span class="pic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={iconOf(article.icon)} /></span>
+    <b>{article.title}</b>
+  </span>
+  <span class="article-text">{article.summary}</span>
   <small>{minutes} min read</small>
 </a>

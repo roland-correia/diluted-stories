@@ -4,20 +4,21 @@
 import { Pressable, View } from 'react-native';
 import { useRecord } from '../learner';
 import { useNav } from '../nav';
-import { hue, mix, useTheme } from '../theme';
+import { hue, useTheme } from '../theme';
 import { spoken, T } from '../ui';
 import { channels, dayKey, dueSkills, games, LEVELS, type Game } from '../website';
 import { Tile } from './art';
+import { Banner, bannerOf } from './banners';
 import { Fine } from './cards';
 
-/** A game's icon: tinted in a list, solid for the mix and at the top of a game. */
-export function GameTile({ svg, size, solid }: { svg: string; size?: number; solid?: boolean }) {
+/** A game's icon, on Career's colour. */
+export function GameTile({ svg, size }: { svg: string; size?: number }) {
   const t = useTheme();
-  const { c, ink } = hue(t, 'work');
-  return <Tile svg={svg} color={solid ? c : mix(c, 13, t.surface)} ink={solid ? ink : c} size={size ?? t.rem * 3} />;
+  const { back, ink } = bannerOf('work');
+  return <Tile svg={svg} color={back} ink={ink} size={size ?? t.rem * 3} />;
 }
 
-function Card({ title, text, note, icon, strong, onPress }: { title: string; text: string; note?: string; icon: string; strong?: boolean; onPress: () => void }) {
+function Card({ title, text, note, icon, onPress }: { title: string; text: string; note?: string; icon: string; onPress: () => void }) {
   const t = useTheme();
   const { c } = hue(t, 'work');
   return (
@@ -25,14 +26,14 @@ function Card({ title, text, note, icon, strong, onPress }: { title: string; tex
       accessibilityRole="button"
       accessibilityLabel={spoken(title, text, note)}
       onPress={onPress}
-      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: t.rem * 0.9, padding: t.rem * 0.9, borderRadius: 18, borderWidth: 1, borderColor: pressed ? c : strong ? mix(c, 20, t.line) : t.line, backgroundColor: strong ? mix(c, 9, t.surface) : t.surface })}
+      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: t.rem * 0.9, padding: t.rem * 0.9, borderRadius: 20, borderWidth: 1, borderColor: pressed ? c : t.line, backgroundColor: t.surface, transform: [{ scale: pressed && !t.reduced ? 0.985 : 1 }] })}
     >
-      <GameTile svg={icon} solid={strong} />
+      <GameTile svg={icon} />
       <View style={{ flex: 1, gap: 2 }}>
         <T size="md" w={700} lh={1.3}>
           {title}
         </T>
-        <T size="sm" lh={1.5} color={strong ? t.ink : t.muted}>
+        <T size="sm" lh={1.5} color={t.muted}>
           {text}
         </T>
         {note ? (
@@ -60,7 +61,7 @@ export function GameList({ onResearch }: { onResearch?: () => void }) {
   const done = useRecord().games.mixes.includes(dayKey());
   return (
     <>
-      <Card strong title="Mix" text={done ? 'Done for today' : 'Five questions from five games'} icon={channels.games.icon} onPress={() => nav.push({ name: 'game', id: 'mix' })} />
+      <Banner small colours={bannerOf('work')} icon={channels.games.icon} title="Mix" text={done ? 'Done for today' : 'Five questions from five games'} onPress={() => nav.push({ name: 'game', id: 'mix' })} />
       {games.map((game) => (
         <GameCard key={game.id} game={game} />
       ))}

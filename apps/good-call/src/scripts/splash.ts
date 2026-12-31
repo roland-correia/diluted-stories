@@ -1,14 +1,17 @@
 // The opening screen (src/components/Splash.astro). The inline script in
 // Base.astro has already decided, before the page painted, whether to show it:
-// html.splash-on shows the animated mark, and html.splash-ask also asks for a name.
+// html.splash-on shows the animated mark, and html.splash-ask also asks for a name and a
+// date of birth. Only the age group is kept, with the day someone under 18 moves up to the
+// next one (src/lib/ages.ts).
 //
 // While it is open, everything behind it is made inert, so keyboard and screen
 // reader users stay on the screen in front of them. Once it closes, it sends
 // SPLASH_DONE, so achievements earned earlier are announced only when visible.
 
 import { still } from './motion';
-import { readProfile, updateProfile } from './store';
-import { isAgeBand } from '../lib/ages';
+import { birthFields } from './birth';
+import { readProfile, setAge, startWaiting, updateProfile, waiting } from './store';
+import { ageFrom } from '../lib/ages';
 
 export const SPLASH_DONE = 'gc:splash-done';
 
@@ -32,11 +35,14 @@ if (splash && root.classList.contains('splash-on')) {
   const form = splash.querySelector<HTMLFormElement>('[data-splash-form]')!;
   const input = form.querySelector<HTMLInputElement>('input[name="name"]')!;
   const error = form.querySelector<HTMLElement>('[data-splash-error]')!;
+  const young = splash.querySelector<HTMLElement>('[data-splash-young]')!;
+  const birthRoot = form.querySelector<HTMLElement>('[data-birth]')!;
+  const birth = birthFields(birthRoot);
 
-  // Someone who gave their name before ages were asked is only asked their age.
+  // Only what is missing is asked: someone whose age is known just gives their name.
   const known = readProfile();
   if (known.character.name) input.value = known.character.name;
-  if (known.age) form.querySelector<HTMLInputElement>(`input[name="age"][value="${known.age}"]`)!.checked = true;
+  birthRoot.hidden = Boolean(known.age);
 
   // Everything else on the page waits behind the opening screen.
   for (const el of Array.from(document.body.children) as HTMLElement[]) {
@@ -59,31 +65,53 @@ if (splash && root.classList.contains('splash-on')) {
   setTimeout(() => {
     if (!root.classList.contains('splash-ask')) return close();
     splash.classList.add('asking');
+    if (waiting()) return tooYoung();
     splash.setAttribute('aria-labelledby', 'splash-question');
     form.hidden = false;
-    if (input.value) form.querySelector<HTMLInputElement>('input[name="age"]')!.focus();
+    if (input.value) birth.focus();
     else input.focus();
   }, drawn);
+
+  /** The end of the way in for someone under 13, today at least. */
+  function tooYoung() {
+    form.hidden = true;
+    young.hidden = false;
+    splash!.setAttribute('aria-labelledby', 'splash-young');
+    young.querySelector<HTMLElement>('h2')!.focus({ preventScroll: true });
+    splash!.scrollTo({ top: 0 });
+  }
+  const wrong = (text: string) => {
+    error.textContent = text;
+    error.hidden = false;
+  };
+  form.addEventListener('input', () => (error.hidden = true));
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const name = input.value.replace(/\s+/g, ' ').trim().slice(0, 20);
     if (!name) {
       input.value = '';
+      wrong('Type your first name or a nickname.');
       input.focus();
       return;
     }
-    const age = new FormData(form).get('age');
-    if (!isAgeBand(age)) {
-      error.textContent = 'Choose your age group.';
-      error.hidden = false;
-      form.querySelector<HTMLInputElement>('input[name="age"]')!.focus();
+    const born = birthRoot.hidden ? undefined : birth.read();
+    if (!birthRoot.hidden && !born) {
+      wrong(birth.error());
+      birth.focus();
       return;
+    }
+    const age = born && ageFrom(born);
+    if (born && !age) {
+      // Too young. Another date can't be tried until tomorrow.
+      startWaiting();
+      birth.clear();
+      return tooYoung();
     }
     // src/scripts/ages.ts hears this, and shows what is written for their age.
     updateProfile((profile) => {
       profile.character.name = name;
-      profile.age = age;
+      if (age) setAge(profile, age);
     });
     close();
   });

@@ -12,6 +12,7 @@ import { Button, Kicker, T, TextButton } from '../ui';
 import { addToCalendar } from '../files';
 import { dayKey, spaceOf, tomorrowEvening } from '../website';
 import { Icon } from './art';
+import { bannerOf, Hero } from './banners';
 import { Scene } from './Scene';
 import { Chevron, Disclosure, openLink, Ticks, useToast, WEBSITE } from './shell';
 
@@ -323,6 +324,7 @@ export function StepFinish({
   full,
   questions,
   learned,
+  celebrate,
   onGoto,
   onRestart,
   onSpace,
@@ -332,6 +334,8 @@ export function StepFinish({
   questions: Scenario[];
   /** What to remember, for this person's age. */
   learned: string[];
+  /** Something was answered on this visit. */
+  celebrate: boolean;
   onGoto: (question: string) => void;
   /** Clears this module's answers. Left out where they can't be. */
   onRestart?: () => void;
@@ -339,7 +343,7 @@ export function StepFinish({
   onSpace?: () => void;
 }) {
   const t = useTheme();
-  const { progress } = useRecord();
+  const { progress, me } = useRecord();
   const answers = questions.map((q) => progress[q.id]);
   const answered = answers.filter(Boolean).length;
   const left = questions.length - answered;
@@ -348,9 +352,17 @@ export function StepFinish({
   return (
     <View style={{ gap: t.rem * 1.25 }}>
       <View style={{ gap: t.rem * 0.6 }}>
-        <Kicker>{left === 0 ? 'Module complete' : 'Not finished yet'}</Kicker>
-        <StepHeading display>{module.name}</StepHeading>
-        <T color={t.muted}>{left > 0 ? `${left} ${left === 1 ? 'question' : 'questions'} left` : `${good} good ${good === 1 ? 'call' : 'calls'} out of ${questions.length}`}</T>
+        {left === 0 ? (
+          <Hero celebrate={celebrate} colours={bannerOf(module.space)} face={me.character.cast} kicker="Module complete" title={module.name} text={`${good} good ${good === 1 ? 'call' : 'calls'} out of ${questions.length}`} />
+        ) : (
+          <>
+            <Kicker>Not finished yet</Kicker>
+            <StepHeading display>{module.name}</StepHeading>
+            <T color={t.muted}>
+              {left} {left === 1 ? 'question' : 'questions'} left
+            </T>
+          </>
+        )}
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.rem * 0.45 }}>
           {questions.map((q, i) => (
             <Pressable key={q.id} accessibilityRole="button" accessibilityLabel={`${q.title}: ${answers[i] ? calls[answers[i].call].label : 'not answered'}`} onPress={() => onGoto(q.id)} hitSlop={3}>

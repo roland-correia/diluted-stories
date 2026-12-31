@@ -1,0 +1,26 @@
+---
+// What is behind the words on anything with the class "stage" (styles/banners.css): a
+// circle, a ring, and someone standing on the bottom edge, or an icon. It is decoration,
+// so screen readers skip it. With no face or icon, src/scripts/mine.ts draws the visitor.
+import '../styles/banners.css';
+import { artOf } from '../scripts/avatar';
+
+interface Props {
+  face?: string;
+  icon?: string;
+  eager?: boolean;
+}
+const { face, icon, eager } = Astro.props;
+---
+
+<span class="stage-art" aria-hidden="true">
+  <span class="stage-figure">
+    {
+      icon ? (
+        <svg viewBox="0 0 24 24" set:html={icon} />
+      ) : (
+        <img src={face && artOf(face)} data-me={face ? undefined : ''} alt="" width="200" height="200" loading={eager ? undefined : 'lazy'} decoding="async" />
+      )
+    }
+  </span>
+</span>

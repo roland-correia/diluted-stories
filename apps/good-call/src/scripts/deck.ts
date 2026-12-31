@@ -18,7 +18,9 @@
 import { AGE_EVENT } from './ages';
 import { still } from './motion';
 import { readProgress, clearAnswers, callLabels, PROGRESS_EVENT, CALL_EVENT, THINK_EVENT, type Call } from './progress';
-import { moduleStates, updateProfile, visitorAge } from './store';
+import { moduleStates, readProfile, updateProfile, visitorAge } from './store';
+import { artOf } from './avatar';
+import { celebrate } from './confetti';
 import { POINTS } from '../lib/game';
 import { drawScenes } from './scene';
 
@@ -187,11 +189,23 @@ function setUpDeck(deck: HTMLElement) {
 
   // ---------------------------------------------------------------- the last screen
 
+  /** Whether anything has been answered on this visit. */
+  let answeredNow = false;
+  finish.querySelector<HTMLImageElement>('img[data-me]')!.src = artOf(readProfile().character.cast);
+
   function renderFinish() {
     const progress = readProgress();
     const answers = ids.map((id) => progress[id]).filter(Boolean);
     const good = answers.filter((answer) => answer.call === 'best').length;
     const left = ids.length - answers.length;
+    // Finished: the visitor on the space's colour, and paper falling, if it was just now.
+    const top = finish.querySelector<HTMLElement>('[data-finish-top]')!;
+    top.classList.toggle('stage', left === 0);
+    top.classList.toggle('hero', left === 0);
+    if (left === 0 && answeredNow) {
+      answeredNow = false;
+      celebrate(top);
+    }
     finish.querySelector<HTMLElement>('[data-finish-kicker]')!.textContent = left === 0 ? 'Module complete' : 'Not finished yet';
     finish.querySelector<HTMLElement>('[data-finish-score]')!.textContent =
       left > 0 ? `${left} ${left === 1 ? 'question' : 'questions'} left` : `${good} good ${good === 1 ? 'call' : 'calls'} out of ${ids.length}`;
@@ -247,6 +261,7 @@ function setUpDeck(deck: HTMLElement) {
 
   // "+10" floats up from the points counter, which then gives a little bump.
   document.addEventListener(CALL_EVENT, (event) => {
+    answeredNow = true;
     if (!pointsChip || still()) return;
     const fly = document.createElement('span');
     fly.className = 'fly';

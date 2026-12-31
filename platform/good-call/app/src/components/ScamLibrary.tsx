@@ -34,7 +34,7 @@ export function ScamLibrary({ scam: opened }: { scam?: string }) {
   return (
     <>
       {shows('articles') ? <Feature urgent title="Has it just happened?" text="Call your bank on 159 now" onPress={() => nav.push({ name: 'article', id: 'first-hour-after-a-scam' })} /> : null}
-      <SearchBox label="Search the scam library" placeholder="Try parcel or crypto" value={query} onChange={setQuery} />
+      <SearchBox label="Search the scam library" placeholder="Try parcel" value={query} onChange={setQuery} />
       {/* While searching, the results come straight after the search box. A chosen reader stays on show. */}
       {!terms.length || reader ? <Chips label="For" options={[['', 'Everyone'], ...(Object.keys(SCAM_READERS) as ScamReader[]).map((id): [ScamReader, string] => [id, SCAM_READERS[id]])]} value={reader} onChange={setReader} /> : null}
       <View>

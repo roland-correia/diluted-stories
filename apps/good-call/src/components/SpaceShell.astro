@@ -2,6 +2,7 @@
 // The frame around every page of a space (src/pages/spaces/[space]/): its name, its tabs,
 // then the page. On a wide screen the other spaces are down the side. Sections a visitor
 // has switched off are left out before the page paints (src/lib/spaces.ts, sectionsCss).
+import '../styles/banners.css';
 import '../styles/spaces.css';
 import AgeGate from './AgeGate.astro';
 import SectionOff from './SectionOff.astro';
@@ -41,6 +42,7 @@ const off = channel && isSection(channel) ? channel : undefined;
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
       </a>
       <h1>{space.name}{channel && <span class="visually-hidden">: {channels[channel].name}</span>}</h1>
+      <button type="button" class="iconbtn round" data-open-settings aria-haspopup="dialog" aria-label="Settings">Aa</button>
     </header>
     <nav class="tabs" aria-label={space.name}>
       <ul>

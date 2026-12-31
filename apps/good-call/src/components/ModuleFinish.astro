@@ -3,6 +3,7 @@
 // "When ..., I will ...". Planning the moment makes following through far more likely (see
 // docs/learning-science.md). The plan is saved in this browser only, and Home asks how it
 // went on the next visit (src/scripts/habits.ts).
+import StageArt from './StageArt.astro';
 import { agesText } from '../lib/ages';
 import { factFor } from '../lib/facts';
 import { cuesFor, teachingOf } from '../lib/modules';
@@ -30,9 +31,14 @@ const learned = learnedByAge(takeawaysFor(module.set, module.id, [...bySlug.keys
 
 <div class="step-finish">
   <header class="finish-head">
-    <p class="kicker" data-finish-kicker>Module complete</p>
-    <h2 class="display" tabindex="-1">{module.name}</h2>
-    <p class="finish-score" data-finish-score></p>
+    <div class:list={['finish-top', `hue-${module.space}`]} data-finish-top>
+      <StageArt />
+      <div class="stage-words">
+        <p class="kicker" data-finish-kicker>Module complete</p>
+        <h2 class="display" tabindex="-1">{module.name}</h2>
+        <p class="finish-score" data-finish-score></p>
+      </div>
+    </div>
     <ul class="marks" aria-label="Your answers">
       {
         module.scenarios.map((entry) => (

@@ -2,20 +2,24 @@
 // Search: every module, article, scam and game, found by its words. A module is also found
 // by its questions' titles, so "hug" finds Touch and "tantrum" finds a toddler's Feelings;
 // only the titles written for the visitor's age count. It runs in the browser
-// (src/scripts/search.ts); nothing is sent anywhere.
+// (src/scripts/search.ts); nothing is sent anywhere. Until something is typed, there is a
+// wall of everything to open, by colour and face (src/lib/explore.ts).
 import Base from '../layouts/Base.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import GameCard from '../components/GameCard.astro';
 import ModuleCard from '../components/ModuleCard.astro';
+import StageArt from '../components/StageArt.astro';
 import '../styles/spaces.css';
 import { AGE_BANDS, suits } from '../lib/ages';
 import { articles } from '../lib/articles';
+import { bannerStyle, GREEN } from '../lib/banners';
+import { wall, type Tile } from '../lib/explore';
 import { games } from '../lib/games/index';
 import { href } from '../lib/paths';
 import { SCAM_GROUPS, scams } from '../lib/scam-library';
 import { getModules, type Module } from '../lib/scenarios';
-import { sets } from '../lib/site';
-import { spaceOf } from '../lib/spaces';
+import { groupSlug, sets } from '../lib/site';
+import { isSection, spaceOf } from '../lib/spaces';
 
 const modules = await getModules();
 // The titles and topics of a module's questions, for each age.
@@ -29,14 +33,16 @@ const titles = (module: Module) =>
         .join(' '),
     ]),
   );
-const suggestions = [
-  { word: 'interview' },
-  { word: 'scams' },
-  { word: 'friends' },
-  { word: 'consent' },
-  { word: 'racism' },
-  { word: 'toddler', ages: '18' },
-];
+// What there is to open before anything is typed: a wall of tiles for each age group, as
+// neither the page nor its order can wait for a script. Groups that would be the same share one.
+const walls: { ages: string; tiles: Tile[] }[] = [];
+for (const { age } of AGE_BANDS) {
+  const tiles = wall((tile) => spaceOf(tile.space).minAge <= age && (!tile.group || modules.some((module) => module.set === tile.group && module.ages.includes(age))));
+  const same = walls.find((other) => other.tiles.map((tile) => tile.id).join() === tiles.map((tile) => tile.id).join());
+  if (same) same.ages += ` ${age}`;
+  else walls.push({ ages: String(age), tiles });
+}
+const linkOf = ({ space, group, channel }: Tile) => href(channel ? `/spaces/${space}/${channel}/` : `/spaces/${space}/#${groupSlug(group!)}`);
 ---
 
 <Base title="Search" description="Search every Good Call module, article, scam and game." path="/search/" tab="search">
@@ -45,18 +51,8 @@ const suggestions = [
   <form class="search" role="search" action="" method="get" data-search-form>
     <label for="search-input" class="visually-hidden">Search Good Call</label>
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.2"></circle><path d="M15.6 15.6L20 20"></path></svg>
-    <input id="search-input" type="search" name="q" placeholder="Try hug, parcel or CV" autocomplete="off" enterkeyhint="search" data-search />
+    <input id="search-input" type="search" name="q" placeholder="Try hug or CV" autocomplete="off" enterkeyhint="search" data-search />
   </form>
-
-  <div class="chips" role="group" aria-label="Suggestions" data-suggestions>
-    {
-      suggestions.map(({ word, ages }) => (
-        <button type="button" class="chip" data-suggest={word} data-ages={ages}>
-          {word[0].toUpperCase() + word.slice(1)}
-        </button>
-      ))
-    }
-  </div>
 
   <p class="visually-hidden" data-search-count role="status"></p>
 
@@ -120,7 +116,34 @@ const suggestions = [
     </section>
   </div>
 
-  <p class="no-results" data-no-results hidden>Nothing found. Try another word.</p>
+  <p class="no-results" data-no-results hidden>Nothing found. Try another word, or pick something below.</p>
+
+  <div class="explore" data-explore>
+    <button type="button" class="stage small" style={bannerStyle(GREEN)} data-surprise>
+      <StageArt eager />
+      <span class="stage-words">
+        <b class="stage-name">Surprise me</b>
+        <span class="stage-text">Opens a module picked at random</span>
+      </span>
+    </button>
+    <section class="group" aria-labelledby="explore-title">
+      <h2 id="explore-title">Explore</h2>
+      {
+        walls.map(({ ages, tiles }) => (
+          <ul class="wall" data-ages={ages}>
+            {tiles.map((tile) => (
+              <li data-section={tile.channel && isSection(tile.channel) ? tile.channel : undefined}>
+                <a class:list={['stage', 'tile', `hue-${tile.space}`]} href={linkOf(tile)}>
+                  <StageArt face={tile.face} icon={tile.icon} />
+                  <b>{tile.name}</b>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </section>
+  </div>
 
   <script>
     import '../scripts/mine.ts';

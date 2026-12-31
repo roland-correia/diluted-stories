@@ -131,9 +131,9 @@ The icon is the website's own speech bubble and tick. `node tools/icons/make.mjs
 privacy answers and the steps to publish are in [`store/`](store/README.md).
 
 What the app does:
-- **Starting:** use it with no account (choose a name and an age group; everything
+- **Starting:** use it with no account (give a name and a date of birth; everything
   for that age is open, and everything stays on the phone), or join a class with its
-  code, a first name and initial, and an age band. A pupil who signed out or changed
+  code, a first name and initial, and a date of birth. A pupil who signed out or changed
   phone gets a return code from their teacher, which opens their own account again.
 - **Spaces and modules:** Home lists the spaces, a space lists its modules, and each shows
   only what suits the pupil's age, school and class. Modules not open yet say so.
@@ -211,13 +211,14 @@ has asked for less motion. The UI shows no numbering.
 | `client/src/text-scale.ts` | How text and grids grow with the phone's text size setting: one rule for both phones. |
 | `app/` | The Expo app (iPhone, Android, web), with its EAS build profiles in `app/eas.json`. |
 | `store/` | The store listing, privacy answers, a draft privacy notice for the app, and what's left before submitting. |
-| `test/` | 165 tests on Node's own test runner, including the SQL migrations and their row-level security, run in PGlite, and 200 pupils at once over real HTTP. |
+| `test/` | 175 tests on Node's own test runner, including the SQL migrations and their row-level security, run in PGlite, and 200 pupils at once over real HTTP. |
 
 ## How it keeps people safe
 
-**Privacy.** A pupil gives a first name and initial and picks an age band. No date
-of birth, email or phone number is ever asked for. Using it alone needs no account at
-all. Staff give a name, an email address and a password; the password is kept only
+**Privacy.** A pupil gives a first name and initial. The app asks for a date of birth,
+works out the age band on the phone and sends only the band; the date is not kept, and no
+email or phone number is ever asked for. Using it alone needs no account at all: the phone
+keeps the age group and, under 18, the day it changes. Staff give a name, an email address and a password; the password is kept only
 as a scrypt hash, and invitation, reset and return codes only as hashes. Anyone can
 download or delete their own data (`GET /v1/me/export`, `DELETE /v1/me`), and an
 admin can download or delete the whole school's.
@@ -385,8 +386,8 @@ invitations, new flags), and Google, Microsoft or Apple sign-in. Rate limits are
 - The Anthropic provider has not been called: there is no key, and the SDK isn't
   installed. The gateway around it is tested with a stand-in model.
 - Since the change to spaces, the app has been tried in its web version (`npm run screens`,
-  and at iPad widths) and in Expo Go on the iPhone 18 Pro simulator: Home, a space, a
-  module's first screen and a question. The version before it was also tried by hand on the
+  and on a wide screen) and in Expo Go on the iPhone 18 Pro simulator: Home, Search, a space,
+  Profile, changing age with a date of birth, and Journey. The version before spaces was also tried by hand on the
   iPad Pro 11-inch simulator and an Android 16 emulator (a Pixel 8), including answering
   offline, the Back button and twice the text size; those need doing again. It hasn't run
   on a real phone, or as an EAS build, yet.

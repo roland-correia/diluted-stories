@@ -62,5 +62,37 @@
   {
     "id": "moustache",
     "label": "Bald, with a grey moustache and a red bow tie"
+  },
+  {
+    "id": "ponytail",
+    "label": "High ponytail and a yellow hoodie"
+  },
+  {
+    "id": "cap",
+    "label": "Blue cap and a coral T-shirt"
+  },
+  {
+    "id": "boxbraids",
+    "label": "Box braids and a turquoise top"
+  },
+  {
+    "id": "cornrows",
+    "label": "Cornrows and a purple hoodie"
+  },
+  {
+    "id": "quiff",
+    "label": "Dark quiff and a green varsity jacket"
+  },
+  {
+    "id": "topknot",
+    "label": "Top knot, round glasses and a red polo neck"
+  },
+  {
+    "id": "buzz",
+    "label": "Buzz cut and an orange jumper"
+  },
+  {
+    "id": "shag",
+    "label": "Shaggy pink hair and a blue striped top"
   }
 ]

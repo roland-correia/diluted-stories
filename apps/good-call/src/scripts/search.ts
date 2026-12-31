@@ -1,16 +1,17 @@
 // The Search tab. Everything is already on the page with its searchable words; this shows
-// what matches. The search is kept in the address (?q=...), so it survives a reload and the
+// what matches, and the wall of tiles when nothing does. The search is kept in the address (?q=...), so it survives a reload and the
 // browser's Back button. Nothing is sent anywhere.
 
 import { AGE_EVENT } from './ages';
-import { visitorAge } from './store';
+import { moduleStates, visitorAge } from './store';
 
 const form = document.querySelector<HTMLFormElement>('[data-search-form]');
 
 if (form) {
   const input = form.querySelector<HTMLInputElement>('[data-search]')!;
-  const suggestions = document.querySelector<HTMLElement>('[data-suggestions]')!;
+  const explore = document.querySelector<HTMLElement>('[data-explore]')!;
   const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-result-group]'));
+  const results = document.querySelector<HTMLElement>('[data-results]')!;
   const none = document.querySelector<HTMLElement>('[data-no-results]')!;
   const count = document.querySelector<HTMLElement>('[data-search-count]')!;
 
@@ -48,7 +49,8 @@ if (form) {
       if (match && !off.includes(item.closest<HTMLElement>('[data-section]')?.dataset.section ?? '-')) shown += 1;
     }
     groups.forEach((group) => (group.hidden = !group.querySelector('[data-words]:not([hidden])')));
-    suggestions.hidden = terms.length > 0;
+    results.hidden = shown === 0;
+    explore.hidden = shown > 0;
     none.hidden = terms.length === 0 || shown > 0;
     count.textContent = terms.length === 0 ? '' : `${shown} ${shown === 1 ? 'result' : 'results'}`;
     history.replaceState(null, '', query ? `?${new URLSearchParams({ q: query })}` : location.pathname);
@@ -61,12 +63,12 @@ if (form) {
     // Closes the on-screen keyboard so the results can be seen.
     input.blur();
   });
-  suggestions.addEventListener('click', (event) => {
-    const chip = (event.target as HTMLElement).closest<HTMLElement>('[data-suggest]');
-    if (!chip) return;
-    input.value = chip.dataset.suggest!;
-    apply();
-    input.focus();
+  // Any module for their age that isn't finished; once they all are, any of them.
+  explore.querySelector('[data-surprise]')!.addEventListener('click', () => {
+    const all = moduleStates();
+    const fresh = all.filter((state) => !state.complete);
+    const from = fresh.length ? fresh : all;
+    if (from.length) location.href = from[Math.floor(Math.random() * from.length)].module.path;
   });
   document.addEventListener(AGE_EVENT, () => {
     build();

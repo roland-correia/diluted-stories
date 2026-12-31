@@ -2,6 +2,9 @@
 // One opportunity. src/scripts/spaces.ts adds how long is left, and removes it once the
 // deadline has passed. Closed, it shows what helps someone decide whether to look: what,
 // who, where and how long is left. The rest is a tap away.
+import '../styles/banners.css';
+import { iconOf } from '../lib/module-icons';
+import { KIND_LOOK } from '../lib/kind-look';
 import { KINDS, type Opportunity } from '../lib/opportunities';
 
 interface Props {
@@ -10,6 +13,7 @@ interface Props {
   level?: 'h2' | 'h3';
 }
 const { item, level: Heading = 'h3' } = Astro.props;
+const look = KIND_LOOK[item.kind];
 const opens = item.opens
   ? new Date(item.opens).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/London' })
   : undefined;
@@ -17,12 +21,15 @@ const opens = item.opens
 
 <details class="opp" data-opp={item.kind} data-closes={item.closes} data-opens={item.opens} data-min-age={item.minAge}>
   <summary>
-    <Heading class="opp-title">{item.title}</Heading>
-    <span class="opp-org">{item.org}</span>
-    <span class="opp-place">{item.place}</span>
-    <span class="opp-top">
-      <span class="tag">{KINDS[item.kind]}</span>
-      <span class="opp-left" data-left hidden></span>
+    <span class:list={['pic', `hue-${look.colour}`]} aria-hidden="true"><svg viewBox="0 0 24 24" set:html={iconOf(look.icon)} /></span>
+    <span class="opp-main">
+      <Heading class="opp-title">{item.title}</Heading>
+      <span class="opp-org">{item.org}</span>
+      <span class="opp-place">{item.place}</span>
+      <span class="opp-top">
+        <span class="tag">{KINDS[item.kind]}</span>
+        <span class="opp-left" data-left hidden></span>
+      </span>
     </span>
   </summary>
   <div class="opp-body">

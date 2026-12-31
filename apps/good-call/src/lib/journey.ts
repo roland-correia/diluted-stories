@@ -124,6 +124,16 @@ export const stages: Stage[] = [
     changed: 'You choose a space, then a module inside it. Courses are gone, and so are the separate pages that listed them. New characters, a new logo and clearer colours came with it.',
     why: 'The same module could be reached from three different lists, and it was hard to tell them apart. Now there is one way in. We cut repeated questions and explanations, gave everything a shorter name, and show only what suits your age.',
   },
+  {
+    date: '2026-12-31',
+    title: 'More colour, more faces',
+    shots: [
+      { file: 'm14-home', alt: 'The home page: a greeting beside a character, a banner to carry on with a module, and a bright banner with a face for each space.' },
+      { file: 'm14-search', alt: 'The Search page: a Surprise me banner above a wall of coloured tiles, most with a face.' },
+    ],
+    changed: 'Every space has its own bright colour and someone standing in it. Search opens on a wall of tiles, finishing a module drops a little confetti, and your age comes from your date of birth.',
+    why: 'The last version was tidy but plain, and Search was an empty page. Colour and faces make places easier to recognise, and the pages are just as short. Choosing an age used to take one tap, so anyone could be 18.',
+  },
 ];
 
 export const lessons: { title: string; text: string }[] = [

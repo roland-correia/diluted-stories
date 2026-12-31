@@ -1,0 +1,32 @@
+---
+// A date of birth, in three plain boxes, as GOV.UK asks for one, and how old it makes
+// someone, so a slip is easy to see. Used on the opening screen and to change age on
+// Profile; src/scripts/birth.ts reads it. The app's is components/Birth.tsx.
+interface Props {
+  /** For the ids: two of these can be on one page. */
+  id: string;
+  /** Said under the boxes until there is an age to show. */
+  note: string;
+}
+const { id, note } = Astro.props;
+const boxes = [
+  { part: 'day', label: 'Day', length: 2 },
+  { part: 'month', label: 'Month', length: 2 },
+  { part: 'year', label: 'Year', length: 4 },
+];
+---
+
+<fieldset class="birth" data-birth aria-describedby={`${id}-note`}>
+  <legend>Date of birth</legend>
+  <div class="birth-boxes">
+    {
+      boxes.map(({ part, label, length }) => (
+        <label class={part}>
+          <span>{label}</span>
+          <input type="text" inputmode="numeric" maxlength={length} autocomplete={`bday-${part}`} data-birth-part={part} />
+        </label>
+      ))
+    }
+  </div>
+  <p class="birth-note" id={`${id}-note`} role="status" data-birth-note data-note={note}>{note}</p>
+</fieldset>

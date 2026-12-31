@@ -74,6 +74,8 @@ export async function launch() {
       await c('Network.enable');
       await c('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: width < 700 });
       await c('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: dark ? 'dark' : 'light' }, { name: 'prefers-reduced-motion', value: reduced ? 'reduce' : 'no-preference' }] });
+      // A phone's page grows its own window when something is too wide, so checks compare with the size asked for.
+      await c('Page.addScriptToEvaluateOnNewDocument', { source: `window.WIDTH=${width}` });
       if (age !== null)
         await c('Page.addScriptToEvaluateOnNewDocument', { source: `if(location.protocol!=='about:'&&!localStorage.getItem('gc-profile')){localStorage.setItem('gc-profile',${JSON.stringify(JSON.stringify({ character: { name, cast: 'braids', background: 0 }, age }))});${Object.keys(settings).length ? `localStorage.setItem('gc-settings',${JSON.stringify(JSON.stringify(settings))})` : ''}}` });
       const P = {

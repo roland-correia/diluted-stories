@@ -1,6 +1,7 @@
 ---
 // A game in a list. src/scripts/game-cards.ts adds the visitor's level, and whether
 // something is due to come back.
+import '../styles/banners.css';
 import '../styles/games.css';
 import type { Game } from '../lib/games/index';
 import { href } from '../lib/paths';
@@ -12,7 +13,7 @@ const { game } = Astro.props;
 ---
 
 <a class="game-card hue-work" href={href(`/games/${game.id}/`)} data-game-card={game.id}>
-  <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={game.icon} /></span>
+  <span class="pic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={game.icon} /></span>
   <span class="game-card-text">
     <b>{game.name}</b>
     <span>{game.blurb}</span>

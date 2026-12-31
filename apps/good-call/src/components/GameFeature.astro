@@ -1,15 +1,15 @@
 ---
-// The day's mix of games, as one card. src/scripts/game-cards.ts says when it is done.
-import '../styles/games.css';
+// The day's mix of games, as a banner. src/scripts/game-cards.ts says when it is done.
+import StageArt from './StageArt.astro';
 import { channels } from '../lib/spaces';
 import { href } from '../lib/paths';
 ---
 
-<a class="mix-card hue-work" href={href('/games/mix/')} data-section="games">
-  <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={channels.games.icon} /></span>
-  <span class="game-card-text">
-    <b>Mix</b>
-    <span data-mix-state>Five questions from five games</span>
+<a class="stage small hue-work" href={href('/games/mix/')} data-section="games">
+  <StageArt icon={channels.games.icon} />
+  <span class="stage-words">
+    <b class="stage-name">Mix</b>
+    <span class="stage-text" data-mix-state>Five questions from five games</span>
   </span>
 </a>
 <script>

@@ -5,6 +5,7 @@
 // specialist to review it first (infant safety, health, anything that could do harm if wrong).
 // To add one: write it here, list its sources, and set `checked` to today.
 
+import type { IconId } from './module-icons';
 import type { SpaceId } from './spaces';
 
 export interface Part {
@@ -18,6 +19,8 @@ export interface Part {
 
 export interface Article {
   id: string;
+  /** Its picture in a list, on its space's colour (src/lib/module-icons.ts). */
+  icon: IconId;
   title: string;
   /** One or two sentences: the whole point, for people who read no further. */
   summary: string;
@@ -40,6 +43,7 @@ const all: Article[] = [
   // ------------------------------------------------------------ work
   {
     id: 'disability-confident-badge',
+    icon: 'tick',
     title: 'What a Disability Confident badge tells you, and what it does not',
     summary: 'The badge shows an employer has signed up to a government scheme. It is a reason to ask good questions, not a promise about the job.',
     spaces: ['work', 'equality'],
@@ -84,6 +88,7 @@ const all: Article[] = [
   },
   {
     id: 'adjustments-and-access-to-work',
+    icon: 'sliders',
     title: 'Adjustments and Access to Work: what you can ask for',
     summary: 'Your employer must make reasonable adjustments. Access to Work is a separate grant that can pay for more. You can ask for both.',
     spaces: ['work', 'equality'],
@@ -132,6 +137,7 @@ const all: Article[] = [
   },
   {
     id: 'is-this-job-real',
+    icon: 'work',
     title: 'Is this job real? Check before you apply',
     summary: 'Job scams copy real companies. A few minutes of checking protects your money, your documents and your bank account.',
     spaces: ['work', 'money'],
@@ -177,6 +183,7 @@ const all: Article[] = [
 
   {
     id: 'practice-for-tests',
+    icon: 'checklist',
     title: "What practice can do for employers' tests, and what it can't",
     summary: 'Practising the real kind of question helps. General brain training mostly makes you better at brain training. Here is what the research supports, and how our games use it.',
     spaces: ['work'],
@@ -238,6 +245,7 @@ const all: Article[] = [
   // ------------------------------------------------------------ money
   {
     id: 'why-anyone-can-be-scammed',
+    icon: 'hook',
     title: 'Why anyone can be scammed',
     summary: 'Scams work on feelings, not on intelligence. Once you know the feeling they are pushing, the trick is easier to see.',
     spaces: ['money'],
@@ -277,6 +285,7 @@ const all: Article[] = [
   },
   {
     id: 'first-hour-after-a-scam',
+    icon: 'clock',
     title: 'If you have just been scammed: what to do first',
     summary: 'Call your bank now, on 159 or the number on your card. Then change your passwords, and then report it.',
     spaces: ['money'],
@@ -328,6 +337,7 @@ const all: Article[] = [
   },
   {
     id: 'ai-voices-and-faces',
+    icon: 'sparkle',
     title: 'AI voices and faces: check the request, not the picture',
     summary: 'Fakes can now look and sound perfect. So stop looking for mistakes, and look at what you are being asked to do.',
     spaces: ['money', 'relationships'],
@@ -366,6 +376,7 @@ const all: Article[] = [
   // ------------------------------------------------------------ parenting
   {
     id: 'screens-under-five',
+    icon: 'phone',
     title: 'Screens under five: what the new guidance says',
     summary: 'For two to five year olds, aim for no more than an hour a day. Under two, keep screens for things you do together.',
     spaces: ['parenting'],
@@ -404,6 +415,7 @@ const all: Article[] = [
   },
   {
     id: 'talking-toys',
+    icon: 'message',
     title: 'Talking toys with AI: what to check before you buy',
     summary: 'Avoid them for under-fives. For older children, check who made it, what it records and what you can control, and use it together.',
     spaces: ['parenting'],
@@ -444,6 +456,7 @@ const all: Article[] = [
   },
   {
     id: 'toddler-tantrums',
+    icon: 'feeling',
     title: 'When a toddler loses it: what helps, and what to avoid',
     summary: 'Tantrums are normal and they pass. Staying calm and keeping to what you said helps more than anything clever.',
     spaces: ['parenting'],
@@ -484,6 +497,7 @@ const all: Article[] = [
   },
   {
     id: 'baby-monitors',
+    icon: 'video',
     title: 'Baby monitors: what they can and cannot do',
     summary: 'A monitor can give you peace of mind. There is no research showing that one prevents sudden infant death, so safer sleep still comes first.',
     spaces: ['parenting'],
@@ -517,6 +531,7 @@ const all: Article[] = [
   // ------------------------------------------------------------ relationships and online life
   {
     id: 'social-media-under-16',
+    icon: 'shout',
     title: 'Social media and under-16s: what the draft rules would change',
     summary: 'The government wants social media accounts to be for people aged 16 and over from 26 May 2027. Parliament has not approved it yet.',
     spaces: ['relationships', 'parenting'],
@@ -563,6 +578,7 @@ const all: Article[] = [
   },
   {
     id: 'chatbots-as-company',
+    icon: 'hello',
     title: 'Chatbots as company: what the research found',
     summary: 'Most children in the UK have used an AI chatbot. A smaller number use one for company. Here is how to think about it, and how to talk about it.',
     spaces: ['relationships', 'parenting'],
@@ -615,6 +631,7 @@ const all: Article[] = [
   // ------------------------------------------------------------ fairness and equality
   {
     id: 'reporting-hate-crime',
+    icon: 'shield',
     title: 'Reporting a hate crime: what counts and how to do it',
     summary: 'If someone commits a crime against you because of who you are, it can be recorded as a hate crime. You do not need proof of why they did it to report it.',
     spaces: ['equality'],

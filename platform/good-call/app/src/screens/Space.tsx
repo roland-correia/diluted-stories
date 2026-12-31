@@ -4,8 +4,9 @@
 
 import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { ArticleCard, Chips, Fine, Group, ModuleCard, SpaceTile } from '../components/cards';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ArticleCard, Chips, Fine, GroupCard, ModuleCard, SpaceTile } from '../components/cards';
 import { Community } from '../components/Community';
 import { GameList } from '../components/GameCards';
 import { LibraryNotice } from '../components/LibraryNotice';
@@ -15,6 +16,7 @@ import { Footer, RoundButton, TabBar, useOpenSettings } from '../components/shel
 import { updateMe, useRecord } from '../learner';
 import { useLibrary } from '../library';
 import { useNav } from '../nav';
+import { useModuleStates } from '../progress';
 import { useSession } from '../session';
 import { useSpaces } from '../spaces';
 import { hue, useSettings, useTheme } from '../theme';
@@ -29,27 +31,34 @@ export function SpaceScreen({ id, channel, group, scam }: { id: SpaceId; channel
   const { status } = useLibrary();
   const { width } = useWindowDimensions();
   const room = useRoom();
+  const insets = useSafeAreaInsets();
   const { open, tabsOf, channelsOf, read, shows } = useSpaces();
   const space = open.find((s) => s.id === id);
   const wide = width >= 960;
   const back = () => (nav.canGoBack ? nav.back() : nav.reset({ name: 'tabs', tab: 'home' }));
   const go = (to: SpaceId, ch?: ChannelId) => nav.replace({ name: 'space', id: to, channel: ch });
   const tabs = <TabBar current="home" onTab={(tab) => nav.reset({ name: 'tabs', tab })} />;
-  const head = (name: string) => (
-    <View style={{ width: '100%', maxWidth: wide ? undefined : COLUMN + t.rem * 2.3, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: t.rem * 0.75, minHeight: t.rem * 4, paddingHorizontal: t.rem * 1.15 }}>
-      <RoundButton label="Back" icon="back" onPress={back} />
-      <View style={{ flex: 1 }}>
-        <T size="2xl" w={700} lh={1.2} header fit={room - t.rem * 8}>
-          {name}
-        </T>
+  // The bar is the space's own colour, up behind the clock.
+  const head = (of?: Space) => (
+    <View style={{ paddingTop: insets.top, backgroundColor: of?.banner.back ?? t.ground }}>
+      {of ? <StatusBar style={of.banner.ink === '#ffffff' ? 'light' : 'dark'} /> : null}
+      <View style={{ width: '100%', maxWidth: wide ? t.rem * 64 : COLUMN + t.rem * 2.3, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: t.rem * 0.75, minHeight: t.rem * 4.2, paddingHorizontal: t.rem * 1.15 }}>
+        <RoundButton label="Back" icon="back" onPress={back} />
+        <View style={{ flex: 1 }}>
+          {of ? (
+            <T size="2xl" w={800} lh={1.2} header color={of.banner.ink} fit={room - t.rem * 7} close>
+              {of.name}
+            </T>
+          ) : null}
+        </View>
+        <RoundButton label="Settings" text="Aa" onPress={openSettings} />
       </View>
-      <RoundButton label="Settings" text="Aa" onPress={openSettings} />
     </View>
   );
 
   if (!space) {
     return (
-      <Screen edges={['top', 'left', 'right']} header={head('')} bottom={tabs}>
+      <Screen edges={['left', 'right']} header={head()} bottom={tabs}>
         {status === 'loading' ? <LibraryNotice /> : <NotForYou free={profile?.mode === 'trial'} />}
       </Screen>
     );
@@ -64,7 +73,7 @@ export function SpaceScreen({ id, channel, group, scam }: { id: SpaceId; channel
   let page: ReactNode;
   if (off) page = <SectionOff id={off} />;
   else if (!current) page = <Modules key={space.id} space={space} group={group} />;
-  else if (current === 'articles') page = read(articlesIn(space.id)).map((article) => <ArticleCard key={article.id} article={article} />);
+  else if (current === 'articles') page = read(articlesIn(space.id)).map((article) => <ArticleCard key={article.id} article={article} space={space.id} />);
   else if (current === 'games') page = <GameList onResearch={research} />;
   else if (current === 'opportunities') page = <Opportunities />;
   else if (current === 'library') page = <ScamLibrary scam={scam} />;
@@ -80,9 +89,9 @@ export function SpaceScreen({ id, channel, group, scam }: { id: SpaceId; channel
 
   if (wide) {
     return (
-      <SafeAreaView style={{ flex: 1, backgroundColor: t.ground }} edges={['top', 'left', 'right']}>
+      <SafeAreaView style={{ flex: 1, backgroundColor: t.ground }} edges={['left', 'right']}>
+        {head(space)}
         <View style={{ flex: 1, width: '100%', maxWidth: t.rem * 64, alignSelf: 'center' }}>
-          {head(space.name)}
           <View style={{ flex: 1, flexDirection: 'row' }}>
             <ScrollView style={{ flexGrow: 0, width: t.rem * 15 }} contentContainerStyle={{ padding: t.rem, gap: 4 }}>
               {open.map((item) => (
@@ -104,10 +113,10 @@ export function SpaceScreen({ id, channel, group, scam }: { id: SpaceId; channel
   return (
     <Screen
       key={`${space.id}/${current}`}
-      edges={['top', 'left', 'right']}
+      edges={['left', 'right']}
       header={
         <>
-          {head(space.name)}
+          {head(space)}
           <View style={{ width: '100%', maxWidth: COLUMN + t.rem * 2.3, alignSelf: 'center' }}>{channelTabs}</View>
         </>
       }
@@ -125,7 +134,6 @@ export function NotForYou({ free }: { free: boolean }) {
     <>
       <Title>{free ? "This isn't for your age group" : "This isn't open to you"}</Title>
       <Button label="Back to Home" onPress={() => nav.reset({ name: 'tabs', tab: 'home' })} />
-      {free ? <Button kind="secondary" label="Change my age" onPress={() => nav.reset({ name: 'tabs', tab: 'profile', focus: 'settings' })} /> : null}
     </>
   );
 }
@@ -160,10 +168,10 @@ export function SectionOff({ id }: { id: ChannelId }) {
 // ---------------------------------------------------------------- its modules
 
 function Modules({ space, group: asked }: { space: Space; group?: string }) {
-  const t = useTheme();
   const { me } = useRecord();
   const library = useLibrary();
   const groups = library.groupsIn(space.id);
+  const states = useModuleStates();
   // A child's age stays the same from one visit to the next, so Parenting remembers it.
   const remembers = space.id === 'parenting';
   const [chosen, setChosen] = useState(asked ?? (remembers ? (me.parenting ?? '') : ''));
@@ -179,13 +187,11 @@ function Modules({ space, group: asked }: { space: Space; group?: string }) {
       {groups
         .filter((g) => !group || g.id === group)
         .map((g) => (
-          <Group key={g.id} title={g.name}>
-            <View style={{ gap: t.rem * 0.6 }}>
-              {g.modules.map((module) => (
-                <ModuleCard key={module.key} module={module} locked={!module.open} />
-              ))}
-            </View>
-          </Group>
+          <GroupCard key={g.id} group={g} total={g.modules.length} done={g.modules.filter((module) => states.get(module.key)?.complete).length}>
+            {g.modules.map((module) => (
+              <ModuleCard key={module.key} module={module} locked={!module.open} row />
+            ))}
+          </GroupCard>
         ))}
       {space.note ? <Fine>{space.note}</Fine> : null}
     </>

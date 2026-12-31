@@ -23,9 +23,11 @@ interface Props {
   chrome?: 'app' | 'bare';
   /** On 'app' pages, which tab to mark as the current one. */
   tab?: Tab;
+  /** False on pages about Good Call, for anyone to read: a parent or a teacher isn't asked their name and age. */
+  asks?: boolean;
 }
 
-const { title, description = DESCRIPTION, path, chrome = 'app', tab } = Astro.props;
+const { title, description = DESCRIPTION, path, chrome = 'app', tab, asks = true } = Astro.props;
 const pageTitle = path === '/' ? `${SITE_NAME}: practise the call before it counts` : `${title} | ${SITE_NAME}`;
 const canonical = absolute(path);
 const sectionIds = SECTIONS.map((section) => section.id);
@@ -81,25 +83,36 @@ const sectionIds = SECTIONS.map((section) => section.id);
       The opening screen (src/components/Splash.astro), decided before the page paints:
       - shown when arriving from outside Good Call (another site, a link, a new tab),
         but not when moving between its own pages;
-      - and always, with a question, until the visitor has told us their name and age.
+      - and always, with a question, until the visitor has given their name and date of
+        birth, except on pages about Good Call.
       If this browser blocks storage, the name could never be saved, so it does not ask.
+      On a 16th or 18th birthday the visitor moves up a group (ageNow in src/lib/ages.ts).
       The age group also goes on <html> as data-age (13, 16 or 18), so only what is written
       for it is shown, from the first paint (src/lib/ages.ts).
     -->
-    <script is:inline define:vars={{ base: import.meta.env.BASE_URL.replace(/\/$/, '') }}>
+    <script is:inline define:vars={{ base: import.meta.env.BASE_URL.replace(/\/$/, ''), asks }}>
       try {
         var profile = JSON.parse(localStorage.getItem('gc-profile') || '{}');
         var named = Boolean(profile.character && String(profile.character.name || '').trim());
         var ages = { '13to15': 13, '16to17': 16, adult: 18 };
-        var aged = Object.prototype.hasOwnProperty.call(ages, profile.age);
-        if (aged) document.documentElement.setAttribute('data-age', String(ages[profile.age]));
+        var band = profile.age;
+        var aged = Object.prototype.hasOwnProperty.call(ages, band);
+        var until = String(profile.until || '');
+        var now = new Date();
+        var today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+        while (aged && band !== 'adult' && until && until <= today) {
+          band = band === '13to15' ? '16to17' : 'adult';
+          until = Number(until.slice(0, 4)) + 2 + until.slice(4);
+        }
+        if (aged) document.documentElement.setAttribute('data-age', String(ages[band]));
         var inside = false;
         try {
           var from = new URL(document.referrer);
           inside = from.origin === location.origin && from.pathname.indexOf(base + '/') === 0;
         } catch (e) {}
-        if (!inside || !named || !aged) document.documentElement.classList.add('splash-on');
-        if (!named || !aged) document.documentElement.classList.add('splash-ask');
+        var ask = asks && (!named || !aged);
+        if (!inside || ask) document.documentElement.classList.add('splash-on');
+        if (ask) document.documentElement.classList.add('splash-ask');
       } catch (e) {}
     </script>
   </head>

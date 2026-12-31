@@ -1,23 +1,25 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 import { Mark } from '../components/art';
+import { BirthFields, birthOf, noBirth } from '../components/Birth';
 import { client, messageFor, saveProfile, type AgeBand, type Profile } from '../api';
 import { getRecord, updateMe } from '../learner';
 import { useNav } from '../nav';
 import { useSession } from '../session';
 import { useTheme } from '../theme';
-import { Body, Button, Choice, Field, Notice, Screen, TextButton, Title } from '../ui';
+import { Body, Button, Field, Notice, Screen, TextButton, Title } from '../ui';
+import { ageFrom, birthError } from '../website';
 
-const bands: { value: AgeBand; label: string }[] = [
-  { value: 'under13', label: 'Under 13' },
-  { value: '13to15', label: '13 to 15' },
-  { value: '16to17', label: '16 or 17' },
-];
+/** The group a class is told, from a date of birth. The oldest a pupil can be is 16 to 17: a class code never makes an adult. */
+function bandOf(born: Date): AgeBand {
+  const age = ageFrom(born)?.age;
+  return age === 'adult' ? '16to17' : (age ?? 'under13');
+}
 
 const messages: Record<string, string> = {
   unknown_class_code: "That code doesn't match a class. Check it with your teacher.",
   class_code_changed: 'Your teacher has made a new code for this class. Ask them for the new one.',
-  invalid_field: 'Check the code, your name and your age.',
+  invalid_field: 'Check the code, your name and your date of birth.',
 };
 
 /** Joining a class for the first time, or coming back to an account with a code from the teacher. */
@@ -76,12 +78,15 @@ function JoinClass({ onReturn }: { onReturn: () => void }) {
   const session = useSession();
   const [code, setCode] = useState('');
   const [name, setName] = useState('');
-  const [band, setBand] = useState<AgeBand | null>(null);
+  const [birth, setBirth] = useState(noBirth);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
   async function join() {
-    if (!code.trim() || !name.trim() || !band) return setError('Fill in the code, your name and your age.');
+    if (!code.trim() || !name.trim()) return setError('Fill in the code and your name.');
+    const born = birthOf(birth);
+    if (!born) return setError(birthError(birth));
+    const band = bandOf(born);
     setBusy(true);
     setError('');
     try {
@@ -105,7 +110,7 @@ function JoinClass({ onReturn }: { onReturn: () => void }) {
       <Title>Join your class</Title>
       <Field label="Class code" hint="Six letters and numbers, from your teacher" value={code} onChangeText={(v) => setCode(v.toUpperCase())} autoCapitalize="characters" autoCorrect={false} maxLength={12} />
       <Field label="First name and initial" value={name} onChangeText={setName} placeholder="For example, Sam K" autoCorrect={false} maxLength={30} />
-      <Choice label="How old are you?" options={bands} value={band} onChange={setBand} />
+      <BirthFields value={birth} onChange={(value) => (setBirth(value), setError(''))} note="Your school sees your age group, not the date" />
       {error ? <Notice role="alert">{error}</Notice> : null}
       <Button label={busy ? 'Joining…' : 'Join'} onPress={join} disabled={busy} />
       <TextButton label="I've joined before" hint="Open your account again with a code from your teacher" onPress={onReturn} />

@@ -249,12 +249,13 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 .tabbar li { flex: 1; }
 .tabbar a {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem;
-  min-height: 3.4rem; border-radius: var(--r-sm); text-decoration: none; color: var(--muted); font-size: var(--t-xs); font-weight: 600;
+  min-height: 3.6rem; border-radius: var(--r-sm); text-decoration: none; color: var(--muted); font-size: var(--t-xs); font-weight: 600;
 }
 .tabbar a svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .tabbar a:hover { color: var(--ink); }
 .tabbar a[aria-current='page'] { color: var(--accent); font-weight: 700; }
-.tabbar a[aria-current='page'] svg { stroke-width: 2.4; }
+.tabbar a svg { box-sizing: content-box; padding: 0.15rem 0.95rem; border-radius: 999px; }
+.tabbar a[aria-current='page'] svg { stroke-width: 2.2; background: color-mix(in srgb, var(--accent) 20%, var(--surface)); }
 
 /* ==========================================================================
    BUTTONS: one filled button on a screen, for the thing to do next.
@@ -353,26 +354,35 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
    PROFILE: character, stats, achievements
    ========================================================================== */
 .me { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; text-align: center; }
-.me .avatar-slot { width: 9rem; height: 9rem; }
+.me .portrait { width: 100%; }
 
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; list-style: none; padding: 0; }
-.stat { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.9rem 1rem; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); }
-.stat b { font-size: var(--t-lg); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; list-style: none; padding: 0; }
+/* Each number in its own colour: a space's, or the one points and good calls have everywhere. */
+.stat { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.9rem 1rem; border-radius: 20px; background: color-mix(in srgb, var(--c) 13%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 26%, var(--surface)); }
+.stat.points { --c: var(--gold); --c-ink: var(--ground); }
+.stat.good { --c: var(--accent); --c-ink: var(--accent-ink); }
+.stat b { font-size: min(var(--t-xl), 7vw); font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .stat small { color: var(--muted); font-size: var(--t-sm); }
+@media (max-width: 24rem) { html[data-size='lg'] .stat { padding-inline: 0.75rem; } }
 .stat.wide { grid-column: 1 / -1; }
 .stat-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
-.stat-icon { width: 1.4rem; height: 1.4rem; margin-bottom: 0.2rem; fill: none; stroke: var(--accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.stat.points .stat-icon { stroke: var(--gold); }
+.stat-icon { flex: none; width: 2.3rem; height: 2.3rem; margin-bottom: 0.35rem; padding: 0.48rem; border-radius: 0.75rem; background: var(--c); fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 .badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.6rem, 1fr)); gap: 0.7rem; list-style: none; padding: 0; }
-.badge-card { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; padding: 1rem 0.7rem; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); text-align: center; }
+.badge-card { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; padding: 1rem 0.7rem; border-radius: 18px; background: color-mix(in srgb, #ffc845 18%, var(--surface)); border: 1px solid color-mix(in srgb, #ffc845 45%, var(--surface)); text-align: center; }
 .badge-card b { font-size: var(--t-sm); line-height: 1.25; }
 .badge-card small { color: var(--muted); font-size: var(--t-xs); line-height: 1.4; }
-.badge-icon { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--gold-soft); color: var(--gold); }
+.badge-icon { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: #ffc845; color: #2b1d00; }
 .badge-icon svg { width: 1.7rem; height: 1.7rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.badge-card.locked { background: none; }
+.badge-card.locked { background: none; border-color: var(--line); }
 .badge-card.locked .badge-icon { background: var(--surface-2); color: var(--muted); }
 .badge-card.locked b { color: var(--muted); }
+/* Settings: the age group, and the button that asks for a date of birth to change it. */
+.age-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.2rem; padding: 0.5rem 0.6rem 0.5rem 1rem; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
+.age-row[hidden] { display: none; }
+.age-row small { display: block; color: var(--muted); font-size: var(--t-sm); line-height: 1.35; }
+.age-row b { display: block; line-height: 1.35; }
+
 /* Earned ones and the next few; the rest wait behind "Show all" (src/scripts/profile.ts). */
 .badges.few > li[data-later] { display: none; }
 
@@ -571,7 +581,9 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 /* ---------------------------------------------------------------- a module's last screen */
 .step-finish { display: flex; flex-direction: column; gap: 1.5rem; }
 .finish-head { display: flex; flex-direction: column; gap: 0.6rem; }
-.finish-score { color: var(--muted); }
+.finish-top:not(.stage) .stage-art { display: none; }
+.finish-top:not(.stage) .stage-words { width: auto; min-height: 0; padding: 0; gap: 0.6rem; }
+.finish-top:not(.stage) .finish-score { color: var(--muted); }
 /* A mark for each question, leading back to it. */
 .marks { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; padding: 0; }
 .marks a {
@@ -771,16 +783,6 @@ html[data-bg='dark'] .chat { --theirs: #2a3331; --theirs-ink: #f2f5f3; --head: v
    ========================================================================== */
 .avatar-slot { display: block; border-radius: 50%; overflow: hidden; }
 .avatar-slot svg { width: 100%; height: 100%; display: block; border-radius: 50%; }
-.hello { display: flex; align-items: center; gap: 1rem; }
-.hello .avatar-slot { flex: none; width: 5rem; height: 5rem; }
-.hello h1 { font-size: var(--t-xl); overflow-wrap: anywhere; }
-.hello h1 small { display: block; color: var(--muted); font-size: var(--t-base); font-weight: 600; letter-spacing: 0; }
-.hello-text { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; min-width: 0; }
-@media (max-width: 22rem) { .hello .avatar-slot { width: 4.25rem; height: 4.25rem; } .hello h1 { font-size: var(--t-lg); } }
-.today { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2rem; text-decoration: none; font-size: var(--t-sm); color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
-.today .ring { width: 1.35rem; height: 1.35rem; --c: var(--accent); --c-ink: var(--accent-ink); }
-.today .ring.done::after { width: 0.32rem; height: 0.6rem; }
-
 .checkin { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.1rem; border-radius: var(--r-lg); background: var(--accent-soft); }
 .checkin h2 { font-size: var(--t-base); }
 .checkin-habit { font-size: var(--t-lg); font-weight: 600; line-height: 1.3; }
@@ -933,7 +935,7 @@ html[data-rewards='hide'] :is(.chip-points, .reader-points, .why-points, .stat.s
 /* ==========================================================================
    OPENING SCREEN (src/components/Splash.astro, src/scripts/splash.ts)
    The Good Call mark draws itself: the speech bubble, then the tick. On a first
-   visit it then asks for the visitor's name. It only shows when JavaScript has
+   visit it then asks for the visitor's name and date of birth. It only shows when JavaScript has
    added html.splash-on (see Base.astro), so without JavaScript it never appears.
    Both paths of the mark use pathLength="100", so the drawing always ends exactly closed.
    ========================================================================== */
@@ -959,12 +961,29 @@ html.splash-on .splash {
   font-size: var(--t-base); text-align: center;
 }
 .splash-form input[type='text']:focus { outline: 3px solid var(--accent); outline-offset: 2px; }
-/* The age group: the same choices as the reading settings (.seg), centred. */
-.splash-age { display: flex; flex-direction: column; }
-.splash-age legend { width: 100%; text-align: center; font-size: var(--t-md); }
-/* One row of three that stays put when one is chosen and gains its tick. */
-.splash-age .seg span, .age-setting .seg span { padding: 0.3rem 0.4rem; }
-.splash-error { color: var(--risky-ink); }
+.splash-form .fine a { color: inherit; text-underline-offset: 3px; }
+/* Someone under 13: who to talk to. */
+[data-splash-young] { text-align: center; }
+[data-splash-young][hidden], .splash-form[hidden] { display: none; }
+.splash-help { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; padding: 1rem; border-radius: 18px; background: var(--accent-soft); }
+.splash-help a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; text-underline-offset: 4px; }
+.splash-error, .form-error { padding: 0.7rem 0.9rem; border-radius: var(--r-sm); background: var(--risky-bg); color: var(--risky-ink); font-size: var(--t-sm); font-weight: 600; line-height: 1.45; }
+.splash-form .splash-error, dialog.confirm .form-error { color: var(--risky-ink); }
+
+/* A date of birth, in three boxes (src/components/BirthFields.astro). */
+.birth { display: flex; flex-direction: column; min-width: 0; }
+.birth[hidden] { display: none; }
+.birth legend { margin-bottom: 0.45rem; font-weight: 600; font-size: var(--t-base); }
+.birth-boxes { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 0.65rem; }
+.birth-boxes label { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; color: var(--muted); font-size: var(--t-sm); line-height: 1.3; }
+.birth-boxes input[type='text'] {
+  width: 100%; min-height: 3.3rem; padding: 0 0.4rem; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font-size: var(--t-md); font-weight: 600; text-align: center; font-variant-numeric: tabular-nums;
+}
+.birth-boxes input:focus { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* The line is always there, so nothing jumps when the age appears. */
+.birth .birth-note { min-height: 1.6rem; margin-top: 0.5rem; color: var(--muted); font-size: var(--t-sm); }
+.birth .birth-note.known { color: var(--accent); font-weight: 700; }
 @keyframes splash-draw { to { stroke-dashoffset: 0; } }
 @keyframes splash-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes splash-out { to { opacity: 0; visibility: hidden; } }
@@ -990,7 +1009,6 @@ html[data-age='16'] li:has(> [data-min-age='18']) {
   display: none; flex-direction: column; align-items: center; gap: 0.9rem; width: min(26rem, calc(100% - 2.5rem)); margin: 3rem auto 0; text-align: center;
 }
 .age-gate h1 { font-size: var(--t-xl); }
-.age-gate .textbtn { align-self: center; }
 html[data-age='13'] .age-gate:not([data-for~='13']),
 html[data-age='16'] .age-gate:not([data-for~='16']),
 html[data-age='18'] .age-gate:not([data-for~='18']),

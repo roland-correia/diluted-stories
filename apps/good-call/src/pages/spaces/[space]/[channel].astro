@@ -30,7 +30,7 @@ const kinds = (Object.keys(KINDS) as Kind[]).filter((kind) => opportunities.some
         <ul class="article-list">
           {articlesIn(space.id).map((article) => (
             <li data-min-age={article.minAge}>
-              <ArticleCard article={article} />
+              <ArticleCard article={article} space={space.id} />
             </li>
           ))}
         </ul>

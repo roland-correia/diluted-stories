@@ -1,7 +1,10 @@
+import '../server/scripts/website-hooks.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { cleanOpportunities, newestCheck, openTo, timeLeft } from '../client/src/opportunities.ts';
-import { opportunities } from '../../../apps/good-call/src/lib/opportunities.ts';
+import { lib } from '../server/scripts/website-content.ts';
+
+const { opportunities } = await lib('opportunities.ts');
 
 const one = { ...opportunities[0], id: 'one', opens: undefined, minAge: 16, closes: '2027-01-07T23:59:00Z' };
 const at = (text: string) => new Date(text).getTime();

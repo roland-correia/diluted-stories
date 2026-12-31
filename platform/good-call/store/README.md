@@ -32,7 +32,7 @@ Short, realistic scenarios for school, made for pupils, with no ads and no track
 > answers are only shown to them as part of the whole class, unless your school
 > has chosen otherwise.
 >
-> Or start on your own, with no account. Choose your age group and everything
+> Or start on your own, with no account. Give your date of birth and everything
 > written for it is open. Your answers and progress stay on your phone.
 >
 > Teachers sign in to make classes, open modules when they're ready and see how

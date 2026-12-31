@@ -4,10 +4,10 @@
 
 import { longestWord } from '../../../client/src/text-scale';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { AccessibilityInfo, Animated, Easing, Keyboard, Linking, Modal, Platform, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Keyboard, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { catalogue } from '../content';
-import { useSettings, useTheme, type ReadingSettings } from '../theme';
+import { mix, useSettings, useTheme, type ReadingSettings } from '../theme';
 import { Button, COLUMN, T } from '../ui';
 import { useNav } from '../nav';
 import { speak, stopSpeaking, useVoiceStatus } from '../voice';
@@ -23,7 +23,8 @@ export function Sheet({ open, onClose, title, children, footer }: { open: boolea
   const { height } = useWindowDimensions();
   return (
     <Modal visible={open} transparent animationType={t.reduced ? 'none' : 'slide'} onRequestClose={onClose} statusBarTranslucent>
-      <View style={{ flex: 1, justifyContent: 'flex-end' }}>
+      {/* Rises above the keyboard, as pages do (ui.tsx), so a box in it is never covered. */}
+      <KeyboardAvoidingView style={{ flex: 1, justifyContent: 'flex-end' }} behavior={Platform.OS === 'web' ? undefined : 'padding'}>
         <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(5, 6, 2, 0.55)' }} />
         <View
           accessibilityViewIsModal
@@ -32,6 +33,7 @@ export function Sheet({ open, onClose, title, children, footer }: { open: boolea
             borderTopLeftRadius: 24,
             borderTopRightRadius: 24,
             maxHeight: height * 0.9,
+            flexShrink: 1,
             width: '100%',
             maxWidth: COLUMN + 40,
             alignSelf: 'center',
@@ -49,7 +51,7 @@ export function Sheet({ open, onClose, title, children, footer }: { open: boolea
           </ScrollView>
           {footer ? <View style={{ paddingHorizontal: t.rem * 1.15, paddingTop: 8 }}>{footer}</View> : null}
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
@@ -571,7 +573,9 @@ export function TabBar({ current, onTab }: { current?: Tab; onTab: (tab: Tab) =>
               onPress={() => onTab(item.tab)}
               style={{ flex: 1, minHeight: 56, borderRadius: 12, alignItems: 'center', justifyContent: 'center', gap: 2 }}
             >
-              <Icon name={item.icon} size={26} color={on ? t.accent : t.muted} width={1.9} />
+              <View style={{ width: t.rem * 3.4, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? mix(t.accent, 18, t.surface) : 'transparent' }}>
+                <Icon name={item.icon} size={25} color={on ? t.accent : t.muted} width={on ? 2.2 : 1.9} />
+              </View>
               <T size="xs" w={600} lh={1.2} lines={1} max={labelScale} fit={labelRoom(item.label)} color={on ? t.accent : t.muted}>
                 {item.label}
               </T>
@@ -590,14 +594,13 @@ export const WEBSITE = 'https://dilutedstories.com/projects/good-call';
 /** Opens a page in the browser. */
 export const openLink = (url: string) => Linking.openURL(url).catch(() => undefined);
 
-/** The website's footer: About opens here, and the other pages in the browser. */
+/** The website's footer: About and Journey open here, and the other pages in the browser. */
 export function Footer() {
   const t = useTheme();
   const nav = useNav();
   const links: [string, string][] = [
     ['Parents', `${WEBSITE}/parents/`],
     ['Schools', `${WEBSITE}/schools/`],
-    ['Journey', `${WEBSITE}/journey/`],
     ['Accessibility', `${WEBSITE}/accessibility/`],
     ['Privacy', `${WEBSITE}/privacy/`],
     ['Cookies', 'https://dilutedstories.com/cookies/'],
@@ -614,6 +617,7 @@ export function Footer() {
     <View style={{ marginTop: t.rem, paddingTop: t.rem, borderTopWidth: 1, borderTopColor: t.line, gap: 6, alignItems: 'center' }}>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 18 }}>
         {link('About', () => nav.push({ name: 'about' }))}
+        {link('Journey', () => nav.push({ name: 'journey' }))}
         {links.map(([label, url]) => link(label, () => openLink(url), 'opens in your browser'))}
       </View>
       <T size="sm" color={t.muted} align="center">
@@ -651,15 +655,15 @@ export function Disclosure({ summary, children, open: initial = false }: { summa
   );
 }
 
-/** The website's list with a tick before each item. */
-export function Ticks({ items }: { items: string[] }) {
+/** The website's list with a tick before each item, or with `plain`, a dot. */
+export function Ticks({ items, plain }: { items: string[]; plain?: boolean }) {
   const t = useTheme();
   return (
     <View style={{ gap: 10 }}>
       {items.map((item) => (
         <View key={item} style={{ flexDirection: 'row', gap: 11 }}>
           <T w={800} color={t.accent}>
-            ✓
+            {plain ? '•' : '✓'}
           </T>
           <T reading style={{ flex: 1 }}>
             {item}

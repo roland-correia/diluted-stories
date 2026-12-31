@@ -155,8 +155,11 @@ function Deck({ module, file, full }: { module: LibraryModule; file: GroupFile; 
   // ---------------------------------------------------------------- a call
   const [fly, setFly] = useState<{ n: number; key: number } | null>(null);
   const flyV = useRef(new Animated.Value(0)).current;
+  /** Whether anything has been answered on this visit: paper falls at the end only then. */
+  const [answeredNow, setAnsweredNow] = useState(false);
   const onCall = useCallback(
     (call: Call) => {
+      setAnsweredNow(true);
       stopSpeaking();
       if (t.reduced) return;
       setFly({ n: POINTS[call], key: Date.now() });
@@ -344,6 +347,7 @@ function Deck({ module, file, full }: { module: LibraryModule; file: GroupFile; 
                 full={full}
                 questions={questions}
                 learned={learned.map((lesson) => lesson.text)}
+                celebrate={answeredNow}
                 onGoto={goTo}
                 onSpace={complete && !following ? undefined : backToSpace}
                 // A class keeps the first answers, so only someone learning on their own can clear them.
