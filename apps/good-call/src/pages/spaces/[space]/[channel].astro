@@ -58,7 +58,7 @@ const kinds = (Object.keys(KINDS) as Kind[]).filter((kind) => opportunities.some
           <ul class="opp-list" data-opp-list>
             {opportunities.map((item) => (
               <li>
-                <OpportunityCard item={item} />
+                <OpportunityCard item={item} level="h2" />
               </li>
             ))}
           </ul>

@@ -11,6 +11,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
+    "check-pages": "node scripts/check-pages.mjs",
     "check-opportunities": "node scripts/check-opportunities.mjs",
     "find-opportunities": "node finder/find.ts"
   },

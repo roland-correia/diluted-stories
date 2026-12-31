@@ -26,7 +26,7 @@ const blurb = game?.blurb ?? 'Five questions from five different games. What you
 const tips = game?.tips ?? ['Work out which kind of question it is before you start.', 'Read the explanation, even when you were right.', 'A missed day costs nothing. Come back when you can.'];
 ---
 
-<Base title={name} description={`${blurb} ${game?.why ?? ''}`.trim()} path={`/games/${game?.id ?? 'mix'}/`} tab="home">
+<Base title={name} description={`${blurb} ${game?.why ?? ''}`.trim()} path={`/games/${game?.id ?? 'mix'}/`} tab="home" space="work">
   <SectionOff id="games" name="Games" />
   <div class="game hue-work" data-section="games" data-game={game?.id ?? 'mix'}>
     <a class="back-link" href={href('/spaces/work/games/')}>Games</a>

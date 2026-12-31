@@ -12,9 +12,9 @@ import TabBar, { type Tab } from '../components/TabBar.astro';
 import Catalogue from '../components/Catalogue.astro';
 import Footer from '../components/Footer.astro';
 import Splash from '../components/Splash.astro';
-import { SITE_NAME, DESCRIPTION } from '../lib/site';
+import { SITE_NAME, DESCRIPTION, TAGLINE } from '../lib/site';
 import { href, absolute } from '../lib/paths';
-import { huesCss, SECTIONS, sectionsCss } from '../lib/spaces';
+import { huesCss, SECTIONS, sectionsCss, spaces, type SpaceId } from '../lib/spaces';
 
 interface Props {
   title: string;
@@ -24,13 +24,16 @@ interface Props {
   chrome?: 'app' | 'bare';
   /** On 'app' pages, which tab to mark as the current one. */
   tab?: Tab;
+  /** Whose picture shows when a link to this page is shared. A space's own pages don't need to say. */
+  space?: SpaceId;
   /** False on pages about Good Call, for anyone to read: a parent or a teacher isn't asked their name and age. */
   asks?: boolean;
 }
 
-const { title, description = DESCRIPTION, path, chrome = 'app', tab, asks = true } = Astro.props;
+const { title, description = DESCRIPTION, path, chrome = 'app', tab, asks = true, space = path.match(/^\/spaces\/(\w+)\//)?.[1] } = Astro.props;
 const pageTitle = path === '/' ? `${SITE_NAME}: practise the call before it counts` : `${title} | ${SITE_NAME}`;
 const canonical = absolute(path);
+const shared = spaces.find(({ id }) => id === space);
 const sectionIds = SECTIONS.map((section) => section.id);
 ---
 
@@ -52,6 +55,12 @@ const sectionIds = SECTIONS.map((section) => section.id);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <!-- Drawn by tools/share/make.mjs. -->
+    <meta property="og:image" content={absolute(`/share/${shared?.id ?? 'good-call'}.png`)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={shared ? `${SITE_NAME}: ${shared.name}. ${shared.blurb}.` : `${SITE_NAME}. ${TAGLINE}`} />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Each space's colour, and the sections switched off under Aa (src/lib/spaces.ts). -->
     <style is:inline set:html={huesCss + sectionsCss} />

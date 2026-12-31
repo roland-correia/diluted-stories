@@ -31,6 +31,7 @@ Stop it with `Ctrl+C`. `npm run dev` also shows **draft** scenarios.
 | `npm run dev` | Live preview while you write. Drafts are visible. |
 | `npm run check` | Type-checks the code. Run it before you commit. |
 | `npm run build` | Builds the real site into `dist/`. Drafts are left out. |
+| `npm run check-pages` | Reads every built page: its title, headings, sharing picture, and that each link within the site leads somewhere. GitHub runs it on each pull request. |
 | `npm run find-opportunities` | Looks for opportunities, checks them and writes the list. It runs by itself every day: see [`finder/README.md`](finder/README.md). |
 | `npm run check-opportunities` | Reads the links in the articles, the scam library and the opportunities a person chose, and says what has closed, broken or changed. |
 | `npm run preview` | Serves what `build` produced. |
@@ -300,6 +301,8 @@ as the British Dyslexia Association recommends; "Justified" is an option in the 
   only. Text on every one of them passes WCAG AA.
 - **The logo** is two paths, a speech bubble and a tick, in `src/lib/logo.ts`. The favicon, the app icons and the
   app's opening image are all drawn from them: `node tools/icons/make.mjs`.
+- **The picture shown when a link is shared**, one for each space and one for the rest: after changing a
+  space's name, words, colour or drawing, run `node tools/share/make.mjs`.
 
 ## Character, points, streaks and achievements
 
@@ -353,7 +356,7 @@ src/scripts/             splash.ts (opening), mine.ts (what depends on the visit
                          deck.ts (the reader), scenario.ts (make the call), habits.ts, listen.ts and voice.ts,
                          store.ts (profile and stats), progress.ts (answers), activity.ts (time and streak)
 src/styles/global.css    colours, type and layout; banners.css, spaces.css and games.css the parts they name
-tools/                   makes the characters and icons, and records the voice (run by hand, never in CI)
+tools/                   makes the characters, icons and sharing pictures, and records the voice (run by hand, never in CI)
 ```
 
 Choices worth knowing about:

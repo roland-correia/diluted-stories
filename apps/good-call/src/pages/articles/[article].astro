@@ -22,7 +22,7 @@ const practise = (await getModules()).find((module) => module.key === article.mo
 const more = articlesIn(space.id).filter((a) => a.id !== article.id).slice(0, 2);
 ---
 
-<Base title={article.title} description={article.summary} path={`/articles/${article.id}/`} tab="home">
+<Base title={article.title} description={article.summary} path={`/articles/${article.id}/`} tab="home" space={space.id}>
   <AgeGate ages={agesOf([article])} />
   <SectionOff id="articles" name="Articles" />
   <div class:list={['article', `hue-${space.id}`]} data-section="articles" data-min-age={article.minAge}>

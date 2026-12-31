@@ -1,7 +1,7 @@
 name: Good Call platform
 
 # The app and its server, checked on every pull request that touches them: the types, then
-# every test. (deploy.yml builds the website.) Nothing here is published.
+# every test, and every page of the website once built. Nothing here is published.
 on:
   pull_request:
     paths:
@@ -51,3 +51,6 @@ jobs:
 
       - name: Tests
         run: npm test
+
+      - name: The website's pages
+        run: npm --prefix ../../apps/good-call run build && npm --prefix ../../apps/good-call run check-pages
