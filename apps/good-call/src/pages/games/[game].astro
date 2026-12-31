@@ -40,7 +40,7 @@ const words: SpaceWord[] | undefined =
 const title = game && isWords(game.id) ? `${game.name}: ${space.name}` : look.name;
 ---
 
-<Base title={title} description={`${look.blurb} ${look.why}`} path={`/games/${look.id}/`} tab="home" space={game?.space}>
+<Base title={title} description={`${game && isWords(game.id) ? `${space.name}: ` : ''}${look.blurb} ${look.why}`} path={`/games/${look.id}/`} tab="home" space={game?.space}>
   <SectionOff id="games" name="Games" />
   <AgeGate ages={agesOf([space])} />
   <div class:list={['game', `hue-${space.id}`]} data-section="games" data-game={look.id} data-ages={agesText([space])}>

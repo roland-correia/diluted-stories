@@ -3,7 +3,8 @@
 
 import { useEffect } from 'react';
 import { View } from 'react-native';
-import { ArticleCard, Bullets, Feature, Group, LinkRow, ModuleCard } from '../components/cards';
+import { ArticleCard, Bullets, Feature, Group, LinkRow, ModuleCard, Words } from '../components/cards';
+import { GameCard } from '../components/GameCards';
 import { Footer, longDate, RoundButton, useOpenSettings } from '../components/shell';
 import { useLibrary } from '../library';
 import { useNav } from '../nav';
@@ -22,7 +23,7 @@ export function ArticleScreen({ id }: { id: string }) {
   const { profile } = useSession();
   const { byKey } = useLibrary();
   const status = useVoiceStatus();
-  const { open, read, shows } = useSpaces();
+  const { open, read, shows, gamesOf } = useSpaces();
   useEffect(() => stopSpeaking, []);
   const article = read(articles).find((a) => a.id === id);
   const space = article ? (open.find((s) => s.id === article.spaces[0]) ?? open.find((s) => article.spaces.includes(s.id))) : undefined;
@@ -36,6 +37,7 @@ export function ArticleScreen({ id }: { id: string }) {
     return <Screen header={bar}>{article && space ? <SectionOff id="articles" /> : <NotForYou free={profile?.mode === 'trial'} />}</Screen>;
   }
   const practise = article.module ? byKey(article.module) : undefined;
+  const play = shows('games') ? open.flatMap((s) => gamesOf(s.id)).find((game) => game.id === article.game) : undefined;
   const more = read(articlesIn(space.id))
     .filter((a) => a.id !== article.id)
     .slice(0, 2);
@@ -69,10 +71,15 @@ export function ArticleScreen({ id }: { id: string }) {
           </T>
           {part.text?.map((text) => (
             <T key={text} reading>
-              {text}
+              <Words text={text} />
             </T>
           ))}
           {part.list ? <Bullets items={part.list} /> : null}
+          {part.after ? (
+            <T reading>
+              <Words text={part.after} />
+            </T>
+          ) : null}
           {part.dos ? <DoList title="Try this" mark="✓" items={part.dos} tone={t.best} /> : null}
           {part.donts ? <DoList title="Avoid this" mark="×" items={part.donts} tone={t.risky} /> : null}
         </View>
@@ -88,9 +95,10 @@ export function ArticleScreen({ id }: { id: string }) {
         </T>
       </Group>
       {article.games && shows('games') && open.some((s) => s.id === 'work') ? <Feature title="Games" text="Practice for each kind of test" onPress={() => nav.open({ name: 'space', id: 'work', channel: 'games' })} /> : null}
-      {practise?.open ? (
+      {practise?.open || play ? (
         <Group title="Practise">
-          <ModuleCard module={practise} />
+          {play ? <GameCard game={play} /> : null}
+          {practise?.open ? <ModuleCard module={practise} /> : null}
         </Group>
       ) : null}
       {more.length ? (
@@ -110,7 +118,7 @@ const spoken = (article: Article): string[] =>
   [
     article.title,
     article.summary,
-    ...article.parts.flatMap((p) => [p.heading, ...(p.text ?? []), ...(p.list ?? []), ...(p.dos ? ['Try this', ...p.dos] : []), ...(p.donts ? ['Avoid this', ...p.donts] : [])]),
+    ...article.parts.flatMap((p) => [p.heading, ...(p.text ?? []), ...(p.list ?? []), ...(p.after ? [p.after] : []), ...(p.dos ? ['Try this', ...p.dos] : []), ...(p.donts ? ['Avoid this', ...p.donts] : [])]),
   ].map((text) => (/[.!?"]$/.test(text) ? text : `${text}.`));
 
 function DoList({ title, mark, items, tone }: { title: string; mark: string; items: string[]; tone: { bg: string; ink: string; line: string } }) {

@@ -1,0 +1,257 @@
+// Articles for Equality. Facts read from their sources on the day in `checked`.
+
+import type { Article } from './types';
+
+const day = '2026-12-31';
+
+export const equality: Article[] = [
+  {
+    id: 'equality-act-in-plain-words',
+    icon: 'hall',
+    title: 'The Equality Act, in plain words',
+    summary: 'The law protects everyone from being treated worse because of nine things. It works at school, at work, in shops and when you rent a home.',
+    spaces: ['equality'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'The nine things',
+        list: ['Age', 'Disability', 'Gender reassignment', 'Marriage and civil partnership', 'Pregnancy and maternity', 'Race, which includes colour, nationality and where your family is from', 'Religion or belief, or having none', 'Sex', 'Sexual orientation'],
+        after: 'Everyone has some of these, so the law protects everyone. It also covers you if you are treated badly because of someone close to you, such as a disabled brother or sister.',
+      },
+      {
+        heading: 'Four kinds of unfair',
+        list: [
+          'Direct: treated worse because of one of the nine. A shop turns someone away because of their religion.',
+          'Indirect: one rule for everyone that is harder on some people, with no good reason. Everyone must work Saturdays, whatever their faith.',
+          'Harassment: unwanted behaviour that humiliates or frightens someone, or makes a place feel hostile. "It was only a joke" does not make it legal.',
+          'Victimisation: treating someone badly because they complained, or backed up someone who did.',
+        ],
+      },
+      {
+        heading: 'It is not always against the law',
+        text: ['A different rule can be legal if there is a good enough reason for it. An organisation can also give extra help to a group that is at a disadvantage. If you are not sure, ask for advice.'],
+      },
+      {
+        heading: 'If it happens to you',
+        list: ['Write down what happened, when, and who saw it.', 'Tell someone: a teacher, a manager, or the person in charge.', 'Get free advice from the Equality Advisory and Support Service or Citizens Advice.'],
+        after: 'The Act covers England, Scotland and Wales. Northern Ireland has its own equality laws.',
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Discrimination, your rights', url: 'https://www.gov.uk/discrimination-your-rights' },
+      { name: 'Acas: Discrimination and the law', url: 'https://www.acas.org.uk/discrimination-and-the-law' },
+      { name: 'Acas: Harassment at work', url: 'https://www.acas.org.uk/harassment-at-work' },
+    ],
+    module: 'racism/work',
+    game: 'fairness',
+  },
+  {
+    id: 'stepping-in-safely',
+    icon: 'hand',
+    title: 'You see someone being harassed. What can you do?',
+    summary: 'You do not have to confront anyone. There are five ways to help, and four of them keep you out of the argument.',
+    spaces: ['equality', 'relationships'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'First, your own safety',
+        text: ['If someone is threatening, or you think they might hurt you or the other person, do not challenge them. Move away and call 999.'],
+      },
+      {
+        heading: 'The five Ds',
+        list: [
+          'Distract. Ask the person the time, or act as if you know them: "There you are! We are over here."',
+          'Delegate. Find someone whose job it is: a driver, a teacher, a guard or bar staff.',
+          'Document. If someone is already helping, note what happens or film it. Give it to the person, and never post it without their permission.',
+          'Delay. Afterwards, ask "Are you all right? That was not OK." It matters more than people think.',
+          'Direct. Say calmly, "Leave them alone," then turn to the person. If you get an answer back, do not argue. This is the last resort.',
+        ],
+      },
+      {
+        heading: 'If you froze',
+        text: ['Many people do. You can still go over afterwards, or tell someone who can act. Deciding now which one you would use makes it easier next time.'],
+      },
+      {
+        heading: 'What to say to them',
+        dos: ['"I saw that. Are you all right?"', '"Would you like me to stay with you?"', '"I can tell them what I saw, if you want to report it."'],
+        donts: ['Do not decide for them whether to report it.', 'Do not ask what they did to start it.'],
+      },
+    ],
+    sources: [
+      { name: 'Neighbourhood Watch: The 5Ds of bystander intervention', url: 'https://ourwatch.org.uk/5Ds' },
+      { name: 'GOV.UK: Report hate crime', url: 'https://www.gov.uk/report-hate-crime' },
+    ],
+    module: 'racism/everyday',
+    game: 'fairness',
+  },
+  {
+    id: 'raising-a-problem-at-work',
+    icon: 'flag',
+    title: 'Raising a problem at work, from first chat to formal complaint',
+    summary: 'Start with a conversation. If that does not fix it, put it in writing. Keep an eye on the calendar, because the time limit for a legal claim keeps running.',
+    spaces: ['equality', 'work'],
+    minAge: 16,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'Start a record',
+        text: ['Write down each thing that happens: the date, the place, what was said and who was there. Keep messages and emails. Notes made on the day are worth more than memory.'],
+      },
+      {
+        heading: 'Talk first, if it feels safe',
+        text: ['Speak to your manager, or another one if they are the problem. Say what happened and what you want to change. You can also go straight to a written complaint, which is called a grievance.'],
+      },
+      {
+        heading: 'Put it in writing',
+        list: ['What happened, with dates.', 'How it has affected you.', 'What you would like them to do.'],
+        after: 'Your employer should hold a meeting. You can bring a colleague or someone from a union. If you do not agree with the decision, you can appeal.',
+      },
+      {
+        heading: 'If it is discrimination or harassment',
+        text: [
+          'You are protected when you complain, and so is anyone who backs you up. Treating you worse because of it is against the law too.',
+          'Since 30 October 2026, employers have to take all reasonable steps to prevent sexual harassment. They can also be responsible when a customer or client harasses you, unless they did all they reasonably could.',
+        ],
+      },
+      {
+        heading: 'Watch the date',
+        text: ['For most problems since 1 October 2026 you have six months, less a day, to start a tribunal claim. A grievance does not pause that. Telling Acas that you may claim does. Ring them on 0300 123 1100, for free, before you run short of time.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Raise a grievance at work', url: 'https://www.gov.uk/raise-grievance-at-work' },
+      { name: 'Acas: Tribunal time limits', url: 'https://www.acas.org.uk/employment-tribunal-time-limits' },
+      { name: 'Acas: Victimisation', url: 'https://www.acas.org.uk/discrimination-and-the-law/victimisation' },
+      { name: 'Acas: Employment Rights Act 2025', url: 'https://www.acas.org.uk/employment-rights-act-2025' },
+    ],
+    module: 'racism/work',
+  },
+  {
+    id: 'offering-help',
+    icon: 'help',
+    title: 'Offering help to a disabled person, without making it awkward',
+    summary: 'Ask first, then listen to the answer. The person knows what helps them, and "No, thank you" is a complete answer.',
+    spaces: ['equality'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'Someone who cannot see well',
+        text: ['If you think someone may need a hand, say hello and ask. The RNIB, a sight loss charity, suggests this if they say yes.'],
+        list: [
+          'Say who you are, and talk to them, not to whoever is with them.',
+          'Ask how they like to be guided.',
+          'Say when you come to a kerb or steps, and whether they go up or down.',
+          'Tell them about anything in the way, and where it is.',
+          'Say when you are leaving, so they are not left talking to nobody.',
+        ],
+      },
+      {
+        heading: 'Someone wearing a sunflower',
+        text: ['A lanyard with sunflowers on it is a quiet way to say, "I have a disability you may not see." It means the person might need a hand, some understanding or more time. You do not need to ask what it is for. Slow down, and be patient in the queue.'],
+      },
+      {
+        heading: 'Someone who needs longer to speak',
+        text: ['Wait. Do not finish their sentence. If you did not catch it, say so and ask again. Pretending you understood is worse than asking twice.'],
+      },
+      {
+        heading: 'If you get it wrong',
+        text: ['Say sorry once and carry on. A long apology leaves the other person looking after you.'],
+      },
+    ],
+    sources: [
+      { name: 'RNIB: Guiding a blind or partially sighted person', url: 'https://www.rnib.org.uk/living-with-sight-loss/supporting-others/guiding-a-blind-or-partially-sighted-person/' },
+      { name: 'Hidden Disabilities Sunflower', url: 'https://hdsunflower.com/uk/' },
+    ],
+    module: 'disability/access',
+  },
+  {
+    id: 'support-at-school-college-and-university',
+    icon: 'checklist',
+    title: 'Support for your studies if you are disabled',
+    summary: 'You can get help at school, at college and at university, and it changes at each step. Ask early, because some of it takes months.',
+    spaces: ['equality', 'parenting'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'At school',
+        text: ['Schools have to make reasonable adjustments for disabled pupils. In England, the person to ask for is the SENCO, who looks after extra support. That could mean help from an assistant, a smaller group, or a change to how you are taught.'],
+      },
+      {
+        heading: 'If you need more than school can give',
+        text: ['In England, your council can assess you for an education, health and care plan, which can last until you are 25. A parent or teacher can ask for one, and from 16 you can ask yourself. The council has 16 weeks to say whether you will get a plan, and 20 weeks to finish it. If it says no, you can appeal.'],
+      },
+      {
+        heading: 'At college',
+        text: ['Tell the college before you start, not in the first week. That gives them time to set things up.'],
+      },
+      {
+        heading: 'At university',
+        text: [
+          'Disabled Students\' Allowance is for people from England with a disability, a long-term illness, a mental health condition, or a learning difficulty such as dyslexia or ADHD. It can pay for software, equipment, a note taker or some travel. It can be up to £27,783 a year.',
+          'You do not pay it back, and it does not depend on what your family earns. You will need proof, such as a letter from a doctor. Wait for the needs assessment before you buy anything, because they will not refund it. If you get a computer, you pay the first £200.',
+          'You cannot get it on a degree apprenticeship. There, Access to Work and your employer can help. Scotland, Wales and Northern Ireland have their own support.',
+        ],
+      },
+      {
+        heading: 'What to have ready',
+        list: ['One sentence on what is hard, and one on what helps.', 'Any letters or reports you already have.', 'The name of the person who said yes, and the date.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Special educational needs and disabilities', url: 'https://www.gov.uk/children-with-special-educational-needs' },
+      { name: 'GOV.UK: Disabled Students\' Allowance', url: 'https://www.gov.uk/disabled-students-allowance-dsa' },
+      { name: 'GOV.UK: Your rights if you are disabled', url: 'https://www.gov.uk/rights-disabled-person' },
+    ],
+    module: 'disability/adjustments',
+  },
+  {
+    id: 'reporting-hate-crime',
+    icon: 'shield',
+    title: 'Reporting a hate crime: what counts and how to do it',
+    summary: 'If someone commits a crime against you because of who you are, it can be recorded as a hate crime. You do not need proof of why they did it to report it.',
+    spaces: ['equality'],
+    minAge: 13,
+    published: '2026-12-30',
+    checked: '2026-12-30',
+    parts: [
+      {
+        heading: 'What it covers',
+        text: [
+          'The police record a crime as a hate crime if the victim, or anyone else, believes it was driven by hostility towards one of these: race, religion or belief, disability, sexual orientation, or being transgender.',
+          'It can be threats, harassment, assault, robbery, damage to property or abuse online.',
+        ],
+      },
+      {
+        heading: 'How to report it',
+        list: [
+          'If it is happening now, or anyone is in danger: call 999.',
+          'If it is not an emergency: call 101, or report it online through GOV.UK or your local police.',
+          'You can ask someone you trust to help you report it.',
+        ],
+      },
+      {
+        heading: 'What to keep',
+        text: ['Write down what happened, when, where and what was said, while you remember it. Take screenshots of anything online before you block or report the account.'],
+      },
+      {
+        heading: 'Support',
+        text: ['Victim Support is free on 08 08 16 89 111, whether or not you report it. If it happened at school or work, they have duties too: ask for it to be recorded in writing.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Report hate crime', url: 'https://www.gov.uk/report-hate-crime' },
+      { name: 'True Vision: what is a hate crime?', url: 'https://www.report-it.org.uk/' },
+      { name: 'Victim Support', url: 'https://www.victimsupport.org.uk/' },
+    ],
+    module: 'racism/everyday',
+  },
+];

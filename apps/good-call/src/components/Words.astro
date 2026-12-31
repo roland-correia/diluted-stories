@@ -1,0 +1,10 @@
+---
+// A sentence, with any phone number in it kept on one line and ready to call.
+import { pieces } from '../lib/phones';
+
+interface Props {
+  text: string;
+}
+---
+
+{pieces(Astro.props.text).map((piece) => (piece.phone ? <a class="phone" href={`tel:${piece.phone}`}>{piece.text}</a> : piece.text))}

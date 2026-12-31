@@ -2,13 +2,13 @@
 // (components/ModuleCard and ArticleCard.astro, styles/spaces.css).
 
 import { useState, type ReactNode } from 'react';
-import { Pressable, View } from 'react-native';
+import { Linking, Pressable, View } from 'react-native';
 import type { GroupInfo, ModuleInfo } from '../content-types';
 import { useNav } from '../nav';
 import { describe, useModuleStates } from '../progress';
 import { hue, mix, useTheme } from '../theme';
 import { Beside, Inset, spoken, T, useTight } from '../ui';
-import { groupArt, iconOf, minutesToRead, moduleIcon, spaceArt, spaceOf, type Article, type SetId, type Space, type SpaceId } from '../website';
+import { groupArt, iconOf, minutesToRead, moduleIcon, pieces, spaceArt, spaceOf, type Article, type SetId, type Space, type SpaceId } from '../website';
 import { Icon, Ring, Tile } from './art';
 import { Banner, bannerOf, BannerTop } from './banners';
 import { Chevron, openLink } from './shell';
@@ -185,23 +185,18 @@ export function ArticleCard({ article, space = article.spaces[0] }: { article: A
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={spoken(article.title, article.summary, minutes)}
+      accessibilityLabel={spoken(article.title, minutes)}
       onPress={() => nav.push({ name: 'article', id: article.id })}
-      style={({ pressed }) => ({ gap: t.rem * 0.6, padding: t.rem, borderRadius: 20, borderWidth: 1, borderColor: pressed ? back : t.line, backgroundColor: t.surface, transform: [{ scale: pressed && !t.reduced ? 0.985 : 1 }] })}
+      style={({ pressed }) => ({ paddingVertical: t.rem * 0.9, paddingHorizontal: t.rem, borderRadius: 20, borderWidth: 1, borderColor: pressed ? back : t.line, backgroundColor: t.surface, transform: [{ scale: pressed && !t.reduced ? 0.985 : 1 }] })}
     >
-      <Inset less={t.rem * 2 + 2}>
-        <Beside gap={t.rem * 0.85} inset={0} picture={<Tile svg={iconOf(article.icon)} color={back} ink={ink} size={t.rem * 3} />}>
-          <T size="md" w={700} lh={1.3}>
-            {article.title}
-          </T>
-        </Beside>
-        <T size="sm" color={t.muted} lh={1.55}>
-          {article.summary}
+      <Beside gap={t.rem * 0.85} inset={t.rem * 2 + 2} picture={<Tile svg={iconOf(article.icon)} color={back} ink={ink} size={t.rem * 3} />}>
+        <T size="md" w={700} lh={1.3}>
+          {article.title}
         </T>
         <T size="xs" w={600} color={t.muted}>
           {minutes}
         </T>
-      </Inset>
+      </Beside>
     </Pressable>
   );
 }
@@ -247,6 +242,20 @@ export function LinkRow({ name, url, text }: { name: string; url: string; text?:
   );
 }
 
+/** A sentence, with any phone number in it kept on one line and ready to call. Goes inside a T. */
+export function Words({ text, color }: { text: string; color?: string }) {
+  const t = useTheme();
+  return pieces(text).map((piece, i) =>
+    piece.phone ? (
+      <T key={i} link w={700} color={color ?? t.accent} onPress={() => Linking.openURL(`tel:${piece.phone}`).catch(() => undefined)} style={{ textDecorationLine: 'underline' }}>
+        {piece.text}
+      </T>
+    ) : (
+      piece.text
+    ),
+  );
+}
+
 export function Bullets({ items, size = 'base' }: { items: string[]; size?: 'base' | 'sm' }) {
   const t = useTheme();
   return (
@@ -258,7 +267,7 @@ export function Bullets({ items, size = 'base' }: { items: string[]; size?: 'bas
           </T>
           <Inset less={t.rem * 1.6}>
             <T size={size} reading style={{ flex: 1 }}>
-              {item}
+              <Words text={item} />
             </T>
           </Inset>
         </View>

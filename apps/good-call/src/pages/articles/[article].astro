@@ -4,11 +4,14 @@ import Base from '../../layouts/Base.astro';
 import AgeGate from '../../components/AgeGate.astro';
 import SectionOff from '../../components/SectionOff.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
+import GameCard from '../../components/GameCard.astro';
+import Words from '../../components/Words.astro';
 import '../../styles/spaces.css';
 import { articles, articlesIn, minutesToRead, type Article } from '../../lib/articles';
 import { spaceOf } from '../../lib/spaces';
 import ModuleCard from '../../components/ModuleCard.astro';
 import { agesOf } from '../../lib/ages';
+import { gameOf } from '../../lib/games/index';
 import { getModules } from '../../lib/scenarios';
 import { href } from '../../lib/paths';
 
@@ -19,6 +22,7 @@ const { article } = Astro.props as { article: Article };
 const space = spaceOf(article.spaces[0]);
 const day = (date: string) => new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const practise = (await getModules()).find((module) => module.key === article.module);
+const play = article.game && gameOf(article.game);
 const more = articlesIn(space.id).filter((a) => a.id !== article.id).slice(0, 2);
 ---
 
@@ -36,14 +40,15 @@ const more = articlesIn(space.id).filter((a) => a.id !== article.id).slice(0, 2)
         article.parts.map((part) => (
           <section class="article-part">
             <h2>{part.heading}</h2>
-            {part.text?.map((text) => <p>{text}</p>)}
+            {part.text?.map((text) => <p><Words text={text} /></p>)}
             {part.list && (
               <ul class="signs">
                 {part.list.map((item) => (
-                  <li>{item}</li>
+                  <li><Words text={item} /></li>
                 ))}
               </ul>
             )}
+            {part.after && <p><Words text={part.after} /></p>}
             {(part.dos || part.donts) && (
               <div class="dos">
                 {part.dos && (
@@ -86,10 +91,19 @@ const more = articlesIn(space.id).filter((a) => a.id !== article.id).slice(0, 2)
       )
     }
     {
-      practise && (
-        <section class="group" aria-labelledby="practise" data-ages={practise.ages.join(' ')}>
+      (practise || play) && (
+        <section class="group" aria-labelledby="practise" data-ages={play ? undefined : practise!.ages.join(' ')} data-section={practise ? undefined : 'games'}>
           <h2 id="practise">Practise</h2>
-          <ModuleCard module={practise} />
+          {play && (
+            <div data-section="games">
+              <GameCard game={play} />
+            </div>
+          )}
+          {practise && (
+            <div data-ages={practise.ages.join(' ')}>
+              <ModuleCard module={practise} />
+            </div>
+          )}
         </section>
       )
     }

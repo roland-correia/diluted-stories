@@ -346,6 +346,10 @@ const jobs = {
         }
         if (art.games)
           check(n + ' games', await p.there('Games', true));
+        if (art.game) {
+          const g = G.games.find(g => g.id === art.game);
+          check(n + ' game', await p.there(g.name + '.', true) || await p.there(g.name, true), g.name);
+        }
         if (i < 2) {
           check(n + ' listen', await p.there('Listen'));
         }
