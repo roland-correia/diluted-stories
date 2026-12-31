@@ -2,6 +2,11 @@
 // it went on this list, and every page is on its own website. To add one: check it is who it
 // says it is, that its page gives closing dates, and that its robots.txt allows it; then run
 // `npm run find-opportunities` and read what comes back.
+//
+// Left out because their websites turn programs away: Bletchley Park, Dundee Rep, Frome Town
+// Council, Lincoln Cathedral, Octagon Theatre Bolton, South Downs National Park Authority,
+// Wiltshire Creative and Yorkshire Sculpture Park. A person can still choose something from one
+// (src/lib/opportunities-list.ts).
 
 import type { Area, Kind } from '../src/lib/opportunities-list.ts';
 
@@ -23,7 +28,6 @@ export const employers: Employer[] = [
   { org: 'Beds, Cambs and Northants Wildlife Trust', place: 'Bedfordshire, Cambridgeshire and Northamptonshire', area: 'east', pages: ['https://www.wildlifebcn.org/jobs'] },
   { org: 'Berks, Bucks and Oxon Wildlife Trust', place: 'Berkshire, Buckinghamshire and Oxfordshire', area: 'south-east', pages: ['https://www.bbowt.org.uk/jobs'] },
   { org: 'Birmingham and Black Country Wildlife Trust', place: 'Birmingham and the Black Country', area: 'west-midlands', pages: ['https://www.bbcwildlife.org.uk/jobs'] },
-  { org: 'Bletchley Park', place: 'Milton Keynes', area: 'south-east', pages: ['https://www.bletchleypark.org.uk/work-with-us/'] },
   { org: 'Bristol Beacon', place: 'Bristol', area: 'south-west', pages: ['https://bristolbeacon.org/about-us/jobs-opportunities'] },
   { org: 'Bristol Old Vic', place: 'Bristol', area: 'south-west', pages: ['https://bristololdvic.org.uk/about/jobs'] },
   { org: 'Bush Theatre', place: "Shepherd's Bush, London", area: 'london', pages: ['https://www.bushtheatre.co.uk/young-people/work-experience/'] },
@@ -36,7 +40,6 @@ export const employers: Employer[] = [
   { org: 'Curve', place: 'Leicester', area: 'east-midlands', pages: ['https://www.curveonline.co.uk/about-us/careers/'] },
   { org: 'Derby Theatre', place: 'Derby', area: 'east-midlands', pages: ['https://derbytheatre.co.uk/about-us/work-with-us/'] },
   { org: 'Dorset Wildlife Trust', place: 'Dorset', area: 'south-west', pages: ['https://www.dorsetwildlifetrust.org.uk/jobs'] },
-  { org: 'Dundee Rep', place: 'Dundee', area: 'scotland', pages: ['https://dundeerep.co.uk/jobs'] },
   { org: 'Durham Cathedral', place: 'Durham', area: 'north-east', pages: ['https://www.durhamcathedral.co.uk/more/jobs'] },
   { org: 'Durham Wildlife Trust', place: 'County Durham', area: 'north-east', pages: ['https://www.durhamwt.com/jobs'] },
   { org: 'Eden Court', place: 'Inverness', area: 'scotland', pages: ['https://eden-court.co.uk/vacancies'] },
@@ -44,7 +47,6 @@ export const employers: Employer[] = [
   { org: 'Exeter Cathedral', place: 'Exeter', area: 'south-west', pages: ['https://www.exeter-cathedral.org.uk/library-and-archives-work-experience/', 'https://www.exeter-cathedral.org.uk/get-involved/youth-volunteering/'] },
   { org: 'Ffestiniog and Welsh Highland Railways', place: 'Porthmadog, Gwynedd', area: 'wales', pages: ['https://www.festrail.co.uk/jobs/'] },
   { org: 'Fitzwilliam Museum', place: 'Cambridge', area: 'east', pages: ['https://fitzmuseum.cam.ac.uk/about-us/work-with-us'] },
-  { org: 'Frome Town Council', place: 'Frome, Somerset', area: 'south-west', pages: ['https://www.frometowncouncil.gov.uk/council/frome-town-council/jobs/'] },
   { org: 'Garsington Opera', place: 'Wormsley estate, Chiltern Hills', area: 'south-east', pages: ['https://garsingtonopera.org/about/jobs/'] },
   { org: 'Gwent Wildlife Trust', place: 'Gwent', area: 'wales', pages: ['https://www.gwentwildlife.org/jobs'] },
   { org: 'Herefordshire Wildlife Trust', place: 'Herefordshire', area: 'west-midlands', pages: ['https://www.herefordshirewt.org/volunteering'] },
@@ -55,7 +57,6 @@ export const employers: Employer[] = [
   { org: 'Leeds Playhouse', place: 'Leeds', area: 'yorkshire', pages: ['https://www.leedsplayhouse.org.uk/about-us/vacancies/'] },
   { org: 'Leicestershire and Rutland Wildlife Trust', place: 'Leicestershire and Rutland', area: 'east-midlands', pages: ['https://www.lrwt.org.uk/jobs'] },
   { org: 'Lifeworks, a learning disability charity', place: 'Dartington, Devon', area: 'south-west', pages: ['https://lifeworks-uk.org/work-for-lifeworks/vacancies/'] },
-  { org: 'Lincoln Cathedral', place: 'Lincoln', area: 'east-midlands', pages: ['https://lincolncathedral.com/current-vacancies/'] },
   { org: 'Lincolnshire Wildlife Trust', place: 'Lincolnshire', area: 'east-midlands', pages: ['https://www.lincstrust.org.uk/jobs'] },
   { org: 'Loch Lomond and The Trossachs National Park Authority', place: 'Balloch, West Dunbartonshire', area: 'scotland', pages: ['https://www.lochlomond-trossachs.org/park-authority/careers-with-us/'] },
   { org: 'New Wolsey Theatre', place: 'Ipswich', area: 'east', pages: ['https://www.wolseytheatre.co.uk/about-us/jobs/'] },
@@ -63,7 +64,6 @@ export const employers: Employer[] = [
   { org: 'North Wales Wildlife Trust', place: 'North Wales', area: 'wales', pages: ['https://www.northwaleswildlifetrust.org.uk/jobs'] },
   { org: 'Northumberland National Park Authority', place: 'Hexham, Northumberland', area: 'north-east', pages: ['https://www.northumberlandnationalpark.org.uk/about-us/jobs-volunteering/jobs/'] },
   { org: 'Nottinghamshire Wildlife Trust', place: 'Nottinghamshire', area: 'east-midlands', pages: ['https://www.nottinghamshirewildlife.org/jobs', 'https://www.nottinghamshirewildlife.org/volunteer'] },
-  { org: 'Octagon Theatre Bolton', place: 'Bolton', area: 'north-west', pages: ['https://octagonbolton.co.uk/jobs'] },
   { org: 'Opera North', place: 'Leeds', area: 'yorkshire', pages: ['https://www.operanorth.co.uk/about-us/jobs/'] },
   { org: 'Pembrokeshire Coast National Park Authority', place: 'Pembrokeshire', area: 'wales', pages: ['https://www.pembrokeshirecoast.wales/about-the-national-park-authority/jobs/'] },
   { org: 'Penzance Council', place: 'Penzance, Cornwall', area: 'south-west', pages: ['https://www.penzance-tc.gov.uk/work-for-us/'] },
@@ -72,7 +72,6 @@ export const employers: Employer[] = [
   { org: 'Severn Rivers Trust', place: 'Worcestershire', area: 'west-midlands', pages: ['https://www.severnriverstrust.com/careers/'] },
   { org: 'Shropshire Wildlife Trust', place: 'Shropshire', area: 'west-midlands', pages: ['https://www.shropshirewildlifetrust.org.uk/jobs'] },
   { org: 'Somerset Wildlife Trust', place: 'Somerset', area: 'south-west', pages: ['https://www.somersetwildlife.org/jobs'] },
-  { org: 'South Downs National Park Authority', place: 'South Downs', area: 'south-east', pages: ['https://www.southdowns.gov.uk/national-park-authority/our-people/careers/', 'https://www.southdowns.gov.uk/learning-and-youth-volunteering/schools-groups/career-education-and-work-experience/'] },
   { org: 'Staffordshire Wildlife Trust', place: 'Staffordshire', area: 'west-midlands', pages: ['https://www.staffs-wildlife.org.uk/jobs'] },
   { org: 'Stratford East', place: 'Stratford, London', area: 'london', pages: ['https://www.stratfordeast.com/jobs/'] },
   { org: 'Suffolk Wildlife Trust', place: 'Suffolk', area: 'east', pages: ['https://www.suffolkwildlifetrust.org/careers'] },
@@ -91,9 +90,7 @@ export const employers: Employer[] = [
   { org: 'Weston-super-Mare Town Council', place: 'Weston-super-Mare', area: 'south-west', pages: ['https://wsm-tc.gov.uk/town-council-people/vacancies/'] },
   { org: 'Whizz Kidz, a charity for young wheelchair users', place: 'UK', area: 'uk', pages: ['https://www.whizz-kidz.org.uk/about-us/careers/current-opportunities/'] },
   { org: 'Wildlife Trust of South and West Wales', place: 'South and West Wales', area: 'wales', pages: ['https://www.welshwildlife.org/jobs', 'https://www.welshwildlife.org/get-involved/volunteer'] },
-  { org: 'Wiltshire Creative', place: 'Salisbury', area: 'south-west', pages: ['https://www.wiltshirecreative.co.uk/jobs'] },
   { org: 'Wiltshire Wildlife Trust', place: 'Wiltshire', area: 'south-west', pages: ['https://www.wiltshirewildlife.org/jobs'] },
   { org: 'Worcestershire Wildlife Trust', place: 'Worcestershire', area: 'west-midlands', pages: ['https://www.worcswildlifetrust.co.uk/jobs', 'https://www.worcswildlifetrust.co.uk/volunteering-opportunities'] },
   { org: 'Yorkshire Dales National Park Authority', place: 'Bainbridge, North Yorkshire', area: 'yorkshire', pages: ['https://www.yorkshiredales.org.uk/support-and-opportunities/jobs-careers', 'https://www.yorkshiredales.org.uk/support-and-opportunities/get-involved/volunteering/opportunities'] },
-  { org: 'Yorkshire Sculpture Park', place: 'Near Wakefield', area: 'yorkshire', pages: ['https://ysp.org.uk/jobs-and-opportunities'] },
 ];

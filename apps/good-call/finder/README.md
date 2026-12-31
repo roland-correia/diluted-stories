@@ -12,7 +12,9 @@ website, at most twice a day.
 
 1. **Read.** The pages in `employers.ts`; [Teaching Vacancies](https://teaching-vacancies.service.gov.uk/),
    the Department for Education's service, for support jobs and apprenticeships in schools and
-   colleges; and the page behind each opportunity a person chose (`src/lib/opportunities-list.ts`).
+   colleges; [Find an apprenticeship](https://www.gov.uk/apply-apprenticeship), for every other
+   kind of work, once it has a key; and the page behind each opportunity a person chose
+   (`src/lib/opportunities-list.ts`).
    Only public pages, one at a time from each site, and never one its robots.txt rules out.
 2. **Check.** Each needs one clear closing date that agrees with its weekday, a title that names
    a role, and pay that is legal and makes sense. Senior, commission-only and unsafe-looking ones
@@ -29,15 +31,22 @@ what has gone, what is waiting, and what a person should look at.
 
 ## Set up, once
 
-New openings are only published once there is a key for a search service. Either is free for
-this much use:
+**A search service.** New openings are only published once there is a key for one. Either is
+free for this much use:
 
 - [Tavily](https://app.tavily.com): 1,000 searches a month, no card needed. Add its key as a
   repository secret called `TAVILY_API_KEY`.
 - [Brave Search](https://brave.com/search/api/): needs a card. Add its key as `BRAVE_SEARCH_KEY`.
 
-Secrets are under **Settings > Secrets and variables > Actions**. Without a key the morning run
-still removes what has closed, gone or changed.
+**Apprenticeships.** Sign up at the Department for Education's
+[developer hub](https://developer.apprenticeships.education.gov.uk) for the Display advert API,
+which is free and made for this. Add its key as `APPRENTICESHIPS_API_KEY`. It goes only to the
+Department's own address. To say where each one is, its postcode, and nothing else, goes to
+[postcodes.io](https://postcodes.io).
+
+Secrets are under **Settings > Secrets and variables > Actions**. Without a search key the
+morning run still removes what has closed, gone or changed; without the other it leaves
+apprenticeships out, apart from those in schools.
 
 GitHub pauses timed runs in a public repository after 60 days without a commit, and emails first.
 **Enable workflow** on the Actions tab starts them again.

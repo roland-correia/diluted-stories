@@ -11,7 +11,7 @@ import { useOpportunities } from '../opportunities';
 import { useSpaces } from '../spaces';
 import { useTheme } from '../theme';
 import { Beside, Button, spoken, T, useTight } from '../ui';
-import { AREAS, factsOf, finders, iconOf, isIn, isSchoolJob, KIND_LOOK, KINDS, type Area, type Kind, type Opportunity } from '../website';
+import { AREAS, factsOf, finders, iconOf, isIn, isOnGovUk, KIND_LOOK, KINDS, servicesIn, type Area, type Kind, type Opportunity } from '../website';
 import { Tile } from './art';
 import { bannerOf } from './banners';
 import { Chips, Choice, Fine, Group, LinkRow } from './cards';
@@ -109,7 +109,7 @@ function OpportunityCard({ item, start }: { item: Opportunity; start: boolean })
             ))}
           </View>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-            <Button label={isSchoolJob(item) ? 'See it on GOV.UK' : 'See it on their site'} hint={`${item.title}, ${item.org}. Opens in your browser`} onPress={() => openLink(item.url)} style={{ flexGrow: 1, flexBasis: t.rem * 9 }} />
+            <Button label={isOnGovUk(item) ? 'See it on GOV.UK' : 'See it on their site'} hint={`${item.title}, ${item.org}. Opens in your browser`} onPress={() => openLink(item.url)} style={{ flexGrow: 1, flexBasis: t.rem * 9 }} />
             <Button kind="secondary" label="Remind me" hint={`Adds the deadline for ${item.title} to your calendar`} onPress={remind} style={{ flexGrow: 1, flexBasis: t.rem * 9 }} />
           </View>
         </View>
@@ -174,7 +174,7 @@ export function Opportunities({ opening }: { opening?: string }) {
         ))}
       </Group>
       <Fine link={shows('articles') ? 'Check if a job is real' : undefined} onLink={() => nav.push({ name: 'article', id: 'is-this-job-real' })}>
-        {`Looked up every day. ${checkedOn ? `Each was last checked where it is posted, on or after ${longDate(checkedOn)}. ` : ''}We leave out any we find on LinkedIn, and nobody pays to be listed.${all.some(isSchoolJob) ? ' School jobs come from Teaching Vacancies on GOV.UK, under the Open Government Licence v3.0.' : ''}`}
+        {`Looked up every day. ${checkedOn ? `Each was last checked where it is posted, on or after ${longDate(checkedOn)}. ` : ''}We leave out any we find on LinkedIn, and nobody pays to be listed.${servicesIn(all).map(({ what, name }) => ` ${what} come from ${name} on GOV.UK, under the Open Government Licence v3.0.`).join('')}`}
       </Fine>
     </>
   );

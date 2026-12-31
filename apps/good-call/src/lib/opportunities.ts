@@ -11,7 +11,7 @@
 import live from '../data/opportunities-live.json';
 import type { Opportunity } from './opportunities-list';
 
-export { AREAS, factsOf, isIn, isSchoolJob, KINDS, type Area, type Kind, type Opportunity } from './opportunities-list';
+export { AREAS, factsOf, isIn, isOnGovUk, KINDS, servicesIn, type Area, type Kind, type Opportunity } from './opportunities-list';
 
 export const opportunities = live.opportunities as Opportunity[];
 

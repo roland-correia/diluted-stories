@@ -132,6 +132,8 @@ export function whoOf(words: string, kind: Kind, apprentice: boolean): Who {
   const own = kind === 'experience' || kind === 'voice' ? '' : `${about}[^.]{0,40}?`;
   const range = new RegExp(`${own}\\b(?:aged?|ages?)\\s*(?:of\\s*)?(?:between\\s*)?(\\d{2})\\s*(?:\\(year \\d+\\)\\s*)?(?:-|–|to|and)\\s*(\\d{2})\\b`, 'i').exec(text);
   const least = new RegExp(`${own}(?:\\b(?:aged?|over|at least)\\s*(\\d{2})\\s*(?:\\+|(?:years\\s*)?(?:and|or)\\s*(?:over|above|older)|years)|\\b(\\d{2})\\+)`, 'i').exec(text);
+  // "You must be over 18", "applicants must be 18 or over", "you need to be 18 years old": said of the person applying, so no other number is mistaken for it.
+  const must = /\b(?:you|applicants?|candidates?|apprentices?|volunteers?|participants?)\s+(?:must|should|(?:will )?need to|have to|has to)\s+be\s+(?:aged?\s+|over\s+|at least\s+|a minimum of\s+)*(\d{2})\b(?![\s-]*(?:hours?|hrs?|days?|weeks?|months?|miles?|minutes?|%|[/.:-]\d|(?:-|–|to|and)\s*\d))/i.exec(text);
   const years = kind === 'experience' ? /\byears?\s*(\d{1,2})\s*(?:(?:-|–|to|and|&|or)\s*(?:year\s*)?(\d{1,2}))?\b/i.exec(text) : null;
   if (range && Number(range[1]) >= 11 && Number(range[2]) <= 30 && Number(range[2]) > Number(range[1])) {
     minAge = group(Number(range[1]));
@@ -139,8 +141,8 @@ export function whoOf(words: string, kind: Kind, apprentice: boolean): Who {
   } else if (years && Number(years[1]) >= 9 && Number(years[1]) <= 13) {
     minAge = Number(years[1]) >= 12 ? 16 : 13;
     notes.push(years[2] && Number(years[2]) > Number(years[1]) && Number(years[2]) <= 13 ? `Years ${years[1]} to ${years[2]}` : `Year ${years[1]} students`);
-  } else if (least) {
-    const age = Number(least[1] ?? least[2]);
+  } else if (least || must) {
+    const age = Number(must?.[1] ?? least![1] ?? least![2]);
     if (age >= 13 && age <= 21) {
       minAge = group(age);
       notes.push(`Ages ${age} and over`);

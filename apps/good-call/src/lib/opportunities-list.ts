@@ -71,9 +71,14 @@ export const factsOf = (o: Pick<Opportunity, 'when' | 'pay' | 'who'>): [string, 
 /** Whether an opportunity is in, or open to, a part of the UK. Anything online or UK-wide is open to them all. */
 export const isIn = (o: Pick<Opportunity, 'area'>, area: Area | '') => !area || o.area === area || o.area === 'uk';
 
-const SCHOOLS = 'https://teaching-vacancies.service.gov.uk/';
-/** School jobs come from the government's own service, which asks to be named. */
-export const isSchoolJob = (o: Pick<Opportunity, 'url'>) => o.url.startsWith(SCHOOLS);
+/** Two of the government's own services, named wherever their listings are shown. */
+const SERVICES = [
+  { what: 'School jobs', name: 'Teaching Vacancies', url: 'https://teaching-vacancies.service.gov.uk/' },
+  { what: 'Apprenticeships', name: 'Find an apprenticeship', url: 'https://www.findapprenticeship.service.gov.uk/' },
+];
+/** Those with something in this list. */
+export const servicesIn = (list: Pick<Opportunity, 'url'>[]) => SERVICES.filter(({ url }) => list.some((o) => o.url.startsWith(url)));
+export const isOnGovUk = (o: Pick<Opportunity, 'url'>) => servicesIn([o]).length > 0;
 
 const checked = '2026-12-30';
 
@@ -418,5 +423,70 @@ export const chosen: Opportunity[] = [
     url: 'https://www.saviohouse.org.uk/volunteering',
     minAge: 18,
     checked,
+  },
+  {
+    id: 'south-downs-work-experience',
+    kind: 'experience',
+    title: 'Work experience week in a National Park',
+    org: 'South Downs National Park Authority',
+    place: 'Brighton, or Midhurst in West Sussex',
+    area: 'south-east',
+    when: '28 June to 2 July in Brighton, or 5 to 9 July in Midhurst',
+    pay: 'Work experience',
+    who: 'Ages 15 and over',
+    closes: '2027-02-14T23:59:00+00:00',
+    deadline: 'Sunday 14 February 2027',
+    url: 'https://www.southdowns.gov.uk/national-park-authority/our-people/careers/work-experience/',
+    minAge: 13,
+    checked: '2026-12-31',
+  },
+  {
+    id: 'wiltshire-creative-careers-week',
+    kind: 'experience',
+    title: 'Creative Careers Week at a theatre',
+    org: 'Wiltshire Creative',
+    place: 'Salisbury',
+    area: 'south-west',
+    when: 'Monday 5 to Friday 9 July, 10am to 4pm',
+    pay: 'Work experience',
+    who: 'Ages 14 to 19',
+    // Its page says "Sun 31st Jan 2027 12:00am", so the day before is the last safe one.
+    closes: '2027-01-30T23:59:00+00:00',
+    deadline: 'Saturday 30 January 2027',
+    url: 'https://www.wiltshirecreative.co.uk/jobs/creative-careers-week',
+    minAge: 13,
+    checked: '2026-12-31',
+  },
+  {
+    id: 'frome-town-council-economic-development-and-regeneration-lead-270118',
+    kind: 'job',
+    title: 'Economic Development & Regeneration Lead',
+    org: 'Frome Town Council',
+    place: 'Frome, Somerset',
+    area: 'south-west',
+    when: 'Full-time, 37 hours a week',
+    pay: '£37,563 a year',
+    who: 'People with experience in economic development, regeneration or similar',
+    closes: '2027-01-18T10:00:00+00:00',
+    deadline: 'Monday 18 January 2027, 10am',
+    url: 'https://www.frometowncouncil.gov.uk/council/frome-town-council/jobs/',
+    minAge: 18,
+    checked: '2026-12-31',
+  },
+  {
+    id: 'frome-town-council-business-services-lead-270125',
+    kind: 'job',
+    title: 'Business Services Lead',
+    org: 'Frome Town Council',
+    place: 'Frome, Somerset',
+    area: 'south-west',
+    when: '30 to 37 hours a week',
+    pay: '£37,563 a year for 37 hours, less for fewer',
+    who: 'People with experience in business administration, governance or management',
+    closes: '2027-01-25T10:00:00+00:00',
+    deadline: 'Monday 25 January 2027, 10am',
+    url: 'https://www.frometowncouncil.gov.uk/council/frome-town-council/jobs/',
+    minAge: 18,
+    checked: '2026-12-31',
   },
 ];

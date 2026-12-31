@@ -44,7 +44,9 @@ const notes = await Promise.all(
     if (refused(status)) return `BY HAND  ${item.id}: the site refuses scripts (${status}). ${item.url}`;
     if (!text) return `BROKEN   ${item.id}: ${status || why}. ${item.url}`;
     const page = plain(text);
-    if (!datesIn(item.closes).some((date) => page.includes(date))) return `LOOK     ${item.id}: its page does not mention "${item.deadline}". ${item.url}`;
+    // "31 January, 12:00am" is the end of the 30th, which is what we show.
+    const dates = [...datesIn(item.closes), ...(/T23:59/.test(item.closes) && /\b12[:.]00 ?am\b/.test(page) ? datesIn(new Date(Date.parse(`${item.closes.slice(0, 10)}T12:00:00Z`) + 864e5).toISOString()) : [])];
+    if (!dates.some((date) => page.includes(date))) return `LOOK     ${item.id}: its page does not mention "${item.deadline}". ${item.url}`;
     return closes - now < 7 * 864e5 ? `SOON     ${item.id}: closes ${item.deadline}` : null;
   }),
 );
