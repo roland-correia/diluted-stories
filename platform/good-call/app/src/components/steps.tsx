@@ -324,6 +324,7 @@ export function StepFinish({
   full,
   questions,
   learned,
+  celebrate,
   onGoto,
   onRestart,
   onSpace,
@@ -333,6 +334,8 @@ export function StepFinish({
   questions: Scenario[];
   /** What to remember, for this person's age. */
   learned: string[];
+  /** Something was answered on this visit. */
+  celebrate: boolean;
   onGoto: (question: string) => void;
   /** Clears this module's answers. Left out where they can't be. */
   onRestart?: () => void;
@@ -350,7 +353,7 @@ export function StepFinish({
     <View style={{ gap: t.rem * 1.25 }}>
       <View style={{ gap: t.rem * 0.6 }}>
         {left === 0 ? (
-          <Hero celebrate colours={bannerOf(module.space)} face={me.character.cast} kicker="Module complete" title={module.name} text={`${good} good ${good === 1 ? 'call' : 'calls'} out of ${questions.length}`} />
+          <Hero celebrate={celebrate} colours={bannerOf(module.space)} face={me.character.cast} kicker="Module complete" title={module.name} text={`${good} good ${good === 1 ? 'call' : 'calls'} out of ${questions.length}`} />
         ) : (
           <>
             <Kicker>Not finished yet</Kicker>

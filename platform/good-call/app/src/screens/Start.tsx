@@ -7,14 +7,15 @@ import { View } from 'react-native';
 import { DrawnMark } from '../components/Opening';
 import { client, saveProfile, type Profile } from '../api';
 import { isWaiting, startWaiting, withAge } from '../age';
-import { BirthFields, birthError, birthOf, noBirth } from '../components/Birth';
+import { BirthFields, birthOf, noBirth } from '../components/Birth';
+import { openLink, WEBSITE } from '../components/shell';
 import { LinkRow } from '../components/cards';
 import { getRecord, updateMe } from '../learner';
 import { useNav } from '../nav';
 import { useSession } from '../session';
 import { useTheme } from '../theme';
 import { Button, Field, Notice, Screen, T, TextButton } from '../ui';
-import { ageFrom, TAGLINE, YOUNGEST } from '../website';
+import { ageFrom, birthError, TAGLINE, YOUNGEST } from '../website';
 
 export function Start() {
   const t = useTheme();
@@ -98,7 +99,10 @@ export function Start() {
           {error ? <Notice role="alert">{error}</Notice> : null}
           <Button label={busy ? 'Starting…' : 'Start'} onPress={begin} disabled={busy} />
           <T size="sm" color={t.muted} align="center">
-            Everything stays on this device.
+            Everything stays on this device.{' '}
+            <T size="sm" color={t.muted} link style={{ textDecorationLine: 'underline' }} onPress={() => openLink(`${WEBSITE}/privacy/`)}>
+              Privacy
+            </T>
           </T>
           <TextButton label="Back" onPress={() => setStep('choose')} align="center" />
         </View>

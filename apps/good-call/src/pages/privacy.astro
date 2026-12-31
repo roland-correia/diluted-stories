@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import { href } from '../lib/paths';
 ---
 
-<Base
+<Base asks={false}
   title="Privacy"
   description="How Good Call keeps your answers and data: on your device, not shared and not recorded, unless you are registered through an institution on our education plan."
   path="/privacy/"
@@ -18,6 +18,11 @@ import { href } from '../lib/paths';
         You do not need an account to use Good Call. Your name, your age group (so you see what is written for
         your age), character, answers, points, time spent, the habits you plan and your reading settings are saved on
         this device only, in your browser's storage.
+      </p>
+      <p>
+        You give your date of birth so we can show what suits your age. Only your age group is saved and, if you are
+        under 18, the day you move up to the next one, which is your birthday. It is never sent to us, and we do not
+        check it. If a date makes someone younger than 13, the page keeps a note not to ask again until the next day.
       </p>
       <p>
         We do not share your data or keep a record of it. Your answers are never used to build a profile of you, so

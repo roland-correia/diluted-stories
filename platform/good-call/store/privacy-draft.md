@@ -17,7 +17,9 @@ school staff.
 Everything stays on your phone, as it does on the website. The app keeps there:
 
 - the name you choose, and your age group (13 to 15, 16 or 17, or 18 and over),
-  so what you see is written for your age,
+  so what you see is written for your age. You give your date of birth for this. The
+  app keeps the group and, if you are under 18, the day you move up to the next one,
+  which is your birthday,
 - your first answer to each question,
 - your points, streak, time spent learning, achievements and character,
 - the habits you plan, and how they went,
@@ -50,7 +52,11 @@ there is nothing to agree to. Each item only remembers something you chose or di
 
 - **Your settings:** text size, light or dark, the Listen voice, breaks, reduced
   motion and the sections you have hidden.
-- **Your profile:** the name you chose, your age group and your character.
+- **Your profile:** the name you chose, your age group, your character, the day you move
+  up to the next age group if you are under 18, and the day you last changed to an older
+  one.
+- **If a date made you younger than 13:** the day you can enter one again, which is the
+  next day.
 - **Your progress:** your answers, points, streak, time spent, games and habits.
 - **The modules:** a copy of the list, so the app opens without waiting.
 - **The opportunities list:** the last copy read, the same for everyone.
@@ -68,7 +74,8 @@ When you join, we keep:
 
 - your first name and the first letter of your surname,
 - your age band (under 13, 13 to 15, or 16 or 17), so what you see is
-  written for your age,
+  written for your age. The app works it out from your date of birth, which is not
+  kept or sent,
 - which class you are in,
 - your first answer to each scenario, how long you took to choose it, and when,
 - your settings in the app.

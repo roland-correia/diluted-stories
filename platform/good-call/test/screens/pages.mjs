@@ -17,7 +17,7 @@ walk(dist, '/');
 const b = await launch();
 let bad = 0;
 const modes = [{ width: 320, dark: false, settings: { size: 'lg', space: 'roomy' } }, { width: 375, dark: true }, { width: 1100, height: 850, dark: false }];
-const probe = `(()=>{const out=[];const w=innerWidth;if(document.documentElement.scrollWidth>w)out.push('page wider by '+(document.documentElement.scrollWidth-w));
+const probe = `(()=>{const out=[];const w=window.WIDTH;if(document.documentElement.scrollWidth>w)out.push('page wider by '+(document.documentElement.scrollWidth-w));
 for(const e of document.querySelectorAll('h1,h2,h3,a,button,b,small,label,p,li')){const r=e.getBoundingClientRect();if(!r.width||!r.height||!e.checkVisibility({checkOpacity:true}))continue;const s=getComputedStyle(e);if(s.position==='absolute'&&r.width<=1)continue;if(e.closest('.visually-hidden,.tabs,.wm,[aria-hidden=true]'))continue;
 if(r.right>w+1&&!e.closest('.tabs,.scroll-x,table'))out.push('off right: '+e.tagName+' '+e.textContent.trim().slice(0,30));if(e.scrollWidth>e.clientWidth+2&&s.overflow!=='visible'&&s.display!=='inline')out.push('clipped: '+e.tagName+' '+e.textContent.trim().slice(0,30))}
 for(const e of document.querySelectorAll('main b,main a,main strong,main em')){const t=e.previousSibling;if(t&&t.nodeType===3&&/[\\w,;:]$/.test(t.data)&&/^\\w/.test(e.textContent)&&getComputedStyle(e).display==='inline')out.push('words run together: '+t.data.slice(-12)+e.textContent.slice(0,12))}

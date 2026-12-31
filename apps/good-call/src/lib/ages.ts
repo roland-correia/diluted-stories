@@ -79,6 +79,10 @@ export function readBirth(day: string, month: string, year: string, today = new 
   return real && born <= today && today.getFullYear() - born.getFullYear() <= 120 ? born : undefined;
 }
 
+/** What to say when the three boxes aren't a date someone could have been born on. */
+export const birthError = ({ day, month, year }: { day: string; month: string; year: string }): string =>
+  day.trim() && month.trim() && year.trim() ? "That date doesn't look right. Check the day, month and year." : 'Fill in the day, month and year.';
+
 /** A birthday, as a day. Someone born on 29 February has theirs on 1 March in other years, as the law in England has it. */
 const birthday = (born: Date, age: number): Date => new Date(born.getFullYear() + age, born.getMonth(), born.getDate());
 
@@ -127,6 +131,10 @@ const daysAfter = (day: string, days: number): string => {
   const [y, m, d] = day.split('-').map(Number);
   return isoDay(new Date(y, m - 1, d + days));
 };
+
+/** Said when it is too soon to move up again. */
+export const lockedText = (until: string): string =>
+  `You moved up an age group not long ago. You can do it again on ${new Date(`${until}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.`;
 
 /** What happens when a visitor gives a date of birth to change their age. */
 export type AgeChange =

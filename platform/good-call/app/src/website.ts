@@ -20,7 +20,7 @@ export {
   type Facts,
 } from '../../../../apps/good-call/src/lib/game';
 export { icsText, tomorrowEvening, type Reminder } from '../../../../apps/good-call/src/scripts/ics';
-export { AGE_BANDS, ageFrom, ageNow, ageOf, changeAge, mustWait, readBirth, suits, WAIT_KEY, waitUntil, yearsOld, YOUNGEST, type AgeChange, type KeptAge } from '../../../../apps/good-call/src/lib/ages';
+export { AGE_BANDS, ageFrom, ageNow, ageOf, birthError, changeAge, lockedText, mustWait, readBirth, suits, WAIT_KEY, waitUntil, yearsOld, YOUNGEST, type AgeChange, type KeptAge } from '../../../../apps/good-call/src/lib/ages';
 export { bannerOf, GREEN, ownBanner, type BannerColours } from '../../../../apps/good-call/src/lib/banners';
 export { characters, DEFAULT_CHARACTER, isCharacter, PORTRAIT } from '../../../../apps/good-call/src/lib/characters';
 export { BUBBLE, MARK_BOX, MARK_STROKE, TICK } from '../../../../apps/good-call/src/lib/logo';

@@ -108,15 +108,24 @@ Why it works this way, with sources: [docs/learning-science.md](docs/learning-sc
 
 ## Ages
 
-The opening screen asks for a name and an age group, and everything after that is chosen for that age. Nothing
+The opening screen asks for a name and a date of birth, and everything after that is chosen for that age. Nothing
 says what other ages see.
+
+- **Only the group is kept** (`gc-profile`), and under 18 the day they move up to the next one, which happens by
+  itself. A button that says "18 or over" is one tap for anyone, so changing age also needs a date. Moving up that
+  way is allowed once in 30 days; moving down is always allowed. A date that makes someone younger than 13 stops
+  there, with Childline's number, and another can't be tried until the next day (`gc-wait`).
+- **It is not proof of age.** Anyone can type another date, or clear their browser. Nothing that needs proof, such
+  as the community, may rest on it alone.
+- Pages about Good Call (About, Parents, Schools, Journey, Privacy, Accessibility, Disclaimer) don't ask, so a parent
+  or a teacher can read them straight away: `asks={false}` on `Base.astro`.
 
 - Each question has a `minAge` and sometimes a `maxAge`. A module shows the questions that suit the visitor, and
   a module, group or space with nothing for them is not shown at all. The rules are in `src/lib/ages.ts`; the
   website, the app and the school platform all use them.
 - When a situation needs a different answer at a different age, write two questions, not one with a warning.
 - Articles, games, opportunities and scams have ages too. Someone who follows a link to something written for
-  another age is told so, and can change their age group (`src/components/AgeGate.astro`).
+  another age is told so (`src/components/AgeGate.astro`).
 - Ages are written out on the Parents and Schools pages, and for staff in the app.
 - **The ages are ours. A specialist has to confirm them before a school relies on them.**
 
@@ -226,7 +235,7 @@ never new facts, and keeps verdicts on a poor call kind.
 ## Opening screen
 
 Arriving from outside Good Call shows the opening screen: the mark draws itself, the speech bubble then the
-tick. A new visitor is asked "What should we call you?" and for their age group. Moving between Good Call's own
+tick. A new visitor is asked "What should we call you?" and for their date of birth. Moving between Good Call's own
 pages does not show it again. The decision is made by a small inline script in `Base.astro` before the page
 paints, so it never flashes. Without JavaScript it never appears, and pages show everything written for adults.
 

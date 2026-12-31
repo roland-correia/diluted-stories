@@ -3,9 +3,11 @@
 // my data" confirmation. The character is drawn by src/scripts/mine.ts.
 
 import { PROGRESS_EVENT } from './progress';
-import { pointsEarned, facts, PROFILE_EVENT, readProfile, unlockedAchievements, updateProfile } from './store';
+import { birthFields } from './birth';
+import { pointsEarned, facts, PROFILE_EVENT, readProfile, setAge, startWaiting, unlockedAchievements, updateProfile } from './store';
+import { toast } from './toast';
+import { AGE_BANDS, changeAge, lockedText, WAIT_KEY } from '../lib/ages';
 import { formatDuration, POINTS } from '../lib/game';
-import { isAgeBand } from '../lib/ages';
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -102,29 +104,62 @@ wipe?.addEventListener('click', (event) => {
 wipe?.addEventListener('close', () => {
   if (wipe.returnValue !== 'delete') return;
   try {
-    for (const key of ['gc-progress', 'gc-profile', 'gc-stats', 'gc-games']) localStorage.removeItem(key);
+    for (const key of ['gc-progress', 'gc-profile', 'gc-stats', 'gc-games', WAIT_KEY]) localStorage.removeItem(key);
   } catch {
     // Storage blocked: there was nothing saved to delete.
   }
   location.reload();
 });
 
-// The age group, which decides what is shown. src/scripts/ages.ts hears the change.
-const ageSetting = document.querySelector<HTMLFieldSetElement>('[data-age-setting]');
-if (ageSetting) {
-  ageSetting.hidden = false;
+// The age group, which decides what is shown. It only changes with a date of birth, and moving
+// up again so soon is refused (src/lib/ages.ts). src/scripts/ages.ts hears the change.
+const ageSetting = document.querySelector<HTMLElement>('[data-age-setting]');
+const ageDialog = document.getElementById('age-dialog') as HTMLDialogElement | null;
+if (ageSetting && ageDialog) {
+  const birth = birthFields(ageDialog.querySelector<HTMLElement>('[data-birth]')!);
+  const error = ageDialog.querySelector<HTMLElement>('[data-age-error]')!;
   const showAge = () => {
-    const band = readProfile().age;
-    ageSetting.querySelectorAll<HTMLInputElement>('input[name="profile-age"]').forEach((input) => {
-      input.checked = input.value === band;
-    });
+    const band = AGE_BANDS.find(({ id }) => id === readProfile().age);
+    ageSetting.hidden = !band;
+    ageSetting.querySelector<HTMLElement>('[data-age-label]')!.textContent = band?.label ?? '';
   };
-  ageSetting.addEventListener('change', (event) => {
-    const value = (event.target as HTMLInputElement).value;
-    if (!isAgeBand(value)) return;
-    updateProfile((profile) => {
-      profile.age = value;
-    });
+  const wrong = (text: string) => {
+    error.textContent = text;
+    error.hidden = false;
+  };
+  ageSetting.querySelector('[data-age-change]')!.addEventListener('click', () => {
+    birth.clear();
+    error.hidden = true;
+    ageDialog.showModal();
+    birth.focus();
+  });
+  ageDialog.addEventListener('input', () => (error.hidden = true));
+  ageDialog.querySelector('[data-age-cancel]')!.addEventListener('click', () => ageDialog.close());
+  ageDialog.addEventListener('click', (event) => {
+    if (event.target === ageDialog) ageDialog.close();
+  });
+  ageDialog.querySelector('[data-age-form]')!.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const { age, until, raised } = readProfile();
+    const born = birth.read();
+    if (!born) {
+      wrong(birth.error());
+      birth.focus();
+      return;
+    }
+    if (!age) return ageDialog.close();
+    const change = changeAge({ age, until, raised }, born);
+    if (change.result === 'locked') return wrong(lockedText(change.until));
+    if (change.result === 'young') {
+      // Good Call is for 13 and over: back to the opening screen, which says so. Nothing is deleted.
+      startWaiting();
+      updateProfile((profile) => setAge(profile));
+      location.reload();
+      return;
+    }
+    updateProfile((profile) => setAge(profile, change.kept));
+    ageDialog.close();
+    toast(change.result === 'same' ? 'Nothing to change' : 'Age changed', change.result === 'same' ? 'You are in the right age group.' : 'You now see what suits your age.');
   });
   showAge();
   document.addEventListener(PROFILE_EVENT, showAge);

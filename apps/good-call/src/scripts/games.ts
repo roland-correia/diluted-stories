@@ -8,7 +8,9 @@ import { isGame } from '../lib/games/record';
 import { figureSvg } from '../lib/games/figures';
 import { dayKey, POINTS } from '../lib/game';
 import { href } from '../lib/paths';
-import { markAnsweredToday, PROFILE_EVENT, readGames, writeGames } from './store';
+import { markAnsweredToday, PROFILE_EVENT, readGames, readProfile, writeGames } from './store';
+import { artOf } from './avatar';
+import { celebrate } from './confetti';
 import { CELEBRATE_EVENT } from './activity';
 import { still } from './motion';
 import { canSpeak, onVoiceState, speak, stopSpeaking, unlockAudio, voiceState } from './voice';
@@ -401,10 +403,13 @@ function setUp(root: HTMLElement) {
     const { title, text, strong, again } = roundUp(round.results);
     const record = readGames();
     const list = (name: string, items: string[]) => items.length > 0 && h('div', { class: 'group' }, h('h3', {}, name), h('ul', { class: 'signs' }, ...items.map((item) => h('li', {}, item))));
-    const head = h('h2', { tabindex: '-1' }, title);
+    const hero = root.querySelector<HTMLTemplateElement>('[data-game-hero]')!.content.firstElementChild!.cloneNode(true) as HTMLElement;
+    const head = hero.querySelector('h2')!;
+    head.textContent = title;
+    hero.querySelector('p')!.textContent = text;
+    hero.querySelector('img')!.src = artOf(readProfile().character.cast);
     play.replaceChildren(h('section', { class: 'game-end' },
-      head,
-      h('p', { class: 'lead' }, text),
+      hero,
       game === 'mix' && h('p', { class: 'notice' }, "Today's mix is done.", h('span', { 'data-reward': true }, ` It earns ${POINTS.dailyMix} points, once a day.`)),
       list('Going well', strong),
       list('Coming back tomorrow', again),
@@ -416,6 +421,8 @@ function setUp(root: HTMLElement) {
       h('a', { class: 'btn ghost block', href: href('/spaces/work/games/') }, 'Choose another game'),
     ));
     goTo(head, 'center');
+    // Nothing to come back to tomorrow: paper falls.
+    if (!again.length) celebrate(hero);
     document.dispatchEvent(new CustomEvent(CELEBRATE_EVENT));
   }
 }

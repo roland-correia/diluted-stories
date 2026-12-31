@@ -9,8 +9,8 @@ import { useSession } from '../session';
 import { useTheme } from '../theme';
 import { Button, Notice, T } from '../ui';
 import { grown } from '../../../client/src/text-scale';
-import { changeAge, readBirth, yearsOld } from '../website';
-import { longDate, Sheet, useToast } from './shell';
+import { birthError, changeAge, lockedText, readBirth, yearsOld } from '../website';
+import { Sheet, useToast } from './shell';
 
 export interface Birth {
   day: string;
@@ -20,9 +20,6 @@ export interface Birth {
 export const noBirth: Birth = { day: '', month: '', year: '' };
 
 export const birthOf = ({ day, month, year }: Birth): Date | undefined => readBirth(day, month, year);
-
-/** What to say when the boxes aren't a date someone could have been born on. */
-export const birthError = ({ day, month, year }: Birth) => (day && month && year ? "That date doesn't look right. Check the day, month and year." : 'Fill in the day, month and year.');
 
 export function BirthFields({ value, onChange, note, onSubmit }: { value: Birth; onChange: (birth: Birth) => void; note?: string; onSubmit?: () => void }) {
   const t = useTheme();
@@ -85,7 +82,7 @@ export function AgeSheet({ open, onClose, profile }: { open: boolean; onClose: (
     const born = birthOf(birth);
     if (!born) return setError(birthError(birth));
     const change = changeAge(keptAge(profile), born);
-    if (change.result === 'locked') return setError(`You moved up an age group not long ago. You can do it again on ${longDate(change.until)}.`);
+    if (change.result === 'locked') return setError(lockedText(change.until));
     if (change.result === 'young') {
       // The free version is for 13 and over: back to the start, where it says so. Nothing is deleted.
       close();

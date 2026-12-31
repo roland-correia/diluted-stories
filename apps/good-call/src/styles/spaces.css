@@ -13,8 +13,10 @@
 .space-cards li { display: flex; }
 .space-cards .stage { flex: 1; }
 @media (min-width: 60rem) {
-  .shell:has(.space-cards), .shell:has(.space) { max-width: 64rem; }
+  .shell:has(.space-cards), .shell:has(.space), .shell:has(.wall) { max-width: 64rem; }
   .space-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Adults have five, so the last one fills its row. (Under 18 there are four.) */
+  html:not([data-age='13'], [data-age='16']) .space-cards > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 /* ---------------------------------------------------------------- inside a space */
@@ -27,7 +29,7 @@
   background: var(--b); color: var(--b-ink);
 }
 .space-head h1 { flex: 1; min-width: 0; font-size: min(var(--t-2xl), 7.4vw); font-weight: 800; }
-html[data-size='lg'] .space-head h1 { font-size: min(var(--t-2xl), 6.6vw); }
+html[data-size='lg'] .space-head h1 { font-size: min(var(--t-2xl), 5.8vw); }
 .space-head .iconbtn { border-color: transparent; }
 @media (max-width: 59.99rem) {
   .shell:has(.space-head) > .appbar { display: none; }

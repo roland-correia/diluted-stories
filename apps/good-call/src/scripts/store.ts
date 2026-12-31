@@ -17,7 +17,7 @@ import {
   type Character,
   type Facts,
 } from '../lib/game';
-import { ageOf, isAgeBand, suits, UNKNOWN_AGE, type AgeBand } from '../lib/ages';
+import { ageNow, ageOf, isAgeBand, mustWait, suits, UNKNOWN_AGE, WAIT_KEY, waitUntil, type AgeBand, type KeptAge } from '../lib/ages';
 import { isCharacter } from '../lib/characters';
 import { keyNow } from '../lib/moved';
 import { cleanGames, GAMES_KEY, type GamesRecord } from '../lib/games/record';
@@ -40,8 +40,36 @@ export interface Profile {
   plans: Plan[];
   /** The group last chosen in Parenting: a child's age, or 'parents'. */
   parenting?: string;
-  /** The visitor's age group, asked with their name, so they only see what is written for their age (src/lib/ages.ts). */
+  /** The visitor's age group, from their date of birth, so they only see what is written for their age (src/lib/ages.ts). */
   age?: AgeBand;
+  /** Under 18: the day they move up to the next group, YYYY-MM-DD. It is their birthday, and it never leaves the device. */
+  until?: string;
+  /** The day they last moved themselves up a group by giving another date, YYYY-MM-DD. */
+  raised?: string;
+}
+
+/** Puts an age on a profile, or takes it off. */
+export function setAge(profile: Profile, kept?: KeptAge) {
+  delete profile.age;
+  delete profile.until;
+  delete profile.raised;
+  Object.assign(profile, kept);
+}
+
+/** True for the rest of the day after a date of birth made someone too young, so another can't be tried straight away. */
+export function waiting(): boolean {
+  try {
+    return mustWait(localStorage.getItem(WAIT_KEY));
+  } catch {
+    return false;
+  }
+}
+export function startWaiting() {
+  try {
+    localStorage.setItem(WAIT_KEY, waitUntil());
+  } catch {
+    // Storage blocked: they are asked again next time.
+  }
 }
 
 /** A habit the visitor planned to try: "When [cue], I'll try [name]." */
@@ -107,7 +135,11 @@ export const readProfile = (): Profile => {
     cast: isCharacter(saved.cast) ? saved.cast : defaultCharacter.cast,
     background: saved.background ?? defaultCharacter.background,
   };
-  if (!isAgeBand(profile.age)) delete profile.age;
+  if (isAgeBand(profile.age)) {
+    // Birthdays since it was kept: they move up by themselves.
+    const { age, until, raised } = profile;
+    setAge(profile, ageNow({ age, ...(until ? { until } : {}), ...(raised ? { raised } : {}) }));
+  } else setAge(profile);
   profile.plans = profile.plans.map((plan) => ({ ...plan, key: keyNow(plan.key) }));
   return profile;
 };

@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 import { Mark } from '../components/art';
-import { BirthFields, birthError, birthOf, noBirth } from '../components/Birth';
+import { BirthFields, birthOf, noBirth } from '../components/Birth';
 import { client, messageFor, saveProfile, type AgeBand, type Profile } from '../api';
 import { getRecord, updateMe } from '../learner';
 import { useNav } from '../nav';
 import { useSession } from '../session';
 import { useTheme } from '../theme';
 import { Body, Button, Field, Notice, Screen, TextButton, Title } from '../ui';
-import { ageFrom } from '../website';
+import { ageFrom, birthError } from '../website';
 
 /** The group a class is told, from a date of birth. The oldest a pupil can be is 16 to 17: a class code never makes an adult. */
 function bandOf(born: Date): AgeBand {

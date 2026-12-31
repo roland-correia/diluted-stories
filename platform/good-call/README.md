@@ -131,9 +131,9 @@ The icon is the website's own speech bubble and tick. `node tools/icons/make.mjs
 privacy answers and the steps to publish are in [`store/`](store/README.md).
 
 What the app does:
-- **Starting:** use it with no account (choose a name and an age group; everything
+- **Starting:** use it with no account (give a name and a date of birth; everything
   for that age is open, and everything stays on the phone), or join a class with its
-  code, a first name and initial, and an age band. A pupil who signed out or changed
+  code, a first name and initial, and a date of birth. A pupil who signed out or changed
   phone gets a return code from their teacher, which opens their own account again.
 - **Spaces and modules:** Home lists the spaces, a space lists its modules, and each shows
   only what suits the pupil's age, school and class. Modules not open yet say so.
@@ -215,9 +215,10 @@ has asked for less motion. The UI shows no numbering.
 
 ## How it keeps people safe
 
-**Privacy.** A pupil gives a first name and initial and picks an age band. No date
-of birth, email or phone number is ever asked for. Using it alone needs no account at
-all. Staff give a name, an email address and a password; the password is kept only
+**Privacy.** A pupil gives a first name and initial. The app asks for a date of birth,
+works out the age band on the phone and sends only the band; the date is not kept, and no
+email or phone number is ever asked for. Using it alone needs no account at all: the phone
+keeps the age group and, under 18, the day it changes. Staff give a name, an email address and a password; the password is kept only
 as a scrypt hash, and invitation, reset and return codes only as hashes. Anyone can
 download or delete their own data (`GET /v1/me/export`, `DELETE /v1/me`), and an
 admin can download or delete the whole school's.

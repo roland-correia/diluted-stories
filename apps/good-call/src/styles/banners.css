@@ -70,6 +70,8 @@ html[data-size='lg'] .hero :is(h1, h2) { font-size: min(var(--t-2xl), 7vw); }
 .portrait .stage-art::after { left: 12%; }
 
 /* Search: a tile for everything there is. */
+.explore { display: flex; flex-direction: column; gap: 1.6rem; }
+.explore[hidden] { display: none; }
 .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 40vw), 1fr)); gap: 0.65rem; list-style: none; padding: 0; }
 .wall li { display: flex; }
 .tile { --size: 5.1rem; --most: 66%; flex: 1; align-items: flex-start; min-height: 7.1rem; border-radius: 20px; }

@@ -2,9 +2,12 @@
 // Our journey: how the site has changed, with a screenshot of each version and the
 // reason for each decision (src/lib/journey.ts). Opened from About and the footer.
 import Base from '../layouts/Base.astro';
+import StageArt from '../components/StageArt.astro';
 import { existsSync } from 'node:fs';
 import { lessons, nextSteps, stages } from '../lib/journey';
+import { bannerStyle, ownBanner } from '../lib/banners';
 import { href } from '../lib/paths';
+import { spaces } from '../lib/spaces';
 
 const day = (date: string) => new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 for (const { file } of stages.flatMap((stage) => stage.shots)) {
@@ -12,15 +15,18 @@ for (const { file } of stages.flatMap((stage) => stage.shots)) {
 }
 ---
 
-<Base title="Journey" description="How this site has changed since its first version, with screenshots and the reasons behind each decision." path="/journey/">
-  <div class="space-intro">
-    <h1>Journey</h1>
-    <p class="lead">How Good Call has changed since its first version, and why.</p>
+<Base asks={false} title="Journey" description="How this site has changed since its first version, with screenshots and the reasons behind each decision." path="/journey/">
+  <div class="stage hero" style={bannerStyle(ownBanner('#bfe6d5'))}>
+    <StageArt face="afro" eager />
+    <div class="stage-words">
+      <h1>Journey</h1>
+      <p>How Good Call has changed since its first version, and why</p>
+    </div>
   </div>
   <ol class="journey">
     {
       stages.map((stage, i) => (
-        <li>
+        <li style={`--dot:${spaces[i % spaces.length].banner.back}`}>
           <div class="journey-text">
             <p class="kicker">
               <time datetime={stage.date}>{day(stage.date)}</time>
@@ -33,10 +39,10 @@ for (const { file } of stages.flatMap((stage) => stage.shots)) {
           </div>
           <div class="journey-shots">
             {stage.shots.map((shot) => (
-              <a href={href(`/journey/${shot.file}.webp`)} target="_blank" rel="noopener">
+              <button type="button" data-shot aria-haspopup="dialog">
                 <img src={href(`/journey/${shot.file}.webp`)} alt={shot.alt} width="540" height="1169" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
-                <span class="visually-hidden">(opens the full picture in a new tab)</span>
-              </a>
+                <span class="visually-hidden">Show it larger</span>
+              </button>
             ))}
           </div>
         </li>
@@ -63,17 +69,48 @@ for (const { file } of stages.flatMap((stage) => stage.shots)) {
     </ul>
   </section>
   <a class="btn block" href={href('/')}>See it as it is today</a>
+
+  <!-- One picture, as large as the screen allows. A tap anywhere closes it. -->
+  <dialog class="picture" aria-label="Picture" data-picture>
+    <form method="dialog">
+      <button class="iconbtn round" aria-label="Close" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+      <img alt="" width="540" height="1169" data-picture-img />
+    </form>
+  </dialog>
+  <script>
+    const picture = document.querySelector<HTMLDialogElement>('[data-picture]')!;
+    const large = picture.querySelector<HTMLImageElement>('[data-picture-img]')!;
+    document.querySelectorAll<HTMLElement>('[data-shot]').forEach((button) =>
+      button.addEventListener('click', () => {
+        const { src, alt } = button.querySelector('img')!;
+        large.src = src;
+        large.alt = alt;
+        picture.showModal();
+      }),
+    );
+    picture.addEventListener('click', () => picture.close());
+  </script>
 </Base>
 
 <style>
-  .journey { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 2.6rem; }
-  .journey > li { display: flex; flex-direction: column; gap: 1rem; }
+  /* A line down the side, with a dot for each stage in a space's colour. */
+  .journey { list-style: none; padding: 0; }
+  .journey > li { position: relative; display: flex; flex-direction: column; gap: 1rem; padding: 0 0 2.4rem 1.8rem; }
+  .journey > li::before { content: ''; position: absolute; left: 0; top: 0.3rem; width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--dot); }
+  .journey > li:not(:last-child)::after { content: ''; position: absolute; left: calc(0.45rem - 1.5px); top: 1.6rem; bottom: -0.1rem; width: 3px; border-radius: 2px; background: var(--line); }
+  .journey > li:last-child { padding-bottom: 0.4rem; }
   .journey-text { display: flex; flex-direction: column; gap: 0.6rem; }
-  .journey-why { padding-left: 0.95rem; border-left: 3px solid var(--accent); color: var(--muted); }
-  .journey-why b { color: var(--ink); }
+  .journey-why { color: var(--muted); }
   .journey-shots { display: flex; gap: 0.8rem; }
-  .journey-shots a { flex: 0 1 15rem; min-width: 0; border-radius: 22px; }
-  .journey-shots img { width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--line); box-shadow: 0 18px 36px -22px rgb(0 0 0 / 0.7); }
+  .journey-shots button { flex: 0 1 11rem; min-width: 0; padding: 0; border: 0; border-radius: 18px; background: none; cursor: pointer; }
+  .journey-shots img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+  .journey-shots button:hover img { border-color: var(--accent); }
+  .picture { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(5 8 7 / 0.92); cursor: zoom-out; }
+  .picture form { display: grid; place-items: center; min-height: 100%; padding: 4.2rem 1rem 1rem; }
+  .picture img { width: auto; max-width: min(100%, 540px); height: auto; max-height: calc(100dvh - 5.4rem); border-radius: 22px; }
+  .picture .iconbtn { position: fixed; top: 0.8rem; right: 1rem; }
   .journey-list { list-style: none; padding: 0.2rem 1rem; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); }
   .journey-list li { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.8rem 0; }
   .journey-list li + li { border-top: 1px solid var(--line); }

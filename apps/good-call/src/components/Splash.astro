@@ -1,10 +1,13 @@
 ---
 // The opening screen: the mark draws itself, and on a first visit it asks the visitor's
-// name and age group, which decides what they see. It shows when someone arrives from
-// outside Good Call, and whenever either is missing (the inline script in Base.astro
-// decides, before the page paints). src/scripts/splash.ts runs it. Without JavaScript it
-// never shows.
-import { AGE_BANDS } from '../lib/ages';
+// name and date of birth, which decides what they see. It shows when someone arrives from
+// outside Good Call, and asks whenever either is missing, except on pages about Good Call
+// (the inline script in Base.astro decides, before the page paints). Someone under 13 is
+// told that it isn't for them yet, and who they can talk to. src/scripts/splash.ts runs it.
+// Without JavaScript it never shows.
+import BirthFields from './BirthFields.astro';
+import { YOUNGEST } from '../lib/ages';
+import { href } from '../lib/paths';
 import { BUBBLE, MARK_BOX, TICK } from '../lib/logo';
 ---
 
@@ -16,7 +19,7 @@ import { BUBBLE, MARK_BOX, TICK } from '../lib/logo';
     </svg>
     <p class="splash-word" id="splash-label">Good Call</p>
 
-    <form class="splash-form" data-splash-form hidden>
+    <form class="splash-form" data-splash-form novalidate hidden>
       <h2 id="splash-question">What should we call you?</h2>
       <label class="visually-hidden" for="splash-name">Your name</label>
       <input
@@ -30,22 +33,20 @@ import { BUBBLE, MARK_BOX, TICK } from '../lib/logo';
         enterkeyhint="go"
         required
       />
-      <fieldset class="splash-age">
-        <legend>How old are you?</legend>
-        <div class="seg">
-          {
-            AGE_BANDS.map((band) => (
-              <label>
-                <input type="radio" name="age" value={band.id} required />
-                <span>{band.label}</span>
-              </label>
-            ))
-          }
-        </div>
-      </fieldset>
+      <BirthFields id="splash-birth" note="To show what suits your age" />
       <p class="fine splash-error" data-splash-error role="alert" hidden></p>
       <button class="btn block" type="submit">Start</button>
-      <p class="fine">For ages 13 and over. Your answers stay on this device.</p>
+      <p class="fine">Everything stays on this device. <a href={href('/privacy/')}>Privacy</a></p>
     </form>
+
+    <div class="splash-form" data-splash-young hidden>
+      <h2 id="splash-young" tabindex="-1">Good Call starts at {YOUNGEST}</h2>
+      <p>Everything here is written for ages {YOUNGEST} and over.</p>
+      <div class="splash-help">
+        <p>Want to talk to someone, about anything? Childline is free to call, for children and young people.</p>
+        <a href="https://www.childline.org.uk/">Childline: 0800 1111</a>
+      </div>
+      <p class="fine">Wrong date? You can try again tomorrow.</p>
+    </div>
   </div>
 </div>

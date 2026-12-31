@@ -161,7 +161,7 @@ reads every post before it appears.
 
 ## Written for your age
 
-**What we do.** The opening screen asks for an age group, and every question, article and game shown suits it.
+**What we do.** The opening screen asks for a date of birth, and every question, article and game shown suits it.
 Where the right answer changes with age, there are two versions of the question.
 
 **Why.** Practice works best on situations someone could really meet, and some subjects need to wait. The ages are

@@ -30,12 +30,17 @@ export const storage = [
   },
   {
     key: 'gc-profile',
-    what: 'The name you gave and your age group (so you see what is written for your age), your character and its background colour, the module you opened last, the age of child you chose in Parenting, the habits you planned at the end of modules and how they went, and which achievements you have already been shown.',
+    what: 'The name you gave and your age group (so you see what is written for your age). If you are under 18, the day you move up to the next age group, which is your birthday, and the day you last moved up by changing your age. Your character and its background colour, the module you opened last, the age of child you chose in Parenting, the habits you planned at the end of modules and how they went, and which achievements you have already been shown.',
     where: 'Good Call',
   },
   {
     key: 'gc-seasons',
     what: 'No longer used. An earlier version kept the seasons you followed here. It is removed on your next visit to Good Call.',
+    where: 'Good Call',
+  },
+  {
+    key: 'gc-wait',
+    what: 'Only if a date of birth made you younger than 13: the day you can enter one again, which is the next day.',
     where: 'Good Call',
   },
   {
