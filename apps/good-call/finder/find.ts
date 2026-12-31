@@ -3,8 +3,8 @@
 //   npm run find-opportunities            reads everything and writes src/data/opportunities-live.json
 //   npm run find-opportunities -- --dry   the same, but writes nothing
 //
-// It runs every day before the website is published (.github/workflows/deploy.yml), so the
-// list changes without a commit. It starts from the list that is live now, and:
+// It runs four times a day before the website is published (.github/workflows/deploy.yml), so
+// the list changes without a commit. It starts from the list that is live now, and:
 //   1. reads every employer's own pages (employers.ts), the schools' feed (schools.ts), the
 //      apprenticeships' feed (apprenticeships.ts; needs APPRENTICESHIPS_API_KEY), and the page
 //      behind each opportunity a person chose (src/lib/opportunities-list.ts);
@@ -16,11 +16,11 @@
 
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { chosen, type Opportunity } from '../src/lib/opportunities-list.ts';
-import { ADVERTS, readApprenticeships } from './apprenticeships.ts';
+import { ADVERTS, fairShare, keyIn, readApprenticeships, type Draft } from './apprenticeships.ts';
 import { deadlinesIn, inWords } from './dates.ts';
 import { employers, type Employer } from './employers.ts';
 import { readEmployer } from './extract.ts';
-import { keyOf, look, searchFrom, type LookedList, type Search } from './linkedin.ts';
+import { allowance, BETWEEN, count, keyOf, look, searchFrom, type LookedList, type Search, type Used } from './linkedin.ts';
 import { blocksOf } from './page.ts';
 import { reader, type Read } from './read.ts';
 import { reasonToLeaveOut, same, plain, wrongWith, type Candidate } from './rules.ts';
@@ -29,17 +29,19 @@ import { readSchools } from './schools.ts';
 const DAY = 86_400_000;
 const LIVE = 'https://dilutedstories.com/projects/good-call/data';
 const FILES = { list: new URL('../src/data/opportunities-live.json', import.meta.url), looked: new URL('../src/data/opportunities-looked.json', import.meta.url) };
-/** How many searches a run may make: thirty a day stays inside the 1,000 a month that are free. */
-const SEARCHES = 30;
-/** School jobs are the easiest to find and would crowd out everything else. */
-const SCHOOLS_IN_ALL = 60;
-const SCHOOLS_IN_AREA = 8;
+/** School jobs are easy to find, and would crowd out everything else. */
+const SCHOOLS_IN_AREA = 26;
+const SCHOOLS_ALIKE = 7;
+/** Enough for anyone, and few enough for a phone to hold. */
+const APPRENTICESHIPS = 1500;
 /** A page that doesn't open today keeps its listings for this long after it last did. */
 const GRACE = 3 * DAY;
 
 export interface Before {
   opportunities: Opportunity[];
   looked: LookedList;
+  /** Searches made so far, and the month they were made in: 2027-01. */
+  used?: Used;
 }
 export interface Outcome extends Before {
   report: string[];
@@ -53,7 +55,9 @@ export const idOf = (c: Pick<Candidate, 'org' | 'title' | 'closes'>) => `${slug(
 
 function publish(c: Candidate, now: number): Opportunity {
   const { words: _, payRead: __, ...listing } = c;
-  return { id: idOf(c), ...listing, checked: today(now) };
+  // An apprenticeship has a number of its own: one employer can want the same thing in several towns.
+  const number = c.url.startsWith(ADVERTS) ? /\d{6,}/.exec(c.url)?.[0] : undefined;
+  return { id: number ? `apprenticeship-${number}` : idOf(c), ...listing, checked: today(now) };
 }
 
 /** The usual ways a page writes a date, to see that a chosen one still says the same. */
@@ -86,11 +90,11 @@ export function shareOut(schools: Candidate[], looked: LookedList): Candidate[] 
   );
   const areas = new Map<string, number>();
   return order.filter((c) => {
-    // One from each school, and a mix of work: not eight teaching assistants in one area.
+    // One from each school, and a mix of work: not twenty teaching assistants in one area.
     const work = `${c.area}|${plain(c.title).split(' ').slice(-1)[0]}`;
     const n = areas.get(c.area) ?? 0;
     const alike = areas.get(work) ?? 0;
-    if (looked[keyOf(c)]?.found || seen.has(c.org) || n >= SCHOOLS_IN_AREA || alike >= 3) return false;
+    if (looked[keyOf(c)]?.found || seen.has(c.org) || n >= SCHOOLS_IN_AREA || alike >= SCHOOLS_ALIKE) return false;
     seen.add(c.org);
     areas.set(c.area, n + 1);
     areas.set(work, alike + 1);
@@ -98,12 +102,13 @@ export function shareOut(schools: Candidate[], looked: LookedList): Candidate[] 
   });
 }
 
-/** One from each list in turn, so neither waits for the other to run out. */
-const inTurn = <Item>(a: Item[], b: Item[]): Item[] => Array.from({ length: Math.max(a.length, b.length) }, (_, i) => [a[i], b[i]]).flat().filter((item) => item !== undefined);
+/** Three employers with apprenticeships, then one school, and so on: a search covers all of an employer's, and only one of a school's. */
+const inTurn = (employers: Candidate[][], schools: Candidate[]): Candidate[] =>
+  Array.from({ length: Math.max(Math.ceil(employers.length / 3), schools.length) }, (_, i) => [...employers.slice(i * 3, i * 3 + 3).flat(), ...schools.slice(i, i + 1)]).flat();
 
-type Feed = (looked: LookedList) => Promise<{ listings: Candidate[]; ok: boolean; note: string }>;
+type Feed = () => Promise<{ drafts: Draft[]; ok: boolean; note: string }>;
 
-export async function find({ before, read, search, now, register = employers, picked = chosen, schools = true, apprenticeships, searches = SEARCHES }: { before: Before; read: Read; search?: Search; now: number; register?: Employer[]; picked?: Opportunity[]; schools?: boolean; apprenticeships?: Feed; searches?: number }): Promise<Outcome> {
+export async function find({ before, read, search, now, register = employers, picked = chosen, schools = true, apprenticeships, searches = 30, pause = 0 }: { before: Before; read: Read; search?: Search; now: number; register?: Employer[]; picked?: Opportunity[]; schools?: boolean; apprenticeships?: Feed; searches?: number; pause?: number }): Promise<Outcome> {
   const report: string[] = [];
   const candidates: Candidate[] = [];
   const kept: Opportunity[] = [];
@@ -114,7 +119,7 @@ export async function find({ before, read, search, now, register = employers, pi
     Promise.all(picked.map(async (o) => ({ o, ...(await readChosen(o, read, now)) }))),
     Promise.all(register.map(async (employer) => ({ employer, ...(await readEmployer(employer, read, now).catch((error: Error) => ({ listings: [], notes: [`failed: ${error.message}`], ok: false }))) }))),
     schools ? readSchools(read, now) : { listings: [], ok: false, note: 'not read' },
-    apprenticeships ? apprenticeships(before.looked) : { listings: [], ok: false, note: 'not read, as there is no key (see finder/README.md)' },
+    apprenticeships ? apprenticeships() : { drafts: [], ok: false, note: 'not read, as there is no key (see finder/README.md)' },
   ]);
 
   for (const { o, keep, note } of chosenNow) {
@@ -133,7 +138,9 @@ export async function find({ before, read, search, now, register = employers, pi
   }
   const fine = schoolsNow.listings.filter((listing) => !reasonToLeaveOut(listing, now));
   // A school's apprenticeship can be in both feeds.
-  const training = apprenticeshipsNow.listings.filter((listing) => ![...kept, ...candidates, ...fine].some((other) => same(other, listing)));
+  const nearly = (org: string) => plain(org).split(' ').slice(0, 2).join(' ');
+  const others = Map.groupBy([...kept, ...candidates, ...fine], ({ org }) => nearly(org));
+  const training = apprenticeshipsNow.drafts.filter(({ listing }) => !others.get(nearly(listing.org))?.some((other) => same(other, listing)));
 
   // Too little to go on: a network fault here, most likely, and not a hundred employers closing.
   const opened = [...reached.values()].filter(Boolean).length;
@@ -144,25 +151,27 @@ export async function find({ before, read, search, now, register = employers, pi
 
   // LinkedIn: employers first, then the schools' jobs and the apprenticeships that would be shown.
   let looked: LookedList = Object.fromEntries(Object.entries(before.looked).filter(([key]) => key.slice(-10) >= today(now - DAY)));
+  const shares = fairShare(training, looked);
   let asked = 0;
   if (search) {
-    const one = await look([...candidates, ...inTurn(shareOut(fine, looked), training)], looked, search, searches, now);
+    const one = await look([...candidates, ...inTurn(shares, shareOut(fine, looked))], looked, search, searches, now, pause);
     ({ looked, asked } = one);
     if (one.problem) report.push(`The LinkedIn check stopped: ${one.problem}.`);
   }
   const clear = (c: Pick<Candidate, 'org' | 'title' | 'closes'>) => looked[keyOf(c)]?.found === false;
-  const shownSchools = shareOut(fine.filter(clear), looked).slice(0, SCHOOLS_IN_ALL);
-  const onLinkedIn = [...candidates, ...fine, ...training].filter((c) => looked[keyOf(c)]?.found);
+  const shownSchools = shareOut(fine.filter(clear), looked);
+  const shownTraining = shares.flat().filter(clear).slice(0, APPRENTICESHIPS);
+  const onLinkedIn = [...candidates, ...fine, ...training.map((d) => d.listing)].filter((c) => looked[keyOf(c)]?.found);
   const waiting = candidates.filter((c) => !looked[keyOf(c)]);
 
-  const found = [...candidates.filter(clear), ...shownSchools, ...training.filter(clear)].map((c) => publish(c, now));
+  const found = [...candidates.filter(clear), ...shownSchools, ...shownTraining].map((c) => publish(c, now));
+  const shown = new Set([...found, ...kept].map((o) => o.id));
   // A page that didn't open today: what it held yesterday stays for a few days.
   const held = before.opportunities.filter(
     (o) =>
       Date.parse(o.closes) > now &&
       now - Date.parse(o.checked) < GRACE &&
-      !found.some((f) => f.id === o.id) &&
-      !kept.some((k) => k.id === o.id) &&
+      !shown.has(o.id) &&
       (reached.get(o.org) === false || (!schoolsNow.ok && o.url.startsWith('https://teaching-vacancies.service.gov.uk/')) || (!apprenticeshipsNow.ok && o.url.startsWith(ADVERTS))),
   );
   const chosenClear = kept.filter((o) => !looked[keyOf(o)]?.found);
@@ -180,18 +189,18 @@ export async function find({ before, read, search, now, register = employers, pi
   const is = new Set(opportunities.map((o) => o.id));
   const line = (o: Pick<Opportunity, 'title' | 'org' | 'deadline' | 'url'>) => `${o.title}, ${o.org}. Closes ${o.deadline}. ${o.url}`;
   report.push(
-    `${opportunities.length} open: ${chosenClear.length} chosen by a person, ${found.length} found, ${held.length} kept from before.`,
+    `${opportunities.length} open: ${chosenClear.length} chosen by a person, ${found.length} found (${shownTraining.length} apprenticeships and ${shownSchools.length} school jobs), ${held.length} kept from before.`,
     `Read ${opened} of ${register.length} employers. Schools: ${schoolsNow.note}. Apprenticeships: ${apprenticeshipsNow.note}.`,
-    search ? `Looked for ${asked} on LinkedIn.` : `Nothing was looked for on LinkedIn: there is no search key (see finder/README.md).`,
+    search ? `Made ${asked} of ${searches} searches for LinkedIn. ${shares.flat().filter((c) => !looked[keyOf(c)]).length} apprenticeships are still to be looked for.` : `Nothing was looked for on LinkedIn: there is no search key (see finder/README.md).`,
     `${waiting.length} wait for a LinkedIn check${search ? '' : `, and so do ${fine.length} school jobs`}.`,
   );
-  const list = (title: string, lines: string[]) => lines.length && report.push('', `## ${title}`, ...lines.map((text) => `- ${text}`));
+  const list = (title: string, lines: string[], most = 80) => lines.length && report.push('', `## ${title}`, ...lines.slice(0, most).map((text) => `- ${text}`), ...(lines.length > most ? [`- and ${lines.length - most} more`] : []));
   list('New', opportunities.filter((o) => !was.has(o.id)).map(line));
   list('Gone', before.opportunities.filter((o) => !is.has(o.id)).map((o) => `${line(o)}${Date.parse(o.closes) <= now ? ' (closed)' : ''}`));
   list('Waiting for a LinkedIn check', waiting.map(line));
   list('Left out: on LinkedIn too', onLinkedIn.map(line));
-  list('Left out, or for a person to look at', left);
-  return { opportunities, looked, report, trusted: true };
+  list('Left out, or for a person to look at', left, 300);
+  return { opportunities, looked, used: count(before.used, asked, now), report, trusted: true };
 }
 
 // ---------------------------------------------------------------- run
@@ -206,9 +215,9 @@ async function liveNow(): Promise<Before> {
   };
   const own: Before = { opportunities: local(FILES.list).opportunities, looked: local(FILES.looked).looked };
   try {
-    const [{ opportunities }, { looked }] = await Promise.all([get('opportunities.json'), get('opportunities-looked.json')]);
+    const [{ opportunities }, { looked, used }] = await Promise.all([get('opportunities.json'), get('opportunities-looked.json')]);
     // The repository's own checks count too: a person may have added some since.
-    return { opportunities, looked: { ...own.looked, ...looked } };
+    return { opportunities, looked: { ...own.looked, ...looked }, used };
   } catch {
     return own;
   }
@@ -217,21 +226,27 @@ async function liveNow(): Promise<Before> {
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').slice(-2).join('/'))) {
   const now = Date.now();
   const dry = process.argv.includes('--dry');
-  const before = process.argv.includes('--local') ? { opportunities: local(FILES.list).opportunities, looked: local(FILES.looked).looked } : await liveNow();
-  const key = process.env.APPRENTICESHIPS_API_KEY?.trim();
-  const { opportunities, looked, report } = await find({
+  const before: Before = process.argv.includes('--local') ? { opportunities: local(FILES.list).opportunities, looked: local(FILES.looked).looked } : await liveNow();
+  const key = keyIn(process.env.APPRENTICESHIPS_API_KEY);
+  if (process.env.APPRENTICESHIPS_API_KEY?.trim() && !key) console.log('APPRENTICESHIPS_API_KEY is set, but nothing in it looks like a key.');
+  const { searches, note } = await allowance(process.env, now, before.used);
+  const { opportunities, looked, used, report } = await find({
     before,
     read: reader(),
     search: searchFrom(process.env),
-    searches: Number(process.env.FIND_SEARCHES ?? SEARCHES),
-    apprenticeships: key ? (list) => readApprenticeships({ key, looked: list, now }) : undefined,
+    searches,
+    pause: BETWEEN,
+    apprenticeships: key ? () => readApprenticeships({ key, now }) : undefined,
     now,
   });
+  if (note) report.unshift(note);
   if (!dry) {
     const made = new Date(now).toISOString();
     writeFileSync(FILES.list, `${JSON.stringify({ made, opportunities }, null, 1)}\n`);
-    writeFileSync(FILES.looked, `${JSON.stringify({ made, looked: Object.fromEntries(Object.entries(looked).sort()) }, null, 1)}\n`);
+    writeFileSync(FILES.looked, `${JSON.stringify({ made, used, looked: Object.fromEntries(Object.entries(looked).sort()) }, null, 1)}\n`);
   }
+  // A trial shows every card's words, to be read before anything is published.
+  else report.push('', '## Every card', ...opportunities.map((o) => `- ${[o.title, o.org, o.place, o.kind, o.work, o.when, o.pay, o.who, o.deadline].filter(Boolean).join(' | ')}`));
   const text = `# Opportunities, ${today(now)}\n\n${report.join('\n')}\n`;
   console.log(text);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, text.slice(0, 900_000));

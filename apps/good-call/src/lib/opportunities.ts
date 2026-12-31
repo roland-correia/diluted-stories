@@ -1,7 +1,7 @@
 // Opportunities: jobs, training, volunteering and work experience in the UK, each read on
 // the organisation's own page and linked straight to it.
 //
-// The list comes from the finder (finder/find.ts), which runs every day before the website is
+// The list comes from the finder (finder/find.ts), which runs four times a day before the website is
 // published (.github/workflows/deploy.yml), so new openings appear without a new version of
 // anything. The file it writes is not committed by those runs; the one in the repository is
 // what a build on its own starts from. The app reads the same list from the website.
@@ -11,7 +11,7 @@
 import live from '../data/opportunities-live.json';
 import type { Opportunity } from './opportunities-list';
 
-export { AREAS, factsOf, isIn, isOnGovUk, KINDS, servicesIn, type Area, type Kind, type Opportunity } from './opportunities-list';
+export { AREAS, factsOf, isIn, isOnGovUk, KINDS, servicesIn, WORKS, workOf, type Area, type Kind, type Opportunity, type Work } from './opportunities-list';
 
 export const opportunities = live.opportunities as Opportunity[];
 

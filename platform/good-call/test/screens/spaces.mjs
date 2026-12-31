@@ -8,6 +8,7 @@ const L = W + 'apps/good-call/src/lib/';
 const S = await import(L + 'spaces.ts');
 const A = await import(L + 'articles.ts');
 const O = await import(L + 'opportunities.ts');
+const Op = await import(L + 'openings.ts');
 const Lib = await import(L + 'scam-library.ts');
 const G = await import(L + 'games/index.ts');
 const C = await import(L + 'characters.ts');
@@ -348,19 +349,31 @@ const jobs = {
     const p = await a.open(opt);
     await p.click('Career', true);
     await p.click('Opportunities');
-    await p.sleep(300);
-    const cards = () => p.js(`[...document.querySelectorAll('[role=button][aria-expanded]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.getAttribute('aria-label')).filter(l=>!l.startsWith('Where: '))`);
-    const everyCard = async () => {
-      while (await p.there('Show more')) {
-        await p.click('Show more');
-        await p.sleep(150);
-      }
-      return cards();
+    await p.sleep(600);
+    // The app shows the website's live list once it has read it, and there can be well over a thousand.
+    const held = (await p.js(`JSON.parse(localStorage.getItem('gc-opportunities')||'null')?.items`)) ?? O.current();
+    const open = held.filter((o) => Date.parse(o.closes) > Date.now());
+    const cards = () => p.js(`[...document.querySelectorAll('[role=button][aria-expanded]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.getAttribute('aria-label')).filter(l=>!/^(Where|Work): /.test(l))`);
+    const said = async () => Number((await p.js(`/([\\d,]+) openings?/.exec(document.body.innerText)?.[1]??''`)).replace(',', ''));
+    const pick = async (from, name) => {
+      await p.click(from, true);
+      await p.sleep(120);
+      await p.click(name);
+      await p.sleep(200);
     };
-    const first = (await cards()).length;
-    const all = await everyCard();
-    check('opportunities', all.length > 20 && all.length >= first, all.length);
-    check('opportunities, all of them', all.length === O.current().length, `${all.length} of ${O.current().length}`);
+    const type = async (words) => {
+      await p.tap('input[aria-label="Search openings"]');
+      await p.js('document.activeElement.select()');
+      await p.type(words);
+    };
+    const total = await said();
+    check('opportunities, all of them', total === open.length, `${total} of ${open.length}`);
+    const first = await cards();
+    check('a few at a time', first.length === Math.min(Op.AT_ONCE, total), first.length);
+    await p.click('Show more');
+    await p.sleep(200);
+    const all = await cards();
+    check('show more', all.length === Math.min(2 * Op.AT_ONCE, total), all.length);
     for (const l of all) {
       await p.click(l);
       check('opens ' + l, (await p.there('See it on their site') || await p.there('See it on GOV.UK')) && await p.has('Apply by'));
@@ -369,30 +382,47 @@ const jobs = {
     }
     await p.click(all[0]);
     await look(p, 'opportunity');
-    let sum = 0;
     await p.click(all[0]);
-    for (const k of Object.values(O.KINDS)) {
-      if (!(await p.there(k)))
-        continue;
-      await p.click(k);
-      await p.sleep(120);
-      const n = (await everyCard()).length;
-      check('kind ' + k, n > 0);
-      sum += n;
-    }
-    check('kinds add up', sum === all.length, sum + ' of ' + all.length);
-    // Where: each part of the UK shows what is there, and it is remembered.
-    await p.click('All');
-    for (const [id, name] of Object.entries(O.AREAS).filter(([id]) => id !== 'uk')) {
-      const there = O.current().filter(o => O.isIn(o, id)).length;
-      await p.click('Where: ', true);
-      await p.sleep(120);
+    let sum = 0;
+    for (const [id, name] of Object.entries(O.KINDS)) {
+      if (!(await p.there(name))) continue;
       await p.click(name);
       await p.sleep(150);
-      const n = (await everyCard()).length;
+      const n = await said();
+      check('kind ' + name, n > 0 && n === open.filter((o) => o.kind === id).length, n);
+      sum += n;
+    }
+    check('kinds add up', sum === total, sum + ' of ' + total);
+    await p.click('All');
+    // Each kind of work there is any of, and together they are everything.
+    sum = 0;
+    for (const id of Op.worksIn(open)) {
+      await pick('Work: ', O.WORKS[id]);
+      sum += await said();
+      check('work ' + O.WORKS[id], (await said()) === Op.matching(open, { ...Op.ANYTHING, work: id }, 18).length, await said());
+    }
+    check('works add up', sum === total, sum + ' of ' + total);
+    await pick('Work: ', 'Any kind');
+    // Words: a job, an employer or a place, in any order.
+    for (const words of [open[0].org, `${open[1].title} ${open[1].org.split(' ')[0]}`, open[2].place.split(',')[0].toUpperCase()]) {
+      await type(words);
+      await p.sleep(400);
+      const there = Op.matching(open, { ...Op.ANYTHING, words }, 18).length;
+      check('finds ' + words, there > 0 && (await said()) === there, `${await said()} of ${there}`);
+    }
+    await type('zzz');
+    await p.sleep(400);
+    await has(p, 'nothing found says so', 'Nothing like that is open today.');
+    await look(p, 'opportunities, none');
+    await p.click('Clear');
+    await p.sleep(300);
+    check('clearing brings all back', (await said()) === total);
+    // Where: each part of the UK shows what is there, and it is remembered.
+    for (const [id, name] of Object.entries(O.AREAS).filter(([id]) => id !== 'uk')) {
+      const there = open.filter((o) => O.isIn(o, id)).length;
+      await pick('Where: ', name);
+      const n = await said();
       check('where ' + name, n === there, `${n} of ${there}`);
-      if (!there)
-        await has(p, `where ${name} says so`, 'Nothing open here today.');
     }
     await look(p, 'opportunities, one place');
     await p.boot();

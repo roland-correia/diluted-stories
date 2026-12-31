@@ -2,18 +2,19 @@
 // caused, or one that would send someone to the wrong place, on the wrong day.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fromAdvert, readApprenticeships, shortlist, spread, wageOf, type Advert } from '../../../apps/good-call/finder/apprenticeships.ts';
+import { askedAs, employerOf, hintsAt, jobKind, jobName } from '../../../apps/good-call/finder/names.ts';
+import { fairShare, fromAdvert, keyIn, readApprenticeships, wageOf, type Advert } from '../../../apps/good-call/finder/apprenticeships.ts';
 import { deadlinesIn, inWords, readDate, ukMoment } from '../../../apps/good-call/finder/dates.ts';
 import { readEmployer, shortPlace } from '../../../apps/good-call/finder/extract.ts';
 import { kindOf, payIn, realPay, SEE, titleOf, whenOf, whoOf } from '../../../apps/good-call/finder/facts.ts';
 import { find, idOf, shareOut } from '../../../apps/good-call/finder/find.ts';
-import { brave, isAbout, keyOf, look, searchFrom, tavily, type LookedList, type Search } from '../../../apps/good-call/finder/linkedin.ts';
+import { allowance, brave, count, isAbout, keyOf, look, queryForAll, searchFrom, tavily, type LookedList, type Search } from '../../../apps/good-call/finder/linkedin.ts';
 import { allowedBy, reader, type Read } from '../../../apps/good-call/finder/read.ts';
-import { reasonToLeaveOut, same, wrongWith, type Candidate } from '../../../apps/good-call/finder/rules.ts';
+import { plain, reasonToLeaveOut, same, wrongWith, type Candidate } from '../../../apps/good-call/finder/rules.ts';
 import { fromSchool, isStarter, townOf } from '../../../apps/good-call/finder/schools.ts';
 import live from '../../../apps/good-call/src/data/opportunities-live.json' with { type: 'json' };
 import type { Employer } from '../../../apps/good-call/finder/employers.ts';
-import { chosen, isOnGovUk, servicesIn, type Opportunity } from '../../../apps/good-call/src/lib/opportunities-list.ts';
+import { chosen, isOnGovUk, servicesIn, workOf, type Opportunity } from '../../../apps/good-call/src/lib/opportunities-list.ts';
 
 const NOW = Date.parse('2026-12-31T12:00:00Z');
 const day = (text: string) => {
@@ -221,14 +222,14 @@ test('school jobs: only ones to start in, said in full', () => {
   assert.equal(reasonToLeaveOut(made, NOW), undefined);
   assert.equal(fromSchool({ ...school, url: 'https://elsewhere.example/jobs/1' }, NOW), undefined);
   assert.equal(fromSchool({ ...school, validThrough: undefined }, NOW), undefined);
-  for (const title of ['Head of Maths', 'Teacher of French', 'Apprenticeship Skills Tutor', 'Apprenticeship Assessor', 'Senior Site Assistant', 'HLTA']) assert.equal(isStarter(title), false, title);
+  for (const title of ['Head of Maths', 'Teacher of French', 'Apprenticeship Skills Tutor', 'Apprenticeship Assessor', 'Apprenticeship Practitioner – Construction', 'Senior Site Assistant', 'HLTA']) assert.equal(isStarter(title), false, title);
   for (const title of ['Cleaner', 'Exam Invigilators', 'IT Apprentice', 'Midday Supervisor']) assert.equal(isStarter(title), true, title);
 });
 
 test('school jobs are shared out: one from each school, and no area crowds out the rest', () => {
   const many = Array.from({ length: 40 }, (_, i) => ({ ...fromSchool({ ...school, title: i % 2 ? 'Cleaner' : 'Teaching Assistant', url: `${school.url}-${i}`, hiringOrganization: { name: `School ${i % 30}` } }, NOW)! }));
   const picked = shareOut(many, {});
-  assert.ok(picked.length <= 8);
+  assert.equal(picked.length, 14, 'seven of each kind of job in one area');
   assert.equal(new Set(picked.map((c) => c.org)).size, picked.length);
   const [first] = many;
   assert.ok(!shareOut(many, { [keyOf(first)]: { on: '2026-12-31', found: true } }).some((c) => c.org === first.org && c.title === first.title));
@@ -268,17 +269,90 @@ test("an apprentice's pay is legal on the day they start, and never made up", ()
   for (const unclear of [pay('CompetitiveSalary'), pay('Custom', {}, 18000, 'Unspecified'), pay('Custom'), pay('Custom', {}, 180_000), wageOf({ ...advert, wage: null }, NOW)]) assert.deepEqual(unclear, { text: SEE });
 });
 
-test('apprenticeships are shared out: one from each employer, and a mix of work and places', () => {
-  const of = (list: Advert[]) => list.map((a) => fromAdvert(a, NOW)!);
-  assert.equal(shortlist(of(adverts(30)), {}).length, 12, 'one kind of work');
-  assert.equal(shortlist(of(adverts(30, () => ({ employerName: 'The Same' }))), {}).length, 1);
-  const [first, , third] = of(adverts(3, (i) => ({ isDisabilityConfident: i === 2 })));
-  assert.equal(shortlist([first, third], {})[0], third, 'Disability Confident first');
-  assert.equal(shortlist([first, third], { [keyOf(first.listing)]: { on: '2026-12-31', found: false } })[0], first, 'but one already looked for stays');
-  assert.deepEqual(shortlist([first], { [keyOf(first.listing)]: { on: '2026-12-31', found: true } }), []);
-  const places = of(adverts(40, (i) => ({ course: { level: 2, route: `Route ${i % 10}` } }))).map((d) => ({ ...d, listing: { ...d.listing, area: 'london' as const } }));
-  assert.equal(spread(places).length, 7);
-  assert.equal(spread(places.map((d) => ({ ...d, route: 'One' }))).length, 2);
+test('apprenticeships are shared out: a few from each employer, and every part of England', () => {
+  const at = (area: 'london' | 'yorkshire', list: Advert[]) => list.map((a) => fromAdvert(a, NOW)!).map((d) => ({ ...d, listing: { ...d.listing, area } }));
+  const jobs = ['Chef', 'Dental Nurse', 'Plumber', 'Joiner', 'Welder', 'Gardener', 'Cook', 'Driver'];
+  const chain = at('london', adverts(30, (i) => ({ employerName: 'A Big Chain', title: jobs[i % 8], closingDate: `2027-01-${10 + (i % 15)}T23:59:59Z` })));
+  const [share] = fairShare(chain, {});
+  assert.equal(share.length, 12, 'no more than twelve from one employer');
+  assert.ok(share.every((c) => share.filter((d) => d.title === c.title).length <= 2), 'and only two of a kind');
+  const small = at('yorkshire', adverts(3, (i) => ({ isDisabilityConfident: i === 2 })));
+  const shares = fairShare([...chain, ...small], {});
+  assert.deepEqual(shares.map((all) => [all[0].area, all.length]), [['london', 12], ['yorkshire', 1], ['yorkshire', 1], ['yorkshire', 1]]);
+  assert.equal(shares[1][0], small[2].listing, 'Disability Confident first');
+  // One already looked for keeps its place, so the list doesn't change for no reason; one found on LinkedIn goes.
+  assert.equal(fairShare(small, { [keyOf(small[0].listing)]: { on: '2026-12-31', found: false } })[0][0], small[0].listing);
+  assert.equal(fairShare(small, { [keyOf(small[0].listing)]: { on: '2026-12-31', found: true } }).length, 2);
+});
+
+test('employers and jobs are named as people know them, whatever the advert says', () => {
+  const employers: [string, string, string][] = [
+    ['WM MORRISON SUPERMARKETS P L C', 'Wm Morrison Supermarkets', '"Morrison"'],
+    ['ROSEDENE NURSERIES LTD', 'Rosedene Nurseries', '"Rosedene Nurseries"'],
+    ["LAING O'ROURKE SERVICES LIMITED", "Laing O'Rourke Services", '"Laing O\'Rourke"'],
+    ['BAM NUTTALL LIMITED', 'BAM Nuttall', '"BAM Nuttall" "bam"'],
+    ['MBDA UK LIMITED', 'MBDA UK', '"MBDA"'],
+    ['N IS FOR NURSERY LTD', 'N is for Nursery', '"N is for Nursery"'],
+    ["ST. MARY'S HOSPICE LIMITED", "St. Mary's Hospice", '"St. Mary\'s Hospice"'],
+    ['STRATFORD SCHOOLS (UK) LTD', 'Stratford Schools (UK)', '"Stratford Schools"'],
+    ['ABC CARE LTD T/A Sunny Days Nursery', 'Sunny Days Nursery', '"Sunny Days Nursery"'],
+    ['CARE GROUP LTD', 'Care Group', '"Care Group"'],
+    ['OVE ARUP & PARTNERS INTERNATIONAL LIMITED', 'Ove Arup & Partners International', '"Ove Arup & Partners"'],
+    ['FP MCCANN LTD', 'FP McCann', '"FP McCann"'],
+    ['Jacobs U.K. Limited', 'Jacobs UK', '"Jacobs"'],
+    ["ST.JAMES'S PLACE PLC", "St. James's Place", '"St. James\'s Place"'],
+    ['AtkinsRéalis', 'AtkinsRéalis', '"AtkinsRéalis"'],
+  ];
+  for (const [advert, shown, asked] of employers) assert.deepEqual([employerOf(advert), askedAs(employerOf(advert))], [shown, asked]);
+  const jobs: [string, string, string, string, string | undefined][] = [
+    ['Apprentice Early Years Educator- Easterside Day Nursery & Childcare,Middlesbrough, TS4 3QH', 'Rosedene Nurseries', 'Middlesbrough, North East', 'TS4 3QH', 'Apprentice Early Years Educator'],
+    ['Warehouse Apprentice - Peterborough PE1 (LS)', 'An Agency', 'Peterborough, East of England', 'PE1 5UA', 'Warehouse Apprentice'],
+    ['Apprenticeship Level 6 - Ecologist -Birmingham', 'Arup', 'Birmingham, West Midlands', 'B1 1AA', 'Apprenticeship Level 6 - Ecologist'],
+    ['Dental Nurse Apprenticeship - Shipley', 'A Dentist', 'Bradford, Yorkshire', 'BD18 1AA', 'Dental Nurse Apprenticeship - Shipley'],
+    ['Engineering Technical Apprenticeship 2027 - HS2', 'A Builder', 'Buckinghamshire, South East', 'HP18 0AA', 'Engineering Technical Apprenticeship 2027 - HS2'],
+    ['Civil Engineering, Apprenticeship Level 3, Water, Leeds', 'A Builder', 'Leeds, Yorkshire', 'LS1 1AA', 'Civil Engineering, Apprenticeship Level 3, Water'],
+    ['Trade Supplier apprentice, Chelmsford 06LL', 'A Shop', 'Chelmsford, East of England', 'CM1 1AA', 'Trade Supplier Apprentice'],
+    ['Chef (LS1 1AA)', 'A Hotel', 'Leeds, Yorkshire', 'LS1 1AA', 'Chef Apprentice'],
+    ['Apprenticeship - Leeds', 'A Shop', 'Leeds, Yorkshire', 'LS1 1AA', undefined],
+  ];
+  for (const [advert, org, place, postcode, shown] of jobs) assert.equal(jobName(advert, org, place, postcode), shown);
+  assert.equal(jobKind('Dental Nurse Apprenticeship - Shipley'), jobKind('Dental Nurse Apprenticeship - Halifax'));
+  assert.notEqual(jobKind('Apprenticeship Level 6 - Ecologist'), jobKind('Apprenticeship Level 6 - Civil Engineer'));
+  // LinkedIn has the name on the door, not the one on the company's papers.
+  const there = (org: string, title: string) => isAbout({ org, title: 'Butcher Apprentice' }, result('/jobs/view/9', title), NOW);
+  assert.ok(there('Wm Morrison Supermarkets', 'Morrisons hiring Butcher Apprentice in Leeds'));
+  assert.ok(there("Laing O'Rourke Services", 'Laing O’Rourke hiring Butcher Apprentice'));
+  assert.ok(there('BAM Construct UK', 'BAM UK & Ireland hiring Butcher Apprentice'));
+  assert.ok(!there('BAM Construct UK', 'Bamboo hiring Butcher Apprentice'));
+  // One of thousands is left out on a hint of the name. One of a few has to be named.
+  const [org, title] = ['Ove Arup & Partners International', 'Apprenticeship Level 6 - Ecologist'];
+  const page = result('/jobs/view/8', 'Apprenticeship Level 6 - Ecologist at Arup — London | LinkedIn Jobs');
+  assert.ok(isAbout({ org, title, url: 'https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/1' }, page, NOW));
+  assert.ok(!isAbout({ org, title, url: 'https://example.org/jobs' }, page, NOW));
+  assert.ok(!hintsAt('Bright Little Stars', plain('Bright Horizons hiring Nursery Apprentice')) && hintsAt('CMP Products', 'cmp products hiring'));
+});
+
+test('when some of an employer\'s apprenticeships are on LinkedIn, none are shown', async () => {
+  const three = ['Welder', 'Fitter', 'Planner'].map((name, i) => ({ ...good, org: 'Example Yard', title: `${name} Apprentice`, url: `https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/${i}` }));
+  const search: Search = async (words) => (words.includes('Wildlife Trusts') ? [known] : [result('/jobs/view/7', 'Example Yard hiring Welder Apprentice')]);
+  const found = async (list: typeof three) => Object.values((await look(list, {}, search, 9, NOW)).looked).map((l) => l.found);
+  assert.deepEqual(await found(three), [true, true, true]);
+  assert.deepEqual(await found(three.map((c) => ({ ...c, url: 'https://example.org/jobs' }))), [true, false, false], 'on its own pages, each is judged by itself');
+  // However many it has, and whichever search finds the first: then no more are spent on it.
+  const many = Array.from({ length: 14 }, (_, i) => ({ ...three[0], title: `${i === 8 ? 'Welder' : `Job${'abcdefghijklmn'[i]}`} Apprentice`, url: `https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/${i}` }));
+  let searches = 0;
+  const all = await look(many, {}, async (words) => ((searches += 1), words.includes('Welder') ? [result('/jobs/view/7', 'Example Yard hiring Welder Apprentice')] : [known]), 9, NOW);
+  assert.deepEqual([Object.values(all.looked).every((l) => l.found), Object.keys(all.looked).length, searches], [true, 14, 2]);
+});
+
+test('the key is found in whatever was saved, and never printed', async () => {
+  const [one, two] = ['0123456789abcdef0123456789ABCDEF', 'f'.repeat(32)];
+  for (const secret of [one, ` ${one}\n`, `${one}\n\n${two}`, `Primary key: ${one}\nSecondary key: ${two}`]) assert.equal(keyIn(secret), one);
+  for (const nothing of [undefined, '', '  \n', 'to do']) assert.equal(keyIn(nothing), undefined);
+  const broken = (async () => {
+    throw new Error(`could not send ${one}`);
+  }) as unknown as typeof fetch;
+  assert.equal((await readApprenticeships({ key: one, now: NOW, fetcher: broken, pause: 0 })).note, 'stopped after 0 adverts: could not send the key');
 });
 
 test('the feed is read to the end, with the key going only to the Department', async () => {
@@ -293,12 +367,13 @@ test('the feed is read to the end, with the key going only to the Department', a
     if (page === fail) return new Response('', { status: 401 });
     return Response.json({ totalPages: pages, vacancies: adverts(2, (i) => ({ employerName: `Employer ${page} ${i}`, vacancyUrl: `${advert.vacancyUrl}${page}${i}`, addresses: [{ postcode: page === 2 && i ? 'CF10 1EP' : 'LS1 4DY' }], course: { level: 2, route: `Route ${page}${i}` } })) });
   }) as unknown as typeof fetch;
-  const read = await readApprenticeships({ key: 'secret', looked: {}, now: NOW, fetcher: service(3), pause: 0 });
-  assert.deepEqual([read.ok, read.listings.length, read.listings[0].place, read.listings[0].area], [true, 5, 'Leeds, Yorkshire', 'yorkshire'], 'the postcode that is not known is left out');
+  const read = await readApprenticeships({ key: 'secret', now: NOW, fetcher: service(3), pause: 0 });
+  assert.deepEqual([read.ok, read.drafts.length, read.drafts[0].listing.place, read.drafts[0].listing.area], [true, 5, 'Leeds, Yorkshire', 'yorkshire'], 'the postcode that is not known is left out');
+  assert.equal(calls.filter(({ url }) => url.startsWith('https://api.postcodes.io/')).length, 1, 'each postcode is asked about once');
   for (const { url, init } of calls) assert.equal(JSON.stringify(init.headers).includes('secret'), url.startsWith('https://api.apprenticeships.education.gov.uk/'), url);
   assert.ok(calls.every(({ url }) => !url.includes('secret')));
-  const refused = await readApprenticeships({ key: 'secret', looked: {}, now: NOW, fetcher: service(3, 2), pause: 0 });
-  assert.deepEqual([refused.ok, refused.listings.length], [false, 0]);
+  const refused = await readApprenticeships({ key: 'secret', now: NOW, fetcher: service(3, 2), pause: 0 });
+  assert.deepEqual([refused.ok, refused.drafts.length], [false, 0]);
   assert.match(refused.note, /401/);
   assert.ok(!refused.note.includes('secret'));
 });
@@ -318,7 +393,7 @@ test('a result counts only if it is about this opening', () => {
 });
 
 const known = result('/company/the-wildlife-trusts', 'The Wildlife Trusts');
-test('each opening is looked for once a fortnight, and an answer is only a no when the service works', async () => {
+test('an employer is looked for once a month, and an answer is only a no when the service works', async () => {
   const asked: string[] = [];
   const working: Search = async (words) => {
     asked.push(words);
@@ -326,18 +401,66 @@ test('each opening is looked for once a fortnight, and an answer is only a no wh
   };
   const cook = { ...good, title: 'Cook' };
   const first = await look([good, cook], {}, working, 30, NOW);
-  assert.deepEqual([first.looked[keyOf(good)].found, first.looked[keyOf(cook)].found, first.asked], [false, true, 3]);
+  assert.deepEqual([first.looked[keyOf(good)].found, first.looked[keyOf(cook)].found, first.asked], [false, true, 1], 'one search for both of its jobs');
+  assert.ok(['Example Gallery', 'Gallery Assistant', 'Cook'].every((words) => asked[0].includes(words)));
   const again = await look([good, cook], first.looked, working, 30, NOW + 86_400_000);
   assert.equal(again.asked, 0);
-  assert.equal((await look([good, cook], first.looked, working, 30, NOW + 15 * 86_400_000)).asked, 2, 'only the one not found is due');
+  assert.equal((await look([good, cook], first.looked, working, 30, NOW + 31 * 86_400_000)).asked, 2, 'only the one not found is due');
 
+  // The same job in ten towns has one answer, so it takes one search.
+  const towns = Array.from({ length: 10 }, (_, i) => ({ ...cook, closes: `2027-02-${10 + i}T23:59:00Z`, place: `Town ${i}` }));
+  const everywhere = await look(towns, {}, working, 30, NOW);
+  assert.deepEqual([everywhere.asked, Object.values(everywhere.looked).filter((l) => l.found).length], [1, 10]);
+  // Nothing found is only believed once the service has shown that it knows LinkedIn: by any
+  // result from there, or by finding a page that certainly is.
+  asked.length = 0;
+  const quiet = await look([good], {}, working, 30, NOW);
+  assert.deepEqual([quiet.asked, asked[1].includes('Wildlife Trusts'), quiet.looked[keyOf(good)].found], [2, true, false]);
   // A service that finds nothing at all, or says no, proves nothing.
   for (const broken of [async () => [], async () => Promise.reject(new Error('the search service answered 401'))] as Search[]) {
     const none = await look([good], {}, broken, 30, NOW);
     assert.deepEqual(none.looked, {});
     assert.ok(none.problem);
   }
-  assert.equal((await look([good, cook], {}, working, 2, NOW)).asked, 2, 'never more than it may');
+  const elsewhere = { ...good, org: 'Another Place' };
+  const short = await look([good, elsewhere], {}, working, 2, NOW);
+  assert.deepEqual([short.asked, short.looked[keyOf(elsewhere)]], [2, undefined], 'never more than it may, and what is left goes on waiting');
+});
+
+test('when an employer has more on LinkedIn than one search can show, it is asked about in smaller parts', async () => {
+  const jobs = ['Cook', 'Usher', 'Joiner', 'Gardener'].map((title) => ({ ...good, title }));
+  const asked: string[] = [];
+  const busy: Search = async (words) => {
+    asked.push(words);
+    if (words.includes('Wildlife Trusts')) return [known];
+    // Twenty results, all this employer's. Joiner is only found when asked for on its own.
+    return Array.from({ length: 20 }, (_, i) => result(`/jobs/view/${i}`, words === queryForAll([jobs[2]]) && i === 0 ? 'Example Gallery hiring Joiner' : `Example Gallery hiring Head of Department ${i}`));
+  };
+  const { looked } = await look(jobs, {}, busy, 30, NOW);
+  assert.deepEqual(jobs.map((c) => looked[keyOf(c)].found), [false, false, true, false]);
+  assert.ok(queryForAll(Array.from({ length: 6 }, () => ({ org: 'Example', title: 'A very long name for a job '.repeat(4) }))).length <= 400, 'as long as a search may be');
+});
+
+test("the month's searches are spread out, and what is left over is used", async () => {
+  const says = (body: unknown, status = 200) => (async (url: string) => (assert.equal(url, 'https://api.tavily.com/usage'), Response.json(body, { status }))) as unknown as typeof fetch;
+  const used = (n: number) => says({ key: { usage: n, limit: null }, account: { plan_usage: n, plan_limit: 1000 } });
+  const env = { TAVILY_API_KEY: 'k' };
+  const on = (day: string) => Date.parse(`${day}T12:00:00Z`);
+  assert.equal((await allowance(env, on('2026-12-31'), undefined, used(8))).searches, 450, 'the last day: whatever is left, as fast as a run can');
+  assert.equal((await allowance(env, on('2026-12-31'), undefined, used(900))).searches, 100);
+  assert.equal((await allowance(env, on('2027-01-01'), undefined, used(0))).searches, 400, 'twenty a day are kept for the other thirty');
+  assert.equal((await allowance(env, on('2027-01-10'), undefined, used(700))).searches, 5, 'the least');
+  assert.equal((await allowance(env, on('2027-01-10'), undefined, used(1000))).searches, 0, 'none left');
+  assert.equal((await allowance({ ...env, FIND_SEARCHES: '40' }, on('2026-12-31'), undefined, used(8))).searches, 40, 'or as many as it is told');
+  const quiet = await allowance(env, on('2027-01-10'), undefined, says({}, 500));
+  assert.equal(quiet.searches, 5);
+  assert.match(quiet.note, /500/);
+  assert.equal((await allowance({}, NOW)).searches, 30);
+  // Tavily's count can be behind, so the finder keeps its own, and starts again each month.
+  const ours = count(count(undefined, 300, on('2027-01-01')), 100, on('2027-01-02'));
+  assert.deepEqual(ours, { month: '2027-01', searches: 400 });
+  assert.equal((await allowance(env, on('2027-01-02'), ours, used(0))).searches, 20);
+  assert.equal(count(ours, 7, on('2027-02-01')).searches, 7);
 });
 
 test('both search services are asked for linkedin.com only, and their answers are read', async () => {
@@ -382,16 +505,17 @@ test('an opening is published only once it has been looked for on LinkedIn', asy
 });
 
 test('apprenticeships are looked for like everything else, and stay a while if their feed is down', async () => {
-  const { listing } = fromAdvert(advert, NOW)!;
-  const training = { ...listing, place: 'Leeds, Yorkshire', area: 'yorkshire' as const };
-  const feed = async () => ({ listings: [training], ok: true, note: '' });
+  const draft = fromAdvert(advert, NOW)!;
+  const training = { ...draft, listing: { ...draft.listing, place: 'Leeds, Yorkshire', area: 'yorkshire' as const } };
+  const feed = async () => ({ drafts: [training], ok: true, note: '' });
   assert.equal((await run({ apprenticeships: feed })).opportunities.length, 0, 'not before it is looked for');
   const shown = await run({ apprenticeships: feed, search: working });
   assert.deepEqual(shown.opportunities.map((o) => o.org).sort(), ['Example Dental Care', 'Example Gallery']);
   assert.ok(!('words' in shown.opportunities[0]));
-  const down = async () => ({ listings: [], ok: false, note: 'stopped' });
+  assert.deepEqual(shown.opportunities.filter((o) => o.work).map((o) => [o.id, o.work]), [['apprenticeship-1000000001', 'health']]);
+  const down = async () => ({ drafts: [], ok: false, note: 'stopped' });
   assert.ok((await run({ before: shown, apprenticeships: down })).opportunities.some((o) => o.org === 'Example Dental Care'));
-  assert.ok(!(await run({ before: shown, apprenticeships: async () => ({ listings: [], ok: true, note: '' }) })).opportunities.some((o) => o.org === 'Example Dental Care'), 'gone from the feed, gone the same day');
+  assert.ok(!(await run({ before: shown, apprenticeships: async () => ({ drafts: [], ok: true, note: '' }) })).opportunities.some((o) => o.org === 'Example Dental Care'), 'gone from the feed, gone the same day');
 });
 
 test('a page that does not open keeps its listings for three days, then they go', async () => {
@@ -440,6 +564,12 @@ test("the government's services are named only when something of theirs is liste
   assert.deepEqual(servicesIn([other, training, training]).map((s) => s.name), ['Find an apprenticeship']);
   assert.deepEqual(servicesIn([training, school]).map((s) => s.name), ['Teaching Vacancies', 'Find an apprenticeship']);
   assert.deepEqual([school, training, other].map(isOnGovUk), [true, true, false]);
+});
+
+test('every opening has a kind of work, by its name and then by who it is with', () => {
+  const kinds: [string, string, string][] = [['Accounts Assistant', 'Derby Theatre', 'office'], ['Usher', 'Derby Theatre', 'creative'], ['Reserves Officer', 'Avon Wildlife Trust', 'nature'], ['Catering Assistant', 'Staffordshire Wildlife Trust', 'food'], ['Exam Invigilators', 'Example College', 'children'], ['Data Analyst', 'Example Council', 'digital']];
+  for (const [title, org, work] of kinds) assert.equal(workOf({ title, org }), work, title);
+  assert.equal(workOf({ title: 'Usher', org: 'Derby Theatre', work: 'health' }), 'health');
 });
 
 test('every one a person chose is sound, and no id is used twice', () => {

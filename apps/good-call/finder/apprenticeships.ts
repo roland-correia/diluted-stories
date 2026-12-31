@@ -1,17 +1,18 @@
 // Apprenticeships in England, from Find an apprenticeship, through the Department for
 // Education's Display advert API. It is made for other websites to show its adverts, and asks
-// them to read it now and then and keep their own copy, as this does once a day
+// them to read it now and then and keep their own copy, as this does a few times a day
 // (developer.apprenticeships.education.gov.uk). It needs a free key: see README.md.
 //
 // There are thousands, and each one shown is looked for on LinkedIn first, so a fair share is
-// chosen: one from each employer, a mix of work, and every part of England.
+// chosen: a few from each employer, a mix of work, and every part of England.
 
-import { AREAS, type Area } from '../src/lib/opportunities-list.ts';
+import { AREAS, type Area, type Work } from '../src/lib/opportunities-list.ts';
 import { deadlinesIn } from './dates.ts';
 import { leastPay, SEE, titleOf, whenOf, whoOf, type Pay } from './facts.ts';
 import { keyOf, type LookedList } from './linkedin.ts';
+import { employerOf, jobKind, jobName } from './names.ts';
 import { decode, tidy } from './page.ts';
-import { reasonToLeaveOut, type Candidate } from './rules.ts';
+import { plain, reasonToLeaveOut, type Candidate } from './rules.ts';
 
 const API = 'https://api.apprenticeships.education.gov.uk/vacancies/vacancy';
 export const ADVERTS = 'https://www.findapprenticeship.service.gov.uk/';
@@ -38,6 +39,25 @@ export interface Advert {
   vacancyUrl?: string | null;
 }
 
+/** The government's own names for kinds of work ("routes"), and ours. */
+const ROUTES: Record<string, Work> = {
+  'agriculture environmental and animal care': 'nature',
+  'business and administration': 'office',
+  'care services': 'health',
+  'catering and hospitality': 'food',
+  'construction and the built environment': 'building',
+  'creative and design': 'creative',
+  digital: 'digital',
+  'education and early years': 'children',
+  'engineering and manufacturing': 'engineering',
+  'hair and beauty': 'beauty',
+  'health and science': 'health',
+  'legal finance and accounting': 'office',
+  'protective services': 'public',
+  'sales marketing and procurement': 'sales',
+  'transport and logistics': 'transport',
+};
+
 /** What each level is like (gov.uk/what-different-qualification-levels-mean). Level 7 is for people who already have a degree. */
 const LEVELS: Record<number, string> = { 2: 'Level 2, like GCSEs', 3: 'Level 3, like A levels', 4: 'Level 4, above A levels', 5: 'Level 5, like a foundation degree', 6: 'Level 6, like a degree' };
 
@@ -61,14 +81,15 @@ export function wageOf({ wage, hoursPerWeek = 0, startDate = '' }: Advert, now: 
 
 export interface Draft {
   listing: Candidate;
-  route: string;
   postcode: string;
+  /** How many other places it is also open in. */
+  others: number;
   confident: boolean;
 }
 
 export function fromAdvert(advert: Advert, now: number): Draft | undefined {
   const name = titleOf(decode(advert.title ?? ''));
-  const org = tidy(decode(advert.employerName ?? '')).replace(/[\s,]+(?:ltd|limited|plc|llp)\.?$/i, '');
+  const org = employerOf(decode(advert.employerName ?? ''));
   const level = LEVELS[advert.course?.level ?? 0];
   const postcode = tidy(advert.addresses?.[0]?.postcode ?? '').toUpperCase();
   const [closing] = deadlinesIn(`closing date ${(advert.closingDate ?? '').slice(0, 10)}`, now);
@@ -90,6 +111,7 @@ export function fromAdvert(advert: Advert, now: number): Draft | undefined {
     when: whenOf(`${advert.hoursPerWeek ?? 0} hours a week`),
     pay: pay.text,
     who: notes.join('. '),
+    work: ROUTES[plain(advert.course?.route ?? '')],
     closes: closing.closes,
     deadline: closing.words,
     url: advert.vacancyUrl,
@@ -97,39 +119,47 @@ export function fromAdvert(advert: Advert, now: number): Draft | undefined {
     words,
     payRead: pay,
   };
-  return reasonToLeaveOut(listing, now) ? undefined : { listing, route: advert.course?.route ?? '', postcode, confident: Boolean(advert.isDisabilityConfident) };
+  return reasonToLeaveOut(listing, now) ? undefined : { listing, postcode, others: (advert.addresses?.length ?? 1) - 1, confident: Boolean(advert.isDisabilityConfident) };
 }
 
-/** Which to go on with: those already looked for, then Disability Confident employers, then those with longest to apply. One from each employer, and no kind of work crowds out the rest. */
-export function shortlist(drafts: Draft[], looked: LookedList, each = 12): Draft[] {
-  const orgs = new Set<string>();
-  const routes = new Map<string, number>();
-  const known = (d: Draft) => looked[keyOf(d.listing)];
-  return drafts
-    .filter((d) => !known(d)?.found)
-    .sort(
-      (a, b) =>
-        Number(Boolean(known(b))) - Number(Boolean(known(a))) || Number(b.confident) - Number(a.confident) || Date.parse(b.listing.closes) - Date.parse(a.listing.closes) || a.listing.url.localeCompare(b.listing.url),
-    )
-    .filter(({ listing, route }) => {
-      const n = routes.get(route) ?? 0;
-      if (orgs.has(listing.org) || n >= each) return false;
-      orgs.add(listing.org);
-      routes.set(route, n + 1);
-      return true;
-    });
-}
+/** At most this many from one employer, and this many of the same job in one part of England, so no one fills the list. */
+const FROM_ONE = 12;
+const ALIKE = 2;
 
-/** The same again by place, now that it is known: up to `most` in each area, two of them alike. */
-export function spread(drafts: Draft[], most = 7): Candidate[] {
-  const counts = new Map<string, number>();
-  const one = (key: string, limit: number) => (counts.get(key) ?? 0) < limit;
-  return drafts.flatMap(({ listing, route }) => {
-    const [area, alike] = [listing.area, `${listing.area}|${route}`];
-    if (!one(area, most) || !one(alike, 2)) return [];
-    for (const key of [area, alike]) counts.set(key, (counts.get(key) ?? 0) + 1);
-    return [listing];
+/**
+ * A fair share, an employer at a time. Within an employer: those already looked for first, so
+ * the list doesn't change for no reason, then a mix of jobs. Between employers: a turn for
+ * each part of England, and in each part those with the most to offer first, as one search
+ * covers all of an employer's openings, then Disability Confident ones.
+ */
+export function fairShare(drafts: Draft[], looked: LookedList): Candidate[][] {
+  const byOrg = new Map<string, Draft[]>();
+  for (const draft of drafts) {
+    if (looked[keyOf(draft.listing)]?.found) continue;
+    const org = plain(draft.listing.org);
+    byOrg.set(org, [...(byOrg.get(org) ?? []), draft]);
+  }
+  const known = (d: Draft) => Number(Boolean(looked[keyOf(d.listing)]));
+  const late = (d: Draft) => Date.parse(d.listing.closes);
+  const shares = [...byOrg.values()].map((all) => {
+    const names = new Map<string, number>();
+    return all
+      .sort((a, b) => known(b) - known(a) || late(b) - late(a) || a.listing.url.localeCompare(b.listing.url))
+      .filter(({ listing }) => {
+        const name = `${listing.area}/${jobKind(listing.title)}`;
+        names.set(name, (names.get(name) ?? 0) + 1);
+        return names.get(name)! <= ALIKE;
+      })
+      .slice(0, FROM_ONE);
   });
+  const areas = new Map<Area, Draft[][]>();
+  for (const share of shares) areas.set(share[0].listing.area, [...(areas.get(share[0].listing.area) ?? []), share]);
+  for (const list of areas.values()) {
+    list.sort((a, b) => known(b[0]) - known(a[0]) || b.length - a.length || Number(b[0].confident) - Number(a[0].confident) || late(b[0]) - late(a[0]) || a[0].listing.url.localeCompare(b[0].listing.url));
+  }
+  const out: Candidate[][] = [];
+  for (let i = 0; [...areas.values()].some((list) => list[i]); i += 1) for (const list of areas.values()) if (list[i]) out.push(list[i].map((d) => d.listing));
+  return out;
 }
 
 const REGIONS: Record<string, Area> = { ...Object.fromEntries(Object.entries(AREAS).map(([id, name]) => [name, id as Area])), 'Yorkshire and The Humber': 'yorkshire' };
@@ -137,28 +167,44 @@ const REGIONS: Record<string, Area> = { ...Object.fromEntries(Object.entries(ARE
 /** Where each postcode is, from the Office for National Statistics' list (postcodes.io). One it doesn't know is left out. */
 async function placed(drafts: Draft[], fetcher: typeof fetch): Promise<Draft[]> {
   const where = new Map<string, { place: string; area: Area }>();
-  for (let i = 0; i < drafts.length; i += 100) {
-    const response = await fetcher('https://api.postcodes.io/postcodes', {
+  const postcodes = [...new Set(drafts.map((d) => d.postcode))];
+  for (let i = 0; i < postcodes.length; i += 100) {
+    const response = await fetcher('https://api.postcodes.io/postcodes?filter=region,admin_district', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ postcodes: drafts.slice(i, i + 100).map((d) => d.postcode) }),
+      body: JSON.stringify({ postcodes: postcodes.slice(i, i + 100) }),
       signal: AbortSignal.timeout(20_000),
     });
     if (!response.ok) throw new Error(`the postcode service answered ${response.status}`);
     const { result } = (await response.json()) as { result?: { query: string; result: { region?: string | null; admin_district?: string | null } | null }[] };
     for (const { query, result: found } of result ?? []) {
       const area = REGIONS[found?.region ?? ''];
-      const town = tidy(found?.admin_district ?? '');
+      // "Bristol, City of" and "Herefordshire, County of" are Bristol and Herefordshire to everyone else.
+      const town = tidy(found?.admin_district ?? '').replace(/, (?:city|county) of$/i, '').replace(/^Kingston upon (?=Hull)/, '');
       if (area && town) where.set(query, { place: town === AREAS[area] ? town : `${town}, ${AREAS[area]}`, area });
     }
   }
-  return drafts.flatMap((d) => (where.has(d.postcode) ? [{ ...d, listing: { ...d.listing, ...where.get(d.postcode)! } }] : []));
+  return drafts.flatMap((d) => {
+    const found = where.get(d.postcode);
+    const more = d.others > 0 ? `, and ${d.others} other ${d.others === 1 ? 'place' : 'places'}` : '';
+    const title = found && jobName(d.listing.title, d.listing.org, found.place, d.postcode);
+    return title ? [{ ...d, listing: { ...d.listing, title, area: found.area, place: `${found.place}${more}` } }] : [];
+  });
+}
+
+/**
+ * The key out of whatever was saved as the secret: the page that gives it shows two, and
+ * either works. Nothing else in there is used, and none of it is ever printed.
+ */
+export function keyIn(secret: string | undefined): string | undefined {
+  const parts = (secret ?? '').split(/[\s"',:=]+/).filter(Boolean);
+  return parts.find((part) => /^[0-9a-f]{32}$/i.test(part)) ?? parts.find((part) => /^[\w-]{20,}$/.test(part));
 }
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** Every page of the feed, once, and the few of them to go on with. */
-export async function readApprenticeships({ key, looked, now, fetcher = fetch, pause = 300 }: { key: string; looked: LookedList; now: number; fetcher?: typeof fetch; pause?: number }): Promise<{ listings: Candidate[]; ok: boolean; note: string }> {
+/** Every page of the feed, once: each advert that can be shown, and where it is. */
+export async function readApprenticeships({ key, now, fetcher = fetch, pause = 300 }: { key: string; now: number; fetcher?: typeof fetch; pause?: number }): Promise<{ drafts: Draft[]; ok: boolean; note: string }> {
   const until = Date.now() + WITHIN;
   const drafts = new Map<string, Draft>();
   let total = 0;
@@ -183,10 +229,10 @@ export async function readApprenticeships({ key, looked, now, fetcher = fetch, p
         if (draft) drafts.set(draft.listing.url, draft);
       }
     }
-    const listings = spread(await placed(shortlist([...drafts.values()], looked), fetcher));
+    const all = await placed([...drafts.values()], fetcher);
     const ok = read >= pages && total > 0;
-    return { listings, ok, note: `${total} adverts read, ${listings.length} chosen${ok ? '' : `, but only ${read} of ${pages} pages`}` };
+    return { drafts: all, ok, note: `${total} adverts read, ${all.length} that can be shown${ok ? '' : `, but only ${read} of ${pages} pages`}` };
   } catch (error) {
-    return { listings: [], ok: false, note: `stopped after ${total} adverts: ${(error as Error).message}` };
+    return { drafts: [], ok: false, note: `stopped after ${total} adverts: ${(error as Error).message.replaceAll(key, 'the key')}` };
   }
 }

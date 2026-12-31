@@ -224,6 +224,46 @@ await Promise.all([
     await p.go('/spaces/work/opportunities/#gone-long-ago');
     ok((await list()).length === 12 && !(await list()).some(([, , open]) => open), 'one that has gone opens nothing');
   }),
+  run('openings', async () => {
+    // The whole list, by words, kind, place and work; and what is on the page when the list can't be read.
+    for (const [width, dark] of [[320, true], [375, false], [1100, true]]) {
+      const p = await b.page({ width, dark, age: 'adult' });
+      await p.go('/spaces/work/opportunities/');
+      await p.sleep(400);
+      const shown = `[...document.querySelectorAll('[data-opp-list] > li:not([hidden])')]`;
+      const count = () => p.js(`Number(document.querySelector('[data-opp-count]').textContent.replace(/\\D/g,''))`);
+      const set = async (selector, value, event) => {
+        await p.js(`(()=>{const e=document.querySelector('${selector}');e.value=${JSON.stringify(value)};e.dispatchEvent(new Event('${event}',{bubbles:true}))})()`);
+        await p.sleep(60);
+      };
+      const list = (await p.js(`fetch(document.querySelector('[data-opp-list]').dataset.src).then(r=>r.json()).then(d=>d.opportunities)`)).filter((o) => Date.parse(o.closes) > Date.now());
+      ok((await count()) === list.length && (await p.js(`${shown}.length`)) === Math.min(12, list.length), `openings ${width}: a few of ${list.length}`);
+      ok(await p.js(`document.documentElement.scrollWidth<=WIDTH`), 'and it fits');
+      const [one] = list.slice(-1);
+      await set('#opp-words', `${one.org} ${one.title}`, 'input');
+      ok(await p.js(`${shown}.some(e=>e.textContent.includes(${JSON.stringify(one.title)}))`), 'finds ' + one.title);
+      await p.tap(`[data-opp-list] > li:not([hidden]) summary`);
+      ok((await p.js(`document.querySelector('[data-opp-list] details[open] [data-link]').href`)) === one.url, 'its link is its own');
+      await set('#opp-words', 'zzz', 'input');
+      ok(await p.js(`!document.querySelector('[data-opp-none]').hidden&&${shown}.length===0`), 'nothing found says so');
+      await set('#opp-words', '', 'input');
+      let sum = 0;
+      for (const work of await p.js(`[...document.querySelector('[data-opp-work]').options].map(o=>o.value).filter(Boolean)`)) {
+        await set('[data-opp-work]', work, 'change');
+        sum += await count();
+      }
+      ok(sum === list.length, `the kinds of work add up: ${sum}`);
+      await set('[data-opp-work]', '', 'change');
+      await p.tap('[data-opp-more]');
+      ok((await p.js(`${shown}.length`)) === Math.min(24, list.length) && await p.js(`document.activeElement===${shown}[12].querySelector('summary')`), 'more, and the keyboard goes on from the first of them');
+      ok(p.errors.length === 0, 'no errors ' + p.errors.join(' | '));
+    }
+    const off = await b.page({ width: 375, age: '13to15' });
+    await off.c('Network.setBlockedURLs', { urls: ['*opportunities.json*'] });
+    await off.go('/spaces/work/opportunities/');
+    await off.sleep(300);
+    ok(await off.js(`document.querySelectorAll('[data-opp-list] > li:not([hidden])').length>0&&document.querySelector('.search').hidden&&[...document.querySelectorAll('[data-opp-list] > li:not([hidden]) [data-opp]')].every(e=>Number(e.dataset.minAge)<=13)`), 'without the list, the few on the page, for their age');
+  }),
   run('search', async () => {
     const p = await b.page({ width: 320, height: 640, dark: false });
     await p.go('/search/');

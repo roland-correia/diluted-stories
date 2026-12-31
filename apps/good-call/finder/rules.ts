@@ -1,7 +1,7 @@
 // What may be shown. Every rule gives its reason, so the daily report can say why something
 // was left out.
 
-import { AREAS, KINDS, type Opportunity } from '../src/lib/opportunities-list.ts';
+import { AREAS, KINDS, WORKS, type Opportunity } from '../src/lib/opportunities-list.ts';
 import { leastPay, type Pay } from './facts.ts';
 
 const DAY = 86_400_000;
@@ -86,6 +86,7 @@ export function wrongWith(o: Opportunity, now: number): string | undefined {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(o.id)) return 'its id is not plain letters and numbers';
   if (!Object.hasOwn(KINDS, o.kind)) return `"${o.kind}" is not a kind`;
   if (!Object.hasOwn(AREAS, o.area)) return `"${o.area}" is not a part of the UK`;
+  if (o.work !== undefined && !Object.hasOwn(WORKS, o.work)) return `"${o.work}" is not a kind of work`;
   if (![13, 16, 18].includes(o.minAge)) return `${o.minAge} is not an age group`;
   if (!o.url.startsWith('https://') || !URL.canParse(o.url)) return 'its link is not a secure one';
   if (/(?:^|\.)linkedin\.com$/.test(new URL(o.url).hostname)) return 'its link goes to LinkedIn';
