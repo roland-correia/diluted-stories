@@ -6,6 +6,50 @@ const day = '2026-12-31';
 
 export const money: Article[] = [
   {
+    id: 'mystery-boxes',
+    icon: 'dice',
+    title: 'Mystery boxes in games: what you are really paying for',
+    summary: 'You pay, and find out afterwards what you got. In new research for the UK government, 45% of children had spent money on one.',
+    spaces: ['money', 'parenting'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'What they are',
+        text: ['A chest, a pack, a spin or a crate, with something inside that you can\'t see. It might be a rare skin. It is usually something you already have. Many people call them loot boxes.', 'Some are won by playing. This is about the ones you pay for.'],
+      },
+      {
+        heading: 'Why they are so hard to stop',
+        list: ['Gems and coins hide the real price.', 'Nearly winning feels like winning.', 'The rare one feels due. It isn\'t. The chance is the same every time.', 'There is a timer, so you don\'t stop to think.'],
+      },
+      {
+        heading: 'Do one sum first',
+        text: ['Many games list the odds, often in small print. If something is in 1 box in 100, and a box is £2, it costs £200 on average. Would you pay that for it in a shop?'],
+      },
+      {
+        heading: 'Is it gambling?',
+        text: ['In UK law, no. A government review found that people who buy more of them are more likely to have a gambling problem as well. It couldn\'t show which one causes the other.', 'In December 2026, the government told the games industry to do more, and said that no child should be able to buy one without a parent\'s permission.'],
+      },
+      {
+        heading: 'What works',
+        dos: ['Take your card details off the account.', 'Set a limit for the month in the console\'s settings.', 'Wait a day before you buy anything with a timer on it.'],
+        donts: ['Don\'t buy one more to make up for the last one.', 'Don\'t use somebody\'s card without asking. It is their money.', 'Don\'t hide it. Telling someone makes it easier to stop.'],
+      },
+      {
+        heading: 'If it has gone too far',
+        text: ['It happens to careful people. The National Gambling Helpline is free, day and night, on 0808 8020 133, and it is for family and friends as well.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Government steps up pressure on loot box protections', url: 'https://www.gov.uk/government/news/government-steps-up-industry-pressure-on-loot-box-protections' },
+      { name: 'GOV.UK: Loot boxes in video games', url: 'https://www.gov.uk/guidance/loot-boxes-in-video-games-update-on-improvements-to-industry-led-protections' },
+      { name: 'NHS: Help for problems with gambling', url: 'https://www.nhs.uk/live-well/addiction-support/gambling-addiction/' },
+    ],
+    module: 'earning/betting',
+    game: 'odds',
+  },
+  {
     id: 'one-month-worked-out',
     icon: 'coins',
     title: 'A budget, worked out line by line',

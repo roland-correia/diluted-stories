@@ -1,13 +1,14 @@
 # Good Call
 
-Practice for judgement: short, realistic situations on relationships, money, work, parenting and
-equality. You choose what you would do, then see why each choice helps or harms. Built with
+Practice for judgement: short, realistic situations on relationships, wellbeing, money, work,
+business, parenting and equality. You choose what you would do, then see why each choice helps or harms. Built with
 [Astro](https://astro.build), served at `dilutedstories.com/projects/good-call/`. The app in
 [`platform/good-call`](../../platform/good-call/README.md) is made from the same files.
 
 How it is organised:
 
-- **A space** is the first thing a visitor chooses: Relationships, Money, Career, Parenting or Equality.
+- **A space** is the first thing a visitor chooses: Relationships, Wellbeing, Money, Career,
+  Business, Parenting or Equality.
 - **A module** is one short sitting inside a space: an idea, a few questions, what to remember and a habit.
 - **A group** (Consent, Scams, Interviews) is only a heading that keeps related modules together. It has no
   page of its own.

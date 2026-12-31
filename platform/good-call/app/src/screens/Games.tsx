@@ -349,7 +349,7 @@ function Intro({ id }: { id: Play }) {
           ))}
         </Disclosure>
       ) : null}
-      {game && note && ['money', 'parenting'].includes(space) ? <Fine>{note}</Fine> : null}
+      {game && note && ['wellbeing', 'money', 'business', 'parenting'].includes(space) ? <Fine>{note}</Fine> : null}
     </>
   );
 }

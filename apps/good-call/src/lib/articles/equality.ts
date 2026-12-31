@@ -6,6 +6,43 @@ const day = '2026-12-31';
 
 export const equality: Article[] = [
   {
+    id: 'young-carers',
+    icon: 'family',
+    title: 'Looking after someone at home? You have rights',
+    summary: 'If you are under 18 and help to care for someone in your family, you are a young carer. In England, the council has to look at what help you need.',
+    spaces: ['equality', 'wellbeing'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'Many people don\'t know that they are one',
+        text: ['You might cook, clean, help someone get dressed, or look after your brothers and sisters. You might be the one who listens when they are low. It might be because of a disability, an illness, their mental health, or drink or drugs.', 'If it feels normal to you, it still counts.'],
+      },
+      {
+        heading: 'What you can ask for',
+        text: ['Ask the council for a young carer\'s assessment. You can ask, or your parents can, and the council has to do one. If things change, you can ask again.'],
+        list: ['They ask what you do, and if you want to do it.', 'They look at school, friends, free time and what you want in the future.', 'You all get the answer in writing, with what to do if you don\'t agree.'],
+      },
+      {
+        heading: 'You can say no',
+        text: ['You shouldn\'t be doing what an adult carer does, or missing school to do it. The person you look after has a right to support of their own, so it shouldn\'t all rest on you.', 'Asking for help isn\'t letting them down. It is how the help gets there.'],
+      },
+      {
+        heading: 'Tell school',
+        text: ['Choose one teacher, and tell them what mornings are like. They can give you more time, let you keep your phone on, or find you a quiet place. They can\'t help with what they don\'t know.'],
+      },
+      {
+        heading: 'Who to call',
+        text: ['Carers Direct is on 0300 123 1053. If you want to talk about how it feels, Childline is on 0800 1111. In other countries, ask your school or your local council what there is for young carers.'],
+      },
+    ],
+    sources: [
+      { name: 'NHS: Being a young carer: your rights', url: 'https://www.nhs.uk/social-care-and-support/support-and-benefits-for-carers/being-a-young-carer-your-rights/' },
+    ],
+    module: 'talking/asking',
+  },
+  {
     id: 'equality-act-in-plain-words',
     icon: 'hall',
     title: 'The Equality Act, in plain words',
