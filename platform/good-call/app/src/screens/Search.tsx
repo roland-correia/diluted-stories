@@ -17,7 +17,7 @@ import { useNav } from '../nav';
 import { useSpaces } from '../spaces';
 import { useTheme } from '../theme';
 import { T, Title, useRoom } from '../ui';
-import { articles, games, SCAM_GROUPS, scams, shelves, spaceOf, type Article, type Game, type Scam } from '../website';
+import { articles, SCAM_GROUPS, scams, shelves, spaceOf, type Article, type Game, type Scam } from '../website';
 
 /** Lower case, without accents or punctuation, so "Pre-school" matches "preschool" and "pre school". */
 const normal = (text: string) => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ');
@@ -35,12 +35,11 @@ export function Search() {
   const t = useTheme();
   const nav = useNav();
   const { modules } = useLibrary();
-  const { open, shows, read } = useSpaces();
+  const { open, shows, read, gamesOf } = useSpaces();
   const [query, setQueryState] = useState(lastQuery);
   const setQuery = (text: string) => setQueryState((lastQuery = text));
 
   const index = useMemo(() => {
-    const has = (space: string, channel: 'library' | 'games') => open.some((s) => s.id === space) && shows(channel);
     return {
       modules: modules
         .filter((m) => m.open)
@@ -50,10 +49,10 @@ export function Search() {
           return entry(m, [m.name, m.full, m.blurb, group.name, group.full, spaceOf(m.space).name, ...titles]);
         }),
       articles: shows('articles') ? read(articles).filter((a) => a.spaces.some((id) => open.some((s) => s.id === id))).map((a): Entry<Article> => entry(a, [a.title, a.summary, ...a.spaces.map((id) => spaceOf(id).name)])) : [],
-      scams: has('money', 'library') ? scams.map((s): Entry<Scam> => entry(s, [s.name, s.also ?? '', SCAM_GROUPS[s.group], 'scam scams'])) : [],
-      games: has('work', 'games') ? games.map((g): Entry<Game> => entry(g, [g.name, g.blurb, g.why, 'game games practice test tests'])) : [],
+      scams: open.some((s) => s.id === 'money') && shows('library') ? scams.map((s): Entry<Scam> => entry(s, [s.name, s.also ?? '', SCAM_GROUPS[s.group], 'scam scams'])) : [],
+      games: open.flatMap((s) => gamesOf(s.id)).map((g): Entry<Game> => entry(g, [g.name, g.blurb, g.why, spaceOf(g.space).name, ...Object.values(g.skills), 'game games practice test tests'])),
     };
-  }, [modules, open, shows, read]);
+  }, [modules, open, shows, read, gamesOf]);
 
   const terms = normal(query).split(' ').filter(Boolean);
   // Each word has to start a word, so "cv" does not find "received".
@@ -106,7 +105,7 @@ export function Search() {
       {results.games.length ? (
         <Group title="Games">
           {results.games.map((g) => (
-            <GameCard key={g.id} game={g} />
+            <GameCard key={g.id} game={g} where />
           ))}
         </Group>
       ) : null}

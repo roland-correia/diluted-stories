@@ -104,6 +104,7 @@ export function Banner({
   colours,
   art,
   icon,
+  kicker,
   title,
   text,
   note,
@@ -113,6 +114,8 @@ export function Banner({
   colours: BannerColours;
   art?: string;
   icon?: string;
+  /** What kind of thing it is, above its name. */
+  kicker?: string;
   title: string;
   text?: string;
   /** How far they are, in words. */
@@ -129,12 +132,17 @@ export function Banner({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={spoken(title, text, note)}
+      accessibilityLabel={spoken(kicker, title, text, note)}
       onPress={onPress}
       style={({ pressed }) => ({ borderRadius: 26, opacity: pressed ? 0.92 : 1, transform: [{ scale: pressed && !t.reduced ? 0.98 : 1 }] })}
     >
       <Stage colours={colours} art={art} icon={icon} size={size}>
         <View style={{ width: padding + words, minHeight: t.rem * (small ? 6 : 8.2), justifyContent: 'center', gap: 4, paddingLeft: padding, paddingVertical: t.rem }}>
+          {kicker ? (
+            <T size="sm" w={600} lh={1.4} color={ink}>
+              {kicker}
+            </T>
+          ) : null}
           <T size="xl" w={800} lh={1.15} color={ink} fit={words} close>
             {title}
           </T>

@@ -1,6 +1,6 @@
 /* ==========================================================================
    GAMES (src/pages/games/): the cards that lead to them, each kind of question, and
-   what follows an answer. Games belong to Career, so they wear its colour.
+   what follows an answer. A game wears its space's colour.
    ========================================================================== */
 .game-list { display: flex; flex-direction: column; gap: 0.8rem; list-style: none; padding: 0; }
 .game-card {
@@ -13,6 +13,18 @@
 .game-card-text span { color: var(--muted); font-size: var(--t-sm); line-height: 1.5; }
 .game-card-text small { color: var(--c); font-size: var(--t-xs); font-weight: 700; }
 .game-card-text small:empty { display: none; }
+
+.game-rows { display: flex; flex-direction: column; gap: 0.75rem; list-style: none; padding: 0; }
+.game-rows li[hidden] { display: none; }
+.game-row { display: flex; align-items: center; gap: 0.8rem; }
+.game-row > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.game-row b { line-height: 1.35; }
+.game-row small { color: var(--muted); font-size: var(--t-sm); line-height: 1.45; }
+.game-row .pic { width: 2.6rem; height: 2.6rem; }
+.game-sources summary { display: flex; align-items: center; justify-content: space-between; min-height: 2.75rem; font-weight: 700; cursor: pointer; list-style: none; }
+.game-sources summary::-webkit-details-marker { display: none; }
+.game-sources summary::after { content: ''; flex: none; width: 0.6rem; height: 0.6rem; margin-right: 0.3rem; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; rotate: 45deg; }
+.game-sources[open] summary::after { rotate: 225deg; }
 
 .game, .game-intro, .game-play, .game-q, .game-after, .game-end, .game-form, .game-form fieldset { display: flex; flex-direction: column; min-width: 0; }
 .game { gap: 0.8rem; }

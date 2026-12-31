@@ -107,8 +107,8 @@ const linkOf = ({ space, group, channel }: Tile) => href(channel ? `/spaces/${sp
       <ul class="game-list">
         {
           games.map((game) => (
-            <li data-words={[game.name, game.blurb, game.why, 'game games practice test tests'].join(' ')} hidden>
-              <GameCard game={game} />
+            <li data-min-age={spaceOf(game.space).minAge} data-words={[game.name, game.blurb, game.why, spaceOf(game.space).name, ...Object.values(game.skills), 'game games practice test tests'].join(' ')} hidden>
+              <GameCard game={game} where={spaceOf(game.space).name} />
             </li>
           ))
         }

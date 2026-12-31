@@ -31,7 +31,7 @@
 
 /* Too little room for words beside a picture: the picture goes above them. */
 @media (max-width: 17em) {
-  html :is(.today-card, .game-card, .article-top, .module-card, .feature, .opp summary) { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+  html :is(.week-card, .game-card, .article-top, .module-card, .feature, .opp summary) { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
   html :is(.module-text, .opp-main, .article-card b) { flex: none; width: 100%; }
   html .age-row { flex-direction: column; align-items: stretch; }
   html .stats { grid-template-columns: minmax(0, 1fr); }

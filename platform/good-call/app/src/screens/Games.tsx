@@ -1,4 +1,4 @@
-// A game, or the day's mix, as on the website (pages/games/[game].astro and
+// A game, the day's mix or the week's challenge, as on the website (pages/games/[game].astro and
 // scripts/games.ts). The questions, the marking, what comes back and every word of the
 // explanations are the website's own (apps/good-call/src/lib/games); this draws them.
 // How it went is kept on this device only.
@@ -6,7 +6,8 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, AppState, Pressable, View, type ScrollViewInstance } from 'react-native';
 import { SvgXml } from 'react-native-svg';
-import { Bullets, Group, ModuleCard } from '../components/cards';
+import { Bullets, Fine, Group, LinkRow, ModuleCard } from '../components/cards';
+import { GameRow } from '../components/GameCards';
 import { bannerOf, Hero } from '../components/banners';
 import { Disclosure, RoundButton, Segmented, useOpenSettings } from '../components/shell';
 import { countAnswer, getRecord, saveGames, useRecord } from '../learner';
@@ -19,29 +20,36 @@ import { speak, stopSpeaking, useVoiceStatus } from '../voice';
 import { NotForYou, SectionOff } from './Space';
 import {
   art,
+  challengeOf,
+  challengeScore,
   dayKey,
   describe,
   explain,
   figureSvg,
+  finished,
   gameOf,
   howTo,
+  isWords,
   LEVELS,
   levelOf,
   levels,
-  POINTS,
+  mixGames,
   Round,
   roundUp,
   setLevel,
+  setWords,
+  sittings,
+  spaceOf,
   spoken,
   wraps,
   type ChoiceQuestion,
   type CheckQuestion,
   type Feedback,
   type Figure,
-  type GameId,
   type GameQuestion,
   type Level,
   type OrderQuestion,
+  type Play,
   type RotaQuestion,
 } from '../website';
 
@@ -77,7 +85,12 @@ interface Done {
   last: boolean;
 }
 
-export function GameScreen({ id }: { id: GameId | 'mix' }) {
+/** The game someone is playing, unless it is the mix or the challenge. */
+const oneGame = (id: Play) => (id === 'mix' || id === 'challenge' ? undefined : gameOf(id));
+/** Whose colour it wears: its game's, and for the challenge this week's. */
+const homeOf = (id: Play) => (id === 'challenge' ? gameOf(challengeOf().game) : oneGame(id))?.space ?? 'work';
+
+export function GameScreen({ id }: { id: Play }) {
   const t = useTheme();
   const nav = useNav();
   const openSettings = useOpenSettings();
@@ -110,6 +123,7 @@ export function GameScreen({ id }: { id: GameId | 'mix' }) {
   }, [running, q]);
 
   function start() {
+    if (id !== 'mix' && id !== 'challenge' && isWords(id)) setWords(id, wordsOf(gameOf(id).space));
     round.current = new Round(id, getRecord().games, dayKey(), String(Date.now()));
     inTime.current = 0;
     next();
@@ -153,9 +167,10 @@ export function GameScreen({ id }: { id: GameId | 'mix' }) {
     void speak([{ clips: null, text }], 'device');
   }
 
-  const { open, shows } = useSpaces();
-  const allowed = open.some((s) => s.id === 'work');
-  const back = () => (nav.canGoBack ? nav.back() : nav.open({ name: 'space', id: 'work', channel: 'games' }));
+  const { open, shows, wordsOf } = useSpaces();
+  const space = homeOf(id);
+  const allowed = open.some((s) => s.id === space || (id === 'mix' && s.id === 'money'));
+  const back = () => (nav.canGoBack ? nav.back() : nav.open({ name: 'space', id: space, channel: 'games' }));
   const filled = phase === 'play' && round.current ? round.current.results.length / round.current.length : 0;
   const bar = (
     <View style={{ width: '100%', maxWidth: COLUMN + t.rem * 2.3, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: t.rem * 4, paddingHorizontal: t.rem * 1.15 }}>
@@ -198,7 +213,8 @@ export function GameScreen({ id }: { id: GameId | 'mix' }) {
         footer={
           <>
             <Button label="Play again" onPress={start} />
-            <Button kind="secondary" label="Choose another game" onPress={back} />
+            {id === 'challenge' ? <Button kind="secondary" label={`Play ${gameOf(challengeOf().game).name}`} onPress={() => nav.replace({ name: 'game', id: challengeOf().game })} /> : null}
+            <Button kind="secondary" label={id === 'challenge' ? 'Back to Home' : 'Choose another game'} onPress={back} />
           </>
         }
       >
@@ -236,7 +252,7 @@ export function GameScreen({ id }: { id: GameId | 'mix' }) {
         </T>
       ))}
       {q.table ? <TableView table={q.table} /> : null}
-      {q.chat ? <Talk chat={q.chat} /> : null}
+      {q.chat ? <Talk chat={q.chat} message={q.game !== 'customers'} /> : null}
       {q.figures ? <Figures figures={q.figures} /> : null}
       {q.kind === 'rota' ? <Bullets items={q.clues.map((c) => c.text)} /> : null}
       <View style={{ gap: t.rem * 0.65 }}>
@@ -280,16 +296,27 @@ export function GameScreen({ id }: { id: GameId | 'mix' }) {
 
 // ---------------------------------------------------------------- before and after
 
-function Intro({ id }: { id: GameId | 'mix' }) {
+function Intro({ id }: { id: Play }) {
   const t = useTheme();
   const { byKey } = useLibrary();
   const record = useRecord().games;
-  const game = id === 'mix' ? undefined : gameOf(id);
-  const practise = game ? byKey(game.module) : undefined;
+  const game = oneGame(id);
+  const space = homeOf(id);
+  const look = game ?? sittings[id as 'mix' | 'challenge'];
+  const practise = game?.module ? byKey(game.module) : undefined;
+  const { week, game: subject } = challengeOf();
+  const done = id === 'challenge' ? record.challenges[week] : undefined;
+  const { note } = spaceOf(space);
   return (
     <>
-      <Hero colours={bannerOf('work')} icon={game?.icon} art={game ? undefined : art.mix} title={game?.name ?? 'Mix'} text={game?.blurb ?? 'Five questions from five different games. What you missed before comes first.'} />
-      <T reading>{game?.why ?? `Mixing the kinds is harder than doing one at a time, and it helps you remember for longer.${t.settings.rewards === 'hide' ? '' : ` Finish a mix to collect ${POINTS.dailyMix} points, once a day.`}`}</T>
+      <Hero colours={bannerOf(space)} icon={game?.icon} art={game ? undefined : art[id as 'mix' | 'challenge']} title={look.name} text={look.blurb} />
+      <T reading>{'earns' in look && t.settings.rewards !== 'hide' ? `${look.why} ${look.earns}` : look.why}</T>
+      {id === 'challenge' ? (
+        <Group title="This week">
+          <GameRow game={gameOf(subject)} />
+        </Group>
+      ) : null}
+      {done ? <Notice>{challengeScore(done)}</Notice> : null}
       {game ? (
         <Segmented
           legend="Level"
@@ -300,34 +327,49 @@ function Intro({ id }: { id: GameId | 'mix' }) {
         />
       ) : null}
       <Toggle label="Use a clock" hint="You can carry on if time runs out." value={record.clock} onChange={(clock) => saveGames({ ...record, clock })} />
+      {id === 'mix' ? (
+        <Group title="In today's mix">
+          {mixGames(record, dayKey()).map((item) => (
+            <GameRow key={item} game={gameOf(item)} />
+          ))}
+        </Group>
+      ) : null}
       <Group title="Tips">
-        <Bullets items={game?.tips ?? ['Work out which kind of question it is before you start.', 'Read the explanation, even when you were right.', 'A missed day costs nothing. Come back when you can.']} />
+        <Bullets items={look.tips} />
       </Group>
       {practise?.open ? (
         <Group title="Module">
           <ModuleCard module={practise} />
         </Group>
       ) : null}
+      {game?.sources ? (
+        <Disclosure summary="Sources">
+          {game.sources.map((source) => (
+            <LinkRow key={source.url} name={source.name} url={source.url} />
+          ))}
+        </Disclosure>
+      ) : null}
+      {game && note && ['money', 'parenting'].includes(space) ? <Fine>{note}</Fine> : null}
     </>
   );
 }
 
-function End({ id, round, inTime }: { id: GameId | 'mix'; round: Round; inTime: number | null }) {
+function End({ id, round, inTime }: { id: Play; round: Round; inTime: number | null }) {
   const t = useTheme();
   const { character } = useRecord().me;
-  const { title, text, strong, again } = useMemo(() => roundUp(round.results), [round]);
+  const { title, text, strong, again } = useMemo(() => roundUp(round.results, id), [round, id]);
   useEffect(() => AccessibilityInfo.announceForAccessibility(`${title}. ${text}`), [title, text]);
   return (
     <>
-      <Hero celebrate={again.length === 0} colours={bannerOf('work')} me={character.cast} title={title} text={text} />
-      {id === 'mix' ? <Notice>{`Today's mix is done.${t.settings.rewards === 'hide' ? '' : ` It earns ${POINTS.dailyMix} points, once a day.`}`}</Notice> : null}
+      <Hero celebrate={again.length === 0} colours={bannerOf(homeOf(id))} me={character.cast} title={title} text={text} />
+      {id === 'mix' || id === 'challenge' ? <Notice>{t.settings.rewards === 'hide' ? finished[id].text : `${finished[id].text} ${finished[id].earned}`}</Notice> : null}
       {strong.length ? (
         <Group title="Going well">
           <Bullets items={strong} />
         </Group>
       ) : null}
       {again.length ? (
-        <Group title="Coming back tomorrow">
+        <Group title={id === 'challenge' ? 'To go over' : 'Coming back tomorrow'}>
           <Bullets items={again} />
         </Group>
       ) : null}
@@ -472,11 +514,12 @@ function TableView({ table }: { table: NonNullable<GameQuestion['table']> }) {
   );
 }
 
-function Talk({ chat }: { chat: NonNullable<GameQuestion['chat']> }) {
+/** A conversation, or one message with who it is from. */
+function Talk({ chat, message }: { chat: NonNullable<GameQuestion['chat']>; message: boolean }) {
   const t = useTheme();
   const room = useRoom();
   const tight = useTight();
-  const name = chat.with.split(',')[0];
+  const name = message ? chat.with : chat.with.split(',')[0];
   const dark = t.scheme === 'dark';
   return (
     <View style={{ alignSelf: 'center', width: '100%', maxWidth: t.rem * 24, gap: 8, padding: 12, borderRadius: 24, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface }}>
@@ -490,6 +533,11 @@ function Talk({ chat }: { chat: NonNullable<GameQuestion['chat']> }) {
             style={{ alignSelf: mine ? 'flex-end' : 'flex-start', maxWidth: tight ? '94%' : '84%', paddingVertical: 8, paddingHorizontal: 14, borderRadius: 18, borderBottomRightRadius: mine ? 6 : 18, borderBottomLeftRadius: mine ? 18 : 6, backgroundColor: mine ? '#2f6690' : dark ? '#2a3331' : '#e7ebee' }}
           >
             <Inset less={54 + room * 0.06}>
+              {message ? (
+                <T size="xs" w={800} lh={1.5} color={dark ? '#f2f5f3' : '#16202a'}>
+                  {name}
+                </T>
+              ) : null}
               <T lh={1.4} color={mine ? '#ffffff' : dark ? '#f2f5f3' : '#16202a'}>
                 {line.text}
               </T>

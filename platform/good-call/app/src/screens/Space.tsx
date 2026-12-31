@@ -74,7 +74,7 @@ export function SpaceScreen({ id, channel, group, scam, opening }: { id: SpaceId
   if (off) page = <SectionOff id={off} />;
   else if (!current) page = <Modules key={space.id} space={space} group={group} />;
   else if (current === 'articles') page = read(articlesIn(space.id)).map((article) => <ArticleCard key={article.id} article={article} space={space.id} />);
-  else if (current === 'games') page = <GameList onResearch={research} />;
+  else if (current === 'games') page = <GameList space={space.id} onResearch={research} />;
   else if (current === 'opportunities') page = <Opportunities opening={opening} />;
   else if (current === 'library') page = <ScamLibrary scam={scam} />;
   else page = <Community space={space} />;

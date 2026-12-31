@@ -30,7 +30,7 @@ export { shelves, type Shelf, type Tile as TopicTile } from '../../../../apps/go
 export { groupArt, sectionArt } from '../../../../apps/good-call/src/lib/group-art';
 export { greeting, skies, skyArt, skyAt, SUN_BOX, sunArt, VIEW_BOX, type Sky } from '../../../../apps/good-call/src/lib/sky';
 export { art, spaceArt } from '../../../../apps/good-call/src/lib/space-art';
-export { closingSoon, daysUntil, pickOfDay, timeLeft } from '../../../../apps/good-call/src/lib/today';
+export { daysUntil, timeLeft } from '../../../../apps/good-call/src/lib/today';
 export { lessons, nextSteps, stages, type Stage } from '../../../../apps/good-call/src/lib/journey';
 export { groupSlug, SITE_NAME, TAGLINE, type SetId } from '../../../../apps/good-call/src/lib/site';
 export { channels, isSection, SECTIONS, spaceOf, spaces, type Channel, type ChannelId, type Space, type SpaceId } from '../../../../apps/good-call/src/lib/spaces';
@@ -43,8 +43,12 @@ export {
   describe,
   gameOf,
   games,
+  gamesIn,
+  isWords,
   LEVELS,
   levels,
+  mixed,
+  setWords,
   spoken,
   type CheckQuestion,
   type ChoiceQuestion,
@@ -55,8 +59,13 @@ export {
   type OrderQuestion,
   type Question as GameQuestion,
   type RotaQuestion,
+  type SpaceWord,
 } from '../../../../apps/good-call/src/lib/games/index';
-export { cleanGames, dueSkills, emptyGames, explain, GAMES_KEY, howTo, levelOf, Round, roundUp, setLevel, wraps, type Feedback, type GamesRecord } from '../../../../apps/good-call/src/lib/games/practice';
+export { challengeOf, cleanGames, dueSkills, emptyGames, explain, GAMES_KEY, howTo, levelOf, mixGames, Round, roundUp, setLevel, wraps, type Feedback, type GamesRecord, type Play } from '../../../../apps/good-call/src/lib/games/practice';
+export { challengeScore, finished, sittings } from '../../../../apps/good-call/src/lib/games/sittings';
+export { article as articlePick, challengeText, chosen, game as gamePick, opening as openingPick, type Card as WeekCard } from '../../../../apps/good-call/src/lib/spotlight';
+export { weekKey } from '../../../../apps/good-call/src/lib/week';
+export { takeaways } from '../../../../apps/good-call/src/lib/takeaways';
 export { figureSvg } from '../../../../apps/good-call/src/lib/games/figures';
 export { checkPost, MAX_POST, type FilterResult } from '../../../../apps/good-call/src/lib/post-filter';
 

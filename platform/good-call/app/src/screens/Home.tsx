@@ -1,13 +1,13 @@
 // Home, as on the website: the learner, out in a view of the sky at their time of day, with
 // today's goal; the module to carry on with; "Did you try it?" for a habit they planned;
-// something picked for them; the spaces to choose from; and what is worth a look today.
+// what is on this week; the spaces to choose from; and something picked for them.
 
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, useWindowDimensions, View } from 'react-native';
 import { Circle, Svg, SvgXml } from 'react-native-svg';
 import { client } from '../api';
 import { Icon, Tile } from '../components/art';
-import { Bar, bannerOf, Drawing, GREEN, PickTile } from '../components/banners';
+import { Banner, Bar, bannerOf, Drawing, GREEN, PickTile } from '../components/banners';
 import { Group, SpaceCard } from '../components/cards';
 import { artOf } from '../components/Character';
 import { LibraryNotice } from '../components/LibraryNotice';
@@ -21,7 +21,7 @@ import { useSession } from '../session';
 import { useSpaces } from '../spaces';
 import { hue, mix, useTheme } from '../theme';
 import { Beside, Button, Notice, spoken, T, TextButton, useRoom } from '../ui';
-import { art, articles, closingSoon, DAILY_GOAL, dayKey, greeting, iconOf, KIND_LOOK, minutesToRead, moduleIcon, pickOfDay, POINTS, skies, skyArt, skyAt, SUN_BOX, sunArt, timeLeft, VIEW_BOX, type SpaceId } from '../website';
+import { art, articlePick, articles, challengeText, chosen, DAILY_GOAL, dayKey, gamePick, greeting, iconOf, KIND_LOOK, minutesToRead, moduleIcon, openingPick, POINTS, skies, skyArt, skyAt, SUN_BOX, sunArt, VIEW_BOX, weekKey, type GameId, type WeekCard } from '../website';
 
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
@@ -49,7 +49,7 @@ export function Home() {
 
       {pick ? <Continue moduleKey={pick.key} /> : null}
       <CheckIn />
-      <Picks />
+      <Week />
 
       {coach ? <Button kind="secondary" label="Ask the coach" onPress={() => nav.push({ name: 'coach' })} /> : null}
 
@@ -60,7 +60,7 @@ export function Home() {
         ))}
         {open.length === 0 && library.status === 'ready' ? <T color={t.muted}>There is nothing here for your age group yet.</T> : null}
       </Group>
-      <Today />
+      <Picks />
       <Footer />
     </>
   );
@@ -205,12 +205,10 @@ function Picks() {
   const nav = useNav();
   const room = useRoom();
   const { modules } = useLibrary();
-  const { open, channelsOf } = useSpaces();
+  const { mixes: games } = useSpaces();
   const states = useModuleStates();
   const mixed = useRecord().games.mixes.includes(dayKey());
   const ready = modules.filter((m) => m.open);
-  const work = open.find((s) => s.id === 'work');
-  const games = work !== undefined && channelsOf(work).includes('games');
   if (ready.length === 0 && !games) return null;
   const gap = t.rem * 0.75;
   const both = ready.length > 0 && games && t.scale <= 1.3;
@@ -226,44 +224,66 @@ function Picks() {
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
       {ready.length ? <PickTile colours={GREEN} art={art.surprise} name="Surprise me" text="Any module" width={width} onPress={surprise} /> : null}
-      {games ? <PickTile colours={bannerOf('work')} art={art.mix} name="Mix" text={mixed ? 'Done for today' : 'Five questions'} width={width} onPress={() => nav.push({ name: 'game', id: 'mix' })} /> : null}
+      {games ? <PickTile colours={bannerOf('work')} art={art.mix} name="Mix" text={mixed ? 'Done for today' : 'Five work and money questions'} width={width} onPress={() => nav.push({ name: 'game', id: 'mix' })} /> : null}
     </View>
   );
 }
 
-/** One article and one opportunity, chosen again each day. */
-function Today() {
+/** The week's challenge, then an article, a game and an opportunity. They change every Monday. */
+function Week() {
   const nav = useNav();
-  const { age, open, shows, channelsOf, read } = useSpaces();
+  const { age, open, shows, channelsOf, read, gamesOf } = useSpaces();
+  const done = useRecord().games.challenges[weekKey()];
   const openings = useOpportunities(age);
   const work = open.find((s) => s.id === 'work');
-  const article = shows('articles') ? pickOfDay(read(articles).filter((a) => a.spaces.some((id) => open.some((s) => s.id === id)))) : undefined;
-  const opening = work && channelsOf(work).includes('opportunities') ? closingSoon(openings) : undefined;
-  if (!article && !opening) return null;
+  const { challenge, cards } = useMemo(
+    () =>
+      chosen(
+        {
+          articles: shows('articles') ? read(articles).filter((a) => a.spaces.some((id) => open.some((s) => s.id === id))).map((a) => articlePick(a, minutesToRead(a), iconOf(a.icon))) : [],
+          games: open.flatMap((space) => gamesOf(space.id).map((game) => gamePick(game, space))),
+          openings: work && channelsOf(work).includes('opportunities') ? openings.map((o) => openingPick(o, KIND_LOOK[o.kind].colour, iconOf(KIND_LOOK[o.kind].icon))) : [],
+        },
+        age,
+      ),
+    [age, open, shows, channelsOf, read, gamesOf, openings, work],
+  );
+  if (!challenge && cards.length === 0) return null;
+  const go = (card: WeekCard) =>
+    card.section === 'articles'
+      ? nav.push({ name: 'article', id: card.id })
+      : card.section === 'games'
+        ? nav.push({ name: 'game', id: card.id as GameId })
+        : nav.push({ name: 'space', id: 'work', channel: 'opportunities', opening: card.id });
   return (
-    <Group title="Today">
-      {article ? <TodayCard space={article.spaces[0]} icon={iconOf(article.icon)} title={article.title} note={`${minutesToRead(article)} min read`} onPress={() => nav.push({ name: 'article', id: article.id })} /> : null}
-      {opening ? <TodayCard space={KIND_LOOK[opening.kind].colour} icon={iconOf(KIND_LOOK[opening.kind].icon)} title={opening.title} note={`${opening.org}. ${timeLeft(opening.closes)}`} onPress={() => nav.push({ name: 'space', id: 'work', channel: 'opportunities', opening: opening.id })} /> : null}
+    <Group title="This week">
+      {challenge ? <Banner colours={bannerOf(challenge.hue)} art={art.challenge} kicker="Challenge" title={challenge.name} text={challengeText(done)} onPress={() => nav.push({ name: 'game', id: 'challenge' })} /> : null}
+      {cards.map((card) => (
+        <Pick key={card.section} card={card} onPress={() => go(card)} />
+      ))}
     </Group>
   );
 }
 
-function TodayCard({ space, icon, title, note, onPress }: { space: SpaceId; icon: string; title: string; note: string; onPress: () => void }) {
+function Pick({ card, onPress }: { card: WeekCard; onPress: () => void }) {
   const t = useTheme();
-  const { back, ink } = bannerOf(space);
+  const { back, ink } = bannerOf(card.hue);
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={spoken(title, note)}
+      accessibilityLabel={spoken(card.kind, card.title, card.note)}
       onPress={onPress}
-      style={({ pressed }) => ({ justifyContent: 'center', minHeight: t.rem * 4.6, paddingVertical: t.rem * 0.8, paddingHorizontal: t.rem * 0.9, borderRadius: 20, borderWidth: 1, borderColor: pressed ? back : t.line, backgroundColor: t.surface })}
+      style={({ pressed }) => ({ justifyContent: 'center', minHeight: t.rem * 5.6, paddingVertical: t.rem * 0.8, paddingHorizontal: t.rem * 0.9, borderRadius: 20, borderWidth: 1, borderColor: pressed ? back : t.line, backgroundColor: t.surface })}
     >
-      <Beside gap={t.rem * 0.9} inset={t.rem * 1.8 + 2} space={3} picture={<Tile svg={icon} color={back} ink={ink} size={t.rem * 3} />}>
+      <Beside gap={t.rem * 0.9} inset={t.rem * 1.8 + 2} space={2} picture={<Tile svg={card.icon} color={back} ink={ink} size={t.rem * 3} />}>
+        <T size="sm" w={700} lh={1.4} color={hue(t, card.hue).c}>
+          {card.kind}
+        </T>
         <T w={700} lh={1.35}>
-          {title}
+          {card.title}
         </T>
         <T size="sm" lh={1.4} color={t.muted}>
-          {note}
+          {card.note}
         </T>
       </Beside>
     </Pressable>

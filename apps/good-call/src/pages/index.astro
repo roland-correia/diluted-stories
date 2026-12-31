@@ -1,12 +1,12 @@
 ---
 // Home: the visitor, in a view of the sky at their time of day (src/lib/sky.ts); the way
-// back into the module they were last reading; something picked for them; the spaces to
-// choose from; and what is worth a look today (src/scripts/today.ts). In between, "Did you
-// try it?" about a habit planned on an earlier day (src/scripts/habits.ts).
+// back into the module they were last reading; what is on this week, which changes every
+// Monday (src/scripts/week.ts); the spaces to choose from; and something picked for them. In
+// between, "Did you try it?" about a habit planned on an earlier day (src/scripts/habits.ts).
 import Base from '../layouts/Base.astro';
 import StageArt from '../components/StageArt.astro';
 import '../styles/spaces.css';
-import { AGE_BANDS, agesText } from '../lib/ages';
+import { AGE_BANDS, agesText, UNKNOWN_AGE } from '../lib/ages';
 import { articles, minutesToRead } from '../lib/articles';
 import { bannerStyle, GREEN } from '../lib/banners';
 import { DAILY_GOAL } from '../lib/game';
@@ -17,23 +17,24 @@ import { href } from '../lib/paths';
 import { getModules } from '../lib/scenarios';
 import { skies, skyArt, SUN_BOX, sunArt, VIEW_BOX, type Sky } from '../lib/sky';
 import { art, spaceArt } from '../lib/space-art';
-import { spaces } from '../lib/spaces';
+import { spaces, spaceOf } from '../lib/spaces';
+import { games } from '../lib/games/index';
+import { openingsOfWeek } from '../lib/week';
+import { article as articleCard, chosen, opening as openingCard, game as gameCard, type Picks } from '../lib/spotlight';
 
 const modules = await getModules();
-const today = {
-  articles: articles.map((a) => ({ title: a.title, note: `${minutesToRead(a)} min read`, href: href(`/articles/${a.id}/`), hue: a.spaces[0], icon: iconOf(a.icon), minAge: a.minAge })),
-  // The next to close for each age, with some to spare for the days until the next build.
-  opportunities: [...new Set(AGE_BANDS.flatMap(({ age }) => current().filter((o) => o.minAge <= age).slice(0, 16)))].map((o) => ({
-    title: o.title,
-    org: o.org,
-    closes: o.closes,
-    opens: o.opens,
-    href: `${href('/spaces/work/opportunities/')}#${o.id}`,
-    hue: KIND_LOOK[o.kind].colour,
-    icon: iconOf(KIND_LOOK[o.kind].icon),
-    minAge: o.minAge,
-  })),
+// Enough for the script to choose this week's and next week's for any age, as the site is
+// built several times a day and a page may be open over a Monday.
+const now = new Date();
+const next = new Date(now.getTime() + 7 * 86_400_000);
+const openings = [...new Set([now, next].flatMap((day) => AGE_BANDS.flatMap(({ age }) => openingsOfWeek(current().filter((o) => o.minAge <= age), day).slice(0, 3))))];
+const picks: Picks = {
+  articles: articles.map((a) => articleCard(a, minutesToRead(a), iconOf(a.icon))),
+  games: games.map((game) => gameCard(game, spaceOf(game.space))),
+  openings: openings.map((o) => openingCard(o, KIND_LOOK[o.kind].colour, iconOf(KIND_LOOK[o.kind].icon))),
 };
+// What is there before the script runs, so nothing below it moves.
+const { challenge, cards } = chosen(picks, UNKNOWN_AGE, now);
 ---
 
 <Base title="Good Call" path="/" tab="home">
@@ -87,16 +88,32 @@ const today = {
     <p class="checkin-thanks" data-checkin-thanks tabindex="-1" role="status" hidden></p>
   </section>
 
-  <div class="duo">
-    <button type="button" class="stage pick" style={bannerStyle(GREEN)} data-surprise>
-      <StageArt art={art.surprise} />
-      <span class="pick-words"><b>Surprise me</b><small>Any module</small></span>
-    </button>
-    <a class="stage pick hue-work" href={href('/games/mix/')} data-section="games">
-      <StageArt art={art.mix} />
-      <span class="pick-words"><b>Mix</b><small data-mix-short>Five questions</small></span>
+  <section class="group" aria-labelledby="week-title" data-week>
+    <h2 id="week-title">This week</h2>
+    <a class:list={['stage', `hue-${challenge!.hue}`]} href={href('/games/challenge/')} data-section="games" data-week-challenge>
+      <StageArt art={art.challenge} />
+      <span class="stage-words">
+        <small class="stage-kicker">Challenge</small>
+        <b class="stage-name" data-week-name>{challenge!.name}</b>
+        <span class="stage-text" data-week-text>Six questions, from easy to hard</span>
+      </span>
     </a>
-  </div>
+    <ul class="week-list">
+      {cards.map((card) => (
+        <li>
+          <a class:list={['week-card', `hue-${card.hue}`]} href={href(card.path)} data-section={card.section}>
+            <span class="pic" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={card.icon} /></span>
+            <span>
+              <small>{card.kind}</small>
+              <b>{card.title}</b>
+              <small>{card.note}</small>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <script type="application/json" data-week-picks is:inline set:html={JSON.stringify(picks).replace(/</g, '\\u003c')} />
 
   <section class="group" aria-labelledby="spaces-title">
     <h2 id="spaces-title">Spaces</h2>
@@ -118,17 +135,22 @@ const today = {
     </ul>
   </section>
 
-  <section class="group" aria-labelledby="today-title" data-today-list hidden>
-    <h2 id="today-title">Today</h2>
-    <ul class="today-list"></ul>
-  </section>
-  <script type="application/json" data-today-picks is:inline set:html={JSON.stringify(today).replace(/</g, '\\u003c')} />
+  <div class="duo">
+    <button type="button" class="stage pick" style={bannerStyle(GREEN)} data-surprise>
+      <StageArt art={art.surprise} />
+      <span class="pick-words"><b>Surprise me</b><small>Any module</small></span>
+    </button>
+    <a class="stage pick hue-work" href={href('/games/mix/')} data-section="games">
+      <StageArt art={art.mix} />
+      <span class="pick-words"><b>Mix</b><small data-mix-short>Five work and money questions</small></span>
+    </a>
+  </div>
 
   <script>
     import '../scripts/mine.ts';
     import '../scripts/habits.ts';
     import '../scripts/surprise.ts';
-    import '../scripts/today.ts';
+    import '../scripts/week.ts';
     import '../scripts/game-cards.ts';
   </script>
 </Base>

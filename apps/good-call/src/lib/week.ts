@@ -39,12 +39,12 @@ export const isNew = (added: string, now = new Date()): boolean => {
   return age >= 0 && age < NEW_DAYS * 86_400_000;
 };
 
-/** This week's one from a list: a new one if there are any, and otherwise each in turn. */
+/** This week's one from a list: the newest, then the other new ones a week at a time; with nothing new, each in turn. */
 export function pickOfWeek<T>(list: readonly T[], added: (item: T) => string, now = new Date()): T | undefined {
   const out = list.filter((item) => new Date(added(item)) <= now);
-  const fresh = out.filter((item) => isNew(added(item), now));
-  const from = fresh.length ? fresh : out;
-  return from.length ? turn(from, weekNumber(now)) : undefined;
+  const fresh = out.filter((item) => isNew(added(item), now)).sort((a, b) => added(b).localeCompare(added(a)));
+  if (fresh.length) return turn(fresh, weekNumber(now) - weekNumber(new Date(added(fresh[0]))));
+  return out.length ? turn(out, weekNumber(now)) : undefined;
 }
 
 /** A number for some words, always the same for the same ones. */

@@ -1,20 +1,30 @@
 ---
-// Every game, with the day's mix first and why it works the way it does.
+// A space's games. Career's and Money's start with the day's mix, which is made from both.
 import GameCard from './GameCard.astro';
 import GameFeature from './GameFeature.astro';
-import { games } from '../lib/games/index';
+import { gamesIn, mixed } from '../lib/games/index';
 import { href } from '../lib/paths';
+import type { SpaceId } from '../lib/spaces';
+
+interface Props {
+  space: SpaceId;
+}
+const { space } = Astro.props;
 ---
 
-<GameFeature />
+{mixed.some((game) => game.space === space) && <GameFeature space={space} />}
 <ul class="game-list">
-  {games.map((game) => (
+  {gamesIn(space).map((game) => (
     <li>
       <GameCard game={game} />
     </li>
   ))}
 </ul>
-<p class="fine">
-  A good score means you are good at this kind of question. It does not measure how clever you are.{' '}
-  <a href={href('/articles/practice-for-tests/')}>What the research says</a>
-</p>
+{
+  space === 'work' && (
+    <p class="fine">
+      A good score means you are good at this kind of question. It does not measure how clever you are.{' '}
+      <a href={href('/articles/practice-for-tests/')}>What the research says</a>
+    </p>
+  )
+}

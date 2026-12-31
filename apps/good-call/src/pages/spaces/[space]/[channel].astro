@@ -91,7 +91,7 @@ const kinds = (Object.keys(KINDS) as Kind[]).filter((kind) => opportunities.some
       )
     }
 
-    {channel === 'games' && <GameList />}
+    {channel === 'games' && <GameList space={space.id} />}
     {channel === 'library' && <ScamLibrary />}
     {channel === 'community' && <Community space={space} />}
   </SpaceShell>

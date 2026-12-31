@@ -202,13 +202,13 @@ await Promise.all([
       console.log(p.errors);
     }
   }),
-  run('today', async () => {
-    // The opening under Today: first in the list and open, until they choose what to see.
+  run('opening', async () => {
+    // The opening under This week: first in the list and open, until they choose what to see.
     const p = await b.page({ width: 320, age: 'adult', dark: true });
     await p.go('/');
-    const title = await p.js(`document.querySelector('.today-card[href*="/opportunities/#"] b')?.textContent`);
+    const title = await p.js(`document.querySelector('.week-card[href*="/opportunities/#"] b')?.textContent`);
     ok(Boolean(title), 'an opening on Home');
-    await p.tap('.today-card[href*="/opportunities/#"]');
+    await p.tap('.week-card[href*="/opportunities/#"]');
     await p.sleep(700);
     const list = () => p.js(`[...document.querySelectorAll('[data-opp-list] > li:not([hidden]) [data-opp]')].map(e=>[e.id,e.querySelector('.opp-title').textContent,e.open])`);
     const [first, ...rest] = await list();

@@ -51,7 +51,7 @@ export const sets = {
   'parent-you': { name: 'Self-care', full: 'Looking after yourself as a parent', blurb: 'Looking after you, too', space: 'parenting' },
   // Equality
   racism: { name: 'Racism', full: 'Racism and colourism', blurb: 'What to say, and what helps', space: 'equality' },
-  disability: { name: 'Disability', full: 'Disability: adjustments, access and hidden conditions', blurb: 'Access and adjustments', space: 'equality' },
+  disability: { name: 'Disability', full: 'Disability: adjustments, access and hidden conditions', blurb: 'Access, support and rights', space: 'equality' },
 } as const satisfies Record<string, Group>;
 
 export type SetId = keyof typeof sets;

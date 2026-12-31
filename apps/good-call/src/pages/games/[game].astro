@@ -1,45 +1,76 @@
 ---
-// One game, or the day's mix. The page holds what it is and how to do it well;
-// src/scripts/games.ts makes the questions and marks them, all on the device.
+// One game, the day's mix, or the week's challenge. The page holds what it is and how to do
+// it well; src/scripts/games.ts makes the questions and marks them, all on the device.
 import Base from '../../layouts/Base.astro';
+import AgeGate from '../../components/AgeGate.astro';
+import GameRow from '../../components/GameRow.astro';
 import SectionOff from '../../components/SectionOff.astro';
 import StageArt from '../../components/StageArt.astro';
 import '../../styles/spaces.css';
 import '../../styles/games.css';
-import { games, LEVELS, levels, type Game } from '../../lib/games/index';
+import { agesOf, agesText } from '../../lib/ages';
+import { gameOf, games, isWords, LEVELS, levels, mixed, type Game, type SpaceWord } from '../../lib/games/index';
 import { art } from '../../lib/space-art';
 import ModuleCard from '../../components/ModuleCard.astro';
-import { getModules } from '../../lib/scenarios';
-import { POINTS } from '../../lib/game';
+import { getModules, slugOf } from '../../lib/scenarios';
+import { spaceOf } from '../../lib/spaces';
+import { takeawaysFor } from '../../lib/takeaways';
+import { challengeGame, CHALLENGES } from '../../lib/week';
+import { sittings, type Sitting } from '../../lib/games/sittings';
 import { href } from '../../lib/paths';
 
+type Look = Pick<Game, 'id' | 'name' | 'blurb' | 'why' | 'tips'> | Sitting;
 export function getStaticPaths() {
-  return [
-    ...games.map((game) => ({ params: { game: game.id }, props: { game } })),
-    { params: { game: 'mix' }, props: { game: undefined } },
-  ];
+  return [...games.map((game) => ({ params: { game: game.id }, props: { look: game, game } })), ...Object.values(sittings).map((look) => ({ params: { game: look.id }, props: { look } }))];
 }
-const { game } = Astro.props as { game?: Game };
-const practise = (await getModules()).find((module) => module.key === game?.module);
-const name = game?.name ?? 'Mix';
-const blurb = game?.blurb ?? 'Five questions from five different games. What you missed before comes first.';
-const tips = game?.tips ?? ['Work out which kind of question it is before you start.', 'Read the explanation, even when you were right.', 'A missed day costs nothing. Come back when you can.'];
+const { look, game } = Astro.props as { look: Look; game?: Game };
+const challenge = look.id === 'challenge';
+const earns = 'earns' in look ? ` ${look.earns}` : undefined;
+// This week's, on the day of the build. The script puts it right on any other week.
+const week = challenge ? gameOf(challengeGame()) : undefined;
+const space = spaceOf((week ?? game)?.space ?? 'work');
+const modules = await getModules();
+const practise = modules.find((module) => module.key === game?.module);
+const words: SpaceWord[] | undefined =
+  game && isWords(game.id)
+    ? modules
+        .filter((module) => module.space === game.space)
+        .flatMap((module) => takeawaysFor(module.set, module.id, module.scenarios.map(slugOf)).words.map((word) => ({ ...word, group: module.set, ages: module.ages })))
+    : undefined;
+const title = game && isWords(game.id) ? `${game.name}: ${space.name}` : look.name;
 ---
 
-<Base title={name} description={`${blurb} ${game?.why ?? ''}`.trim()} path={`/games/${game?.id ?? 'mix'}/`} tab="home" space="work">
+<Base title={title} description={`${look.blurb} ${look.why}`} path={`/games/${look.id}/`} tab="home" space={game?.space}>
   <SectionOff id="games" name="Games" />
-  <div class="game hue-work" data-section="games" data-game={game?.id ?? 'mix'}>
-    <a class="back-link" href={href('/spaces/work/games/')}>Games</a>
+  <AgeGate ages={agesOf([space])} />
+  <div class:list={['game', `hue-${space.id}`]} data-section="games" data-game={look.id} data-ages={agesText([space])}>
+    <a class="back-link" href={href(challenge ? '/' : `/spaces/${space.id}/games/`)}>{challenge ? 'Home' : 'Games'}</a>
 
     <section class="game-intro" data-game-intro>
       <div class="stage hero">
-        {game ? <StageArt icon={game.icon} /> : <StageArt art={art.mix} />}
+        {game ? <StageArt icon={game.icon} /> : <StageArt art={challenge ? art.challenge : art.mix} />}
         <div class="stage-words">
-          <h1>{name}</h1>
-          <p>{blurb}</p>
+          <h1>{look.name}</h1>
+          <p>{look.blurb}</p>
         </div>
       </div>
-      <p>{game?.why ?? 'Mixing the kinds is harder than doing one at a time, and it helps you remember for longer.'}{!game && <span data-reward>{` Finish a mix to collect ${POINTS.dailyMix} points, once a day.`}</span>}</p>
+      <p>{look.why}{earns && <span data-reward>{earns}</span>}</p>
+      {
+        // This week's subject. The script shows the right one, whichever week the page was built in.
+        challenge && (
+          <section class="group" aria-labelledby="inside">
+            <h2 id="inside">This week</h2>
+            <ul class="game-rows" data-game-inside>
+              {CHALLENGES.map(gameOf).map((item) => (
+                <li data-inside={item.id} {...{ hidden: item !== week }}>
+                  <GameRow game={item} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+      {challenge && <p class="notice" data-challenge-score hidden></p>}
       <noscript><p class="notice">The games need JavaScript, because each question is made fresh on your device.</p></noscript>
       <form class="game-setup" data-game-setup hidden>
         {
@@ -68,9 +99,24 @@ const tips = game?.tips ?? ['Work out which kind of question it is before you st
           form.inert = true;
         })(document.querySelector('[data-game-setup]'));
       </script>
+      {
+        // Today's five kinds of question. The script shows the right ones.
+        look.id === 'mix' && (
+          <section class="group" aria-labelledby="inside">
+            <h2 id="inside">In today's mix</h2>
+            <ul class="game-rows" data-game-inside>
+              {mixed.map((item, i) => (
+                <li data-inside={item.id} {...{ hidden: i >= 5 }}>
+                  <GameRow game={item} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
       <div class="game-tips">
         <h2>Tips</h2>
-        <ul class="signs">{tips.map((tip) => <li>{tip}</li>)}</ul>
+        <ul class="signs">{look.tips.map((tip) => <li>{tip}</li>)}</ul>
       </div>
       {
         practise && (
@@ -80,6 +126,19 @@ const tips = game?.tips ?? ['Work out which kind of question it is before you st
           </section>
         )
       }
+      {
+        game?.sources && (
+          <details class="game-sources">
+            <summary>Sources</summary>
+            <ul class="link-list">
+              {game.sources.map((source) => (
+                <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a></li>
+              ))}
+            </ul>
+          </details>
+        )
+      }
+      {game && space.note && ['money', 'parenting'].includes(space.id) && <p class="fine">{space.note}</p>}
     </section>
 
     <div class="game-play" data-game-play hidden></div>
@@ -94,6 +153,7 @@ const tips = game?.tips ?? ['Work out which kind of question it is before you st
       </div>
     </template>
   </div>
+  {words && <script type="application/json" data-words is:inline set:html={JSON.stringify(words).replace(/</g, '\\u003c')} />}
   <script>
     import '../../scripts/spaces.ts';
     import '../../scripts/mine.ts';
