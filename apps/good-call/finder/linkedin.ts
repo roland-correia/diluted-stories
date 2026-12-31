@@ -8,6 +8,7 @@
 // An opening nobody has looked for yet is held back, not shown. Every answer is kept with
 // its day (`looked`), so nothing is asked twice in a month.
 
+import { askedAs, namesOne } from './names.ts';
 import { tidy } from './page.ts';
 import { plain, words, type Candidate } from './rules.ts';
 
@@ -35,7 +36,7 @@ export interface Result {
 export type Search = (words: string) => Promise<Result[]>;
 
 const FROM = 'linkedin.com';
-export const queryFor = (c: Pick<Candidate, 'org' | 'title'>) => tidy(`"${c.org.split(',')[0]}" ${c.title.replace(/["()]/g, ' ')} job`);
+export const queryFor = (c: Pick<Candidate, 'org' | 'title'>) => tidy(`${askedAs(c.org)} ${c.title.replace(/["()]/g, ' ')} job`);
 
 /** Whether one result is about this opening: the organisation and nearly all of the job's name, in a post or a job page, from the last six months. */
 export function isAbout(c: Pick<Candidate, 'org' | 'title'>, result: Result, now: number): boolean {
@@ -49,7 +50,7 @@ export function isAbout(c: Pick<Candidate, 'org' | 'title'>, result: Result, now
   const old = result.at && now - Date.parse(result.at) > 183 * DAY;
   if (old) return false;
   const said = plain(`${result.title} ${result.text} ${decodeURIComponent(url.pathname)}`);
-  if (!said.includes(plain(c.org.split(',')[0]))) return false;
+  if (!namesOne(c.org, said)) return false;
   const name = [...words(c.title)];
   const there = new Set(said.split(' '));
   return name.filter((word) => there.has(word)).length >= Math.ceil(name.length * 0.8);
@@ -109,7 +110,7 @@ const PAUSE = 650;
 export const queryForAll = (list: Pick<Candidate, 'org' | 'title'>[]): string => {
   if (list.length === 1) return queryFor(list[0]);
   const titles = [...new Set(list.map((c) => c.title.replace(/["(),]/g, ' ')))];
-  let query = `"${list[0].org.split(',')[0]}"`;
+  let query = askedAs(list[0].org);
   for (const title of titles) if (query.length + title.length < 380) query += ` ${title},`;
   return tidy(`${query.replace(/,$/, '')} jobs`);
 };
@@ -159,8 +160,7 @@ export async function look(list: Candidate[], looked: LookedList, search: Search
     const missing = group.filter((c) => !results.some((result) => isAbout(c, result, now)));
     for (const c of group) if (!missing.includes(c)) next[keyOf(c)] = { on, found: true };
     // Every result was about this employer, so there may be more of its jobs than fitted: ask again about fewer at a time.
-    const org = plain(group[0].org.split(',')[0]);
-    const full = results.length >= RESULTS && results.every((result) => plain(`${result.title} ${result.text}`).includes(org));
+    const full = results.length >= RESULTS && results.every((result) => namesOne(group[0].org, plain(`${result.title} ${result.text}`)));
     if (full && group.length > 1 && missing.length) {
       const half = Math.ceil(missing.length / 2);
       waiting.unshift(...[missing.slice(0, half), missing.slice(half)].filter((part) => part.length));

@@ -2,6 +2,7 @@
 // caused, or one that would send someone to the wrong place, on the wrong day.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { askedAs, employerOf, jobKind, jobName } from '../../../apps/good-call/finder/names.ts';
 import { fairShare, fromAdvert, keyIn, readApprenticeships, wageOf, type Advert } from '../../../apps/good-call/finder/apprenticeships.ts';
 import { deadlinesIn, inWords, readDate, ukMoment } from '../../../apps/good-call/finder/dates.ts';
 import { readEmployer, shortPlace } from '../../../apps/good-call/finder/extract.ts';
@@ -282,6 +283,41 @@ test('apprenticeships are shared out: a few from each employer, and every part o
   // One already looked for keeps its place, so the list doesn't change for no reason; one found on LinkedIn goes.
   assert.equal(fairShare(small, { [keyOf(small[0].listing)]: { on: '2026-12-31', found: false } })[0][0], small[0].listing);
   assert.equal(fairShare(small, { [keyOf(small[0].listing)]: { on: '2026-12-31', found: true } }).length, 2);
+});
+
+test('employers and jobs are named as people know them, whatever the advert says', () => {
+  const employers: [string, string, string][] = [
+    ['WM MORRISON SUPERMARKETS P L C', 'Wm Morrison Supermarkets', '"Morrison"'],
+    ['ROSEDENE NURSERIES LTD', 'Rosedene Nurseries', '"Rosedene Nurseries"'],
+    ["LAING O'ROURKE SERVICES LIMITED", "Laing O'Rourke Services", '"Laing O\'Rourke"'],
+    ['BAM NUTTALL LIMITED', 'BAM Nuttall', '"BAM Nuttall" "bam"'],
+    ['MBDA UK LIMITED', 'MBDA UK', '"MBDA"'],
+    ['N IS FOR NURSERY LTD', 'N is for Nursery', '"N is for Nursery"'],
+    ["ST. MARY'S HOSPICE LIMITED", "St. Mary's Hospice", '"St. Mary\'s Hospice"'],
+    ['STRATFORD SCHOOLS (UK) LTD', 'Stratford Schools (UK)', '"Stratford Schools"'],
+    ['ABC CARE LTD T/A Sunny Days Nursery', 'Sunny Days Nursery', '"Sunny Days Nursery"'],
+    ['CARE GROUP LTD', 'Care Group', '"Care Group"'],
+    ['AtkinsRéalis', 'AtkinsRéalis', '"AtkinsRéalis"'],
+  ];
+  for (const [advert, shown, asked] of employers) assert.deepEqual([employerOf(advert), askedAs(employerOf(advert))], [shown, asked]);
+  const jobs: [string, string, string, string, string | undefined][] = [
+    ['Apprentice Early Years Educator- Easterside Day Nursery & Childcare,Middlesbrough, TS4 3QH', 'Rosedene Nurseries', 'Middlesbrough, North East', 'TS4 3QH', 'Apprentice Early Years Educator'],
+    ['Warehouse Apprentice - Peterborough PE1 (LS)', 'An Agency', 'Peterborough, East of England', 'PE1 5UA', 'Warehouse Apprentice'],
+    ['Apprenticeship Level 6 - Ecologist -Birmingham', 'Arup', 'Birmingham, West Midlands', 'B1 1AA', 'Apprenticeship Level 6 - Ecologist'],
+    ['Dental Nurse Apprenticeship - Shipley', 'A Dentist', 'Bradford, Yorkshire', 'BD18 1AA', 'Dental Nurse Apprenticeship - Shipley'],
+    ['Engineering Technical Apprenticeship 2027 - HS2', 'A Builder', 'Buckinghamshire, South East', 'HP18 0AA', 'Engineering Technical Apprenticeship 2027 - HS2'],
+    ['Chef (LS1 1AA)', 'A Hotel', 'Leeds, Yorkshire', 'LS1 1AA', 'Chef Apprentice'],
+    ['Apprenticeship - Leeds', 'A Shop', 'Leeds, Yorkshire', 'LS1 1AA', undefined],
+  ];
+  for (const [advert, org, place, postcode, shown] of jobs) assert.equal(jobName(advert, org, place, postcode), shown);
+  assert.equal(jobKind('Dental Nurse Apprenticeship - Shipley'), jobKind('Dental Nurse Apprenticeship - Halifax'));
+  assert.notEqual(jobKind('Apprenticeship Level 6 - Ecologist'), jobKind('Apprenticeship Level 6 - Civil Engineer'));
+  // LinkedIn has the name on the door, not the one on the company's papers.
+  const there = (org: string, title: string) => isAbout({ org, title: 'Butcher Apprentice' }, result('/jobs/view/9', title), NOW);
+  assert.ok(there('Wm Morrison Supermarkets', 'Morrisons hiring Butcher Apprentice in Leeds'));
+  assert.ok(there("Laing O'Rourke Services", 'Laing O’Rourke hiring Butcher Apprentice'));
+  assert.ok(there('BAM Construct UK', 'BAM UK & Ireland hiring Butcher Apprentice'));
+  assert.ok(!there('BAM Construct UK', 'Bamboo hiring Butcher Apprentice'));
 });
 
 test('the key is found in whatever was saved, and never printed', async () => {

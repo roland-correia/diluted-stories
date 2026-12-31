@@ -245,6 +245,8 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').slice
     writeFileSync(FILES.list, `${JSON.stringify({ made, opportunities }, null, 1)}\n`);
     writeFileSync(FILES.looked, `${JSON.stringify({ made, used, looked: Object.fromEntries(Object.entries(looked).sort()) }, null, 1)}\n`);
   }
+  // A trial shows every card's words, to be read before anything is published.
+  else report.push('', '## Every card', ...opportunities.map((o) => `- ${[o.title, o.org, o.place, o.kind, o.work, o.when, o.pay, o.who, o.deadline].filter(Boolean).join(' | ')}`));
   const text = `# Opportunities, ${today(now)}\n\n${report.join('\n')}\n`;
   console.log(text);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, text.slice(0, 900_000));

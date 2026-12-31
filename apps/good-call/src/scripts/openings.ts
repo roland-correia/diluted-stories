@@ -186,6 +186,12 @@ if (list) {
       // Offline, say. The few on the page stand, and what can't be narrowed is put away.
       for (const control of [words.form!, area.closest('div')!, count]) control.hidden = true;
     });
+  // A link to one of them, followed while the page is already open.
+  addEventListener('hashchange', () => {
+    wanted = location.hash.slice(1);
+    show();
+    if (wanted) document.getElementById(wanted)?.scrollIntoView({ block: 'center' });
+  });
   document.addEventListener(AGE_EVENT, show);
   // A page left open past a deadline catches up when it is looked at again.
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && show());

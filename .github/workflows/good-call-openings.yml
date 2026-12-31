@@ -33,3 +33,9 @@ jobs:
           APPRENTICESHIPS_API_KEY: ${{ secrets.APPRENTICESHIPS_API_KEY }}
           FIND_SEARCHES: '60'
         run: node apps/good-call/finder/find.ts --dry
+
+      - name: Compare searches
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          APPRENTICESHIPS_API_KEY: ${{ secrets.APPRENTICESHIPS_API_KEY }}
+        run: node apps/good-call/finder/compare.ts

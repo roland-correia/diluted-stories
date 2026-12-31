@@ -1,6 +1,6 @@
 // Apprenticeships in England, from Find an apprenticeship, through the Department for
 // Education's Display advert API. It is made for other websites to show its adverts, and asks
-// them to read it now and then and keep their own copy, as this does once a day
+// them to read it now and then and keep their own copy, as this does a few times a day
 // (developer.apprenticeships.education.gov.uk). It needs a free key: see README.md.
 //
 // There are thousands, and each one shown is looked for on LinkedIn first, so a fair share is
@@ -10,6 +10,7 @@ import { AREAS, type Area, type Work } from '../src/lib/opportunities-list.ts';
 import { deadlinesIn } from './dates.ts';
 import { leastPay, SEE, titleOf, whenOf, whoOf, type Pay } from './facts.ts';
 import { keyOf, type LookedList } from './linkedin.ts';
+import { employerOf, jobKind, jobName } from './names.ts';
 import { decode, tidy } from './page.ts';
 import { plain, reasonToLeaveOut, type Candidate } from './rules.ts';
 
@@ -88,7 +89,7 @@ export interface Draft {
 
 export function fromAdvert(advert: Advert, now: number): Draft | undefined {
   const name = titleOf(decode(advert.title ?? ''));
-  const org = tidy(decode(advert.employerName ?? '')).replace(/[\s,]+(?:ltd|limited|plc|llp)\.?$/i, '');
+  const org = employerOf(decode(advert.employerName ?? ''));
   const level = LEVELS[advert.course?.level ?? 0];
   const postcode = tidy(advert.addresses?.[0]?.postcode ?? '').toUpperCase();
   const [closing] = deadlinesIn(`closing date ${(advert.closingDate ?? '').slice(0, 10)}`, now);
@@ -145,7 +146,7 @@ export function fairShare(drafts: Draft[], looked: LookedList): Candidate[][] {
     return all
       .sort((a, b) => known(b) - known(a) || late(b) - late(a) || a.listing.url.localeCompare(b.listing.url))
       .filter(({ listing }) => {
-        const name = plain(listing.title);
+        const name = jobKind(listing.title);
         names.set(name, (names.get(name) ?? 0) + 1);
         return names.get(name)! <= ALIKE;
       })
@@ -185,7 +186,8 @@ async function placed(drafts: Draft[], fetcher: typeof fetch): Promise<Draft[]> 
   return drafts.flatMap((d) => {
     const found = where.get(d.postcode);
     const more = d.others > 0 ? `, and ${d.others} other ${d.others === 1 ? 'place' : 'places'}` : '';
-    return found ? [{ ...d, listing: { ...d.listing, area: found.area, place: `${found.place}${more}` } }] : [];
+    const title = found && jobName(d.listing.title, d.listing.org, found.place, d.postcode);
+    return title ? [{ ...d, listing: { ...d.listing, title, area: found.area, place: `${found.place}${more}` } }] : [];
   });
 }
 
