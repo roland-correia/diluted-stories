@@ -12,6 +12,7 @@ type Openings = { name: string; also: string };
 const { also, OPENINGS }: { also: Record<string, string>; OPENINGS: Openings } = await lib('also.ts');
 const { articles }: { articles: Article[] } = await lib('articles.ts');
 const { asks, find, findable, HELP_NOW, needsHelp } = await lib('find.ts');
+const { IDEAS, ROUND, round, typing } = await lib('ideas.ts');
 const { pieces } = await lib('phones.ts');
 const { SCAM_GROUPS, scams }: { SCAM_GROUPS: Record<string, string>; scams: Scam[] } = await lib('scam-library.ts');
 const { spaceOf } = await lib('spaces.ts');
@@ -199,4 +200,29 @@ test('a search is quick', () => {
   for (let i = 0; i < 40; i++) for (const query of ['i', 'in', 'interveiw', 'how do i ask for a day off', 'zzzzzzzzzzzz']) find(query, adult);
   const each = (performance.now() - start) / 200;
   assert.ok(each < 12, `${each.toFixed(1)} ms each`);
+});
+
+test('every idea in the search box finds what it says, and there are enough for every age', () => {
+  const finds: Record<string, string> = {
+    'day trading': 'earning/trading', 'theory test': 'driving/learning', 'exam stress': 'mind/stress', 'first payslip': 'article:first-payslip', 'start a business': 'starting/', 'saturday job': 'openings',
+    'is this a scam': 'scams/', 'build an app': 'building/planning', "can't sleep": 'body/sleep', 'road signs': 'driving/', 'asking someone out': 'dating/messages', budgeting: 'budget', 'interview nerves': 'interview/',
+    'fake photos': 'online/fakes', 'get rich quick': 'earning/riches', 'learn to code': 'building/', 'peer pressure': 'body/drugs', apprenticeship: 'openings', 'renting a flat': 'renting/finding', 'using AI well': 'machines/prompts',
+  };
+  assert.deepEqual(Object.keys(finds).sort(), [...IDEAS].sort());
+  for (const [idea, id] of Object.entries(finds)) {
+    assert.ok(ids(idea).slice(0, 4).some((found) => found.startsWith(id)), `${idea}: ${ids(idea).slice(0, 5)}`);
+    assert.ok(!needsHelp(idea) && idea.length <= 20, idea);
+  }
+  for (const age of [13, 16, 18]) assert.ok(IDEAS.filter((idea: string) => find(idea, everything(age)).items.length > 0).length >= ROUND + 4, `too few at ${age}`);
+});
+
+test('the ideas are typed out a letter at a time, for one round, and rest on the last', () => {
+  const steps = [...typing(['cv', 'rent'])];
+  assert.deepEqual(steps.map((step: any) => step.text), ['c', 'cv', '', 'r', 're', 'ren', 'rent']);
+  for (const at of [0, 0.5, 0.999]) {
+    const ideas = round(IDEAS, at);
+    assert.equal(new Set(ideas).size, ROUND);
+    assert.ok([...typing(ideas)].reduce((sum: number, step: any) => sum + step.ms, 0) < 30_000, 'it goes on too long');
+  }
+  assert.deepEqual(round(['a', 'b'], 0.6), ['b', 'a']);
 });

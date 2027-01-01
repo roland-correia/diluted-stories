@@ -46,6 +46,16 @@ export const spaceArt: Record<SpaceId, string> = {
     <path d="M24 134c24 14 52 20 82 20s58-6 82-20" ${thin}/>
     <path d="M96 144h20v18a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z" fill="#ffd25e" ${line}/>`,
 
+  // A box of tools, and an idea.
+  skills: `
+    <path d="M100 14a34 34 0 0 1 20 61c-5 4-7 8-7 14H87c0-6-2-10-7-14a34 34 0 0 1 20-61z" fill="#ffd25e" ${line}/>
+    <path d="M88 101h24M100 74V54M91 47l9 9 9-9" ${thin}/>
+    <path d="M44 32 32 24M156 32l12-8M36 62H22M164 62h14" ${thin}/>
+    <path d="M72 128v-8a8 8 0 0 1 8-8h40a8 8 0 0 1 8 8v8" ${thin}/>
+    <path d="M32 128h136a10 10 0 0 1 10 10v36a10 10 0 0 1-10 10H32a10 10 0 0 1-10-10v-36a10 10 0 0 1 10-10z" fill="#7db7ff" ${line}/>
+    <path d="M22 152h156" ${thin}/>
+    <path d="M88 142h24v20H88z" fill="#fff6ea" ${line}/>`,
+
   // The news, and what is behind it.
   media: `
     <path d="M58 44h118v112a16 16 0 0 1-16 16H58z" fill="#fff6ea" ${line}/>

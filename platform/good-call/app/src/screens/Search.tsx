@@ -18,7 +18,7 @@ import { useNav } from '../nav';
 import { useSpaces } from '../spaces';
 import { useTheme } from '../theme';
 import { Inset, T, Title, useRoom } from '../ui';
-import { also, articles, asks, channels, find, findable, HELP_NOW, needsHelp, OPENINGS, SCAM_GROUPS, scams, shelves, spaceOf, type Article, type Findable, type Game, type Scam } from '../website';
+import { also, articles, asks, channels, find, findable, HELP_NOW, IDEAS, needsHelp, OPENINGS, SCAM_GROUPS, scams, shelves, spaceOf, type Article, type Findable, type Game, type Scam } from '../website';
 
 type Entry = Findable & ({ kind: 'module'; item: LibraryModule } | { kind: 'article'; item: Article } | { kind: 'scam'; item: Scam } | { kind: 'game'; item: Game } | { kind: 'openings'; item: null });
 
@@ -50,6 +50,7 @@ export function Search() {
     ];
   }, [modules, open, shows, read, gamesOf]);
 
+  const ideas = useMemo(() => IDEAS.filter((idea) => find(idea, all).items.length > 0), [all]);
   const { items, instead } = useMemo(() => find(query, all), [query, all]);
   const help = needsHelp(query);
   const count = items.length;
@@ -64,7 +65,7 @@ export function Search() {
   return (
     <>
       <Title>Search</Title>
-      <SearchBox label="Search Good Call" placeholder="Try hug or CV" value={query} onChange={setQuery} />
+      <SearchBox label="Search Good Call" ideas={ideas} value={query} onChange={setQuery} />
       <LibraryNotice />
       {help ? (
         <View accessibilityLiveRegion="polite" style={{ gap: t.rem * 0.6, padding: t.rem * 1.2, borderRadius: 18, borderWidth: 2, borderColor: t.accent, backgroundColor: t.surface }}>

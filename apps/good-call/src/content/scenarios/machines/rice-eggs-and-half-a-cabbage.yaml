@@ -1,0 +1,21 @@
+set: machines
+category: everyday
+order: 1
+minAge: 13
+title: "Rice, eggs and half a cabbage"
+topic: "Ideas for tea"
+draft: false
+scene: kitchen
+situation: "You ask AI what to cook for three, with rice, eggs and half a cabbage. You told it Maya can't eat nuts. It gives you a stir-fry with satay sauce."
+question: "What is the best call?"
+options:
+  - text: "Cook it. You did tell it about the nuts."
+    call: risky
+    why: "Satay is made from peanuts. It had the right information, and still got it wrong."
+  - text: "Take the stir-fry, drop the sauce, and read every label yourself."
+    call: best
+    why: "The idea is good, and that's what it's for. When a mistake could hurt someone, the last check has to be yours."
+  - text: "Remind it about the nuts, and ask again."
+    call: okay
+    why: "It'll probably say sorry and fix it. Something else could still slip through, so you'd need to read the labels anyway."
+principle: "Take its ideas. Keep the checking."

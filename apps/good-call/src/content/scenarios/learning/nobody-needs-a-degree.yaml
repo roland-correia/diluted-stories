@@ -1,0 +1,21 @@
+set: learning
+category: proof
+order: 4
+minAge: 16
+title: "\"Nobody needs a degree now\""
+topic: "Skills or qualifications"
+draft: false
+scene: school
+situation: "A creator says that degrees are dead, and that only skills matter. You were thinking about being a nurse, or maybe working in games."
+question: "What is the best call?"
+options:
+  - text: "Look up each job. One of them needs a qualification by law."
+    call: best
+    why: "You can't be a nurse in the UK without an approved one. Games studios will often look at what you've made. It depends on the door you want to go through."
+  - text: "Get a degree whichever one you choose, so that nobody can say no to you."
+    call: okay
+    why: "It keeps doors open, and it costs years and money. It's a good choice when you know which door it opens."
+  - text: "Skip it. Skills are all that count."
+    call: risky
+    why: "They count, and the door isn't always open. When big American companies dropped the need for a degree, researchers found that very few more people without one were hired."
+principle: "Ask the job, not the internet."

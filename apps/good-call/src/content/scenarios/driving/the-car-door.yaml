@@ -1,0 +1,21 @@
+set: driving
+category: others
+order: 2
+minAge: 13
+title: "The car door"
+topic: "Opening a door safely"
+draft: false
+scene: street
+situation: "Your mum parks at the side of the road. You're in the back, on the side next to the traffic, and you reach for the door."
+question: "What is the best call?"
+options:
+  - text: "Open it with the hand that's furthest from the door."
+    call: best
+    why: "It turns your shoulders, so you look behind you without trying. A cyclist who hits a door has nowhere to go but the road."
+  - text: "Look in the mirror, then open it."
+    call: okay
+    why: "Looking is right. From the back seat, the mirror shows you the driver's view and not yours."
+  - text: "Open it a bit at a time, so that anybody coming can see that you are."
+    call: risky
+    why: "Half a door is enough to knock somebody off a bike. You'd still be opening it before you'd looked."
+principle: "Far hand, turn, look, open."

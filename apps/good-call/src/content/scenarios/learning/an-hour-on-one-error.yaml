@@ -1,0 +1,21 @@
+set: learning
+category: practice
+order: 2
+minAge: 13
+title: "An hour on one error"
+topic: "Getting unstuck"
+draft: false
+scene: desk
+situation: "You've been stuck on the same mistake in your code for an hour. You've read the line 30 times."
+question: "What is the best call?"
+options:
+  - text: "Explain it out loud, line by line, to someone or to a mug."
+    call: best
+    why: "Saying what each line does makes you notice the one that doesn't do it. If that fails, you have a clear question ready for somebody else."
+  - text: "Paste it into AI, take what comes back, and move on."
+    call: risky
+    why: "It may well work. If you don't find out what was wrong, you'll meet it again next week."
+  - text: "Go for a walk, and come back to it."
+    call: okay
+    why: "Good idea. A rest often shows you what you were missing. Take the problem with you if it's still there afterwards."
+principle: "Say it out loud, and you'll often hear the mistake."

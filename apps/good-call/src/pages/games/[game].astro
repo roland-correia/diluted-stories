@@ -9,7 +9,7 @@ import StageArt from '../../components/StageArt.astro';
 import '../../styles/spaces.css';
 import '../../styles/games.css';
 import { agesOf, agesText } from '../../lib/ages';
-import { gameOf, games, isWords, LEVELS, levels, mixed, type Game, type SpaceWord } from '../../lib/games/index';
+import { gameOf, games, isWords, LEVELS, levels, mixed, mockText, type Game, type SpaceWord } from '../../lib/games/index';
 import { art } from '../../lib/space-art';
 import ModuleCard from '../../components/ModuleCard.astro';
 import { getModules, slugOf } from '../../lib/scenarios';
@@ -91,6 +91,14 @@ const title = game && isWords(game.id) ? `${game.name}: ${space.name}` : look.na
         }
         <label class="game-clock"><input type="checkbox" name="clock" /><span><b>Use a clock</b><small>You can carry on if time runs out.</small></span></label>
         <button class="btn block">Start</button>
+        {
+          game?.mock && (
+            <button class="btn ghost block mock" data-mock>
+              <b>Mock test</b>
+              <small>{mockText(game)}</small>
+            </button>
+          )
+        }
       </form>
       <script is:inline>
         // In its place from the start, so the tips below it don't jump. src/scripts/games.ts brings it to life.
@@ -138,7 +146,7 @@ const title = game && isWords(game.id) ? `${game.name}: ${space.name}` : look.na
           </details>
         )
       }
-      {game && space.note && ['wellbeing', 'money', 'business', 'media', 'parenting'].includes(space.id) && <p class="fine">{space.note}</p>}
+      {game && space.note && ['wellbeing', 'money', 'skills', 'business', 'media', 'parenting'].includes(space.id) && <p class="fine">{space.note}</p>}
     </section>
 
     <div class="game-play" data-game-play hidden></div>

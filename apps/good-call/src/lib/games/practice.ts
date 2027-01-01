@@ -11,7 +11,7 @@
 // missed day costs nothing, and the clock is off unless it is asked for.
 
 import { challengeGame, weekKey } from '../week';
-import { gameOf, makeQuestion, mixed, randomFrom, skillsAt, written, type GameId, type Level, type Option, type Question } from './index';
+import { gameOf, makeQuestion, mixed, mockOf, randomFrom, skillsAt, written, type GameId, type Level, type Option, type Question } from './index';
 import type { GamesRecord, SkillRecord } from './record';
 
 export * from './record';
@@ -127,6 +127,8 @@ export interface Result {
 /** One sitting: a round of one game, the daily mix or the week's challenge. */
 export class Round {
   readonly game: Play;
+  /** A full practice test, with its own clock and a mark to reach. */
+  readonly mock: boolean;
   readonly results: Result[] = [];
   /** Fills up as the round goes on; a question that comes back makes the round longer. */
   length: number;
@@ -137,15 +139,17 @@ export class Round {
   #seed: string;
   #again = 0;
 
-  constructor(game: Play, record: GamesRecord, today: string, seed: string, now = new Date()) {
+  constructor(game: Play, record: GamesRecord, today: string, seed: string, now = new Date(), mock = false) {
     this.game = game;
+    this.mock = mock;
     this.#today = today;
     this.#seed = seed;
     if (game === 'challenge') {
       const { week, questions } = challengeOf(now);
       this.#week = week;
       this.#plan = questions.map((question) => ({ game: question.game, question }));
-    } else this.#plan = game === 'mix' ? mixGames(record, today).map((id) => ({ game: id })) : Array.from({ length: gameOf(game).round }, () => ({ game }));
+    } else if (mock) this.#plan = mockOf(gameOf(game as GameId), seed).map((question) => ({ game: question.game, question }));
+    else this.#plan = game === 'mix' ? mixGames(record, today).map((id) => ({ game: id })) : Array.from({ length: gameOf(game).round }, () => ({ game }));
     this.length = this.#plan.length;
   }
 
@@ -175,9 +179,9 @@ export class Round {
   answer(record: GamesRecord, right: boolean): Marked & { back: boolean } {
     const q = this.current!;
     this.results.push({ question: q, right });
-    const marked = mark(record, q, right, this.#today, this.game === 'challenge');
-    // Up to two come back in a round. The mix, the challenge, conversations and rotas keep their length.
-    const back = !right && this.#again < 2 && !['mix', 'challenge', 'customers', 'rota'].includes(this.game);
+    const marked = mark(record, q, right, this.#today, this.mock || this.game === 'challenge');
+    // Up to two come back in a round. The mix, the challenge, a practice test, conversations and rotas keep their length.
+    const back = !right && !this.mock && this.#again < 2 && !['mix', 'challenge', 'customers', 'rota'].includes(this.game);
     if (back) {
       this.#again += 1;
       this.#plan.push({ game: q.game, skill: q.skill });
@@ -280,13 +284,18 @@ export function explain(q: Question, given: Answer): Feedback {
 }
 
 /** What to say at the end of a round. */
-export function roundUp(results: Result[], game?: Play): { title: string; text: string; strong: string[]; again: string[] } {
-  const label = (r: Result) => (new Set(results.map((x) => x.question.game)).size > 1 ? gameOf(r.question.game).name : gameOf(r.question.game).skills[r.question.skill]);
+export function roundUp(results: Result[], game?: Play, mock = false): { title: string; text: string; strong: string[]; again: string[] } {
+  const label = (r: Result) => (!mock && new Set(results.map((x) => x.question.game)).size > 1 ? gameOf(r.question.game).name : gameOf(r.question.game).skills[r.question.skill]);
   const missed = [...new Set(results.filter((r) => !r.right).map(label))];
   const strong = [...new Set(results.filter((r) => r.right).map(label))].filter((name) => !missed.includes(name));
   const right = results.filter((r) => r.right).length;
   if (game === 'challenge') {
     const text = right === results.length ? 'Every one right. There is a new challenge on Monday.' : 'What you missed will come back when you play this game. There is a new challenge on Monday.';
+    return { title: `${right} of ${results.length} right`, text, strong, again: missed };
+  }
+  if (mock) {
+    const { pass } = gameOf(game as GameId).mock!;
+    const text = right >= pass ? `That would be a pass. You need ${pass}. The real one has different questions, and film clips too.` : `You need ${pass} to pass. What you missed will come back when you play, so go over it and try again.`;
     return { title: `${right} of ${results.length} right`, text, strong, again: missed };
   }
   const title = right === results.length ? 'Every one right' : right >= results.length / 2 ? 'Good practice' : 'That was a tough one';

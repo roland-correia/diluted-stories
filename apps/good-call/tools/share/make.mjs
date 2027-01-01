@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import sharp from 'sharp';
 import { BUBBLE, MARK_BOX, MARK_STROKE, TICK } from '../../src/lib/logo.ts';
 import { spaceArt } from '../../src/lib/space-art.ts';
-import { spaces } from '../../src/lib/spaces.ts';
+import { mainSpaces, spaces } from '../../src/lib/spaces.ts';
 
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const app = join(import.meta.dirname, '../..');
@@ -38,7 +38,7 @@ h1 { font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
 .space .drawing { position: absolute; right: 72px; bottom: 72px; width: 400px; height: 400px; }
 .all .ring { position: absolute; right: -110px; top: -170px; width: 400px; height: 400px; border-radius: 50%; border: 64px solid ${deep}; }
 .all h1 { position: absolute; left: 72px; top: 196px; width: 940px; font-size: 92px; }
-.all ul { position: absolute; left: 72px; right: 72px; bottom: 64px; display: grid; grid-template-columns: repeat(${spaces.length}, 1fr); gap: 16px; list-style: none; padding: 0; }
+.all ul { position: absolute; left: 72px; right: 72px; bottom: 64px; display: grid; grid-template-columns: repeat(${mainSpaces.length}, 1fr); gap: 16px; list-style: none; padding: 0; }
 .all li { aspect-ratio: 1; border-radius: 26px; display: grid; place-items: center; }
 .all .drawing { width: 74%; height: 74%; }
 </style><body class="${body.kind}"><i class="back"></i><i class="ring"></i><div class="name">${mark(tick)}Good Call</div>${body.html}</body>`;
@@ -46,7 +46,7 @@ h1 { font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
 const pictures = {
   'good-call': page(GREEN, '#7ff0c6', {
     kind: 'all',
-    html: `<h1>Practise the call before it counts</h1><ul>${spaces.map((space) => `<li style="background:${space.banner.back}">${drawing(space.id)}</li>`).join('')}</ul>`,
+    html: `<h1>Practise the call before it counts</h1><ul>${mainSpaces.map((space) => `<li style="background:${space.banner.back}">${drawing(space.id)}</li>`).join('')}</ul>`,
   }),
   ...Object.fromEntries(
     spaces.map((space) => [

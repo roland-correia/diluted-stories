@@ -6,6 +6,143 @@ const day = '2026-12-31';
 
 export const money: Article[] = [
   {
+    id: 'day-trading-numbers',
+    icon: 'bars',
+    title: 'Day trading: the numbers that the videos leave out',
+    summary: 'In one big study, 97% of the people who kept at it lost money. Only 4 in every 1,000 earned more than a bank clerk.',
+    spaces: ['money'],
+    minAge: 13,
+    published: '2027-01-01',
+    checked: '2027-01-01',
+    parts: [
+      {
+        heading: 'What it is',
+        text: ['Buying and selling within a day, to make money from small moves in a price. It isn\'t the same as investing, where you put money into something and leave it there for years.'],
+      },
+      {
+        heading: 'What happened when somebody counted',
+        text: ['Researchers looked at everybody who started day trading in one big market in Brazil, from 2013 to 2015. Of the ones who kept going for more than 300 days, 97% lost money. Only 0.4% earned more than a bank clerk.', 'They found no sign that people got better with practice.', 'In Taiwan, other researchers used 15 years of records. Fewer than 1 in 100 day traders could be counted on to make money, after costs.'],
+      },
+      {
+        heading: 'Why it looks different online',
+        list: ['People post their wins. You don\'t see the ones who stopped.', 'A screenshot is easy to fake, or to take from a practice account.', 'Some of them earn from you: a monthly fee, or a payment each time that someone signs up.'],
+      },
+      {
+        heading: 'What copying them has cost',
+        text: ['In 2025, the UK\'s money watchdog said that some people online promise big returns if you copy their trades or pay for tips. At just one firm, over 90,000 people had lost about £75 million in four years.'],
+      },
+      {
+        heading: 'If you are curious',
+        dos: ['Try it with pretend money for three months, and write down every trade.', 'Look up any firm on the FCA Firm Checker before you pay.', 'Ask to see a whole year, with the losses and the costs.'],
+        donts: ['Use money that you need.', 'Borrow to trade, including from the app. It makes your losses bigger too.', 'Pay for tips, or let somebody trade for you.'],
+      },
+      {
+        heading: 'If you have lost money',
+        text: ['Stop, and tell somebody. Trying to win it back is how losses grow. If it is hard to stop, the National Gambling Helpline is free, day and night, on 0808 8020 133.'],
+      },
+    ],
+    sources: [
+      { name: 'Chague, De-Losso and Giovannetti: Day trading for a living?', url: 'https://ideas.repec.org/p/spa/wpaper/2019wpecon47.html' },
+      { name: 'Barber and others: The cross-section of speculator skill', url: 'https://ideas.repec.org/a/eee/finmar/v18y2014icp1-24.html' },
+      { name: 'FCA: Warning to people who invest in CFDs (2025)', url: 'https://www.fca.org.uk/news/press-releases/fca-warns-investors-cfds-risk-losing-out-protections' },
+      { name: 'NHS: Help for problems with gambling', url: 'https://www.nhs.uk/live-well/addiction-support/gambling-addiction/' },
+    ],
+    module: 'earning/trading',
+    game: 'trades',
+  },
+  {
+    id: 'before-you-pay-a-guru',
+    icon: 'star',
+    title: 'Before you pay somebody who says they can make you rich',
+    summary: 'Famous faces sell programmes on trading, online shops and AI. In 2026, the advertising watchdog looked into several, and found the same tricks.',
+    spaces: ['money'],
+    minAge: 13,
+    published: '2027-01-01',
+    checked: '2027-01-01',
+    parts: [
+      {
+        heading: 'What the watchdog found',
+        list: ['Big earnings, with no proof that most people get them.', 'Success stories that made it look quick and easy. Small print didn\'t put that right.', 'Things called free that weren\'t.', 'Offers that were "ending soon", and weren\'t.'],
+      },
+      {
+        heading: 'Follow the money',
+        text: ['Ask what they earn the most from: doing it, or teaching it. If 300 people pay £500 each, that is £150,000, and none of it came from trading.'],
+      },
+      {
+        heading: 'What to ask them',
+        list: ['How many people have paid, and how many of those made their money back?', 'What will I get that isn\'t free online?', 'What is the full price, with everything that you will offer me later?', 'What is your refund rule, in writing?', 'What is your company called?'],
+        after: 'If they won\'t answer, that is your answer.',
+      },
+      {
+        heading: 'You can like them and not pay',
+        text: ['You may enjoy their videos, and they may be right about some things. A lot of followers shows that they are good at getting followers. It doesn\'t show that this will work for you.'],
+      },
+      {
+        heading: 'Do this first',
+        dos: ['Look for the same lesson free, for two weeks.', 'Search for their name with the word "refund".', 'Look up the company on Companies House. It is free.', 'Sleep on it, and ask somebody who has nothing to gain.'],
+        donts: ['Borrow to pay for it.', 'Pay by bank transfer or in crypto. It is very hard to get back.', 'Pay to be given a job.'],
+      },
+      {
+        heading: 'If a friend has joined one',
+        text: ['Don\'t laugh at them. Ask what they have made so far, once you take away what they have paid. Then let them do the sum.'],
+      },
+    ],
+    sources: [
+      { name: 'Advertising Standards Authority: Making money, stick to the facts (2026)', url: 'https://www.asa.org.uk/news/money-making-courses-stick-to-the-facts.html' },
+      { name: 'GOV.UK: Get information about a company', url: 'https://www.gov.uk/get-information-about-a-company' },
+      { name: 'Citizens Advice: Getting your money back', url: 'https://www.citizensadvice.org.uk/consumer/somethings-gone-wrong-with-a-purchase/getting-your-money-back-if-you-paid-by-card-or-paypal/' },
+    ],
+    module: 'earning/gurus',
+    game: 'pitch',
+  },
+  {
+    id: 'get-your-money-back',
+    icon: 'shield',
+    title: 'It wasn\'t what they said it was. How to get your money back',
+    summary: 'A seller saying no isn\'t always the end of it. What you can do depends on how you paid, and on how soon you act.',
+    spaces: ['money'],
+    minAge: 16,
+    published: '2027-01-01',
+    checked: '2027-01-01',
+    parts: [
+      {
+        heading: 'Do these today',
+        list: ['Save the advert, the messages and the receipt. Take screenshots, in case they vanish.', 'Cancel any payments still to come.', 'Write to the seller. Say what they promised, what you got, and what you want.'],
+      },
+      {
+        heading: 'If it has been less than 14 days',
+        text: ['If you booked a service online or by phone, you usually have 14 days to change your mind, for any reason. It starts the day after you agreed to it. Some things are left out, like tickets and trips, so check first.'],
+      },
+      {
+        heading: 'If they say no, and you paid by card',
+        list: ['Debit card: ask your bank for a "chargeback". The bank takes the money back from the seller.', 'Credit card, for one thing that cost more than £100 and up to £30,000: ask for "Section 75". The card company has to put it right too.', 'Credit card, for less than that: ask for a chargeback.'],
+      },
+      {
+        heading: 'If you paid another way',
+        text: ['A bank transfer is harder to get back. If you think that it was a scam, ring your bank now, on 159 or the number on your card.'],
+      },
+      {
+        heading: 'What to write',
+        text: ['"On 3 January, I paid £250. Your advert said that I would get a lesson every week. I have had one in six weeks. Please refund £250 within 14 days. If you don\'t, I will ask my bank to get it back."'],
+      },
+      {
+        heading: 'Watch out for the next one',
+        text: ['Somebody may offer to get your money back, for a fee. They may say that they are from the police, or a watchdog. It is another scam, aimed at people who have just lost money.'],
+      },
+      {
+        heading: 'Who can help',
+        text: ['In England, Citizens Advice is free on 0808 223 1133. It can tell you what to say next. If an advert misled you, you can tell the Advertising Standards Authority.'],
+      },
+    ],
+    sources: [
+      { name: 'Citizens Advice: Getting your money back', url: 'https://www.citizensadvice.org.uk/consumer/somethings-gone-wrong-with-a-purchase/getting-your-money-back-if-you-paid-by-card-or-paypal/' },
+      { name: 'Citizens Advice: Cancelling a service', url: 'https://www.citizensadvice.org.uk/consumer/changed-your-mind/cancelling-a-service-youve-arranged/' },
+      { name: 'FCA: Recovery room scams', url: 'https://www.fca.org.uk/consumers/recovery-room-scams' },
+      { name: 'Stop Scams UK: 159', url: 'https://stopscamsuk.org.uk/159' },
+    ],
+    module: 'earning/gurus',
+  },
+  {
     id: 'mystery-boxes',
     icon: 'dice',
     title: 'Mystery boxes in games: what you are really paying for',

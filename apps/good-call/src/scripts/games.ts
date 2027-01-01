@@ -2,7 +2,7 @@
 // saves how it went (gc-games). The questions, the marking and what comes back are in
 // src/lib/games, which the app runs too. Nothing is sent anywhere.
 
-import { chartValue, describe, gameOf, isWords, LEVELS, setWords, spoken, type Figure, type Level, type OrderQuestion, type Question, type RotaQuestion, type SpaceWord } from '../lib/games/index';
+import { chartValue, describe, gameOf, isWords, LEVELS, setWords, spoken, type Figure, type GameId, type Level, type OrderQuestion, type Question, type RotaQuestion, type SpaceWord } from '../lib/games/index';
 import { challengeOf, explain, howTo, levelOf, mixGames, Round, roundUp, setLevel, wraps, type Answer, type Feedback, type Play } from '../lib/games/practice';
 import { isGame } from '../lib/games/record';
 import { figureSvg } from '../lib/games/figures';
@@ -50,6 +50,8 @@ function setUp(root: HTMLElement) {
   const clockBox = form.elements.namedItem('clock') as HTMLInputElement;
   let round: Round;
   let inTime = 0;
+  /** Seconds left: for this question, or for the whole of a practice test. */
+  let left = 0;
   let stopClock = () => {};
 
   form.hidden = false;
@@ -80,7 +82,7 @@ function setUp(root: HTMLElement) {
   showSetup();
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    start();
+    start((event as SubmitEvent).submitter?.hasAttribute('data-mock'));
   });
 
   const save = (record: ReturnType<typeof readGames>) => {
@@ -88,7 +90,7 @@ function setUp(root: HTMLElement) {
     document.dispatchEvent(new CustomEvent(PROFILE_EVENT));
   };
 
-  function start() {
+  function start(mock = false) {
     let record = { ...readGames(), clock: clockBox.checked };
     const chosen = Number(new FormData(form).get('level')) as Level;
     if (isGame(game) && chosen && chosen !== levelOf(record, game)) record = setLevel(record, game, chosen);
@@ -96,8 +98,9 @@ function setUp(root: HTMLElement) {
     // The key words, for the visitor's age.
     const words = document.querySelector('[data-words]')?.textContent;
     if (words && isGame(game) && isWords(game)) setWords(game, (JSON.parse(words) as SpaceWord[]).filter((word) => word.ages.includes(visitorAge())));
-    round = new Round(game, record, dayKey(), String(Date.now()));
+    round = new Round(game, record, dayKey(), String(Date.now()), new Date(), mock);
     inTime = 0;
+    left = mock ? gameOf(game as GameId).mock!.seconds : 0;
     intro.hidden = true;
     play.hidden = false;
     next();
@@ -140,19 +143,19 @@ function setUp(root: HTMLElement) {
     const card = h('section', { class: 'game-q', tabindex: '-1', 'aria-label': g.name });
     const after = h('div', { class: 'game-after' });
     const said = { text: () => spoken(q) };
-    let left = g.seconds;
+    if (!round.mock) left = g.seconds;
     let answered = false;
     const clock = h('span', { class: 'game-time' });
     const late = h('p', { class: 'fine', role: 'status' });
     stopClock();
-    if (readGames().clock) {
-      const show = () => (clock.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`);
+    if (round.mock || readGames().clock) {
+      const show = () => (clock.textContent = left > 0 ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : "Time's up");
       show();
       const timer = setInterval(() => {
         if (document.visibilityState === 'hidden') return;
         left -= 1;
-        if (left > 0) return show();
-        clock.textContent = "Time's up";
+        show();
+        if (left > 0) return;
         late.textContent = "That's the time. Carry on if you like: your answer still counts.";
         clearInterval(timer);
       }, 1000);
@@ -194,6 +197,7 @@ function setUp(root: HTMLElement) {
         q.table && table(q),
         q.chart && chart(q),
         q.chat && chat(q),
+        q.picture && picture(q),
         q.figures && figures(q),
         q.kind === 'rota' && h('ul', { class: 'signs game-clues' }, ...q.clues.map((c) => h('li', {}, c.text))),
         body(q, done),
@@ -235,6 +239,12 @@ function setUp(root: HTMLElement) {
     return h('figure', { class: 'chat', 'aria-label': talk ? `Talking with ${name}` : `Message from ${name}` }, h('ol', { class: 'chat-thread' },
       ...lines.map((line) => h('li', { class: `chat-msg ${line.from === 'me' ? 'mine' : 'theirs'}` }, talk ? hidden(line.from === 'me' ? 'You: ' : `${name}: `) : h('b', { class: 'chat-name' }, name), line.text)),
     ));
+  }
+
+  function picture(q: Question) {
+    const el = h('span', { class: 'game-picture', role: 'img', 'aria-label': q.picture!.says });
+    el.innerHTML = q.picture!.svg; // our own drawing
+    return el;
   }
 
   function figures(q: Question) {
@@ -436,7 +446,7 @@ function setUp(root: HTMLElement) {
 
   function finish() {
     stopClock();
-    const { title, text, strong, again } = roundUp(round.results, game);
+    const { title, text, strong, again } = roundUp(round.results, game, round.mock);
     const record = readGames();
     const list = (name: string, items: string[]) => items.length > 0 && h('div', { class: 'group' }, h('h3', {}, name), h('ul', { class: 'signs' }, ...items.map((item) => h('li', {}, item))));
     const hero = root.querySelector<HTMLTemplateElement>('[data-game-hero]')!.content.firstElementChild!.cloneNode(true) as HTMLElement;
@@ -449,11 +459,11 @@ function setUp(root: HTMLElement) {
       !isGame(game) && h('p', { class: 'notice' }, finished[game].text, h('span', { 'data-reward': true }, ` ${finished[game].earned}`)),
       list('Going well', strong),
       list(game === 'challenge' ? 'To go over' : 'Coming back tomorrow', again),
-      record.clock && h('p', { class: 'fine' }, `Right and inside the time: ${inTime} of ${round.results.length}.`),
+      record.clock && !round.mock && h('p', { class: 'fine' }, `Right and inside the time: ${inTime} of ${round.results.length}.`),
       h('button', { type: 'button', class: 'btn block', onclick: () => {
         showSetup();
-        start();
-      } }, 'Play again'),
+        start(round.mock);
+      } }, round.mock ? 'Try again' : 'Play again'),
       game === 'challenge' && h('a', { class: 'btn ghost block', href: href(`/games/${round.results[0].question.game}/`) }, `Play ${gameOf(round.results[0].question.game).name}`),
       h('a', { class: 'btn ghost block', href: href(`/spaces/${isGame(game) ? gameOf(game).space : 'work'}/games/`) }, 'Choose another game'),
     ));

@@ -1,0 +1,21 @@
+set: learning
+category: proof
+order: 2
+minAge: 13
+title: "Six badges"
+topic: "What a badge is worth"
+draft: false
+scene: meeting
+situation: "You've finished six free online programmes, and have a badge for each. In an interview they ask, \"What have you used them for?\""
+question: "What would you like to be able to say?"
+options:
+  - text: "\"I'm fully qualified in all six.\""
+    call: risky
+    why: "A badge says that you finished something. It isn't a qualification, and they may ask you to prove it."
+  - text: "\"I haven't yet, but I'm a fast learner.\""
+    call: okay
+    why: "It's honest, and it's a fair start. They only have your word for it, though."
+  - text: "\"I built a booking page for my uncle's barber shop. It uses two of them.\""
+    call: best
+    why: "One real thing for one real person says more than six badges. If you don't have one yet, make it before the interview."
+principle: "Use it once for somebody real."

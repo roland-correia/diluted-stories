@@ -1,0 +1,21 @@
+set: learning
+category: proof
+order: 1
+minAge: 13
+title: "\"Two years' experience\""
+topic: "Showing your work"
+draft: false
+scene: meeting
+situation: "You taught yourself to design posters. A small company wants someone with \"two years' experience\". You've never been paid for it."
+question: "What is the best call?"
+options:
+  - text: "Apply with three posters, and a line on what each one had to do."
+    call: best
+    why: "They want to know if you can do the job. Three good pieces answer that. Some jobs do need a certificate, and the advert will say so."
+  - text: "Say that you've had two years in the job."
+    call: risky
+    why: "If they check, you've lost it. It also hides the best thing you have, which is the work."
+  - text: "Wait until you have experience."
+    call: okay
+    why: "Experience has to start somewhere. \"Two years\" is often a wish, and they can only say no."
+principle: "Show them the work, and they can judge it."

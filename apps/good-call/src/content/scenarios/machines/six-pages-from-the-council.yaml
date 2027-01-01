@@ -1,0 +1,21 @@
+set: machines
+category: everyday
+order: 2
+minAge: 13
+title: "Six pages from the council"
+topic: "Understanding a letter"
+draft: false
+scene: living
+situation: "Your nan has a six-page letter from the council. She can't work out what it wants, or by when."
+question: "What is the best call?"
+options:
+  - text: "Ring the number at the top, and ask."
+    call: okay
+    why: "They'll have the right answer. It's easier to ask for it once you both know roughly what the letter says."
+  - text: "Take a photo of it, upload it, and do what the AI says."
+    call: risky
+    why: "The photo has her name, address and account number on it. And if it gets the date wrong, she's the one who pays."
+  - text: "Cover her details, ask for it in plain words, then find the date and the amount in the letter."
+    call: best
+    why: "It's good at turning six pages into six lines. The two things that matter most, you check against the real one."
+principle: "Use it to understand the letter, not to replace it."

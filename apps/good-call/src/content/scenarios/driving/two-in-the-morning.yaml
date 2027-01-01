@@ -1,0 +1,21 @@
+set: driving
+category: solo
+order: 2
+minAge: 16
+title: "Two in the morning"
+topic: "Driving at night"
+draft: false
+scene: party
+situation: "You've had your licence for three weeks. Your mates want you to drive everyone back from a party at 2am, on roads with no lights. You haven't been drinking."
+question: "What is the best call?"
+options:
+  - text: "Stay over, or share a taxi."
+    call: best
+    why: "You're sober, and that's not the only thing. Between midnight and 6am is when new drivers have many of their worst crashes: it's dark, you're tired and you're new."
+  - text: "Drive, and take it slowly."
+    call: okay
+    why: "Slow is right, and it helps. You'd still be new, tired and in the dark, with a full car."
+  - text: "Drive. You're the only one who's sober."
+    call: risky
+    why: "It feels like a duty. Getting them home isn't worth more than all of you getting home."
+principle: "Learn the night roads early in the evening."

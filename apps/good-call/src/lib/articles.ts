@@ -13,6 +13,7 @@ import { media } from './articles/media.ts';
 import { money } from './articles/money.ts';
 import { parenting } from './articles/parenting.ts';
 import { relationships } from './articles/relationships.ts';
+import { skills } from './articles/skills.ts';
 import type { Article } from './articles/types';
 import { wellbeing } from './articles/wellbeing.ts';
 import { work } from './articles/work.ts';
@@ -20,7 +21,7 @@ import type { SpaceId } from './spaces';
 
 export type { Article, Part } from './articles/types';
 
-const all: Article[] = [...work, ...money, ...wellbeing, ...business, ...media, ...relationships, ...equality, ...parenting];
+const all: Article[] = [...work, ...money, ...wellbeing, ...skills, ...business, ...media, ...relationships, ...equality, ...parenting];
 
 /** Everything published. Drafts wait for a specialist's review. */
 export const articles: Article[] = all.filter((article) => !article.draft);

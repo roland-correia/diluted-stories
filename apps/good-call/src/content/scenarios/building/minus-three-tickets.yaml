@@ -1,0 +1,21 @@
+set: building
+category: testing
+order: 2
+minAge: 13
+title: "Minus three tickets"
+topic: "Trying to break it"
+draft: false
+scene: kitchen
+situation: "You've made a page that sells tickets to the school play at £5 each. Your sister asks for minus three. It says that you owe her £15."
+question: "What is the best call?"
+options:
+  - text: "List every silly thing someone could type, and try them all."
+    call: best
+    why: "No tickets, a million tickets, a word, nothing at all. Real people will type each of them, some by accident."
+  - text: "Stop it taking a minus number, as that's the one that went wrong."
+    call: okay
+    why: "That fixes the one she found. There'll be others, and next time it may not be your sister who finds them."
+  - text: "Leave it. Nobody would really do that."
+    call: risky
+    why: "She did, in two minutes. Once it's about money, somebody will do it on purpose."
+principle: "Break it yourself, before someone else does."

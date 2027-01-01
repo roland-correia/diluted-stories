@@ -1,0 +1,21 @@
+set: building
+category: planning
+order: 1
+minAge: 13
+title: "An app like that one"
+topic: "Starting small"
+draft: false
+scene: desk
+situation: "You tell an AI tool: \"Make me an app like TikTok.\" A minute later you have something that looks a lot like it. None of the buttons do anything."
+question: "What is the best call?"
+options:
+  - text: "Ask it to make the buttons work."
+    call: okay
+    why: "It'll have a go. There are dozens of them, and each one is a job you haven't described."
+  - text: "Ask for one small thing that works."
+    call: best
+    why: "A page that saves one video title is real. You can test it, understand it and build on it. Big apps were small ones first."
+  - text: "Share it. It looks finished, and that's what counts."
+    call: risky
+    why: "People will press something in the first five seconds, and that's what they'll remember."
+principle: "Something small that works beats something big that doesn't."

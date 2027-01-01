@@ -42,6 +42,33 @@ export const groupArt: Record<SetId, string> = {
     <path d="M78 120c12 9 32 9 44 0" ${thin}/>
     <path d="M26 82H12v28h14M174 82h14v28h-14" ${thin}/>`,
 
+  // A book you open yourself, and it grows.
+  learning: `
+    <path d="M100 96V52" ${thin}/>
+    <path d="M100 62c0-22 14-36 42-38 0 26-16 40-42 38zM100 76c0-18-12-30-36-32 0 22 14 34 36 32z" fill="#5fddb0" ${line}/>
+    <path d="M20 98h62c10 0 18 6 18 14v68c0-8-8-12-18-12H20z" fill="#fff6ea" ${line}/>
+    <path d="M180 98h-62c-10 0-18 6-18 14v68c0-8 8-12 18-12h62z" fill="#ffd25e" ${line}/>
+    <path d="M38 120h42M38 142h32M120 120h42M120 142h28" ${thin}/>`,
+
+  // A page being put together, piece by piece.
+  building: `
+    <path d="M22 34h132a8 8 0 0 1 8 8v110H30a16 16 0 0 1-16-16V42a8 8 0 0 1 8-8z" fill="#fff6ea" ${line}/>
+    <path d="M14 42a8 8 0 0 1 8-8h132a8 8 0 0 1 8 8v20H14z" fill="#7db7ff" ${line}/>
+    <path d="M32 48v.1M48 48v.1M64 48v.1" ${thin}/>
+    <path d="m54 86-18 20 18 20M86 86l18 20-18 20" ${thin}/>
+    <path d="M122 104h60a6 6 0 0 1 6 6v66a6 6 0 0 1-6 6h-60a6 6 0 0 1-6-6v-66a6 6 0 0 1 6-6z" fill="#ff9a4d" ${line}/>
+    <path d="m134 144 12 12 24-28" ${thin}/>`,
+
+  // A car from the front, with its L plate on.
+  driving: `
+    <path d="M36 150h26v28a8 8 0 0 1-8 8H44a8 8 0 0 1-8-8zM138 150h26v28a8 8 0 0 1-8 8h-10a8 8 0 0 1-8-8z" fill="#5a4c56" ${line}/>
+    <path d="M58 40h84a14 14 0 0 1 13 9l17 47H28l17-47a14 14 0 0 1 13-9z" fill="#7db7ff" ${line}/>
+    <path d="M34 92h132a16 16 0 0 1 16 16v44a8 8 0 0 1-8 8H26a8 8 0 0 1-8-8v-44a16 16 0 0 1 16-16z" fill="#ff7d92" ${line}/>
+    <circle cx="44" cy="124" r="12" fill="#ffd25e" ${line}/>
+    <circle cx="156" cy="124" r="12" fill="#ffd25e" ${line}/>
+    <path d="M78 104h44v44H78z" fill="#fff6ea" ${line}/>
+    <path d="M91 114v24h19" fill="none" stroke="#d3263f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`,
+
   // A magnet for your attention.
   influence: `
     <path d="M40 88a60 60 0 0 1 120 0v62h-38V90a22 22 0 0 0-44 0v60H40z" fill="#ff7d92" ${line}/>

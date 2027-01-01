@@ -8,7 +8,7 @@ import AgeGate from './AgeGate.astro';
 import SectionOff from './SectionOff.astro';
 import SpaceIcon from './SpaceIcon.astro';
 import { agesOf, agesText } from '../lib/ages';
-import { channels, spaces, isSection, type ChannelId, type Space } from '../lib/spaces';
+import { channels, mainSpaces, isSection, type ChannelId, type Space } from '../lib/spaces';
 import { href } from '../lib/paths';
 
 interface Props {
@@ -18,6 +18,8 @@ interface Props {
 
 const { space, channel } = Astro.props;
 const off = channel && isSection(channel) ? channel : undefined;
+// One that is apart is only listed when it is the one being looked at.
+const rail = space.apart ? [...mainSpaces, space] : mainSpaces;
 ---
 
 <AgeGate ages={agesOf([space])} />
@@ -25,7 +27,7 @@ const off = channel && isSection(channel) ? channel : undefined;
   <nav class="space-rail" aria-label="Spaces">
     <ul>
       {
-        spaces.map((item) => (
+        rail.map((item) => (
           <li data-ages={agesText([item])}>
             <a href={href(`/spaces/${item.id}/`)} aria-current={item.id === space.id ? 'true' : undefined}>
               <SpaceIcon id={item.id} />

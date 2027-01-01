@@ -1,0 +1,21 @@
+set: learning
+category: choosing
+order: 1
+minAge: 13
+title: "Five things at once"
+topic: "Picking one"
+draft: false
+scene: bedroom
+situation: "It's the first of January. You want to learn guitar, Spanish, coding, video editing and chess."
+question: "What is the best call?"
+options:
+  - text: "Start all five, a few minutes each, and see which one you stick with."
+    call: risky
+    why: "A few minutes a day isn't enough to get past the hard part at the start of any of them, so none of them sticks."
+  - text: "Choose one for a month, and write the rest down for later."
+    call: best
+    why: "The start of anything is the hardest bit. A month on one thing gets you through it, and the list will still be there in February."
+  - text: "Do two, on different days."
+    call: okay
+    why: "It can work if they're very different. If you miss a week, drop to one."
+principle: "One thing for a month beats five for a week."

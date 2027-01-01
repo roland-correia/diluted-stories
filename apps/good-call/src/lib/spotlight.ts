@@ -4,7 +4,7 @@
 
 import { suits } from './ages';
 import type { Article } from './articles';
-import type { Space, SpaceId } from './spaces';
+import { spaceOf, type Space, type SpaceId } from './spaces';
 import { timeLeft } from './today';
 import { challengeGame, isNew, openingsOfWeek, pickOfWeek } from './week';
 import type { Game } from './games/index';
@@ -52,12 +52,14 @@ export function inTurn(list: readonly Pick[]): Pick[] {
 /** This week's for someone this age. There is no challenge if its game isn't among theirs, as a school may leave a space out. */
 export function chosen(picks: Picks, age: number, now = new Date()): { challenge?: { id: GameId; name: string; hue: SpaceId }; cards: Card[] } {
   const mine = (list: Pick[]) => list.filter((pick) => suits(pick, age));
+  // A space that is apart isn't for everyone who opens Home.
+  const forAll = (list: Pick[]) => mine(list).filter((pick) => !spaceOf(pick.hue).apart);
   const id = challengeGame(now);
   const challenge = picks.games.find((g) => g.id === id);
-  const read = pickOfWeek(inTurn(mine(picks.articles)), (a) => a.added!, now);
+  const read = pickOfWeek(inTurn(forAll(picks.articles)), (a) => a.added!, now);
   // Not the one the challenge is about, and not the words: those are for after some modules.
   // Always in the same order first: the app lists its games by space, and the website doesn't.
-  const games = mine(picks.games).sort((a, b) => GAME_IDS.indexOf(a.id as GameId) - GAME_IDS.indexOf(b.id as GameId));
+  const games = forAll(picks.games).sort((a, b) => GAME_IDS.indexOf(a.id as GameId) - GAME_IDS.indexOf(b.id as GameId));
   const play = pickOfWeek(inTurn(games.filter((g) => g.id !== id && !g.id.startsWith('words-'))), (g) => g.added!, now);
   const apply = openingsOfWeek(mine(picks.openings) as (Pick & { closes: string })[], now)[0];
   const kind = (name: string, added: string) => (isNew(added, now) ? `New ${name.toLowerCase()}` : name);

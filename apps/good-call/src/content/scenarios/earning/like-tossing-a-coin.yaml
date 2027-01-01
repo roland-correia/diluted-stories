@@ -1,0 +1,21 @@
+set: earning
+category: trading
+order: 2
+minAge: 13
+title: "Like tossing a coin"
+topic: "The real odds"
+draft: false
+scene: school
+situation: "Your friend says day trading is like tossing a coin: about half of people win, and half lose. Researchers looked at every day trader in Taiwan over 15 years."
+question: "What did they find?"
+options:
+  - text: "Fewer than 1 in 100 could be relied on to make money."
+    call: best
+    why: "That is after costs, and year after year. Some of the others had good days and even good years. They couldn't keep it up."
+  - text: "About 1 in 10 could be relied on to make money."
+    call: okay
+    why: "You're right that it's far less than half. It's a lot lower than this, too."
+  - text: "About half made money, as you'd expect if it was down to luck."
+    call: risky
+    why: "It might be closer if it were free. Every trade has a cost, so a fair coin still loses, and the more you trade, the more you pay."
+principle: "Ask how many people are still ahead after a few years."

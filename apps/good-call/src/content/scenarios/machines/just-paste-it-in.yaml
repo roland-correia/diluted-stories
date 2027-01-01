@@ -1,0 +1,21 @@
+set: machines
+category: limits
+order: 3
+minAge: 13
+title: "Just paste it in"
+topic: "Other people's details"
+draft: false
+scene: office
+situation: "You're on work experience at a vet's. You've been asked to tidy a list of 200 customers, with their phone numbers. A free AI tool would do it in seconds."
+question: "What is the best call?"
+options:
+  - text: "Ask if there's a tool they let people use."
+    call: best
+    why: "Many places have one that keeps the details private. What you paste into a free one may be kept, or used to train it, and those 200 people never agreed to that."
+  - text: "Take out the phone numbers, then paste in the names."
+    call: okay
+    why: "Good thinking, and it's less to lose. A list of who uses the vet's is still private, so it's not for you to decide."
+  - text: "Paste it in, and delete the chat afterwards."
+    call: risky
+    why: "Deleting it from your screen doesn't bring it back. Once it's been sent, you can't know who has it."
+principle: "If it's about other people, ask before you paste."

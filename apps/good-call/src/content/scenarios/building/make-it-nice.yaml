@@ -1,0 +1,21 @@
+set: building
+category: planning
+order: 2
+minAge: 13
+title: "\"Make it nice\""
+topic: "Describing what you want"
+draft: false
+scene: desk
+situation: "You ask AI for a page for your dog-walking, and say \"make it nice\". It looks nice. There's no phone number, no price, and a photo of a cat."
+question: "What is the best call?"
+options:
+  - text: "Say who will use it, what they want to do first, and what has to be on it."
+    call: best
+    why: "\"My neighbours, on their phones, want to see the price and book a walk.\" Now it knows what the page is for."
+  - text: "Say \"make it nicer\"."
+    call: risky
+    why: "It has already made it nice. Nice wasn't what was missing."
+  - text: "Fix the cat, and add your number yourself."
+    call: okay
+    why: "That works for two things. You'd be fixing the next version by hand too, as it still doesn't know what the page is for."
+principle: "Describe the person, the job and what has to be there."

@@ -17,7 +17,7 @@ import { href } from '../lib/paths';
 import { getModules } from '../lib/scenarios';
 import { skies, skyArt, SUN_BOX, sunArt, VIEW_BOX, type Sky } from '../lib/sky';
 import { art, spaceArt } from '../lib/space-art';
-import { spaces, spaceOf } from '../lib/spaces';
+import { mainSpaces, spaces, spaceOf } from '../lib/spaces';
 import { games } from '../lib/games/index';
 import { openingsOfWeek } from '../lib/week';
 import { article as articleCard, chosen, opening as openingCard, game as gameCard, type Picks } from '../lib/spotlight';
@@ -119,7 +119,7 @@ const { challenge, cards } = chosen(picks, UNKNOWN_AGE, now);
     <h2 id="spaces-title">Spaces</h2>
     <ul class="space-cards">
       {
-        spaces.map((space) => (
+        mainSpaces.map((space) => (
           <li data-ages={agesText([space])}>
             <a class:list={['stage small', `hue-${space.id}`]} href={href(`/spaces/${space.id}/`)}>
               <StageArt art={spaceArt[space.id]} />
@@ -133,6 +133,14 @@ const { challenge, cards } = chosen(picks, UNKNOWN_AGE, now);
         ))
       }
     </ul>
+    {
+      // Spaces for other people than the rest have a line here, not a banner.
+      spaces.filter((space) => space.apart).map((space) => (
+        <p class="apart" data-ages={agesText([space])}>
+          Raising a child? <a href={href(`/spaces/${space.id}/`)}>{space.name}</a>
+        </p>
+      ))
+    }
   </section>
 
   <div class="duo">

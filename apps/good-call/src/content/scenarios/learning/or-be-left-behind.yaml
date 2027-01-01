@@ -1,0 +1,21 @@
+set: learning
+category: choosing
+order: 2
+minAge: 13
+title: "\"Or be left behind\""
+topic: "Hype"
+draft: false
+scene: busstop
+situation: "A video says that everyone must learn one skill this year, or be left behind. It's the third different skill this month."
+question: "What is the best call?"
+options:
+  - text: "Look at ten jobs you'd like, and count what they ask for."
+    call: best
+    why: "Real adverts tell you what real people will pay for. If the same skill is in seven out of ten, you have your answer."
+  - text: "Ask someone who already works in it whether they'd say the same."
+    call: okay
+    why: "They'll know a lot more than a video does. One person is one person, though, so ask two or three."
+  - text: "Start tonight, before it's too late."
+    call: risky
+    why: "Hurry is how they get you to watch the next one. A skill that's useful will still be useful next month."
+principle: "Let the jobs tell you, not the videos."

@@ -423,6 +423,33 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'bring-two-friends', text: 'If the money comes from recruiting and not from a product, it has to run out.' },
     ],
   },
+  'earning/gurus': {
+    words: [
+      { term: 'Testimonial', meaning: 'A happy customer, chosen by the person who is selling.' },
+      { term: 'Upsell', meaning: 'A dearer thing, offered as soon as you have said yes to a cheaper one.' },
+      { term: 'Chargeback', meaning: 'When your bank takes a card payment back from the seller for you, because something went wrong.' },
+    ],
+    learned: [
+      { from: 'the-free-masterclass', text: 'The free part is the advert for the part that costs.' },
+      { from: 'ten-happy-students', text: 'Ask how many people paid, and how a typical one did.' },
+      { from: 'what-he-sells', text: "If you can't find the business, the lessons are the business." },
+      { from: 'two-calls-then-nothing', text: "You can ask for your money back, even when you feel silly." },
+    ],
+  },
+  'earning/trading': {
+    words: [
+      { term: 'Day trading', meaning: 'Buying and selling within the same day, to make money from small changes in price.' },
+      { term: 'Signals', meaning: 'Messages that tell you what to buy and sell. Somebody is paid for them, whether they work or not.' },
+      { term: 'Leverage', meaning: 'Trading with borrowed money, so that wins and losses are both much bigger.' },
+      { term: 'Fund', meaning: 'Money from many people, spread over lots of companies.' },
+    ],
+    learned: [
+      { from: 'like-tossing-a-coin', text: 'Fewer than 1 in 100 day traders could be relied on to make money.' },
+      { from: 'up-by-friday', text: 'A good week looks the same, whether it was skill or luck.' },
+      { from: 'tips-at-nine', text: 'People who sell tips are paid even when the tips are wrong.' },
+      { from: 'the-same-thing', text: 'Investing takes years. Day trading takes a guess about today.' },
+    ],
+  },
   'earning/jobs': {
     words: [
       { term: 'Advance-fee scam', meaning: 'You pay a small amount first to get something bigger, which never comes.' },
@@ -496,6 +523,29 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'everyone-is-saying-it', text: "Your feed isn't a count of what people think." },
     ],
   },
+  'machines/prompts': {
+    words: [
+      { term: 'Prompt', meaning: 'What you type or say to an AI, to tell it what you want.' },
+      { term: 'Context', meaning: 'What it needs to know first: who it is for, and what has to be in it.' },
+      { term: 'First draft', meaning: 'A start, for you to change. It is not the finished thing.' },
+    ],
+    learned: [
+      { from: 'make-it-better', text: "Say who it's for and what it has to do." },
+      { from: 'a-party-for-thirty', text: 'When it keeps guessing, ask it to ask you.' },
+      { from: 'not-how-i-talk', text: 'One example tells it more than ten instructions.' },
+    ],
+  },
+  'machines/everyday': {
+    words: [
+      { term: 'Summary', meaning: 'The main points of something long, in a few lines. It can leave out the one you needed.' },
+      { term: 'Transcript', meaning: 'Everything that was said, written down.' },
+    ],
+    learned: [
+      { from: 'rice-eggs-and-half-a-cabbage', text: 'Take its ideas, and do the checking yourself.' },
+      { from: 'it-wants-to-listen-in', text: 'Ask everyone before you record them.' },
+      { from: 'forty-minutes-of-typing', text: 'Give it the jobs that come back every week.' },
+    ],
+  },
   'machines/answers': {
     words: [
       { term: 'Chatbot', meaning: 'A program that writes back to you. The newer ones write what is likely to come next.' },
@@ -528,6 +578,155 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'a-week-of-it', text: 'Use a chatbot to get ready for a doctor, not to replace one.' },
       { from: 'it-always-listens', text: "It can be the first one you tell. It shouldn't be the only one." },
       { from: 'her-secret', text: 'Leave out names, and anything that gives a friend away.' },
+    ],
+  },
+  'machines/limits': {
+    words: [
+      { term: 'Bias', meaning: 'Being unfair to some people, often without meaning to. AI can learn it from us.' },
+      { term: 'Human in the loop', meaning: 'A person checks, and a person decides.' },
+    ],
+    learned: [
+      { from: 'sorry-in-perfect-english', text: "Some words only count if they're yours." },
+      { from: 'just-paste-it-in', text: "Don't paste in what belongs to other people." },
+      { from: 'every-one-right', text: 'Find out what you can do with it switched off.' },
+    ],
+  },
+  'learning/choosing': {
+    words: [
+      { term: 'Transferable skill', meaning: 'Something you can use in many different jobs, such as writing clearly.' },
+      { term: 'Self-taught', meaning: 'You learned it on your own, without a teacher or a class.' },
+    ],
+    learned: [
+      { from: 'five-things-at-once', text: 'One thing for a month beats five for a week.' },
+      { from: 'or-be-left-behind', text: 'Read ten job adverts. They tell you what is wanted.' },
+      { from: 'four-hundred-pounds-or-nothing', text: 'Finish a free one before you pay for anything.' },
+    ],
+  },
+  'learning/practice': {
+    words: [
+      { term: 'Deliberate practice', meaning: "Working on the exact part that you can't do yet." },
+      { term: 'Feedback', meaning: 'What someone else sees that you can change.' },
+    ],
+    learned: [
+      { from: 'twelve-videos-in', text: "Watching isn't practising. Try it without the video." },
+      { from: 'an-hour-on-one-error', text: 'Say the problem out loud, and you may hear the answer.' },
+      { from: 'its-great', text: 'Ask for the one thing they would change.' },
+    ],
+  },
+  'learning/proof': {
+    words: [
+      { term: 'Portfolio', meaning: 'A few pieces of your best work, with a line about each.' },
+      { term: 'Case study', meaning: 'A short story of one job: the problem, what you did, and what changed.' },
+    ],
+    learned: [
+      { from: 'two-years-experience', text: 'Three good pieces can answer "do you have experience?"' },
+      { from: 'six-badges', text: 'Use it once, for somebody real.' },
+      { from: 'nobody-needs-a-degree', text: 'Some jobs need a qualification by law. Look it up.' },
+    ],
+  },
+  'building/planning': {
+    words: [
+      { term: 'MVP', meaning: 'The smallest version that does the job. It is short for minimum viable product.' },
+      { term: 'Version', meaning: 'A saved copy from a time when it worked, so that you can go back.' },
+    ],
+    learned: [
+      { from: 'an-app-like-that-one', text: 'Start with one small thing that works.' },
+      { from: 'make-it-nice', text: 'Say who will use it, and what they want to do first.' },
+      { from: 'the-blue-button', text: 'Save it when it works, then change one thing.' },
+    ],
+  },
+  'building/testing': {
+    words: [
+      { term: 'Bug', meaning: 'Something that goes wrong when a program runs.' },
+      { term: 'Edge case', meaning: 'Something unusual that a few people will do, such as typing a minus number.' },
+      { term: 'User test', meaning: 'Watching somebody use what you made, and saying nothing.' },
+    ],
+    learned: [
+      { from: 'works-on-your-laptop', text: "Watch somebody else use it, and don't help." },
+      { from: 'all-fixed-now', text: 'See it work yourself. Saying so is not a test.' },
+      { from: 'somewhere-for-passwords', text: "Don't look after passwords. Use a login that exists." },
+    ],
+  },
+  'building/sharing': {
+    words: [
+      { term: 'API key', meaning: 'A secret code that lets your project use a paid service, in your name.' },
+      { term: 'Personal data', meaning: 'Anything that points to a person: a name, an email, a photo.' },
+      { term: 'Spending limit', meaning: 'The most that a service is allowed to charge you.' },
+    ],
+    learned: [
+      { from: 'the-key-in-the-code', text: 'If a secret has been seen, change it.' },
+      { from: 'name-phone-birthday', text: "What you don't ask for, you can't lose." },
+      { from: 'a-good-day-and-a-bill', text: 'Set the limit before you share the link.' },
+    ],
+  },
+  'driving/learning': {
+    words: [
+      { term: 'Provisional licence', meaning: 'The licence that lets you learn. You can apply from 15 years and 9 months.' },
+      { term: 'Hazard perception', meaning: 'The part of the theory test with films. You press when a danger starts to develop.' },
+      { term: 'L plates', meaning: 'Red letters on the front and back that show a learner is driving.' },
+    ],
+    learned: [
+      { from: 'an-expensive-licence', text: 'Go to GOV.UK yourself. Other sites charge more.' },
+      { from: 'your-cousin-offers', text: 'Whoever sits with you must be 21 or over, with a licence for three years.' },
+      { from: 'a-guaranteed-pass', text: 'Nobody can sell you a pass.' },
+    ],
+  },
+  'driving/speed': {
+    words: [
+      { term: 'Stopping distance', meaning: 'How far you go from seeing a danger to standing still.' },
+      { term: 'Thinking distance', meaning: 'How far you go before your foot reaches the brake.' },
+      { term: 'Tailgating', meaning: 'Driving too close to the car in front to be able to stop.' },
+    ],
+    learned: [
+      { from: 'only-ten-over', text: 'At 40, it takes three cars longer to stop than at 30.' },
+      { from: 'two-seconds', text: 'Two seconds when it is dry. Four when it is wet.' },
+      { from: 'it-comes-down-fast', text: 'Only go as fast as you could stop in what you can see.' },
+    ],
+  },
+  'driving/others': {
+    words: [
+      { term: 'Right of way', meaning: 'Whose turn it is. It tells you who should go, and not who will.' },
+      { term: 'Far-hand reach', meaning: 'Opening a car door with the hand furthest from it, so that you turn and look.' },
+    ],
+    learned: [
+      { from: 'it-should-stop', text: "Know it's your turn, and still check they've seen you." },
+      { from: 'the-car-door', text: 'Far hand, turn, look, open.' },
+      { from: 'round-the-bend', text: 'Pass a horse at 10 mph or less, with two metres to spare.' },
+    ],
+  },
+  'driving/focus': {
+    words: [
+      { term: 'Hands-free', meaning: 'Using a phone without holding it. It is legal, and it still takes your mind off the road.' },
+      { term: 'Designated driver', meaning: 'The one who agrees not to drink, and takes everybody home.' },
+    ],
+    learned: [
+      { from: 'her-phone-lights-up', text: 'Take the phone job away from the driver.' },
+      { from: 'he-seems-all-right', text: 'You can always say no to a lift.' },
+      { from: 'five-in-the-car', text: 'Fill your car slowly.' },
+      { from: 'six-hours-later', text: 'You can still be over the limit the next morning.' },
+    ],
+  },
+  'driving/breakdowns': {
+    words: [
+      { term: 'Hazard lights', meaning: 'All four orange lights flashing together, to warn people that you have stopped.' },
+      { term: 'Hard shoulder', meaning: 'The strip at the left edge of a motorway, for emergencies only.' },
+    ],
+    learned: [
+      { from: 'the-hard-shoulder', text: 'Out on the left, behind the barrier, then ring.' },
+      { from: 'first-one-there', text: 'Ring 999, warn others, stay. Leave their helmet on.' },
+      { from: 'nobody-saw', text: 'Stop, leave your details, or tell the police within a day.' },
+    ],
+  },
+  'driving/solo': {
+    words: [
+      { term: 'Penalty points', meaning: 'Marks on your licence for breaking the rules. New drivers lose it at six.' },
+      { term: 'Fronting', meaning: "Saying that someone else is the main driver to get cheaper insurance. It's fraud." },
+      { term: 'Black box', meaning: 'A device that tells the insurer how you drive. It can make insurance cheaper.' },
+    ],
+    learned: [
+      { from: 'your-first-two-years', text: 'In the first two years, one phone in your hand can end it.' },
+      { from: 'two-in-the-morning', text: 'Leave the late-night drives until you have had more practice.' },
+      { from: 'in-mums-name', text: 'Tell the insurer the truth, or they may not pay.' },
     ],
   },
   'influence/ads': {

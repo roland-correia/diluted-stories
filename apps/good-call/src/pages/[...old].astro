@@ -31,6 +31,8 @@ export async function getStaticPaths() {
   }
   old.set('practice/consent/topics/children', { to: '/spaces/parenting/' });
   for (const space of spaces) old.set(`spaces/${space.id}/courses`, { to: `/spaces/${space.id}/` });
+  // AI began in Media, and is in Skills now.
+  for (const module of modules) if (module.key.startsWith('machines/')) old.set(module.path.replace(/^\/spaces\/skills\/(.*?)\/?$/, 'spaces/media/$1'), { to: module.path });
   old.set('explore', { to: '/search/' });
   old.set('spaces', { to: '/' });
   old.set('parenting', { to: '/spaces/parenting/' });

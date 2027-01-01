@@ -1,0 +1,21 @@
+set: machines
+category: everyday
+order: 3
+minAge: 13
+title: "It wants to listen in"
+topic: "Recording people"
+draft: false
+scene: meeting
+situation: "Your group is meeting to plan a project. An app offers to record it, write it all down and make a list of jobs."
+question: "What is the best call?"
+options:
+  - text: "Tell everyone what it does, and ask if they're happy."
+    call: best
+    why: "It saves somebody from writing notes all the way through. It's their voices as well, so say where the recording goes, and let them choose before it starts."
+  - text: "Turn it on. They'll be pleased when they see the list."
+    call: risky
+    why: "Nobody likes finding out later that they were recorded. At work or college, it could break the rules too."
+  - text: "Turn it on, and tell them at the end."
+    call: okay
+    why: "Telling them is good. By then it has every word they said, so they can't really say no."
+principle: "Ask before you record, not after."

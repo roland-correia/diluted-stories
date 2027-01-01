@@ -3,7 +3,7 @@ import type { SpaceId } from './spaces';
 export const SITE_NAME = 'Good Call';
 export const TAGLINE = 'Practise the call before it counts.';
 export const DESCRIPTION =
-  'Short, realistic situations on relationships, wellbeing, money, work, business, media, parenting and equality. Choose what you would do, then see why each choice helps or harms. No timer and no account.';
+  'Short, realistic situations on relationships, wellbeing, money, work, AI, driving, business, media and equality. Choose what you would do, then see why each choice helps or harms. No timer and no account.';
 
 // How Good Call is organised: a space (src/lib/spaces.ts) holds groups, and a group holds
 // modules. A visitor picks a space, then a module. A group is only a heading that keeps
@@ -39,7 +39,7 @@ export const sets = {
   budgeting: { name: 'Budgeting', full: 'Planning, borrowing, debt and saving', blurb: 'Plan, borrow and save', space: 'money' },
   renting: { name: 'Renting', full: 'Renting a home in England: finding one, living there and leaving', blurb: 'Your home, and your rights', space: 'money' },
   scams: { name: 'Scams', full: 'Scams, and what to do if it happens', blurb: 'Spot them and stop them', space: 'money' },
-  earning: { name: 'Schemes', full: 'Easy money: get-rich-quick schemes, betting, fake jobs and exploitation', blurb: 'Get rich quick, bets, fake jobs', space: 'money' },
+  earning: { name: 'Schemes', full: 'Easy money: get-rich-quick schemes, gurus, day trading, betting, fake jobs and exploitation', blurb: 'Gurus, day trading and bets', space: 'money' },
   // Career
   interview: { name: 'Interviews', full: 'Interview skills', blurb: 'What to say, and how', space: 'work' },
   'work-tests': { name: 'Assessments', full: "Employers' tests and judgement questions", blurb: "Employers' online tests", space: 'work' },
@@ -48,9 +48,13 @@ export const sets = {
   rights: { name: 'Rights', full: 'Your rights at work: pay, breaks, holiday, sick pay and contracts', blurb: 'Pay, breaks and contracts', space: 'work' },
   routes: { name: 'Routes', full: 'What comes next: university, an apprenticeship, work or your own business', blurb: 'Uni, training, work or your own', space: 'work' },
   study: { name: 'Study', full: 'Studying: revision, focus, exams and AI', blurb: 'Revise, focus and sit exams', space: 'work' },
+  // Skills
+  machines: { name: 'AI', full: 'AI: asking well, everyday jobs, wrong answers, and what to keep for yourself', blurb: 'Ask well, and check the answer', space: 'skills' },
+  learning: { name: 'Learning', full: 'Teaching yourself a skill, and showing what you can do', blurb: 'Teach yourself, and prove it', space: 'skills' },
+  building: { name: 'Building', full: 'Making an app or a website with AI: planning, testing and sharing it', blurb: 'Make an app or a site with AI', space: 'skills' },
+  driving: { name: 'Driving', full: 'Learning to drive, the theory test, and staying safe on the road', blurb: 'The theory test, and the road', space: 'skills' },
   // Media
   facts: { name: 'Checking', full: 'Checking what you read: sources, sharing, numbers and theories', blurb: 'Who says so, and is it true?', space: 'media' },
-  machines: { name: 'AI', full: 'AI: answers, pictures and advice', blurb: 'Answers, pictures and advice', space: 'media' },
   influence: { name: 'Influence', full: 'What tries to steer you: adverts, feeds, pushy design and reviews', blurb: 'Adverts, feeds and pushy design', space: 'media' },
   // Business
   starting: { name: 'Starting', full: 'An idea, testing it, what to charge and paying for it', blurb: 'An idea, a test and a price', space: 'business' },
@@ -170,7 +174,9 @@ export const categories: Record<SetId, Record<string, Category>> = {
     help: { name: 'Help', full: 'If it happens', blurb: 'What to do first, for you or someone else' },
   },
   earning: {
-    riches: { name: 'Riches', full: 'Get-rich-quick, trading courses and pyramid schemes', blurb: 'Trading courses and guaranteed returns' },
+    riches: { name: 'Riches', full: 'Get-rich-quick offers, guaranteed returns and pyramid schemes', blurb: 'Guaranteed returns and pyramid schemes' },
+    gurus: { name: 'Gurus', full: 'Paid courses, mentors and groups sold by influencers and famous people', blurb: 'Secrets for sale, and who really earns' },
+    trading: { name: 'Trading', full: 'Day trading, copy trading, signals and funded accounts', blurb: 'Day trading, and who comes out ahead' },
     betting: { name: 'Betting', full: 'Gambling, odds and loot boxes', blurb: 'Odds, loot boxes and stopping' },
     jobs: { name: 'Jobs', full: 'Fake jobs', blurb: 'Upfront fees and offers with no interview' },
     exploitation: { name: 'Exploitation', full: 'Money mules, county lines and debts', blurb: 'Easy money, favours and debts that are traps' },
@@ -215,16 +221,37 @@ export const categories: Record<SetId, Record<string, Category>> = {
     exams: { name: 'Exams', full: 'Nerves, sleep and the day itself', blurb: 'Nerves, sleep and the day itself' },
     ai: { name: 'AI', full: 'Using AI to learn, and the rules for coursework', blurb: 'Help that helps, and the rules' },
   },
+  machines: {
+    prompts: { name: 'Prompts', full: 'Asking AI so that you get a useful answer', blurb: 'Asking so that the answer is useful' },
+    everyday: { name: 'Everyday', full: 'Using AI for everyday jobs: plans, emails, notes and forms', blurb: 'Plans, emails, notes and dull jobs' },
+    answers: { name: 'Answers', full: 'When a chatbot sounds sure, and is wrong', blurb: 'When it sounds sure, and is wrong' },
+    pictures: { name: 'Pictures', full: 'Pictures and videos that may not be real', blurb: 'What you can and can\'t tell by looking' },
+    advice: { name: 'Advice', full: 'Asking AI about your health, your rights or your feelings', blurb: 'Health, rights, feelings and secrets' },
+    limits: { name: 'Limits', full: 'What not to use AI for, and what to keep for yourself', blurb: 'What to keep for yourself' },
+  },
+  learning: {
+    choosing: { name: 'Choosing', full: 'Choosing a skill that is worth your time', blurb: 'Which skill is worth your time' },
+    practice: { name: 'Practice', full: 'Getting good at something: practice, feedback and getting stuck', blurb: 'Getting good, and getting unstuck' },
+    proof: { name: 'Proof', full: 'Showing what you can do without a qualification', blurb: 'Showing what you can do' },
+  },
+  building: {
+    planning: { name: 'Planning', full: 'Deciding what to make, and describing it to AI', blurb: 'Starting small, and saying it clearly' },
+    testing: { name: 'Testing', full: 'Checking that it works, and trying to break it', blurb: 'Checking it works, and breaking it' },
+    sharing: { name: 'Sharing', full: 'Putting it online safely: keys, passwords, privacy and cost', blurb: 'Keys, privacy and going live' },
+  },
+  driving: {
+    learning: { name: 'Learning', full: 'Your provisional licence, the theory test and practising', blurb: 'Your licence, the theory test and lessons' },
+    speed: { name: 'Speed', full: 'Stopping distances, gaps, limits and bad weather', blurb: 'Stopping, gaps and bad weather' },
+    others: { name: 'Others', full: 'People walking, cycling and riding', blurb: 'People walking, cycling and riding' },
+    focus: { name: 'Focus', full: 'Phones, friends, tiredness, drink and drugs', blurb: 'Phones, friends, tiredness and drink' },
+    breakdowns: { name: 'Breakdowns', full: 'Breaking down, and what to do at a crash', blurb: 'When the car stops, or someone is hurt' },
+    solo: { name: 'Solo', full: 'Your first two years after passing', blurb: 'Your first two years after passing' },
+  },
   facts: {
     sources: { name: 'Sources', full: 'Finding out who is behind it', blurb: 'Who is behind it, and who agrees' },
     sharing: { name: 'Sharing', full: 'What to check before you pass something on', blurb: 'What to check before you pass it on' },
     numbers: { name: 'Numbers', full: 'Risks, surveys and charts in the news', blurb: 'Risks, surveys and charts' },
     theories: { name: 'Theories', full: 'Conspiracy theories, and people who believe them', blurb: 'Secret plots, and people who believe them' },
-  },
-  machines: {
-    answers: { name: 'Answers', full: 'When a chatbot sounds sure, and is wrong', blurb: 'When it sounds sure, and is wrong' },
-    pictures: { name: 'Pictures', full: 'Pictures and videos that may not be real', blurb: 'What you can and can\'t tell by looking' },
-    advice: { name: 'Advice', full: 'Asking AI about your health, your rights or your feelings', blurb: 'Health, rights, feelings and secrets' },
   },
   influence: {
     ads: { name: 'Adverts', full: 'Adverts that don\'t look like adverts', blurb: 'The ones that don\'t look like it' },

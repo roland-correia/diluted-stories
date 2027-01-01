@@ -1,6 +1,7 @@
 // The website, by real taps: a first visit from the opening screen to a finished module, a teenager, and
 // old addresses. It needs the built site served (npm run preview in apps/good-call); BASE says where.
 import { launch, SHOTS as SP } from './browser.mjs';
+const I = await import('../../../../apps/good-call/src/lib/ideas.ts');
 const b = await launch();
 let bad = 0, good = 0;
 const ok = (c, m) => {
@@ -271,6 +272,25 @@ await Promise.all([
     ok(tiles.length >= 20 && new Set(tiles).size === tiles.length, 'a tile for everything, once: ' + tiles.length);
     ok(await p.js(`[...document.querySelectorAll('.tile')].filter(e=>e.checkVisibility()).every(e=>e.querySelector('svg')&&!e.querySelector('img')&&e.querySelector('small').textContent.length>9)`), 'a drawing and a line on each, and no faces');
     ok(await p.js(`[...document.querySelectorAll('.shelves')].filter(e=>e.checkVisibility()).length===1`), 'one list of topics, for their age');
+    ok(tiles.some(x => x.includes('/spaces/skills/')) && !tiles.some(x => x.includes('/spaces/parenting/')), 'Skills is there, and Parenting has its own door');
+    const says = () => p.js(`document.querySelector('[data-search]').placeholder`);
+    const seen = new Set();
+    for (let i = 0; i < 12; i++) {
+      seen.add(await says());
+      await p.sleep(150);
+    }
+    ok(seen.size >= 3 && [...seen].every(x => x.startsWith('Try ')), 'ideas are typed out: ' + [...seen].join('|'));
+    await p.tap('[data-search]');
+    const held = await says();
+    await p.sleep(700);
+    ok(I.IDEAS.includes(held.slice(4)) && held === (await says()), 'and stop when the box is used: ' + held);
+    await p.type('payslip');
+    ok(await p.js(`[...document.querySelectorAll('[data-words]')].some(e=>e.checkVisibility())&&location.search==='?q=payslip'`), 'typing still searches');
+    const calm = await b.page({ width: 320, height: 640, settings: { motion: 'still' } });
+    await calm.go('/search/');
+    const first = await calm.js(`document.querySelector('[data-search]').placeholder`);
+    await calm.sleep(900);
+    ok(I.IDEAS.includes(first.slice(4)) && first === (await calm.js(`document.querySelector('[data-search]').placeholder`)), 'one idea, and it stays still, for anyone who asked for that');
     await p.go('/');
     await p.tap('[data-surprise]');
     await p.sleep(700);
@@ -307,7 +327,7 @@ await Promise.all([
   }),
   run('old links', async () => {
     const p = await b.page({});
-    for (const [a, z] of [['/practice/consent/#step=hug-hello', '/spaces/relationships/consent/touch/#step=hug-hello'], ['/practice/scams/topics/rich/', '/spaces/money/'], ['/courses/parent-teen/', '/spaces/parenting/'], ['/explore/', '/'], ['/seasons/', '/'], ['/work/', '/spaces/work/'], ['/practice/consent/hug-hello/', '/consent/touch/']]) {
+    for (const [a, z] of [['/practice/consent/#step=hug-hello', '/spaces/relationships/consent/touch/#step=hug-hello'], ['/practice/scams/topics/rich/', '/spaces/money/'], ['/courses/parent-teen/', '/spaces/parenting/'], ['/explore/', '/'], ['/seasons/', '/'], ['/spaces/media/machines/answers/', '/spaces/skills/machines/answers/'], ['/work/', '/spaces/work/'], ['/practice/consent/hug-hello/', '/consent/touch/']]) {
       await p.go(a);
       await p.sleep(600);
       const u = await p.js('location.pathname+location.hash');

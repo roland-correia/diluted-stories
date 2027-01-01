@@ -1,0 +1,21 @@
+set: machines
+category: limits
+order: 2
+minAge: 16
+title: "Pick the best five"
+topic: "Decisions about people"
+draft: false
+scene: office
+situation: "You help to run a youth football club. 40 people have applied for five places on a coaching course. The manager asks you to put the forms into AI and let it choose."
+question: "What is the best call?"
+options:
+  - text: "Let it choose, then look over its five."
+    call: okay
+    why: "A second look helps. You'd only see the five it liked, and never the person it was unfair to."
+  - text: "Do it. A computer can't have favourites."
+    call: risky
+    why: "It learned from things people wrote, favourites and all. It can mark someone down for a name or a school, and it won't tell you."
+  - text: "Ask for people to choose, and use AI to tidy up the notes at most."
+    call: best
+    why: "Somebody should be able to say why each person didn't get a place. With people's private details, you'd need to check that you're allowed to use it at all."
+principle: "If it changes somebody's life, somebody should decide it."

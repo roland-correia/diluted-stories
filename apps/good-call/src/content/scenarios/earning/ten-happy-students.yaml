@@ -1,0 +1,20 @@
+set: earning
+category: gurus
+order: 2
+minAge: 13
+title: "Ten happy students"
+topic: "Testimonials"
+draft: false
+situation: "The page for a money-making programme shows ten students. Each one is smiling, and each has made thousands."
+question: "What does that tell you?"
+options:
+  - text: "That ten did well, out of a number it doesn't tell you."
+    call: best
+    why: "Ten out of twelve would be amazing. Ten out of 30,000 would be awful. Ask how many people paid, and how a typical one did."
+  - text: "That it can work, if you put the hours in."
+    call: okay
+    why: "It might have, for them. You can't see what they started with, or whether they were paid to say it."
+  - text: "That it works. Nobody could find ten people to say so if it didn't."
+    call: risky
+    why: "They could be real and still mislead you. Choosing the ten best, and leaving out everyone else, is enough."
+principle: "Ask about the ones you can't see."

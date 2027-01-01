@@ -1,0 +1,21 @@
+set: earning
+category: trading
+order: 5
+minAge: 16
+title: "The same thing?"
+topic: "Trading and investing"
+draft: false
+scene: kitchen
+situation: "Your cousin buys and sells shares all day on his phone. Your aunt puts £40 a month into a fund that owns small parts of hundreds of companies, and hasn't looked at it for years. He says it's the same thing."
+question: "Is it?"
+options:
+  - text: "He's right. Shares are shares."
+    call: risky
+    why: "What you do with them changes everything. Costs, time and chance work against him every day, and she hardly notices them."
+  - text: "Hers is safe, and his isn't."
+    call: okay
+    why: "Hers can go down too, and some years it will. It's steadier than his, because it's spread out and she's waiting. That isn't the same as safe."
+  - text: "She's sharing in what companies do over years. He's guessing what happens by tea time."
+    call: best
+    why: "Hers can still fall, so it's for money she won't need for years. His has to be right again and again, and he pays each time."
+principle: "Time is on the side of one of them."

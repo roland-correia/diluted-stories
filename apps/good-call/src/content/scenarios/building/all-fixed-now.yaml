@@ -1,0 +1,21 @@
+set: building
+category: testing
+order: 3
+minAge: 13
+title: "\"All fixed now\""
+topic: "Checking what AI says"
+draft: false
+scene: desk
+situation: "You tell AI that your page loses people's answers. It says: \"I've found the problem, and it's all fixed now. I've tested it.\""
+question: "What is the best call?"
+options:
+  - text: "Ask it if it's sure."
+    call: okay
+    why: "It'll tell you that it is. It was sure the first time as well."
+  - text: "Tell everyone it's fixed."
+    call: risky
+    why: "You'd be promising something you haven't seen. If it isn't fixed, you'll be the one who said so."
+  - text: "Fill it in, close it, open it again, and see if your answers are there."
+    call: best
+    why: "Do the thing that went wrong, in the same way it went wrong. That's the only test that answers the question."
+principle: "Believe what you see it do, not what it says it did."

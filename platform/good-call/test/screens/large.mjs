@@ -54,7 +54,7 @@ await Promise.all([
     await look(p, 'character');
   }),
   job('spaces', { store: some }, async (p) => {
-    for (const [space, tabs] of [['Relationships', []], ['Money', ['Library']], ['Career', ['Games', 'Opportunities', 'Articles']], ['Parenting', []], ['Equality', []]]) {
+    for (const [space, tabs] of [['Relationships', []], ['Money', ['Library']], ['Career', ['Games', 'Opportunities', 'Articles']], ['Skills', ['Games', 'Articles']], ['Raising a child?', []], ['Equality', []]]) {
       await p.click('Home');
       await p.click(space, true);
       await look(p, space);

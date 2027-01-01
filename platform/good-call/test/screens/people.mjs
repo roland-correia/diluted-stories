@@ -88,7 +88,7 @@ try {
     await has(p, 'pupil ' + i + ' home', ['Ada', 'Ben', 'Cy'][i]);
     await p.sleep(500);
     await look(p, 'pupil home ' + i);
-    check('pupil ' + i + ' sees no Parenting', !(await p.there('Parenting', true)));
+    check('pupil ' + i + ' sees no Parenting', !(await p.there('Raising a child?', true)));
     await p.click('Relationships', true);
     await p.sleep(300);
     check('pupil ' + i + ' dating hidden by school', !(await p.there('Dating')));

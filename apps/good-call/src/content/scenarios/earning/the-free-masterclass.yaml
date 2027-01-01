@@ -1,0 +1,21 @@
+set: earning
+category: gurus
+order: 1
+minAge: 13
+title: "The free masterclass"
+topic: "Countdown sales"
+draft: false
+scene: bedroom
+situation: "Someone with two million followers is giving a free live class on making money online. Fifty minutes in, he shows the real thing: a programme for £1,997. A clock on the screen says the price doubles in 15 minutes."
+question: "What is the best call?"
+options:
+  - text: "Ask if you can have the same price tomorrow."
+    call: okay
+    why: "A fair test. If the price can't wait one night, the clock is only there to rush you. You still wouldn't know what you were buying."
+  - text: "See the free class as the advert, and leave."
+    call: best
+    why: "That hour was the sales pitch. In 2026 the UK's advertising regulator found that adverts like these had false time limits, and \"free\" offers that weren't."
+  - text: "Pay now. You've learned a lot, and it's about to double."
+    call: risky
+    why: "Feeling grateful, and being short of time, is how the hour was planned. Nearly £2,000 is a lot to spend before you've checked anything."
+principle: "A clock on a price is there to stop you checking."

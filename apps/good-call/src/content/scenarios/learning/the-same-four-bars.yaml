@@ -1,0 +1,21 @@
+set: learning
+category: practice
+order: 3
+minAge: 13
+title: "The same four bars"
+topic: "Practising the hard part"
+draft: false
+scene: living
+situation: "You play a song from start to finish every day. Every day, you trip over the same four bars in the middle."
+question: "What is the best call?"
+options:
+  - text: "Keep playing it through. It'll come."
+    call: risky
+    why: "You're getting better at the parts you can already play. You've also practised the mistake every day."
+  - text: "Play the whole thing more slowly."
+    call: okay
+    why: "Slower is right. Most of your time still goes on parts that don't need it."
+  - text: "Play only those four bars, slowly."
+    call: best
+    why: "Ten goes at the hard part takes five minutes. Then put the song back together around it."
+principle: "Spend your time where you trip."

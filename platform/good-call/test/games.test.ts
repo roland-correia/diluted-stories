@@ -16,6 +16,8 @@ const { sets, categories } = await lib('site.ts');
 const { spaces } = await lib('spaces.ts');
 const { takeaways } = await lib('takeaways.ts');
 const w = await lib('week.ts');
+const stopping = await lib('games/stopping.ts');
+const signs = await lib('games/signs.ts');
 const { wagesOn } = await lib('wages.ts');
 
 // The word games are given their words before they start, as the pages and the app do.
@@ -322,6 +324,155 @@ test('charts: right when worked out again from the bars and the words, and every
   spread('charts', 'share');
 });
 
+test('stopping: the Highway Code\'s distances, and every sum right when worked out again', () => {
+  const all: Record<number, number> = { 20: 12, 30: 23, 40: 36, 50: 53, 60: 73, 70: 96 };
+  for (const [mph, [think, brake]] of Object.entries(stopping.DISTANCES) as [string, [number, number]][]) {
+    assert.equal(think + brake, all[Number(mph)], mph);
+    assert.equal(think, (Number(mph) / 10) * 3, mph);
+  }
+  for (const q of made('stopping')) {
+    const said = `${q.scene.join(' ')} ${q.ask}`;
+    const speeds = [...said.matchAll(/(\d+) mph/g)].map((m: any) => Number(m[1]));
+    const right = Number(rightOf(q)[0].text.match(/\d+/)![0]);
+    const unique = new Set(q.options.map((o: any) => o.text));
+    assert.ok(unique.size === q.options.length && unique.size >= 3, `${q.id}: ${[...unique]}`);
+    if (q.skill === 'think') assert.equal(right, (Number(q.ask.match(/at (\d+) mph/)![1]) / 10) * 3, q.id);
+    if (q.skill === 'total') assert.equal(right, all[speeds[0]], q.id);
+    if (q.skill === 'faster') assert.equal(right, all[speeds[1]] - all[speeds[0]], q.id);
+    if (q.skill === 'rain') assert.equal(right, all[speeds[0]] * (/\bice\b/.test(said) ? 10 : 2), q.id);
+    if (q.skill === 'see') {
+      const see = Number(said.match(/see (\d+) metres/)![1]);
+      assert.equal(right, Math.max(...Object.keys(all).map(Number).filter((s) => all[s] <= see)), q.id);
+    }
+    if (q.skill === 'trip') {
+      const miles = Number(said.match(/(\d+) miles/)![1]);
+      assert.equal(right, Math.round((miles / speeds[0] - miles / speeds[1]) * 6000) / 100, q.id);
+    }
+  }
+});
+
+test('trades: right when worked out again, and nobody who trades comes out ahead by magic', () => {
+  for (const q of made('trades')) {
+    const said = `${q.scene.join(' ')} ${q.ask}`;
+    const m = moneyIn(said);
+    const texts = q.options.map((o: any) => o.text);
+    assert.ok(new Set(texts).size === texts.length && texts.length >= 3, `${q.id}: ${texts}`);
+    const right = rightOf(q)[0].text;
+    const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 0.005, `${q.id}: ${a}, not ${b}`);
+    if (q.skill === 'fees') near(num(right), m[0] * Number(said.match(/(\d+) times a day/)![1]) * Number(said.match(/over (\d+) days/)![1]));
+    if (q.skill === 'shown') {
+      const [won, lost] = [1, 2].map((i) => total(q.table.rows.map((row: string[]) => num(row[i]))));
+      assert.ok(lost > won, q.id);
+      near(m[0], won);
+      assert.match(right, /^Lost £/, q.id);
+      near(num(right.slice(5)), lost - won);
+    }
+    if (q.skill === 'back') near(m[1] * (1 + parseFloat(right) / 100), m[0]);
+    if (q.skill === 'seller') near(num(right), m[0] * Number(said.match(/([\d,]+) people/)![1].replace(',', '')));
+    if (q.skill === 'borrow') {
+      const fall = Number(said.match(/falls by (\d+)%/)![1]);
+      near(m[1], m[0] * Number(said.match(/(\d+) times as much/)![1]));
+      near(num(right), m[0] - (m[1] * fall) / 100);
+      assert.ok(num(right) > 0, q.id);
+    }
+    if (q.skill === 'hundred') near(num(right), num(said.match(/If ([\d,]+) people/)![1]) * 0.03);
+  }
+});
+
+test('code: run line by line, every program gives the answer that is marked right', () => {
+  const run = (q: any) => {
+    let x = 0;
+    const act = (line: string): void => {
+      let found;
+      if ((found = line.match(/^Start with X = (\d+)$/))) x = Number(found[1]);
+      else if ((found = line.match(/^Add (\d+) to X$/i))) x += Number(found[1]);
+      else if ((found = line.match(/^Multiply X by (\d+)$/))) x *= Number(found[1]);
+      else if ((found = line.match(/^Take (\d+) away from X$/))) x -= Number(found[1]);
+      else if ((found = line.match(/^Do this (\d+) times: double X, then add (\d+)$/))) for (let i = 0; i < Number(found[1]); i++) x = x * 2 + Number(found[2]);
+      else if ((found = line.match(/^Do this (\d+) times: (.*)$/))) for (let i = 0; i < Number(found[1]); i++) act(found[2]);
+      else if ((found = line.match(/^(Do this twice: if|If) X is more than (\d+), take (\d+) away\. If not, add (\d+)$/))) for (let i = 0; i < (found[1] === 'If' ? 1 : 2); i++) x = x > Number(found[2]) ? x - Number(found[3]) : x + Number(found[4]);
+      else assert.fail(`${q.id}: what is "${line}"?`);
+    };
+    q.table.rows.forEach((row: string[]) => act(row[1]));
+    return x;
+  };
+  for (const q of made('code')) {
+    const texts = q.options.map((o: any) => o.text);
+    assert.ok(new Set(texts).size === texts.length && texts.length >= 3, `${q.id}: ${texts}`);
+    if (q.skill !== 'bug') {
+      assert.equal(Number(rightOf(q)[0].text), run(q), q.id);
+      continue;
+    }
+    // Only one of the values should come out differently from what was asked for.
+    const [want, has] = [q.scene[0], q.table.rows[0][1]];
+    const n = Number(want.match(/\d+/)![0]);
+    const should = (x: number) => (/or more/.test(want) ? x >= n : x < n);
+    const does = (x: number) => (/more than/.test(has) ? x > n : x <= n);
+    for (const o of q.options) {
+      const x = Number(o.text.match(/\d+/)![0]);
+      assert.equal(should(x) !== does(x), o.call === 'best', `${q.id}: ${o.text}`);
+    }
+  }
+});
+
+test('signs: every picture is ours, said in words, and mixed up with signs that mean something else', () => {
+  const byId = new Map(signs.signs.map((s: any) => [s.id, s]));
+  assert.equal(byId.size, signs.signs.length);
+  assert.equal(new Set(signs.signs.map((s: any) => s.means)).size, signs.signs.length, 'two signs mean the same');
+  assert.equal(new Set(signs.signs.map((s: any) => s.looks)).size, signs.signs.length, 'two signs look the same');
+  for (const s of signs.signs) {
+    assert.match(s.svg, /^<svg viewBox="0 0 120 120" xmlns="http:\/\/www.w3.org\/2000\/svg">.*<\/svg>$/, s.id);
+    assert.ok(!/undefined|NaN|href|url\(|<script/.test(s.svg), s.id);
+    for (const near of s.near ?? []) assert.ok(byId.has(near) && near !== s.id, `${s.id}: ${near}`);
+    assert.ok((s.near ?? s.wrong).length >= 2, s.id);
+    for (let i = 0; i < 20; i++) {
+      const q = signs.signQuestion(s, String(i));
+      assert.equal(q.options.length, 3, q.id);
+      assert.equal(rightOf(q).length, 1, q.id);
+      assert.equal(new Set(q.options.map((o: any) => o.text)).size, 3, q.id);
+      assert.ok(q.picture.says.length > 15 && g.spoken(q).includes(q.picture.says), q.id);
+      // What it means isn't given away by the words that describe it.
+      assert.ok(!q.picture.says.toLowerCase().includes(s.means.toLowerCase()), q.id);
+    }
+  }
+});
+
+test('theory: every question says where it is in the Highway Code, and there are enough for a mock test', () => {
+  for (const w of g.written.theory) assert.match(w.build('x').method[0], /^Read more in the Highway Code: (rules?|annex) /, w.id);
+  const game = g.gameOf('theory');
+  assert.equal(total(Object.values(game.mock.from)), 50);
+  for (const [from, n] of Object.entries(game.mock.from)) assert.ok(g.written[from].length >= (n as number), from);
+  assert.equal(g.mockText(game), '50 questions in 57 minutes. You need 43.');
+  const ids = (seed: string) => g.mockOf(game, seed).map((q: any) => q.id);
+  assert.equal(new Set(ids('a')).size, 50, 'a question comes up twice');
+  assert.notDeepEqual(ids('a'), ids('b'));
+  assert.deepEqual(ids('a'), ids('a'));
+});
+
+test('a mock test is 50 long whatever is missed, moves nobody\'s level, and says what would pass', () => {
+  const play = (rightUpTo: number) => {
+    let record = p.emptyGames();
+    const round = new p.Round('theory', record, today, 'm', new Date(), true);
+    for (let i = 0; ; i++) {
+      const q = round.next(record);
+      if (!q) break;
+      const marked = round.answer(record, i < rightUpTo);
+      assert.ok(!marked.moved && !marked.back);
+      record = marked.record;
+    }
+    return { round, record, up: p.roundUp(round.results, 'theory', true) };
+  };
+  const pass = play(43);
+  assert.equal(pass.round.results.length, 50);
+  assert.deepEqual(pass.record.levels, {});
+  assert.equal(pass.up.title, '43 of 50 right');
+  assert.match(pass.up.text, /^That would be a pass\./);
+  const fail = play(42);
+  assert.match(fail.up.text, /^You need 43 to pass\./);
+  // What to go over is named by subject, and not only by game.
+  assert.ok(fail.up.again.every((name: string) => [...Object.values(g.gameOf('theory').skills), ...Object.values(g.gameOf('signs').skills)].includes(name)), fail.up.again.join());
+});
+
 test('words: four different words, one of them right, and close ones at the hardest level', () => {
   for (const { id, skills } of g.games.filter((game: any) => g.isWords(game.id))) {
     assert.deepEqual(g.skillsAt(id, 1).sort(), Object.keys(skills).sort(), `${id}: a group with no words`);
@@ -393,7 +544,7 @@ test('written questions: ids are unique, one best answer, and every option has a
     }
   }
   // The best answer is not always in the same place.
-  for (const game of ['customers', 'emails', 'signals', 'safety', 'fairness', 'reframe', 'founder', 'labels', 'headlines']) {
+  for (const game of ['customers', 'emails', 'signals', 'safety', 'fairness', 'reframe', 'founder', 'labels', 'headlines', 'theory', 'signs', 'pitch']) {
     const choices = g.written[game].flatMap((w: any) => ['a', 'b', 'c', 'd', 'e', 'f'].map((s) => w.build(s)));
     const at = [0, 1, 2].map((i) => choices.filter((q: any) => q.options[i].call === 'best').length);
     assert.ok(Math.min(...at) > choices.length / 6, `${game}: best answers by place: ${at}`);
@@ -401,6 +552,8 @@ test('written questions: ids are unique, one best answer, and every option has a
   // Detective keeps its three answers in one order, and each of them is right often enough to be worth thinking about.
   const verdicts = g.written.detective.map((w: any) => w.build('x').options.findIndex((o: any) => o.call === 'best'));
   assert.ok([0, 1, 2].every((i) => verdicts.filter((v: number) => v === i).length >= 3), `${verdicts}`);
+  const handed = g.written.handover.map((w: any) => w.build('x').options.findIndex((o: any) => o.call === 'best'));
+  assert.ok([0, 1, 2].every((i) => handed.filter((v: number) => v === i).length >= handed.length / 5), `${handed}`);
 });
 
 test('every game is in a real space, with a module from it, and every space has a tab for its games', () => {

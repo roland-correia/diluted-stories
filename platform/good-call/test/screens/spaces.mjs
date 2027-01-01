@@ -6,6 +6,7 @@ const W = new URL('../../../../', import.meta.url).pathname;
 await import(W + 'platform/good-call/server/scripts/website-hooks.ts');
 const L = W + 'apps/good-call/src/lib/';
 const S = await import(L + 'spaces.ts');
+const I = await import(L + 'ideas.ts');
 const A = await import(L + 'articles.ts');
 const O = await import(L + 'opportunities.ts');
 const Op = await import(L + 'openings.ts');
@@ -17,7 +18,7 @@ const site = await import(L + 'site.ts');
 const E = await import(L + 'explore.ts');
 const Week = await import(L + 'week.ts');
 const cat = JSON.parse(readFileSync(W + 'platform/good-call/app/src/content/catalogue.json', 'utf8'));
-const { app, by } = await import('./app.mjs');
+const { app, by, door } = await import('./app.mjs');
 const { SHOTS: out } = await import('./browser.mjs');
 const width = +(process.argv[2] || 375), dark = process.argv[3] !== 'l', only = process.argv[4]?.split(',');
 const tag = width + (dark ? ' dark' : ' light');
@@ -49,7 +50,7 @@ const enter = (space) => S.spaces.find(s => s.id === space);
 const modulesFor = age => cat.modules.map(m => ({ ...m, ids: m.questions.filter(q => Ages.suits(q, age)).map(q => q.id) })).filter(m => m.ids.length);
 const toSpace = async (p, s) => {
   await p.click('Home');
-  await p.click(`${s.name}. ${s.blurb}`, true).catch(() => p.click(s.name, true));
+  await p.click(`${s.name}. ${s.blurb}`, true).catch(() => p.click(door(s.name), true));
 };
 const jobs = {
   async start() {
@@ -91,7 +92,7 @@ const jobs = {
       const age = Ages.ageOf(band);
       const want = S.spaces.filter(s => s.minAge <= age);
       for (const s of S.spaces) {
-        check(`${n} ${s.name}`, (await p.there(s.name, true)) === want.includes(s));
+        check(`${n} ${s.name}`, (await p.there(door(s.name), true)) === want.includes(s));
       }
       await look(p, n + ' home');
       check(n + ' kept', await p.js(`(()=>{const g=JSON.parse(localStorage.getItem('gc-profile'));return g.ageBand===${JSON.stringify(band)}&&Boolean(g.until)===${band !== 'adult'}&&JSON.parse(localStorage.getItem('gc-me')).character.name==='Jo'&&JSON.parse(localStorage.getItem('gc-me')).character.cast===${JSON.stringify(C.characters[7].id)}})()`));
@@ -180,7 +181,7 @@ const jobs = {
       for (const s of S.spaces.filter(s => s.minAge <= age)) {
         const n = `${s.id} ${age}`;
         await p.click('Home');
-        await p.click(s.name, true);
+        await p.click(door(s.name), true);
         await p.sleep(250);
         const mine = mods.filter(m => m.space === s.id);
         const labels = await p.labels();
@@ -259,7 +260,7 @@ const jobs = {
     const p = await a.open({ ...opt, settings: { off: 'games community articles opportunities library' } });
     for (const s of S.spaces) {
       await p.click('Home');
-      await p.click(s.name, true);
+      await p.click(door(s.name), true);
       await p.sleep(200);
       for (const ch of s.channels) {
         check(`${s.id} ${ch} hidden`, !(await p.there(S.channels[ch].name)));
@@ -298,6 +299,18 @@ const jobs = {
       await p.click('Search');
       await p.sleep(200);
     }
+    // Ideas are typed out in the empty box, until it is used.
+    const says = () => p.js(`document.querySelector('input').placeholder`);
+    const seen = new Set();
+    for (let i = 0; i < 12; i++) {
+      seen.add(await says());
+      await p.sleep(150);
+    }
+    check('ideas are typed out', seen.size >= 3 && [...seen].every(x => x.startsWith('Try ')), [...seen].join('|'));
+    await p.tap('input');
+    const held = await says();
+    await p.sleep(700);
+    check('and stop when the box is used', I.IDEAS.includes(held.slice(4)) && held === (await says()), `${held}, ${await says()}`);
     for (const word of ['interview', 'scams', 'friends', 'consent', 'racism', 'toddler']) {
       await p.tap('input');
       await p.js(`document.querySelector('input').select()`);
@@ -350,7 +363,7 @@ const jobs = {
           continue;
         const s = enter(art.spaces[0]);
         await p.click('Home');
-        await p.click(s.name, true);
+        await p.click(door(s.name), true);
         await p.click('Articles');
         await p.click(art.title, true);
         await p.sleep(250);
@@ -513,7 +526,7 @@ const jobs = {
     const p = await a.open(opt);
     for (const s of S.spaces.filter(s => s.channels.includes('community'))) {
       await p.click('Home');
-      await p.click(s.name, true);
+      await p.click(door(s.name), true);
       await p.click('Community');
       await p.sleep(200);
       await look(p, s.id + ' community');
@@ -562,13 +575,13 @@ const jobs = {
     await change(14);
     await p.click('Home');
     await p.sleep(200);
-    check('age changes the spaces', !(await p.there('Parenting', true)));
+    check('age changes the spaces', !(await p.there(door('Parenting'), true)));
     await p.click('Profile');
     await p.sleep(200);
     await change(30);
     await p.click('Home');
     await p.sleep(200);
-    check('and back up', await p.there('Parenting', true));
+    check('and back up', await p.there(door('Parenting'), true));
     await p.click('Profile');
     await p.sleep(200);
     await change(14);
@@ -645,7 +658,7 @@ const jobs = {
         try {
           const s = enter(m.space);
           await p.click('Home');
-          await p.click(s.name, true);
+          await p.click(door(s.name), true);
           const g = cat.groups.find(x => x.id === m.group);
           if (await p.there(g.name))
             await p.click(g.name);

@@ -1,0 +1,21 @@
+set: building
+category: planning
+order: 3
+minAge: 13
+title: "Somebody has made one"
+topic: "Looking first"
+draft: false
+scene: bedroom
+situation: "You have a great idea for a revision timer. Then you find eleven of them in the app shop."
+question: "What is the best call?"
+options:
+  - text: "Drop it. It's been done."
+    call: risky
+    why: "So have cafes, and people still open them. Eleven timers tells you that somebody wants one."
+  - text: "Make yours anyway, and don't look at theirs, so that it's all your own."
+    call: okay
+    why: "You'd learn from making it. You'd also make the mistakes that they've already been told about."
+  - text: "Read their worst reviews, and fix what annoys people."
+    call: best
+    why: "People tell you for free what's wrong with the ones they have. That's your plan, in their own words."
+principle: "Look for what's missing, not for what's new."

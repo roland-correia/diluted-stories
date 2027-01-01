@@ -1,0 +1,21 @@
+set: machines
+category: limits
+order: 1
+minAge: 13
+title: "Sorry, in perfect English"
+topic: "Words that should be yours"
+draft: false
+scene: bedroom
+situation: "You let your friend down badly, and you want to say sorry. You ask AI, and it writes something beautiful."
+question: "What is the best call?"
+options:
+  - text: "Send it. It says it better than you could."
+    call: risky
+    why: "She'd be reading an apology from something that did nothing wrong. If she ever found out, it would hurt more than the first thing."
+  - text: "Write your own, even if it comes out clumsy."
+    call: best
+    why: "Clumsy is how she'll know it was you. What makes an apology count is that it cost you something to say."
+  - text: "Change a few words, so that it sounds like you."
+    call: okay
+    why: "You'd be hiding where it came from. Use it for ideas if you're stuck, then close it and write."
+principle: "Some things are only worth something because you did them."
