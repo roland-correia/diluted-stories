@@ -4,7 +4,7 @@
 //   node test/screens/website-large.mjs
 import { launch } from './browser.mjs';
 import { split } from './words.mjs';
-const paths = ['/', '/search/', '/profile/', '/about/', '/journey/', '/parents/', '/schools/', '/privacy/', '/accessibility/', '/spaces/relationships/', '/spaces/money/', '/spaces/money/library/', '/spaces/work/', '/spaces/work/games/', '/spaces/work/opportunities/', '/spaces/work/articles/', '/spaces/parenting/', '/spaces/skills/', '/spaces/skills/driving/learning/', '/games/theory/', '/games/signs/', '/articles/theory-test-free/', '/spaces/equality/', '/articles/is-this-job-real/', '/spaces/relationships/consent/touch/', '/games/numbers/', '/games/mix/'];
+const paths = ['/', '/search/', '/profile/', '/about/', '/journey/', '/parents/', '/schools/', '/privacy/', '/accessibility/', '/spaces/relationships/', '/spaces/money/', '/spaces/money/library/', '/spaces/work/', '/spaces/work/games/', '/spaces/work/opportunities/', '/spaces/work/articles/', '/spaces/parenting/', '/spaces/skills/', '/spaces/driving/signs/lights/', '/games/theory/', '/games/signs/', '/articles/theory-test-free/', '/spaces/equality/', '/articles/is-this-job-real/', '/spaces/relationships/consent/touch/', '/games/numbers/', '/games/mix/'];
 // [width, Aa's own size, the reader's text, reading text at least this large, the shortest word that may be broken]
 const sizes = [
   [320, 'md', 1, 18, 11],

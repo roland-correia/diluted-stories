@@ -1,10 +1,12 @@
 // Runs every check in this folder and writes what happened to reports/screens.md.
 //   npm run screens
+//   ONLY='garage|Website' npm run screens     only the sets with those words in their names, after a fix.
+//                                            The others keep what the last full run found.
 // Needs the API (npm start), the app's web version (npx expo start, in app/) and the built website
 // (npm run build, then npm run preview, in apps/good-call; BASE says where it is).
 
 import { spawn } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 const here = new URL('./', import.meta.url).pathname;
 const everything = 'start,home,spaces,settings,off,search,articles,opps,scams,community,profile,habit';
@@ -13,11 +15,14 @@ const runs = [
   ['Website: a first visit, a teenager, old addresses', 'website.mjs'],
   ["Website: the reader's own text up to twice its size, on phones", 'website-large.mjs'],
   ['Website: every game, played to the end', 'website-games.mjs'],
+  ['Website: the garage, every part, at three sizes and still', 'website-garage.mjs'],
   ['App: every space, tab, article, opportunity, scam and setting (375, dark)', 'spaces.mjs', '375', 'd', everything],
   ['App: every space, tab, article, opportunity, scam and setting (320, light)', 'spaces.mjs', '320', 'l', everything],
+  ['App: the garage, every part, moving and still (375, dark)', 'spaces.mjs', '375', 'd', 'garage'],
+  ['App: the garage, every part, moving and still (320, light)', 'spaces.mjs', '320', 'l', 'garage'],
   ...['0/3', '1/3', '2/3'].map((shard) => [`App: every module, start to finish (375, dark, part ${shard})`, 'spaces.mjs', '375', 'd', 'modules', shard]),
   ...['0/3', '1/3', '2/3'].map((shard) => [`App: every module, start to finish (320, light, part ${shard})`, 'spaces.mjs', '320', 'l', 'modules', shard]),
-  ...['patterns,numbers', 'checking,reading,mix', 'rota,inbox', 'customers,interview', 'emails,budget,challenge', 'deals,payslip', 'detective,signals,safety', 'odds,profit', 'founder,reframe,rescue', 'fairness,words-relationships,words-money', 'words-work,words-parenting,words-equality', 'words-wellbeing,words-business,words-media', 'charts,labels,headlines', 'theory,signs', 'stopping,code', 'trades,pitch', 'handover,words-skills', 'mock'].flatMap((games) => [
+  ...['patterns,numbers', 'checking,reading,mix', 'rota,inbox', 'customers,interview', 'emails,budget,challenge', 'deals,payslip', 'detective,signals,safety', 'odds,profit', 'founder,reframe,rescue', 'fairness,words-relationships,words-money', 'words-work,words-parenting,words-equality', 'words-wellbeing,words-business,words-media', 'charts,labels,headlines', 'theory,signs', 'stopping,code', 'hazards', 'priority,repairs', 'upkeep,trades,pitch', 'handover,words-skills', 'mock'].flatMap((games) => [
     [`App: games, every level, right and wrong: ${games} (375, dark)`, 'games.mjs', '375', 'dark', games],
     [`App: games, every level, right and wrong: ${games} (320, light)`, 'games.mjs', '320', 'light', games],
     [`App: games with the phone's own text at twice its size: ${games} (320, light)`, 'games.mjs', '320', 'light', games, '2'],
@@ -52,6 +57,17 @@ function run([name, file, ...given]) {
   });
 }
 
+const report = new URL('../../reports/screens.md', import.meta.url);
+const only = process.env.ONLY?.split('|');
+const chosen = ([name]) => !only || only.some((words) => name.includes(words));
+// What the last run found, for the sets that are not run now.
+const before = new Map(only ? [...readFileSync(report, 'utf8').matchAll(/^\| (.+) \| ([\d,]+) \| (\d+) \|$/gm)].map(([, name, passed, failed]) => [name, { name, passed: Number(passed.replaceAll(',', '')), failed: Number(failed), out: 'Not run again yet.' }]) : []);
+const again = async (one) => {
+  if (chosen(one)) return run(one);
+  if (!before.has(one[0])) throw new Error(`"${one[0]}" has never been run: start with a full run.`);
+  return before.get(one[0]);
+};
+
 // A few at a time: each one is its own browser.
 const finished = [];
 let next = 0;
@@ -61,7 +77,7 @@ await Promise.all(
       const i = next++;
       const inTurn = Array.isArray(runs[i][0]) ? runs[i] : [runs[i]];
       finished[i] = [];
-      for (const one of inTurn) finished[i].push(await run(one));
+      for (const one of inTurn) finished[i].push(await again(one));
     }
   }),
 );
@@ -69,7 +85,7 @@ await Promise.all(
 const results = finished.flat();
 const sum = (key) => results.reduce((total, r) => total + r[key], 0);
 writeFileSync(
-  new URL('../../reports/screens.md', import.meta.url),
+  report,
   `# Every screen, by real taps
 
 Made by \`npm run screens\` (\`test/screens/\`), which opens the website and the app's web version in Chrome and
@@ -82,7 +98,7 @@ is too small to tap, and that there are no errors.
 | What | Passed | Failed |
 | --- | --- | --- |
 ${results.map((r) => `| ${r.name} | ${r.passed.toLocaleString('en-GB')} | ${r.failed} |`).join('\n')}
-${results.some((r) => r.failed) ? `\n## Failed\n\n${results.filter((r) => r.failed).map((r) => `**${r.name}**\n\n\`\`\`\n${r.out.trim()}\n\`\`\``).join('\n\n')}\n` : ''}
+${only ? `\nRun again after the last change: ${results.filter((r) => chosen([r.name])).length} of the ${results.length}, the ones it touches.\n` : ''}${results.some((r) => r.failed) ? `\n## Failed\n\n${results.filter((r) => r.failed).map((r) => `**${r.name}**\n\n\`\`\`\n${r.out.trim()}\n\`\`\``).join('\n\n')}\n` : ''}
 It does not cover phones: real taps in Expo Go are listed in the README, under "Not tested".
 `,
 );

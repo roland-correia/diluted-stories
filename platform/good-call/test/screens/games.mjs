@@ -93,6 +93,8 @@ for (const given of list.split(',')) {
       if (mock)
         check(tag + ' has a clock', await p.js(`/5[67]:\\d\\d/.test(document.body.innerText)`));
       let n = 0;
+      // One road is let past without a press, and the other wrong ones ask for the answer.
+      let missed = false;
       for (; n < 60; n++) {
         const q = round.next(rec);
         if (!q)
@@ -138,12 +140,32 @@ for (const given of list.split(',')) {
             }
           }
         }
+        let film;
+        if (q.kind === 'hazard') {
+          const skip = !right && missed;
+          if (!skip) {
+            await click(by('Play'));
+            const began = Date.now();
+            if (right) {
+              await p.sleep((q.from + 0.3) * 1000 - (Date.now() - began));
+              await click(by('Danger'));
+              if (level === 1) await p.shot(out + `${given}-${width}-moving.png`);
+            }
+            missed = true;
+            for (let i = 0; i < 140 && !(await p.js(`Boolean(${by('Watch it again').js})`)); i++) await p.sleep(100);
+          } else await click(by('Show me the answer'));
+          film = { presses: right ? [q.from + 0.3] : [], skipped: skip };
+          await p.sleep(250);
+          check(tag + ' shows the first sign', await p.js(`[...document.querySelectorAll('[role=img][aria-label]')].some(e=>e.getAttribute('aria-label')===${JSON.stringify(q.reveal.says)}&&e.getBoundingClientRect().width>200&&e.querySelector('svg'))`), q.id);
+        }
         const none = q.kind === 'check' && q.level === 3 && q.rows.every(r => Boolean(r.why) !== right);
-        await click(by(none ? 'It all matches' : 'Check'));
+        if (!film) await click(by(none ? 'It all matches' : 'Check'));
         await p.sleep(200);
-        const f = G.explain(q, q.kind === 'choice' ? { choice: right ? q.options.findIndex(o => o.call === 'best') : (q.options.findIndex(o => o.call === 'best') + 1) % q.options.length } : q.kind === 'check' ? { rows: q.rows.flatMap((r, i) => Boolean(r.why) === right ? [i] : []) } : q.kind === 'order' ? { order: right ? q.items.map((_, i) => i) : q.items.map((_, i) => i).reverse() } : { days: right ? q.solution : [...q.solution].reverse() });
+        const f = G.explain(q, film ? film : q.kind === 'choice' ? { choice: right ? q.options.findIndex(o => o.call === 'best') : (q.options.findIndex(o => o.call === 'best') + 1) % q.options.length } : q.kind === 'check' ? { rows: q.rows.flatMap((r, i) => Boolean(r.why) === right ? [i] : []) } : q.kind === 'order' ? { order: right ? q.items.map((_, i) => i) : q.items.map((_, i) => i).reverse() } : { days: right ? q.solution : [...q.solution].reverse() });
         check(`${tag} verdict`, await p.js(`document.body.innerText.includes(${JSON.stringify(f.title)})`), f.title);
         check(`${tag} right`, f.right === right, q.id);
+        if (f.reveal)
+          check(tag + ' shows the part', await p.js(`[...document.querySelectorAll('[role=img][aria-label]')].some(e=>e.getAttribute('aria-label')===${JSON.stringify(f.reveal.says)}&&e.getBoundingClientRect().width>200)`), q.id);
         check(`${tag} says why`, await p.js(`document.body.innerText.includes(${JSON.stringify([...f.notes, ...f.method][0])})`), [...f.notes, ...f.method][0]);
         for (const [name, js] of [['fits', wide], ['targets', small], ['not cut off', clipped]]) {
           const r = await p.js(js);

@@ -5,30 +5,25 @@ uses them as a person would: it taps every space, tab, module, answer, game, art
 setting, and checks what shows, what is saved, that nothing is cut off or wider than the screen, that nothing
 is too small to tap, and that there are no errors.
 
-**69,256 checks passed, 0 failed.**
-
-Eight of the 72 sets failed in the full run, and were run again on their own after these were put right. The numbers
-here are from that.
-
-- Two found a real fault: in a browser, the app's search box didn't type out its ideas.
-- Six had an out-of-date check, which looked for Parenting where it used to be.
-- One of the first two also stopped at an opening it couldn't tap. That hasn't happened again in two more runs, and the
-  cause isn't known.
+**80,936 checks passed, 0 failed.**
 
 | What | Passed | Failed |
 | --- | --- | --- |
-| Website: every page, at three sizes | 951 | 0 |
+| Website: every page, at three sizes | 1,134 | 0 |
 | Website: a first visit, a teenager, old addresses | 128 | 0 |
 | Website: the reader's own text up to twice its size, on phones | 648 | 0 |
-| Website: every game, played to the end | 1,884 | 0 |
-| App: every space, tab, article, opportunity, scam and setting (375, dark) | 2,327 | 0 |
-| App: every space, tab, article, opportunity, scam and setting (320, light) | 2,327 | 0 |
-| App: every module, start to finish (375, dark, part 0/3) | 1,377 | 0 |
-| App: every module, start to finish (375, dark, part 1/3) | 1,384 | 0 |
-| App: every module, start to finish (375, dark, part 2/3) | 1,384 | 0 |
-| App: every module, start to finish (320, light, part 0/3) | 1,377 | 0 |
-| App: every module, start to finish (320, light, part 1/3) | 1,384 | 0 |
-| App: every module, start to finish (320, light, part 2/3) | 1,384 | 0 |
+| Website: every game, played to the end | 2,132 | 0 |
+| Website: the garage, every part, at three sizes and still | 1,592 | 0 |
+| App: every space, tab, article, opportunity, scam and setting (375, dark) | 2,661 | 0 |
+| App: every space, tab, article, opportunity, scam and setting (320, light) | 2,661 | 0 |
+| App: the garage, every part, moving and still (375, dark) | 642 | 0 |
+| App: the garage, every part, moving and still (320, light) | 642 | 0 |
+| App: every module, start to finish (375, dark, part 0/3) | 1,734 | 0 |
+| App: every module, start to finish (375, dark, part 1/3) | 1,732 | 0 |
+| App: every module, start to finish (375, dark, part 2/3) | 1,716 | 0 |
+| App: every module, start to finish (320, light, part 0/3) | 1,734 | 0 |
+| App: every module, start to finish (320, light, part 1/3) | 1,732 | 0 |
+| App: every module, start to finish (320, light, part 2/3) | 1,716 | 0 |
 | App: games, every level, right and wrong: patterns,numbers (375, dark) | 782 | 0 |
 | App: games, every level, right and wrong: patterns,numbers (320, light) | 782 | 0 |
 | App: games with the phone's own text at twice its size: patterns,numbers (320, light) | 782 | 0 |
@@ -74,9 +69,15 @@ here are from that.
 | App: games, every level, right and wrong: stopping,code (375, dark) | 818 | 0 |
 | App: games, every level, right and wrong: stopping,code (320, light) | 818 | 0 |
 | App: games with the phone's own text at twice its size: stopping,code (320, light) | 818 | 0 |
-| App: games, every level, right and wrong: trades,pitch (375, dark) | 782 | 0 |
-| App: games, every level, right and wrong: trades,pitch (320, light) | 782 | 0 |
-| App: games with the phone's own text at twice its size: trades,pitch (320, light) | 782 | 0 |
+| App: games, every level, right and wrong: hazards (375, dark) | 493 | 0 |
+| App: games, every level, right and wrong: hazards (320, light) | 493 | 0 |
+| App: games with the phone's own text at twice its size: hazards (320, light) | 493 | 0 |
+| App: games, every level, right and wrong: priority,repairs (375, dark) | 993 | 0 |
+| App: games, every level, right and wrong: priority,repairs (320, light) | 993 | 0 |
+| App: games with the phone's own text at twice its size: priority,repairs (320, light) | 993 | 0 |
+| App: games, every level, right and wrong: upkeep,trades,pitch (375, dark) | 1,173 | 0 |
+| App: games, every level, right and wrong: upkeep,trades,pitch (320, light) | 1,173 | 0 |
+| App: games with the phone's own text at twice its size: upkeep,trades,pitch (320, light) | 1,173 | 0 |
 | App: games, every level, right and wrong: handover,words-skills (375, dark) | 782 | 0 |
 | App: games, every level, right and wrong: handover,words-skills (320, light) | 782 | 0 |
 | App: games with the phone's own text at twice its size: handover,words-skills (320, light) | 782 | 0 |
@@ -89,3 +90,7 @@ here are from that.
 | App: a wide screen (1100, dark) | 155 | 0 |
 | App: a school, its classes, codes and pupils (375, dark) | 122 | 0 |
 | App: a school, its classes, codes and pupils (320, light) | 122 | 0 |
+
+Run again after the last change: 13 of the 81, the ones it touches.
+
+It does not cover phones: real taps in Expo Go are listed in the README, under "Not tested".

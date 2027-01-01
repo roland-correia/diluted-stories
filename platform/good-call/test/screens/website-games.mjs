@@ -39,12 +39,30 @@ async function play([id, mock], i) {
     answered.pictures += await p.js(`(()=>{const e=document.querySelector('.game-q .game-picture');return e&&e.getBoundingClientRect().width>80&&e.getAttribute('aria-label').length>15&&e.querySelector('svg')?1:0})()`);
     if (id === 'code') check('code shows its program', await p.js(`document.querySelectorAll('.game-program li').length>0`));
     if (SHOTS && n === 0) await p.shot(`${SHOTS}website-${name.replace(' ', '-')}.png`);
-    const kind = await p.js(`document.querySelector('.rota')?'rota':document.querySelector('.game-q .order-item')?'order':document.querySelector('.game-q input[type=checkbox]')?'check':'choice'`);
+    const kind = await p.js(`document.querySelector('.film')?'film':document.querySelector('.rota')?'rota':document.querySelector('.game-q .order-item')?'order':document.querySelector('.game-q input[type=checkbox]')?'check':'choice'`);
     if (kind === 'choice') await p.tap(`.game-q .opt:nth-of-type(${1 + (n % 2)}) label`).catch(() => p.tap('.game-q input[type=radio]'));
     if (kind === 'check') await p.tap('.game-q .opt label');
     if (kind === 'order') for (let k = 0; k < (await p.js(`document.querySelectorAll('.game-q .order-item').length`)); k++) await p.tap({ js: `document.querySelectorAll('.game-q .order-item')[${k}]` });
     if (kind === 'rota') while (await p.js(`[...document.querySelectorAll('.game-actions .btn')].find(e=>e.innerText==='Check').disabled`)) await p.tap('.game-actions .btn.ghost');
-    await p.tap({ js: `[...document.querySelectorAll('.game-q .btn')].find(e=>e.checkVisibility()&&/^(Check|It all matches)$/.test(e.innerText))` });
+    if (kind === 'film') {
+      // The first road is watched to its end, with two presses. The others ask for the answer.
+      const button = (say) => ({ js: `[...document.querySelectorAll('.game-q .btn')].find(e=>e.checkVisibility()&&e.innerText===${JSON.stringify(say)})` });
+      if (!answered.film) {
+        await p.tap(button('Play'));
+        await p.sleep(2500);
+        await p.tap(button('Danger'));
+        await p.sleep(1000);
+        await p.tap('.film');
+        check(`${name} leaves a flag for each press`, (await p.js(`document.querySelectorAll('.film-flag').length`)) === 2);
+        check(`${name} moves`, await p.js(`document.querySelector('.film [data-move]').getAnimations().length>0`));
+        for (let i = 0; i < 120 && !(await p.js(`Boolean(document.querySelector('.game-verdict'))`)); i++) await p.sleep(100);
+        await p.tap(button('Watch it again'));
+        await p.sleep(300);
+        check(`${name} plays again`, await p.js(`document.querySelectorAll('.film .layer').length>20`));
+      } else await p.tap(button('Show me the answer'));
+      answered.film = true;
+      check(`${name} shows the first sign`, await p.js(`Boolean(document.querySelector('.film-window'))`));
+    } else await p.tap({ js: `[...document.querySelectorAll('.game-q .btn')].find(e=>e.checkVisibility()&&/^(Check|It all matches)$/.test(e.innerText))` });
     check(`${name} explains`, await p.js(`document.querySelector('.game-verdict')?.innerText.length>5&&document.querySelectorAll('.game-why p, .game-why li').length>0`), 'question ' + n);
     if (!mock || n < 6) await fits('answer');
     answered.any++;

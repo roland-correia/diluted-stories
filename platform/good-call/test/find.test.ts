@@ -204,8 +204,8 @@ test('a search is quick', () => {
 
 test('every idea in the search box finds what it says, and there are enough for every age', () => {
   const finds: Record<string, string> = {
-    'day trading': 'earning/trading', 'theory test': 'driving/learning', 'exam stress': 'mind/stress', 'first payslip': 'article:first-payslip', 'start a business': 'starting/', 'saturday job': 'openings',
-    'is this a scam': 'scams/', 'build an app': 'building/planning', "can't sleep": 'body/sleep', 'road signs': 'driving/', 'asking someone out': 'dating/messages', budgeting: 'budget', 'interview nerves': 'interview/',
+    'day trading': 'earning/trading', 'theory test': 'learner/theory', 'exam stress': 'mind/stress', 'first payslip': 'article:first-payslip', 'start a business': 'starting/', 'saturday job': 'openings',
+    'is this a scam': 'scams/', 'build an app': 'building/planning', "can't sleep": 'body/sleep', 'road signs': 'signs/', 'warning lights': 'car/warnings', 'driving test': 'learner/test', 'asking someone out': 'dating/messages', budgeting: 'budget', 'interview nerves': 'interview/',
     'fake photos': 'online/fakes', 'get rich quick': 'earning/riches', 'learn to code': 'building/', 'peer pressure': 'body/drugs', apprenticeship: 'openings', 'renting a flat': 'renting/finding', 'using AI well': 'machines/prompts',
   };
   assert.deepEqual(Object.keys(finds).sort(), [...IDEAS].sort());
