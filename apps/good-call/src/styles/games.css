@@ -38,7 +38,7 @@
 .game-setup legend { font-weight: 700; margin-bottom: 0.5rem; }
 .game-setup .fine { margin-top: 0.5rem; }
 .game-setup .mock { flex-direction: column; gap: 0.1rem; }
-.game-setup .mock small { font-weight: 400; font-size: var(--t-sm); color: var(--muted); }
+.game-setup .mock small { text-wrap: balance; font-weight: 400; font-size: var(--t-sm); color: var(--muted); }
 .game-clock { display: flex; gap: 0.75rem; align-items: flex-start; min-height: 2.75rem; cursor: pointer; }
 .game-clock input { flex: none; width: 1.35rem; height: 1.35rem; margin-top: 0.15rem; accent-color: var(--accent); }
 .game-clock span { display: flex; flex-direction: column; }
@@ -54,6 +54,11 @@
 .game-options { display: flex; flex-direction: column; gap: 0.65rem; }
 .game-form .opt label { height: 100%; }
 
+.game-program { padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.game-program b { font-size: var(--t-sm); }
+.game-program ol { margin: 0.4rem 0 0; padding-left: 1.6rem; }
+.game-program li { padding: 0.3rem 0 0.3rem 0.3rem; line-height: 1.45; }
+.game-program li::marker { color: var(--muted); font-weight: 700; }
 .game-table { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
 .game-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .game-table caption { padding: 0.75rem 1rem 0.3rem; text-align: left; font-weight: 700; font-size: var(--t-sm); }

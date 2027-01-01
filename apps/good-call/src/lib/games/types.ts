@@ -61,6 +61,8 @@ interface Base {
   /** What to know first, a paragraph each. */
   scene?: string[];
   table?: Table;
+  /** Lines to follow in order, each with its number. */
+  program?: { caption: string; lines: string[] };
   chart?: Chart;
   chat?: { with: string; lines: Line[] };
   /** One picture to look at, and what is in it for anyone who can't see it. */

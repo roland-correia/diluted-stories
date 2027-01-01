@@ -1,0 +1,74 @@
+// Every game on the website, played from Start to the end by real taps, with the day's mix, the week's
+// challenge and the full practice test. The app's own check (games.mjs) marks each answer against the
+// game's code; this one makes sure the website's pages play, explain, save and fit.
+//   node test/screens/website-games.mjs
+import { launch, SHOTS } from './browser.mjs';
+const W = new URL('../../../../', import.meta.url).pathname;
+await import(W + 'platform/good-call/server/scripts/website-hooks.ts');
+const X = await import(W + 'apps/good-call/src/lib/games/index.ts');
+let ok = 0;
+const bad = [];
+const check = (name, right, more = '') => {
+  right ? ok++ : bad.push(`${name}${more ? ': ' + more : ''}`);
+};
+const wide = `(()=>{const w=window.WIDTH;const o=[];for(const e of document.querySelectorAll('main *')){const r=e.getBoundingClientRect();if(!r.width||!r.height||r.right<=w+1)continue;let q=e.parentElement,s=false;while(q){if(/(auto|scroll|hidden)/.test(getComputedStyle(q).overflowX)&&q.getBoundingClientRect().right<=w+1){s=true;break}q=q.parentElement}if(!s)o.push((e.innerText||e.tagName).slice(0,40))}return [...new Set(o)].slice(0,3)})()`;
+const small = `[...document.querySelectorAll('main button, main .opt label, main summary')].filter(e=>e.checkVisibility()).filter(e=>{const r=e.getBoundingClientRect();return r.height<43.5||r.width<(e.matches('.rota-cell')?34:43.5)}).map(e=>e.innerText.slice(0,30)+' '+Math.round(e.getBoundingClientRect().width)+'x'+Math.round(e.getBoundingClientRect().height)).slice(0,3)`;
+const b = await launch();
+const list = [...X.games.map((g) => [g.id, false]), ['mix', false], ['challenge', false], ['theory', true]];
+let next = 0;
+
+async function play([id, mock], i) {
+  const name = mock ? 'mock test' : id;
+  const dark = i % 2 === 0;
+  const p = await b.page({ width: dark ? 375 : 320, height: dark ? 812 : 690, dark });
+  const fits = async (where) => {
+    for (const [what, js] of [['wider than the screen', wide], ['too small to tap', small]]) {
+      const found = await p.js(js);
+      check(`${name} ${where}: ${what}`, !found.length, JSON.stringify(found));
+    }
+  };
+  await p.go(`/games/${id}/`);
+  await fits('start');
+  await p.tap(mock ? '[data-mock]' : '[data-game-form] .btn, .game-setup .btn');
+  const answered = { any: 0, pictures: 0 };
+  for (let n = 0; n < 60; n++) {
+    await p.sleep(mock ? 20 : 60);
+    if (await p.js(`Boolean(document.querySelector('.game-end'))`)) break;
+    if (mock && n === 0) check('the mock test has its clock', await p.js(`/5[67]:\\d\\d/.test(document.querySelector('.game-time').innerText)`));
+    if (!mock || n < 6) await fits('question');
+    answered.pictures += await p.js(`(()=>{const e=document.querySelector('.game-q .game-picture');return e&&e.getBoundingClientRect().width>80&&e.getAttribute('aria-label').length>15&&e.querySelector('svg')?1:0})()`);
+    if (id === 'code') check('code shows its program', await p.js(`document.querySelectorAll('.game-program li').length>0`));
+    if (SHOTS && n === 0) await p.shot(`${SHOTS}website-${name.replace(' ', '-')}.png`);
+    const kind = await p.js(`document.querySelector('.rota')?'rota':document.querySelector('.game-q .order-item')?'order':document.querySelector('.game-q input[type=checkbox]')?'check':'choice'`);
+    if (kind === 'choice') await p.tap(`.game-q .opt:nth-of-type(${1 + (n % 2)}) label`).catch(() => p.tap('.game-q input[type=radio]'));
+    if (kind === 'check') await p.tap('.game-q .opt label');
+    if (kind === 'order') for (let k = 0; k < (await p.js(`document.querySelectorAll('.game-q .order-item').length`)); k++) await p.tap({ js: `document.querySelectorAll('.game-q .order-item')[${k}]` });
+    if (kind === 'rota') while (await p.js(`[...document.querySelectorAll('.game-actions .btn')].find(e=>e.innerText==='Check').disabled`)) await p.tap('.game-actions .btn.ghost');
+    await p.tap({ js: `[...document.querySelectorAll('.game-q .btn')].find(e=>e.checkVisibility()&&/^(Check|It all matches)$/.test(e.innerText))` });
+    check(`${name} explains`, await p.js(`document.querySelector('.game-verdict')?.innerText.length>5&&document.querySelectorAll('.game-why p, .game-why li').length>0`), 'question ' + n);
+    if (!mock || n < 6) await fits('answer');
+    answered.any++;
+    await p.tap('.game-after > .btn');
+  }
+  const length = mock ? 50 : id === 'mix' ? 5 : id === 'challenge' ? 6 : X.gameOf(id).round;
+  check(`${name} ends`, await p.js(`Boolean(document.querySelector('.game-end h2')?.innerText)`));
+  check(`${name} is as long as it should be`, mock ? answered.any === length : answered.any >= length && answered.any <= length + 2, `${answered.any}, not ${length}`);
+  if (id === 'signs' || mock) check(`${name} shows its signs`, answered.pictures >= (mock ? 14 : length), answered.pictures);
+  if (mock) check('the mock test says what would pass', await p.js(`/You need 43|That would be a pass/.test(document.querySelector('.game-end').innerText)`));
+  check(`${name} is kept`, await p.js(`Object.keys(JSON.parse(localStorage.getItem('gc-games')||'{}')).length>0`));
+  await fits('end');
+  check(`${name} errors`, !p.errors.length, p.errors.slice(0, 2).join(' | '));
+  await p.close();
+}
+await Promise.all(
+  Array.from({ length: 5 }, async () => {
+    while (next < list.length) {
+      const i = next++;
+      await play(list[i], i).catch((e) => bad.push(`${list[i][0]}: ${e.message.slice(0, 160)}`));
+    }
+  }),
+);
+console.log('passed', ok, 'failed', bad.length);
+bad.slice(0, 20).forEach((line) => console.log(' -', line));
+b.close();
+setTimeout(() => process.exit(), 300);

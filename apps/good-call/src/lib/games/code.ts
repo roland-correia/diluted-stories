@@ -4,7 +4,7 @@
 
 import { fromDraft, type Draft } from './numbers';
 import type { Random } from './random';
-import type { ChoiceQuestion, Level, Table } from './types';
+import type { ChoiceQuestion, Level } from './types';
 
 export const codeSkills: Record<string, string> = {
   order: 'One line at a time',
@@ -19,7 +19,7 @@ export const codeLevels: Record<Level, string[]> = {
   3: ['repeat', 'bug', 'choose'],
 };
 
-const program = (...lines: string[]): Table => ({ caption: 'The program', head: ['Line', 'What it says'], rows: lines.map((line, i) => [String(i + 1), line]) });
+const program = (...lines: string[]) => ({ caption: 'The program', lines });
 const START = 'X is a number that the program remembers.';
 
 const makers: Record<string, (level: Level, r: Random) => Draft> = {
@@ -32,7 +32,7 @@ const makers: Record<string, (level: Level, r: Random) => Draft> = {
     const right = middle - d;
     return {
       scene: [START],
-      table: program(`Start with X = ${a}`, ...(addFirst ? [`Add ${b} to X`, `Multiply X by ${c}`] : [`Multiply X by ${c}`, `Add ${b} to X`]), ...(d ? [`Take ${d} away from X`] : [])),
+      program: program(`Start with X = ${a}`, ...(addFirst ? [`Add ${b} to X`, `Multiply X by ${c}`] : [`Multiply X by ${c}`, `Add ${b} to X`]), ...(d ? [`Take ${d} away from X`] : [])),
       ask: 'What is X at the end?',
       right: { text: String(right), why: addFirst ? `${a} + ${b} is ${a + b}, and ${a + b} × ${c} is ${middle}${d ? `. Take away ${d}, and it is ${right}` : ''}.` : `${a} × ${c} is ${a * c}, and ${a * c} + ${b} is ${middle}${d ? `. Take away ${d}, and it is ${right}` : ''}.` },
       wrong: [
@@ -56,7 +56,7 @@ const makers: Record<string, (level: Level, r: Random) => Draft> = {
       const right = seen[3];
       return {
         scene: [START],
-        table: program(`Start with X = ${a}`, `Do this 3 times: double X, then add ${b}`),
+        program: program(`Start with X = ${a}`, `Do this 3 times: double X, then add ${b}`),
         ask: 'What is X at the end?',
         right: { text: String(right), why: `It goes ${seen.join(', ')}.` },
         wrong: [
@@ -73,7 +73,7 @@ const makers: Record<string, (level: Level, r: Random) => Draft> = {
     const right = a + add * times;
     return {
       scene: [START],
-      table: program(`Start with X = ${a}`, `Do this ${times} times: add ${add} to X`),
+      program: program(`Start with X = ${a}`, `Do this ${times} times: add ${add} to X`),
       ask: 'What is X at the end?',
       right: { text: String(right), why: `${times} lots of ${add} is ${add * times}, and it started at ${a}.` },
       wrong: [
@@ -99,7 +99,7 @@ const makers: Record<string, (level: Level, r: Random) => Draft> = {
     const right = twice ? step(first) : first;
     return {
       scene: [START],
-      table: program(`Start with X = ${a}`, `${twice ? 'Do this twice: if' : 'If'} X is more than ${limit}, take ${less} away. If not, add ${more}`),
+      program: program(`Start with X = ${a}`, `${twice ? 'Do this twice: if' : 'If'} X is more than ${limit}, take ${less} away. If not, add ${more}`),
       ask: 'What is X at the end?',
       right: { text: String(right), why: twice ? `It goes from ${a} to ${first}, and then to ${right}.` : `${a} is ${yes ? '' : 'not '}more than ${limit}, so it ${yes ? `takes ${less} away` : `adds ${more}`}.` },
       wrong: [
@@ -130,7 +130,7 @@ const makers: Record<string, (level: Level, r: Random) => Draft> = {
     const at = unit === '£' ? `£${n}` : String(n);
     return {
       scene: [want],
-      table: program(has),
+      program: program(has),
       ask: 'Which one does it get wrong?',
       right: { text: say(n), why: over ? `It should happen at ${at}, and "more than ${at}" leaves that out.` : `It shouldn't happen at ${at}, and "${at} or less" lets it in.` },
       wrong: [

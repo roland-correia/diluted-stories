@@ -393,7 +393,8 @@ test('code: run line by line, every program gives the answer that is marked righ
       else if ((found = line.match(/^(Do this twice: if|If) X is more than (\d+), take (\d+) away\. If not, add (\d+)$/))) for (let i = 0; i < (found[1] === 'If' ? 1 : 2); i++) x = x > Number(found[2]) ? x - Number(found[3]) : x + Number(found[4]);
       else assert.fail(`${q.id}: what is "${line}"?`);
     };
-    q.table.rows.forEach((row: string[]) => act(row[1]));
+    assert.ok(g.spoken(q).includes(`Line 1: ${q.program.lines[0]}.`), 'read aloud too');
+    q.program.lines.forEach((line: string) => act(line.replace(/\u00a0/g, ' ')));
     return x;
   };
   for (const q of made('code')) {
@@ -404,7 +405,7 @@ test('code: run line by line, every program gives the answer that is marked righ
       continue;
     }
     // Only one of the values should come out differently from what was asked for.
-    const [want, has] = [q.scene[0], q.table.rows[0][1]];
+    const [want, has] = [q.scene[0], q.program.lines[0]];
     const n = Number(want.match(/\d+/)![0]);
     const should = (x: number) => (/or more/.test(want) ? x >= n : x < n);
     const does = (x: number) => (/more than/.test(has) ? x > n : x <= n);
@@ -467,6 +468,7 @@ test('a mock test is 50 long whatever is missed, moves nobody\'s level, and says
   assert.deepEqual(pass.record.levels, {});
   assert.equal(pass.up.title, '43 of 50 right');
   assert.match(pass.up.text, /^That would be a pass\./);
+  assert.match(p.roundUp(pass.round.results, 'theory', true, true).text, /^That is enough to pass, but it took more than 57 minutes\./);
   const fail = play(42);
   assert.match(fail.up.text, /^You need 43 to pass\./);
   // What to go over is named by subject, and not only by game.

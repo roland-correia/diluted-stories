@@ -734,6 +734,7 @@ export function makeQuestion(game: GameId, skill: string, level: Level, seed: st
 export function spoken(q: Question): string[] {
   const out = [...(q.scene ?? [])];
   if (q.table) out.push(q.table.caption + '.', ...q.table.rows.map((row) => `${row.map((cell, i) => (i ? `${q.table!.head[i]}: ${cell}` : cell)).join(', ')}.`));
+  if (q.program) out.push(`${q.program.caption}.`, ...q.program.lines.map((line, i) => `Line ${i + 1}: ${line}.`));
   if (q.chart) out.push(...chartInWords(q.chart));
   if (q.chat) out.push(...q.chat.lines.map((line) => `${line.from === 'me' ? 'You' : q.chat!.with.split(',')[0]}: ${line.text}`));
   if (q.picture) out.push(q.picture.says);

@@ -195,6 +195,7 @@ function setUp(root: HTMLElement) {
         h('p', { class: 'kicker' }, g.name),
         ...(q.scene ?? []).map((text) => h('p', { class: 'game-scene' }, text)),
         q.table && table(q),
+        q.program && h('div', { class: 'game-program' }, h('b', {}, q.program.caption), h('ol', {}, ...q.program.lines.map((line) => h('li', {}, line)))),
         q.chart && chart(q),
         q.chat && chat(q),
         q.picture && picture(q),
@@ -446,7 +447,7 @@ function setUp(root: HTMLElement) {
 
   function finish() {
     stopClock();
-    const { title, text, strong, again } = roundUp(round.results, game, round.mock);
+    const { title, text, strong, again } = roundUp(round.results, game, round.mock, round.mock && left <= 0);
     const record = readGames();
     const list = (name: string, items: string[]) => items.length > 0 && h('div', { class: 'group' }, h('h3', {}, name), h('ul', { class: 'signs' }, ...items.map((item) => h('li', {}, item))));
     const hero = root.querySelector<HTMLTemplateElement>('[data-game-hero]')!.content.firstElementChild!.cloneNode(true) as HTMLElement;

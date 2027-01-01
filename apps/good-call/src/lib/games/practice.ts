@@ -284,7 +284,7 @@ export function explain(q: Question, given: Answer): Feedback {
 }
 
 /** What to say at the end of a round. */
-export function roundUp(results: Result[], game?: Play, mock = false): { title: string; text: string; strong: string[]; again: string[] } {
+export function roundUp(results: Result[], game?: Play, mock = false, late = false): { title: string; text: string; strong: string[]; again: string[] } {
   const label = (r: Result) => (!mock && new Set(results.map((x) => x.question.game)).size > 1 ? gameOf(r.question.game).name : gameOf(r.question.game).skills[r.question.skill]);
   const missed = [...new Set(results.filter((r) => !r.right).map(label))];
   const strong = [...new Set(results.filter((r) => r.right).map(label))].filter((name) => !missed.includes(name));
@@ -294,8 +294,8 @@ export function roundUp(results: Result[], game?: Play, mock = false): { title: 
     return { title: `${right} of ${results.length} right`, text, strong, again: missed };
   }
   if (mock) {
-    const { pass } = gameOf(game as GameId).mock!;
-    const text = right >= pass ? `That would be a pass. You need ${pass}. The real one has different questions, and film clips too.` : `You need ${pass} to pass. What you missed will come back when you play, so go over it and try again.`;
+    const { pass, seconds } = gameOf(game as GameId).mock!;
+    const text = right >= pass && late ? `That is enough to pass, but it took more than ${seconds / 60} minutes. You know it, so work on your speed.` : right >= pass ? `That would be a pass. You need ${pass}. The real one has different questions, and film clips too.` : `You need ${pass} to pass. What you missed will come back when you play, so go over it and try again.`;
     return { title: `${right} of ${results.length} right`, text, strong, again: missed };
   }
   const title = right === results.length ? 'Every one right' : right >= results.length / 2 ? 'Good practice' : 'That was a tough one';

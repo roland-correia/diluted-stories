@@ -104,6 +104,8 @@ for (const given of list.split(',')) {
           const r = await p.js(js);
           check(`${tag} ${q.kind} ${name}`, !r.length, q.id + JSON.stringify(r));
         }
+        if (q.program)
+          check(tag + ' program', await p.js(`[...document.querySelectorAll('[aria-label]')].some(e=>e.getAttribute('aria-label')===${JSON.stringify('Line 1: ' + q.program.lines[0])})`), q.id);
         if (q.picture)
           check(tag + ' picture', await p.js(`[...document.querySelectorAll('[role=img][aria-label]')].some(e=>e.getAttribute('aria-label')===${JSON.stringify(q.picture.says)}&&e.getBoundingClientRect().width>80&&e.querySelector('svg'))`), q.id);
         if (n === 0 && level !== 2)

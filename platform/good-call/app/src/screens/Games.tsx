@@ -224,7 +224,7 @@ export function GameScreen({ id }: { id: Play }) {
           </>
         }
       >
-        <End id={id} round={round.current!} inTime={record.clock && !mock ? inTime.current : null} />
+        <End id={id} round={round.current!} inTime={record.clock && !mock ? inTime.current : null} late={mock && left <= 0} />
       </Screen>
     );
 
@@ -258,6 +258,7 @@ export function GameScreen({ id }: { id: Play }) {
         </T>
       ))}
       {q.table ? <TableView table={q.table} /> : null}
+      {q.program ? <Program program={q.program} /> : null}
       {q.chart ? <ChartView chart={q.chart} /> : null}
       {q.chat ? <Talk chat={q.chat} message={q.game !== 'customers'} /> : null}
       {q.picture ? <Picture picture={q.picture} /> : null}
@@ -370,10 +371,10 @@ function Intro({ id, onMock }: { id: Play; onMock: () => void }) {
   );
 }
 
-function End({ id, round, inTime }: { id: Play; round: Round; inTime: number | null }) {
+function End({ id, round, inTime, late }: { id: Play; round: Round; inTime: number | null; late: boolean }) {
   const t = useTheme();
   const { character } = useRecord().me;
-  const { title, text, strong, again } = useMemo(() => roundUp(round.results, id, round.mock), [round, id]);
+  const { title, text, strong, again } = useMemo(() => roundUp(round.results, id, round.mock, late), [round, id, late]);
   useEffect(() => AccessibilityInfo.announceForAccessibility(`${title}. ${text}`), [title, text]);
   return (
     <>
@@ -563,6 +564,30 @@ function TableView({ table }: { table: NonNullable<GameQuestion['table']> }) {
               </T>
             ),
           )}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** Lines to follow in order, each with its number. */
+function Program({ program }: { program: NonNullable<GameQuestion['program']> }) {
+  const t = useTheme();
+  return (
+    <View style={{ borderRadius: 18, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface, paddingHorizontal: t.rem * 0.9, paddingVertical: 12, gap: 8 }}>
+      <T size="sm" w={700}>
+        {program.caption}
+      </T>
+      {program.lines.map((line, i) => (
+        <View key={line} accessible accessibilityLabel={`Line ${i + 1}: ${line}`} style={{ flexDirection: 'row', gap: 10 }}>
+          <T w={700} color={t.muted} lh={1.45}>
+            {i + 1}
+          </T>
+          <View style={{ flex: 1 }}>
+            <Inset less={t.rem * 1.8 + 2 + t.rem + 10}>
+              <T lh={1.45}>{line}</T>
+            </Inset>
+          </View>
         </View>
       ))}
     </View>
