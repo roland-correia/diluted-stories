@@ -1584,7 +1584,7 @@ export const lessons: Record<string, Lesson> = {
       },
       {
         heading: 'What the free one is for',
-        text: "GOV.UK has a free practice test, with real kinds of question. Our own games, Theory and Signs, are made from the Highway Code. We wrote the questions ourselves, so you won't meet the same ones in the test. That is the point: you have to know the rule, not the answer.",
+        text: "GOV.UK has free mock tests, and three practice film clips. Our own games, Theory and Signs, are made from the Highway Code. We wrote the questions ourselves, so you won't meet the same ones in the test. That is the point: you have to know the rule, not the answer.",
       },
     ],
     habit: { name: 'Ten a day', text: "I'll do ten theory questions on the days I have a spare five minutes, and read up on the ones I miss." },

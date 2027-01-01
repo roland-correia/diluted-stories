@@ -19,6 +19,7 @@ for (const { id } of spaces)
   X.setWords('words-' + id, cat.modules.filter(m => m.space === id).flatMap(m => (takeaways[m.key]?.words ?? []).map(word => ({ ...word, group: m.group, ages: [18] }))));
 const isGame = g => g !== 'mix' && g !== 'challenge';
 const { launch, SHOTS: out } = await import('./browser.mjs');
+const { door } = await import('./app.mjs');
 const [width, mode0, list, text = '1'] = process.argv.slice(2);
 const v = { width: +width, height: +width === 320 ? 690 : 812, dark: mode0 === 'dark', text: +text };
 let ok = 0, bad = [];
@@ -30,7 +31,7 @@ const NOW = 1767000000000;
 const wide = `(()=>{const w=window.WIDTH;const o=[];for(const e of document.querySelectorAll('body *')){const r=e.getBoundingClientRect();if(!r.width||!r.height)continue;if(r.right>w+1||r.left<-1){let q=e.parentElement,s=false;while(q){const c=getComputedStyle(q);if(/(auto|scroll|hidden)/.test(c.overflowX)&&q.getBoundingClientRect().right<=w+1){s=true;break}q=q.parentElement}if(!s)o.push((e.innerText||e.tagName).slice(0,40))}}return [...new Set(o)].slice(0,4)})()`;
 const small = `[...document.querySelectorAll('[role=button],button,[role=radio],[role=checkbox],[role=switch]')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.height&&(r.height<43.5||r.width<42)}).map(e=>(e.getAttribute('aria-label')||e.innerText).slice(0,40)+' '+Math.round(e.getBoundingClientRect().width)+'x'+Math.round(e.getBoundingClientRect().height)).slice(0,3)`;
 const clipped = `[...document.querySelectorAll('div[dir=auto]')].filter(e=>e.scrollWidth>e.clientWidth+2&&e.clientWidth>0&&getComputedStyle(e).display!=='inline').map(e=>e.innerText.slice(0,30)).slice(0,3)`;
-const by = (label, starts) => ({ js: `[...document.querySelectorAll('[role=button],button,[role=radio],[role=checkbox],[role=tab]')].filter(e=>e.getBoundingClientRect().width>0).findLast(e=>{const l=(e.getAttribute('aria-label')||e.innerText||'').trim();return ${starts ? `l.startsWith(${JSON.stringify(label)})` : `l===${JSON.stringify(label)}`}})` });
+const by = (label, starts) => ({ js: `[...document.querySelectorAll('[role=button],button,[role=radio],[role=checkbox],[role=tab],[role=link]')].filter(e=>e.getBoundingClientRect().width>0).findLast(e=>{const l=(e.getAttribute('aria-label')||e.innerText||'').trim();return ${starts ? `l.startsWith(${JSON.stringify(label)})` : `l===${JSON.stringify(label)}`}})` });
 for (const given of list.split(',')) {
   const mock = given === 'mock';
   const g = mock ? 'theory' : given;
@@ -59,7 +60,7 @@ for (const given of list.split(',')) {
         await p.sleep(150);
       }
       if (g !== 'challenge') {
-        await click(by(isGame(g) ? spaceOf(X.gameOf(g).space).name : 'Money', true));
+        await click(by(isGame(g) ? door(spaceOf(X.gameOf(g).space).name) : 'Money', true));
         await click(by('Games'));
       }
       if (given === list.split(',')[0] && level === 1 && mode === 'right') {

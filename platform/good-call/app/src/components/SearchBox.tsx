@@ -3,7 +3,7 @@
 // is used (the website's lib/ideas.ts). With reduced motion or a screen reader, one stays still.
 
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Pressable, TextInput, View, type TextInputInstance } from 'react-native';
+import { AccessibilityInfo, Platform, Pressable, TextInput, View, type TextInputInstance } from 'react-native';
 import { grown } from '../../../client/src/text-scale';
 import { useTheme } from '../theme';
 import { round, saying, typing } from '../website';
@@ -29,7 +29,8 @@ export function SearchBox({ label, placeholder, ideas = [], value, onChange }: {
       setIdea(step.text);
       timer = setTimeout(next, step.ms);
     };
-    void AccessibilityInfo.isScreenReaderEnabled().then((spoken) => {
+    // A browser can't say whether a screen reader is on, and the question is always answered yes there.
+    void (Platform.OS === 'web' ? Promise.resolve(false) : AccessibilityInfo.isScreenReaderEnabled()).then((spoken) => {
       if (over) return;
       if (t.reduced || spoken) setIdea(mine.current[0]);
       else next();

@@ -281,6 +281,15 @@ const jobs = {
     const p = await a.open(opt);
     await p.click('Search');
     await p.sleep(200);
+    // Ideas are typed out in the empty box for one round, so this looks before anything else does.
+    const says = () => p.js(`document.querySelector('input').placeholder`);
+    const seen = new Set();
+    // A finished idea rests for about two seconds, so look for longer than that.
+    for (let i = 0; i < 40 && seen.size < 3; i++) {
+      seen.add(await says());
+      await p.sleep(150);
+    }
+    check('ideas are typed out', seen.size >= 3 && [...seen].every(x => x.startsWith('Try ')), [...seen].join('|'));
     await look(p, 'search');
     const wall = E.shelves(() => true).flatMap(shelf => shelf.tiles);
     // A tile is read out with the line under its name.
@@ -299,14 +308,7 @@ const jobs = {
       await p.click('Search');
       await p.sleep(200);
     }
-    // Ideas are typed out in the empty box, until it is used.
-    const says = () => p.js(`document.querySelector('input').placeholder`);
-    const seen = new Set();
-    for (let i = 0; i < 12; i++) {
-      seen.add(await says());
-      await p.sleep(150);
-    }
-    check('ideas are typed out', seen.size >= 3 && [...seen].every(x => x.startsWith('Try ')), [...seen].join('|'));
+    // Using it holds the idea that is there.
     await p.tap('input');
     const held = await says();
     await p.sleep(700);

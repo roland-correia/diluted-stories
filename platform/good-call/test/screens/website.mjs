@@ -275,7 +275,8 @@ await Promise.all([
     ok(tiles.some(x => x.includes('/spaces/skills/')) && !tiles.some(x => x.includes('/spaces/parenting/')), 'Skills is there, and Parenting has its own door');
     const says = () => p.js(`document.querySelector('[data-search]').placeholder`);
     const seen = new Set();
-    for (let i = 0; i < 12; i++) {
+    // A finished idea rests for about two seconds, so look for longer than that.
+    for (let i = 0; i < 40 && seen.size < 3; i++) {
       seen.add(await says());
       await p.sleep(150);
     }

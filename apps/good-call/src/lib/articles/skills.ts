@@ -267,7 +267,7 @@ export const skills: Article[] = [
       },
       {
         heading: 'When, and how much',
-        text: ['You can take it from the day you turn 17. It is 16 if you get the higher rate of the mobility part of PIP. You need a provisional licence first, which is £34 online.', 'The theory test is £23, and the driving test is £62 on a weekday. These are for England, Scotland and Wales. Northern Ireland has its own.'],
+        text: ['You can take it from the day you turn 17. It is 16 if you get the higher rate of the mobility part of PIP, a disability benefit. You need a provisional licence first, which is £34 online.', 'The theory test is £23, and the driving test is £62 on a weekday. These are for England, Scotland and Wales. Northern Ireland has its own.'],
       },
       {
         heading: 'What is free',
