@@ -60,7 +60,7 @@ export const bays: Bay[] = [
     id: 'outside',
     name: 'Outside',
     looks: 'A small pink car from the side, in a garage',
-    spots: { boot: [42, 94], fuel: [57, 140], tyres: [82, 192], seats: [146, 96], mirrors: [188, 118], windscreen: [204, 78], lights: [284, 136], brakes: [238, 180] },
+    spots: { boot: [54, 92], fuel: [57, 140], tyres: [82, 192], seats: [146, 96], mirrors: [188, 118], windscreen: [204, 78], lights: [284, 136], brakes: [238, 180] },
     parts: [
       {
         id: 'tyres',

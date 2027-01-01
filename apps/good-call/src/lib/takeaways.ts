@@ -913,7 +913,7 @@ export const takeaways: Record<string, Takeaways> = {
   },
   'routes/changing': {
     words: [
-      { term: 'Sunk cost', meaning: 'What you have already spent and can not get back. It should not decide what you do next.' },
+      { term: 'Sunk cost', meaning: 'What you have already spent and can\'t get back. It should not decide what you do next.' },
       { term: 'Transfer', meaning: 'Moving to another subject, or another place, without starting from nothing.' },
     ],
     learned: [

@@ -134,7 +134,7 @@ const clips: Clip[] = [
     },
   },
   {
-    id: 'side-road', level: 2, skill: 'cars', scene: 'There is a road on the left that you can not see into.',
+    id: 'side-road', level: 2, skill: 'cars', scene: 'There is a road on the left that you can\'t see into.',
     from: 3.25, to: 6,
     what: 'A car came out of the side road without stopping.', act: 'Ease off near any side road, and have your foot over the brake.',
     clue: 'The front of it came past the hedge, and it was not slowing down.', at: 4, ring: [49, -5.8, 0.7, 26],
@@ -187,9 +187,9 @@ const clips: Clip[] = [
     },
   },
   {
-    id: 'pushchair', level: 3, skill: 'people', scene: 'There is a van parked on the left. You can not see past it.',
+    id: 'pushchair', level: 3, skill: 'people', scene: 'There is a van parked on the left. You can\'t see past it.',
     from: 3, to: 5.75,
-    what: 'Somebody was crossing from behind the van, with a pushchair in front of them.', act: 'Slow down for anything that you can not see round. Move out a little, if it is clear.',
+    what: 'Somebody was crossing from behind the van, with a pushchair in front of them.', act: 'Slow down for anything that you can\'t see round. Move out a little, if it is clear.',
     clue: 'The front of the pushchair came out first. They could not see you yet.', at: 3.5, ring: [47.5, -1.4, 0.5, 25],
     drive: {
       seconds: 9, speed: [[0, 6.5], [5.5, 6.5], [7, 0], [9, 0]],
@@ -286,7 +286,7 @@ const stills: Still[] = [
     says: 'A big lorry has stopped on the left to collect the bins. Somebody in a bright jacket is on the other side of the road.',
     best: ['Somebody walks out from in front of the lorry', "They're busy, and they can't see you past it. You can't see them, either."],
     wrong: [['The lorry reverses quickly', 'It would go slowly, and you would hear it beep.'], ['The lights ahead turn green', 'There are none here.']],
-    tip: 'If you can not see round it, think that somebody is there.',
+    tip: 'If you can\'t see round it, think that somebody is there.',
   },
   {
     id: 'puddle', level: 2, skill: 'bikes',
@@ -309,7 +309,7 @@ const stills: Still[] = [
     things: inOrder(street(HERE, { skip: [18, 34] }), dashes(HERE), sideRoad(22), hedge({ far: 19, side: -9 }), carBack('#c56a5a')({ far: 12, side: 0 }), blink('left')({ far: 11.9, side: 0 })),
     says: 'The car in front is going slowly. Its left indicator has been on past two turnings. There is another one on the left.',
     best: ['It brakes hard, or turns, without much warning', "The driver may be lost, or looking for a number on a door. Leave a bigger gap."],
-    wrong: [['It turns left here, for certain', 'It has gone past two already, so you can not be sure.'], ['It speeds up, as it has seen you', "It's looking for a place, and not at you."]],
+    wrong: [['It turns left here, for certain', 'It has gone past two already, so you can\'t be sure.'], ['It speeds up, as it has seen you', "It's looking for a place, and not at you."]],
     tip: 'Slow, and not sure: give them room.',
   },
   {
