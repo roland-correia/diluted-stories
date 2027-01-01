@@ -164,6 +164,16 @@ export const stages: Stage[] = [
     changed: 'Three new spaces. Wellbeing has stress, sleep, asking for help and first aid. Business takes an idea from a first sale to paying tax. Media is about sources, AI, adverts and what a feed is doing. Each one has its own games and articles.',
     why: 'We looked at what young people say they need, and what they are rarely taught. Many want to work for themselves. One in seven people aged 10 to 19 has a mental health condition, says the World Health Organization. And in the UK, most children now use AI. The banners got shorter, so that more spaces still fit without a long scroll.',
   },
+  {
+    date: '2027-01-01',
+    title: 'Skills for real life',
+    shots: [
+      { file: 'm18-skills', alt: 'The Skills space, with a friendly robot on the AI group and a list of its modules.' },
+      { file: 'm18-signs', alt: 'A game about road signs: a triangle pointing down, with a red edge and the words Give way, and three answers to choose from.' },
+    ],
+    changed: 'A new space, Skills: using AI well, teaching yourself, building something of your own, and driving, with a mock theory test. Money now covers day trading, and programmes that promise to make you rich. The search box types out ideas, and Parenting has its own way in.',
+    why: 'Day trading looks easy in a short video, so we show what happened when researchers counted. AI changes quickly, and knowing when to leave it out lasts longer than knowing one tool. An empty search box only helps people who know what to ask. And Good Call is for young people first, so Parenting moved out of their way.',
+  },
 ];
 
 export const lessons: { title: string; text: string }[] = [

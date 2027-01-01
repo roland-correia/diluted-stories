@@ -4,7 +4,7 @@
 
 import { groupArt, sectionArt } from './group-art';
 import { sets, type SetId } from './site';
-import { channels, spaces, type ChannelId, type SpaceId } from './spaces';
+import { channels, mainSpaces, type ChannelId, type SpaceId } from './spaces';
 
 export interface Tile {
   id: string;
@@ -27,6 +27,7 @@ const sections: [SpaceId, 'games' | 'library' | 'opportunities', string][] = [
   ['money', 'library', 'Every known scam, explained'],
   ['work', 'games', "Practice for employers' tests"],
   ['work', 'opportunities', 'Jobs, training and more'],
+  ['skills', 'games', 'Theory test, signs and AI'],
   ['business', 'games', 'Prices, costs and decisions'],
   ['media', 'games', 'Charts, adverts and headlines'],
 ];
@@ -43,4 +44,4 @@ export interface Shelf {
 
 /** The tiles someone can open, by space, in the order Home has the spaces. */
 export const shelves = (shown: (tile: Tile) => boolean): Shelf[] =>
-  spaces.map(({ id }) => ({ space: id, tiles: all.filter((tile) => tile.space === id && shown(tile)) })).filter((shelf) => shelf.tiles.length > 0);
+  mainSpaces.map(({ id }) => ({ space: id, tiles: all.filter((tile) => tile.space === id && shown(tile)) })).filter((shelf) => shelf.tiles.length > 0);

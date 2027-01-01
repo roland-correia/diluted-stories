@@ -5,7 +5,7 @@
 // Anyone can switch off a section they are not interested in (under Aa, "Sections").
 // The choice is kept in gc-settings as `off`, a list of section ids.
 
-export type SpaceId = 'relationships' | 'wellbeing' | 'money' | 'work' | 'business' | 'media' | 'parenting' | 'equality';
+export type SpaceId = 'relationships' | 'wellbeing' | 'money' | 'work' | 'skills' | 'business' | 'media' | 'equality' | 'parenting';
 export type ChannelId = 'games' | 'articles' | 'opportunities' | 'library' | 'community';
 
 export interface Channel {
@@ -65,6 +65,8 @@ export interface Space {
   note?: string;
   /** What the community is for, once it opens. Adults only. */
   community?: string;
+  /** For other people than the rest: left off Home, Search's topics and the week's picks. It has its own way in, from the parents' page. */
+  apart?: boolean;
 }
 
 export const spaces: Space[] = [
@@ -93,7 +95,7 @@ export const spaces: Space[] = [
   {
     id: 'money',
     name: 'Money',
-    blurb: 'Budgeting, renting, betting and scams',
+    blurb: 'Budgeting, renting, trading and scams',
     colour: { light: '#8a5a00', dark: '#f2bd57' },
     banner: { back: '#ffc845', ink: '#2b1d00', light: '#ffd878', deep: '#f0b01f' },
     icon: '<path d="M12 3.5l7 2.8v5.2c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6.3z"/><path d="M14.2 9.3c-.4-.8-1.2-1.2-2.1-1.2-1.3 0-2.2.9-2.2 2.2v4.5M8.8 12h4M8.8 14.8h5.6"/>',
@@ -115,6 +117,17 @@ export const spaces: Space[] = [
     community: 'Applying, being turned down, starting again and settling in.',
   },
   {
+    id: 'skills',
+    name: 'Skills',
+    blurb: 'AI, teaching yourself, building and driving',
+    colour: { light: '#a8431a', dark: '#ffab8c' },
+    banner: { back: '#ff9166', ink: '#331002', light: '#ffae8d', deep: '#f0764a' },
+    icon: '<path d="M13.2 3.5L5.5 13.4h5.2l-1 7.1 8.3-10.4h-5.4z"/>',
+    minAge: 13,
+    channels: ['games', 'articles'],
+    note: 'AI tools change quickly, so check what yours does today. Driving follows the Highway Code, which is for England, Scotland and Wales.',
+  },
+  {
     id: 'business',
     name: 'Business',
     blurb: 'Your own idea: test it, price it and run it',
@@ -128,25 +141,13 @@ export const spaces: Space[] = [
   {
     id: 'media',
     name: 'Media',
-    blurb: 'News, AI, adverts and what to believe',
+    blurb: 'News, adverts and what to believe',
     colour: { light: '#8c2f83', dark: '#f0a9e6' },
     banner: { back: '#f2a3e4', ink: '#30082b', light: '#f8c3ef', deep: '#e07fd0' },
     icon: '<path d="M8 5.5h12v11a2 2 0 0 1-2 2H6"/><path d="M4 9h4v7.5a2 2 0 0 1-4 0z"/><path d="M11 9h6M11 12h6M11 15h3.5"/>',
     minAge: 13,
     channels: ['games', 'articles'],
     note: "The rules on adverts, reviews and subscriptions are the UK's. Everything else works anywhere.",
-  },
-  {
-    id: 'parenting',
-    name: 'Parenting',
-    blurb: 'Newborn to teens, and looking after yourself',
-    colour: { light: '#a8461f', dark: '#f7a27c' },
-    banner: { back: '#c4461c', ink: '#ffffff', light: '#d96a43', deep: '#a53a16' },
-    icon: '<circle cx="9" cy="7.5" r="3"/><path d="M3.5 19c.3-3.6 2.5-5.7 5.5-5.7 1.3 0 2.5.4 3.4 1.2"/><circle cx="16.5" cy="13" r="2.2"/><path d="M12.8 20c.3-2.2 1.7-3.4 3.7-3.4s3.4 1.2 3.7 3.4"/>',
-    minAge: 18,
-    channels: ['games', 'articles', 'community'],
-    note: "General guidance, not medical advice. If you are worried about your child's health, call NHS 111. In an emergency, call 999.",
-    community: 'The hard parts of raising children, with people who know them.',
   },
   {
     id: 'equality',
@@ -159,7 +160,23 @@ export const spaces: Space[] = [
     channels: ['games', 'articles'],
     note: 'Describes racist remarks and behaviour. No slurs are repeated.',
   },
+  {
+    id: 'parenting',
+    name: 'Parenting',
+    blurb: 'Newborn to teens, and looking after yourself',
+    colour: { light: '#a8461f', dark: '#f7a27c' },
+    banner: { back: '#c4461c', ink: '#ffffff', light: '#d96a43', deep: '#a53a16' },
+    icon: '<circle cx="9" cy="7.5" r="3"/><path d="M3.5 19c.3-3.6 2.5-5.7 5.5-5.7 1.3 0 2.5.4 3.4 1.2"/><circle cx="16.5" cy="13" r="2.2"/><path d="M12.8 20c.3-2.2 1.7-3.4 3.7-3.4s3.4 1.2 3.7 3.4"/>',
+    minAge: 18,
+    apart: true,
+    channels: ['games', 'articles', 'community'],
+    note: "General guidance, not medical advice. If you are worried about your child's health, call NHS 111. In an emergency, call 999.",
+    community: 'The hard parts of raising children, with people who know them.',
+  },
 ];
+
+/** The spaces to choose from: everyone's, without the ones that are apart. */
+export const mainSpaces: Space[] = spaces.filter((space) => !space.apart);
 
 export const spaceOf = (id: SpaceId): Space => spaces.find((space) => space.id === id)!;
 

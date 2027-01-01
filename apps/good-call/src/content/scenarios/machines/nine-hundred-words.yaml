@@ -1,0 +1,21 @@
+set: machines
+category: prompts
+order: 2
+minAge: 13
+title: "Nine hundred words"
+topic: "Asking for the right size"
+draft: false
+scene: desk
+situation: "You ask what inflation is. You get 900 words, with six headings."
+question: "What is the best call?"
+options:
+  - text: "Read it quickly, and pick out what you can."
+    call: okay
+    why: "You'd get some of it. You asked because you don't know the subject, so it's hard to tell which part matters."
+  - text: "Ask for it again in four sentences, with one example from a shop."
+    call: best
+    why: "Say how long, how hard and what kind of example. You can always ask it to go further once the short one makes sense."
+  - text: "Copy it into your notes. It's all there."
+    call: risky
+    why: "It's all there, and none of it is in your head. Notes you don't understand are only a longer thing to forget."
+principle: "Ask for the size you can use."

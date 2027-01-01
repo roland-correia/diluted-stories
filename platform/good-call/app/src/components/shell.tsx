@@ -629,7 +629,7 @@ export function Footer() {
         {links.map(([label, url]) => link(label, () => openLink(url), 'opens in your browser'))}
       </View>
       <T size="sm" color={t.muted} align="center">
-        © 2026 Good Call, by{' '}
+        © {new Date().getFullYear()} Good Call, by{' '}
         <T size="sm" color={t.muted} link style={{ textDecorationLine: 'underline' }} onPress={() => openLink('https://dilutedstories.com/')}>
           Diluted Stories
         </T>

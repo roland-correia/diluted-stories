@@ -12,11 +12,12 @@ const runs = [
   ['Website: every page, at three sizes', 'pages.mjs'],
   ['Website: a first visit, a teenager, old addresses', 'website.mjs'],
   ["Website: the reader's own text up to twice its size, on phones", 'website-large.mjs'],
+  ['Website: every game, played to the end', 'website-games.mjs'],
   ['App: every space, tab, article, opportunity, scam and setting (375, dark)', 'spaces.mjs', '375', 'd', everything],
   ['App: every space, tab, article, opportunity, scam and setting (320, light)', 'spaces.mjs', '320', 'l', everything],
   ...['0/3', '1/3', '2/3'].map((shard) => [`App: every module, start to finish (375, dark, part ${shard})`, 'spaces.mjs', '375', 'd', 'modules', shard]),
   ...['0/3', '1/3', '2/3'].map((shard) => [`App: every module, start to finish (320, light, part ${shard})`, 'spaces.mjs', '320', 'l', 'modules', shard]),
-  ...['patterns,numbers', 'checking,reading,mix', 'rota,inbox', 'customers,interview', 'emails,budget,challenge', 'deals,payslip', 'detective,signals,safety', 'odds,profit', 'founder,reframe,rescue', 'fairness,words-relationships,words-money', 'words-work,words-parenting,words-equality', 'words-wellbeing,words-business,words-media', 'charts,labels,headlines'].flatMap((games) => [
+  ...['patterns,numbers', 'checking,reading,mix', 'rota,inbox', 'customers,interview', 'emails,budget,challenge', 'deals,payslip', 'detective,signals,safety', 'odds,profit', 'founder,reframe,rescue', 'fairness,words-relationships,words-money', 'words-work,words-parenting,words-equality', 'words-wellbeing,words-business,words-media', 'charts,labels,headlines', 'theory,signs', 'stopping,code', 'trades,pitch', 'handover,words-skills', 'mock'].flatMap((games) => [
     [`App: games, every level, right and wrong: ${games} (375, dark)`, 'games.mjs', '375', 'dark', games],
     [`App: games, every level, right and wrong: ${games} (320, light)`, 'games.mjs', '320', 'light', games],
     [`App: games with the phone's own text at twice its size: ${games} (320, light)`, 'games.mjs', '320', 'light', games, '2'],

@@ -1,0 +1,21 @@
+set: building
+category: sharing
+order: 2
+minAge: 13
+title: "Name, phone, birthday"
+topic: "Asking for less"
+draft: false
+scene: school
+situation: "Your quiz asks for a name, a phone number and a birthday before it starts. You only need something to put on the scoreboard."
+question: "What is the best call?"
+options:
+  - text: "Ask for a nickname, and nothing else."
+    call: best
+    why: "What you don't collect, you can't lose, and nobody has to trust you with it. UK law says to take only what you need, too."
+  - text: "Keep all three. They might come in useful."
+    call: risky
+    why: "\"Might be useful\" is how people's birthdays end up in the wrong hands. If it leaks, you'd have to tell them."
+  - text: "Keep them, and let people leave them blank."
+    call: okay
+    why: "Kinder, and some will fill them in because the box is there. You'd have to look after those."
+principle: "Ask for the least you can."

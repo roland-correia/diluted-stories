@@ -38,6 +38,7 @@ const groups = [...new Set(labelled.map((module) => module.set))].map((set) => (
   </div>
   <OnThisPage
     sections={[
+      { id: 'you-title', name: 'For you' },
       { id: 'see-title', name: 'See it yourself' },
       { id: 'judged-title', name: 'How answers are judged' },
       { id: 'withdraw-title', name: 'Sex education and withdrawal' },
@@ -47,6 +48,14 @@ const groups = [...new Set(labelled.map((module) => module.set))].map((set) => (
   />
 
   <div class="longform">
+    <section class="page-section prose" aria-labelledby="you-title">
+      <h2 id="you-title">For you</h2>
+      <p>
+        <a href={href('/spaces/parenting/')}>Parenting</a> is the part of Good Call for you: newborns to teenagers, and looking after
+        yourself. It is for people aged 18 and over, so it is kept apart from what young people see.
+      </p>
+    </section>
+
     <section class="page-section prose" aria-labelledby="see-title">
       <h2 id="see-title">See it yourself</h2>
       <p>

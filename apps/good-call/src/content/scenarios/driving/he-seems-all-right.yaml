@@ -1,0 +1,21 @@
+set: driving
+category: focus
+order: 2
+minAge: 13
+title: "He seems all right"
+topic: "Getting in with someone"
+draft: false
+scene: street
+situation: "It's late. Your friend's older brother offers you both a lift home. He's had \"a couple\", and he seems all right."
+question: "What is the best call?"
+options:
+  - text: "Ask him if he's sure he's OK to drive."
+    call: okay
+    why: "He'll say yes. Drink makes people feel more sure of themselves, and worse at driving."
+  - text: "Get in. It's only ten minutes."
+    call: risky
+    why: "Most of it will be roads he knows, so he'll be relaxed. Any amount of alcohol makes someone slower to react."
+  - text: "Say no, and ring home."
+    call: best
+    why: "It might be an awkward call. Nobody who loves you would rather you had got in the car. Keep your friend with you if you can, and say you feel sick if that's easier."
+principle: "You can always say no to a lift."

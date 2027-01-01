@@ -35,6 +35,7 @@ import {
   levelOf,
   levels,
   mixGames,
+  mockText,
   Round,
   roundUp,
   setLevel,
@@ -47,6 +48,7 @@ import {
   type CheckQuestion,
   type Feedback,
   type Figure,
+  type GameId,
   type GameQuestion,
   type Level,
   type OrderQuestion,
@@ -105,14 +107,16 @@ export function GameScreen({ id }: { id: Play }) {
   const [draft, setDraft] = useState<Draft | null>(null);
   const [done, setDone] = useState<Done | null>(null);
   const [left, setLeft] = useState(0);
-  const running = phase === 'play' && !done && record.clock;
+  const mock = phase !== 'intro' && Boolean(round.current?.mock);
+  const running = phase === 'play' && !done && (mock || record.clock);
 
   useEffect(() => stopSpeaking, []);
 
   // The clock, when it is on. It waits while the app is in the background.
   useEffect(() => {
     if (!running || !q) return;
-    setLeft(gameOf(q.game).seconds);
+    // A practice test has one clock for all of it, which stops while you read the answer.
+    if (!round.current?.mock) setLeft(gameOf(q.game).seconds);
     const timer = setInterval(() => {
       if (AppState.currentState === 'background') return;
       setLeft((s) => {
@@ -123,9 +127,10 @@ export function GameScreen({ id }: { id: Play }) {
     return () => clearInterval(timer);
   }, [running, q]);
 
-  function start() {
+  function start(asMock = false) {
     if (id !== 'mix' && id !== 'challenge' && isWords(id)) setWords(id, wordsOf(gameOf(id).space));
-    round.current = new Round(id, getRecord().games, dayKey(), String(Date.now()));
+    round.current = new Round(id, getRecord().games, dayKey(), String(Date.now()), new Date(), asMock);
+    if (asMock) setLeft(gameOf(id as GameId).mock!.seconds);
     inTime.current = 0;
     next();
   }
@@ -190,7 +195,7 @@ export function GameScreen({ id }: { id: Play }) {
         <View style={{ flex: 1 }} />
       )}
       {running ? (
-        <T size="sm" w={700} accessibilityLabel={left ? `${left} seconds left` : "Time's up"}>
+        <T size="sm" w={700} accessibilityLabel={left ? (mock ? `${Math.ceil(left / 60)} minutes left` : `${left} seconds left`) : "Time's up"}>
           {left ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : "Time's up"}
         </T>
       ) : null}
@@ -202,8 +207,8 @@ export function GameScreen({ id }: { id: Play }) {
   if (!allowed || !shows('games')) return <Screen header={bar}>{allowed ? <SectionOff id="games" /> : <NotForYou free={false} />}</Screen>;
   if (phase === 'intro')
     return (
-      <Screen key="intro" header={bar} footer={<Button label="Start" onPress={start} />}>
-        <Intro id={id} />
+      <Screen key="intro" header={bar} footer={<Button label="Start" onPress={() => start()} />}>
+        <Intro id={id} onMock={() => start(true)} />
       </Screen>
     );
   if (phase === 'end' || !q || !draft)
@@ -213,13 +218,13 @@ export function GameScreen({ id }: { id: Play }) {
         header={bar}
         footer={
           <>
-            <Button label="Play again" onPress={start} />
+            <Button label={mock ? 'Try again' : 'Play again'} onPress={() => start(mock)} />
             {id === 'challenge' ? <Button kind="secondary" label={`Play ${gameOf(challengeOf().game).name}`} onPress={() => nav.replace({ name: 'game', id: challengeOf().game })} /> : null}
             <Button kind="secondary" label={id === 'challenge' ? 'Back to Home' : 'Choose another game'} onPress={back} />
           </>
         }
       >
-        <End id={id} round={round.current!} inTime={record.clock ? inTime.current : null} />
+        <End id={id} round={round.current!} inTime={record.clock && !mock ? inTime.current : null} late={mock && left <= 0} />
       </Screen>
     );
 
@@ -253,8 +258,10 @@ export function GameScreen({ id }: { id: Play }) {
         </T>
       ))}
       {q.table ? <TableView table={q.table} /> : null}
+      {q.program ? <Program program={q.program} /> : null}
       {q.chart ? <ChartView chart={q.chart} /> : null}
       {q.chat ? <Talk chat={q.chat} message={q.game !== 'customers'} /> : null}
+      {q.picture ? <Picture picture={q.picture} /> : null}
       {q.figures ? <Figures figures={q.figures} /> : null}
       {q.kind === 'rota' ? <Bullets items={q.clues.map((c) => c.text)} /> : null}
       <View style={{ gap: t.rem * 0.65 }}>
@@ -298,7 +305,7 @@ export function GameScreen({ id }: { id: Play }) {
 
 // ---------------------------------------------------------------- before and after
 
-function Intro({ id }: { id: Play }) {
+function Intro({ id, onMock }: { id: Play; onMock: () => void }) {
   const t = useTheme();
   const { byKey } = useLibrary();
   const record = useRecord().games;
@@ -329,6 +336,14 @@ function Intro({ id }: { id: Play }) {
         />
       ) : null}
       <Toggle label="Use a clock" hint="You can carry on if time runs out." value={record.clock} onChange={(clock) => saveGames({ ...record, clock })} />
+      {game?.mock ? (
+        <View style={{ gap: t.rem * 0.4 }}>
+          <Button kind="secondary" label="Mock test" onPress={onMock} />
+          <T size="sm" color={t.muted}>
+            {mockText(game)}
+          </T>
+        </View>
+      ) : null}
       {id === 'mix' ? (
         <Group title="In today's mix">
           {mixGames(record, dayKey()).map((item) => (
@@ -351,15 +366,15 @@ function Intro({ id }: { id: Play }) {
           ))}
         </Disclosure>
       ) : null}
-      {game && note && ['wellbeing', 'money', 'business', 'media', 'parenting'].includes(space) ? <Fine>{note}</Fine> : null}
+      {game && note && ['wellbeing', 'money', 'skills', 'business', 'media', 'parenting'].includes(space) ? <Fine>{note}</Fine> : null}
     </>
   );
 }
 
-function End({ id, round, inTime }: { id: Play; round: Round; inTime: number | null }) {
+function End({ id, round, inTime, late }: { id: Play; round: Round; inTime: number | null; late: boolean }) {
   const t = useTheme();
   const { character } = useRecord().me;
-  const { title, text, strong, again } = useMemo(() => roundUp(round.results, id), [round, id]);
+  const { title, text, strong, again } = useMemo(() => roundUp(round.results, id, round.mock, late), [round, id, late]);
   useEffect(() => AccessibilityInfo.announceForAccessibility(`${title}. ${text}`), [title, text]);
   return (
     <>
@@ -458,6 +473,15 @@ function Drawing({ figure, size, color }: { figure: Figure; size?: number; color
   );
 }
 
+/** A road sign or a line on the road, in its own colours on any background. */
+function Picture({ picture }: { picture: NonNullable<GameQuestion['picture']> }) {
+  return (
+    <View accessible accessibilityRole="image" accessibilityLabel={picture.says} style={{ width: '60%', maxWidth: 176, aspectRatio: 1, alignSelf: 'center' }}>
+      <SvgXml xml={picture.svg} width="100%" height="100%" />
+    </View>
+  );
+}
+
 function Figures({ figures: { items } }: { figures: { items: Figure[]; grid: boolean } }) {
   const t = useTheme();
   const box = { width: '31%', aspectRatio: 1, borderRadius: 12, alignItems: 'center', justifyContent: 'center' } as const;
@@ -540,6 +564,30 @@ function TableView({ table }: { table: NonNullable<GameQuestion['table']> }) {
               </T>
             ),
           )}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** Lines to follow in order, each with its number. */
+function Program({ program }: { program: NonNullable<GameQuestion['program']> }) {
+  const t = useTheme();
+  return (
+    <View style={{ borderRadius: 18, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface, paddingHorizontal: t.rem * 0.9, paddingVertical: 12, gap: 8 }}>
+      <T size="sm" w={700}>
+        {program.caption}
+      </T>
+      {program.lines.map((line, i) => (
+        <View key={line} accessible accessibilityLabel={`Line ${i + 1}: ${line}`} style={{ flexDirection: 'row', gap: 10 }}>
+          <T w={700} color={t.muted} lh={1.45}>
+            {i + 1}
+          </T>
+          <View style={{ flex: 1 }}>
+            <Inset less={t.rem * 1.8 + 2 + t.rem + 10}>
+              <T lh={1.45}>{line}</T>
+            </Inset>
+          </View>
         </View>
       ))}
     </View>

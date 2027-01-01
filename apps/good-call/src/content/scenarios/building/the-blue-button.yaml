@@ -1,0 +1,21 @@
+set: building
+category: planning
+order: 4
+minAge: 13
+title: "The blue button"
+topic: "One change at a time"
+draft: false
+scene: desk
+situation: "Your page works. You ask AI to make a button blue. The button is blue, and now the menu has gone."
+question: "What is the best call?"
+options:
+  - text: "Ask it to put the menu back."
+    call: okay
+    why: "It might bring back a different menu. You can end up going round in circles, a little further from what worked each time."
+  - text: "Go back to the copy that worked, and ask for the button and nothing else."
+    call: best
+    why: "Save a copy every time it works, and you can always go back. Say what it mustn't touch, as well as what it should."
+  - text: "Carry on. You can sort the menu out at the end."
+    call: risky
+    why: "By the end there'll be five things broken, and you won't know which change broke which."
+principle: "Save it when it works. Change one thing."

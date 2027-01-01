@@ -1,0 +1,21 @@
+set: machines
+category: prompts
+order: 1
+minAge: 13
+title: "\"Make it better\""
+topic: "Saying what you want"
+draft: false
+scene: bedroom
+situation: "You paste a message for a Saturday job into a chatbot and type \"make it better\". It comes back long and full of words like \"passionate\". It could be about anybody."
+question: "What is the best call?"
+options:
+  - text: "Tell it who will read it, and what to say about you."
+    call: best
+    why: "\"Better\" could mean anything. Who it's for and what it has to do are the two things that only you know."
+  - text: "Send it. It sounds more professional than you would."
+    call: risky
+    why: "It sounds like everyone else who typed the same thing. The manager has read it ten times today."
+  - text: "Say \"no, better than that\" and see what comes back."
+    call: okay
+    why: "You'll get a different one, and it may be nicer. It still has to guess what you meant."
+principle: "It can't aim at something you haven't told it about."

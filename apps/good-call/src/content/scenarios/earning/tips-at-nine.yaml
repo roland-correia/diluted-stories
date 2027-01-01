@@ -1,0 +1,21 @@
+set: earning
+category: trading
+order: 3
+minAge: 13
+title: "Tips at nine"
+topic: "Selling signals"
+draft: false
+scene: bedroom
+situation: "For £30 a month, a man on a messaging app tells 400 people what to buy and sell each morning. He posts a picture of every win."
+question: "What do you notice?"
+options:
+  - text: "He might be right more often than he's wrong."
+    call: okay
+    why: "He might. You'd want to see every tip he gave, losses too. He only shows you the wins."
+  - text: "He's sharing what made him rich."
+    call: risky
+    why: "400 people at £30 each is £12,000 a month. That money comes in whether the tips work or not."
+  - text: "He gets paid, whatever happens to the people who follow him."
+    call: best
+    why: "His £12,000 a month doesn't depend on being right. The UK's money regulator has warned about people selling trading tips on social media, and some have been arrested."
+principle: "Notice who gets paid when you lose."

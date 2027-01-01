@@ -1,0 +1,21 @@
+set: driving
+category: learning
+order: 3
+minAge: 16
+title: "Your cousin offers"
+topic: "Practising with family"
+draft: false
+scene: road
+situation: "Your cousin is 20, and passed her test last year. She says she'll take you out to practise in her car."
+question: "What is the best call?"
+options:
+  - text: "Thank her, and ask someone of 21 or over who has had a licence for three years."
+    call: best
+    why: "That's the law for whoever sits beside a learner. You need to be insured on the car as well, with L plates on the front and back."
+  - text: "Say yes, if you can get insured on her car."
+    call: okay
+    why: "You do need insurance. She's too young to be with you, though, and that could make the insurance worth nothing."
+  - text: "Say yes, and stay on quiet roads."
+    call: risky
+    why: "A quiet road is still a road. Without the right person beside you, you'd be driving on your own in the eyes of the law."
+principle: "21 or over, three years, L plates, insured. All four."

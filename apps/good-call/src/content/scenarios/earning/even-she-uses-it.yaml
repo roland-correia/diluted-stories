@@ -1,0 +1,21 @@
+set: earning
+category: gurus
+order: 3
+minAge: 13
+title: "Even she uses it"
+topic: "Famous faces"
+draft: false
+scene: living
+situation: "A singer you love has posted about a private \"wealth group\". It's £45 a month. She says it changed how she thinks about money."
+question: "What is the best call?"
+options:
+  - text: "Join. She wouldn't put her name to something bad."
+    call: risky
+    why: "Famous people are paid to talk about things they may never have used. Sometimes the video isn't even them: voices and faces can be faked."
+  - text: "Look up who runs the group, and what she gets for posting."
+    call: best
+    why: "She's good at singing. That tells you nothing about the people taking the £45. Check the company, as you would if a stranger had told you."
+  - text: "Join for one month, to see what it's like."
+    call: okay
+    why: "It limits what you can lose, if you remember to cancel. You'd still be paying to find out something that you could look up."
+principle: "Trust her songs. Check her adverts."

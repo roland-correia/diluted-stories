@@ -1,0 +1,21 @@
+set: building
+category: sharing
+order: 1
+minAge: 13
+title: "The key in the code"
+topic: "Secret keys"
+draft: false
+scene: desk
+situation: "You put your project online for everyone to see. A friend spots a long code in it: the secret key for a paid service, in your name."
+question: "What is the best call?"
+options:
+  - text: "Cancel that key, and make a new one."
+    call: best
+    why: "Once it's been seen, it can't be unseen. A cancelled key is no use to anyone. Keep the new one somewhere that isn't shared."
+  - text: "Take the key out of the file, and put the project up again."
+    call: okay
+    why: "It's gone from the page, and it's still in the older copies. There are programs that do nothing but look for these."
+  - text: "Leave it. Who would look?"
+    call: risky
+    why: "Machines do, all day. Somebody else could run up a bill, and it would come to you."
+principle: "If a secret has been out, change it. Don't just hide it."

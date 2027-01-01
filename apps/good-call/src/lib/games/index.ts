@@ -6,10 +6,10 @@
 // The website and the app run this same code, so a game is the same on both.
 //   types.ts      what a question is made of
 //   patterns, numbers, checking, rota, budget, deals, payslip,
-//   odds, profit, charts                                         made fresh each time, from a seed
+//   odds, profit, charts, stopping, trades, code                 made fresh each time, from a seed
 //   reading, inbox, customers, interview, emails, detective,
 //   signals, fairness, safety, reframe, rescue, founder, labels,
-//   headlines                                                    written, with a reason for every answer
+//   headlines, theory, signs, pitch, handover                    written, with a reason for every answer
 //   words                                                        the key words from the modules
 //   practice.ts   what to ask next, how hard, and what comes back
 //   record.ts     what is kept on the device
@@ -20,12 +20,14 @@ import type { SpaceId } from '../spaces';
 import { budgetLevels, budgetSkills, makeBudget } from './budget';
 import { chartInWords, chartsLevels, chartsSkills, makeChart } from './charts';
 import { checkLevels, checkSkills, makeCheck } from './checking';
+import { codeLevels, codeSkills, makeCode } from './code';
 import { customerBank, customerSkills } from './customers';
 import { dealLevels, dealSkills, makeDeal } from './deals';
 import { detectiveBank, detectiveSkills } from './detective';
 import { emailBank, emailSkills } from './emails';
 import { fairnessBank, fairnessSkills } from './fairness';
 import { founderBank, founderSkills } from './founder';
+import { handoverBank, handoverSkills } from './handover';
 import { headlinesBank, headlinesSkills } from './headlines';
 import { inboxBank, inboxSkills } from './inbox';
 import { interviewChoices, interviewOrders, interviewSkills } from './interview';
@@ -34,6 +36,7 @@ import { numberLevels, numberSkills, makeNumber } from './numbers';
 import { makeOdds, oddsLevels, oddsSkills } from './odds';
 import { describe, makePattern, patternLevels, patternSkills } from './patterns';
 import { makePayslip, payslipLevels, payslipSkills } from './payslip';
+import { pitchBank, pitchSkills } from './pitch';
 import { makeProfit, profitLevels, profitSkills } from './profit';
 import { randomFrom } from './random';
 import { readingBank, readingSkills } from './reading';
@@ -42,6 +45,10 @@ import { rescueChoices, rescueOrders, rescueSkills } from './rescue';
 import { makeRota, rotaLevels, rotaSkills } from './rota';
 import { safetyBank, safetySkills } from './safety';
 import { signalBank, signalSkills } from './signals';
+import { signQuestion, signs, signsSkills } from './signs';
+import { makeStopping, stoppingLevels, stoppingSkills } from './stopping';
+import { theoryBank, theorySkills } from './theory';
+import { makeTrade, tradesLevels, tradesSkills } from './trades';
 import type { ChoiceQuestion, GameId, Level, Question } from './types';
 import { isWords, makeWord, wordSkills } from './words';
 
@@ -73,6 +80,8 @@ export interface Game {
   round: number;
   /** Seconds a question, against the clock. Our own limits, not any employer's. */
   seconds: number;
+  /** A full practice test: how many questions from each game, how long it lasts and what passes. */
+  mock?: { from: Partial<Record<GameId, number>>; seconds: number; pass: number };
   /** Where its facts come from, read on the day it was added. */
   sources?: { name: string; url: string }[];
 }
@@ -306,6 +315,43 @@ export const games: Game[] = [
       { name: 'NHS, Help for problems with gambling', url: 'https://www.nhs.uk/live-well/addiction-support/gambling-addiction/' },
     ],
   },
+  {
+    id: 'pitch',
+    name: 'Pitch',
+    space: 'money',
+    added: '2027-01-01',
+    blurb: 'Adverts for getting rich. Name the trick in each one.',
+    why: 'They all use the same few tricks. Once you have named one, it stops working on you.',
+    tips: ['Ask what you would really be buying.', 'Look for who is missing: everybody that it did not work for.', 'Some of these are fair, so read each one.'],
+    module: 'earning/gurus',
+    icon: '<path d="M4 10.5v3.5a1 1 0 0 0 1 1h2.5l8.5 4V5.5L7.5 9.5H5a1 1 0 0 0-1 1zM8.5 15.3l1 4.2h2.3"/><path d="M19 9.5a4 4 0 0 1 0 5.5"/>',
+    skills: pitchSkills,
+    round: 5,
+    seconds: 45,
+    sources: [
+      { name: 'ASA, Adverts for ways to make money', url: 'https://www.asa.org.uk/news/money-making-courses-stick-to-the-facts.html' },
+      { name: 'FCA, People who give money advice online', url: 'https://www.fca.org.uk/news/press-releases/fca-warns-investors-cfds-risk-losing-out-protections' },
+      { name: 'Citizens Advice, Getting your money back', url: 'https://www.citizensadvice.org.uk/consumer/somethings-gone-wrong-with-a-purchase/getting-your-money-back-if-you-paid-by-card-or-paypal/' },
+    ],
+  },
+  {
+    id: 'trades',
+    name: 'Trades',
+    space: 'money',
+    added: '2027-01-01',
+    blurb: 'The sums about day trading that the videos leave out.',
+    why: 'You see the wins. Fees, losses and borrowed money are where most people lose, and you can work them out.',
+    tips: ['Count what it costs before you count what you make.', 'Ask for the whole week, and not the best day.', 'A fall takes a bigger rise to put right.'],
+    module: 'earning/trading',
+    icon: '<path d="M7 4.5v3M7 15v4.5M17 4.5v4.5M17 16.5v3"/><rect x="4.7" y="7.5" width="4.6" height="7.5" rx="1"/><rect x="14.7" y="9" width="4.6" height="7.5" rx="1"/>',
+    skills: tradesSkills,
+    round: 5,
+    seconds: 90,
+    sources: [
+      { name: 'Chague, De-Losso and Giovannetti, Day trading for a living?', url: 'https://ideas.repec.org/p/spa/wpaper/2019wpecon47.html' },
+      { name: 'Barber and others, The cross-section of speculator skill', url: 'https://ideas.repec.org/a/eee/finmar/v18y2014icp1-24.html' },
+    ],
+  },
   words('money', WORDS_ICON),
 
   // ---------------------------------------------------------------- relationships
@@ -479,6 +525,95 @@ export const games: Game[] = [
   },
   words('parenting', WORDS_ICON),
 
+  // ---------------------------------------------------------------- skills
+  {
+    id: 'theory',
+    name: 'Theory',
+    space: 'skills',
+    added: '2027-01-01',
+    blurb: 'Practise for your theory test, or see how much you remember.',
+    why: 'We wrote these from the Highway Code, so they are not the questions in the real test. Learn the rule, and you can answer any question about it.',
+    tips: ['Read all of the answers before you choose.', 'When you miss one, read the rule that it came from.', 'Take the free mock tests on GOV.UK as well.'],
+    module: 'driving/learning',
+    icon: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5l1.2 1.2 2-2.3M8.5 14.5l1.2 1.2 2-2.3M14 9h2M14 15h2"/>',
+    skills: theorySkills,
+    round: 10,
+    seconds: 60,
+    mock: { from: { theory: 36, signs: 14 }, seconds: 57 * 60, pass: 43 },
+    sources: [
+      { name: 'The Highway Code', url: 'https://www.gov.uk/guidance/the-highway-code' },
+      { name: 'GOV.UK, Theory test for cars', url: 'https://www.gov.uk/theory-test' },
+      { name: 'GOV.UK, Free mock tests', url: 'https://www.gov.uk/take-practice-theory-test' },
+      { name: 'Open Government Licence', url: 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/' },
+    ],
+  },
+  {
+    id: 'signs',
+    name: 'Signs',
+    space: 'skills',
+    added: '2027-01-01',
+    blurb: 'Road signs, lights and lines. What is each one telling you?',
+    why: 'Useful on foot and on a bike too, and there are always some in the theory test.',
+    tips: ['Circles give orders. Triangles warn you. Rectangles tell you things.', 'A red ring means no. A blue circle means you must.', 'The thickest line on a sign is the road that goes first.'],
+    module: 'driving/learning',
+    icon: '<path d="M12 4l8 14H4zM12 9.5v4M12 15.8v.1"/>',
+    skills: signsSkills,
+    round: 8,
+    seconds: 30,
+    sources: [
+      { name: 'The Highway Code, Traffic signs', url: 'https://www.gov.uk/guidance/the-highway-code/traffic-signs' },
+      { name: 'Open Government Licence', url: 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/' },
+    ],
+  },
+  {
+    id: 'stopping',
+    name: 'Stopping',
+    space: 'skills',
+    added: '2027-01-01',
+    blurb: 'How far it takes to stop, and what going faster really saves.',
+    why: 'The theory test asks about it. More than that, it shows you what 10 miles an hour can do.',
+    tips: ['You move before you brake, so count that too.', 'Double it in the rain. On ice, times it by ten.', 'Think of a car as about 4 metres long.'],
+    module: 'driving/speed',
+    icon: '<path d="M4 17a8 8 0 1 1 16 0M12 17l4-5.5M7 17h.1M17 17h.1"/>',
+    skills: stoppingSkills,
+    round: 5,
+    seconds: 75,
+    sources: [{ name: 'The Highway Code, rule 126', url: 'https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158' }],
+  },
+  {
+    id: 'handover',
+    name: 'Handover',
+    space: 'skills',
+    added: '2027-01-01',
+    blurb: 'Would you give this job to AI, check it, or do it yourself?',
+    why: 'Knowing when to use AI is worth more than knowing how. Most mistakes start here.',
+    tips: ['Ask what happens if it is wrong.', 'Ask if you could tell that it was wrong.', 'If the point is to learn, or to mean it, do it yourself.'],
+    module: 'machines/limits',
+    icon: '<path d="M4 8.5h11M12 5.5l3 3-3 3M20 15.5H9M12 12.5l-3 3 3 3"/>',
+    skills: handoverSkills,
+    round: 5,
+    seconds: 45,
+    sources: [
+      { name: 'MIT Sloan, What AI is good and bad at', url: 'https://mitsloan.mit.edu/ideas-made-to-matter/working-definitions/what-is-jagged-ai-frontier' },
+      { name: 'Wharton, AI and learning', url: 'https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education' },
+    ],
+  },
+  {
+    id: 'code',
+    name: 'Code',
+    space: 'skills',
+    added: '2027-01-01',
+    blurb: 'Follow a small program, and say what it does.',
+    why: 'It is in plain words, and the thinking is the same in every language. You need it to check what AI builds for you.',
+    tips: ['Go one line at a time, and write down X.', '"More than 10" does not include 10.', 'Look for bugs at the edges.'],
+    module: 'building/testing',
+    icon: '<path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4M13.3 6l-2.6 12"/>',
+    skills: codeSkills,
+    round: 5,
+    seconds: 75,
+  },
+  words('skills', WORDS_ICON),
+
   // ---------------------------------------------------------------- equality
   {
     id: 'fairness',
@@ -525,6 +660,9 @@ const made: Partial<Record<GameId, { at: Record<Level, string[]>; make: (skill: 
   odds: { at: oddsLevels, make: (skill, level, seed) => makeOdds(skill, level, randomFrom(seed), seed) },
   profit: { at: profitLevels, make: (skill, level, seed) => makeProfit(skill, level, randomFrom(seed), seed) },
   charts: { at: chartsLevels, make: (skill, level, seed) => makeChart(skill, level, randomFrom(seed), seed) },
+  stopping: { at: stoppingLevels, make: (skill, level, seed) => makeStopping(skill, level, randomFrom(seed), seed) },
+  trades: { at: tradesLevels, make: (skill, level, seed) => makeTrade(skill, level, randomFrom(seed), seed) },
+  code: { at: codeLevels, make: (skill, level, seed) => makeCode(skill, level, randomFrom(seed), seed) },
 };
 
 type Written = { id: string; skill: string; level: Level; build: (seed: string) => Question };
@@ -552,6 +690,11 @@ export const written: Partial<Record<GameId, Written[]>> = {
   founder: choices(founderBank),
   labels: choices(labelsBank),
   headlines: choices(headlinesBank),
+  theory: choices(theoryBank),
+  signs: signs.map((sign) => ({ id: `signs-${sign.id}`, skill: sign.skill, level: sign.level, build: (seed) => signQuestion(sign, seed) })),
+  pitch: choices(pitchBank),
+  // Hand it over, check it, or do it yourself: always in the same order.
+  handover: handoverBank.map((q) => ({ id: q.id, skill: q.skill, level: q.level, build: () => q })),
   rescue: [
     ...rescueOrders.map((q) => ({ id: q.id, skill: q.skill, level: q.level, build: (seed: string): Question => ({ ...q, shown: jumbled(q.items.length, `${q.id}/${seed}`) }) })),
     ...choices(rescueChoices),
@@ -564,6 +707,14 @@ export const written: Partial<Record<GameId, Written[]>> = {
     ...interviewChoices.map((q) => ({ id: q.id, skill: q.skill, level: q.level, build: (seed: string): Question => (q.skill === 'missing' ? q : { ...q, options: shuffled(q.options, `${q.id}/${seed}`) }) })),
   ],
 };
+
+/** What a full practice test is, in a line. */
+export const mockText = ({ mock }: Game): string => `${Object.values(mock!.from).reduce((a, b) => a + b, 0)} questions in ${mock!.seconds / 60} minutes. You need ${mock!.pass}.`;
+/** Every question of a full practice test, in a new order each time. */
+export function mockOf(game: Game, seed: string): Question[] {
+  const r = randomFrom(`mock/${seed}`);
+  return r.shuffle(Object.entries(game.mock!.from).flatMap(([from, n]) => r.shuffle(written[from as GameId]!).slice(0, n).map((q) => q.build(seed))));
+}
 
 /** The skills a game practises at a level. */
 export const skillsAt = (game: GameId, level: Level): string[] => isWords(game) ? wordSkills(game) : [...new Set(made[game]?.at[level] ?? written[game]!.filter((q) => q.level === level).map((q) => q.skill))];
@@ -583,8 +734,10 @@ export function makeQuestion(game: GameId, skill: string, level: Level, seed: st
 export function spoken(q: Question): string[] {
   const out = [...(q.scene ?? [])];
   if (q.table) out.push(q.table.caption + '.', ...q.table.rows.map((row) => `${row.map((cell, i) => (i ? `${q.table!.head[i]}: ${cell}` : cell)).join(', ')}.`));
+  if (q.program) out.push(`${q.program.caption}.`, ...q.program.lines.map((line, i) => `Line ${i + 1}: ${line}.`));
   if (q.chart) out.push(...chartInWords(q.chart));
   if (q.chat) out.push(...q.chat.lines.map((line) => `${line.from === 'me' ? 'You' : q.chat!.with.split(',')[0]}: ${line.text}`));
+  if (q.picture) out.push(q.picture.says);
   if (q.figures) out.push(...q.figures.items.map((f) => `${describe(f)}.`));
   if (q.kind === 'rota') out.push(...q.clues.map((c) => c.text));
   out.push(q.ask);

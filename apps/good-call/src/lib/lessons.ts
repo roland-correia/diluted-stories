@@ -171,6 +171,62 @@ export const lessons: Record<string, Lesson> = {
     ],
     habit: { name: 'Follow the money', text: 'When you see an offer to make money, ask one question before anything else: how does the person telling me about it get paid?' },
   },
+  'earning/gurus': {
+    opener: ['Nobody hides a secret by making adverts about it.', 'Some people who teach money online know a lot. Many earn more from teaching it than from doing it. You can find out which, before you pay.'],
+    sections: [
+      {
+        heading: 'What you see, and what it does',
+        table: {
+          head: ['What you see', 'What it does'],
+          rows: [
+            ['Cars, hotels and watches', "Makes you want the life, so you don't ask about the business. All three can be rented by the hour."],
+            ['"I was broke, just like you"', 'Makes them feel like a friend. Friends don\'t charge £1,997.'],
+            ['"Only 12 places left"', 'Rushes you. A video can have any number of places.'],
+            ['"It\'s not for everyone"', 'Makes you want to prove that it is for you.'],
+            ['"If it didn\'t work, you didn\'t work"', 'Makes it your fault, so that nobody asks for a refund.'],
+          ],
+        },
+      },
+      {
+        heading: 'Before you pay anyone to teach you',
+        items: ['Can I find the business they made their money from?', 'Have I searched their name with "refund" and "complaint"?', 'Could I learn most of this for free?', 'Have I waited a week, and asked somebody who gains nothing?'],
+        ordered: true,
+        after: 'Good teachers pass this easily. They will still be there next week, too.',
+      },
+    ],
+    habit: { name: 'The one-week wait', text: "When someone sells me a way to make money, I'll wait a week, and search for their name with the word refund." },
+  },
+  'earning/trading': {
+    opener: ['Day trading is buying and selling within the same day, to make money from small changes in price.', 'You see the winners, because the losers don\'t post.'],
+    sections: [
+      {
+        heading: 'What the research found',
+        points: [
+          { term: 'Taiwan.', text: 'Researchers looked at every day trader there over 15 years. Fewer than 1 in 100 could be relied on to make money after costs.' },
+          { term: 'Brazil.', text: 'Of the people who kept at it for 300 days or more, 97% lost money. Fewer than 1 in 100 earned more than a bank clerk.' },
+          { term: 'Practice.', text: "In Brazil, they didn't get better with time. That is the opposite of what people selling lessons tell you." },
+        ],
+      },
+      {
+        heading: 'Words that sound like a job',
+        table: {
+          head: ['They call it', 'What it often is'],
+          rows: [
+            ['Signals', 'Paying somebody to tell you what to buy. They earn, whether you do or not.'],
+            ['Copy trading', 'Your money does what a stranger does. You lose when they do.'],
+            ['A funded account', 'Paying a fee to take a test. If you fail, you pay again.'],
+            ['Leverage', 'Betting with borrowed money. You can lose all of yours in minutes.'],
+          ],
+        },
+        after: 'In the UK, firms that sell some of these have to say how many of their customers lose money. Look for the number on their website.',
+      },
+      {
+        heading: "Isn't investing the same?",
+        text: 'No. Investing is putting money into lots of companies, or a fund that does it for you, and leaving it for years. It can still go down. It suits money you won\'t need for a long time, after any expensive debt is paid and you have some savings. In the UK you need to be 18 to open an account of your own.',
+      },
+    ],
+    habit: { name: 'Who is still ahead?', text: "When someone shows me a win, I'll ask how they've done over the last two years, losses too." },
+  },
   'earning/jobs': {
     opener: ['Money should flow one way in a job: towards you.', 'Fake jobs are after one of three things: your money, your identity or your bank account.'],
     sections: [
@@ -1219,6 +1275,82 @@ export const lessons: Record<string, Lesson> = {
     ],
     habit: { name: 'What would change my mind?', text: "When I'm sure of something, I'll ask what would prove me wrong. If there's nothing, I'll be careful with it." },
   },
+  'machines/prompts': {
+    opener: ["Asking AI for something is like asking a stranger who's keen to help and knows nothing about you.", 'What you leave out, it makes up.'],
+    sections: [
+      {
+        heading: 'Four things to tell it',
+        points: [
+          { term: 'Who it is for.', text: '"My little brother, who is eight."' },
+          { term: 'What it has to do.', text: '"Help him to understand why we have winter."' },
+          { term: 'How long, and what kind.', text: '"Five short sentences, with no long words."' },
+          { term: 'What it should be like.', text: 'Paste in one you liked, and say "like this".' },
+        ],
+      },
+      {
+        heading: 'If it still isn\'t right',
+        table: {
+          head: ["What's wrong", 'What to say'],
+          rows: [
+            ['Too long', '"Say that in three sentences."'],
+            ['Too hard', '"Explain it to someone who has never heard of it."'],
+            ['Too plain', '"Give me five very different ideas."'],
+            ['It keeps guessing', '"Ask me five questions before you start."'],
+            ['It always agrees', '"What would someone who disagrees say?"'],
+          ],
+        },
+        after: 'The first answer is a first draft. Most of the good part comes from what you say next.',
+      },
+    ],
+    habit: { name: 'Who and what for', text: "Before I ask AI for something, I'll say who it's for and what it has to do." },
+  },
+  'machines/everyday': {
+    opener: ['AI is at its best on dull jobs that you can check in a minute.', "You don't need to be good with computers. You need to know which jobs to give it."],
+    sections: [
+      {
+        heading: 'Jobs to give it',
+        table: {
+          head: ['You have', 'Ask for'],
+          rows: [
+            ['A long letter or a page of rules', 'The same thing in plain words, with every date and amount listed.'],
+            ['Messy notes', 'A tidy list of who is doing what, and by when.'],
+            ['Food to use up', 'Three meals, and what you would need to buy.'],
+            ['A talk or an interview', 'Ten questions they might ask, one at a time.'],
+            ['Something you have to learn', 'A quiz on it, that waits for your answer before it tells you.'],
+            ['A big job', 'The first step, small enough for ten minutes.'],
+          ],
+        },
+      },
+      {
+        heading: 'Is this one worth it?',
+        items: ['Will I do this again next week?', 'Can I check the answer faster than I could do the job?', "Would a mistake be annoying, and not dangerous?"],
+        ordered: true,
+        after: 'Three yeses, and it will save you time. If not, do it yourself.',
+      },
+    ],
+    habit: { name: 'One dull job', text: "This week, I'll give AI one dull job that I do every week, and check what it gives me." },
+  },
+  'machines/limits': {
+    opener: ['The best people with AI know when to close it.', 'In one study, 758 business consultants used it at work. On the jobs it was good at, they were faster and better. On one that it was bad at, they got it wrong more often than people without it.'],
+    sections: [
+      {
+        heading: 'Keep these for yourself',
+        points: [
+          { term: 'Words that should be yours.', text: 'Sorry, thank you, I miss you. They count because you found them.' },
+          { term: 'Learning something.', text: 'If it does the hard part, it gets the practice, and you don\'t.' },
+          { term: 'Deciding about a person.', text: 'Who gets a job, a place or a second chance needs someone who can say why.' },
+          { term: 'Anything dangerous to get wrong.', text: 'Medicine, allergies, electrics, the law. Ask someone who answers for it.' },
+          { term: 'Other people\'s secrets.', text: 'What you paste in may be kept. It isn\'t yours to give.' },
+        ],
+      },
+      {
+        heading: 'Three questions before you start',
+        items: ["Do I want the result, or do I need to be able to do it?", 'Could I tell if it was wrong?', 'Who gets hurt if it is?'],
+      },
+    ],
+    habit: { name: 'First, without it', text: "When I'm learning something, I'll try it on my own before I ask AI." },
+  },
+
   'machines/answers': {
     opener: ['A chatbot always has an answer. That is not the same as knowing.', 'It writes what is likely to come next. It is often right, and it sounds the same when it isn\'t.'],
     sections: [
@@ -1282,6 +1414,302 @@ export const lessons: Record<string, Lesson> = {
       },
     ],
     habit: { name: 'And one person', text: "When something is on my mind, I'll tell one person as well as the app." },
+  },
+  // ---------------------------------------------------------------- learning
+  'learning/choosing': {
+    opener: ["A skill is the one thing you can buy with time, and nobody can take it back.", 'The hard part is choosing one, and sticking with it for longer than a weekend.'],
+    sections: [
+      {
+        heading: 'Is it worth your time?',
+        points: [
+          { term: 'Somebody needs it.', text: 'Look at ten jobs you would like. What do they all ask for?' },
+          { term: 'You can start this week.', text: 'With what you have, for nothing or nearly nothing.' },
+          { term: 'You like the boring part.', text: 'Every skill has one. If you can enjoy it, you will get good.' },
+          { term: 'You can show it.', text: 'Something you made, fixed or wrote, that other people can see.' },
+        ],
+      },
+      {
+        heading: 'Start for free',
+        table: {
+          head: ['You want to learn', 'Somewhere to start'],
+          rows: [
+            ['Coding', 'CS50 from Harvard, or freeCodeCamp. Both are free.'],
+            ['Using AI at work', "The UK government's AI Skills Boost. It is free for every adult."],
+            ['Almost any subject', 'OpenLearn, from The Open University.'],
+            ['A trade', 'An apprenticeship. They pay you to learn.'],
+            ['English or maths', "Your local college. It is often free if you don't have a pass yet."],
+          ],
+        },
+      },
+    ],
+    habit: { name: 'One month, one thing', text: "I'll pick one skill, do 20 minutes on most days for a month, and then decide." },
+  },
+  'learning/practice': {
+    opener: ['Watching someone do it feels like learning. It is mostly watching.', "You get better at the edge of what you can do, where it's a bit uncomfortable."],
+    sections: [
+      {
+        heading: 'What works',
+        points: [
+          { term: 'Short and often.', text: 'Twenty minutes on five days beats two hours on Sunday.' },
+          { term: 'Without looking.', text: 'Close the video and try it. Getting it wrong shows you what to learn.' },
+          { term: 'The hard bit only.', text: 'Find the part where you trip, and do that part ten times.' },
+          { term: 'Someone else\'s eyes.', text: 'Ask for one thing to change. It is easier to say, and easier to hear.' },
+        ],
+      },
+      {
+        heading: 'When you are stuck',
+        items: ['Say the problem out loud, as if to someone who has never seen it.', 'Make it smaller, until you find a part that works.', 'Leave it for an hour, or a night.', 'Ask someone. Say what you tried, and what happened.'],
+        ordered: true,
+      },
+    ],
+    habit: { name: 'Twenty minutes, no video', text: "On the days I practise, I'll try it first, and only look things up when I'm stuck." },
+  },
+  'learning/proof': {
+    opener: ['If nobody gave you a certificate, show them what you made.', 'Some jobs need a qualification by law. Many others want to know that you can do it.'],
+    sections: [
+      {
+        heading: 'Show one thing well',
+        points: [
+          { term: 'What was the problem?', text: '"My uncle kept losing bookings that came by text."' },
+          { term: 'What did you do?', text: '"I made a page where people choose a time."' },
+          { term: 'What changed?', text: '"He hasn\'t missed one since October."' },
+        ],
+      },
+      {
+        heading: 'What counts as proof',
+        table: {
+          head: ['It says', 'How much it tells them'],
+          rows: [
+            ['"Hard-working and creative"', 'Nothing. Everybody writes it.'],
+            ['A badge for finishing', 'That you finished. Good to have, and a start.'],
+            ['Something that you made', 'That you can do it. They can look at it.'],
+            ['Something that somebody uses', 'That you can do it for other people. It is the best one.'],
+          ],
+        },
+        after: 'Be honest about the limits. When big American companies stopped asking for a degree, a study found that very few more people without one got hired. Good work helps. Knowing someone who has seen it helps more.',
+      },
+    ],
+    habit: { name: 'Keep the before and after', text: "When I make or fix something, I'll take a picture before and after, and write one line about it." },
+  },
+
+  // ---------------------------------------------------------------- building
+  'building/planning': {
+    opener: ['You can now make an app by describing it. So the skill is describing it.', 'Know who it is for, what they do first, and what you are leaving out.'],
+    sections: [
+      {
+        heading: 'Before you type anything',
+        items: ['Who is it for? One real person, with a name.', 'What do they want to get done?', 'What do they see first, and what do they press?', 'What am I leaving out of the first one?'],
+        ordered: true,
+        after: 'Draw it on paper. It takes five minutes, and it finds half of the problems.',
+      },
+      {
+        heading: 'Say it so that it can be built',
+        table: {
+          head: ['Instead of', 'Try'],
+          rows: [
+            ['"Make a fitness app"', '"A page where I tap a button each day that I go for a run, and see how many days that makes."'],
+            ['"Make it nice"', '"Big text, one button on each page, and it has to work on a small phone."'],
+            ['"It\'s broken"', '"When I press Save, I expected a tick. Nothing happens."'],
+            ['"Change the button"', '"Make the Save button blue. Don\'t change anything else."'],
+          ],
+        },
+      },
+    ],
+    habit: { name: 'Draw it first', text: "Before I ask AI to build something, I'll draw the first screen on paper." },
+  },
+  'building/testing': {
+    opener: ["AI will tell you it works. It can't see your screen.", 'Your job is to find out what breaks, before the people using it do.'],
+    sections: [
+      {
+        heading: 'Try to break it',
+        points: [
+          { term: 'Type silly things.', text: 'Nothing at all, a minus number, a whole page of text, an emoji.' },
+          { term: 'Do it in the wrong order.', text: 'Press Back. Press Save twice. Close it halfway through.' },
+          { term: 'Use a bad phone.', text: 'Old, small, with slow internet and the text made bigger.' },
+          { term: 'Watch somebody.', text: 'Say nothing. Write down where they stop.' },
+        ],
+      },
+      {
+        heading: 'Why AI can miss it',
+        text: 'In 2025, a security company asked more than 100 AI models to write 80 pieces of code. In almost half of them, there was a security hole. The code usually ran, which is why nobody would notice.',
+        after: "So don't make your own login, payments or password store. Use one made by people who do it for a living.",
+      },
+    ],
+    habit: { name: 'Break it yourself', text: "Before I share anything I've made, I'll spend ten minutes trying to break it." },
+  },
+  'building/sharing': {
+    opener: ['The moment you share a link, it belongs to people who will use it in ways you never thought of.', 'Ten minutes of checking first can save you a bad week.'],
+    sections: [
+      {
+        heading: 'Before you share the link',
+        items: ['Are there any keys or passwords in it?', "Am I asking for anything that I don't need?", 'Have I set a limit on what it can cost me?', 'Is every picture, song and logo mine, or free to use?', 'Can people tell me when something goes wrong?'],
+        ordered: true,
+      },
+      {
+        heading: 'Words you will meet',
+        points: [
+          { term: 'API key.', text: 'A password that lets your project use a paid service. Anyone who has it can spend your money.' },
+          { term: 'Personal data.', text: 'Anything that points to a person: a name, an email, a photo. In the UK, the law says to take as little as you can and keep it safe.' },
+          { term: 'Spending limit.', text: 'A setting that stops a service when it reaches the amount you chose.' },
+        ],
+      },
+    ],
+    habit: { name: 'Ask for less', text: "Every time I add a box for people to fill in, I'll ask if I really need it." },
+  },
+
+  // ---------------------------------------------------------------- driving
+  'driving/learning': {
+    opener: ['You can apply for a provisional licence at 15 years and 9 months, and drive a car from 17.', 'The rules here are for England, Scotland and Wales. Northern Ireland has its own.'],
+    sections: [
+      {
+        heading: 'What it costs, and when',
+        table: {
+          head: ['Step', 'What to know'],
+          rows: [
+            ['Provisional licence', '£34 online at GOV.UK. From 15 years and 9 months.'],
+            ['Theory test', '£23. From your 17th birthday, or 16 if you get the higher rate of PIP for getting around.'],
+            ['Driving test', '£62 in the week. £75 in the evening or at the weekend.'],
+          ],
+        },
+        after: 'Book each one on GOV.UK yourself. Other sites can charge more for the same thing.',
+      },
+      {
+        heading: 'The theory test',
+        points: [
+          { term: 'Questions.', text: '50 of them, in 57 minutes. You need 43.' },
+          { term: 'Hazard clips.', text: '14 short films of a road. Press when something starts to become a danger. You need 44 out of 75.' },
+          { term: 'Both at once.', text: 'You have to pass the two together. Your pass lasts two years, so take your driving test before it runs out.' },
+          { term: 'Extra help.', text: 'You can ask for more time, or to have it read to you, when you book.' },
+        ],
+      },
+      {
+        heading: 'What the free one is for',
+        text: "GOV.UK has free mock tests, and three practice film clips. Our own games, Theory and Signs, are made from the Highway Code. We wrote the questions ourselves, so you won't meet the same ones in the test. That is the point: you have to know the rule, not the answer.",
+      },
+    ],
+    habit: { name: 'Ten a day', text: "I'll do ten theory questions on the days I have a spare five minutes, and read up on the ones I miss." },
+  },
+  'driving/speed': {
+    opener: ["You don't choose how long it takes to stop. You choose how fast you're going when you need to.", "It starts before you touch the brake. At 30 mph, you've gone two cars' lengths by the time you react."],
+    sections: [
+      {
+        heading: 'How far it takes to stop',
+        table: {
+          head: ['At', 'On a dry road'],
+          rows: [
+            ['20 mph', '12 metres. Three cars.'],
+            ['30 mph', '23 metres. Six cars.'],
+            ['40 mph', '36 metres. Nine cars.'],
+            ['60 mph', '73 metres. Eighteen cars.'],
+            ['70 mph', '96 metres. Twenty-four cars.'],
+          ],
+        },
+        after: "These are the Highway Code's typical distances. In the wet, at least double them. On ice, it can be ten times as far.",
+      },
+      {
+        heading: 'Keep your gap',
+        points: [
+          { term: 'Dry.', text: 'Two seconds. Count from when the car in front passes a sign.' },
+          { term: 'Wet.', text: 'Four seconds or more.' },
+          { term: 'Ice.', text: 'Up to ten times as much. Better still, go another day.' },
+        ],
+      },
+    ],
+    habit: { name: 'Count to two', text: "When I'm in a car, I'll pick a sign and count the gap to the one in front." },
+  },
+  'driving/others': {
+    opener: ['The person who can do the most harm has the most to look out for. It has been in the Highway Code since 2022.', 'A lorry looks out for a car, a car looks out for a bike, and a bike looks out for somebody walking.'],
+    sections: [
+      {
+        heading: 'How much room?',
+        table: {
+          head: ['You are passing', 'Leave'],
+          rows: [
+            ['Someone on a bike', 'At least 1.5 metres, at up to 30 mph. More if you are going faster.'],
+            ['A horse', 'At least 2 metres, at 10 mph or less. No horn.'],
+            ['Someone walking in the road', 'At least 2 metres, and go slowly.'],
+          ],
+        },
+      },
+      {
+        heading: 'If you are the one on foot or on a bike',
+        points: [
+          { term: 'Crossing a side road.', text: 'Drivers turning in should give way to you. Check that they have seen you.' },
+          { term: 'In the dark.', text: 'A white light at the front of your bike, and a red one at the back. It is the law.' },
+          { term: 'Near a lorry.', text: "If you can't see its mirrors, the driver can't see you. Don't go up the inside." },
+          { term: 'Getting out of a car.', text: 'Open the door with your far hand, so that you turn and look.' },
+        ],
+      },
+    ],
+    habit: { name: 'The far hand', text: "Every time I get out of a car, I'll open the door with the hand that's furthest from it." },
+  },
+  'driving/focus': {
+    opener: ["Most of driving is paying attention. Everything that takes it away counts, even if it's legal.", "You can help before you can drive. The person in the passenger seat changes how safe the car is."],
+    sections: [
+      {
+        heading: 'What takes it away',
+        points: [
+          { term: 'A phone in your hand.', text: "Against the law, even at the lights. It's six points and a £200 fine." },
+          { term: 'Hands-free.', text: 'Legal, and it still takes your mind off the road.' },
+          { term: 'Drink.', text: 'Any amount makes you slower. Scotland has a lower limit than England and Wales.' },
+          { term: 'Drugs, and some medicines.', text: 'Read the label, or ask a pharmacist.' },
+          { term: 'Being tired.', text: "If you're sleepy, stop somewhere safe. On long drives, take 15 minutes every two hours." },
+        ],
+      },
+      {
+        heading: 'What to say from the passenger seat',
+        items: ['"I\'ll read it to you."', '"Can we stop? I need the loo."', '"I feel sick. Could you slow down?"', '"I\'m going to get a lift with my dad."'],
+        after: 'You don\'t have to win an argument. You only have to get home.',
+      },
+    ],
+    habit: { name: 'Phone out of reach', text: "When I get in the front of a car, I'll offer to look after the driver's phone." },
+  },
+  'driving/breakdowns': {
+    opener: ['When a car stops somewhere it shouldn\'t, the people matter and the car doesn\'t.', 'Know what to do before you need it, because you won\'t be able to think.'],
+    sections: [
+      {
+        heading: 'If the car stops',
+        items: ['Get as far left as you can, and put the hazard lights on.', 'Everyone gets out by the side that is furthest from the traffic.', 'Stand well back, behind a barrier if there is one.', 'Ring for help. On a motorway, the orange phones tell them where you are.'],
+        ordered: true,
+        after: "On a fast road, if you can't get out safely, stay in with your seat belts on, and ring 999.",
+      },
+      {
+        heading: 'If someone is hurt',
+        points: [
+          { term: 'Keep it safe.', text: 'Hazard lights on. Ask people to turn off their engines, and not to smoke.' },
+          { term: 'Ring 999.', text: 'Say where you are, and how many people are hurt.' },
+          { term: 'Don\'t move them.', text: 'Only if they are in danger where they are. Leave a helmet on.' },
+          { term: 'Stay.', text: 'Talk to them until help comes.' },
+        ],
+      },
+    ],
+    habit: { name: 'Where would we stand?', text: "Next time I'm on a motorway, I'll look for where we'd wait if the car stopped." },
+  },
+  'driving/solo': {
+    opener: ['Passing means that you can drive safely. It doesn\'t mean that you\'re good at it yet.', 'As many as one new driver in five has some kind of crash in the first year. That gets better quickly, if you give it time.'],
+    sections: [
+      {
+        heading: 'Your first two years',
+        points: [
+          { term: 'Six points, and it\'s gone.', text: 'You lose your licence, and have to pass both tests again.' },
+          { term: 'A phone is six.', text: 'Once is enough.' },
+          { term: 'No insurance is six to eight.', text: "Check that you're covered before you borrow anyone's car." },
+        ],
+      },
+      {
+        heading: 'Give yourself a softer start',
+        table: {
+          head: ['For a while', 'Because'],
+          rows: [
+            ['One friend, not four', 'More people in the car means less of your mind on the road.'],
+            ['Home before midnight', 'The worst crashes with new drivers often happen between midnight and 6am.'],
+            ['Everyone wears a belt', 'Nearly three in ten of the young drivers who die in crashes are not wearing one.'],
+            ['One more lesson', 'Motorways, or the dark, with someone beside you who can teach.'],
+          ],
+        },
+      },
+    ],
+    habit: { name: 'Belts first', text: "I won't start the engine until I've seen that everyone has a belt on." },
   },
   'influence/ads': {
     opener: ["Adverts used to have a jingle. Now they have your favourite creator's face.", "There's nothing wrong with being paid. You should be told, and told first."],

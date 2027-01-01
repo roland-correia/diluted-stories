@@ -1,0 +1,21 @@
+set: building
+category: sharing
+order: 4
+minAge: 13
+title: "A logo you know"
+topic: "Using what isn't yours"
+draft: false
+scene: living
+situation: "AI has made a logo for your app. You love it. Your dad says it looks a lot like a famous sports brand's."
+question: "What is the best call?"
+options:
+  - text: "Change the colour."
+    call: okay
+    why: "The colour probably isn't what he noticed. If people would still think of the other one, it hasn't changed enough."
+  - text: "Put the two side by side, and change it until they're different."
+    call: best
+    why: "AI learns from what's already out there, so it can hand you something very close to it. If people could mix the two up, it isn't finished."
+  - text: "Keep it. The AI made it for you, so nobody else can say that it's theirs."
+    call: risky
+    why: "Where it came from doesn't matter to the brand. If people could confuse the two, you may be told to take it down."
+principle: "If AI made it, you still answer for it."

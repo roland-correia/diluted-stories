@@ -1,0 +1,21 @@
+set: earning
+category: gurus
+order: 5
+minAge: 13
+title: "What he sells"
+topic: "Following the money"
+draft: false
+scene: desk
+situation: "A creator films himself in hotels and fast cars, and says he made it all from \"online business\". You want to know if it's true."
+question: "What do you look for first?"
+options:
+  - text: "Look at how long he has been posting."
+    call: okay
+    why: "A long history is better than none. People have sold bad advice for many years, though, so it doesn't settle it."
+  - text: "Ask the people in his comments if it worked for them as well."
+    call: risky
+    why: "He decides which comments stay. The ones who lost money are often the ones who've been deleted or blocked."
+  - text: "Find out what the business sells, and who buys it."
+    call: best
+    why: "If you can't find a business, and you can find a paid programme, then the programme is the business. Its customers are people watching the cars."
+principle: "If you can't see what they sell, it may be you who is buying it."

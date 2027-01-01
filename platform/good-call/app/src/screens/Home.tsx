@@ -21,7 +21,7 @@ import { useSession } from '../session';
 import { useSpaces } from '../spaces';
 import { hue, mix, useTheme } from '../theme';
 import { Beside, Button, Notice, spoken, T, TextButton, useRoom } from '../ui';
-import { art, articlePick, articles, challengeText, chosen, DAILY_GOAL, dayKey, gamePick, greeting, iconOf, KIND_LOOK, minutesToRead, moduleIcon, openingPick, POINTS, skies, skyArt, skyAt, SUN_BOX, sunArt, VIEW_BOX, weekKey, type GameId, type WeekCard } from '../website';
+import { art, articlePick, articles, challengeText, chosen, DAILY_GOAL, dayKey, gamePick, greeting, iconOf, KIND_LOOK, minutesToRead, moduleIcon, openingPick, POINTS, skies, skyArt, skyAt, spaceOf, SUN_BOX, sunArt, VIEW_BOX, weekKey, type GameId, type WeekCard } from '../website';
 
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
@@ -31,7 +31,7 @@ export function Home() {
   const { profile, coach } = useSession();
   const library = useLibrary();
   const record = useRecord();
-  const { open } = useSpaces();
+  const { open, main } = useSpaces();
   const states = useModuleStates();
   const waiting = useWaiting(profile?.mode === 'pupil', record.progress);
   const pick = toContinue([...states.values()].filter((s) => library.byKey(s.key)?.open), record.me.lastModule);
@@ -55,8 +55,18 @@ export function Home() {
 
       <Group title="Spaces">
         <LibraryNotice />
-        {open.map((space) => (
+        {main.map((space) => (
           <SpaceCard key={space.id} space={space} />
+        ))}
+        {open.filter((space) => space.apart).map((space) => (
+          <Pressable key={space.id} accessibilityRole="link" accessibilityLabel={`Raising a child? ${space.name}`} onPress={() => nav.push({ name: 'space', id: space.id })} style={{ minHeight: 48, justifyContent: 'center' }}>
+            <T color={t.muted} align="center">
+              Raising a child?{' '}
+              <T w={600} color={t.accent} style={{ textDecorationLine: 'underline' }}>
+                {space.name}
+              </T>
+            </T>
+          </Pressable>
         ))}
         {open.length === 0 && library.status === 'ready' ? <T color={t.muted}>There is nothing here for your age group yet.</T> : null}
       </Group>
@@ -208,7 +218,7 @@ function Picks() {
   const { mixes: games } = useSpaces();
   const states = useModuleStates();
   const mixed = useRecord().games.mixes.includes(dayKey());
-  const ready = modules.filter((m) => m.open);
+  const ready = modules.filter((m) => m.open && !spaceOf(m.space).apart);
   if (ready.length === 0 && !games) return null;
   const gap = t.rem * 0.75;
   const both = ready.length > 0 && games && t.scale <= 1.3;

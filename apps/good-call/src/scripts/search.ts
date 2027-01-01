@@ -1,9 +1,12 @@
 // The Search tab. Everything is already on the page with its searchable words; this shows
 // what matches, and every topic when nothing does. The search is kept in the address (?q=...), so it survives a reload and the
-// browser's Back button. Nothing is sent anywhere.
+// browser's Back button. Nothing is sent anywhere. While the box is empty, ideas of what to
+// look for are typed out in it (src/lib/ideas.ts).
 
 import { asks, find, findable, HELP_NOW, needsHelp, type Findable } from '../lib/find';
+import { IDEAS, round, saying, typing } from '../lib/ideas';
 import { AGE_EVENT } from './ages';
+import { still } from './motion';
 import { visitorAge } from './store';
 
 const form = document.querySelector<HTMLFormElement>('[data-search-form]');
@@ -30,32 +33,64 @@ if (form) {
     );
   }
 
+  /** Without the sections they have switched off. */
+  function shown() {
+    const off = (document.documentElement.dataset.off ?? '').split(' ');
+    return all.filter(({ item }) => !off.includes(item.closest<HTMLElement>('[data-section]')?.dataset.section ?? '-'));
+  }
+
+  let timer = 0;
+  /** One round of ideas in the empty box. It rests on the last, or on the one showing when the box is used. */
+  function suggest() {
+    clearTimeout(timer);
+    if (input.value || document.activeElement === input) return;
+    const mine = shown();
+    const ideas = round(
+      IDEAS.filter((idea) => find(idea, mine).items.length > 0),
+      Math.random(),
+    );
+    const steps = typing(ideas);
+    const next = () => {
+      const step = still() ? { text: ideas[0], ms: 0 } : steps.next().value;
+      if (!step) return;
+      input.placeholder = saying(step.text);
+      if (step.ms) timer = window.setTimeout(next, step.ms);
+    };
+    if (ideas.length) next();
+    input.addEventListener(
+      'focus',
+      () => {
+        clearTimeout(timer);
+        const so = input.placeholder;
+        input.placeholder = ideas.map(saying).find((idea) => idea.startsWith(so)) ?? so;
+      },
+      { once: true },
+    );
+  }
+
   function apply() {
     const query = input.value.trim();
-    const off = (document.documentElement.dataset.off ?? '').split(' ');
-    const { items, instead: right } = find(
-      query,
-      all.filter(({ item }) => !off.includes(item.closest<HTMLElement>('[data-section]')?.dataset.section ?? '-')),
-    );
+    const { items, instead: right } = find(query, shown());
     const found = new Set(items.map(({ item }) => item));
     document.querySelectorAll<HTMLElement>('[data-result-group] [data-words]').forEach((item) => (item.hidden = !found.has(item)));
     // The closest first, in each list.
     found.forEach((item) => item.parentElement!.append(item));
     groups.forEach((group) => (group.hidden = !group.querySelector('[data-words]:not([hidden])')));
 
-    const shown = found.size;
+    const many = found.size;
     help.hidden = !needsHelp(query);
     instead.hidden = !right;
     instead.querySelector('b')!.textContent = right ?? '';
-    results.hidden = shown === 0;
-    explore.hidden = shown > 0 || !help.hidden;
-    none.hidden = !asks(query) || shown > 0 || !help.hidden;
-    count.textContent = [help.hidden ? '' : `${HELP_NOW.title}.`, asks(query) ? `${shown} ${shown === 1 ? 'result' : 'results'}` : ''].filter(Boolean).join(' ');
+    results.hidden = many === 0;
+    explore.hidden = many > 0 || !help.hidden;
+    none.hidden = !asks(query) || many > 0 || !help.hidden;
+    count.textContent = [help.hidden ? '' : `${HELP_NOW.title}.`, asks(query) ? `${many} ${many === 1 ? 'result' : 'results'}` : ''].filter(Boolean).join(' ');
     history.replaceState(null, '', query ? `?${new URLSearchParams({ q: query })}` : location.pathname);
   }
 
   input.value = new URLSearchParams(location.search).get('q') ?? '';
   input.addEventListener('input', apply);
+  input.addEventListener('blur', suggest);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     // Closes the on-screen keyboard so the results can be seen.
@@ -64,8 +99,10 @@ if (form) {
   document.addEventListener(AGE_EVENT, () => {
     build();
     apply();
+    suggest();
   });
 
   build();
   apply();
+  suggest();
 }

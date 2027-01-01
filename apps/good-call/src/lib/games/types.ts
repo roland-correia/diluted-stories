@@ -7,7 +7,8 @@ export type GameId =
   | 'profit' | 'founder' | 'reframe' | 'rescue'
   | 'signals' | 'safety' | 'fairness'
   | 'charts' | 'labels' | 'headlines'
-  | 'words-relationships' | 'words-wellbeing' | 'words-money' | 'words-work' | 'words-business' | 'words-media' | 'words-parenting' | 'words-equality';
+  | 'theory' | 'signs' | 'stopping' | 'handover' | 'code' | 'trades' | 'pitch'
+  | 'words-relationships' | 'words-wellbeing' | 'words-money' | 'words-work' | 'words-skills' | 'words-business' | 'words-media' | 'words-parenting' | 'words-equality';
 
 /** Easy, medium, hard. */
 export type Level = 1 | 2 | 3;
@@ -60,8 +61,12 @@ interface Base {
   /** What to know first, a paragraph each. */
   scene?: string[];
   table?: Table;
+  /** Lines to follow in order, each with its number. */
+  program?: { caption: string; lines: string[] };
   chart?: Chart;
   chat?: { with: string; lines: Line[] };
+  /** One picture to look at, and what is in it for anyone who can't see it. */
+  picture?: { svg: string; says: string };
   /** Figures in order, with a gap at the end. `grid` is three across. */
   figures?: { items: Figure[]; grid: boolean };
   /** How to get there, step by step. Shown after every answer, right or wrong. */

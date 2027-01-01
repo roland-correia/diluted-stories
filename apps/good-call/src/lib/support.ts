@@ -330,6 +330,17 @@ support.routes = {
     { name: 'UCAS', detail: 'How to apply to a UK university or college, and how Clearing works.', url: 'https://www.ucas.com/' },
   ],
 };
+support.driving = {
+  summary: 'Help',
+  lead: 'Book everything on GOV.UK yourself. In an emergency, call 999.',
+  services: [
+    { name: 'The Highway Code', detail: 'Every rule and every sign, free to read. For England, Scotland and Wales.', url: 'https://www.gov.uk/guidance/the-highway-code' },
+    { name: 'Free mock theory tests', detail: "GOV.UK's own, with three practice film clips.", url: 'https://www.gov.uk/take-practice-theory-test' },
+    { name: 'Learn to drive, step by step', detail: 'Your licence, both tests and what they cost, in order.', url: 'https://www.gov.uk/learn-to-drive-a-car' },
+    { name: 'Brake', detail: 'Free support after a crash, if you or someone you love was hurt. 0808 8000 401.', url: 'https://www.brake.org.uk/how-we-help/get-help-if-a-crash-victim' },
+    { name: 'FRANK', detail: 'What drugs and alcohol do, and how long they last. 0300 123 6600, day or night.', url: 'https://www.talktofrank.com/' },
+  ],
+};
 
 // Every module in these spaces shares one list.
 const spaceSupport: Partial<Record<SpaceId, Help>> = {
@@ -362,6 +373,17 @@ const spaceSupport: Partial<Record<SpaceId, Help>> = {
       { name: 'Advertising Standards Authority', detail: 'Tell them about a UK advert that misleads, or doesn\'t say it is one.', url: 'https://www.asa.org.uk/make-a-complaint.html' },
       { name: 'Citizens Advice consumer helpline', detail: 'When a shop or a subscription won\'t play fair, in the UK. 0808 223 1133.', url: 'https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/' },
       { name: 'Childline', detail: 'When something online has upset you, and you\'re under 19. 0800 1111.', url: 'https://www.childline.org.uk/' },
+    ],
+  },
+  skills: {
+    summary: 'Help',
+    lead: 'Free places to go further. None of them needs you to pay first.',
+    services: [
+      { name: 'AI Skills Boost', detail: "The UK government's free training on using AI, for any adult.", url: 'https://aiskillshub.org.uk/' },
+      { name: 'National Careers Service', detail: 'Find free training, and see what a job really asks for. England, from 13.', url: 'https://nationalcareers.service.gov.uk/' },
+      { name: 'OpenLearn', detail: 'Free learning from The Open University, on nearly any subject.', url: 'https://www.open.edu/openlearn/' },
+      { name: 'freeCodeCamp', detail: 'Learn to code for free, by making things.', url: 'https://www.freecodecamp.org/' },
+      { name: "The King's Trust", detail: 'Free help for young people in the UK to learn a skill, find work or start something.', url: 'https://www.kingstrust.org.uk/' },
     ],
   },
   business: {

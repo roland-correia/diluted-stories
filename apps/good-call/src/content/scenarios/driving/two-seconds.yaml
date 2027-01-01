@@ -1,0 +1,21 @@
+set: driving
+category: speed
+order: 2
+minAge: 16
+title: "Two seconds"
+topic: "Keeping a gap"
+draft: false
+scene: road
+situation: "You're on a dual carriageway, and it starts to rain. You've been keeping two seconds behind the car in front."
+question: "What is the best call?"
+options:
+  - text: "Keep the two seconds. It's the rule."
+    call: risky
+    why: "It's the rule for a dry road. On a wet one it takes at least twice as far to stop."
+  - text: "Slow down a little."
+    call: okay
+    why: "Good, and it helps you to see. Make the gap bigger as well, as that's the part that keeps you out of their boot."
+  - text: "Make it four seconds."
+    call: best
+    why: "Wet roads need at least double the gap. Pick a sign, and count from when they pass it: \"only a fool breaks the two-second rule\", said twice."
+principle: "Dry, two seconds. Wet, four. Ice, up to ten times as much."

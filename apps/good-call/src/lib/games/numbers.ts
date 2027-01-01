@@ -48,6 +48,7 @@ export interface Draft {
   scene: string[];
   ask: string;
   table?: Table;
+  program?: ChoiceQuestion['program'];
   right: { text: string; why: string };
   wrong: { text: string; why: string }[];
   method: string[];
@@ -296,7 +297,7 @@ export function fromDraft(game: GameId, skill: string, level: Level, r: Random, 
   // Packs and branches stay in the table's order; numbers are mixed up.
   const place = new Map((d.table?.rows ?? []).map((row, i) => [row[0], i]));
   const ordered = options.every((o) => place.has(o.text!)) ? options.sort((a, b) => place.get(a.text!)! - place.get(b.text!)!) : r.shuffle(options);
-  return { kind: 'choice', id, game, skill, level, scene: d.scene, table: d.table, ask: d.ask, options: ordered, method: d.method };
+  return { kind: 'choice', id, game, skill, level, scene: d.scene, table: d.table, program: d.program, ask: d.ask, options: ordered, method: d.method };
 }
 
 export const makeNumber = (skill: string, level: Level, r: Random, id: string): ChoiceQuestion => fromDraft('numbers', skill, level, r, id, makers[skill](level, r));

@@ -1,0 +1,21 @@
+set: machines
+category: limits
+order: 4
+minAge: 13
+title: "Every one right"
+topic: "Learning with the answers on"
+draft: false
+scene: school
+situation: "You've done fifty maths questions with AI helping, and got nearly all of them right. The exam is in two weeks."
+question: "What is the best call?"
+options:
+  - text: "Do fifty more in the same way, so that you're really sure of them."
+    call: okay
+    why: "Practice helps, if it's you doing it. So far you can't tell which of you got them right."
+  - text: "Do the next ten on your own, and see what's left."
+    call: best
+    why: "In one study, students who practised with a chatbot did well, until it was taken away. Then they did 17% worse than people who'd never had it."
+  - text: "Move on to another subject. You know this one."
+    call: risky
+    why: "You know it with help. The exam is going to ask you without."
+principle: "Find out what you can do with it switched off."

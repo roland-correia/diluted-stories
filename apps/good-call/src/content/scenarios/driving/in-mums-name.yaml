@@ -1,0 +1,21 @@
+set: driving
+category: solo
+order: 3
+minAge: 16
+title: "In Mum's name"
+topic: "Honest insurance"
+draft: false
+scene: kitchen
+situation: "Insurance in your own name is £1,900. If your mum says that she's the main driver, it's £1,100. You'd be driving it every day."
+question: "What is the best call?"
+options:
+  - text: "Put her name first, and add yours to it."
+    call: okay
+    why: "That's fine if she really does drive it most. If it's your car, it's the same lie with your name further down."
+  - text: "Say you're the main driver, and look for other ways to save."
+    call: best
+    why: "Saying that she is would be fraud. They often find out when you claim, and then they don't pay. A black box, or adding a careful older driver, can bring the price down."
+  - text: "Do it. Everyone does."
+    call: risky
+    why: "If you crash, you could owe for both cars and for anybody who's hurt. It can also make insurance cost more for both of you for years."
+principle: "Cheap insurance that won't pay isn't insurance."

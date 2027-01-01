@@ -16,6 +16,8 @@ export function useSpaces() {
     const shows = (section: string) => !off.includes(section);
     // A pupil sees a space only if their school shows them something in it.
     const open = spaces.filter((s) => s.minAge <= age && (profile?.mode !== 'pupil' || modules.some((m) => m.space === s.id)));
+    /** The ones to choose from: all but those that are apart. */
+    const main = open.filter((s) => !s.apart);
     /** A space's tabs, whether or not they are switched off. */
     const tabsOf = (space: Space): ChannelId[] => space.channels.filter((id) => id !== 'community' || age >= COMMUNITY_AGE);
     const channelsOf = (space: Space) => tabsOf(space).filter((id) => !isSection(id) || shows(id));
@@ -26,6 +28,6 @@ export function useSpaces() {
     const gamesOf = (id: SpaceId): Game[] => (shows('games') && open.some((s) => s.id === id) ? gamesIn(id).filter((game) => !isWords(game.id) || wordsOf(id).length >= 4) : []);
     /** The day's mix is made from Career and Money. */
     const mixes = mixed.some((game) => gamesOf(game.space).length > 0);
-    return { age, shows, open, tabsOf, channelsOf, read, wordsOf, gamesOf, mixes };
+    return { age, shows, open, main, tabsOf, channelsOf, read, wordsOf, gamesOf, mixes };
   }, [age, modules, profile?.mode, settings.off]);
 }

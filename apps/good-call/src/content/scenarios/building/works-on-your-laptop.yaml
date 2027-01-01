@@ -1,0 +1,21 @@
+set: building
+category: testing
+order: 1
+minAge: 13
+title: "It works on your laptop"
+topic: "Watching someone use it"
+draft: false
+scene: school
+situation: "Your quiz works perfectly on your laptop. Your year group is going to use it tomorrow, on their phones."
+question: "What is the best call?"
+options:
+  - text: "Send it out. It works."
+    call: risky
+    why: "It works on one screen, for the person who made it. You know where to press, and they don't."
+  - text: "Look at it on your own phone first, to see if everything still fits."
+    call: okay
+    why: "That'll catch things that don't fit. You still know how it's meant to work, which nobody else does."
+  - text: "Hand it to a friend on an old phone, and say nothing."
+    call: best
+    why: "Where they stop, squint or press the wrong thing is where it needs fixing. If you have to explain it, that's one to fix too."
+principle: "Watch somebody use it, and don't help."

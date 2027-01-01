@@ -1,0 +1,21 @@
+set: driving
+category: speed
+order: 3
+minAge: 16
+title: "On your bumper"
+topic: "Being followed too closely"
+draft: false
+scene: road
+situation: "You're doing 30 in a 30 zone. The car behind is so close that you can't see its lights."
+question: "What is the best call?"
+options:
+  - text: "Put your foot down a little, to get some space."
+    call: okay
+    why: "They'll come with you, and now you're both going too fast. You'd be breaking the limit to please them."
+  - text: "Leave a bigger gap in front of you, and let them past."
+    call: best
+    why: "With more space ahead, you can brake gently, so they have longer to stop. Then let them be somebody else's problem."
+  - text: "Tap your brakes, to make a point."
+    call: risky
+    why: "They're too close to stop. The point would be made on the back of your car."
+principle: "You can't change how they drive. You can change your gap."

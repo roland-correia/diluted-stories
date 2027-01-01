@@ -2,6 +2,8 @@
 import { launch } from './browser.mjs';
 const R = '[role=button],button,[role=radio],[role=checkbox],[role=tab],[role=switch],[role=link]';
 export const by = (l, starts) => ({ js: `[...document.querySelectorAll('${R}')].filter(e=>e.getBoundingClientRect().width>0).findLast(e=>{const l=(e.getAttribute('aria-label')||e.innerText||'').trim();return ${starts ? `l.startsWith(${JSON.stringify(l)})` : `l===${JSON.stringify(l)}`}})` });
+/** A space as Home says it: Parenting has a line of its own, under the others. */
+export const door = (name) => (name === 'Parenting' ? 'Raising a child? Parenting' : name);
 export async function app() {
   const b = await launch();
   return {

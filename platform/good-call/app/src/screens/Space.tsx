@@ -32,7 +32,7 @@ export function SpaceScreen({ id, channel, group, scam, opening }: { id: SpaceId
   const { width } = useWindowDimensions();
   const room = useRoom();
   const insets = useSafeAreaInsets();
-  const { open, tabsOf, channelsOf, read, shows } = useSpaces();
+  const { open, main, tabsOf, channelsOf, read, shows } = useSpaces();
   const space = open.find((s) => s.id === id);
   const wide = width >= 960;
   const back = () => (nav.canGoBack ? nav.back() : nav.reset({ name: 'tabs', tab: 'home' }));
@@ -94,7 +94,7 @@ export function SpaceScreen({ id, channel, group, scam, opening }: { id: SpaceId
         <View style={{ flex: 1, width: '100%', maxWidth: t.rem * 64, alignSelf: 'center' }}>
           <View style={{ flex: 1, flexDirection: 'row' }}>
             <ScrollView style={{ flexGrow: 0, width: t.rem * 15 }} contentContainerStyle={{ padding: t.rem, gap: 4 }}>
-              {open.map((item) => (
+              {(space.apart ? [...main, space] : main).map((item) => (
                 <RailItem key={item.id} space={item} on={item.id === space.id} onPress={() => go(item.id)} />
               ))}
             </ScrollView>

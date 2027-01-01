@@ -33,10 +33,11 @@ export { art, spaceArt } from '../../../../apps/good-call/src/lib/space-art';
 export { daysUntil, timeLeft } from '../../../../apps/good-call/src/lib/today';
 export { lessons, nextSteps, stages, type Stage } from '../../../../apps/good-call/src/lib/journey';
 export { groupSlug, SITE_NAME, TAGLINE, type SetId } from '../../../../apps/good-call/src/lib/site';
-export { channels, isSection, SECTIONS, spaceOf, spaces, type Channel, type ChannelId, type Space, type SpaceId } from '../../../../apps/good-call/src/lib/spaces';
+export { channels, isSection, mainSpaces, SECTIONS, spaceOf, spaces, type Channel, type ChannelId, type Space, type SpaceId } from '../../../../apps/good-call/src/lib/spaces';
 export { articles, articlesIn, minutesToRead, type Article } from '../../../../apps/good-call/src/lib/articles';
 export { pieces } from '../../../../apps/good-call/src/lib/phones';
 export { asks, find, findable, HELP_NOW, needsHelp, type Findable } from '../../../../apps/good-call/src/lib/find';
+export { IDEAS, round, saying, typing } from '../../../../apps/good-call/src/lib/ideas';
 export { also, OPENINGS } from '../../../../apps/good-call/src/lib/also';
 export { AREAS, factsOf, finders, isOnGovUk, KINDS, opportunities, servicesIn, WORKS, type Area, type Kind, type Opportunity, type Work } from '../../../../apps/good-call/src/lib/opportunities';
 export { AT_ONCE, howMany, matching, tagOf, worksIn } from '../../../../apps/good-call/src/lib/openings';
@@ -53,6 +54,7 @@ export {
   LEVELS,
   levels,
   mixed,
+  mockText,
   setWords,
   spoken,
   type CheckQuestion,

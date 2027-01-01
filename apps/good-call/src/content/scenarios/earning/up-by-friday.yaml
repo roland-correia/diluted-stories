@@ -1,0 +1,21 @@
+set: earning
+category: trading
+order: 1
+minAge: 13
+title: "Up £300 by Friday"
+topic: "Day trading"
+draft: false
+scene: cafe
+situation: "Kofi, 18, started day trading on Monday with £200. By Friday he has £500. He wants to leave his apprenticeship and do it full time."
+question: "What would you say to him?"
+options:
+  - text: "\"Go for it, while it's going well.\""
+    call: risky
+    why: "One good week looks the same whether it was skill or luck. He'd be giving up a wage and a trade to find out which."
+  - text: "\"One week can't tell you if you're good or lucky.\""
+    call: best
+    why: "Researchers in Brazil followed people who kept day trading for 300 days or more. 97% of them lost money. Plenty of them will have had a good first week."
+  - text: "\"Keep your job as well, and do it in the evenings for now.\""
+    call: okay
+    why: "His wage is safe, and that matters most. The odds on the trading are the same in the evening, though."
+principle: "Luck and skill look the same for a week."

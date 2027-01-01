@@ -1,0 +1,21 @@
+set: learning
+category: choosing
+order: 4
+minAge: 13
+title: "Not a maths person"
+topic: "What you think you can't do"
+draft: false
+scene: school
+situation: "You'd love to make a game. Your friend says you'd have to be good at maths, and you aren't a maths person."
+question: "What is the best call?"
+options:
+  - text: "Ask a teacher whether it's true."
+    call: okay
+    why: "They may put you right. You'd find out faster by making something small."
+  - text: "Make one tiny game this week."
+    call: best
+    why: "Lots of small games need nothing more than adding up. Trying it tells you more than either of you can guess."
+  - text: "Choose something you're already good at."
+    call: risky
+    why: "You'd stay good at what you can already do. Everyone is bad at things they haven't learned yet."
+principle: "You can't know what you're bad at until you've tried it."

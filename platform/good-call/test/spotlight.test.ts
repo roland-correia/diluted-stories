@@ -12,7 +12,7 @@ const s = await lib('spotlight.ts');
 const { games } = await lib('games/index.ts');
 const { GAME_IDS } = await lib('games/record.ts');
 const { articles } = await lib('articles.ts');
-const { spaces } = await lib('spaces.ts');
+const { spaces, mainSpaces } = await lib('spaces.ts');
 
 const spaceOf = (id: string) => spaces.find((space: any) => space.id === id);
 const read = articles.map((a: any) => s.article(a, 2, ''));
@@ -41,7 +41,8 @@ test('every space takes a turn, nobody gets something above their age, and the g
       seen.articles.add(article.hue);
       seen.games.add(game.hue);
     }
-    const theirs = spaces.filter((space: any) => space.minAge <= age).map((space: any) => space.id).sort();
+    // Parenting has its own door, and isn't among the week's picks.
+    const theirs = mainSpaces.filter((space: any) => space.minAge <= age).map((space: any) => space.id).sort();
     assert.deepEqual([...seen.articles].sort(), theirs, `articles at ${age}`);
     assert.deepEqual([...seen.games].sort(), theirs, `games at ${age}`);
   }

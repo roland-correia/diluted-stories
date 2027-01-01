@@ -1,0 +1,21 @@
+set: earning
+category: gurus
+order: 4
+minAge: 16
+title: "Two calls, then nothing"
+topic: "Getting money back"
+draft: false
+scene: cafe
+situation: "Nadia, 19, paid £600 by credit card for 12 calls with a \"business mentor\" from Instagram. She's had two. He hasn't answered a message for a month, and she feels silly."
+question: "What should she do first?"
+options:
+  - text: "Leave a review, so that other people know."
+    call: okay
+    why: "It could save somebody else. It won't get her £600 back, and that should come first."
+  - text: "Put it down to experience."
+    call: risky
+    why: "Feeling silly is what lets people like him carry on. She paid for twelve calls and got two, so there's something to claim."
+  - text: "Write to him for a refund, then ask her card company for it."
+    call: best
+    why: "In the UK, a credit card company can be responsible too when something costs more than £100 and up to £30,000. With a debit card, she could ask the bank for a chargeback."
+principle: "Being embarrassed costs more than asking."

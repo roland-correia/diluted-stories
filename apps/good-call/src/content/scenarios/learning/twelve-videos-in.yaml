@@ -1,0 +1,21 @@
+set: learning
+category: practice
+order: 1
+minAge: 13
+title: "Twelve videos in"
+topic: "Watching and doing"
+draft: false
+scene: bedroom
+situation: "You've watched twelve videos on drawing. They all made sense. You pick up a pencil, and can't draw a hand."
+question: "What is the best call?"
+options:
+  - text: "Watch one more, about hands."
+    call: okay
+    why: "It might help a little. You've had twelve that made sense, so another one isn't what's missing."
+  - text: "Accept that you can't draw."
+    call: risky
+    why: "You haven't found that out yet. You've found out that watching isn't drawing."
+  - text: "Draw ten bad hands, and go back to the video for the part you get stuck on."
+    call: best
+    why: "Following something feels like learning it. You find out what you know by trying to do it without them."
+principle: "Watch less, and do it badly more."

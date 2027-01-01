@@ -1,0 +1,21 @@
+set: learning
+category: proof
+order: 3
+minAge: 16
+title: "\"Did you write this?\""
+topic: "Saying how you used AI"
+draft: false
+scene: office
+situation: "You made an app with a lot of help from AI. In an interview, they ask if you wrote it yourself."
+question: "What is the best call?"
+options:
+  - text: "\"Yes, with a bit of help.\""
+    call: okay
+    why: "It's nearly true. If they ask you about a part you don't understand, it'll stop sounding true."
+  - text: "Say what AI did, what you decided, and what you had to fix."
+    call: best
+    why: "Lots of people in the job use it too. They want to see that you know how the thing works, and that you'll be straight with them."
+  - text: "Say that you wrote all of it, as you were the one telling it what to do."
+    call: risky
+    why: "The next question is usually \"why did you do it like this?\" It's hard to answer for a choice you didn't make."
+principle: "Be proud of what you decided, and honest about the rest."

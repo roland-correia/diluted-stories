@@ -1,0 +1,21 @@
+set: driving
+category: focus
+order: 5
+minAge: 16
+title: "Two hours to go"
+topic: "Tiredness"
+draft: false
+scene: road
+situation: "You're driving home from a festival. You've just noticed that you don't remember the last few miles."
+question: "What is the best call?"
+options:
+  - text: "Open the window, turn the music up, and sing along to it."
+    call: risky
+    why: "It works for a few minutes, and then you're just as tired with the window open."
+  - text: "Ask your friend to talk to you."
+    call: okay
+    why: "It's better than driving in silence. They'll probably be asleep before you are."
+  - text: "Stop at the next safe place, and have a nap."
+    call: best
+    why: "Not remembering is the warning. Services or a car park are fine, and a hard shoulder isn't. On a long drive, stop for 15 minutes every two hours."
+principle: "If you've lost a mile, stop."

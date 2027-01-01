@@ -1,0 +1,21 @@
+set: machines
+category: prompts
+order: 4
+minAge: 13
+title: "Not how I talk"
+topic: "Showing an example"
+draft: false
+scene: park
+situation: "You want help with captions for your photography page. Everything it writes has three emojis and an exclamation mark, and sounds nothing like you."
+question: "What is the best call?"
+options:
+  - text: "Paste in three captions you wrote, and ask for more like those."
+    call: best
+    why: "One good example says more than ten instructions. It can copy a style it can see far better than one you describe."
+  - text: "Tell it to sound more natural, and less like an advert for something."
+    call: okay
+    why: "It'll change something. \"Natural\" means one thing to you, and a mix of everybody to a chatbot."
+  - text: "Use them anyway. Nobody reads captions."
+    call: risky
+    why: "The people who like your page do. If the words aren't yours, they'll stop sounding like you before you notice."
+principle: "Show it, don't tell it."

@@ -1,0 +1,21 @@
+set: learning
+category: choosing
+order: 3
+minAge: 13
+title: "£400, or nothing"
+topic: "Free first"
+draft: false
+scene: desk
+situation: "You want to learn to code. One website wants £400 for a beginners' programme. Harvard University puts its own one online for nothing."
+question: "Where do you start?"
+options:
+  - text: "Pay. You get what you pay for."
+    call: risky
+    why: "At the start, the basics are the same everywhere. £400 won't make them go in any faster."
+  - text: "Pay, because then you'll have to finish it."
+    call: okay
+    why: "Money does push some people. It's an expensive way to find out that you don't like coding."
+  - text: "Do the free one to the end first."
+    call: best
+    why: "By then you'll know whether you enjoy it, and what you still need. If you pay for something after that, you'll know what for."
+principle: "Pay for the second step, not the first."

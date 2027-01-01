@@ -1,0 +1,21 @@
+set: earning
+category: trading
+order: 4
+minAge: 16
+title: "The funded account"
+topic: "Paying for a challenge"
+draft: false
+scene: desk
+situation: "An advert says you can trade with a company's £50,000 and keep most of the profit. First you pay £250 to take its \"challenge\". If you fail, you can pay and try again."
+question: "What would you want to know first?"
+options:
+  - text: "How many people who pay the £250 ever get paid?"
+    call: best
+    why: "If most people fail, and many pay again, the fees could be the whole business. A company that is proud of its answer will show you it."
+  - text: "What are the rules, and how long do I have to finish it?"
+    call: okay
+    why: "You'd need to know. Look for limits that make it easy to fail. It still doesn't tell you how many people get through."
+  - text: "How quickly can I pass it?"
+    call: risky
+    why: "That's the question the advert wants you to ask. It skips over whether you should pay at all."
+principle: "Ask how the company earns its money, not how you might."

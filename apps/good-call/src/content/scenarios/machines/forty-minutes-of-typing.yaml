@@ -1,0 +1,21 @@
+set: machines
+category: everyday
+order: 4
+minAge: 13
+title: "Forty minutes of typing"
+topic: "When it isn't worth it"
+draft: false
+scene: desk
+situation: "You need to put 12 books in order by author. You've spent 40 minutes trying to get AI to do it from a photo."
+question: "What is the best call?"
+options:
+  - text: "Try one more time, with a clearer photo."
+    call: okay
+    why: "It might work. You've already spent longer on it than the job would take."
+  - text: "Put the books in order yourself."
+    call: best
+    why: "Twelve books is five minutes by hand. Save the setting up for a job you do every week, when you'll use it again and again."
+  - text: "Keep going. It'll be faster once it works."
+    call: risky
+    why: "It would be, next time. There isn't going to be a next time with 12 books."
+principle: "The fastest tool is sometimes your hands."

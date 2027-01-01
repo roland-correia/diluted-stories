@@ -1,0 +1,21 @@
+set: building
+category: sharing
+order: 3
+minAge: 13
+title: "A good day, and a bill"
+topic: "What it costs"
+draft: false
+scene: bedroom
+situation: "You share your AI story-maker with a few friends. It gets passed on, and 4,000 people use it overnight. You pay a little for every story."
+question: "What's the lesson here?"
+options:
+  - text: "Brilliant. Share it with more people."
+    call: risky
+    why: "4,000 stories at 2p each is £80 by breakfast. More people means more to pay, until you find a way to cover it."
+  - text: "Take it down until you've worked out how you're going to pay for it."
+    call: okay
+    why: "It stops the bill, and that's the main thing. With a limit in place, you could have left it up."
+  - text: "Set a limit on what it can spend, before you share the next one."
+    call: best
+    why: "Most services let you say where to stop. You choose the most you could lose, and it can't go past that while you're asleep."
+principle: "Set the limit before you share the link."

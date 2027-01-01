@@ -1,14 +1,46 @@
 // The website's search box: a magnifying glass, then the words, and a cross to clear them.
+// While it is empty, ideas of what to look for are typed out in it, for one round or until it
+// is used (the website's lib/ideas.ts). With reduced motion or a screen reader, one stays still.
 
-import { useRef } from 'react';
-import { Pressable, TextInput, View, type TextInputInstance } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { AccessibilityInfo, Platform, Pressable, TextInput, View, type TextInputInstance } from 'react-native';
 import { grown } from '../../../client/src/text-scale';
 import { useTheme } from '../theme';
+import { round, saying, typing } from '../website';
 import { Icon } from './art';
 
-export function SearchBox({ label, placeholder, value, onChange }: { label: string; placeholder: string; value: string; onChange: (text: string) => void }) {
+export function SearchBox({ label, placeholder, ideas = [], value, onChange }: { label: string; placeholder?: string; ideas?: string[]; value: string; onChange: (text: string) => void }) {
   const t = useTheme();
   const box = useRef<TextInputInstance>(null);
+  const [inUse, setInUse] = useState(false);
+  const [idea, setIdea] = useState('');
+  const mine = useRef<string[]>([]);
+  // The same ideas in a new list aren't a reason to start again.
+  const key = ideas.join('|');
+  useEffect(() => {
+    if (inUse || value || !key) return;
+    mine.current = round(key.split('|'), Math.random());
+    const steps = typing(mine.current);
+    let timer: ReturnType<typeof setTimeout>;
+    let over = false;
+    const next = () => {
+      const step = steps.next().value;
+      if (!step) return;
+      setIdea(step.text);
+      timer = setTimeout(next, step.ms);
+    };
+    // A browser can't say whether a screen reader is on, and the question is always answered yes there.
+    void (Platform.OS === 'web' ? Promise.resolve(false) : AccessibilityInfo.isScreenReaderEnabled()).then((spoken) => {
+      if (over) return;
+      if (t.reduced || spoken) setIdea(mine.current[0]);
+      else next();
+    });
+    return () => {
+      over = true;
+      clearTimeout(timer);
+    };
+  }, [inUse, value, key, t.reduced]);
+
   return (
     <View style={{ justifyContent: 'center' }}>
       <View style={{ position: 'absolute', left: t.rem, zIndex: 1 }} pointerEvents="none">
@@ -20,7 +52,9 @@ export function SearchBox({ label, placeholder, value, onChange }: { label: stri
         accessibilityLabel={label}
         value={value}
         onChangeText={onChange}
-        placeholder={placeholder}
+        placeholder={placeholder ?? saying(inUse ? (mine.current.find((whole) => whole.startsWith(idea)) ?? idea) : idea)}
+        onFocus={() => setInUse(true)}
+        onBlur={() => setInUse(false)}
         placeholderTextColor={t.muted}
         returnKeyType="search"
         autoCorrect={false}

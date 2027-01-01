@@ -1,0 +1,21 @@
+set: learning
+category: practice
+order: 4
+minAge: 13
+title: "\"It's great!\""
+topic: "Useful feedback"
+draft: false
+scene: cafe
+situation: "You show your friend a video you've edited. She says, \"It's great!\" You still feel that something is off."
+question: "What is the best call?"
+options:
+  - text: "Ask if she's sure, and whether she'd really tell you if it wasn't."
+    call: okay
+    why: "She'll say yes, because she's kind. It doesn't give her a way to be honest."
+  - text: "Ask, \"What's the one thing you'd change?\""
+    call: best
+    why: "Now being helpful and being nice are the same thing. One change is easy to say, and easy for you to hear."
+  - text: "Post it. She liked it."
+    call: risky
+    why: "Maybe she did. You noticed something, and she could have helped you find it."
+principle: "Ask for one change, not for a mark."

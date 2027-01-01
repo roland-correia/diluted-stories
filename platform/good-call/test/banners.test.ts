@@ -14,7 +14,7 @@ const { groupArt, sectionArt } = await lib('group-art.ts');
 const { art, spaceArt } = await lib('space-art.ts');
 const { skies } = await lib('sky.ts');
 const { characters } = await lib('characters.ts');
-const { spaces, channels, isSection } = await lib('spaces.ts');
+const { spaces, mainSpaces, channels, isSection } = await lib('spaces.ts');
 const { sets } = await lib('site.ts');
 const { backgrounds, bonusBackgrounds } = await lib('game.ts');
 
@@ -57,10 +57,11 @@ test('every group and section has its own drawing, and nobody a learner could ch
 
 test('Search has a tile for every group and section, once, under its space', () => {
   const list = shelves(() => true);
-  assert.deepEqual(list.map((shelf: any) => shelf.space), spaces.map((space: any) => space.id), 'in the order Home has them');
+  assert.deepEqual(list.map((shelf: any) => shelf.space), mainSpaces.map((space: any) => space.id), 'in the order Home has them');
   const tiles = list.flatMap((shelf: any) => shelf.tiles);
   assert.equal(new Set(tiles.map((tile: any) => tile.id)).size, tiles.length);
-  for (const id of Object.keys(sets)) assert.ok(tiles.some((tile: any) => tile.group === id), id);
+  // Parenting has its own door, and isn't among the topics.
+  for (const [id, set] of Object.entries(sets) as [string, any][]) assert.equal(tiles.some((tile: any) => tile.group === id), mainSpaces.some((space: any) => space.id === set.space), id);
   for (const shelf of list) {
     assert.equal(new Set(shelf.tiles.map((tile: any) => tile.name)).size, shelf.tiles.length, `${shelf.space}: every name is different`);
     for (const tile of shelf.tiles) {

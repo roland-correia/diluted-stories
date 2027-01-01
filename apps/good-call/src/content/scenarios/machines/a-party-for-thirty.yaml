@@ -1,0 +1,21 @@
+set: machines
+category: prompts
+order: 3
+minAge: 13
+title: "A party for thirty"
+topic: "Letting it ask you"
+draft: false
+scene: kitchen
+situation: "You ask for a plan for your brother's birthday. It suggests a hall, a magician and food for thirty. You have £60 and a living room."
+question: "What is the best call?"
+options:
+  - text: "Give up. AI is useless at this."
+    call: risky
+    why: "It was useless because it was guessing. It had nothing to go on but the word \"birthday\"."
+  - text: "Tell it you have £60 and a living room."
+    call: okay
+    why: "Much better. It's still guessing about everything else you know and it doesn't, such as his age and what he likes."
+  - text: "Say: \"Ask me five questions first, then make the plan.\""
+    call: best
+    why: "It finds out what it was missing, and the questions make you think about the day too. It works for trips, essays and projects as well."
+principle: "If you don't know what to tell it, let it ask."
