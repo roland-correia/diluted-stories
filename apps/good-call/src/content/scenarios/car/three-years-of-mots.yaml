@@ -1,0 +1,21 @@
+set: car
+category: buying
+order: 2
+minAge: 16
+title: "Look up its past"
+topic: "MOT history"
+draft: false
+scene: street
+situation: "You've found a car that you like. The advert says \"never any problems\"."
+question: "What is the best call?"
+options:
+  - text: "Ask the seller about repairs."
+    call: okay
+    why: "Ask, and then check. An honest seller's story will match the record."
+  - text: "Look up its MOT history on GOV.UK."
+    call: best
+    why: "It's free, and you only need the number plate. You'll see every fault, every warning, and how many miles it had done each year."
+  - text: "Trust the advert."
+    call: risky
+    why: "Adverts are written by people who want to sell the car. The MOT record isn't."
+principle: "If the miles go down from one year to the next, walk away."

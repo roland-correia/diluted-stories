@@ -1,0 +1,21 @@
+set: people
+category: giants
+order: 3
+minAge: 16
+title: "Sirens, and you're at a red light"
+topic: "Emergency vehicles"
+draft: false
+scene: road
+situation: "You're first in the queue at a red light. An ambulance is coming up behind you, with its siren on."
+question: "What is the best call?"
+options:
+  - text: "Go through the red light to clear the way."
+    call: risky
+    why: "The cars crossing in front of you can't see why you're doing it. You could stop the ambulance altogether."
+  - text: "Move over, as far as the line lets you."
+    call: okay
+    why: "Good, if there's room, and if it isn't onto the pavement. Don't cross the line."
+  - text: "Stay where you are."
+    call: best
+    why: "Going through a red light is still against the law, and it's dangerous. They're trained to find a way round."
+principle: "Move over when it's safe. Never through a red light."

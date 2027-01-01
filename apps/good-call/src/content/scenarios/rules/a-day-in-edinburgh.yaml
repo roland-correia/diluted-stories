@@ -1,0 +1,21 @@
+set: rules
+category: nations
+order: 1
+minAge: 18
+title: "One glass in Edinburgh"
+topic: "Scotland's drink limit"
+draft: false
+scene: road
+situation: "You're visiting a friend in Edinburgh, and you drove there. They pour you a large glass of wine, and say one is always fine."
+question: "What is the best call?"
+options:
+  - text: "Have it. One is fine in England."
+    call: risky
+    why: "You aren't in England, and it isn't always fine there either."
+  - text: "Have half a glass, and wait an hour before you set off."
+    call: okay
+    why: "Nobody can work that out. It depends on your size, your sleep and your dinner."
+  - text: "Say no, and drink it when you're not driving."
+    call: best
+    why: "Scotland's limit is lower than England's, and one drink could take you over it. The only sure number is none."
+principle: "The safe amount is none, in all four nations."

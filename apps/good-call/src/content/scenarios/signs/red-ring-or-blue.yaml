@@ -1,0 +1,21 @@
+set: signs
+category: shapes
+order: 2
+minAge: 16
+title: "A bike in a red circle"
+topic: "Red and blue circles"
+draft: false
+scene: road
+situation: "A round sign with a red edge has a bicycle in it. The next one is round and blue, and has a bicycle in it too."
+question: "What's the difference?"
+options:
+  - text: "The red one means no cycling. The blue one is a route for cycles."
+    call: best
+    why: "A red ring tells you what you mustn't do. A blue circle mostly tells you what to do, or who the route is for."
+  - text: "One is for drivers, and one is for cyclists."
+    call: okay
+    why: "They're both for everybody. It's the colour that changes the meaning."
+  - text: "They mean the same thing."
+    call: risky
+    why: "They're opposites. Mixing them up could put you on a path that's for cycles only."
+principle: "Red ring: don't. Blue circle: do."

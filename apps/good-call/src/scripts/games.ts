@@ -2,7 +2,8 @@
 // saves how it went (gc-games). The questions, the marking and what comes back are in
 // src/lib/games, which the app runs too. Nothing is sent anywhere.
 
-import { chartValue, describe, gameOf, isWords, LEVELS, setWords, spoken, type Figure, type GameId, type Level, type OrderQuestion, type Question, type RotaQuestion, type SpaceWord } from '../lib/games/index';
+import { HOLD, layerSvg } from '../lib/driving/layers';
+import { chartValue, describe, gameOf, isWords, LEVELS, setWords, spoken, type Figure, type GameId, type HazardQuestion, type Level, type OrderQuestion, type Picture, type Question, type RotaQuestion, type SpaceWord } from '../lib/games/index';
 import { challengeOf, explain, howTo, levelOf, mixGames, Round, roundUp, setLevel, wraps, type Answer, type Feedback, type Play } from '../lib/games/practice';
 import { isGame } from '../lib/games/record';
 import { figureSvg } from '../lib/games/figures';
@@ -13,6 +14,7 @@ import { markAnsweredToday, PROFILE_EVENT, readGames, readProfile, visitorAge, w
 import { artOf } from './avatar';
 import { celebrate } from './confetti';
 import { CELEBRATE_EVENT } from './activity';
+import { play as playLayers, step as stepLayers } from './layers';
 import { still } from './motion';
 import { canSpeak, onVoiceState, speak, stopSpeaking, unlockAudio, voiceState } from './voice';
 
@@ -198,7 +200,7 @@ function setUp(root: HTMLElement) {
         q.program && h('div', { class: 'game-program' }, h('b', {}, q.program.caption), h('ol', {}, ...q.program.lines.map((line) => h('li', {}, line)))),
         q.chart && chart(q),
         q.chat && chat(q),
-        q.picture && picture(q),
+        q.picture && picture(q.picture),
         q.figures && figures(q),
         q.kind === 'rota' && h('ul', { class: 'signs game-clues' }, ...q.clues.map((c) => h('li', {}, c.text))),
         body(q, done),
@@ -242,9 +244,9 @@ function setUp(root: HTMLElement) {
     ));
   }
 
-  function picture(q: Question) {
-    const el = h('span', { class: 'game-picture', role: 'img', 'aria-label': q.picture!.says });
-    el.innerHTML = q.picture!.svg; // our own drawing
+  function picture({ svg, says, wide }: Picture) {
+    const el = h('span', { class: wide ? 'game-picture wide' : 'game-picture', role: 'img', 'aria-label': says });
+    el.innerHTML = svg; // our own drawing
     return el;
   }
 
@@ -264,6 +266,7 @@ function setUp(root: HTMLElement) {
   function body(q: Question, done: (answer: Answer, helped?: boolean) => void): HTMLElement {
     if (q.kind === 'rota') return rota(q, done);
     if (q.kind === 'order') return order(q, done);
+    if (q.kind === 'hazard') return film(q, done);
     const check = h('button', { class: 'btn block' }, 'Check');
     const form = h('form', { class: 'game-form' });
     const set = h('fieldset', {}, ...ask(q));
@@ -426,6 +429,90 @@ function setUp(root: HTMLElement) {
     return h('div', { class: 'game-form' }, box, steps, actions);
   }
 
+  // A road that moves. It starts when it is asked to, each press leaves a flag, and it is marked
+  // at the end, with the first sign of danger shown in a ring.
+  function film(q: HazardQuestion, done: (answer: Answer) => void) {
+    const road = h('div', { class: 'film', role: 'img' });
+    const gone = h('i', { class: 'film-gone' });
+    const line = h('div', { class: 'film-line', 'aria-hidden': 'true' }, gone);
+    const at = (seconds: number) => `${(seconds / q.seconds) * 100}%`;
+    const first = () => {
+      road.innerHTML = q.film.map(layerSvg).join(''); // our own drawing
+      road.setAttribute('aria-label', "The road ahead, from the driver's seat");
+    };
+    let presses: number[] = [];
+    let began = 0;
+    let stop: (() => void) | undefined;
+    const end = () => {
+      stop = undefined;
+      gone.getAnimations().forEach((animation) => animation.cancel());
+      document.removeEventListener('visibilitychange', away);
+    };
+    /** Runs it from the start. If the page is left part way through, it goes back to the start. */
+    const run = (then: () => void, left: () => void) => {
+      first();
+      away = () => {
+        if (document.visibilityState !== 'hidden' || !stop) return;
+        stop();
+        end();
+        left();
+      };
+      document.addEventListener('visibilitychange', away);
+      began = performance.now();
+      const over = () => {
+        end();
+        then();
+      };
+      stop = still() ? stepLayers(road, q.seconds, over) : playLayers(road, over);
+      gone.animate([{ width: '0%' }, { width: '100%' }], { duration: q.seconds * 1000, easing: still() ? `steps(${Math.round(q.seconds / HOLD)})` : 'linear' });
+    };
+    let away = () => {};
+    const press = () => {
+      if (!stop || again.isConnected) return;
+      const time = (performance.now() - began) / 1000;
+      presses.push(time);
+      line.append(h('b', { class: 'film-flag', style: `left: ${at(time)}` }));
+    };
+    const reveal = () => {
+      road.innerHTML = q.reveal!.svg; // our own drawing
+      road.setAttribute('aria-label', q.reveal!.says);
+    };
+    const finish = (skipped = false) => {
+      reveal();
+      line.prepend(h('i', { class: 'film-window', style: `left: ${at(q.from)}; width: ${at(q.to - q.from)}` }));
+      main.remove();
+      skip.remove();
+      box.querySelector('p.fine')?.remove();
+      box.append(h('p', { class: 'fine' }, presses.length ? 'The ring shows the first sign. The bar shows when you could have seen it, and your flags.' : 'The ring shows the first sign. The bar shows when you could have seen it.'), again);
+      done({ presses, skipped });
+    };
+    const main = h('button', { type: 'button', class: 'btn block', onclick: () => {
+      if (stop) return press();
+      presses = [];
+      main.textContent = 'Danger';
+      skip.hidden = true;
+      run(finish, () => {
+        line.querySelectorAll('.film-flag').forEach((flag) => flag.remove());
+        main.textContent = 'Play';
+        skip.hidden = false;
+      });
+    } }, 'Play');
+    const skip = h('button', { type: 'button', class: 'btn ghost block', onclick: () => finish(true) }, 'Show me the answer');
+    const again = h('button', { type: 'button', class: 'btn ghost block', onclick: () => {
+      if (stop) return;
+      again.disabled = true;
+      const back = () => {
+        reveal();
+        again.disabled = false;
+      };
+      run(back, back);
+    } }, 'Watch it again');
+    road.addEventListener('click', press);
+    first();
+    const box = h('fieldset', {}, ...ask(q), road, line);
+    return h('div', { class: 'game-form' }, box, h('div', { class: 'game-actions' }, main, skip));
+  }
+
   // ---------------------------------------------------------- after the answer
 
   function feedback(head: HTMLElement, f: Feedback, extra: string[]) {
@@ -437,7 +524,8 @@ function setUp(root: HTMLElement) {
         f.answer.option.figure ? drawing(f.answer.option.figure) : h('p', {}, f.answer.option.text),
         f.answer.option.figure && hidden(describe(f.answer.option.figure)),
         h('p', {}, f.answer.why)),
-      f.method.length > 0 && h('div', { class: 'game-method' }, h('b', {}, 'How to get there'), h('ul', { class: 'signs' }, ...f.method.map((line) => h('li', {}, line)))),
+      f.reveal && h('div', { class: 'game-answer' }, h('b', {}, f.reveal.name), picture(f.reveal)),
+      f.method.length > 0 && h('div', { class: 'game-method' }, h('b', {}, f.how), h('ul', { class: 'signs' }, ...f.method.map((line) => h('li', {}, line)))),
       f.others.length > 0 && h('details', {}, h('summary', {}, f.others.length > 1 ? 'Why not the others?' : 'Why not the other one?'),
         h('ul', {}, ...f.others.map((o) => h('li', {}, o.figure ? drawing(o.figure, 'figure small') : h('b', {}, o.text), o.figure && hidden(`${describe(o.figure)}. `), h('span', {}, o.why))))),
       h('p', { class: 'game-skill' }, `This practised: ${f.skill}`),

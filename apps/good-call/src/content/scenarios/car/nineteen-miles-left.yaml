@@ -1,0 +1,21 @@
+set: car
+category: electric
+order: 1
+minAge: 16
+title: "19 miles left"
+topic: "Running low"
+draft: false
+scene: road
+situation: "You're driving a friend's electric car. It says 19 miles left, and you're 15 miles from home. It's freezing, and the heater is on full."
+question: "What is the best call?"
+options:
+  - text: "Slow down, and use the heated seats instead."
+    call: okay
+    why: "Both save a lot, and they may get you home. Have a charger in mind in case the number drops."
+  - text: "Charge for ten minutes on the way."
+    call: best
+    why: "The number is a guess, and cold, speed and heating all eat into it. Ten minutes on a rapid charger puts it beyond doubt."
+  - text: "Carry on. 19 is more than 15."
+    call: risky
+    why: "If it stops, you can't walk back with a can of petrol. You'd need a truck."
+principle: "Plan to arrive with some left, like you would with petrol."

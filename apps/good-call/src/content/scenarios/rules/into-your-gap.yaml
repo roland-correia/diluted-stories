@@ -1,0 +1,21 @@
+set: rules
+category: gaps
+order: 3
+minAge: 16
+title: "They took your gap"
+topic: "Keeping your distance"
+draft: false
+scene: road
+situation: "You've left a good gap on a fast road. Somebody pulls into it. A minute later, somebody else does."
+question: "What is the best call?"
+options:
+  - text: "Ease off, and make the gap again."
+    call: best
+    why: "It feels like going backwards, and it costs you a few seconds in an hour. The gap is for you."
+  - text: "Close it, so nobody else can get in."
+    call: risky
+    why: "Now you can't stop in time, and it's you who'd hit them."
+  - text: "Move to another lane."
+    call: okay
+    why: "It may help, if it's clear and you're not just swapping one queue for another. The gap still has to be there."
+principle: "Each car that pulls in costs you about two seconds. Driving too close can cost you everything."

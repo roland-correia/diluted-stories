@@ -1,5 +1,5 @@
 ---
-// One tab of a space: its games, articles, opportunities, scam library or community.
+// One tab of a space: its games, garage, articles, opportunities, scam library or community.
 import Base from '../../../layouts/Base.astro';
 import SpaceShell from '../../../components/SpaceShell.astro';
 import OpportunityCard from '../../../components/OpportunityCard.astro';
@@ -7,6 +7,7 @@ import ArticleCard from '../../../components/ArticleCard.astro';
 import ScamLibrary from '../../../components/ScamLibrary.astro';
 import Community from '../../../components/Community.astro';
 import GameList from '../../../components/GameList.astro';
+import Garage from '../../../components/Garage.astro';
 import { channels, spaces, type ChannelId, type Space } from '../../../lib/spaces';
 import { AGE_BANDS } from '../../../lib/ages';
 import { articlesIn } from '../../../lib/articles';
@@ -119,6 +120,7 @@ const firstFew = [...new Set(AGE_BANDS.flatMap(({ age }) => matching(opportuniti
     }
 
     {channel === 'games' && <GameList space={space.id} />}
+    {channel === 'garage' && <Garage />}
     {channel === 'library' && <ScamLibrary />}
     {channel === 'community' && <Community space={space} />}
   </SpaceShell>

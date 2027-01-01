@@ -1,0 +1,21 @@
+set: trouble
+category: rails
+order: 2
+minAge: 16
+title: "Smoke in the tunnel"
+topic: "Tunnels"
+draft: false
+scene: road
+situation: "You're in a long tunnel. The traffic has stopped, and there's smoke coming from somewhere ahead."
+question: "What is the best call?"
+options:
+  - text: "Stay in the car with the windows shut."
+    call: risky
+    why: "It feels safer, and smoke gets into cars. You can replace the car."
+  - text: "Turn off the engine, leave the car, and follow the signs to the way out."
+    call: best
+    why: "Smoke can fill a tunnel quickly. Leave the key in the car, and do whatever the tunnel staff tell you."
+  - text: "Stay where you are, put the radio on, and listen for somebody to tell you what to do."
+    call: okay
+    why: "Good while you're queuing. Once you can see smoke, it's time to go."
+principle: "Smoke in a tunnel: engine off, leave the car, follow the signs out."

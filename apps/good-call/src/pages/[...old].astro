@@ -33,6 +33,8 @@ export async function getStaticPaths() {
   for (const space of spaces) old.set(`spaces/${space.id}/courses`, { to: `/spaces/${space.id}/` });
   // AI began in Media, and is in Skills now.
   for (const module of modules) if (module.key.startsWith('machines/')) old.set(module.path.replace(/^\/spaces\/skills\/(.*?)\/?$/, 'spaces/media/$1'), { to: module.path });
+  // Driving began as a group in Skills, and is a space of its own now.
+  for (const key of Object.keys(movedModules)) if (key.startsWith('driving/')) old.set(key.replace('driving/', 'spaces/skills/driving/'), { to: pathOfKey(key) });
   old.set('explore', { to: '/search/' });
   old.set('spaces', { to: '/' });
   old.set('parenting', { to: '/spaces/parenting/' });

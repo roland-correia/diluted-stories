@@ -1,0 +1,21 @@
+set: trouble
+category: aid
+order: 3
+minAge: 16
+title: "She says she's fine"
+topic: "After a crash"
+draft: false
+scene: road
+situation: "You're first at a crash. The driver is sitting in her car. She says she's fine, but she's pale and shivering, and keeps asking you the same question."
+question: "What is the best call?"
+options:
+  - text: "Call 999, keep her warm and still, and stay with her."
+    call: best
+    why: "She may be hurt inside, or have hit her head. People in shock often say that they're fine."
+  - text: "Walk her to your car, and give her a hot drink and a blanket."
+    call: risky
+    why: "Moving could make it worse. She shouldn't eat or drink, in case she needs an operation."
+  - text: "Ask her where it hurts."
+    call: okay
+    why: "Good to know, and to tell 999. But some of the worst injuries don't hurt at first."
+principle: "\"I'm fine\" isn't a check-up. Look at the person, and not only at the words."

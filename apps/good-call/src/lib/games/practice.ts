@@ -11,6 +11,7 @@
 // missed day costs nothing, and the clock is off unless it is asked for.
 
 import { challengeGame, weekKey } from '../week';
+import { hazardPoints, TOO_MANY } from './hazards';
 import { gameOf, makeQuestion, mixed, mockOf, randomFrom, skillsAt, written, type GameId, type Level, type Option, type Question } from './index';
 import type { GamesRecord, SkillRecord } from './record';
 
@@ -199,8 +200,8 @@ export class Round {
 
 // ---------------------------------------------------------------- marking
 
-/** An answer: the option chosen; the rows marked; the items in order; or each person's day. */
-export type Answer = { choice: number } | { rows: number[] } | { order: number[] } | { days: number[] };
+/** An answer: the option chosen; the rows marked; the items in order; each person's day; or when the button was pressed, in seconds. */
+export type Answer = { choice: number } | { rows: number[] } | { order: number[] } | { days: number[] } | { presses: number[]; skipped?: boolean };
 
 export interface Verdict {
   right: boolean;
@@ -250,6 +251,16 @@ export function judge(q: Question, answer: Answer): Verdict {
       notes: broken.map((c) => c.text),
     };
   }
+  if (q.kind === 'hazard' && 'presses' in answer) {
+    const { presses, skipped } = answer;
+    if (skipped) return { right: false, call: 'okay', title: 'Here is what happens', notes: [q.what] };
+    const points = hazardPoints(q, presses);
+    const right = points >= 3;
+    const title = points >= 4 ? 'You saw it early' : right ? 'You saw it in time' : points ? 'You saw it late' : presses.length > TOO_MANY ? 'Too many presses' : !presses.length ? 'That one got past you' : presses.every((t) => t < q.from) ? 'Too early' : 'Too late';
+    const score = `In the real test, that would score ${points} out of 5.`;
+    const why = presses.length > TOO_MANY ? 'Press when you see something, and not all the way through.' : points === 0 && presses.length && presses.every((t) => t < q.from) ? 'You pressed before anything had started to go wrong.' : '';
+    return { right, call: right ? 'best' : points ? 'okay' : 'risky', title, notes: [q.what, why, score].filter(Boolean) };
+  }
   throw new Error('That answer does not go with that question.');
 }
 
@@ -259,7 +270,9 @@ export const howTo = (q: Question): string =>
     ? 'Choose them in order. Choose one again to take it out.'
     : q.kind === 'rota'
       ? "Tap a square once for a day someone can't do, and again for the day they work."
-      : '';
+      : q.kind === 'hazard'
+        ? 'It waits until you press Play. Then, you can press Danger more than once.'
+        : '';
 
 /** Everything to show after an answer, in the order to show it. */
 export interface Feedback extends Verdict {
@@ -270,6 +283,10 @@ export interface Feedback extends Verdict {
   /** Why each answer nobody has mentioned yet is not the one. */
   others: Option[];
   skill: string;
+  /** What the method is called. */
+  how: string;
+  /** A picture that shows it. A road that moves shows its own. */
+  reveal?: Question['reveal'];
 }
 
 export function explain(q: Question, given: Answer): Feedback {
@@ -280,7 +297,7 @@ export function explain(q: Question, given: Answer): Feedback {
   const said = new Set([...verdict.notes, answer?.why]);
   // The rota's working is its steps.
   const method = (q.kind === 'rota' ? q.steps.map((s) => s.why) : q.method).filter((line) => !said.has(line));
-  return { ...verdict, answer, method, others: q.kind === 'choice' ? q.options.filter((o) => o !== best && o !== picked) : [], skill: gameOf(q.game).skills[q.skill] };
+  return { ...verdict, answer, method, others: q.kind === 'choice' ? q.options.filter((o) => o !== best && o !== picked) : [], skill: gameOf(q.game).skills[q.skill], how: q.game === 'hazards' ? 'How to see it coming' : 'How to get there', reveal: q.kind === 'hazard' ? undefined : q.reveal };
 }
 
 /** What to say at the end of a round. */

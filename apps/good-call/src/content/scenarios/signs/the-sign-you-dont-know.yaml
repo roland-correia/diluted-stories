@@ -1,0 +1,21 @@
+set: signs
+category: shapes
+order: 1
+minAge: 16
+title: "A sign you've never seen"
+topic: "Reading shapes"
+draft: false
+scene: road
+situation: "You're driving somewhere new. You see a red triangle with a picture that you don't recognise."
+question: "What do you know already?"
+options:
+  - text: "Nothing, until I've looked it up."
+    call: okay
+    why: "Look it up later, yes. But the shape has told you enough to be careful now."
+  - text: "It's only information."
+    call: risky
+    why: "That's what rectangles are for. A triangle means something ahead could hurt you."
+  - text: "It's warning me. Slow down and look."
+    call: best
+    why: "Triangles warn, circles give orders, and rectangles tell you things. The shape tells you how to act, before the picture does."
+principle: "Triangles warn. Circles order. Rectangles inform."

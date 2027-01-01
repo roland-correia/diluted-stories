@@ -1,0 +1,21 @@
+set: learner
+category: test
+order: 2
+minAge: 16
+title: "You turned the wrong way"
+topic: "Going wrong safely"
+draft: false
+scene: road
+situation: "In the test, you're following signs. You were meant to go left, and you're in the lane for right. There's a car beside you."
+question: "What is the best call?"
+options:
+  - text: "Go right."
+    call: best
+    why: "They mark how you drive, and not the way you go. The examiner will get you back on the route."
+  - text: "Ask what to do."
+    call: okay
+    why: "You can ask, and they may tell you to follow the road. You don't need permission to do the safe thing."
+  - text: "Cut across to the left."
+    call: risky
+    why: "Cutting across a car next to you is the kind of fault that fails a test, and it could cause a crash."
+principle: "Wrong way, done safely, is fine. It's true for the rest of your life as well."

@@ -1,0 +1,21 @@
+set: car
+category: buying
+order: 1
+minAge: 16
+title: "A good price, in a car park"
+topic: "Buying a used car"
+draft: false
+scene: street
+situation: "The seller wants to meet in a supermarket car park, as it's \"easier\". It's raining, and it's £800 cheaper than the others."
+question: "What is the best call?"
+options:
+  - text: "Go, and take the cash."
+    call: risky
+    why: "You could lose the cash and the car. If it's stolen, it goes back to its owner, and you may get nothing."
+  - text: "Go, and take a friend with you who knows a lot about cars."
+    call: okay
+    why: "Good idea for any car. It won't tell you whether the car is stolen, so check the papers too."
+  - text: "Ask to see it at the address in the log book, in daylight."
+    call: best
+    why: "Somebody selling a stolen car won't want you at their door. Rain also hides scratches, dents and bad paint."
+principle: "See the car where it lives, in the light, with the log book in your hand."

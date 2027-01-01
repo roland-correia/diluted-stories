@@ -1,0 +1,21 @@
+set: signs
+category: signals
+order: 3
+minAge: 16
+title: "Blue lights, just for you"
+topic: "Being stopped by the police"
+draft: false
+scene: road
+situation: "It's evening. A police car behind you flashes its blue lights and its headlights, and points to the left."
+question: "What is the best call?"
+options:
+  - text: "Speed up, and see if it's for you."
+    call: risky
+    why: "That turns a question about a brake light into a crime."
+  - text: "Signal left, and stop somewhere safe."
+    call: best
+    why: "It's the law to stop, and it's fine to drive slowly to a lit place first. Switch off the engine, and stay calm."
+  - text: "Stop straight away."
+    call: okay
+    why: "You do have to stop. Choose a place where you, and they, won't be hit by other cars."
+principle: "Signal, find a safe place, stop, engine off. Most stops take a few minutes."

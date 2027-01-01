@@ -1,0 +1,21 @@
+set: rules
+category: overtaking
+order: 1
+minAge: 16
+title: "Behind a tractor"
+topic: "Deciding to overtake"
+draft: false
+scene: road
+situation: "You've been behind a tractor for two miles. The road bends ahead, and the car behind you is getting close."
+question: "What is the best call?"
+options:
+  - text: "Drop back, so you can see past it."
+    call: okay
+    why: "This is a good start. Further back, you'll see the straight road when it comes."
+  - text: "Go now, while nothing's coming."
+    call: risky
+    why: "You can only see as far as the bend. A car at 60 would reach you in seconds."
+  - text: "Wait for a long, straight stretch."
+    call: best
+    why: "You need to see enough empty road for you, and for anyone coming the other way. You don't owe the car behind a risk."
+principle: "If you have to ask whether there's time, there isn't."

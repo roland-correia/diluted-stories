@@ -1,0 +1,34 @@
+/* The garage (src/components/Garage.astro): a car on a lift, and a closer look at each part. */
+.garage, .bay, .part { display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; }
+.bay[hidden], .part[hidden] { display: none; }
+
+/* The picture. The car and the closer look lie on top of each other, so one can zoom into the other. */
+.lift { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--r-lg); background: #2d5265; isolation: isolate; }
+.lift-car, .closer { position: absolute; inset: 0; }
+.closer[hidden] { display: none; }
+.lift .layer { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+/* Where each part is. The ring is small; what can be pressed is bigger. */
+.spot { position: absolute; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: -1.375rem 0 0 -1.375rem; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.spot span { display: block; width: 1.15rem; height: 1.15rem; border: 3px solid #ffffff; border-radius: 50%; background: #0b6788; box-shadow: 0 0 0 2px #16242c; transition: scale 0.15s; }
+.spot:hover span { scale: 1.25; }
+.spot:focus-visible { outline: 3px solid #ffffff; outline-offset: -4px; }
+html[data-size='lg'] .spot, html[data-size='xl'] .spot { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+html[data-size='lg'] .spot span, html[data-size='xl'] .spot span { width: 18px; height: 18px; }
+
+/* What there is to know. */
+.bay [data-names][hidden] { display: none; }
+.part [data-play] svg:first-child { fill: currentColor; }
+.part [data-play='on'] svg:first-child, .part [data-play=''] svg:last-child { display: none; }
+.part header { display: flex; align-items: center; gap: 0.5rem; }
+.part h2 { flex: 1; min-width: 0; font-size: var(--t-xl); }
+.part h2:focus { outline: none; }
+.part h3 { margin-top: 0.3rem; }
+.part dl { display: flex; flex-direction: column; gap: 0.9rem; }
+.part dt { color: var(--muted); font-size: var(--t-sm); font-weight: 700; }
+.part dd { margin: 0.1rem 0 0; line-height: 1.55; }
+.asked { display: flex; flex-direction: column; gap: 0.6rem; }
+.part-on { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.part-on > * { flex: 1 1 14rem; }
+.garage .sources ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.garage .sources li a { display: inline-flex; align-items: center; min-height: 2.75rem; line-height: 1.35; }

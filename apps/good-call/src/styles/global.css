@@ -577,6 +577,12 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 .open-card > p, .open-card > dl { padding: 0 0.9rem 0.9rem; animation: reveal 0.35s var(--ease) both; }
 .open-card dl { display: flex; flex-direction: column; gap: 0.55rem; }
 .open-card dt { font-size: var(--t-xs); font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
+.pictures { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0.55rem; }
+.pictures li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; padding: 0.6rem; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); }
+.pictures li > span:last-child { flex: 1 1 9rem; min-width: 0; display: flex; flex-direction: column; gap: 0.1rem; }
+/* The pictures have their own colours, so they sit on the same light ground in both modes. */
+.pictures .picture { flex: none; display: block; width: 5.5rem; aspect-ratio: 1; padding: 0.3rem; border-radius: calc(var(--r) - 4px); background: #eef3f5; }
+.pictures .picture svg { display: block; width: 100%; height: 100%; }
 
 /* Phrases to say, as speech bubbles. */
 .bubbles { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
@@ -659,7 +665,7 @@ dialog.brain-break p { color: var(--muted); }
    prefer a book-like justified edge can choose it in the reading settings, and then
    hyphenation (the pages are en-GB) keeps the gaps between words even. */
 html[data-align='justify'] :is(
-  .situation p, .lead-more, .learn-text, .open-card p, .open-card dd, .opt label > span, .why p, .principle p,
+  .situation p, .lead-more, .learn-text, .open-card p, .open-card dd, .picture-text, .opt label > span, .why p, .principle p,
   .step-finish .ticks li, .longform p, .longform li, .longform dd
 ) {
   text-align: justify;

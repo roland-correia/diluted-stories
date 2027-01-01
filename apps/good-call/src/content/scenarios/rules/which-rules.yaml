@@ -1,0 +1,21 @@
+set: rules
+category: nations
+order: 4
+minAge: 16
+title: "Rules from a video"
+topic: "Where you are changes the rules"
+draft: false
+scene: desk
+situation: "You live in Belfast, and you've just got your first provisional licence. A video says you can take your driving test as soon as you've passed your theory."
+question: "What should you do with that?"
+options:
+  - text: "Book the test for next month."
+    call: risky
+    why: "You'd be turned down, and you could lose what you paid. New learners there have a six-month minimum."
+  - text: "Ask an instructor near you."
+    call: okay
+    why: "A good one will know the rules where you live. Read them yourself as well, as they changed only recently."
+  - text: "Look it up on nidirect."
+    call: best
+    why: "Since October 2026, new learners in Northern Ireland have to wait six months and fill in a logbook first. The video may be about England."
+principle: "England, Scotland and Wales share most of their rules. Northern Ireland has its own, so check which place a tip is about."

@@ -1,0 +1,21 @@
+set: rules
+category: parking
+order: 1
+minAge: 16
+title: "Two minutes by the school"
+topic: "Zigzag lines"
+draft: false
+scene: street
+situation: "You're picking up your brother. The only space is on the yellow zigzags by the school gate. You'd be two minutes."
+question: "What is the best call?"
+options:
+  - text: "Ring him, and meet him in the next street."
+    call: okay
+    why: "That works well. Choose a place where he doesn't have to cross a busy road."
+  - text: "Park round the corner and walk back."
+    call: best
+    why: "The zigzags keep a clear view, so children can see cars, and drivers can see children."
+  - text: "Stop with your hazard lights on."
+    call: risky
+    why: "Hazard lights don't make it legal. You'd be hiding children from every other driver."
+principle: "On zigzags, it isn't about how long you stop. It's about who can't see past you."

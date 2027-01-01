@@ -1,0 +1,21 @@
+set: people
+category: riders
+order: 4
+minAge: 16
+title: "The bike moves out"
+topic: "Cyclists in front"
+draft: false
+scene: road
+situation: "You're behind a cyclist in town. They look over their right shoulder, and move towards the middle of the lane. There are parked cars ahead."
+question: "What is the best call?"
+options:
+  - text: "Squeeze past before they're in the way."
+    call: risky
+    why: "You'd both be next to those doors, with nowhere to go."
+  - text: "Wait, and pass after the parked cars."
+    call: okay
+    why: "That's right. Leave at least 1.5 metres when you do, and more if you're going faster."
+  - text: "Stay back and let them."
+    call: best
+    why: "They looked first, so they told you. They're keeping clear of doors that could open."
+principle: "A look over the shoulder is a signal."

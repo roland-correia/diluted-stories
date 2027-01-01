@@ -4,12 +4,14 @@
 // - a two-column table becomes cards that flip from what you notice to what it means,
 // - a wider table becomes cards that open to show each part,
 // - points become cards that open to show the detail,
+// - pictures stay out in the open, each beside its name and what it means,
 // - quoted phrases become speech bubbles,
 // - a self-check becomes boxes to tick (kept on this screen only, never saved),
 // - a plain list stays a list.
 // Everything is built from <details> and checkboxes, so it works with a keyboard,
 // a screen reader and without JavaScript. With JavaScript, tapping the back of a
 // flip card turns it over again (src/scripts/deck.ts).
+import { pictureOf } from '../lib/driving/pictures';
 import type { LessonSection } from '../lib/lessons';
 
 interface Props {
@@ -83,6 +85,25 @@ const selfCheck = section.items && section.ordered;
             </details>
           </li>
         ))}
+      </ul>
+    )
+  }
+
+  {
+    section.pictures && (
+      <ul class="pictures">
+        {section.pictures.map(({ art, term, text }) => {
+          const picture = pictureOf(art);
+          return (
+            <li>
+              <span class="picture" role="img" aria-label={`Picture: ${picture.looks}`} set:html={picture.svg} />
+              <span>
+                <strong>{term}</strong>
+                <span class="picture-text">{text}</span>
+              </span>
+            </li>
+          );
+        })}
       </ul>
     )
   }

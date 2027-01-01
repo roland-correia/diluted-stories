@@ -1,0 +1,21 @@
+set: car
+category: buying
+order: 3
+minAge: 16
+title: "The garage found something"
+topic: "Repairs"
+draft: false
+scene: street
+situation: "You took your car in for a £60 job. The garage rings, and says it needs £480 of work on the brakes as well."
+question: "What is the best call?"
+options:
+  - text: "Ask what will happen if you wait, and get another price."
+    call: best
+    why: "They should be able to show you the worn part. Brakes do matter, so make the second call today."
+  - text: "Ask them to show you, and then say yes if it looks bad."
+    call: okay
+    why: "A good garage is happy to. Ask for the price in writing too."
+  - text: "Say yes. They know best."
+    call: risky
+    why: "They may be right. But you haven't seen it, and you don't know what anyone else would charge."
+principle: "Ask three things: what's wrong, how soon, and how much in writing?"

@@ -1,0 +1,21 @@
+set: hazards
+category: looking
+order: 2
+minAge: 16
+title: "Feet under the van"
+topic: "Clues"
+draft: false
+scene: road
+situation: "There's an ice cream van parked on the left. You can see two small pairs of feet underneath it."
+question: "What is the best call?"
+options:
+  - text: "Sound the horn and carry on."
+    call: risky
+    why: "They may run because of the noise. Your speed is what decides how badly this ends."
+  - text: "Slow right down, and be ready to stop."
+    call: best
+    why: "You've seen them before they've seen you. Children look at the ice cream, and not at the road."
+  - text: "Keep your speed, and move out to leave more space."
+    call: okay
+    why: "Good, if nobody's coming. Slow down as well, as they could run further than you think."
+principle: "Look under, over and through things. Feet, shadows and reflections all tell you something."

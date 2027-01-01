@@ -1,0 +1,21 @@
+set: rules
+category: motorways
+order: 2
+minAge: 16
+title: "A red X"
+topic: "Closed lanes"
+draft: false
+scene: road
+situation: "A sign over your lane shows a red X. The lane ahead looks empty."
+question: "What is the best call?"
+options:
+  - text: "Slow down, and look ahead for the reason it's closed."
+    call: okay
+    why: "Slow down, yes, but you have to leave the lane as well. Driving on past the X is against the law."
+  - text: "Stay in it, as it's faster."
+    call: risky
+    why: "You'd be heading for whatever closed it. Cameras catch it, and it's a fine and points."
+  - text: "Move to an open lane as soon as it's safe."
+    call: best
+    why: "Someone may be on foot in that lane, or a car may have broken down. You often can't see them yet."
+principle: "A red X means somebody is in trouble up ahead. Get out of that lane."

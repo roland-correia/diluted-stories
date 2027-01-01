@@ -1,0 +1,21 @@
+set: learner
+category: theory
+order: 4
+minAge: 16
+title: "Click, click, click"
+topic: "The hazard clips"
+draft: false
+scene: desk
+situation: "You're practising the film clips. To be safe, you press every two seconds."
+question: "What will that get you?"
+options:
+  - text: "A few points, as some will land."
+    call: okay
+    why: "It sounds fair, but a clip scores nothing if you press all the time or in a pattern."
+  - text: "Full marks, as you can't miss."
+    call: risky
+    why: "It doesn't work like that. You'd score nothing, and you'd be no better at seeing danger."
+  - text: "Nought for that clip."
+    call: best
+    why: "The test notices if you press all the time, or in a pattern. Press when you see something start to change."
+principle: "Press when you would take your foot off the accelerator. That's what it is testing."

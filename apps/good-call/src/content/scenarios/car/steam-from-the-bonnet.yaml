@@ -1,0 +1,21 @@
+set: car
+category: checks
+order: 2
+minAge: 16
+title: "The needle is in the red"
+topic: "Too hot"
+draft: false
+scene: road
+situation: "The temperature needle climbs into the red, and steam is coming from under the bonnet."
+question: "What is the best call?"
+options:
+  - text: "Turn the heater up full, and keep going to the next safe place to stop."
+    call: okay
+    why: "This old trick does take some heat out of the engine. Use it only to reach a safe place."
+  - text: "Stop somewhere safe, turn off the engine, and wait."
+    call: best
+    why: "It needs at least half an hour. Call your breakdown service while it cools."
+  - text: "Take the cap off, and pour in cold water."
+    call: risky
+    why: "The water inside is boiling, and it's under pressure. It can burn your face and arms badly."
+principle: "Never open a hot cap. Waiting costs nothing."

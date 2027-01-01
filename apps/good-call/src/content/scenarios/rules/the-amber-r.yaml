@@ -1,0 +1,21 @@
+set: rules
+category: nations
+order: 2
+minAge: 16
+title: "An R on the car in front"
+topic: "Driving in Northern Ireland"
+draft: false
+scene: road
+situation: "You're on holiday in Northern Ireland. The car in front has an R plate, and it's going more slowly than everybody else."
+question: "What does the R tell you?"
+options:
+  - text: "They're a learner, and this is their first lesson."
+    call: okay
+    why: "That's close. Learners show an L. An R means they've passed, and they're still new."
+  - text: "It's a rental car."
+    call: risky
+    why: "It's easy to guess that. Give them the same space you wanted when you were learning."
+  - text: "They passed their test not long ago."
+    call: best
+    why: "R is for restricted, and new drivers there have to show it. Those with the older, amber plate have to stay under 45 mph."
+principle: "L for learning. R for just passed, in Northern Ireland."

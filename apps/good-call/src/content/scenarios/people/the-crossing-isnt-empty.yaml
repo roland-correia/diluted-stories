@@ -1,0 +1,21 @@
+set: people
+category: crossings
+order: 4
+minAge: 16
+title: "Green, and somebody crossing"
+topic: "People at side roads"
+draft: false
+scene: street
+situation: "You're turning left into a side road. A man is standing at the corner, waiting to cross the road that you're turning into."
+question: "What is the best call?"
+options:
+  - text: "Turn slowly, and leave him room."
+    call: okay
+    why: "Slow is good, but he comes first. He may also step out, as he knows the rule."
+  - text: "Let him cross first."
+    call: best
+    why: "Since 2022, people waiting to cross at a junction come before the car that's turning in."
+  - text: "Turn. He's still on the pavement."
+    call: risky
+    why: "That used to be normal, and plenty of drivers still do it. The Code now says to give way."
+principle: "Turning in or out? People on foot go first."

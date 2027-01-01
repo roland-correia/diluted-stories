@@ -1,0 +1,21 @@
+set: better
+category: smooth
+order: 1
+minAge: 16
+title: "The light is red, far away"
+topic: "Driving smoothly"
+draft: false
+scene: road
+situation: "You're doing 40. About 200 metres ahead, the traffic lights are red, and cars are waiting."
+question: "What is the best call?"
+options:
+  - text: "Take your foot off the accelerator now."
+    call: best
+    why: "The car slows down by itself and uses almost no fuel. With luck, they'll be green when you get there, and you won't have to stop."
+  - text: "Brake gently in good time."
+    call: okay
+    why: "Smooth and safe. Starting a bit earlier saves the brakes as well as the fuel."
+  - text: "Keep your speed up, and brake at the end."
+    call: risky
+    why: "You'd pay for the fuel, and then wear out the brakes. The car behind may not be ready for it either."
+principle: "Look far ahead, and let the car do the slowing."

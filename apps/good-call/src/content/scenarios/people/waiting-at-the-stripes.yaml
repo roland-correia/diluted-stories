@@ -1,0 +1,21 @@
+set: people
+category: crossings
+order: 1
+minAge: 16
+title: "Waiting at the stripes"
+topic: "Zebra crossings"
+draft: false
+scene: street
+situation: "You're driving on a wet evening. A woman with a pushchair is waiting at a zebra crossing. She hasn't stepped out."
+question: "What is the best call?"
+options:
+  - text: "Slow down early, and stop for her."
+    call: best
+    why: "The Code says to give way to people who are waiting, as well as people who are crossing. Slowing early also warns the car behind."
+  - text: "Carry on, as she hasn't stepped out."
+    call: risky
+    why: "Crossings aren't only for brave people. In the wet, she may think you can't stop, and she could be right."
+  - text: "Slow down and see what she does."
+    call: okay
+    why: "She's doing the same, so you'll both wait. A clear stop tells her it's safe."
+principle: "If somebody is waiting at a zebra, it's their turn."

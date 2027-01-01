@@ -1,0 +1,21 @@
+set: hazards
+category: focus
+order: 2
+minAge: 13
+title: "Her phone lights up"
+topic: "Phones"
+draft: false
+scene: road
+situation: "Your sister is driving you home. Her phone lights up between you, and her hand goes towards it."
+question: "What is the best call?"
+options:
+  - text: "\"I'll get it. What do you want me to say?\""
+    call: best
+    why: "She wants to know who it is, and now she will. Nobody has been told off, and her eyes stay on the road."
+  - text: "Say nothing. She's a good driver, and it's only for a second."
+    call: risky
+    why: "At 30 mph, a car goes about 13 metres every second. Two seconds of looking down is the length of two buses."
+  - text: "\"You shouldn't be doing that.\""
+    call: okay
+    why: "You're right. It can start an argument, which also takes her mind off the road."
+principle: "The best passenger takes the job away."

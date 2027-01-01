@@ -1,0 +1,21 @@
+set: car
+category: electric
+order: 2
+minAge: 16
+title: "Nobody heard you"
+topic: "Quiet cars"
+draft: false
+scene: road
+situation: "You're reversing an electric car out of a space. A woman with a white stick walks along behind you, and she hasn't turned her head."
+question: "What is the best call?"
+options:
+  - text: "Stop, and wait until she has gone."
+    call: best
+    why: "She's listening for you, and there isn't much to hear. You're the one who can see."
+  - text: "Keep going. She'll hear you."
+    call: risky
+    why: "Newer ones make a sound when they're slow. Older ones are almost silent."
+  - text: "Go past very slowly, and leave her some space."
+    call: okay
+    why: "She still doesn't know that you're there. Stop until she's clear."
+principle: "In a quiet car, act as if nobody knows you're there."

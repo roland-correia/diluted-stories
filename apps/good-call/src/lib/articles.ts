@@ -8,6 +8,7 @@
 // to today. test/articles.test.ts checks the rest.
 
 import { business } from './articles/business.ts';
+import { driving } from './articles/driving.ts';
 import { equality } from './articles/equality.ts';
 import { media } from './articles/media.ts';
 import { money } from './articles/money.ts';
@@ -21,7 +22,7 @@ import type { SpaceId } from './spaces';
 
 export type { Article, Part } from './articles/types';
 
-const all: Article[] = [...work, ...money, ...wellbeing, ...skills, ...business, ...media, ...relationships, ...equality, ...parenting];
+const all: Article[] = [...work, ...money, ...wellbeing, ...skills, ...driving, ...business, ...media, ...relationships, ...equality, ...parenting];
 
 /** Everything published. Drafts wait for a specialist's review. */
 export const articles: Article[] = all.filter((article) => !article.draft);

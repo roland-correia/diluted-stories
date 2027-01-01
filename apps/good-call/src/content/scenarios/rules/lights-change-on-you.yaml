@@ -1,0 +1,21 @@
+set: rules
+category: junctions
+order: 3
+minAge: 16
+title: "Halfway through a right turn"
+topic: "Turning right at lights"
+draft: false
+scene: road
+situation: "You're in the middle of a junction, waiting to turn right. The cars coming towards you don't stop. Then your light turns red."
+question: "What is the best call?"
+options:
+  - text: "Turn when the oncoming cars stop."
+    call: best
+    why: "You're already past your line, and you need to clear the junction. Check that they really are stopping, and look for people crossing."
+  - text: "Turn at once, before they start to move."
+    call: risky
+    why: "The last car towards you may be jumping its light. That's the one that hits people."
+  - text: "Stay there until the next green."
+    call: okay
+    why: "It feels safe, but you'd be blocking the cars whose light is about to go green."
+principle: "Once you're over the line, finish calmly: see them stop, then go."

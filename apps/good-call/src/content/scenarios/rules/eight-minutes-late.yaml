@@ -1,0 +1,21 @@
+set: rules
+category: speed
+order: 3
+minAge: 16
+title: "Eight minutes late"
+topic: "What speeding saves"
+draft: false
+scene: road
+situation: "You're ten miles from work, and eight minutes late. The road is clear, and the limit is 50."
+question: "What is the best call?"
+options:
+  - text: "Do 65. It's an empty road."
+    call: risky
+    why: "You'd save under three minutes. You'd also need about 30 metres more to stop if something pulled out."
+  - text: "Ring before you set off, then keep to 50."
+    call: best
+    why: "At 60, you'd save two minutes and still be late. The phone call is what helps."
+  - text: "Keep to 50, and explain when you get there."
+    call: okay
+    why: "Good choice on the road. A quick call before you leave makes the other end easier too."
+principle: "Ten miles at 50 takes 12 minutes. At 60, it takes ten."

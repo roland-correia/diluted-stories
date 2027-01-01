@@ -1,0 +1,21 @@
+set: trouble
+category: breakdowns
+order: 3
+minAge: 16
+title: "Smoke under the bonnet"
+topic: "Car fires"
+draft: false
+scene: road
+situation: "You're driving when you smell burning. Thin grey smoke is coming out from under the bonnet."
+question: "What is the best call?"
+options:
+  - text: "Open the bonnet to see what it is."
+    call: risky
+    why: "The air rushes in, and the fire flares up in your face."
+  - text: "Stop, turn off the engine, and wait to see if it clears."
+    call: okay
+    why: "The first two are right. Wait from a long way off, and not from inside."
+  - text: "Stop, get everyone out and well away, and call 999."
+    call: best
+    why: "It can go from smoke to flames in a minute. Nothing in the car is worth going back for."
+principle: "Smoke from the bonnet: stop, out, away, 999. Leave the bonnet shut."

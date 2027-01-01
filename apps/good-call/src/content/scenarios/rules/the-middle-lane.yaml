@@ -1,0 +1,21 @@
+set: rules
+category: motorways
+order: 3
+minAge: 16
+title: "Nobody on your left"
+topic: "Lanes"
+draft: false
+scene: road
+situation: "The motorway is quiet. You're in the middle lane at 65, and there's nobody in the left one for as far as you can see."
+question: "What is the best call?"
+options:
+  - text: "Move to the left lane."
+    call: best
+    why: "The left is for driving, and the others are for overtaking. Staying in the middle makes faster cars cross two lanes to pass you."
+  - text: "Stay put. It saves changing lanes."
+    call: risky
+    why: "The police can fine you for it, and give you points. It also pushes people into passing on the wrong side."
+  - text: "Speed up to 70 and stay there."
+    call: okay
+    why: "You'd be within the limit, but you'd still be in an overtaking lane with nobody to overtake."
+principle: "Keep left unless you're overtaking."

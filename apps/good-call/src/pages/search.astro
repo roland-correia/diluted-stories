@@ -1,5 +1,5 @@
 ---
-// Search: every module, article, scam and game, found by its words (src/lib/find.ts). A module
+// Search: every module, article, part of the garage, scam and game, found by its words (src/lib/find.ts). A module
 // is also found by its questions' titles, if they are written for the visitor's age, and by the
 // words people use for its subject (src/lib/also.ts). It runs in the browser
 // (src/scripts/search.ts); nothing is sent anywhere. Until something is typed, every topic
@@ -14,6 +14,7 @@ import '../styles/spaces.css';
 import { AGE_BANDS, suits } from '../lib/ages';
 import { also, OPENINGS } from '../lib/also';
 import { articles } from '../lib/articles';
+import { bays } from '../lib/driving/garage';
 import { shelves, type Shelf, type Tile } from '../lib/explore';
 import { HELP_NOW } from '../lib/find';
 import { games } from '../lib/games/index';
@@ -107,6 +108,22 @@ const linkOf = ({ space, group, channel }: Tile) => href(channel ? `/spaces/${sp
               <ArticleCard article={article} />
             </li>
           ))
+        }
+      </ul>
+    </section>
+
+    <section class="group" aria-labelledby="r-parts" data-result-group data-section="garage" hidden>
+      <h2 id="r-parts">{channels.garage.name}</h2>
+      <ul class="link-list">
+        {
+          bays.flatMap((bay) =>
+            bay.parts.map((part) => (
+              <li data-min-age={spaceOf('driving').minAge} data-name={part.name} data-words={[part.also, 'car part'].join(' . ')} hidden>
+                <a href={href(`/spaces/driving/garage/#${part.id}`)}>{part.name}</a>
+                <span>{bay.name}</span>
+              </li>
+            )),
+          )
         }
       </ul>
     </section>

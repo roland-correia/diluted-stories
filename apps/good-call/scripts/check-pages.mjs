@@ -32,6 +32,8 @@ for (const file of readdirSync(dist, { recursive: true })) {
     if ('id' in at) page.ids.push(at.id);
     // A module opens at one of its steps: '#step=the-meme' (src/scripts/deck.ts).
     if ('data-key' in at) page.steps.push(`step=${at['data-key']}`);
+    // The garage opens at one of its parts: '#brakes' (src/scripts/garage.ts).
+    if ('data-panel' in at) page.steps.push(at['data-panel']);
     if (name === 'a' && at.href) page.links.push(at.href);
     if (name === 'img' && !('alt' in at)) page.unlabelled++;
   }

@@ -1,0 +1,21 @@
+set: learner
+category: lessons
+order: 4
+minAge: 16
+title: "Always the same streets"
+topic: "What to practise"
+draft: false
+scene: road
+situation: "You've had 20 lessons. They've all been on quiet streets in the afternoon, and you feel ready for your test."
+question: "What is the best call?"
+options:
+  - text: "Ask for rain, dark and fast roads next."
+    call: best
+    why: "The roads you haven't tried are the ones that will surprise you. It's better with somebody next to you."
+  - text: "Book the test and keep going."
+    call: okay
+    why: "Keep going, yes. You may have to wait weeks for a test, so fill them with what you haven't done."
+  - text: "Stop the lessons and save the money."
+    call: risky
+    why: "You'd be meeting your first wet, dark main road alone."
+principle: "Practise the roads that worry you while somebody is sitting beside you."

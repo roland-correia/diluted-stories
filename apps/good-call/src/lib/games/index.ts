@@ -6,10 +6,11 @@
 // The website and the app run this same code, so a game is the same on both.
 //   types.ts      what a question is made of
 //   patterns, numbers, checking, rota, budget, deals, payslip,
-//   odds, profit, charts, stopping, trades, code                 made fresh each time, from a seed
+//   odds, profit, charts, stopping, upkeep, trades, code         made fresh each time, from a seed
 //   reading, inbox, customers, interview, emails, detective,
 //   signals, fairness, safety, reframe, rescue, founder, labels,
-//   headlines, theory, signs, pitch, handover                    written, with a reason for every answer
+//   headlines, theory, signs, pitch, handover, priority,
+//   repairs, hazards                                             written, with a reason for every answer
 //   words                                                        the key words from the modules
 //   practice.ts   what to ask next, how hard, and what comes back
 //   record.ts     what is kept on the device
@@ -28,6 +29,7 @@ import { emailBank, emailSkills } from './emails';
 import { fairnessBank, fairnessSkills } from './fairness';
 import { founderBank, founderSkills } from './founder';
 import { handoverBank, handoverSkills } from './handover';
+import { hazardsBank, hazardsSkills } from './hazards';
 import { headlinesBank, headlinesSkills } from './headlines';
 import { inboxBank, inboxSkills } from './inbox';
 import { interviewChoices, interviewOrders, interviewSkills } from './interview';
@@ -37,10 +39,12 @@ import { makeOdds, oddsLevels, oddsSkills } from './odds';
 import { describe, makePattern, patternLevels, patternSkills } from './patterns';
 import { makePayslip, payslipLevels, payslipSkills } from './payslip';
 import { pitchBank, pitchSkills } from './pitch';
+import { priorityBank, prioritySkills } from './priority';
 import { makeProfit, profitLevels, profitSkills } from './profit';
 import { randomFrom } from './random';
 import { readingBank, readingSkills } from './reading';
 import { reframeBank, reframeSkills } from './reframe';
+import { repairsBank, repairsSkills } from './repairs';
 import { rescueChoices, rescueOrders, rescueSkills } from './rescue';
 import { makeRota, rotaLevels, rotaSkills } from './rota';
 import { safetyBank, safetySkills } from './safety';
@@ -50,6 +54,7 @@ import { makeStopping, stoppingLevels, stoppingSkills } from './stopping';
 import { theoryBank, theorySkills } from './theory';
 import { makeTrade, tradesLevels, tradesSkills } from './trades';
 import type { ChoiceQuestion, GameId, Level, Question } from './types';
+import { makeUpkeep, upkeepLevels, upkeepSkills } from './upkeep';
 import { isWords, makeWord, wordSkills } from './words';
 
 export * from './types';
@@ -73,6 +78,8 @@ export interface Game {
   tips: string[];
   /** The module it goes with: its key in src/lib/site.ts. The word games go with a whole space. */
   module?: string;
+  /** Whether it is about the parts of the car in the garage. */
+  garage?: boolean;
   /** A 24 x 24 line icon. */
   icon: string;
   skills: Record<string, string>;
@@ -525,16 +532,16 @@ export const games: Game[] = [
   },
   words('parenting', WORDS_ICON),
 
-  // ---------------------------------------------------------------- skills
+  // ---------------------------------------------------------------- driving
   {
     id: 'theory',
     name: 'Theory',
-    space: 'skills',
+    space: 'driving',
     added: '2027-01-01',
     blurb: 'Practise for your theory test, or see how much you remember.',
     why: 'We wrote these from the Highway Code, so they are not the questions in the real test. Learn the rule, and you can answer any question about it.',
     tips: ['Read all of the answers before you choose.', 'When you miss one, read the rule that it came from.', 'Take the free mock tests on GOV.UK as well.'],
-    module: 'driving/learning',
+    module: 'learner/theory',
     icon: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5l1.2 1.2 2-2.3M8.5 14.5l1.2 1.2 2-2.3M14 9h2M14 15h2"/>',
     skills: theorySkills,
     round: 10,
@@ -550,12 +557,12 @@ export const games: Game[] = [
   {
     id: 'signs',
     name: 'Signs',
-    space: 'skills',
+    space: 'driving',
     added: '2027-01-01',
     blurb: 'Road signs, lights and lines. What is each one telling you?',
     why: 'Useful on foot and on a bike too, and there are always some in the theory test.',
     tips: ['Circles give orders. Triangles warn you. Rectangles tell you things.', 'A red ring means no. A blue circle means you must.', 'The thickest line on a sign is the road that goes first.'],
-    module: 'driving/learning',
+    module: 'learner/theory',
     icon: '<path d="M12 4l8 14H4zM12 9.5v4M12 15.8v.1"/>',
     skills: signsSkills,
     round: 8,
@@ -568,18 +575,93 @@ export const games: Game[] = [
   {
     id: 'stopping',
     name: 'Stopping',
-    space: 'skills',
+    space: 'driving',
     added: '2027-01-01',
     blurb: 'How far it takes to stop, and what going faster really saves.',
     why: 'The theory test asks about it. More than that, it shows you what 10 miles an hour can do.',
     tips: ['You move before you brake, so count that too.', 'Double it in the rain. On ice, times it by ten.', 'Think of a car as about 4 metres long.'],
-    module: 'driving/speed',
+    module: 'rules/gaps',
     icon: '<path d="M4 17a8 8 0 1 1 16 0M12 17l4-5.5M7 17h.1M17 17h.1"/>',
     skills: stoppingSkills,
     round: 5,
     seconds: 75,
     sources: [{ name: 'The Highway Code, rule 126', url: 'https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158' }],
   },
+  {
+    id: 'hazards',
+    name: 'Hazards',
+    space: 'driving',
+    added: '2027-01-01',
+    blurb: 'Watch the road, and spot what is about to go wrong.',
+    why: 'It is the other half of the theory test: seeing trouble while there is still time to do something about it.',
+    tips: ['Look far ahead, then near, then in between.', 'Ask what each person wants to do next.', 'If you can not see round something, think that somebody is there.'],
+    module: 'hazards/looking',
+    icon: '<path d="M2.8 12S6.3 5.8 12 5.8 21.2 12 21.2 12 17.7 18.2 12 18.2 2.8 12 2.8 12z"/><path d="M12 9v3.4M12 15v.1"/>',
+    skills: hazardsSkills,
+    round: 6,
+    seconds: 45,
+    sources: [
+      { name: 'The Highway Code, rules 204 to 225', url: 'https://www.gov.uk/guidance/the-highway-code/road-users-requiring-extra-care-204-to-225' },
+      { name: 'GOV.UK, Hazard perception test', url: 'https://www.gov.uk/theory-test/hazard-perception-test' },
+      { name: 'Crundall, 2016: predicting a hazard', url: 'https://irep.ntu.ac.uk/id/eprint/26275/' },
+    ],
+  },
+  {
+    id: 'priority',
+    name: 'Priority',
+    space: 'driving',
+    added: '2027-01-01',
+    blurb: 'A junction from above. Who goes first?',
+    why: 'At a junction, everybody has to agree on whose turn it is. Once you know, you have time to look.',
+    tips: ['Look at the lines across your lane first.', 'At a roundabout, ask who is on the right.', 'Having the right to go is no use if they have not seen you.'],
+    module: 'rules/junctions',
+    icon: '<path d="M9 21v-6H3M15 21v-6h6M9 3v6H3M15 3v6h6"/><path d="M12 19v-2M12 7V5M5 12h2M17 12h2"/>',
+    skills: prioritySkills,
+    round: 6,
+    seconds: 45,
+    sources: [
+      { name: 'The Highway Code, Using the road', url: 'https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203' },
+      { name: 'The Highway Code, General rules', url: 'https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158' },
+      { name: 'Open Government Licence', url: 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/' },
+    ],
+  },
+  {
+    id: 'repairs',
+    name: 'Repairs',
+    space: 'driving',
+    added: '2027-01-01',
+    blurb: 'A noise, a light, a puddle. What is wrong, and can you drive it?',
+    why: 'Knowing which ones can wait saves you money. Knowing which ones can not may save more than that.',
+    tips: ['Ask what changed since it last worked.', 'Red light or brakes: stop first, and think after.', 'Start with whatever is cheapest to check.'],
+    module: 'car/warnings',
+    garage: true,
+    icon: '<path d="M14.5 6.2a4 4 0 0 0-5.2 5.1L3.8 16.8a2 2 0 0 0 2.9 2.9l5.5-5.5a4 4 0 0 0 5.1-5.2l-2.5 2.5-2.4-.5-.5-2.4z"/>',
+    skills: repairsSkills,
+    round: 6,
+    seconds: 45,
+    sources: [
+      { name: 'The Highway Code, annex 6', url: 'https://www.gov.uk/guidance/the-highway-code/annex-6-vehicle-maintenance-safety-and-security' },
+      { name: 'RAC, What is dripping from your car', url: 'https://www.rac.co.uk/drive/advice/know-how/car-leaking-how-to-identify-liquid-dripping-from-your-car-and-what-to-do/' },
+      { name: 'RAC, Car maintenance', url: 'https://www.rac.co.uk/drive/advice/car-maintenance/' },
+    ],
+  },
+  {
+    id: 'upkeep',
+    name: 'Upkeep',
+    space: 'driving',
+    added: '2027-01-01',
+    blurb: 'What a car really costs: fuel, loans, tyres, and a whole year.',
+    why: 'The price of the car is the small part. Work out the rest first, and it can not surprise you.',
+    tips: ['Turn a year into a month: divide by 12.', 'Count both ways on a trip.', 'With a loan, add up all of it before you say yes.'],
+    module: 'car/costs',
+    icon: '<path d="M3.5 15.5v-3l2-4.5h8l2.5 4.5h1.5a2 2 0 0 1 2 2v1h-3M6 15.5h7.5"/><circle cx="6.5" cy="16.5" r="1.9"/><circle cx="15" cy="16.5" r="1.9"/><path d="M18 4.2a2 2 0 0 0-3 1.7V9M14 7h3M14 9.5h4.5"/>',
+    skills: upkeepSkills,
+    round: 5,
+    seconds: 90,
+  },
+  words('driving', WORDS_ICON),
+
+  // ---------------------------------------------------------------- skills
   {
     id: 'handover',
     name: 'Handover',
@@ -661,6 +743,7 @@ const made: Partial<Record<GameId, { at: Record<Level, string[]>; make: (skill: 
   profit: { at: profitLevels, make: (skill, level, seed) => makeProfit(skill, level, randomFrom(seed), seed) },
   charts: { at: chartsLevels, make: (skill, level, seed) => makeChart(skill, level, randomFrom(seed), seed) },
   stopping: { at: stoppingLevels, make: (skill, level, seed) => makeStopping(skill, level, randomFrom(seed), seed) },
+  upkeep: { at: upkeepLevels, make: (skill, level, seed) => makeUpkeep(skill, level, randomFrom(seed), seed) },
   trades: { at: tradesLevels, make: (skill, level, seed) => makeTrade(skill, level, randomFrom(seed), seed) },
   code: { at: codeLevels, make: (skill, level, seed) => makeCode(skill, level, randomFrom(seed), seed) },
 };
@@ -692,6 +775,13 @@ export const written: Partial<Record<GameId, Written[]>> = {
   headlines: choices(headlinesBank),
   theory: choices(theoryBank),
   signs: signs.map((sign) => ({ id: `signs-${sign.id}`, skill: sign.skill, level: sign.level, build: (seed) => signQuestion(sign, seed) })),
+  priority: choices(priorityBank),
+  repairs: choices(repairsBank),
+  // Some are a road that moves, and some a still one with answers.
+  hazards: hazardsBank.map((q) => ({ id: q.id, skill: q.skill, level: q.level, build: (seed) => {
+    const made = q.build();
+    return made.kind === 'choice' ? { ...made, options: shuffled(made.options, `${q.id}/${seed}`) } : made;
+  } })),
   pitch: choices(pitchBank),
   // Hand it over, check it, or do it yourself: always in the same order.
   handover: handoverBank.map((q) => ({ id: q.id, skill: q.skill, level: q.level, build: () => q })),
@@ -713,7 +803,12 @@ export const mockText = ({ mock }: Game): string => `${Object.values(mock!.from)
 /** Every question of a full practice test, in a new order each time. */
 export function mockOf(game: Game, seed: string): Question[] {
   const r = randomFrom(`mock/${seed}`);
-  return r.shuffle(Object.entries(game.mock!.from).flatMap(([from, n]) => r.shuffle(written[from as GameId]!).slice(0, n).map((q) => q.build(seed))));
+  // A few from every topic, as in the real one: one from each in turn, until there are enough.
+  const spread = (list: Written[], n: number) => {
+    const topics = r.shuffle([...new Set(list.map((q) => q.skill))]).map((skill) => r.shuffle(list.filter((q) => q.skill === skill)));
+    return Array.from({ length: Math.max(...topics.map((topic) => topic.length)) }, (_, i) => topics.flatMap((topic) => topic.slice(i, i + 1))).flat().slice(0, n);
+  };
+  return r.shuffle(Object.entries(game.mock!.from).flatMap(([from, n]) => spread(written[from as GameId]!, n).map((q) => q.build(seed))));
 }
 
 /** The skills a game practises at a level. */
@@ -737,7 +832,8 @@ export function spoken(q: Question): string[] {
   if (q.program) out.push(`${q.program.caption}.`, ...q.program.lines.map((line, i) => `Line ${i + 1}: ${line}.`));
   if (q.chart) out.push(...chartInWords(q.chart));
   if (q.chat) out.push(...q.chat.lines.map((line) => `${line.from === 'me' ? 'You' : q.chat!.with.split(',')[0]}: ${line.text}`));
-  if (q.picture) out.push(q.picture.says);
+  // A wide picture shows what the scene has already said.
+  if (q.picture && !q.picture.wide) out.push(q.picture.says);
   if (q.figures) out.push(...q.figures.items.map((f) => `${describe(f)}.`));
   if (q.kind === 'rota') out.push(...q.clues.map((c) => c.text));
   out.push(q.ask);

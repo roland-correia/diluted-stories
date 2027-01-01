@@ -171,8 +171,18 @@ export const stages: Stage[] = [
       { file: 'm18-skills', alt: 'The Skills space, with a friendly robot on the AI group and a list of its modules.' },
       { file: 'm18-signs', alt: 'A game about road signs: a triangle pointing down, with a red edge and the words Give way, and three answers to choose from.' },
     ],
-    changed: 'A new space, Skills: using AI well, teaching yourself, building something of your own, and driving, with a mock theory test. Money now covers day trading, and programmes that promise to make you rich. The search box types out ideas, and Parenting has its own way in.',
+    changed: 'A new space, Skills: using AI well, teaching yourself and building something of your own. It began with driving too, and a mock theory test. Money now covers day trading, and programmes that promise to make you rich. The search box types out ideas, and Parenting has its own way in.',
     why: 'Day trading looks easy in a short video, so we show what happened when researchers counted. AI changes quickly, and knowing when to leave it out lasts longer than knowing one tool. An empty search box only helps people who know what to ask. And Good Call is for young people first, so Parenting moved out of their way.',
+  },
+  {
+    date: '2027-01-01',
+    title: 'Driving, and a garage',
+    shots: [
+      { file: 'm19-garage', alt: 'The garage: a close look at a brake disc with two red pads that squeeze it, and under it what brakes do.' },
+      { file: 'm19-hazards', alt: 'The Hazards game: a road from the driver\'s seat, with a bus about to pull out, a flag where you pressed, and a big Danger button.' },
+    ],
+    changed: 'Driving is now a space of its own. It covers the whole theory test, every sign, crossing and signal, staying calm, and what a car costs to keep. In the garage, you tap a part of a car to zoom in and see how it works. Four new games are about hazards, who goes first, faults and money.',
+    why: 'Learning answers by heart can get you through a test, but not past a ball that rolls into the road. So each rule comes with its reason, in short steps, and one thing at a time. The road only moves when you start it, and it can be a set of still pictures instead. A good garage is easier to talk to when you know what the part is for.',
   },
 ];
 

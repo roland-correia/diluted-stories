@@ -1,0 +1,21 @@
+set: better
+category: trips
+order: 2
+minAge: 16
+title: "It says turn around"
+topic: "Sat navs"
+draft: false
+scene: road
+situation: "Your sat nav says, \"Turn around where possible.\" You're on a busy road, and you aren't sure where you are."
+question: "What is the best call?"
+options:
+  - text: "Ask your friend to look at the map."
+    call: okay
+    why: "That's what a passenger is for. Ask for one instruction at a time."
+  - text: "Carry on, and stop somewhere safe to look."
+    call: best
+    why: "It will find a new way by itself. Nothing bad happens while you drive in the wrong direction."
+  - text: "Pick it up, and have a quick look."
+    call: risky
+    why: "It's six points and a £200 fine. In your first two years, six points means you lose your licence."
+principle: "Set it before you start. If it goes wrong, stop, then look."

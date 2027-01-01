@@ -1,0 +1,21 @@
+set: people
+category: crossings
+order: 3
+minAge: 16
+title: "Flashing amber"
+topic: "Pelican crossings"
+draft: false
+scene: street
+situation: "You're first at a crossing with lights. They change from red to flashing amber. A boy on crutches is still halfway across."
+question: "What is the best call?"
+options:
+  - text: "Drive round behind him."
+    call: risky
+    why: "You have to give way while he's on it, by law. He could also slip, or turn back."
+  - text: "Edge forward, slowly."
+    call: okay
+    why: "You're still telling him to hurry. It's his until he's off it."
+  - text: "Wait until he's across."
+    call: best
+    why: "Flashing amber means you can go only if nobody is on the crossing."
+principle: "Flashing amber: go only if it's empty."

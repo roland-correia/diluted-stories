@@ -1,0 +1,21 @@
+set: hazards
+category: night
+order: 2
+minAge: 16
+title: "Your own lights"
+topic: "Full and dipped beam"
+draft: false
+scene: road
+situation: "You're on an unlit country road with your full beam on. You see the glow of another car coming round the bend."
+question: "What is the best call?"
+options:
+  - text: "Dip them now, before you see the car."
+    call: best
+    why: "The glow gives you a few seconds. If you wait for the car itself, you've already dazzled its driver."
+  - text: "Leave them on, so you can see the road."
+    call: risky
+    why: "They won't be able to see the road, and they're coming towards you."
+  - text: "Dip them when you see its lights."
+    call: okay
+    why: "That's what most people do. A second earlier is kinder, and it's safer for you too."
+principle: "Dip for anyone in front of you: coming towards you, or just ahead."

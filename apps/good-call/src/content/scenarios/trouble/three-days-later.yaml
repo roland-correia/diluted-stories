@@ -1,0 +1,21 @@
+set: trouble
+category: crashes
+order: 4
+minAge: 16
+title: "Three days later"
+topic: "Calls after a crash"
+draft: false
+scene: road
+situation: "You had a small bump on Monday. On Thursday, somebody rings and says, \"We can get you £3,000 for your accident.\" You've only told your insurer."
+question: "What is the best call?"
+options:
+  - text: "Say you hurt your neck, as they suggest."
+    call: risky
+    why: "Claiming for an injury that you don't have is fraud, and it's you who would answer for it."
+  - text: "Ask who they are, and how they know about the crash."
+    call: okay
+    why: "They'll have an answer ready. Use the number on your policy, and not the one they give you."
+  - text: "Say no, hang up, and ring your insurer yourself."
+    call: best
+    why: "Your insurer never needs a stranger to pass on money. Nobody honest starts with an amount."
+principle: "After a crash, you make the calls."

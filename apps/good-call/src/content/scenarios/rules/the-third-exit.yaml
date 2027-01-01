@@ -1,0 +1,21 @@
+set: rules
+category: roundabouts
+order: 1
+minAge: 16
+title: "Three exits"
+topic: "Which lane, which signal"
+draft: false
+scene: road
+situation: "You're coming up to a roundabout. You want the third exit, which is to the right. There are two lanes, and no arrows on the road."
+question: "What is the best call?"
+options:
+  - text: "Right lane, signal right, then left after the second exit."
+    call: best
+    why: "It tells everybody you're going most of the way round, and then that you're about to leave."
+  - text: "Left lane, and signal right."
+    call: risky
+    why: "Someone beside you may go straight on, and you'd turn across them."
+  - text: "Right lane, and signal left as you come off."
+    call: okay
+    why: "The lane is right. Without a signal on the way in, people waiting can't tell that you're going past them."
+principle: "Going right: right lane, right signal. Change to left when you've passed the exit before yours."

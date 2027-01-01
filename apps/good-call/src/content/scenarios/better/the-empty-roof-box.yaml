@@ -1,0 +1,21 @@
+set: better
+category: smooth
+order: 2
+minAge: 16
+title: "The empty roof box"
+topic: "Using less fuel"
+draft: false
+scene: road
+situation: "You went camping in August. It's now October, and the roof box is still on the car, empty."
+question: "What is the best call?"
+options:
+  - text: "Leave it. It's empty, so it's light."
+    call: risky
+    why: "It isn't the weight that costs you. It's the wind."
+  - text: "Leave it, and drive more slowly."
+    call: okay
+    why: "Slower does save fuel. The box still costs you, even then."
+  - text: "Take it off."
+    call: best
+    why: "It pushes against the air on every trip, and you pay for that in fuel. It takes ten minutes."
+principle: "Weight, wind and heavy feet: that's where the money goes."

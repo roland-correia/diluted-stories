@@ -1,0 +1,21 @@
+set: people
+category: crossings
+order: 2
+minAge: 16
+title: "Should you wave?"
+topic: "Letting people cross"
+draft: false
+scene: street
+situation: "You've stopped at a zebra crossing. An older man on the pavement is looking at you, and he isn't sure."
+question: "What is the best call?"
+options:
+  - text: "Stay still and wait."
+    call: best
+    why: "Your car has said it already. He'll look both ways and choose for himself."
+  - text: "Wave him across."
+    call: risky
+    why: "You can't promise that the other lane will stop. He may walk out because you told him it was safe."
+  - text: "Smile, and keep waiting."
+    call: okay
+    why: "A friendly face is fine. Just don't point or wave, as he may stop checking the other lane."
+principle: "Stop, and let people decide. You can only speak for your own car."

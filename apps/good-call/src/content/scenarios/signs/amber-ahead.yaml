@@ -1,0 +1,21 @@
+set: signs
+category: lights
+order: 1
+minAge: 16
+title: "It turns amber"
+topic: "Traffic lights"
+draft: false
+scene: road
+situation: "You're near the lights when they change from green to amber. You have room to stop. The car behind you isn't close."
+question: "What is the best call?"
+options:
+  - text: "Speed up to get through."
+    call: risky
+    why: "Other drivers start to move the moment theirs turns green. This is how side-on crashes happen."
+  - text: "Stop."
+    call: best
+    why: "Amber means stop. You only carry on if you've crossed the line, or if stopping could make somebody hit you."
+  - text: "Slow down and see if it turns red."
+    call: okay
+    why: "It will. Decide early, so the car behind knows what you're doing."
+principle: "Amber means stop, not hurry."

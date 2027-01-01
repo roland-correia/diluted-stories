@@ -1,0 +1,21 @@
+set: car
+category: warnings
+order: 2
+minAge: 16
+title: "An amber engine"
+topic: "Amber lights"
+draft: false
+scene: road
+situation: "An amber light comes on, in the shape of an engine. The car feels normal."
+question: "What is the best call?"
+options:
+  - text: "Ignore it, as the car feels fine."
+    call: risky
+    why: "Small faults turn into big ones. It will also fail its MOT."
+  - text: "Book it into a garage this week."
+    call: best
+    why: "It means the car has found a fault with the engine or the exhaust. It can usually wait a few days, and not months."
+  - text: "Look it up in the handbook first."
+    call: okay
+    why: "Always a good start. If the light is flashing, or the car feels rough, stop and call for help."
+principle: "Amber: book it. Amber and flashing: stop."

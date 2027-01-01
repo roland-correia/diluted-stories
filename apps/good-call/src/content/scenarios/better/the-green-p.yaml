@@ -1,0 +1,21 @@
+set: better
+category: first
+order: 4
+minAge: 16
+title: "A green P"
+topic: "Showing you're new"
+draft: false
+scene: road
+situation: "You've passed your test, in Leeds. Your aunt gives you a pair of green P plates."
+question: "Should you use them?"
+options:
+  - text: "Only for the first motorway trip."
+    call: okay
+    why: "That's a good time for them. They're free to use for as long as you like."
+  - text: "Yes, if they help you feel less rushed."
+    call: best
+    why: "You don't have to in England, Scotland or Wales. They tell people behind you to leave you some space."
+  - text: "No, they're for learners."
+    call: risky
+    why: "Learners have red L plates. Green P is for people who have passed."
+principle: "P plates are your choice. Use whatever gives you room."

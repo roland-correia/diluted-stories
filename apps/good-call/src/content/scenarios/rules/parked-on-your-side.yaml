@@ -1,0 +1,21 @@
+set: rules
+category: overtaking
+order: 2
+minAge: 16
+title: "Cars parked on your side"
+topic: "Who waits"
+draft: false
+scene: road
+situation: "There's a row of parked cars on your side of the road. A van is coming the other way, and there's only room for one of you."
+question: "What is the best call?"
+options:
+  - text: "Stop before the parked cars, and let it through."
+    call: best
+    why: "They're on your side, so you give way. Stop well back, and you'll both have room."
+  - text: "Keep going. You got there first."
+    call: risky
+    why: "It isn't about who was first. One of you would have to reverse."
+  - text: "Slow down, and see what it does."
+    call: okay
+    why: "Slowing down is good. Decide early, or you'll meet in the middle."
+principle: "If the thing in the way is on your side, you wait."

@@ -1,0 +1,137 @@
+---
+// The garage: a car to look inside, part by part (src/lib/driving/garage.ts). One way of
+// looking at the car shows at a time. Picking a part zooms the picture in to it, and puts what
+// there is to know about it underneath. src/scripts/garage.ts does the rest.
+import '../styles/garage.css';
+import Layers from './Layers.astro';
+import { ASKED, bays, garageSources, PRICED_ON, SAID } from '../lib/driving/garage';
+import { bayArt, partArt } from '../lib/driving/garage-art';
+import { HIGH, WIDE } from '../lib/driving/layers';
+import { lamps, URGENCY, type Urgency } from '../lib/driving/pictures';
+import { href } from '../lib/paths';
+import { categories, modulePath, type SetId } from '../lib/site';
+
+const order = bays.flatMap((bay) => bay.parts.map((part) => ({ id: part.id, name: part.name, bay: bay.id })));
+const nextAfter = (id: string) => order[(order.findIndex((part) => part.id === id) + 1) % order.length];
+const priced = new Date(PRICED_ON).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+const placed = ([x, y]: [number, number]) => `left:${((x / WIDE) * 100).toFixed(2)}%;top:${((y / HIGH) * 100).toFixed(2)}%`;
+const moduleOf = (key: string) => {
+  const [group, id] = key.split('/') as [SetId, string];
+  return { name: categories[group][id].name, url: href(modulePath(group, id)) };
+};
+---
+
+<div class="garage" data-garage>
+  <div class="chips" role="group" aria-label="Look at the car">
+    {bays.map((bay, i) => (
+      <button type="button" class="chip" data-bay-chip={bay.id} aria-pressed={i === 0 ? 'true' : 'false'}>{bay.name}</button>
+    ))}
+  </div>
+
+  {
+    bays.map((bay, i) => (
+      <section class="bay" data-bay={bay.id} aria-label={bay.name} hidden={i > 0}>
+        <div class="lift" data-lift>
+          <div class="lift-car" data-car>
+            <svg class="layer" viewBox={`0 0 ${WIDE} ${HIGH}`} role="img" aria-label={bay.looks} set:html={bayArt[bay.id]} />
+            {bay.parts.map((part) => (
+              <button type="button" class="spot" style={placed(bay.spots[part.id])} data-part={part.id} aria-label={part.name} title={part.name}><span /></button>
+            ))}
+          </div>
+          {bay.parts.map((part) => (
+            <div class="closer" role="img" aria-label={part.looks} data-closer={part.id} hidden>
+              <Layers layers={partArt[part.id]} />
+            </div>
+          ))}
+        </div>
+        <div class="chips" role="group" aria-label={`Parts: ${bay.name}`} data-names>
+          {bay.parts.map((part) => (
+            <button type="button" class="chip" data-part={part.id}>{part.name}</button>
+          ))}
+        </div>
+        {bay.parts.map((part) => {
+          const learn = part.module && moduleOf(part.module);
+          const lamp = part.lamp && lamps[part.lamp];
+          const next = nextAfter(part.id);
+          return (
+            <article class="part" data-panel={part.id} aria-labelledby={`part-${part.id}`} hidden>
+              <header>
+                <h2 id={`part-${part.id}`} tabindex="-1">{part.name}</h2>
+                {partArt[part.id].some((layer) => layer.move) && (
+                  <button type="button" class="iconbtn round" data-play aria-label="Play">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12" /></svg>
+                  </button>
+                )}
+                <button type="button" class="iconbtn round" data-out aria-label="Back to the whole car">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                </button>
+              </header>
+              <dl>
+                {SAID.filter(({ key }) => part[key]).map(({ key, label }) => (
+                  <div>
+                    <dt>{label}</dt>
+                    <dd>{part[key]}</dd>
+                  </div>
+                ))}
+              </dl>
+              {part.id === 'warnings' &&
+                (Object.keys(URGENCY) as Urgency[]).map((urgency) => (
+                  <>
+                    <h3>{URGENCY[urgency].name}</h3>
+                    <ul class="pictures">
+                      {Object.values(lamps).filter((one) => one.urgency === urgency).map((one) => (
+                        <li>
+                          <span class="picture" role="img" aria-label={`Picture: ${one.looks}`} set:html={one.svg} />
+                          <span><b>{one.name}</b><span>{one.means} {one.act}</span></span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ))}
+              {lamp && (
+                <ul class="pictures">
+                  <li>
+                    <span class="picture" role="img" aria-label={`Picture: ${lamp.looks}`} set:html={lamp.svg} />
+                    <span><b>Its light</b><span>{lamp.act}</span></span>
+                  </li>
+                </ul>
+              )}
+              {part.test && (
+                <section class="asked" aria-label={ASKED}>
+                  <h3>{ASKED}</h3>
+                  {part.test.map(({ ask, say }) => (
+                    <details class="open-card">
+                      <summary>{ask}</summary>
+                      <p>{say}</p>
+                    </details>
+                  ))}
+                </section>
+              )}
+              <div class="part-on">
+                <button type="button" class="btn" data-part={next.id} data-next>Next: {next.name}</button>
+                {learn && <a class="btn ghost" href={learn.url}>Practise: {learn.name}</a>}
+              </div>
+            </article>
+          );
+        })}
+      </section>
+    ))
+  }
+
+  <a class="btn ghost block" data-section="games" href={href('/games/repairs/')}>Play Repairs</a>
+
+  <details class="open-card sources">
+    <summary>Sources</summary>
+    <ul>
+      {garageSources.map(({ name, url }) => (
+        <li><a href={url} target="_blank" rel="noopener noreferrer">{name}</a></li>
+      ))}
+    </ul>
+    <p class="fine">Prices are averages for the UK, looked up in {priced}. Yours depends on the car. The handbook that comes with a car always comes first.</p>
+  </details>
+</div>
+
+<script>
+  import '../scripts/garage.ts';
+</script>

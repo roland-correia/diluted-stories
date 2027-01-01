@@ -1,0 +1,21 @@
+set: people
+category: riders
+order: 1
+minAge: 16
+title: "Behind the bike"
+topic: "Passing a cyclist"
+draft: false
+scene: road
+situation: "You're doing 20, behind someone on a bike. They're riding in the middle of the lane, and a car is coming the other way."
+question: "What is the best call?"
+options:
+  - text: "Squeeze past. There's just about room."
+    call: risky
+    why: "\"Just about\" is less than they need to get round a hole in the road. Leave at least 1.5 metres at up to 30 mph, and more when you're faster."
+  - text: "Stay well back until you can use the other lane."
+    call: best
+    why: "They're in the middle so that nobody tries to squeeze past. Once the other car has gone, you can give them all the room they need."
+  - text: "Stay close behind, so that they know you're waiting."
+    call: okay
+    why: "You're right to wait. Being that close is frightening, and you couldn't stop if they came off."
+principle: "If you can't give them room, give them time."

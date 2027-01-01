@@ -1,0 +1,21 @@
+set: hazards
+category: focus
+order: 3
+minAge: 16
+title: "Five in the car"
+topic: "Passengers"
+draft: false
+scene: road
+situation: "You passed last week. Four friends want to go to the beach in your car. They've already made a playlist."
+question: "What is the best call?"
+options:
+  - text: "Turn it up. They'll keep you awake."
+    call: risky
+    why: "They will, and they'll have your attention too. You haven't driven much with one person talking yet, never mind four."
+  - text: "Take one of them for now, and make another trip next month."
+    call: best
+    why: "You need all of your mind on the road at first. One in five people killed or badly hurt in crashes with a young driver was their passenger."
+  - text: "Take them all, and ask them to keep the noise down while you drive."
+    call: okay
+    why: "It's fair to ask, and it's your car. Four friends on the way to the beach won't be quiet for long."
+principle: "Fill your car slowly."

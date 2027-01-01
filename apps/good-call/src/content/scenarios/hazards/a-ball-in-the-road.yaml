@@ -1,0 +1,21 @@
+set: hazards
+category: looking
+order: 1
+minAge: 16
+title: "A ball in the road"
+topic: "Seeing what comes next"
+draft: false
+scene: road
+situation: "You're driving down a street with parked cars. A football rolls out in front of you."
+question: "What is the best call?"
+options:
+  - text: "Brake now."
+    call: best
+    why: "Where there's a ball, there's a child coming after it. You can't see them yet, because of the cars."
+  - text: "Slow down and steer round it."
+    call: okay
+    why: "The ball isn't the danger. Get ready to stop for whoever wants it back."
+  - text: "Drive on. It's only a ball."
+    call: risky
+    why: "The child who follows it isn't looking at you."
+principle: "Ask what comes next. Ball, then child. Brake lights, then a queue."

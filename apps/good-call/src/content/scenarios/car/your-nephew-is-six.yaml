@@ -1,0 +1,21 @@
+set: car
+category: loads
+order: 2
+minAge: 16
+title: "Your nephew is six"
+topic: "Children in your car"
+draft: false
+scene: road
+situation: "You're picking up your nephew, who is six. Your sister hasn't left you his seat. It's a ten-minute drive."
+question: "What is the best call?"
+options:
+  - text: "Use the normal belt. It's only ten minutes."
+    call: risky
+    why: "It's made for adults, and it crosses a small child's neck. The law only allows it for a short trip that nobody could have planned."
+  - text: "Walk, or take the bus."
+    call: okay
+    why: "That works, and you can make it fun. A small child doesn't need a car seat on a bus."
+  - text: "Get the seat before you go."
+    call: best
+    why: "He needs one until he's 12, or 135 cm tall. As the driver, it's you who would pay the fine."
+principle: "Under 14, the driver is the one who answers for the belt or the seat."

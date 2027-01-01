@@ -1,0 +1,21 @@
+set: learner
+category: theory
+order: 3
+minAge: 16
+title: "48 out of 50"
+topic: "Knowing it, or knowing the answers"
+draft: false
+scene: desk
+situation: "You've done the same mock test six times, and now you get 48 out of 50. On a new one, you get 36."
+question: "What's going on?"
+options:
+  - text: "You've learned the answers, not the rules."
+    call: best
+    why: "You remember which one to press. Read the reason for each one you miss, and say it in your own words."
+  - text: "You're ready. 48 is a pass."
+    call: risky
+    why: "It was a pass on questions you had already seen. The real test won't have those."
+  - text: "The new test is harder."
+    call: okay
+    why: "It may be a bit. But the real one will be new to you as well, so this is the score to go by."
+principle: "A score counts only when the questions are new."

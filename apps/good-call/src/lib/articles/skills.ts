@@ -1,5 +1,4 @@
-// Articles for Skills. Facts read from their sources on the day in `checked`. Driving is
-// about England, Scotland and Wales, and says so.
+// Articles for Skills. Facts read from their sources on the day in `checked`.
 
 import type { Article } from './types';
 
@@ -249,99 +248,5 @@ export const skills: Article[] = [
     ],
     module: 'building/planning',
     game: 'code',
-  },
-  {
-    id: 'theory-test-free',
-    icon: 'car',
-    title: 'The theory test: what it costs, and what you can have free',
-    summary: 'The test is £23. Practising can cost nothing: GOV.UK has free mock tests, and there is one here too.',
-    spaces: ['skills'],
-    minAge: 16,
-    published: day,
-    checked: day,
-    parts: [
-      {
-        heading: 'What is in it',
-        list: ['50 questions in 57 minutes. You need 43. You can mark one and come back to it.', '14 film clips, where you spot a danger as it starts. You need 44 out of 75.', 'You do both on the same day, and have to pass both.'],
-        after: 'A pass lasts for two years. If you haven\'t passed your driving test by then, you take it again.',
-      },
-      {
-        heading: 'When, and how much',
-        text: ['You can take it from the day you turn 17. It is 16 if you get the higher rate of the mobility part of PIP, a disability benefit. You need a provisional licence first, which is £34 online.', 'The theory test is £23, and the driving test is £62 on a weekday. These are for England, Scotland and Wales. Northern Ireland has its own.'],
-      },
-      {
-        heading: 'What is free',
-        list: ['The Highway Code, on GOV.UK. It is one of the three books that the questions are based on.', 'Mock tests on GOV.UK, and three practice film clips.', 'Theory and Signs, here in Games, with a mock test of 50.'],
-      },
-      {
-        heading: 'About our questions',
-        text: ['We wrote them from the Highway Code. The real ones belong to the government, and nobody can copy them without a licence. So learn the reason, and not the answer.', 'We don\'t have film clips, so do the three on GOV.UK. The official apps have more, and you have to pay for those.'],
-      },
-      {
-        heading: 'On the day',
-        list: ['Take your photocard licence. Without it, you can\'t sit the test, and you lose the £23.', 'Be there 15 minutes early. If you are late, it is cancelled.', 'Your phone goes in a locker, switched off.'],
-      },
-      {
-        heading: 'If reading is hard',
-        text: ['Say so when you book. You can hear the questions through headphones. With proof, you can have extra time, or somebody to read them or put them in plainer words. A letter from a teacher can be enough.'],
-      },
-      {
-        heading: 'If you don\'t pass',
-        text: ['You can take it again after three full working days. Look at which part you missed, and work on that one.'],
-      },
-    ],
-    sources: [
-      { name: 'GOV.UK: Theory test for cars', url: 'https://www.gov.uk/theory-test' },
-      { name: 'GOV.UK: Free mock tests and clips', url: 'https://www.gov.uk/take-practice-theory-test' },
-      { name: 'GOV.UK: Driving test costs', url: 'https://www.gov.uk/driving-test-cost' },
-      { name: 'DVSA: Making and selling theory test products', url: 'https://www.gov.uk/guidance/make-and-sell-driving-theory-test-revision-products' },
-    ],
-    module: 'driving/learning',
-    game: 'theory',
-  },
-  {
-    id: 'first-year-of-driving',
-    icon: 'speedo',
-    title: 'Your first year of driving: what goes wrong, and when',
-    summary: 'As many as one new driver in five has some kind of crash in the first year. Here is when it happens, and what you can decide in advance.',
-    spaces: ['skills'],
-    minAge: 16,
-    published: day,
-    checked: day,
-    parts: [
-      {
-        heading: 'Late at night',
-        text: ['The Highway Code tells new drivers to stay off the road between midnight and 6am, unless they really have to drive. Many of the worst crashes happen then.', 'It also says to slow down for bends, because that is where new drivers often lose control.'],
-      },
-      {
-        heading: 'With friends in the car',
-        text: ['You are in charge of the car, and of them. Tell them that you need to concentrate. If somebody won\'t wear a seat belt, don\'t set off.', 'From 2021 to 2025, 29% of the young drivers who were killed were recorded as not wearing one.'],
-      },
-      {
-        heading: 'Six points, and you start again',
-        text: ['If you get six points in your first two years, you lose your licence. You have to pass both tests again to get it back.', 'Holding your phone at the wheel is six points in one go, and a £200 fine.'],
-      },
-      {
-        heading: 'Say who really drives it',
-        text: ['Insurance costs a lot for new drivers. Some people say that a parent is the main driver, to make it cheaper. It is called fronting, and it is fraud. It can leave you with no insurance at all.'],
-      },
-      {
-        heading: 'Decide now',
-        dos: ['Put your phone where you can\'t reach it.', 'Plan how everybody gets home before you go out.', 'Look into Pass Plus, which is extra training for new drivers.'],
-        donts: ['Drive after any alcohol or drugs.', 'Race, or show off.', 'Drive tired because you said that you would.'],
-      },
-      {
-        heading: 'If you are the passenger',
-        text: ['You can always get out. "I feel sick, can you pull over?" works when "slow down" doesn\'t.'],
-      },
-    ],
-    sources: [
-      { name: 'The Highway Code: Safety code for new drivers', url: 'https://www.gov.uk/guidance/the-highway-code/annex-8-safety-code-for-new-drivers' },
-      { name: 'GOV.UK: Using a phone when driving', url: 'https://www.gov.uk/using-mobile-phones-when-driving-the-law' },
-      { name: 'Department for Transport: Younger and older car drivers, 2025', url: 'https://www.gov.uk/government/statistics/reported-road-casualties-great-britain-older-and-younger-driver-factsheets/reported-road-casualties-in-great-britain-younger-and-older-car-drivers-factsheet-2025' },
-      { name: 'Motor Insurers\' Bureau: Parents of young drivers', url: 'https://www.mib.org.uk/learn-about-insurance/parents-of-young-drivers/' },
-    ],
-    module: 'driving/solo',
-    game: 'stopping',
   },
 ];
