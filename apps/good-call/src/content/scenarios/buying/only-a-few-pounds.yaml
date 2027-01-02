@@ -1,0 +1,21 @@
+set: buying
+category: subscriptions
+order: 3
+minAge: 13
+title: "Only a few pounds"
+topic: "Small payments"
+draft: false
+scene: desk
+situation: "You go through your bank app, and find nine small payments that come out every month. Together, they're £47."
+question: "What is the best call?"
+options:
+  - text: "Go down the list, and end every one that you haven't used this month."
+    call: best
+    why: "Most take a few minutes each. If you miss one, you can always join again."
+  - text: "Leave them. They're only a few pounds each."
+    call: risky
+    why: "One at a time, they're nothing. Together, they're £564 a year."
+  - text: "End the dearest one, and look at the others later."
+    call: okay
+    why: "That's a real start. Put \"later\" in your calendar, though, or it'll be this time next year."
+principle: "Small payments hide. Look at them all together."

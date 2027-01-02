@@ -36,6 +36,8 @@ interface ClassData {
 interface Results {
   students: number;
   notStarted: string[];
+  /** How questions went the first time, and when they came back in a recap: shares of good calls. */
+  cameBack: { first: number; now: number } | null;
   episodes: { course: string; module: string; name: string; completed: number }[];
   scenarios: { scenarioId: string; title: string; answered: number; goodCallRate: number | null; mostChosenWeaker: string | null }[];
   perStudent?: { name: string; answers: Record<string, 'best' | 'okay' | 'risky'> }[];
@@ -233,6 +235,13 @@ function ResultsView({ results }: { results: Results | null }) {
   return (
     <>
       {results.notStarted.length ? <Small>Not started yet: {results.notStarted.join(', ')}</Small> : <Small>Everyone has started.</Small>}
+      {results.cameBack ? (
+        <Card>
+          <Text allowFontScaling={false} style={{ ...t.font(700), color: t.ink, ...t.text(17) }}>When questions came back</Text>
+          <Small strong>{Math.round(results.cameBack.now * 100)}% good calls</Small>
+          <Small>{Math.round(results.cameBack.first * 100)}% the first time</Small>
+        </Card>
+      ) : null}
       {results.episodes.map((e) => (
         <Card key={`${e.course}/${e.module}`}>
           <Text allowFontScaling={false} style={{ ...t.font(700), color: t.ink, ...t.text(17) }}>{e.name}</Text>

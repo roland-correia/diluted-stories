@@ -1,0 +1,21 @@
+set: friendship
+category: distance
+order: 1
+minAge: 13
+title: "The party you saw online"
+topic: "Being left out"
+draft: false
+scene: bedroom
+situation: "You see photos of a party. All of your friends were there. Nobody told you about it."
+question: "What is the best call?"
+options:
+  - text: "Leave the group chat, and wait for somebody to notice."
+    call: risky
+    why: "They may not see why you left. Then you're outside, and you still don't know the answer."
+  - text: "Say nothing, and invite them all to something yourself."
+    call: okay
+    why: "Inviting people is a good move, and it often works. The question will stay in your head, though, until you ask it."
+  - text: "Ask one of them what happened, without blaming anyone."
+    call: best
+    why: "\"I saw the party, and I felt a bit left out. Was it a mix-up?\" Then you'll know what happened, instead of what you're afraid happened."
+principle: "Ask what happened before you decide what it means."

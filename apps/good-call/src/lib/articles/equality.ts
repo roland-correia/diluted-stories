@@ -131,6 +131,7 @@ export const equality: Article[] = [
     icon: 'flag',
     title: 'Raising a problem at work, from first chat to formal complaint',
     summary: 'Start with a conversation. If that does not fix it, put it in writing. Keep an eye on the calendar, because the time limit for a legal claim keeps running.',
+    also: 'grievance trade union acas complaint complain tribunal bullied',
     spaces: ['equality', 'work'],
     minAge: 16,
     published: day,

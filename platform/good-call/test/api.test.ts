@@ -199,6 +199,40 @@ test('a release for a module that no longer exists holds nothing back', async ()
   assert.deepEqual(((await call('GET', `/v1/dashboards/org?org=${org.id}`, { as: admin.id })).body as any).hiddenCourses, ['consent']);
 });
 
+test('a class sees how questions went when they came back, once enough pupils have had a recap', async () => {
+  const { call, teacher, pupils, cls, org, store, clock } = setup();
+  const answer = (as: string, scenarioId: string, optionIndex: number) => call('POST', '/v1/attempts', { as, body: { id: randomUUID(), scenarioId, optionIndex } });
+  const cameBack = async () => ((await call('GET', `/v1/classes/${cls.id}/results`, { as: teacher.id })).body as any).cameBack;
+  const everyone = [...pupils];
+  for (const name of ['Pupil Four', 'Pupil Five']) {
+    const u = store.createUser({ displayName: name, ageBand: '13to15', authProvider: 'dev' });
+    store.addMember(u.id, org.id, 'student');
+    store.joinClass(cls.id, u.id);
+    everyone.push(u);
+  }
+  // Two of the five make the good call (option 1) the first time.
+  for (const [i, p] of everyone.entries()) assert.equal((await answer(p.id, 'respect-first/one', i < 2 ? 1 : 0)).status, 201);
+  assert.equal(await cameBack(), null, 'nothing has come back');
+
+  // Again the same day, on another phone, is not coming back.
+  for (const p of everyone) await answer(p.id, 'respect-first/one', 1);
+  assert.equal(await cameBack(), null);
+
+  // Three days later, four of them have a recap: still too few to show.
+  clock.advance(3 * 24 * 60);
+  for (const p of everyone.slice(0, 4)) await answer(p.id, 'respect-first/one', 1);
+  assert.equal(await cameBack(), null);
+  await answer(everyone[4].id, 'respect-first/one', 0);
+  assert.deepEqual(await cameBack(), { first: 2 / 5, now: 4 / 5 });
+
+  // The latest time counts, and the first answers are as they were.
+  clock.advance(3 * 24 * 60);
+  await answer(everyone[4].id, 'respect-first/one', 1);
+  assert.deepEqual(await cameBack(), { first: 2 / 5, now: 1 });
+  const results = (await call('GET', `/v1/classes/${cls.id}/results`, { as: teacher.id })).body as any;
+  assert.equal(results.scenarios.find((s: any) => s.scenarioId === 'respect-first/one').goodCallRate, 2 / 5);
+});
+
 test('class results hide small groups, never rank, and show names only where the school allows', async () => {
   const { call, teacher, pupils, cls, admin, org, store } = setup();
   for (const p of pupils) await call('POST', '/v1/attempts', { as: p.id, body: { id: randomUUID(), scenarioId: 'respect-first/one', optionIndex: 0 } });

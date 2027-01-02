@@ -1,0 +1,21 @@
+set: growing
+category: changes
+order: 2
+minAge: 13
+title: "Halfway through your talk"
+topic: "A voice that jumps"
+draft: false
+scene: school
+situation: "You're halfway through a talk in class when your voice shoots up. Somebody laughs."
+question: "What is the best call?"
+options:
+  - text: "Stop, and go and sit down."
+    call: risky
+    why: "It was over in a second, and everybody misses the rest of what you prepared."
+  - text: "Say, \"Ignore that,\" and go faster to get it over with."
+    call: okay
+    why: "Naming it can help. Hurrying only makes you harder to follow, and you've got something to say."
+  - text: "Take a breath, smile, and carry on."
+    call: best
+    why: "A voice that's getting deeper can jump about for a while. It passes, and people forget it long before you do."
+principle: "Everybody's body does something odd in front of people once."

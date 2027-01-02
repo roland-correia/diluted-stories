@@ -250,4 +250,47 @@ export const skills: Article[] = [
     module: 'building/planning',
     game: 'code',
   },
+  {
+    id: 'a-plan-for-a-bad-week',
+    icon: 'star',
+    title: 'How to make a plan that survives a bad week',
+    summary: 'Most plans are made on a good day, for a good day. Here is how to build one that still works when you are tired, busy or fed up.',
+    also: 'goals habits motivation procrastination discipline routine new year resolution',
+    spaces: ['skills', 'work'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Say when, and where',
+        text: ['"I want to revise more" is a wish. "When I get home, I will do ten minutes at the kitchen table" is a plan. A review of 94 tests found that plans like this made people clearly more likely to do what they meant to.', 'Tie it to something that already happens: a meal, a bus, brushing your teeth.'],
+      },
+      {
+        heading: 'Make a tiny version',
+        text: ['Decide now what counts on your worst day. One page. Two minutes. Putting your shoes on and standing outside. It sounds silly, and it keeps the thread from breaking.'],
+      },
+      {
+        heading: 'Plan for what will go wrong',
+        text: ['You know what stopped you last time. Write it down, with an answer. "If it is raining, I will do it indoors." "If I am asked out, I will do the tiny version first."'],
+      },
+      {
+        heading: 'Keep count where you can see it',
+        text: ['A review of 138 studies found that checking on a goal helps people to reach it. It worked better when they wrote it down, or when somebody else could see.', 'So put a cross on a calendar, or send a friend one word every evening. Don\'t let an empty box ruin it. Two crosses and a gap are still two crosses.'],
+      },
+      {
+        heading: 'After a gap',
+        dos: ['Do the tiny version today.', 'Ask what got in the way, as you would ask a friend.', 'Make it smaller, if it keeps failing.'],
+        donts: ['Wait for Monday.', 'Do double to make up for it.', 'Decide what kind of person you are from one bad week.'],
+      },
+      {
+        heading: 'When to stop',
+        text: ['You are allowed to drop a goal that isn\'t yours any more. Decide it on a good day, and not in the middle of a bad one.'],
+      },
+    ],
+    sources: [
+      { name: 'Gollwitzer and Sheeran (2006), on plans that say when and where', url: 'https://www.socmot.uni-konstanz.de/publications/implementation-intentions-and-goal-achievement-meta-analysis-effects-and-processes' },
+      { name: 'Harkin and others (2016), on checking your progress', url: 'https://pubmed.ncbi.nlm.nih.gov/26479070/' },
+    ],
+    module: 'thinking/goals',
+  },
 ];

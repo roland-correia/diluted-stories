@@ -1,0 +1,21 @@
+set: arriving
+category: bills
+order: 3
+minAge: 16
+title: "Every April"
+topic: "Phone contracts"
+draft: false
+scene: shop
+situation: "A phone contract is £22 a month for two years. In small print, it says, \"The price goes up by £2.50 a month every April.\""
+question: "What is the best call?"
+options:
+  - text: "Sign it. £2.50 is nothing."
+    call: risky
+    why: "By the second April it's £5 a month more, and leaving early usually costs money."
+  - text: "Add up what it costs over two years, then look at what else you could get."
+    call: best
+    why: "£22 for 24 months is £528. With the rises, it's more than £550. Companies have to show a rise in pounds and pence before you sign. Now you can compare it with buying the phone and a SIM on their own."
+  - text: "Ask them to take the price rise out, as you're a new customer and it's a lot of money."
+    call: okay
+    why: "It's worth asking. It's usually the same for everybody, though, so they may only offer you something else."
+principle: "Look at the whole price, not at the month."

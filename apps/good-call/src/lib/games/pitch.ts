@@ -5,14 +5,6 @@
 
 import type { ChoiceQuestion, Level } from './types';
 
-export const pitchSkills: Record<string, string> = {
-  pressure: 'Being pushed',
-  show: 'Being shown a life',
-  proof: 'Being shown the winners',
-  price: 'What it really costs',
-  fair: 'Spotting a fair one',
-};
-
 type Trick = 'rush' | 'blame' | 'life' | 'name' | 'winners' | 'free' | 'sure' | 'fair';
 const NAMES: Record<Trick, string> = {
   rush: 'Rushing you',

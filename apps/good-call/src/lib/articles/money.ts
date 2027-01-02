@@ -240,7 +240,7 @@ export const money: Article[] = [
     icon: 'paper',
     title: 'Your first payslip, and where the money went',
     summary: 'Your pay before anything comes off is called gross. What reaches your bank is called net. The lines in between are mostly tax, National Insurance and a pension.',
-    also: 'national insurance pension tax code',
+    also: 'national insurance pension tax code p45 p60 wage slip deductions',
     spaces: ['money', 'work'],
     minAge: 16,
     published: day,
@@ -714,5 +714,50 @@ export const money: Article[] = [
       { name: 'StepChange: Free debt advice', url: 'https://www.stepchange.org/' },
     ],
     module: 'budgeting/credit',
+  },
+  {
+    id: 'phone-contracts',
+    icon: 'phone',
+    title: 'Phone and broadband contracts: what to check before you sign',
+    summary: 'A price rise now has to be shown in pounds and pence before you sign. Add up the whole contract, and you can leave by text when it ends.',
+    also: 'mobile sim only pac code switch provider wifi internet exit fee',
+    spaces: ['money', 'living'],
+    minAge: 16,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Do one sum first',
+        text: ['Multiply the monthly price by the number of months, and add the price rises and anything you pay at the start. A phone at £22 a month for two years is £528. If it goes up by £2.50 every April, it is more than £550.', 'Then look up what the same phone costs to buy, and add 24 months of a SIM-only deal. That is the real comparison.'],
+      },
+      {
+        heading: 'The price rise',
+        text: ['Since January 2025, a new contract has to show any rise in pounds and pence, and say when it comes. "Inflation plus 3.9%" isn\'t allowed any more.', 'If they put the price up by more than that, they have to tell you at least 30 days before. Then you have 30 days to leave without paying a fee.'],
+      },
+      {
+        heading: 'Before you sign',
+        list: ['How long are you tied in? It is usually 12, 18 or 24 months.', 'What does it cost to leave early?', 'Does the price jump when the contract ends?', 'Will you still be living there? It matters for broadband.', 'Does the phone signal work in your home? Ask a neighbour.'],
+      },
+      {
+        heading: 'How to switch your phone',
+        list: ['Text INFO to 85075 to find out whether you are still in a contract.', 'Text PAC to 65075 if you want to keep your number. You get a code within a minute.', 'Give the code to the new company. They have one working day to move you.'],
+        after: 'You never have to ring the old one and be talked out of it.',
+      },
+      {
+        heading: 'How to switch your broadband',
+        text: ['Only speak to the company that you are moving to. They do the rest. The old one has to tell you about any fee before you move, and can\'t charge you for notice after the switch.'],
+      },
+      {
+        heading: 'If money is tight',
+        text: ['If you get Universal Credit, or some other benefits, ask for a social tariff. It is cheaper, and the price doesn\'t go up in the middle. If your own company has one, you can usually move to it without a fee, even in the middle of a contract.'],
+      },
+    ],
+    sources: [
+      { name: 'Ofcom: Price rises, and your rights', url: 'https://www.ofcom.org.uk/phones-and-broadband/saving-money/telecoms-price-rises-what-are-your-rights' },
+      { name: 'Ofcom: Switching mobile provider', url: 'https://www.ofcom.org.uk/phones-and-broadband/switching-provider/switching-mobile-phone-provider' },
+      { name: 'Ofcom: Switching broadband provider', url: 'https://www.ofcom.org.uk/phones-and-broadband/switching-provider/switching-broadband-provider' },
+    ],
+    module: 'arriving/bills',
+    game: 'deals',
   },
 ];

@@ -1,0 +1,21 @@
+set: arriving
+category: home
+order: 2
+minAge: 16
+title: "It all tastes of nothing"
+topic: "Food from home"
+draft: false
+scene: kitchen
+situation: "You miss the food from home. Here, everything tastes of nothing."
+question: "What is the best call?"
+options:
+  - text: "Look for a group of people from your country."
+    call: okay
+    why: "They'll know where to shop, and they'll know how it feels. Try to get to know other people as well."
+  - text: "Find a shop that sells what you need, cook one thing you love, and share it."
+    call: best
+    why: "It brings a bit of home here. And food is one of the easiest ways to get to know the people on your corridor."
+  - text: "Live on crisps and toast until you go home."
+    call: risky
+    why: "That's a long time to feel tired and fed up. One meal that you like can change a whole week."
+principle: "Bring a bit of home with you, and share it."

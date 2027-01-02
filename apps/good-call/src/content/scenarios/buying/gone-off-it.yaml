@@ -1,0 +1,21 @@
+set: buying
+category: returns
+order: 1
+minAge: 13
+title: "Gone off it"
+topic: "Changing your mind"
+draft: false
+scene: shop
+situation: "You bought a jacket in a shop on Saturday. By Monday you've gone off it. There's nothing wrong with it."
+question: "What is the best call?"
+options:
+  - text: "Go back and ask, without looking anything up first."
+    call: okay
+    why: "They may well say yes. Check first, though: you could be a day too late, or need the receipt that's at home."
+  - text: "Check the shop's policy, and take it back soon."
+    call: best
+    why: "A shop doesn't have to take something back just because you changed your mind. Lots of them do, often for 14 or 30 days, if it hasn't been worn."
+  - text: "Tell them that the zip's broken, so they have to take it."
+    call: risky
+    why: "You do have more rights when something's faulty. But they'll look at the zip, and then they'll trust nothing else that you say."
+principle: "No fault? Then it's up to the shop. Check its policy, and go soon."

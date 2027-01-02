@@ -5,12 +5,14 @@ import type { SetId } from './site';
 // something to carry on with, and a school is never told how one pupil did in them. They are
 // not marked as private anywhere: a label would give away what it is meant to hide.
 export const quiet: Partial<Record<SetId, true | readonly string[]>> = {
+  dating: ['control'],
+  growing: true,
   consent: ['pressure', 'sex', 'health', 'family'],
   online: ['nudes'],
   respect: ['bullying'],
   porn: true,
   mind: true,
-  body: ['drugs'],
+  body: ['drugs', 'muscle'],
   talking: ['asking', 'loss'],
   earning: ['betting', 'exploitation'],
   lgbt: true,

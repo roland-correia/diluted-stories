@@ -1,0 +1,21 @@
+set: growing
+category: periods
+order: 2
+minAge: 13
+title: "Two days, every month"
+topic: "Period pain"
+draft: false
+scene: bedroom
+situation: "Your periods hurt so much that you miss two days of school or work every month. \"We all get it,\" says your aunt."
+question: "What is the best call?"
+options:
+  - text: "Put up with it, since everybody else does."
+    call: risky
+    why: "Many people do, for years, and some of them had something that could have been treated."
+  - text: "See a doctor, and say what the pain stops you from doing."
+    call: best
+    why: "Some pain is common. Pain that stops you living your life is a reason to go. There are treatments, and sometimes there's a cause to find, such as endometriosis."
+  - text: "Use a hot water bottle, and take a painkiller when it starts."
+    call: okay
+    why: "The NHS suggests both, and they may be enough. If you still lose two days a month, see a doctor as well."
+principle: "Common doesn't mean that you have to put up with it."

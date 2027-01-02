@@ -1,0 +1,21 @@
+set: growing
+category: changes
+order: 1
+minAge: 13
+title: "Everyone but you"
+topic: "Starting later than others"
+draft: false
+scene: school
+situation: "Everybody your age seems to be taller, hairier or curvier. You haven't changed at all."
+question: "What is the best call?"
+options:
+  - text: "Ask your parents how old they were when it all started for them."
+    call: okay
+    why: "It often runs in families, so the answer may put your mind at rest. It isn't a check-up, though, if you're 15 and still waiting."
+  - text: "Buy something online that says it speeds things up."
+    call: risky
+    why: "You can't know what's in it, and no shop can tell you whether you need treating. Only a doctor can do that."
+  - text: "Give it time, and see a doctor if nothing's started by 15."
+    call: best
+    why: "It can start at any time from 8 to 14, and all of that is normal. If it hasn't begun by 15, a doctor can check. It's usually nothing to worry about."
+principle: "Your body has its own clock."

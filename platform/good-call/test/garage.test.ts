@@ -10,7 +10,7 @@ import { lib } from '../server/scripts/website-content.ts';
 const { bays, garageSources, parts, partById, PRICED_ON, SAID } = await lib('driving/garage.ts');
 const { bayArt, partArt } = await lib('driving/garage-art.ts');
 const { HIGH, placeAt, playsFor, track, WIDE } = await lib('driving/layers.ts');
-const { lamps } = await lib('driving/pictures.ts');
+const { lamps } = await lib('driving/lamps.ts');
 const { categories } = await lib('site.ts');
 const { find, findable } = await lib('find.ts');
 

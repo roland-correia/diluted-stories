@@ -12,11 +12,14 @@
 // - the other reasons are one tap away ("Compare the other answers"),
 // - the key takeaway appears underneath.
 //
+// In a recap (src/scripts/recap.ts) a question comes back: it is asked afresh, its call is
+// kept apart, and no points are shown.
+//
 // Progressive enhancement: without JavaScript every reason is on the page, so the
 // scenario still reads as a worked example.
 
 import { still } from './motion';
-import { readProgress, recordAnswer, CALL_EVENT, THINK_EVENT, type Call } from './progress';
+import { readProgress, recordAnswer, CALL_EVENT, THINK_EVENT, type Answer, type Call } from './progress';
 import { POINTS } from '../lib/game';
 
 const labels: Record<Call, string> = { best: 'Good call', okay: 'Could be better', risky: 'Not the best call' };
@@ -24,10 +27,20 @@ const labels: Record<Call, string> = { best: 'Good call', okay: 'Could be better
 const THINK_MS = 3000;
 
 // A module's reader holds every question in it, so each one is set up on its own.
-document.querySelectorAll<HTMLElement>('[data-scenario]').forEach(setUp);
-
-function setUp(root: HTMLElement) {
+document.querySelectorAll<HTMLElement>('[data-scenario]').forEach((root) => {
   const id = root.dataset.id!;
+  setUp(root, { saved: readProgress()[id], keep: (answer) => recordAnswer(id, answer), points: true });
+});
+
+export interface Way {
+  /** The call already made, if there is one: it is shown as it was left. */
+  saved?: Answer;
+  keep: (answer: Answer) => void;
+  /** Whether the verdict shows the points it earned. */
+  points: boolean;
+}
+
+export function setUp(root: HTMLElement, way: Way) {
   const form = root.querySelector<HTMLFormElement>('[data-quiz]')!;
   const options = Array.from(root.querySelectorAll<HTMLElement>('[data-option]'));
   const check = root.querySelector<HTMLButtonElement>('[data-check]')!;
@@ -86,12 +99,14 @@ function setUp(root: HTMLElement) {
   // earned, and is announced to screen readers.
   function showVerdict(chosen: HTMLElement | undefined, call: Call | undefined, fresh: boolean) {
     if (!chosen || !call) return;
-    const points = chosen.querySelector<HTMLElement>('[data-why-points]')!;
-    points.hidden = false;
-    points.textContent = `+${POINTS[call]}`;
-    points.setAttribute('aria-label', `${POINTS[call]} points`);
+    if (way.points) {
+      const points = chosen.querySelector<HTMLElement>('[data-why-points]')!;
+      points.hidden = false;
+      points.textContent = `+${POINTS[call]}`;
+      points.setAttribute('aria-label', `${POINTS[call]} points`);
+    }
     whyOf(chosen).classList.toggle('fresh', fresh);
-    if (fresh) verdict.textContent = `${labels[call]}. ${POINTS[call]} points.`;
+    if (fresh) verdict.textContent = `${labels[call]}.${way.points ? ` ${POINTS[call]} points.` : ''}`;
   }
 
   // Shows a call that has been made: the choice is marked and can no longer be changed,
@@ -144,7 +159,7 @@ function setUp(root: HTMLElement) {
 
     const call = picked.dataset.call as Call;
     const choice = sourceOf(picked);
-    recordAnswer(id, { call, choice });
+    way.keep({ call, choice });
     lock(choice, call, true);
     root.dispatchEvent(new CustomEvent(CALL_EVENT, { bubbles: true, detail: { call } }));
 
@@ -164,7 +179,6 @@ function setUp(root: HTMLElement) {
   });
 
   // Coming back to a scenario that was already answered shows it as it was left.
-  const saved = readProgress()[id];
-  if (saved) lock(saved.choice, saved.call, false);
+  if (way.saved) lock(way.saved.choice, way.saved.call, false);
   else seen.observe(fieldset);
 }

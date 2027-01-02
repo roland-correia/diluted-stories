@@ -1,0 +1,21 @@
+set: growing
+category: checks
+order: 2
+minAge: 13
+title: "Not a pair"
+topic: "What's normal"
+draft: false
+scene: bedroom
+situation: "One of your breasts is a bit bigger than the other. It's been that way since they grew."
+question: "What is the best call?"
+options:
+  - text: "Leave it alone. It's common, and it's normal for you."
+    call: best
+    why: "Lots of people's are different sizes. Get to know how yours look and feel, so that you'd notice something new."
+  - text: "Look at pictures online until you find out what's wrong."
+    call: risky
+    why: "Nothing's wrong. Pictures online are picked and edited, so they can't tell you what's normal."
+  - text: "Ask a nurse about it, next time you're there."
+    call: okay
+    why: "It's always fine to ask. She'll probably say that it's very common."
+principle: "Know what's normal for you. Then you'll notice a change."

@@ -1,0 +1,21 @@
+set: friendship
+category: meeting
+order: 3
+minAge: 13
+title: "Seen, and no reply"
+topic: "When somebody goes quiet"
+draft: false
+scene: bedroom
+situation: "You asked somebody from your class if they'd like to get food on Friday. It's been a day, and they've seen it."
+question: "What is the best call?"
+options:
+  - text: "Leave it for a day or two, then ask again about another day."
+    call: best
+    why: "People forget, or don't know their plans yet. A second, easy ask is friendly. If there's still nothing, ask somebody else."
+  - text: "Ask somebody else instead, and forget about this one."
+    call: okay
+    why: "It's good to have more than one plan. But one quiet day isn't a no, so you may be giving up on them too soon."
+  - text: "Write back, \"Fine, forget it then.\""
+    call: risky
+    why: "It closes a door that may have been open. They might only have been at work."
+principle: "One silence isn't a no. Ask twice, then move on."

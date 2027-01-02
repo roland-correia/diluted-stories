@@ -1,0 +1,21 @@
+set: arriving
+category: home
+order: 1
+minAge: 16
+title: "Most evenings"
+topic: "Missing home"
+draft: false
+scene: bedroom
+situation: "You moved away to study three weeks ago. You cry most evenings, and you think that you've made a mistake."
+question: "What is the best call?"
+options:
+  - text: "Go home every weekend."
+    call: risky
+    why: "It feels better for two days. But weekends are when people here get to know each other, and you'd start again every Monday."
+  - text: "Ring home every evening, and stay on until you feel better."
+    call: okay
+    why: "Hearing a voice that you love helps. Advisers for students from abroad say that ringing every day can make it harder to settle, so keep some evenings for here."
+  - text: "Tell somebody here, and decide at the end of term."
+    call: best
+    why: "Missing home is normal, and for most people it gets easier. It doesn't prove that you chose wrong. Universities have people whose whole job is to help with this, so find out who yours are."
+principle: "Missing home doesn't mean that you're in the wrong place."

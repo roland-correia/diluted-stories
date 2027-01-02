@@ -19,6 +19,7 @@ const w = await lib('week.ts');
 const stopping = await lib('games/stopping.ts');
 const signs = await lib('games/signs.ts');
 const hazards = await lib('games/hazards.ts');
+const marks = await lib('games/hazard-marks.ts');
 const driving = await lib('driving/garage.ts');
 const st = await lib('games/stories.ts');
 const { wagesOn } = await lib('wages.ts');
@@ -436,7 +437,7 @@ test('hazards: the first sign comes inside the time that counts, and it is all o
 test('hazards: marked as the real test does, from 5 down to 0, and never for guessing', () => {
   const q = hazards.hazardsBank[0].build();
   const fifth = (q.to - q.from) / 5;
-  const points = (...presses: number[]) => hazards.hazardPoints(q, presses);
+  const points = (...presses: number[]) => marks.hazardPoints(q, presses);
   [5, 4, 3, 2, 1].forEach((score, i) => assert.equal(points(q.from + fifth * (i + 0.5)), score));
   assert.equal(points(q.from), 5);
   assert.equal(points(q.from - 0.01), 0);
@@ -795,7 +796,7 @@ test('written questions: ids are unique, one best answer, and every option has a
     }
   }
   // The best answer is not always in the same place.
-  for (const game of ['customers', 'emails', 'signals', 'safety', 'fairness', 'reframe', 'founder', 'labels', 'headlines', 'theory', 'signs', 'pitch', 'priority', 'repairs', 'hazards', 'stories']) {
+  for (const game of ['customers', 'emails', 'signals', 'safety', 'fairness', 'flaws', 'reframe', 'founder', 'labels', 'headlines', 'theory', 'signs', 'pitch', 'priority', 'repairs', 'hazards', 'stories']) {
     const choices = g.written[game].flatMap((w: any) => ['a', 'b', 'c', 'd', 'e', 'f'].map((s) => w.build(s))).filter((q: any) => q.kind === 'choice');
     const at = [0, 1, 2].map((i) => choices.filter((q: any) => q.options[i].call === 'best').length);
     assert.ok(Math.min(...at) > choices.length / 6, `${game}: best answers by place: ${at}`);
@@ -805,6 +806,8 @@ test('written questions: ids are unique, one best answer, and every option has a
   assert.ok([0, 1, 2].every((i) => verdicts.filter((v: number) => v === i).length >= 3), `${verdicts}`);
   const handed = g.written.handover.map((w: any) => w.build('x').options.findIndex((o: any) => o.call === 'best'));
   assert.ok([0, 1, 2].every((i) => handed.filter((v: number) => v === i).length >= handed.length / 5), `${handed}`);
+  const flagged = g.written.flags.map((w: any) => w.build('x').options.findIndex((o: any) => o.call === 'best'));
+  assert.ok([0, 1, 2].every((i) => flagged.filter((v: number) => v === i).length >= flagged.length / 5), `${flagged}`);
 });
 
 test('every game is in a real space, with a module from it, and every space has a tab for its games', () => {
@@ -1005,4 +1008,50 @@ test('a damaged or old record still opens', () => {
   assert.deepEqual(p.cleanGames({ asked: [1, 'a'], mixes: ['x', today, today] }).mixes, [today]);
   const record = p.mark(p.emptyGames(), g.makeQuestion('numbers', 'ratio', 1, 'a'), true, today).record;
   assert.deepEqual(p.cleanGames(JSON.parse(JSON.stringify(record))), record);
+});
+
+test("a page can load one game's questions at a time, and they are the same ones", async () => {
+  const { files } = await lib('games/load.ts');
+  const { shapes } = await lib('games/shapes.ts');
+  const filed = g.games.filter((game: any) => !g.isWords(game.id)).map((game: any) => game.id);
+  assert.deepEqual(Object.keys(files).sort(), [...filed].sort());
+  assert.deepEqual(Object.keys(shapes).sort(), [...filed].sort());
+  for (const id of filed) {
+    const bank = shapes[id](await files[id]());
+    for (const level of g.levels) {
+      const skills = [...new Set(bank.made?.at[level] ?? bank.written.filter((q: any) => q.level === level).map((q: any) => q.skill))];
+      assert.deepEqual(skills, g.skillsAt(id, level), id);
+    }
+    if (bank.written) assert.deepEqual(bank.written.map((q: any) => q.id), g.written[id].map((q: any) => q.id), id);
+  }
+});
+
+test('what a round needs is loaded before it starts', () => {
+  const record = p.emptyGames();
+  assert.deepEqual(p.gamesFor('patterns', record, '2027-01-02'), ['patterns']);
+  // The practice test draws on everything it is made from.
+  const mock = g.gameOf('theory').mock.from;
+  for (const from of Object.keys(mock)) assert.ok(p.gamesFor('theory', record, '2027-01-02').includes(from), from);
+  for (let week = 0; week < 60; week++) {
+    const now = new Date(Date.UTC(2027, 0, 4 + 7 * week, 12));
+    const day = now.toISOString().slice(0, 10);
+    const games = p.gamesFor('challenge', record, day, now);
+    for (const q of p.challengeOf(now).questions) assert.ok(games.includes(q.game), q.game);
+    assert.deepEqual(p.gamesFor('mix', record, day, now), p.mixGames(record, day));
+  }
+});
+
+test('a list of games does not bring the questions with it', async () => {
+  const { readFileSync } = await import('node:fs');
+  const at = (file: string) => resolve(import.meta.dirname, '../../../apps/good-call/src/lib/games', file);
+  const filed = new Set(Object.keys((await lib('games/load.ts')).files));
+  // Follows what each file really imports, leaving out types.
+  const reached = new Set<string>();
+  const follow = (file: string) => {
+    if (reached.has(file)) return;
+    reached.add(file);
+    for (const [, from] of readFileSync(at(`${file}.ts`), 'utf8').matchAll(/^(?:import|export) (?!type )[^;]*? from '\.\/([\w-]+)';/gm)) follow(from);
+  };
+  for (const file of ['list', 'practice', 'say', 'load']) follow(file);
+  assert.deepEqual([...reached].filter((file) => filed.has(file)), []);
 });

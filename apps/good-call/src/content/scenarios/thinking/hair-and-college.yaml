@@ -1,0 +1,21 @@
+set: thinking
+category: deciding
+order: 4
+minAge: 13
+title: "A haircut, and a big one"
+topic: "What you can undo"
+draft: false
+scene: school
+situation: "You want to change your life. This week you're thinking of cutting all your hair off, and of leaving college."
+question: "What is the best call?"
+options:
+  - text: "Do both today. You'll feel free."
+    call: risky
+    why: "You might, tonight. One of them is hard to undo, and how you feel this week isn't how you'll feel in spring."
+  - text: "Take a whole month over both of them, so that you don't regret either."
+    call: okay
+    why: "Nothing goes wrong that way. But if every small choice needs a month, there's nothing left in you for the large ones."
+  - text: "Get the haircut today, and take a month over college."
+    call: best
+    why: "Hair grows back. Spend as long on a choice as it would take you to undo it."
+principle: "Be quick when you can undo it, and slow when you can't."

@@ -1,0 +1,21 @@
+set: aid
+category: allergy
+order: 2
+minAge: 13
+title: "I'm fine now"
+topic: "After the pen"
+draft: false
+scene: street
+situation: "She's used her pen, and the ambulance is coming. She says she's fine, and starts to get up to meet it at the gate."
+question: "What is the best call?"
+options:
+  - text: "Keep her lying down until help comes."
+    call: best
+    why: "She mustn't stand or walk, even if she feels better. Somebody else can go to the gate and wave."
+  - text: "Let her sit up, as long as she doesn't stand."
+    call: okay
+    why: "If it's hard to breathe, sitting up slowly is right. If she's breathing well, lying down with her legs up is better."
+  - text: "Walk with her, and hold her arm."
+    call: risky
+    why: "It sounds kind. Standing up is the one thing that she mustn't do now."
+principle: "Feeling better isn't the same as being better. Stay lying down."

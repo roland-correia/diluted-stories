@@ -1,0 +1,21 @@
+set: study
+category: talks
+order: 3
+minAge: 13
+title: "It's all gone"
+topic: "Going blank"
+draft: false
+scene: school
+situation: "Halfway through your talk, your mind goes blank. Everyone's looking at you."
+question: "What is the best call?"
+options:
+  - text: "Stop, breathe, and look at your notes."
+    call: best
+    why: "Three seconds feels like an hour to you, and like nothing to them. Most people won't even notice."
+  - text: "Sit down. It's over now."
+    call: risky
+    why: "You've already done half. Ask for a moment, find your place, and do the rest."
+  - text: "Say \"Sorry, I'm really nervous\", and go on."
+    call: okay
+    why: "It's honest, and people are kind about it. You don't have to say sorry, though. A pause is fine."
+principle: "A pause is fine. Breathe, look down, and carry on."

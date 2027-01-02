@@ -27,13 +27,14 @@ export { BUBBLE, MARK_BOX, MARK_STROKE, TICK } from '../../../../apps/good-call/
 export { bayArt, partArt } from '../../../../apps/good-call/src/lib/driving/garage-art';
 export { ASKED, bays, garageSources, partById, parts, PRICED_ON, SAID, type Bay, type Part } from '../../../../apps/good-call/src/lib/driving/garage';
 export { boxOf, HIGH, HOLD, placeAt, playsFor, track, WIDE, type Layer } from '../../../../apps/good-call/src/lib/driving/layers';
-export { lamps, pictureOf, URGENCY, type Lamp } from '../../../../apps/good-call/src/lib/driving/pictures';
+export { lamps, URGENCY, type Lamp } from '../../../../apps/good-call/src/lib/driving/lamps';
+export { pictureOf } from '../../../../apps/good-call/src/lib/driving/pictures';
 export { iconOf, moduleIcon } from '../../../../apps/good-call/src/lib/module-icons';
 export { keyNow } from '../../../../apps/good-call/src/lib/moved';
 export { shelves, type Shelf, type Tile as TopicTile } from '../../../../apps/good-call/src/lib/explore';
 export { groupArt, sectionArt } from '../../../../apps/good-call/src/lib/group-art';
 export { greeting, skies, skyArt, skyAt, SUN_BOX, sunArt, VIEW_BOX, type Sky } from '../../../../apps/good-call/src/lib/sky';
-export { art, spaceArt } from '../../../../apps/good-call/src/lib/space-art';
+export { RECAP_ICON, art, spaceArt } from '../../../../apps/good-call/src/lib/space-art';
 export { daysUntil, timeLeft } from '../../../../apps/good-call/src/lib/today';
 export { lessons, nextSteps, stages, type Stage } from '../../../../apps/good-call/src/lib/journey';
 export { groupSlug, SITE_NAME, TAGLINE, type SetId } from '../../../../apps/good-call/src/lib/site';
@@ -87,3 +88,4 @@ import drawings from '../../../../apps/good-call/src/data/character-art.json';
 /** A character's drawing: SVG parts in a 200 by 200 box. */
 export const characterArt = drawings as Record<string, string>;
 export { isPrivate } from '../../../../apps/good-call/src/lib/private';
+export { answeredAgain, answeredFirst, cleanRecaps, emptyRecaps, finishedRecap, forgotten, RECAP_KEY, recapEnd, recapOf, recapOrder, recapWords, type Due, type Recaps } from '../../../../apps/good-call/src/lib/recap';

@@ -1,0 +1,21 @@
+set: growing
+category: periods
+order: 4
+minAge: 13
+title: "She hasn't noticed"
+topic: "Helping somebody else"
+draft: false
+scene: school
+situation: "There's blood on the back of a classmate's trousers. She hasn't noticed."
+question: "What is the best call?"
+options:
+  - text: "Say nothing. It would only embarrass her."
+    call: risky
+    why: "She'll find out later, and wonder who saw it. It's over sooner if somebody tells her."
+  - text: "Ask one of her friends to tell her."
+    call: okay
+    why: "It's kind, and fine if you're too shy. It takes longer, though, and one more person knows."
+  - text: "Tell her quietly, and offer your jumper to tie round her waist."
+    call: best
+    why: "It takes ten seconds, and nobody else has to know. It's what you'd want somebody to do for you."
+principle: "Be quick, be quiet, be kind."

@@ -61,6 +61,7 @@ export const work: Article[] = [
     icon: 'compass',
     title: 'After GCSEs in England: what you can choose',
     summary: 'A levels, T Levels, an apprenticeship, or one of the V Levels that start in September 2027. What each one is, and what has to happen until you are 18.',
+    also: 'bursary bursaries sixth form college a level t level btec options leaving school',
     spaces: ['work', 'parenting'],
     minAge: 13,
     published: day,
@@ -207,6 +208,7 @@ export const work: Article[] = [
     icon: 'cup',
     title: 'Trial shifts: when you should be paid',
     summary: 'An hour or two while someone watches how you do may be unpaid. A real shift, with nobody watching, probably has to be paid.',
+    also: 'unpaid work experience internship free',
     spaces: ['work'],
     minAge: 16,
     published: day,
@@ -652,5 +654,48 @@ export const work: Article[] = [
       { name: 'Health and Safety Executive: Training', url: 'https://www.hse.gov.uk/simple-health-safety/training/decide.htm' },
     ],
     module: 'progress/starting',
+  },
+  {
+    id: 'results-not-what-you-hoped',
+    icon: 'target',
+    title: 'Results not what you hoped for? What you can still do',
+    summary: 'Ask for a review, take it again, or go another way. What is open to you on the day, for GCSEs, A levels and BTECs.',
+    also: 'results day failed exams resit resits retake clearing remark appeal grades gcse a level',
+    spaces: ['work'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Give it an hour',
+        text: ['It feels like the end of something. It hardly ever is. Don\'t post anything, and don\'t decide anything yet. Then talk to somebody at your school or college, that same day if you can. They have done this many times.'],
+      },
+      {
+        heading: 'If you think that the mark is wrong',
+        text: ['In England, you can\'t ask the exam board yourself for a GCSE or an A level. Ask your school or college to ask for a review. Do it quickly, because there is a deadline. Ask them first whether your grade could go down.'],
+      },
+      {
+        heading: 'If it\'s GCSE English or maths',
+        text: ['You don\'t have to stop everything for a year. In England, if you get less than a grade 4, you carry on with it alongside whatever you do next, at school or college.'],
+      },
+      {
+        heading: 'If you missed your university offer',
+        text: ['Look at your UCAS page before you ring anyone, because the university may have taken you anyway. If not, there is Clearing: places that universities still have. It runs from July to October, and more than 50,000 people find a place that way each year.'],
+      },
+      {
+        heading: 'Before you ring a university',
+        list: ['Have your UCAS number and your grades in front of you.', 'Ring yourself. They want to talk to you, not to your mum.', 'Ask what the year costs, and where you would live.', 'Write down who you spoke to.'],
+      },
+      {
+        heading: 'If none of that fits',
+        text: ['You could take a year, start an apprenticeship, or find a job and come back to it. Lots of people get to the same place by a longer road.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Challenging a grade or a result', url: 'https://www.gov.uk/appeal-qualification-result' },
+      { name: 'UCAS: What is Clearing?', url: 'https://www.ucas.com/applying/after-you-apply/clearing-and-results-day/what-is-clearing' },
+      { name: 'GOV.UK: English and maths from 16 to 19', url: 'https://www.gov.uk/government/publications/16-to-19-funding-maths-and-english-condition-of-funding' },
+    ],
+    module: 'routes/choosing',
   },
 ];

@@ -166,3 +166,10 @@ html[data-size='lg'] .tile-words { padding-inline: 0.7rem; }
 }
 @media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
 html[data-motion='still'] .confetti { display: none; }
+
+/* ---------------------------------------------------------------- a recap (src/pages/recap/) */
+.continue.recap { --c: var(--accent); --c-ink: var(--accent-ink); }
+.continue.recap .continue-icon { position: static; width: 2rem; height: 2rem; transform: none; }
+.recap-last { color: var(--muted); font-size: var(--t-sm); }
+.recap-note { padding-top: 1.5rem; }
+.recap-links { display: grid; gap: 0.6rem; }

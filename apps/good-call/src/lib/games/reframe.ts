@@ -4,13 +4,6 @@
 
 import { bankOf } from './written';
 
-export const reframeSkills: Record<string, string> = {
-  worst: 'Expecting the worst',
-  proof: 'Looking at all of it',
-  guess: 'Guessing what people think',
-  blame: 'Blaming yourself',
-};
-
 export const reframeBank = bankOf('reframe', 'Which is the fairest way to see it?', [
   {
     id: 'driving-lesson', level: 1, skill: 'worst',

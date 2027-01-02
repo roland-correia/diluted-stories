@@ -1,0 +1,21 @@
+set: buying
+category: parcels
+order: 2
+minAge: 13
+title: "Leave it by the bin"
+topic: "Where to leave it"
+draft: false
+scene: desk
+situation: "You'll be out when a new phone comes. The website asks for a \"safe place\" to leave it."
+question: "Where should they leave it?"
+options:
+  - text: "Say \"with the neighbour at number 9\", because she's always in."
+    call: okay
+    why: "That's often fine. If it goes missing from there, though, it's usually your loss, because you chose the place."
+  - text: "Say \"behind the bin\". Nobody looks there."
+    call: risky
+    why: "Anyone walking past can. And you told them to leave it there, so the seller may not owe you another one."
+  - text: "Pick a shop or a locker, and collect it yourself."
+    call: best
+    why: "Somebody hands it over, or it's locked up until you come. It's the safest choice for something that costs a lot."
+principle: "If you choose the place, you take the risk. Choose somewhere with a lock or a person."

@@ -3,7 +3,7 @@
 // that a name and its part are learned together. What is said about them is in garage.ts.
 
 import { HIGH, WIDE, type Layer, type Moment } from './layers';
-import { lamps } from './pictures';
+import { lamps } from './lamps';
 
 const INK = '#16242c', WALL = '#2d5265', GLOW = '#3a6880', FLOOR = '#1d3745';
 const METAL = '#c3ccd2', STEEL = '#8b979f', DARK = '#4c5860', RUBBER = '#272e33', WHITE = '#ffffff', CREAM = '#fff6ea';

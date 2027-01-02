@@ -1,0 +1,21 @@
+set: thinking
+category: reasons
+order: 1
+minAge: 13
+title: "\"You can't talk!\""
+topic: "The person, not the point"
+draft: false
+scene: school
+situation: "\"The canteen throws too much food away,\" says Ade. \"You can't talk!\" says Mia. \"You left half your lunch yesterday.\""
+question: "What's wrong with Mia's answer?"
+options:
+  - text: "It's rude, and she could have said it more kindly."
+    call: okay
+    why: "It is a bit rude. A rude answer can still be a good one, though, and this one isn't, even said kindly."
+  - text: "It's about Ade, and not about whether the canteen wastes food."
+    call: best
+    why: "Somebody who wastes food can still be right about waste. What Ade did yesterday doesn't tell you what the canteen throws away."
+  - text: "Nothing. He left his lunch, so he can't complain."
+    call: risky
+    why: "Then only perfect people could ever point out a problem. Check what was said, not who said it."
+principle: "Answer the point, not the person."

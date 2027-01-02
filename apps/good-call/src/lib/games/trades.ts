@@ -6,15 +6,6 @@ import { fromDraft, pounds, type Draft } from './numbers';
 import type { Random } from './random';
 import type { ChoiceQuestion, Level } from './types';
 
-export const tradesSkills: Record<string, string> = {
-  fees: 'What it costs to trade',
-  shown: "What they don't post",
-  back: 'Getting back to where you were',
-  seller: 'Who is really earning',
-  borrow: 'Trading with borrowed money',
-  hundred: 'How many make it',
-};
-
 export const tradesLevels: Record<Level, string[]> = {
   1: ['fees', 'shown', 'seller'],
   2: ['back', 'fees', 'borrow', 'shown'],

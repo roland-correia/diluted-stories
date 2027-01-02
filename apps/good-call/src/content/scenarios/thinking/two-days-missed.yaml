@@ -1,0 +1,21 @@
+set: thinking
+category: goals
+order: 3
+minAge: 13
+title: "Two days missed"
+topic: "After a gap"
+draft: false
+scene: kitchen
+situation: "You'd kept it up for three weeks. Then you missed yesterday, and the day before."
+question: "What is the best call?"
+options:
+  - text: "Start again on Monday, with a new week and a clean page."
+    call: okay
+    why: "A clean start is tempting. But that's more days off, and there's nothing special about a Monday."
+  - text: "Do the smallest version of it today."
+    call: best
+    why: "Five minutes is enough to be someone who does it again. Those three weeks still count."
+  - text: "Stop. You've ruined it now."
+    call: risky
+    why: "You missed two days out of twenty-three. That's hardly anything, unless you let it become every day."
+principle: "You haven't gone back to the start. You've had two days off."

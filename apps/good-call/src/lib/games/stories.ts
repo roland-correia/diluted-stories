@@ -1,17 +1,9 @@
 // "Stories": five decisions in a row, where each one changes what comes next. What you have left
 // (money, or energy) carries over, and so does what you chose. Every way through is five turns long, and
 // every turn says why, straight away. The rules in them are the same as in the modules, where
-// the sources are (health, house, travel, renting, earning, car).
+// the sources are (health, house, travel, renting, earning, car, arriving).
 
 import type { ChoiceQuestion, Level, Option } from './types';
-
-export const storySkills: Record<string, string> = {
-  money: 'Making money last',
-  health: 'Looking after yourself',
-  safe: 'Staying safe',
-  people: 'Talking to people',
-  check: 'Checking first',
-};
 
 type Call = 'best' | 'okay' | 'risky';
 
@@ -205,6 +197,73 @@ export const stories: Story[] = [
       { title: 'On the mend', text: 'You got there. Some of it took more out of you than it had to, so see what you would change.' },
     ],
   },
+  {
+    id: 'term', name: 'Your first term away', level: 1,
+    counts: { name: 'Energy, out of 10', money: false, from: 6 },
+    turns: [
+      {
+        id: 'hall', skill: 'people', when: 'Day one',
+        scene: 'Your family has just driven off. You are in a small room with a lot of boxes. There are voices in the kitchen down the corridor.',
+        best: ['Go in with a packet of biscuits, and say your name.', 'Everybody is new, and nobody knows what to say. Biscuits give you all something to do.', 0, 'ring'],
+        okay: ['Unpack for an hour first, and leave your door open while you do it.', 'An open door is a kind of hello, and your room starts to feel like yours. Go in before bed.', 0, 'ring'],
+        risky: ['Shut your door, and wait until they have gone.', 'It is quiet, and tomorrow it will be a bit harder. They will know each other\'s names by then.', -1, 'sandwich'],
+        tip: 'The first hello is the cheapest one.',
+      },
+      {
+        id: 'ring', skill: 'people', when: 'Day four',
+        scene: 'Your mum rings every evening at eight. Tonight, there is a quiz downstairs at eight.',
+        best: ['Go to the quiz, and ring her tomorrow.', 'She will be glad that you went. It is hard to get to know a place while you are talking to another one.', 1, 'toast'],
+        okay: ['Talk to her for ten minutes, and get there late.', 'You get a bit of both. Walking in late is harder than walking in with everybody else.', 0, 'toast'],
+        risky: ['Stay in and talk to her. You have never liked quizzes anyway.', 'It isn\'t about the quiz. It is an hour with the people you will live with all year.', -1, 'toast'],
+        tip: 'Ring home often enough to feel better, and not so often that you are never here.',
+      },
+      {
+        id: 'sandwich', skill: 'people', when: 'Day four',
+        scene: 'You have hardly spoken to anybody. You are eating a sandwich on your bed, and you can hear them laughing.',
+        best: ['Take your dinner to the kitchen, and ask, "Can I sit here?"', 'Nobody is counting the days. Four words, and you are at the table.', 1, 'toast'],
+        okay: ['Message your friends at home, and tell them how it is.', 'It is good to have them. They can\'t sit with you, though, so try the kitchen tomorrow.', 0, 'toast'],
+        risky: ['Book a train home for the weekend.', 'It will feel lovely. The weekend is also when people here get to know each other.', -1, 'toast'],
+        tip: 'It is never too late for "Can I sit here?"',
+      },
+      {
+        id: 'toast', skill: 'health', when: 'Week two',
+        scene: 'You have slept for five hours a night, and you have lived on toast. Your throat is starting to hurt.',
+        best: ['Cook something with vegetables in it, and be in bed by eleven.', 'It is dull, and it works. Everything else feels harder when you are tired and hungry.', 1, 'bus'],
+        okay: ['Sleep until two on Saturday to catch up.', 'You will feel better on Saturday. On Sunday night, you may lie awake.', 0, 'bus'],
+        risky: ['Have three coffees and go out. You are only new once.', 'You are only new once, and you will be ill for most of it.', -2, 'bus'],
+        tip: 'Sleep and food first. Then see how bad it looks.',
+      },
+      {
+        id: 'bus', skill: 'people', when: 'Week three',
+        scene: 'It hits you on the bus. You miss your bed, your dog and the way that your dad makes eggs. You think, "I can\'t do this."',
+        best: ['Tell somebody here tonight, and decide nothing big until the end of term.', 'The person next door may say, "Me too." And a bad Tuesday is no day for a big decision.', 1, 'club'],
+        okay: ['Have a good cry, and put your music on.', 'It helps, and there is nothing wrong with crying. Tell somebody as well, so that you aren\'t alone with it.', 0, 'club'],
+        risky: ['Look up how to leave, and fill in the form.', 'You are deciding about three years on the worst day of three weeks.', -1, 'form'],
+        tip: 'Missing home doesn\'t mean that you are in the wrong place.',
+      },
+      {
+        id: 'club', skill: 'people', when: 'Week four',
+        scene: 'Two things are on tonight: a climbing club that meets every week, and a huge party.',
+        best: ['Go to the climbing club.', 'You will see the same twelve people next week, and the week after. That is how friends are made.', 1, END],
+        okay: ['Go to the party with somebody from your corridor.', 'It could be a great night. You may never see most of them again, so try the club next week.', 0, END],
+        risky: ['Stay in. You have tried hard enough for one month.', 'A night in is fine. Friendship takes hours, though, and you have only just started.', -1, END],
+        tip: 'Choose the thing that happens every week.',
+      },
+      {
+        id: 'form', skill: 'people', when: 'Week four',
+        scene: 'The form is filled in. You have been here for 25 days. All that is left is to send it.',
+        best: ['Take it to your tutor, and talk it through first.', 'Sometimes leaving is right. A tutor knows what you would lose, what you would keep, and what else there is.', 1, END],
+        okay: ['Put it in a drawer until the end of term.', 'If you still want to go by then, it will still be there. Tell somebody that it is in there.', 0, END],
+        risky: ['Send it now, so that it is over.', 'It might be the right choice. You have made it alone, at midnight, in week four.', -1, END],
+        tip: 'Talk to somebody who has seen a hundred week fours.',
+      },
+    ],
+    ends: [
+      { when: (so) => so.picked.form === 'risky', title: 'On the train home', text: 'You may be right, and you may not. Ring your tutor in the morning, as it may not be too late to talk. Then try it again, and see where it turned.' },
+      { when: (so) => calls(so, 'best') >= 4, title: 'It feels like yours', text: 'Somebody saved you a seat at breakfast. You didn\'t do anything huge. You only kept turning up.' },
+      { title: 'Still here', text: 'Some days are good, and some are long. That is what a first term is like for a lot of people. See which day you would change.' },
+    ],
+  },
   // ---------------------------------------------------------------- medium
   {
     id: 'lisbon', name: 'Four days in Lisbon', level: 2,
@@ -338,6 +397,66 @@ export const stories: Story[] = [
       { when: (so) => Boolean(so.picked.closed), title: 'It wasn\'t a small favour', text: 'A mark like that can stop you getting a phone contract, a loan or a flat. People do come back from it, and it starts with telling somebody.' },
       { when: (so) => calls(so, 'best') >= 4, title: 'You kept your name clean', text: 'And you helped somebody else to keep theirs. That offer goes round every school.' },
       { title: 'You got out of it', text: 'It was closer than it looked. The easiest place to stop is always the first message.' },
+    ],
+  },
+  {
+    id: 'newhere', name: 'New to the UK', level: 2,
+    counts: { name: 'Money left', money: true, from: 600 },
+    turns: [
+      {
+        id: 'visa', skill: 'safe', when: 'September',
+        scene: 'You came to the UK to study for a degree, three weeks ago. A café offers you 16 hours a week. The manager asks to see your visa, and all you have is a passport.',
+        best: ['Log in to GOV.UK, make a share code and send it to her.', 'She checks it in two minutes, and you start on Saturday. By October, you have put £180 away.', 180, 'hours'],
+        okay: ['Show her the email that says you got your visa.', 'She can\'t use that, so she tells you about share codes. You start two weeks later than you could have.', 70, 'hours'],
+        risky: ['Ask her to pay you in cash, and skip the forms.', 'She says no. A man down the road says yes. He pays you in an envelope, far less than the law says, and only when he remembers.', 20, 'envelope'],
+        tip: 'Your visa is online. A share code shows it.',
+      },
+      {
+        id: 'hours', skill: 'safe', when: 'October',
+        scene: 'Your visa says 20 hours a week in term time. Somebody is off sick, and your boss asks you to do 26 this week.',
+        best: ['Say that you can do 20, and that it is a rule of your visa.', 'She didn\'t know. Now she won\'t ask again, and you have four more hours of pay.', 45, 'council'],
+        okay: ['Say that you are busy, and do your usual 16.', 'You are safe. Tell her why, or she will ask you again next week.', 0, 'council'],
+        risky: ['Do it. Nobody is going to count.', 'Your payslip counts. Breaking a rule of your visa can cost you your place here.', 110, 'council'],
+        tip: 'Each week is counted on its own, and all of your jobs go in together.',
+      },
+      {
+        id: 'envelope', skill: 'people', when: 'October',
+        scene: 'He owes you for two weeks. "Who are you going to tell?" he says. "You\'re not from here."',
+        best: ['Leave, and ring Acas for free advice about what he owes you.', 'You are allowed to work, so you have the same rights to your pay as anyone. Acas can tell you how to ask for it.', 0, 'council'],
+        okay: ['Leave, and forget about the money.', 'Going is right. It is still your money, and there are free ways to ask for it.', 0, 'council'],
+        risky: ['Stay, and hope that he pays you next week.', 'He gives you £20, so that you come back. That is how it works.', 20, 'council'],
+        tip: 'Everybody who works has to be paid at least the minimum wage.',
+      },
+      {
+        id: 'council', skill: 'money', when: 'November',
+        scene: 'A Council Tax bill for £390 comes to your house. All three of you who live there are full-time students.',
+        best: ['Tell the council that you are all students, and send the proof.', 'It goes down to nothing. Your university can give you a letter to send.', 0, 'phone'],
+        okay: ['Pay your third for now, and ask about it later.', 'It is honest, and you didn\'t owe it. Getting it back takes until spring.', -130, 'phone'],
+        risky: ['Leave it on the fridge. Students don\'t pay.', 'They don\'t, and the council doesn\'t know that you are one. The next letter has costs added to it, and your share is £25.', -25, 'phone'],
+        tip: 'You may not have to pay. You do have to say so.',
+      },
+      {
+        id: 'phone', skill: 'money', when: 'The end of November',
+        scene: 'Your phone dies. A shop offers you a new one for £34 a month, for two years. You go home in the summer.',
+        best: ['Buy a used one, with a guarantee, and keep the SIM that you have.', 'It is £140, once. Nothing is left to pay when you go.', -140, 'winter'],
+        okay: ['Ask for the cheapest new one, on a 12-month contract.', 'A good question to ask. It is £18 a month, and it still runs on after you have gone.', -18, 'winter'],
+        risky: ['Sign for the £34 one. You need a phone.', 'You do. This one comes to more than £800, and most of it is for after you have left.', -34, 'winter'],
+        tip: 'Ask how long it lasts before you ask what it costs.',
+      },
+      {
+        id: 'winter', skill: 'people', when: 'December',
+        scene: 'It is dark by four. Almost everybody has gone home for the holidays, and you are staying. A message comes: "Anybody else still here?"',
+        best: ['Answer, and cook something from home for whoever comes.', 'Four people come, from four countries. One of them asks for the recipe.', -18, END],
+        okay: ['Look up what the university has on over the holidays.', 'Most of them do something for the people who stay. Answer the message as well.', 0, END],
+        risky: ['Don\'t answer. It would sound desperate.', 'They asked first. It would have sounded like "me too".', 0, END],
+        tip: 'If somebody asks who is there, say that you are.',
+      },
+    ],
+    ends: [
+      { when: (so) => so.picked.hours === 'risky', title: 'Six hours too many', text: 'You got away with it, so far. It was £110, against everything that you came here for. Try it again, and say no.' },
+      { when: (so) => Boolean(so.picked.envelope), title: 'Paid in an envelope', text: 'You got out, and you know your rights now. It all started with the forms that somebody offered to skip.' },
+      { when: (so) => calls(so, 'best') >= 4, title: 'You know how it works here', text: 'You could explain it to the next person who arrives. They will need you to.' },
+      { title: 'Into the new year', text: 'You are still here, and you have learned a lot of it the long way round. See which month you would change.' },
     ],
   },
   // ---------------------------------------------------------------- hard

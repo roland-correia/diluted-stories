@@ -1,0 +1,21 @@
+set: buying
+category: parcels
+order: 3
+minAge: 13
+title: "Six weeks of nothing"
+topic: "When they stop answering"
+draft: false
+scene: desk
+situation: "You paid £38 to a small online shop with your debit card. Six weeks later nothing has come, and they've stopped answering."
+question: "What is the best call?"
+options:
+  - text: "Give it until the end of the month. They're only a small shop."
+    call: risky
+    why: "Being small doesn't change what they owe you. The longer you wait, the harder it is to get it back."
+  - text: "Write once more, and give them a date."
+    call: okay
+    why: "It's fair, and it's good to have in writing. They've had six weeks already, though, so go to your bank at the same time."
+  - text: "Ask your bank to get it back, and show it the messages."
+    call: best
+    why: "It's called a chargeback. The bank takes the money back from the shop. Ask soon, because you can't leave it for ever."
+principle: "If the seller won't answer, your bank can help."

@@ -1,0 +1,21 @@
+set: dating
+category: control
+order: 2
+minAge: 13
+title: "Happier when you stay home"
+topic: "Being cut off from friends"
+draft: false
+scene: bedroom
+situation: "Your boyfriend doesn't like your friends. He sulks when you see them, and he's sweet again when you stay home. You've almost stopped going."
+question: "What is the best call?"
+options:
+  - text: "Ask him to come along, so that he can get to know them."
+    call: okay
+    why: "It might help if he's only shy. If it's about keeping you to himself, he'll find something wrong with that as well."
+  - text: "Tell a friend or a helpline what's been happening."
+    call: best
+    why: "Being cut off from your friends, a little at a time, is one of the signs of a controlling relationship. Somebody outside can often see it sooner than you can."
+  - text: "See your friends less, to keep things calm."
+    call: risky
+    why: "It works for a week. Then it's the next thing, and there are fewer people left to talk to about it."
+principle: "Love doesn't need you to have fewer people."

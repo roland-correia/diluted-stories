@@ -14,6 +14,8 @@ export const talk: Record<string, string> = {
 
   'dating/messages': 'How can you tell when someone isn\'t interested in a message? What\'s a kind way to take a no?',
   'dating/dates': 'What would you check before meeting someone from an app?',
+  'dating/control': 'When does caring about where somebody is turn into checking up on them?',
+  'dating/endings': 'What\'s the kindest way to end a relationship? What would make it worse?',
 
   'online/privacy': 'If a friend sent you a photo of someone else, what would make it OK, or not OK, to pass it on?',
   'online/location': 'Who can see where you are on your apps right now? Is that who you want?',

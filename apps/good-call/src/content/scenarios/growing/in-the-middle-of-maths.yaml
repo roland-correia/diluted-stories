@@ -1,0 +1,21 @@
+set: growing
+category: periods
+order: 1
+minAge: 13
+title: "In the middle of maths"
+topic: "A first period"
+draft: false
+scene: school
+situation: "You're in a lesson when something feels different. In the toilets, you find out that it's your first period. You've got nothing with you."
+question: "What is the best call?"
+options:
+  - text: "Fold some toilet paper into your pants, and ask a teacher or the nurse for a pad."
+    call: best
+    why: "The paper will do for a few minutes. State schools and colleges in England can get free pads and tampons for their students, and staff have been asked many times before."
+  - text: "Say that you're ill, and go home."
+    call: risky
+    why: "Do go home if you feel awful. But a period isn't an illness, and you'll need a way to deal with the next one here as well."
+  - text: "Ask your friends if one of them has a pad."
+    call: okay
+    why: "Most people are glad to help. If nobody has one, ask a member of staff."
+principle: "You don't have to be ready. You only have to ask."

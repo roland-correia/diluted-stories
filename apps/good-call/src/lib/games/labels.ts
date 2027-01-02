@@ -3,13 +3,6 @@
 
 import type { ChoiceQuestion, Level } from './types';
 
-export const labelsSkills: Record<string, string> = {
-  advert: 'Spotting an advert',
-  opinion: 'Fact or opinion',
-  report: 'Knowing a report',
-  joke: 'Getting the joke',
-};
-
 type Kind = 'advert' | 'opinion' | 'report' | 'joke';
 const NAMES: Record<Kind, string> = { advert: 'An advert', opinion: 'An opinion', report: 'A news report', joke: 'A joke' };
 const NOT: Record<Kind, string> = {

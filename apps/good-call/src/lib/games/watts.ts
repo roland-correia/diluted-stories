@@ -2,18 +2,10 @@
 // and the price are always in the question, so nothing here goes out of date. Units are
 // worked out in watt-minutes and money in pence, and only sums that come out exactly are used.
 
-import { comma, fromDraft, type Draft } from './numbers';
+import { fromDraft, type Draft } from './numbers';
 import type { Random } from './random';
+import { comma } from './say';
 import type { ChoiceQuestion, Level } from './types';
-
-export const wattSkills: Record<string, string> = {
-  units: 'Counting units',
-  cost: 'What it costs to run',
-  most: 'Which uses the most',
-  habit: 'What every day adds up to',
-  bill: 'Reading a bill',
-  swap: 'Is a new one worth it?',
-};
 
 export const wattLevels: Record<Level, string[]> = {
   1: ['units', 'most', 'cost'],

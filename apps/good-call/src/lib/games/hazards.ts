@@ -15,13 +15,6 @@ import {
 } from '../driving/road';
 import type { ChoiceQuestion, HazardQuestion, Level, Option } from './types';
 
-export const hazardsSkills: Record<string, string> = {
-  people: 'People who step out',
-  cars: 'Cars that move into your way',
-  bikes: 'Bikes',
-  ahead: 'What happens further ahead',
-};
-
 /** What a street is lined with, as far as you can see. */
 function street(length: number, o: { houses?: boolean; from?: number; skip?: [number, number] } = {}): Thing[] {
   const out: Thing[] = [];
@@ -368,13 +361,3 @@ export const hazardsBank: { id: string; skill: string; level: Level; build: () =
 ];
 
 // ------------------------------------------------------------------ marking
-
-/** Pressing more often than this is guessing, and scores nothing, as in the real test. */
-export const TOO_MANY = 8;
-
-/** From 5 for the first moments of the danger down to 1 for the last, and 0 outside it. */
-export function hazardPoints(q: HazardQuestion, presses: number[]): number {
-  if (presses.length > TOO_MANY) return 0;
-  const first = presses.find((t) => t >= q.from && t < q.to);
-  return first === undefined ? 0 : 5 - Math.floor(((first - q.from) / (q.to - q.from)) * 5);
-}

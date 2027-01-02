@@ -1,0 +1,21 @@
+set: study
+category: talks
+order: 2
+minAge: 13
+title: "Eleven slides"
+topic: "Getting ready"
+draft: false
+scene: desk
+situation: "You've got a talk on Thursday. You've made eleven slides, full of words, and you've read them through twice."
+question: "What is the best call?"
+options:
+  - text: "Learn all of it by heart, word for word."
+    call: risky
+    why: "One lost word, and you may lose the rest. Learn your first line and your last, and know the order in between."
+  - text: "Say the whole talk out loud, standing up, with a timer."
+    call: best
+    why: "Reading it in your head is a different job. Out loud, you find the bits that don't work, and how long it really takes."
+  - text: "Cut the slides down to a few words each."
+    call: okay
+    why: "Good. People can't read and listen at once. Then practise saying it, because that's the part that you'll have to do."
+principle: "Practise it the way that you'll do it: out loud."

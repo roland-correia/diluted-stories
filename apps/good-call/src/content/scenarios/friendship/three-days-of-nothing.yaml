@@ -1,0 +1,21 @@
+set: friendship
+category: rows
+order: 2
+minAge: 13
+title: "Three days of nothing"
+topic: "Saying sorry first"
+draft: false
+scene: living
+situation: "You and a friend had a row, and you said something cruel. It's been three days, and neither of you has written."
+question: "What is the best call?"
+options:
+  - text: "Wait for them to write. They started it."
+    call: risky
+    why: "They may be thinking exactly the same. Three days turn into three weeks very easily."
+  - text: "Say sorry for the cruel part, and leave the rest of the row for later."
+    call: best
+    why: "You can be right about the row, and still be sorry for how you said it. A real sorry says what you did, with no \"but\" after it."
+  - text: "Send them something funny, and carry on as if nothing had happened."
+    call: okay
+    why: "It can break the ice. The cruel thing is still there under it, though, and they may wonder if you even noticed."
+principle: "Somebody has to go first. It can be you."

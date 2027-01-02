@@ -1,0 +1,21 @@
+set: growing
+category: skin
+order: 3
+minAge: 13
+title: "You say no to everything"
+topic: "When spots get you down"
+draft: false
+scene: bedroom
+situation: "You've had deep, sore spots for months, and creams haven't helped. You've started to say no when people ask you out."
+question: "What is the best call?"
+options:
+  - text: "See a doctor, and tell them how it makes you feel."
+    call: best
+    why: "There are stronger treatments that only a doctor can give you, and deep spots can leave scars. The way it makes you feel is a reason to go as well."
+  - text: "Wash more often, and scrub harder."
+    call: risky
+    why: "Scrubbing irritates your skin, and it can make spots worse. They aren't there because you're dirty."
+  - text: "Go back to the pharmacist, and ask them for something a bit stronger."
+    call: okay
+    why: "They're a good first step when spots are mild. You've been trying for months, so you can go straight to a doctor."
+principle: "If it changes what you do with your life, it's worth a doctor's time."

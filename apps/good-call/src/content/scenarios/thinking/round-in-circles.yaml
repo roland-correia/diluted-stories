@@ -1,0 +1,21 @@
+set: thinking
+category: deciding
+order: 3
+minAge: 13
+title: "Round in circles"
+topic: "Advice for yourself"
+draft: false
+scene: park
+situation: "You've been offered a place in another city. You think about it all day, and you go round in circles."
+question: "What is the best call?"
+options:
+  - text: "Make a long list of everything that's good and bad about it."
+    call: okay
+    why: "It gets it all out of your head. A long list can hide the one thing that matters most to you, though, so mark that one."
+  - text: "Toss a coin, and do what it says."
+    call: risky
+    why: "A coin doesn't know you. It can still help in one way: notice which side you were hoping for."
+  - text: "Ask yourself what you'd tell a friend in your place."
+    call: best
+    why: "In experiments, people thought more wisely about somebody else's problem than about their own. When they stepped back and looked at it from outside, the difference went away."
+principle: "Look at it from outside, and then choose."

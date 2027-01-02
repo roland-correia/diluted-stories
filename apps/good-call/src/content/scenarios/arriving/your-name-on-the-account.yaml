@@ -1,0 +1,21 @@
+set: arriving
+category: bills
+order: 4
+minAge: 16
+title: "Your name on the account"
+topic: "Bills in a shared house"
+draft: false
+scene: kitchen
+situation: "The electricity for the whole house is in your name, and the others pay you back. Two of them are late again."
+question: "What is the best call?"
+options:
+  - text: "Send them both a reminder every month."
+    call: okay
+    why: "It works, more or less. You become the one who nags, though, and it's still your name on the bill."
+  - text: "Stop paying it until they do."
+    call: risky
+    why: "It's your account, so you'd owe the money. And you live there too."
+  - text: "Start a pot that everybody pays into on the same day, and pay the bills out of it."
+    call: best
+    why: "Then the money is there before the bill is, and you don't have to chase anyone. You can set it up in ten minutes, over a pizza."
+principle: "Agree how the money works before it's about the friendship."

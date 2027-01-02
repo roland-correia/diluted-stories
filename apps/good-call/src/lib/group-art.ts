@@ -9,6 +9,43 @@ const line = `stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-lin
 const thin = `fill="none" ${line}`;
 
 export const groupArt: Record<SetId, string> = {
+  // Something to share.
+  friendship: `
+    <path d="M88 112V28a84 84 0 1 0 84 84z" fill="#ffd25e" ${line}/>
+    <circle cx="54" cy="88" r="13" fill="#ff7d92" ${line}/>
+    <circle cx="66" cy="146" r="13" fill="#ff7d92" ${line}/>
+    <circle cx="124" cy="142" r="13" fill="#5fddb0" ${line}/>
+    <path d="M110 90V14a76 76 0 0 1 76 76z" fill="#ffd25e" ${line}/>
+    <circle cx="136" cy="62" r="11" fill="#ff7d92" ${line}/>`,
+
+  // A flower, taller than last year.
+  growing: `
+    <path d="M122 14h48a8 8 0 0 1 8 8v156a8 8 0 0 1-8 8h-48z" fill="#ffd25e" ${line}/>
+    <path d="M122 46h22M122 74h14M122 102h22M122 130h14M122 158h22" ${thin}/>
+    <path d="M62 152V76" ${thin}/>
+    <path d="M62 128c-22 2-36-8-38-28 22-2 36 8 38 28zM62 112c2-18 16-28 38-28 0 20-14 30-38 28z" fill="#5fddb0" ${line}/>
+    <circle cx="62" cy="50" r="32" fill="#ff7d92" ${line}/>
+    <circle cx="62" cy="50" r="13" fill="#fff6ea" ${line}/>
+    <path d="M30 152h64l-9 34H39z" fill="#ff9a4d" ${line}/>`,
+
+  // A door, open, with the light on.
+  arriving: `
+    <path d="M70 184V30a14 14 0 0 1 14-14h72a14 14 0 0 1 14 14v154z" fill="#ffd25e" ${line}/>
+    <path d="M70 26 22 46v138h48z" fill="#7db7ff" ${line}/>
+    <circle cx="57" cy="112" r="5" fill="${INK}"/>
+    <path d="M10 186h180" ${thin}/>
+    <path d="M110 132v-8a8 8 0 0 1 8-8h16a8 8 0 0 1 8 8v8" ${thin}/>
+    <path d="M98 132h56a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8H98a8 8 0 0 1-8-8v-36a8 8 0 0 1 8-8z" fill="#ff7d92" ${line}/>
+    <path d="M108 132v52M144 132v52" ${thin}/>`,
+
+  // The piece that fits.
+  thinking: `
+    <path d="M22 62h42a20 20 0 1 1 40 0h42v40a20 20 0 1 0 0 40v42H22z" fill="#7db7ff" ${line}/>
+    <path d="M58 118l17 17 32-36" ${thin}/>
+    <circle cx="160" cy="44" r="28" fill="#ffd25e" ${line}/>
+    <path d="M152 37c1-5 4-8 9-8 5 0 9 3 9 8 0 7-9 7-9 14" ${thin}/>
+    <circle cx="161" cy="60" r="3.4" fill="${INK}"/>`,
+
   // A question, and a clear yes.
   consent: `
     <path d="M40 26h120a18 18 0 0 1 18 18v78a18 18 0 0 1-18 18h-46l-34 34v-34H40a18 18 0 0 1-18-18V44a18 18 0 0 1 18-18z" fill="#fff6ea" ${line}/>
@@ -300,6 +337,14 @@ export const groupArt: Record<SetId, string> = {
     <path d="M130 70h52v112h-52z" fill="#ffd25e" ${line}/>
     <path d="M18 164h52M74 134h52M74 158h52M130 98h52M130 126h52M130 154h52" ${thin}/>
     <path d="M24 96 92 34M92 34H62M92 34v30" ${thin}/>`,
+
+  // A parcel, and an arrow that goes back.
+  buying: `
+    <path d="M28 74h112v100a12 12 0 0 1-12 12H40a12 12 0 0 1-12-12z" fill="#ffb84d" ${line}/>
+    <path d="M28 74l16-32h80l16 32z" fill="#ffd25e" ${line}/>
+    <path d="M70 42h28v62H70z" fill="#fff6ea" ${line}/>
+    <circle cx="140" cy="136" r="42" fill="#5fddb0" ${line}/>
+    <path d="M122 128h26a14 14 0 0 1 0 28h-16M134 114l-14 14 14 14" ${thin}/>`,
 
   // A jar for each job.
   budgeting: `

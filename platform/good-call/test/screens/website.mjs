@@ -1,7 +1,9 @@
 // The website, by real taps: a first visit from the opening screen to a finished module, a teenager, and
 // old addresses. It needs the built site served (npm run preview in apps/good-call); BASE says where.
 import { launch, SHOTS as SP } from './browser.mjs';
+await import('../../server/scripts/website-hooks.ts');
 const I = await import('../../../../apps/good-call/src/lib/ideas.ts');
+const { categories } = await import('../../../../apps/good-call/src/lib/site.ts');
 const b = await launch();
 let bad = 0, good = 0;
 const ok = (c, m) => {
@@ -66,7 +68,9 @@ await Promise.all([
     await p.sleep(700);
     ok(await p.js(`location.pathname.endsWith('/spaces/relationships/')`), 'space');
     await p.tap({ js: `[...document.querySelectorAll('.chips .chip')].find(c=>c.textContent.trim()==='Dating')` });
-    ok((await p.js(`[...document.querySelectorAll('.module-card')].filter(e=>e.offsetParent).length`)) === 2, 'chip filters to 2 modules, got ' + await p.js(`[...document.querySelectorAll('.module-card')].filter(e=>e.offsetParent).length`));
+    const shown = await p.js(`[...document.querySelectorAll('.module-card')].filter(e=>e.offsetParent).length`);
+    const dating = Object.keys(categories.dating).length;
+    ok(shown === dating, `the chip leaves ${dating} modules, got ${shown}`);
     await p.tap({ js: `[...document.querySelectorAll('.chips .chip')].find(c=>c.textContent.trim()==='All')` });
     await p.tap('a[data-module="consent/touch"]');
     await p.sleep(900);

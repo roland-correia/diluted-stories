@@ -1,0 +1,21 @@
+set: friendship
+category: distance
+order: 3
+minAge: 13
+title: "Only when they need something"
+topic: "One-sided friends"
+draft: false
+scene: street
+situation: "One friend only writes when they want money, a lift or your notes. When you need something, they're busy."
+question: "What is the best call?"
+options:
+  - text: "Say no to the next favour, and suggest doing something together instead."
+    call: best
+    why: "What they do next tells you a lot. A friend still turns up when there's nothing in it for them."
+  - text: "Tell them that it feels one-sided."
+    call: okay
+    why: "It's fair, and worth saying. They may promise to change, so watch what they do after that, and not only what they say."
+  - text: "Keep helping. Friends don't keep score."
+    call: risky
+    why: "Nobody should count every favour. But when it only ever goes one way, you're being used, and every yes teaches them that it works."
+principle: "Look at what's left when you take the favours away."

@@ -1,0 +1,21 @@
+set: dating
+category: control
+order: 4
+minAge: 13
+title: "\"He worries\""
+topic: "A friend you hardly see"
+draft: false
+scene: park
+situation: "Your friend has stopped coming out since she met somebody. She checks her phone every few minutes, and says, \"He worries.\""
+question: "What is the best call?"
+options:
+  - text: "Say what you've noticed, keep asking her out, and tell her that you're there whatever happens."
+    call: best
+    why: "She may not be ready to hear it yet. What helps is that the door stays open, so that she has somewhere to go when she is."
+  - text: "Stop asking her. She never comes anyway."
+    call: risky
+    why: "That's what somebody who wants her to himself is hoping for. Each friend who gives up makes it harder for her to leave."
+  - text: "Tell her that he's controlling, and that she should leave him."
+    call: okay
+    why: "You could be right. She may stand up for him and pull away from you, though, and then she has one person fewer."
+principle: "Keep the door open. One day she may need it."

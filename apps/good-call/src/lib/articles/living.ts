@@ -443,4 +443,176 @@ export const living: Article[] = [
     ],
     module: 'planet/climate',
   },
+  {
+    id: 'new-to-the-uk',
+    icon: 'train',
+    title: 'New to the UK: your first month, in order',
+    summary: 'Your visa is online, a doctor is free to sign up with, and you can start work before your tax number comes. Here is what to do first.',
+    also: 'international student evisa share code immigration national insurance moving to england arriving',
+    spaces: ['living', 'work'],
+    minAge: 16,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Week one: your papers',
+        list: ['Make your UKVI account on GOV.UK, or sign in to it. Your visa is kept there, as an eVisa. It costs nothing.', 'Check your name, the dates, and whether you are allowed to work.', 'Learn to make a share code. An employer or a landlord can use it to check what you are allowed to do.'],
+        after: 'Nobody needs money from you to do any of this.',
+      },
+      {
+        heading: 'Week one: a doctor',
+        text: ['In England, anyone can sign up with a GP for free. You don\'t need ID, proof of address or proof of your immigration status. Do it while you are well. If a surgery says no, ask them why, and show them the NHS page.'],
+      },
+      {
+        heading: 'Week two: money',
+        text: ['Ask your college for a letter that proves where you live, as many banks want one. If you can\'t get a normal account, ask for a basic bank account. It has no monthly fee and no overdraft, and your wages can go into it.'],
+      },
+      {
+        heading: 'Week two: work',
+        text: ['You need a National Insurance number for tax. Look in your UKVI account first, as you may have one. If not, apply online. It can take four weeks, and you can start work before it comes.', 'On a student visa, many people can work up to 20 hours a week in term time. Below degree level, it is usually 10. Some can\'t work at all. Check yours before you say yes to a shift.'],
+      },
+      {
+        heading: 'Week three: bills',
+        text: ['Full-time students in a house with only other full-time students don\'t pay Council Tax, but you have to tell the council. Photograph the gas and electricity meters on your first day. You need a TV Licence only for live TV and BBC iPlayer.'],
+      },
+      {
+        heading: 'Week four: people',
+        text: ['By now the excitement may have worn off. Feeling lost, tired or cross with the whole country is so common that it has a name: culture shock. Advisers for students from abroad say to join something that happens every week, cook the food you miss, and not ring home every single evening.', 'It passes for most people. If it doesn\'t, tell a tutor or a doctor.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: eVisas', url: 'https://www.gov.uk/evisa' },
+      { name: 'GOV.UK: Apply for a National Insurance number', url: 'https://www.gov.uk/apply-national-insurance-number' },
+      { name: 'UKCISA: Student work', url: 'https://www.ukcisa.org.uk/student-advice/working/student-work/' },
+      { name: 'UKCISA: Facing culture shock', url: 'https://www.ukcisa.org.uk/student-advice/life-in-the-uk/facing-culture-shock/' },
+      { name: 'NHS: Signing up with a GP', url: 'https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/' },
+      { name: 'Citizens Advice: Getting a bank account', url: 'https://www.citizensadvice.org.uk/debt-and-money/banking/getting-a-bank-account/' },
+      { name: 'GOV.UK: Council Tax for full-time students', url: 'https://www.gov.uk/council-tax/discounts-for-full-time-students' },
+    ],
+    module: 'arriving/papers',
+  },
+  {
+    id: 'jury-service',
+    icon: 'hall',
+    title: 'Called for jury service? What happens, and what you can claim',
+    summary: 'You have 7 days to answer, it usually lasts up to 10 working days, and your employer has to let you go. This is how it works in England and Wales.',
+    also: 'court summons juror trial jury duty',
+    spaces: ['living', 'work'],
+    minAge: 18,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Why you?',
+        text: ['Names are picked at random from the list of people who can vote. Twelve people listen to a criminal trial, and decide together whether the person did it. You don\'t need to know anything about the law. Explaining it is the judge\'s job.'],
+      },
+      {
+        heading: 'When the letter comes',
+        list: ['Answer within 7 days, and say whether you can go.', 'Give your employer a copy.', 'If you have an exam, a booked trip or an operation, say so when you answer, and suggest three other dates in the next year. You can only change it once.'],
+      },
+      {
+        heading: 'How long it takes',
+        text: ['Usually up to 10 working days. Most days run from about 10am to 5:30pm. If your trial is short, you may be asked to sit on another. If it is likely to be longer, they will tell you.'],
+      },
+      {
+        heading: 'Your job',
+        text: ['Your employer has to let you have the time off. They can ask you to put it off, if it would do real harm to the business. They don\'t have to pay you. If they sack you for going, you may be able to claim for unfair dismissal.'],
+      },
+      {
+        heading: 'What you can claim',
+        list: ['Up to £64.95 a day for lost pay and care, if you are there for more than 4 hours.', 'Up to £32.47 a day, if it is 4 hours or less.', '£5.71 a day for food and drink.', 'What it costs you to get there and back.'],
+        after: 'Those are the limits for the first 10 days. You are paid after it ends, so keep every ticket.',
+      },
+      {
+        heading: 'What you can\'t do',
+        list: ['Talk about the trial with anyone else until it has finished.', 'Tell anyone what was said in the jury room, ever. That includes your family.', 'Post about it, even afterwards. You could be fined, or sent to prison.'],
+        after: 'Some trials are hard to hear. Tell the court staff if you are struggling, and talk to a doctor or Samaritans, on 116 123, if it stays with you.',
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Jury service', url: 'https://www.gov.uk/jury-service' },
+      { name: 'GOV.UK: Discussing the trial', url: 'https://www.gov.uk/jury-service/discussing-the-trial' },
+      { name: 'GOV.UK: Asking to change the date', url: 'https://www.gov.uk/jury-service/delaying-or-being-excused-from-jury-service' },
+      { name: 'GOV.UK: What you can claim if you are an employee', url: 'https://www.gov.uk/jury-service/what-you-can-claim-if-youre-an-employee' },
+    ],
+    module: 'law/voice',
+  },
+  {
+    id: 'late-flight-or-train',
+    icon: 'bag',
+    title: 'Flight or train late? What you can ask for',
+    summary: 'Food while you wait, a hotel if it\'s overnight, and sometimes hundreds of pounds. Most people never ask. Here is how.',
+    also: 'flight delayed cancelled delay compensation delay repay train refund airport strike',
+    spaces: ['living', 'money'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'While you wait for a flight',
+        text: ['The airline has to look after you, whatever caused the delay. That means food and drink, and a hotel if you are stuck overnight. It starts after 2 hours for a short flight, 3 for a medium one and 4 for a long one. If nobody offers, ask. If nobody helps, keep your receipts and claim later.'],
+      },
+      {
+        heading: 'If you land more than 3 hours late',
+        text: ['You may get money too, if it was the airline\'s fault, like a technical problem. Bad weather doesn\'t count.'],
+        list: ['Under 1,500km: £220.', '1,500km to 3,500km: £350.', 'Over 3,500km: £260, or £520 if you are 4 hours late or more.'],
+        after: 'It is the same amount whatever your ticket cost.',
+      },
+      {
+        heading: 'If it\'s cancelled, or 5 hours late',
+        text: ['Cancelled? You can choose your money back, or another flight to where you were going. If a flight is 5 hours late or more, you don\'t have to take it, and you can have your money back.'],
+      },
+      {
+        heading: 'Trains',
+        text: ['Look for "Delay Repay" on your train company\'s site. Most give you some of your fare back for a delay, whatever the reason. Some start at 15 minutes. If your train is cancelled and you don\'t travel, whoever sold you the ticket has to refund it, without a fee.'],
+      },
+      {
+        heading: 'How to claim',
+        list: ['Keep your ticket, and take a photo of the board.', 'Claim from the airline or the train company, on its own site. It is free.', 'You don\'t need a company that wants a share.'],
+      },
+    ],
+    sources: [
+      { name: 'Civil Aviation Authority: Delays', url: 'https://www.caa.co.uk/passengers-and-public/resolving-travel-problems/delays-and-cancellations/delays/' },
+      { name: 'Citizens Advice: If your flight is delayed or cancelled', url: 'https://www.citizensadvice.org.uk/consumer/holiday-cancellations-and-compensation/if-your-flights-delayed-or-cancelled/' },
+      { name: 'National Rail: Compensation and refunds', url: 'https://www.nationalrail.co.uk/help-and-assistance/compensation-and-refunds/' },
+    ],
+    module: 'travel/cover',
+  },
+  {
+    id: 'noisy-neighbours',
+    icon: 'shout',
+    title: 'Noisy neighbours: what to try, and in what order',
+    summary: 'Banging on the wall feels good for a second. These steps are slower, and they work better.',
+    also: 'neighbour loud music barking dog noise complaint party upstairs landlord',
+    spaces: ['living'],
+    minAge: 16,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Talk first',
+        text: ['Go round when it is quiet, not in the middle of it. Lots of people have no idea how much you can hear. If you don\'t want to knock, write a short note, and stick to the facts.'],
+      },
+      {
+        heading: 'What to say',
+        text: ['"Hi, I\'m in the flat below. I can hear your music at night, and I\'m up at six. Could you turn it down after eleven?"'],
+      },
+      {
+        heading: 'If that doesn\'t work',
+        list: ['Ask the other neighbours. If it bothers them too, say so together.', 'Do they rent? You can complain to their landlord.', 'Try mediation. Somebody from outside helps you both to agree. Your council or housing association may offer it.'],
+      },
+      {
+        heading: 'Then the council',
+        text: ['Councils have to look into noise that is bad enough to be a "statutory nuisance". If it is, they can order the person to stop. Breaking that order can mean a fine of up to £5,000. Write down dates and times before you ring, so that you have something to show them.'],
+      },
+      {
+        heading: 'When to call the police',
+        text: ['If a neighbour is violent, or is threatening or harassing you, call the police. In danger? Call 999.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Resolving neighbour disputes', url: 'https://www.gov.uk/how-to-resolve-neighbour-disputes' },
+    ],
+    module: 'renting/living',
+  },
 ];

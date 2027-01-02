@@ -194,6 +194,16 @@ export const stages: Stage[] = [
     changed: 'A new space, Living: doctors, dentists, cooking, a safe home, travel, the police, energy bills and the climate. Career now covers CVs, cover letters, first days, pay rises and leaving. Equality now covers sexism, faith, and being LGBT+. Three new games are about a week that turns on what you choose, food dates, and what things cost to run.',
     why: 'We typed about 250 everyday searches into Good Call, and nearly a third found nothing. Those gaps became the plan. In Stories, one choice changes the next day, because that is how it goes in real life. Searches about danger at home now show the right helpline first.',
   },
+  {
+    date: '2027-01-02',
+    title: 'Recap, and growing up',
+    shots: [
+      { file: 'm21-recap', alt: 'A recap: a question about saving comes back, with a shop in the picture and three answers to choose from.' },
+      { file: 'm21-flags', alt: 'The Flags game: a date offers to pay, and the three answers are that it is fine, worth a talk, or control.' },
+    ],
+    changed: 'A few days after a module, three of its questions come back for two minutes. There are four new groups: friendship, growing up, arriving in the UK and clear thinking, and Dating now covers break-ups and control. Two new games are about telling love from control, and finding the weak spot in an argument. Money has a group on sending things back, missing parcels and subscriptions, and first aid covers seizures, allergies and fainting.',
+    why: 'People forget most of what they read once. Trying to remember it a few days later is one of the best-tested ways to keep it. The new groups are about things that many people look up alone: a first period, a friend who has gone quiet, a partner who checks the phone. We typed 273 everyday searches, and wrote something for many of the ones that found nothing. Periods and control never show on Home afterwards, as somebody else may pick the phone up.',
+  },
 ];
 
 export const lessons: { title: string; text: string }[] = [

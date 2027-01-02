@@ -1,0 +1,21 @@
+set: thinking
+category: reasons
+order: 2
+minAge: 13
+title: "Since the tablets came"
+topic: "Together, or because"
+draft: false
+scene: school
+situation: "\"We got tablets in September, and marks have gone up. The tablets work!\" says the head."
+question: "What would you want to know first?"
+options:
+  - text: "What else changed in September"
+    call: best
+    why: "A new teacher, smaller classes or an easier test could each have done it. When two things happen together, one of them didn't always cause the other."
+  - text: "How far the marks went up, and in which subjects"
+    call: okay
+    why: "It's worth knowing. But even a huge rise doesn't tell you what caused it."
+  - text: "Which tablets they bought, and how much they cost"
+    call: risky
+    why: "That takes it for granted that the tablets did it, and nobody has shown that yet."
+principle: "Together isn't the same as because."

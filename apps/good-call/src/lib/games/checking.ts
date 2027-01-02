@@ -7,14 +7,6 @@
 import type { Random } from './random';
 import type { CheckQuestion, CheckRow, Level } from './types';
 
-export const checkSkills: Record<string, string> = {
-  swapped: 'Swapped digits',
-  digit: 'One wrong digit',
-  letters: 'Names and spelling',
-  dates: 'Dates',
-  amounts: 'Amounts',
-};
-
 export const checkLevels: Record<Level, string[]> = {
   1: ['swapped', 'digit', 'letters'],
   2: ['swapped', 'digit', 'letters', 'dates', 'amounts'],

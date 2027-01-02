@@ -3,13 +3,6 @@
 
 import { bankOf } from './written';
 
-export const emailSkills: Record<string, string> = {
-  subject: 'Subject lines',
-  asking: 'Asking clearly',
-  tone: 'Getting the tone right',
-  reply: 'Replying well',
-};
-
 export const emailBank = bankOf('emails', 'Which would you send?', [
   {
     id: 'subject', level: 1, skill: 'subject',

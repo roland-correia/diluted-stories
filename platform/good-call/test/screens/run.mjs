@@ -16,13 +16,17 @@ const runs = [
   ["Website: the reader's own text up to twice its size, on phones", 'website-large.mjs'],
   ['Website: every game, played to the end', 'website-games.mjs'],
   ['Website: the garage, every part, at three sizes and still', 'website-garage.mjs'],
+  ['Website: the recap, from every module that can come back', 'recap.mjs'],
+  ['App: the recap (375, dark)', 'app-recap.mjs', '375', 'dark'],
+  ['App: the recap (320, light)', 'app-recap.mjs', '320', 'light'],
+  ["App: the recap with the phone's own text at twice its size (320, light)", 'app-recap.mjs', '320', 'light', '2'],
   ['App: every space, tab, article, opportunity, scam and setting (375, dark)', 'spaces.mjs', '375', 'd', everything],
   ['App: every space, tab, article, opportunity, scam and setting (320, light)', 'spaces.mjs', '320', 'l', everything],
   ['App: the garage, every part, moving and still (375, dark)', 'spaces.mjs', '375', 'd', 'garage'],
   ['App: the garage, every part, moving and still (320, light)', 'spaces.mjs', '320', 'l', 'garage'],
   ...['0/3', '1/3', '2/3'].map((shard) => [`App: every module, start to finish (375, dark, part ${shard})`, 'spaces.mjs', '375', 'd', 'modules', shard]),
   ...['0/3', '1/3', '2/3'].map((shard) => [`App: every module, start to finish (320, light, part ${shard})`, 'spaces.mjs', '320', 'l', 'modules', shard]),
-  ...['patterns,numbers', 'checking,reading,mix', 'rota,inbox', 'customers,interview', 'emails,budget,challenge', 'deals,payslip', 'detective,signals,safety', 'odds,profit', 'founder,reframe,rescue', 'fairness,words-relationships,words-money', 'words-work,words-parenting,words-equality', 'words-wellbeing,words-business,words-media', 'charts,labels,headlines', 'theory,signs', 'stopping,code', 'hazards', 'priority,repairs', 'upkeep,trades,pitch', 'handover,words-skills', 'stories', 'fridge,watts,words-living', 'mock'].flatMap((games) => [
+  ...['patterns,numbers', 'checking,reading,mix', 'rota,inbox', 'customers,interview', 'emails,budget,challenge', 'deals,payslip', 'detective,signals,safety', 'flags,flaws', 'odds,profit', 'founder,reframe,rescue', 'fairness,words-relationships,words-money', 'words-work,words-parenting,words-equality', 'words-wellbeing,words-business,words-media', 'charts,labels,headlines', 'theory,signs', 'stopping,code', 'hazards', 'priority,repairs', 'upkeep,trades,pitch', 'handover,words-skills,words-driving', 'stories', 'fridge,watts,words-living', 'mock'].flatMap((games) => [
     [`App: games, every level, right and wrong: ${games} (375, dark)`, 'games.mjs', '375', 'dark', games],
     [`App: games, every level, right and wrong: ${games} (320, light)`, 'games.mjs', '320', 'light', games],
     [`App: games with the phone's own text at twice its size: ${games} (320, light)`, 'games.mjs', '320', 'light', games, '2'],
@@ -37,6 +41,13 @@ const runs = [
     ['App: a school, its classes, codes and pupils (320, light)', 'people.mjs', '320', 'l'],
   ],
 ];
+
+// A new game has to be added above, or nobody would notice that it is never played here.
+await import(here + '../../server/scripts/website-hooks.ts');
+const { GAME_IDS } = await import(here + '../../../../apps/good-call/src/lib/games/record.ts');
+const played = new Set(runs.filter(([, file]) => file === 'games.mjs').flatMap(([, , , , games]) => games.split(',')));
+const missed = GAME_IDS.filter((id) => !played.has(id));
+if (missed.length) throw new Error(`No check plays ${missed.join(', ')}.`);
 
 // Stopping this stops everything that it started.
 const running = new Set();

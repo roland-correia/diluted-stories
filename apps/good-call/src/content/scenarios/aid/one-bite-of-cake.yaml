@@ -1,0 +1,21 @@
+set: aid
+category: allergy
+order: 1
+minAge: 13
+title: "One bite of cake"
+topic: "A bad reaction"
+draft: false
+scene: party
+situation: "Your friend's allergic to nuts. He's had one bite of cake. His lips are swelling, and he's started to wheeze. He's got his adrenaline pen."
+question: "What is the best call?"
+options:
+  - text: "Ring 999, and do exactly what they tell you."
+    call: okay
+    why: "They'll tell you to use the pen. Every minute counts, so use it first if it's in his bag."
+  - text: "Use the pen now. Then ring 999."
+    call: best
+    why: "The pen comes first, because this gets worse fast. The steps are on its side. Tell 999 that it's \"anaphylaxis\" (an-a-fil-ax-is)."
+  - text: "Sit him down with some water, and see if it passes."
+    call: risky
+    why: "Swelling and wheezing together are an emergency. He may not be able to swallow, and waiting is the danger."
+principle: "Pen first. Then 999."

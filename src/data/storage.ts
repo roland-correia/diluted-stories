@@ -8,9 +8,9 @@
 // first, so it needs a consent banner as well as a line here.
 //
 // Keys come from: src/scripts/settings.ts, apps/good-call/src/scripts/{settings,sections,progress,store,deck,activity,community}.ts,
-// apps/good-call/src/lib/games/record.ts,
+// apps/good-call/src/lib/games/record.ts, apps/good-call/src/lib/recap.ts,
 // apps/5-minute-mandarin/src/scripts/{settings,progress}.ts and apps/5-minute-mandarin/src/app/store.ts.
-export const STORAGE_UPDATED = '31 December 2026';
+export const STORAGE_UPDATED = '2 January 2027';
 
 export const storage = [
   {
@@ -46,6 +46,11 @@ export const storage = [
   {
     key: 'gc-games',
     what: 'How the practice games are going: your level in each, which kinds of question went well and when they should come back, the days you finished a daily mix, and whether you use the clock.',
+    where: 'Good Call',
+  },
+  {
+    key: 'gc-recap',
+    what: 'When each question you have answered should come back in a recap, how it went last time, and the days you finished a recap.',
     where: 'Good Call',
   },
   {

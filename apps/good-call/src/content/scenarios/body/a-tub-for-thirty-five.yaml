@@ -1,0 +1,21 @@
+set: body
+category: muscle
+order: 2
+minAge: 13
+title: "A tub for £35"
+topic: "Protein powder"
+draft: false
+scene: shop
+situation: "You've just started lifting weights. A video says that you can't build muscle without protein powder. A tub's £35."
+question: "What is the best call?"
+options:
+  - text: "Buy it, and have two scoops a day to catch up."
+    call: risky
+    why: "More isn't better. A lot of these powders are made for adult athletes, not for somebody who's still growing."
+  - text: "Ask a dietitian or your GP whether you need it."
+    call: okay
+    why: "That's a good question to ask, above all if you're under 18. For most people, the answer's no."
+  - text: "Eat normal meals with some protein in them."
+    call: best
+    why: "Eggs, beans, chicken, fish, yoghurt: most people get enough from food. Lots of extra protein doesn't make bigger muscles."
+principle: "Food first. Most people don't need the tub."

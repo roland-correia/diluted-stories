@@ -4,14 +4,6 @@
 
 import type { ChoiceQuestion, Level } from './types';
 
-export const readingSkills: Record<string, string> = {
-  said: 'What it says',
-  unsaid: 'What it does not say',
-  some: 'Some, most and all',
-  cause: 'Cause or coincidence',
-  limits: 'Only, unless and until',
-};
-
 type Answer = 'true' | 'false' | 'unsaid';
 
 interface Passage {

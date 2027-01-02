@@ -11,13 +11,6 @@ import type { ChoiceQuestion, Level, Option } from './types';
 import type { Random } from './random';
 import { fromDraft } from './numbers';
 
-export const fridgeSkills: Record<string, string> = {
-  dates: 'Use by and best before',
-  opened: 'Once it is open',
-  leftovers: 'Leftovers',
-  frozen: 'Freezing and defrosting',
-  first: 'What to eat first',
-};
 export const fridgeLevels: Record<Level, string[]> = { 1: ['dates', 'leftovers'], 2: ['dates', 'opened', 'leftovers', 'frozen'], 3: ['opened', 'frozen', 'first'] };
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];

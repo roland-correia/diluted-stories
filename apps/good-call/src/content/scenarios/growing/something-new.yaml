@@ -1,0 +1,21 @@
+set: growing
+category: checks
+order: 1
+minAge: 13
+title: "Something new"
+topic: "A lump"
+draft: false
+scene: bedroom
+situation: "In the shower, you feel a small lump on one of your testicles. It doesn't hurt. You're sure it wasn't there before."
+question: "What is the best call?"
+options:
+  - text: "Ask for a GP appointment this week."
+    call: best
+    why: "Most lumps turn out to be something else. It's still worth finding out soon, because anything serious is easier to treat early."
+  - text: "Check again in a few days, and ring if it's still there."
+    call: okay
+    why: "It's good to know your own body. But any lump is worth a call, so ring now, and check again while you wait."
+  - text: "Say nothing. It's too embarrassing."
+    call: risky
+    why: "Doctors do this all the time. You can ask to see a man or a woman, and you don't have to tell anybody else."
+principle: "A new lump? See a GP. It's probably nothing, and it's worth knowing."

@@ -1,0 +1,21 @@
+set: arriving
+category: home
+order: 3
+minAge: 16
+title: "\"We must have you round!\""
+topic: "Unwritten rules"
+draft: false
+scene: park
+situation: "\"We must have you round for dinner!\" said your neighbour. That was three weeks ago, and there's still no date."
+question: "What is the best call?"
+options:
+  - text: "Suggest a day yourself: \"I'd love to. Are you free on Sunday?\""
+    call: best
+    why: "Here, it's often only a friendly way to say goodbye. Offer a day, and it turns into a plan."
+  - text: "Ask somebody who grew up here what it means, and whether you should say something."
+    call: okay
+    why: "A good way to learn the rules that nobody writes down, and people like to be asked. You can still suggest a day."
+  - text: "Decide that people here don't mean what they say."
+    call: risky
+    why: "They may like you a lot. The same words can mean something else in a new place, and you're still learning which."
+principle: "Every place has rules that nobody writes down. Ask about them."

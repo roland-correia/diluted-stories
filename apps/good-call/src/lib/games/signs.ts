@@ -7,15 +7,6 @@ import { randomFrom } from './random';
 import type { ChoiceQuestion, Level, Option } from './types';
 import type { Reply } from './written';
 
-export const signsSkills: Record<string, string> = {
-  orders: 'Circles: what you must do',
-  warnings: 'Triangles: what is ahead',
-  lines: 'Lights and lines',
-  places: 'Rectangles: where things are',
-  crossings: 'Crossings',
-  signals: 'Arm signals',
-};
-
 const RED = '#d4001a', BLUE = '#0a5cad', INK = '#151515', GREEN = '#00843d', AMBER = '#ffb000', YELLOW = '#ffd400', ROAD = '#4a4f55';
 const svg = (inside: string) => `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">${inside}</svg>`;
 const line = (d: string, width = 8, colour = INK) => `<path d="${d}" fill="none" stroke="${colour}" stroke-width="${width}" stroke-linecap="butt" stroke-linejoin="round"/>`;

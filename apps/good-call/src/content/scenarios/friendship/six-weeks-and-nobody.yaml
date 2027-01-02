@@ -1,0 +1,21 @@
+set: friendship
+category: meeting
+order: 2
+minAge: 13
+title: "Six weeks, and nobody yet"
+topic: "How long friendship takes"
+draft: false
+scene: cafe
+situation: "Six weeks in, you have people to sit with. None of them feels like a real friend."
+question: "What is the best call?"
+options:
+  - text: "Give it time. It'll happen by itself."
+    call: okay
+    why: "Time does help, but only time that you spend together. Sitting in the same room every day adds up slowly."
+  - text: "Pick one or two of them, and do something fun together every week."
+    call: best
+    why: "Friendship takes hours. One study put it at about 50 together before people felt like casual friends, and time spent having fun counted for more than time spent working."
+  - text: "Decide that these aren't your people, and stop trying so hard with any of them."
+    call: risky
+    why: "Six weeks is early. Close friendships often take months, even if it looks as though everybody else has one already."
+principle: "Friends are made in hours, not in one good chat."

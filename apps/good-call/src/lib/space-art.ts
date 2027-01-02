@@ -121,6 +121,9 @@ export const spaceArt: Record<SpaceId, string> = {
     <path d="M10 118h64c0 18-14 28-32 28s-32-10-32-28zM126 118h64c0 18-14 28-32 28s-32-10-32-28z" fill="#fff6ea" ${line}/>`,
 };
 
+/** A recap: something coming round again. */
+export const RECAP_ICON = '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 3.5v4h-4"/>';
+
 /** Drawings that belong to no space. */
 export const art = {
   // A present, with something about to come out.

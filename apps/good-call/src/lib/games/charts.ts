@@ -3,30 +3,8 @@
 
 import { fromDraft, type Draft } from './numbers';
 import type { Random } from './random';
+import { comma } from './say';
 import type { Chart, ChoiceQuestion, Level } from './types';
-
-const comma = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, ',');
-
-/** A number from a chart, with what it counts: "24 hours", "60%", "£24,000". */
-export function chartValue(chart: Chart, n: number): string {
-  if (chart.unit === '%') return `${n}%`;
-  if (chart.unit === '£000') return n ? `£${n},000` : '£0';
-  return `${comma(n)} ${n === 1 ? chart.unit.replace(/s$/, '') : chart.unit}`;
-}
-/** A chart in words, a sentence each, for the listen button and for anyone who can't see it. */
-export const chartInWords = (chart: Chart): string[] => [
-  `Chart: ${chart.caption}.`,
-  ...chart.bars.map((bar) => `${bar.label}: ${chartValue(chart, bar.value)}.`),
-  `The scale goes from ${chart.from} to ${chartValue(chart, chart.to)}.`,
-];
-
-export const chartsSkills: Record<string, string> = {
-  read: 'Reading the gap',
-  start: 'Where the scale starts',
-  share: 'Out of how many',
-  average: 'Average and middle',
-  risk: 'Twice as likely',
-};
 
 export const chartsLevels: Record<Level, string[]> = {
   1: ['read', 'start', 'risk'],

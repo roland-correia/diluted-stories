@@ -1,14 +1,20 @@
 // Plays a game (src/pages/games/): draws each question, takes the answer, explains it, and
 // saves how it went (gc-games). The questions, the marking and what comes back are in
-// src/lib/games, which the app runs too. Nothing is sent anywhere.
+// src/lib/games, which the app runs too. Only the questions for the game being played are
+// fetched, and nothing is sent anywhere.
 
 import { HOLD, layerSvg } from '../lib/driving/layers';
-import { chartValue, describe, gameOf, isWords, LEVELS, setWords, spoken, type Figure, type GameId, type HazardQuestion, type Level, type OrderQuestion, type Picture, type Question, type RotaQuestion, type SpaceWord } from '../lib/games/index';
-import { challengeOf, explain, howTo, levelOf, mixGames, Round, roundUp, setLevel, wraps, type Answer, type Feedback, type Play } from '../lib/games/practice';
+import { gameOf, LEVELS } from '../lib/games/list';
+import { load } from '../lib/games/load';
+import { explain, gamesFor, howTo, levelOf, mixGames, Round, roundUp, setLevel, wraps, type Answer, type Feedback, type Play } from '../lib/games/practice';
+import { chartValue, describe, spoken } from '../lib/games/say';
+import type { Figure, GameId, HazardQuestion, Level, OrderQuestion, Picture, Question, RotaQuestion } from '../lib/games/types';
+import { isWords, setWords, type SpaceWord } from '../lib/games/words';
 import { isGame } from '../lib/games/record';
 import { figureSvg } from '../lib/games/figures';
 import { challengeScore, finished } from '../lib/games/sittings';
 import { dayKey } from '../lib/game';
+import { challengeGame, weekKey } from '../lib/week';
 import { href } from '../lib/paths';
 import { markAnsweredToday, PROFILE_EVENT, readGames, readProfile, visitorAge, writeGames } from './store';
 import { artOf } from './avatar';
@@ -67,7 +73,7 @@ function setUp(root: HTMLElement) {
   const showInside = () => {
     if (isGame(game)) return;
     const record = readGames();
-    const { week, game: subject } = challengeOf();
+    const [week, subject] = [weekKey(), challengeGame()];
     const inside: string[] = game === 'mix' ? mixGames(record, dayKey()) : [subject];
     const list = root.querySelector<HTMLElement>('[data-game-inside]')!;
     const rows = Array.from(list.children) as HTMLElement[];
@@ -82,9 +88,14 @@ function setUp(root: HTMLElement) {
   };
   showInside();
   showSetup();
+  // The questions come while the first screen is being read, so there is nothing to wait for.
+  const fetched = () => load(gamesFor(game, readGames(), dayKey()));
+  fetched().catch(() => {});
+  const problem = root.querySelector<HTMLElement>('[data-game-problem]')!;
+  problem.querySelector('button')!.addEventListener('click', () => location.reload());
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    start((event as SubmitEvent).submitter?.hasAttribute('data-mock'));
+    void start((event as SubmitEvent).submitter?.hasAttribute('data-mock'));
   });
 
   const save = (record: ReturnType<typeof readGames>) => {
@@ -92,7 +103,19 @@ function setUp(root: HTMLElement) {
     document.dispatchEvent(new CustomEvent(PROFILE_EVENT));
   };
 
-  function start(mock = false) {
+  let starting = false;
+  async function start(mock = false) {
+    if (starting) return;
+    starting = true;
+    try {
+      await fetched();
+    } catch {
+      problem.hidden = false;
+      problem.scrollIntoView({ block: 'nearest' });
+      return;
+    } finally {
+      starting = false;
+    }
     let record = { ...readGames(), clock: clockBox.checked };
     const chosen = Number(new FormData(form).get('level')) as Level;
     if (isGame(game) && chosen && chosen !== levelOf(record, game)) record = setLevel(record, game, chosen);

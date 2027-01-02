@@ -1,0 +1,21 @@
+set: dating
+category: control
+order: 3
+minAge: 13
+title: "An hour without a reply"
+topic: "When the worry is yours"
+draft: false
+scene: bedroom
+situation: "Your partner is out with friends, and hasn't answered for an hour. You've sent four messages. You're about to send a fifth."
+question: "What is the best call?"
+options:
+  - text: "Put your phone in another room, and leave them to their evening."
+    call: best
+    why: "An hour is nothing when you're having fun. Feeling worried is normal. Four messages already make it hard for them to enjoy a night without you."
+  - text: "Write, \"Have a good time! Talk tomorrow.\""
+    call: okay
+    why: "It's kind, and it lets them off. Then stop there, even if they don't answer that one either."
+  - text: "Ask one of their friends where they are, who they're with, and when they'll be home."
+    call: risky
+    why: "Now two people feel watched. Keeping track of a partner through others is one of the things that control looks like."
+principle: "Feeling jealous happens to everyone. What you do next is up to you."

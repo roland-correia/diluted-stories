@@ -1,0 +1,21 @@
+set: aid
+category: faints
+order: 2
+minAge: 13
+title: "She came round"
+topic: "Somebody faints"
+draft: false
+scene: school
+situation: "Your friend fainted in the lunch queue. She woke up in a few seconds. She's embarrassed, and wants to get up."
+question: "What is the best call?"
+options:
+  - text: "Help her to a chair, and get her some water to drink."
+    call: okay
+    why: "Water's a good idea. Sitting up too soon can make her faint again, so give it a few minutes first."
+  - text: "Pull her up quickly, before everyone looks."
+    call: risky
+    why: "She could go straight back down. Ask people to move on, and sit with her instead."
+  - text: "Keep her flat, with her legs up, for a few minutes."
+    call: best
+    why: "It helps the blood to get back to her head. It's probably nothing, but anyone who's fainted should see a GP."
+principle: "Flat, with legs up. Not awake within a minute? Ring 999."

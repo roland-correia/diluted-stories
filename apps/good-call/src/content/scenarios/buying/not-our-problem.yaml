@@ -1,0 +1,21 @@
+set: buying
+category: returns
+order: 3
+minAge: 13
+title: "Not our problem"
+topic: "Something's faulty"
+draft: false
+scene: shop
+situation: "The headphones you bought three weeks ago have stopped working. The shop says, \"That's not our problem. Ask the company that made them.\""
+question: "What is the best call?"
+options:
+  - text: "Say that the shop has to put it right, and ask for your money back."
+    call: best
+    why: "Your rights are with the shop, not the maker. In the first 30 days, you can ask for a full refund for something that's faulty."
+  - text: "Write to the company that made them, and wait to hear what they say about it."
+    call: risky
+    why: "The days are ticking. After 30 days, the shop gets one try at mending or swapping them before you can have your money back."
+  - text: "Agree to a new pair, if they'll swap them for you today."
+    call: okay
+    why: "That's fine, if it's what you want. Just know that in the first 30 days they can't refuse you a refund instead."
+principle: "The shop that sold it has to put it right."

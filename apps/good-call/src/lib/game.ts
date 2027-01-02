@@ -39,7 +39,7 @@ export const FALLBACK_NAME = 'You';
 // Points are earned by answering and by finishing modules, and for now they are
 // simply collected. Turning them into real donations to charities is planned but
 // not released: until it is, nothing on the site may suggest that points are donated.
-export const POINTS = { best: 10, okay: 5, risky: 2, moduleComplete: 20, followThrough: 15, dailyMix: 10, weeklyChallenge: 20 } as const;
+export const POINTS = { best: 10, okay: 5, risky: 2, moduleComplete: 20, followThrough: 15, dailyMix: 10, weeklyChallenge: 20, recap: 10 } as const;
 
 /** Questions a day that count as a good session: about five minutes. */
 export const DAILY_GOAL = 5;
@@ -210,6 +210,13 @@ export function dayKey(date = new Date()): string {
   const m = String(date.getMonth() + 1).padStart(2, '0');
   const d = String(date.getDate()).padStart(2, '0');
   return `${y}-${m}-${d}`;
+}
+
+/** A day some days after another, both as YYYY-MM-DD. */
+export function addDays(day: string, n: number): string {
+  const [y, m, d] = day.split('-').map(Number);
+  // Midday, so a clock change never moves the date.
+  return new Date(Date.UTC(y, m - 1, d + n, 12)).toISOString().slice(0, 10);
 }
 
 function previousDay(key: string): string {

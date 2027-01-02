@@ -255,6 +255,11 @@ on, and never for private modules (mental health, sex, being LGBT+ and the like,
 `apps/good-call/src/lib/private.ts`), which are left out of the results altogether
 until at least 5 pupils have answered.
 
+A question that comes back in a recap (`apps/good-call/src/lib/recap.ts`) is sent as a later
+answer, which never replaces the first. Once at least 5 pupils have had one, the teacher sees
+the class's share of good calls the first time and when questions came back. Private modules
+never come back.
+
 **The coach.** It's switched off on the server for now: without `COACH=on`, no
 school can switch it on and its routes answer 403 `coach_unavailable`. With it on,
 it's off until a school names and confirms its designated

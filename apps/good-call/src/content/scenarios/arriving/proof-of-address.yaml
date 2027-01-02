@@ -1,0 +1,21 @@
+set: arriving
+category: papers
+order: 4
+minAge: 16
+title: "No proof of address"
+topic: "Signing up with a doctor"
+draft: false
+scene: clinic
+situation: "You've just moved here, and your ear hurts. Your flatmate says that you can't see a doctor without proof of address."
+question: "What is the best call?"
+options:
+  - text: "Ask at a pharmacy."
+    call: okay
+    why: "A good start, and they can treat some things on the spot. Sign up with a surgery as well, before you need one badly."
+  - text: "Ask a surgery near you to sign you up."
+    call: best
+    why: "In England, anyone can sign up with a GP, for free. You don't need ID, proof of address, or proof of your immigration status."
+  - text: "Wait until you've got a bill with your name on it."
+    call: risky
+    why: "That could take weeks, and your ear hurts now. Your flatmate is wrong about this one."
+principle: "You don't have to prove anything to see a doctor."

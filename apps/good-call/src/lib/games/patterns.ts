@@ -3,16 +3,8 @@
 // down a grid (stretch). A wrong option always breaks a rule, and its reason says which.
 
 import type { Random } from './random';
+import { corners, describe, directions, fillName } from './say';
 import type { ChoiceQuestion, Figure, Fill, Level, Option, Shape } from './types';
-
-export const patternSkills: Record<string, string> = {
-  turning: 'Turning',
-  counting: 'Counting',
-  shading: 'Shading',
-  shapes: 'Repeating shapes',
-  moving: 'Moving round',
-  grid: 'Grids',
-};
 
 type Part = 'turn' | 'count' | 'fill' | 'shape' | 'dot';
 
@@ -25,19 +17,8 @@ interface Rule {
 }
 
 const FILLS: Fill[] = ['empty', 'half', 'full'];
-const fillName: Record<Fill, string> = { empty: 'empty', half: 'half shaded', full: 'solid' };
-const corners = ['top left', 'top right', 'bottom right', 'bottom left'];
-const directions: Record<number, string> = { 0: 'up', 45: 'up and right', 90: 'right', 135: 'down and right', 180: 'down', 225: 'down and left', 270: 'left', 315: 'up and left' };
 const mod = (n: number, m: number) => ((n % m) + m) % m;
-const plural = (n: number, word: string) => (n === 1 ? word : `${word}s`);
 const list = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
-
-/** A figure in words, for screen readers and for reading aloud. */
-export function describe(f: Figure): string {
-  const words = [f.count > 1 ? String(f.count) : f.fill === 'empty' ? 'an' : 'a', fillName[f.fill], plural(f.count, f.shape)];
-  const where = f.shape === 'arrow' ? ` pointing ${directions[f.turn]}` : '';
-  return `${words.join(' ')}${where}${f.dot === undefined ? '' : `, with a dot at the ${corners[f.dot]}`}`;
-}
 
 export const sameFigure = (a: Figure, b: Figure) =>
   a.shape === b.shape && a.count === b.count && a.fill === b.fill && a.dot === b.dot && (a.shape !== 'arrow' || a.turn === b.turn);

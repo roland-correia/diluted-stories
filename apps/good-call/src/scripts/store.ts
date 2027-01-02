@@ -6,7 +6,7 @@
 // Points, streaks and achievements are not stored. They are worked out each time
 // from the saved answers (progress.ts), the time spent and the learning days.
 
-import { readProgress } from './progress';
+import { readProgress, readRecaps } from './progress';
 import {
   achievements,
   POINTS,
@@ -233,7 +233,7 @@ export function learningDays(stats = readStats()): Set<string> {
 
 /**
  * Every point earned: one amount per answer, a bonus for each finished module, and one for
- * each habit tried and each daily mix finished.
+ * each habit tried, each daily mix, weekly challenge and recap finished.
  */
 export function pointsEarned(progress = readProgress(), profile = readProfile()): number {
   let points = 0;
@@ -241,7 +241,7 @@ export function pointsEarned(progress = readProgress(), profile = readProfile())
   for (const state of moduleStates(progress)) if (state.complete) points += POINTS.moduleComplete;
   points += habitsDone(profile) * POINTS.followThrough;
   const games = readGames();
-  points += games.mixes.length * POINTS.dailyMix + Object.keys(games.challenges).length * POINTS.weeklyChallenge;
+  points += games.mixes.length * POINTS.dailyMix + Object.keys(games.challenges).length * POINTS.weeklyChallenge + readRecaps().days.length * POINTS.recap;
   return points;
 }
 

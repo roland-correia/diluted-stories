@@ -255,6 +255,7 @@ export const wellbeing: Article[] = [
     icon: 'shoe',
     title: 'For people who hate PE',
     summary: 'Moving is good for your body and your mood, and it doesn\'t have to be a sport. Walking counts. So does dancing in the kitchen.',
+    also: 'exercise running walking gym pe fitness',
     spaces: ['wellbeing'],
     minAge: 13,
     published: day,
@@ -369,5 +370,164 @@ export const wellbeing: Article[] = [
     ],
     module: 'aid/collapse',
     game: 'rescue',
+  },
+  {
+    id: 'first-period',
+    icon: 'calendar',
+    title: 'Your first period: what happens, and what to keep in your bag',
+    summary: 'It may be a brown stain and nothing more. Here is when it comes, what to use, what it costs at school, and what to do when you have nothing with you.',
+    also: 'menstruation pads tampons starting periods cramps',
+    spaces: ['wellbeing'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'When it comes',
+        text: ['Often at about 12, and any time from 8 to 17 can be normal. It tends to come about two years after your breasts start to grow. If it hasn\'t come by 15, see a doctor. There is usually nothing wrong.', 'Already had yours, or never will? You can still be the person with a spare pad.'],
+      },
+      {
+        heading: 'What you will see',
+        text: ['You may only see a red or brown stain in your pants. It isn\'t a sudden rush. In all, it is about 1 to 5 tablespoons, over 2 to 7 days, though it looks like more.', 'The next one may come in three weeks, or in two months. It can take a while to settle. After that, most people have one every 23 to 35 days.'],
+      },
+      {
+        heading: 'What to keep in your bag',
+        list: ['Two pads.', 'Spare pants, in a small bag that closes.', 'A dark jumper that you can tie round your waist.', 'Painkillers, if you can take them and your school allows it.'],
+      },
+      {
+        heading: 'If you have nothing with you',
+        text: ['Fold some toilet paper into your pants. Then ask a friend, a teacher, the office or the nurse. State schools and colleges in England can order pads and tampons for free, and the scheme runs until at least summer 2028. Yours may keep them in the toilets, or behind the desk.'],
+      },
+      {
+        heading: 'Pads, pants, tampons or a cup?',
+        text: ['All of them are safe to start with. Pads and period pants are the easiest. A tampon or a cup goes inside, and can\'t get lost there. It may take a few tries, and it shouldn\'t hurt.', 'Follow the leaflet on how many hours you can leave a tampon or a cup in. Toxic shock syndrome is rare, and it is an emergency. If you suddenly feel ill with one in, take it out and ring 111 or 999.'],
+      },
+      {
+        heading: 'When it hurts',
+        text: ['Cramps are common, usually for up to three days. Warmth, a walk and paracetamol or ibuprofen can all help. If it stops you going to school or seeing friends, see a doctor. You don\'t have to put up with that.'],
+      },
+    ],
+    sources: [
+      { name: 'NHS: Starting your periods', url: 'https://www.nhs.uk/conditions/periods/starting-periods/' },
+      { name: 'NHS: Period pain', url: 'https://www.nhs.uk/symptoms/period-pain/' },
+      { name: 'NHS: Toxic shock syndrome', url: 'https://www.nhs.uk/conditions/toxic-shock-syndrome/' },
+      { name: 'Department for Education: Period products in schools and colleges', url: 'https://www.gov.uk/government/publications/period-products-in-schools-and-colleges/period-product-scheme-for-schools-and-colleges-in-england' },
+    ],
+    module: 'growing/periods',
+  },
+  {
+    id: 'spots-what-helps',
+    icon: 'sparkle',
+    title: 'Spots: what helps, what to skip, and when to see a doctor',
+    summary: 'You don\'t need ten bottles. Wash gently twice a day, try one treatment from a pharmacy, and see a doctor if it goes deep or gets you down.',
+    also: 'acne pimples skincare routine blackheads',
+    spaces: ['wellbeing'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Why you get them',
+        text: ['Hair grows out of tiny holes in your skin. When one gets blocked with oil and dead skin, you get a spot. Your hormones change during puberty, and around periods, and your skin can get more oily. It isn\'t because you are dirty.'],
+      },
+      {
+        heading: 'The short routine',
+        list: ['Wash twice a day, with something gentle and your hands.', 'Take make-up off before you go to bed.', 'Look for the word "non-comedogenic". It means that it won\'t block your pores.', 'If spots are on your back or chest, wear loose tops when you sweat.'],
+        after: 'That is the whole list from the NHS. Nothing on it costs much.',
+      },
+      {
+        heading: 'What to skip',
+        donts: ['Scrub. It irritates your skin, and can make it worse.', 'Squeeze or pick. That is how scars happen.', 'Start five new things at once. If your skin reacts, you won\'t know which one did it.'],
+        dos: ['Ask a pharmacist. It is free.', 'Use one treatment, in the way that the packet says.', 'Ask if the person in the video was paid.'],
+      },
+      {
+        heading: 'What to ask for at a pharmacy',
+        text: ['Say where the spots are, how long you have had them, and what you have tried. Ask about benzoyl peroxide or salicylic acid. They will tell you how much to use, and how long to wait before you decide whether it works.'],
+      },
+      {
+        heading: 'When to see a doctor',
+        list: ['You have tried treating it, and it isn\'t getting better.', 'The spots are deep or painful, or leave scars.', 'The skin is hot and swollen.', 'It is changing how you feel, or what you do.'],
+        after: 'They have stronger treatments that you can\'t buy. Going early can save you the scars.',
+      },
+    ],
+    sources: [{ name: 'NHS: Acne', url: 'https://www.nhs.uk/conditions/acne/' }],
+    module: 'growing/skin',
+  },
+  {
+    id: 'giving-blood',
+    icon: 'hand',
+    title: 'Giving blood: who can, and what it\'s like',
+    summary: 'It takes about an hour, and you can start at 17. What they ask, when you have to wait, and what happens about organs.',
+    also: 'donate blood donor organ donation donor card tattoo',
+    spaces: ['wellbeing', 'living'],
+    minAge: 16,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Can you?',
+        text: ['In England, you can give blood if you are well, and between 17 and 65 the first time. You need to weigh at least 50kg. Women under 20 may be asked for their height and weight too, to check that they have enough to spare.'],
+      },
+      {
+        heading: 'You may have to wait',
+        text: ['These mean "not yet", not "never".'],
+        list: ['A new tattoo or piercing.', 'Feeling ill.', 'Being pregnant, or having had a baby in the last six months.', 'Some trips abroad, and some kinds of sex in the last three months.'],
+        after: 'Some illnesses mean that you can\'t. They go through it with you every time, in private.',
+      },
+      {
+        heading: 'How often',
+        text: ['Every 12 weeks for men, and every 16 weeks for women.'],
+      },
+      {
+        heading: 'Organs work in a different way',
+        text: ['In England, if you are over 18 and haven\'t said no, the law takes it that you would want to give your organs when you die. You can say yes or no at any time, on the NHS website. Scotland, Wales and Northern Ireland have their own rules.'],
+      },
+      {
+        heading: 'Tell your family',
+        text: ['Whatever you choose, tell the people close to you. It is a hard thing for them to guess.'],
+      },
+    ],
+    sources: [
+      { name: 'NHS Blood Donation: Who can give blood', url: 'https://www.blood.co.uk/who-can-give-blood/' },
+      { name: 'NHS Organ Donation: The law in England', url: 'https://www.organdonation.nhs.uk/organ-donation-laws/organ-donation-law-in-england/' },
+    ],
+  },
+  {
+    id: 'sun-and-skin',
+    icon: 'bottle',
+    title: 'Sunscreen: most people don\'t use enough',
+    summary: 'Which number to buy, how much to put on, and why there is no such thing as a healthy tan.',
+    also: 'sunscreen sun cream suncream spf sunburn burnt tan tanning sunbed skin cancer uv',
+    spaces: ['wellbeing'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Even in the UK',
+        text: ['You can burn here too, even when it is cloudy. The sun is strongest from 11am to 3pm, from March to October. If your weather app says that the UV is 3 or more, think about covering up.'],
+      },
+      {
+        heading: 'What to buy',
+        list: ['SPF 30 or more.', 'At least 4 stars, or the letters "UVA" in a circle.', 'Check the date. The little open jar tells you how many months it lasts once it is open.'],
+        after: 'SPF is for the rays that burn you. The stars are for the other kind.',
+      },
+      {
+        heading: 'How much',
+        text: ['An adult needs 6 to 8 teaspoons for the whole body. Put it on half an hour before you go out, and again just before you go. Then every two hours, and straight after you swim, sweat or use a towel.'],
+      },
+      {
+        heading: 'Don\'t lean on it',
+        text: ['Shade, a hat and a loose top do more. Sunscreen isn\'t there to let you stay out for longer.'],
+      },
+      {
+        heading: 'About a tan',
+        text: ['The NHS says that there is no safe or healthy way to get one. A tan doesn\'t protect you either.'],
+      },
+    ],
+    sources: [
+      { name: 'NHS: Sunscreen and sun safety', url: 'https://www.nhs.uk/live-well/seasonal-health/sunscreen-and-sun-safety/' },
+    ],
+    module: 'growing/skin',
   },
 ];

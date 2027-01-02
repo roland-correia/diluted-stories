@@ -6,14 +6,6 @@ import { ambulance, arrow, box, bus, car, cyclist, giveWay, going, goes, HALF, L
 import { signs } from './signs';
 import type { ChoiceQuestion, Level } from './types';
 
-export const prioritySkills: Record<string, string> = {
-  side: 'Side roads',
-  cross: 'Crossroads and lights',
-  round: 'Roundabouts',
-  people: 'People, bikes and buses',
-  narrow: 'Narrow roads',
-};
-
 type Reply = [text: string, why: string];
 interface Meeting {
   id: string;

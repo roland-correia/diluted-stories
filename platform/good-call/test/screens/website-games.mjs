@@ -6,6 +6,10 @@ import { launch, SHOTS } from './browser.mjs';
 const W = new URL('../../../../', import.meta.url).pathname;
 await import(W + 'platform/good-call/server/scripts/website-hooks.ts');
 const X = await import(W + 'apps/good-call/src/lib/games/index.ts');
+const { files } = await import(W + 'apps/good-call/src/lib/games/load.ts');
+const P = await import(W + 'apps/good-call/src/lib/games/practice.ts');
+/** The games whose questions a page fetched. `numbers` also holds the sums the made games share. */
+const fetched = (p) => Object.keys(files).filter((id) => id !== 'numbers' && p.requests.some((url) => new RegExp(`/_astro/${id}\\.[\\w-]+\\.js`).test(url)));
 let ok = 0;
 const bad = [];
 const check = (name, right, more = '') => {
@@ -78,6 +82,11 @@ async function play([id, mock], i) {
   if (mock) check('the mock test says what would pass', await p.js(`/You need 43|That would be a pass/.test(document.querySelector('.game-end').innerText)`));
   check(`${name} is kept`, await p.js(`Object.keys(JSON.parse(localStorage.getItem('gc-games')||'{}')).length>0`));
   await fits('end');
+  if (id !== 'mix') {
+    const need = new Set(P.gamesFor(id, P.emptyGames(), ''));
+    const more = fetched(p).filter((game) => !need.has(game) && !(game === 'signs' && id === 'priority'));
+    check(`${name} fetches only its own questions`, !more.length, more.join(', '));
+  }
   check(`${name} errors`, !p.errors.length, p.errors.slice(0, 2).join(' | '));
   await p.close();
 }
@@ -89,6 +98,28 @@ await Promise.all(
     }
   }),
 );
+// The connection drops before the questions arrive: the page says so, and loading again works.
+{
+  const p = await b.page({ width: 320, height: 690 });
+  await p.c('Network.setBlockedURLs', { urls: ['*/_astro/emails.*'] });
+  await p.go('/games/emails/');
+  check('nothing is said before Start', await p.js(`document.querySelector('[data-game-problem]').hidden`));
+  await p.tap('.game-setup .btn');
+  check('a lost connection is explained', await p.js(`document.querySelector('[data-game-problem]').checkVisibility()&&document.querySelector('[data-game-play]').hidden`));
+  check('the notice fits', !(await p.js(wide)).length && !(await p.js(small)).length);
+  if (SHOTS) await p.shot(`${SHOTS}website-no-connection.png`);
+  await p.c('Network.setBlockedURLs', { urls: [] });
+  await p.tap('[data-game-problem] button');
+  await p.sleep(900);
+  await p.tap('.game-setup .btn');
+  check('loading again works', await p.js(`Boolean(document.querySelector('.game-q'))`));
+  // Two quick presses are one start.
+  await p.go('/games/emails/');
+  await p.js(`(()=>{const e=document.querySelector('.game-setup .btn');e.click();e.click()})()`);
+  await p.sleep(300);
+  check('two quick presses start one round', (await p.js(`document.querySelectorAll('.game-q').length`)) === 1);
+  await p.close();
+}
 console.log('passed', ok, 'failed', bad.length);
 bad.slice(0, 20).forEach((line) => console.log(' -', line));
 b.close();

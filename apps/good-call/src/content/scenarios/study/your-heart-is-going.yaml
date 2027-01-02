@@ -1,0 +1,21 @@
+set: study
+category: talks
+order: 1
+minAge: 13
+title: "Your heart's going"
+topic: "Nerves"
+draft: false
+scene: school
+situation: "You're up next. You have to talk to the whole class for five minutes, and your heart's racing."
+question: "What is the best call?"
+options:
+  - text: "Tell yourself to calm down."
+    call: okay
+    why: "It's what nearly everyone does. It's hard to go from racing to calm in a minute, though, so don't worry if it doesn't work."
+  - text: "Say \"I'm excited\", out loud if you can."
+    call: best
+    why: "It sounds silly. In one study, people who said it gave talks that were rated better than people who told themselves to be calm. Your body feels much the same either way."
+  - text: "Ask to go last, and hope that they run out of time."
+    call: risky
+    why: "You'd spend the whole lesson dreading it. And it may only move to next week."
+principle: "Nerves and excitement feel alike. Call it excitement."

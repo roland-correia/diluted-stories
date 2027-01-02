@@ -8,6 +8,7 @@ import { pointsEarned, facts, PROFILE_EVENT, readProfile, setAge, startWaiting, 
 import { toast } from './toast';
 import { AGE_BANDS, changeAge, lockedText, WAIT_KEY } from '../lib/ages';
 import { formatDuration, POINTS } from '../lib/game';
+import { RECAP_KEY } from '../lib/recap';
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -104,7 +105,7 @@ wipe?.addEventListener('click', (event) => {
 wipe?.addEventListener('close', () => {
   if (wipe.returnValue !== 'delete') return;
   try {
-    for (const key of ['gc-progress', 'gc-profile', 'gc-stats', 'gc-games', WAIT_KEY]) localStorage.removeItem(key);
+    for (const key of ['gc-progress', 'gc-profile', 'gc-stats', 'gc-games', RECAP_KEY, WAIT_KEY]) localStorage.removeItem(key);
   } catch {
     // Storage blocked: there was nothing saved to delete.
   }

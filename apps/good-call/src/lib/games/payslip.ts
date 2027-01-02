@@ -9,16 +9,6 @@ import { fromDraft, pounds, type Draft } from './numbers';
 import type { Random } from './random';
 import type { ChoiceQuestion, Level } from './types';
 
-export const payslipSkills: Record<string, string> = {
-  gross: 'What you earned',
-  net: 'What reaches your account',
-  hours: 'Hours that are missing',
-  wage: 'The minimum wage',
-  holiday: 'Paid holiday',
-  tax: 'Income Tax',
-  pension: 'Pensions',
-};
-
 export const payslipLevels: Record<Level, string[]> = {
   1: ['gross', 'net', 'hours'],
   2: ['hours', 'wage', 'holiday', 'net'],

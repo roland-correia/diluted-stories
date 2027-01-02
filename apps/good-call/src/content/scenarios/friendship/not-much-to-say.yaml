@@ -1,0 +1,21 @@
+set: friendship
+category: distance
+order: 2
+minAge: 13
+title: "Not much to say any more"
+topic: "Growing apart"
+draft: false
+scene: cafe
+situation: "You and your oldest friend don't have much to say to each other these days. Nobody did anything wrong."
+question: "What is the best call?"
+options:
+  - text: "Tell them that it doesn't feel the same, and ask how they see it."
+    call: okay
+    why: "It's honest, and it can bring you closer. It's also a heavy chat when nothing is wrong, so be sure that you want it."
+  - text: "Let it get smaller, and still send them a message now and then."
+    call: best
+    why: "People change, and so do friendships. A light one can last for years. Studies have found that people are happier to hear from us than we expect."
+  - text: "Block them. It's over anyway."
+    call: risky
+    why: "That's an ending, for something that only needed less time. You may want them back in your life in a few years."
+principle: "A friendship can get smaller without ending."

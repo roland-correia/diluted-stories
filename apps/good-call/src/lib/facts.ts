@@ -3,7 +3,7 @@
 //
 // Rules: one or two sentences, tied to the module, no fear statistics, no brand
 // promotion, and checked against its source every September with the RSHE review.
-// Last checked: 9 December 2026 (scams: 30 December 2026).
+// Last checked: 9 December 2026 (scams: 30 December 2026; friendship, dating and thinking: 2 January 2027).
 
 export interface Fact {
   text: string;
@@ -115,6 +115,26 @@ const facts: Record<string, Fact> = {
   'work-tests/tests': {
     text: 'Employers must make reasonable adjustments so disabled people are not put at a disadvantage, and can ask about them to adjust a selection process.',
     source: { name: 'GOV.UK, Disability rights: employment', url: 'https://www.gov.uk/rights-disabled-person/employment' },
+  },
+  'friendship/distance': {
+    text: 'In a set of experiments, a message just to say hello meant more to people than the sender had expected, and most of all when it was a surprise.',
+    source: { name: 'Liu and others (2022), on getting in touch', url: 'https://pubmed.ncbi.nlm.nih.gov/35816566/' },
+  },
+  'dating/endings': {
+    text: 'In a study of 464 people, those who kept looking at an ex\'s page were more upset about the break-up, and missed them more.',
+    source: { name: 'Marshall (2012), on looking at an ex\'s page', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3472530/' },
+  },
+  'dating/control': {
+    text: 'A law from 2015 made it a crime in England and Wales to control a partner or somebody in your family again and again. The longest sentence is five years.',
+    source: { name: 'Crown Prosecution Service, Controlling or coercive behaviour', url: 'https://www.cps.gov.uk/prosecution-guidance/controlling-or-coercive-behaviour-intimate-or-family-relationship' },
+  },
+  'thinking/deciding': {
+    text: 'In three experiments with 693 people, they were wiser about a friend\'s problem than about their own. The gap went away when they looked at their own from the outside.',
+    source: { name: 'Grossmann and Kross (2014), on advice for a friend', url: 'https://pubmed.ncbi.nlm.nih.gov/24916084/' },
+  },
+  'thinking/goals': {
+    text: 'A review of 138 studies, with almost 20,000 people, found that checking how you are getting on with a goal makes you more likely to reach it.',
+    source: { name: 'Harkin and others (2016), on checking your progress', url: 'https://pubmed.ncbi.nlm.nih.gov/26479070/' },
   },
 };
 

@@ -14,6 +14,10 @@ import { drivingTakeaways } from './driving/takeaways';
 import { careerTakeaways } from './career/takeaways';
 import { equalityTakeaways } from './equality/takeaways';
 import { livingTakeaways } from './living/takeaways';
+import { moneyTakeaways } from './money/takeaways';
+import { relationshipsTakeaways } from './relationships/takeaways';
+import { skillsTakeaways } from './skills/takeaways';
+import { wellbeingTakeaways } from './wellbeing/takeaways';
 import type { SetId } from './site';
 
 export interface KeyWord {
@@ -40,8 +44,12 @@ export const LEARNED_SHOWN = 3;
 export const takeaways: Record<string, Takeaways> = {
   ...drivingTakeaways,
   ...livingTakeaways,
+  ...moneyTakeaways,
   ...careerTakeaways,
   ...equalityTakeaways,
+  ...relationshipsTakeaways,
+  ...skillsTakeaways,
+  ...wellbeingTakeaways,
   'consent/touch': {
     words: [
       { term: 'Bodily autonomy', meaning: 'The right to decide what happens to your own body, including who touches it and how.' },
@@ -1216,6 +1224,17 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'the-buzz', text: 'Put your phone where you would have to stand up for it.' },
       { from: 'nearly-six', text: 'Start with ten minutes of one small thing.' },
       { from: 'the-same-line', text: 'Take short breaks before you are worn out.' },
+    ],
+  },
+  'study/talks': {
+    words: [
+      { term: 'Going blank', meaning: 'When you forget what comes next. It happens to everybody, and it passes.' },
+      { term: 'Key point', meaning: 'One of the few things that you want people to remember.' },
+    ],
+    learned: [
+      { from: 'your-heart-is-going', text: 'Call it excitement.' },
+      { from: 'eleven-slides', text: 'Practise out loud, standing up.' },
+      { from: 'it-has-all-gone', text: 'Gone blank? Breathe, look down, carry on.' },
     ],
   },
   'study/exams': {

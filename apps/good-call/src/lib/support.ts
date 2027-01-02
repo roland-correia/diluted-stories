@@ -74,6 +74,16 @@ const support: Partial<Record<SetId, Help>> = {
     lead: 'These UK services are free and confidential. If you or anyone else is in immediate danger, call 999.',
     services: [
       {
+        name: 'National Domestic Abuse Helpline',
+        detail: 'For women in England, and anyone worried about one, day or night. 0808 2000 247. You don\'t have to be living together.',
+        url: 'https://www.nationaldahelpline.org.uk/',
+      },
+      {
+        name: 'Domestic abuse: how to get help',
+        detail: 'The helplines for Scotland, Wales, Northern Ireland and men, in one place.',
+        url: 'https://www.gov.uk/guidance/domestic-abuse-how-to-get-help',
+      },
+      {
         name: 'Childline',
         detail: 'For children and young people, about anything. 0800 1111.',
         url: 'https://www.childline.org.uk/',
@@ -252,6 +262,16 @@ const support: Partial<Record<SetId, Help>> = {
 };
 
 // Money's own list is about scams, so the modules on debt and budgets have another.
+support.buying = {
+  summary: 'Help',
+  lead: 'These UK services are free. You don\'t need to know the law before you ring.',
+  services: [
+    { name: 'Citizens Advice consumer helpline', detail: 'What to say to a seller who won\'t put it right. In England, 0808 223 1133.', url: 'https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/' },
+    { name: 'Citizens Advice: Something faulty', detail: 'Answer a few questions, and see what you can ask for.', url: 'https://www.citizensadvice.org.uk/consumer/somethings-gone-wrong-with-a-purchase/return-faulty-goods/' },
+    { name: 'Which?: Your rights', detail: 'Letters to send to a shop, for free.', url: 'https://www.which.co.uk/consumer-rights/regulation/consumer-rights-act-aKJYx8n5KiSl' },
+    { name: 'GOV.UK: Subscriptions', detail: 'The government\'s own guidance on the new rules.', url: 'https://www.gov.uk/government/publications/subscription-contracts' },
+  ],
+};
 support.budgeting = {
   summary: 'Help',
   lead: 'Debt advice from these services is free and confidential. They have heard it all before.',
@@ -328,6 +348,28 @@ support.routes = {
     { name: 'Find an apprenticeship', detail: 'Every apprenticeship advertised by the government service in England.', url: 'https://www.gov.uk/apply-apprenticeship' },
     { name: 'Discover Uni', detail: 'Compare UK degrees: what students thought, and what they did next.', url: 'https://discoveruni.gov.uk/' },
     { name: 'UCAS', detail: 'How to apply to a UK university or college, and how Clearing works.', url: 'https://www.ucas.com/' },
+  ],
+};
+support.growing = {
+  summary: 'Help',
+  lead: 'These UK services are free and private. None of them will be surprised by your question.',
+  services: [
+    { name: 'Brook', detail: 'Plain answers about puberty, bodies and periods, for anyone under 25.', url: 'https://www.brook.org.uk/your-life/puberty/' },
+    { name: 'NHS: Periods', detail: 'What to expect, what to use, and when to see a doctor.', url: 'https://www.nhs.uk/conditions/periods/' },
+    { name: 'NHS: Acne', detail: 'What helps, and when a pharmacist or a doctor should take a look.', url: 'https://www.nhs.uk/conditions/acne/' },
+    { name: 'Childline', detail: 'For anyone under 19, about anything, day or night. 0800 1111.', url: 'https://www.childline.org.uk/' },
+    { name: 'Beat', detail: 'If food, weight or how you look takes up your day. 0808 801 0677.', url: 'https://www.beateatingdisorders.org.uk/' },
+  ],
+};
+support.arriving = {
+  summary: 'Help',
+  lead: 'These UK services are free. You never have to pay anyone to see your own visa, or to sign up with a doctor.',
+  services: [
+    { name: 'GOV.UK: eVisas', detail: 'See your visa online, and make a share code.', url: 'https://www.gov.uk/evisa' },
+    { name: 'UKCISA', detail: 'Advice for students from other countries: visas, work, money and settling in.', url: 'https://www.ukcisa.org.uk/' },
+    { name: 'Citizens Advice', detail: 'Free help with bills, housing and work. In England, 0800 144 8848.', url: 'https://www.citizensadvice.org.uk/' },
+    { name: 'NHS: Signing up with a GP', detail: 'Find a surgery near you, in England.', url: 'https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/' },
+    { name: 'Student Space', detail: 'Support for students at university in England and Wales.', url: 'https://studentspace.org.uk/' },
   ],
 };
 // Every module in these spaces shares one list.

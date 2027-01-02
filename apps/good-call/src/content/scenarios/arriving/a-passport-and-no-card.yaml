@@ -1,0 +1,21 @@
+set: arriving
+category: papers
+order: 1
+minAge: 16
+title: "A passport, and no card"
+topic: "Proving that you can work"
+draft: false
+scene: cafe
+situation: "A café offers you a job. The manager asks to see your visa. All you have is your passport."
+question: "What is the best call?"
+options:
+  - text: "Offer to work for cash until you've found out."
+    call: risky
+    why: "An employer has to check that you're allowed to work. One who doesn't bother with that may not bother with your pay either."
+  - text: "Get a share code on GOV.UK, and send it to her."
+    call: best
+    why: "Visas are now kept online. They're called eVisas. A share code, from your account, lets an employer or a landlord see what you're allowed to do. It costs nothing."
+  - text: "Show her the email from the Home Office that says you got your visa."
+    call: okay
+    why: "It shows that you're honest. She has to do a proper check, though, and an email isn't one."
+principle: "Your visa is online. A share code is how you show it."

@@ -8,16 +8,19 @@
 // call, the reason for the answer opens, headed by the verdict and the points it earned;
 // the good call's reason opens too; the rest are one tap away; and the key takeaway
 // appears underneath.
+//
+// In a recap (screens/Recap.tsx) the question comes back: it is asked afresh, with its
+// answers in a new order, its call is kept apart from the first one, and there are no points.
 
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, View } from 'react-native';
 import { client } from '../api';
 import type { Call, ChatSpec, Scenario } from '../content-types';
-import { recordAnswer, useRecord } from '../learner';
+import { recordAnswer, useRecord, type Answer } from '../learner';
 import { useSession } from '../session';
 import { calls, useTheme } from '../theme';
 import { Button, Inset, T, TextButton } from '../ui';
-import { POINTS } from '../website';
+import { POINTS, recapWords } from '../website';
 import { Scene } from './Scene';
 import { Pop, Rise } from './steps';
 
@@ -59,12 +62,17 @@ export const Question = forwardRef<
     onCall: (call: Call) => void;
     canSkip: boolean;
     onSkip: () => void;
+    /** Set in a recap: the order of its answers, how it went last time, and what to do with today's call. */
+    recap?: { order: number[]; last: Call; onAnswer: (answer: Answer) => void };
   }
->(function Question({ scenario, scene, cast, allOpen, onOpenAll, onThinking, onCall, canSkip, onSkip }, ref) {
+>(function Question({ scenario, scene, cast, allOpen, onOpenAll, onThinking, onCall, canSkip, onSkip, recap }, ref) {
   const t = useTheme();
   const { profile } = useSession();
   const record = useRecord();
-  const saved = record.progress[scenario.id];
+  const [again, setAgain] = useState<Answer>();
+  const saved = recap ? again : record.progress[scenario.id];
+  const order = recap?.order ?? scenario.order;
+  const points = t.settings.rewards === 'show' && !recap;
   const [picked, setPicked] = useState<number | null>(null);
   const [hint, setHint] = useState(false);
   const [fresh, setFresh] = useState(false);
@@ -103,12 +111,15 @@ export const Question = forwardRef<
     if (now < readyAt.current) return;
     const option = scenario.options[picked];
     const call = option.call;
-    if (!recordAnswer(scenario.id, { call, choice: picked })) return;
+    if (recap) {
+      setAgain({ call, choice: picked });
+      recap.onAnswer({ call, choice: picked });
+    } else if (!recordAnswer(scenario.id, { call, choice: picked })) return;
     if (profile?.mode === 'pupil') client.answer(scenario.id, picked, now - shownAt.current).catch(() => undefined);
     setFresh(true);
     setHint(false);
     thinking.current(false);
-    AccessibilityInfo.announceForAccessibility(`${calls[call].label}.${t.settings.rewards === 'show' ? ` ${POINTS[call]} points.` : ''}`);
+    AccessibilityInfo.announceForAccessibility(`${calls[call].label}.${points ? ` ${POINTS[call]} points.` : ''}`);
     onCall(call);
   }
   useImperativeHandle(ref, () => ({ submit }));
@@ -116,7 +127,7 @@ export const Question = forwardRef<
   const locked = Boolean(saved);
   const chosen = saved?.choice;
   const isOpen = (i: number) => locked && (allOpen || i === chosen || scenario.options[i].call === 'best' || chosen === undefined || chosen < 0);
-  const everyOpen = scenario.order.every((i) => isOpen(i));
+  const everyOpen = order.every((i) => isOpen(i));
 
   return (
     <View style={{ gap: t.rem * 1.15 }}>
@@ -135,7 +146,7 @@ export const Question = forwardRef<
         <T size="lg" w={700} lh={1.25}>
           {question}
         </T>
-        {scenario.order.map((i) => {
+        {order.map((i) => {
           const option = scenario.options[i];
           const selected = locked ? chosen === i : picked === i;
           const open = isOpen(i);
@@ -198,7 +209,7 @@ export const Question = forwardRef<
                       <T size={selected ? 'md' : 'base'} w={800} color={c.ink} lh={1.25}>
                         {calls[option.call].label}
                       </T>
-                      {selected && t.settings.rewards === 'show' ? (
+                      {selected && points ? (
                         <View style={{ marginLeft: 'auto' }}>
                           <Pop from={fresh ? 0.4 : 1} delay={350}>
                             <View style={{ paddingVertical: 2, paddingHorizontal: 11, borderRadius: 999, backgroundColor: t.goldSoft }}>
@@ -228,6 +239,11 @@ export const Question = forwardRef<
         </Animated.View>
       ) : null}
       {locked && !everyOpen ? <Button kind="secondary" label="Compare the other answers" onPress={onOpenAll} /> : null}
+      {locked && recap ? (
+        <T size="sm" color={t.muted}>
+          {recapWords.last}: {calls[recap.last].label.toLowerCase()}
+        </T>
+      ) : null}
       {locked ? (
         <Rise delay={100}>
           <View style={{ gap: 7, paddingVertical: t.rem, paddingHorizontal: t.rem * 1.1, borderRadius: 18, backgroundColor: t.surface2 }}>

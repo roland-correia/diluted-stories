@@ -34,6 +34,24 @@ and is strongest when feedback follows (Adesope, Trevisan and Sundararajan, 2017
 Educational Research* 87(3)). Feedback that explains why, not just right or wrong, supports transfer
 to new situations.
 
+## Back again, before it fades
+
+**What we do.** Three questions from modules already answered come back in a recap, about two minutes
+long and once a day at most. A good call comes back after a week, then three weeks, then two months; one
+that could be better comes back after two days. The answers are in a new order, and at the end today's calls are
+shown beside last time's. The games bring back what went wrong in the same way.
+
+**Why.** Spreading practice out helps people remember: a meta-analysis found that spaced retrieval practice was
+much better than the same practice all at once (g = 0.74), and no clear difference between gaps that grow and gaps
+that stay the same (Latimier, Peyre and Ramus, 2021, *Educational Psychology Review* 33,
+[doi:10.1007/s10648-020-09572-8](https://doi.org/10.1007/s10648-020-09572-8)). So the growing gaps are only there
+to keep recaps short. Mixing subjects is not the reason either: a meta-analysis found that it helped with pictures
+and maths, but not clearly with reading (Brunmair and Richter, 2019, *Psychological Bulletin* 145,
+[PubMed 31556629](https://pubmed.ncbi.nlm.nih.gov/31556629/)).
+
+Most of these studies are about facts and words. Whether it helps with judgement in real situations is not known.
+In a school, the class's results show how questions went when they came back beside the first time.
+
 ## Little and often: a daily goal, and breaks if you want them
 
 **What we do.** The daily goal is five questions, about five minutes, shown as a ring on Home. Under Aa,

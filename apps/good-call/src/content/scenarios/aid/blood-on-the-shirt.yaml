@@ -1,0 +1,21 @@
+set: aid
+category: faints
+order: 4
+minAge: 13
+title: "Blood on the shirt"
+topic: "Nosebleeds"
+draft: false
+scene: school
+situation: "Somebody in your class has a nosebleed, and it's going everywhere. Everyone's shouting different advice."
+question: "What is the best call?"
+options:
+  - text: "Lean him forward, and hold a wet tissue under it to catch it all."
+    call: okay
+    why: "Leaning forward is right. The tissue only catches the blood, though. Pinching is what stops it."
+  - text: "Lean him forward, and pinch the soft part of his nose."
+    call: best
+    why: "Just above the nostrils, for ten to fifteen minutes, while he breathes through his mouth. Leaning forward stops it running down his throat."
+  - text: "Tip his head back."
+    call: risky
+    why: "The blood runs down his throat, and swallowing a lot of it can make him sick."
+principle: "Lean forward, pinch, and wait. Over 15 minutes? Go to A&E."

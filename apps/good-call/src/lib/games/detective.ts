@@ -5,14 +5,6 @@
 
 import type { ChoiceQuestion, Level } from './types';
 
-export const detectiveSkills: Record<string, string> = {
-  messages: 'Texts and emails',
-  calls: 'Calls and visits',
-  shopping: 'Buying and selling',
-  jobs: 'Job offers',
-  money: 'Money offers',
-};
-
 type Verdict = 'scam' | 'real' | 'unsure';
 interface Case {
   id: string;

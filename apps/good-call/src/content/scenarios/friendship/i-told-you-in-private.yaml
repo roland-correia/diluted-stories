@@ -1,0 +1,21 @@
+set: friendship
+category: rows
+order: 1
+minAge: 13
+title: "I told you in private"
+topic: "A broken secret"
+draft: false
+scene: bedroom
+situation: "You told your best friend something private. Now it's in the group chat. You're furious."
+question: "What is the best call?"
+options:
+  - text: "Talk to them on your own, and say what it did to you."
+    call: best
+    why: "\"I told you that in private, and now everyone knows. I feel stupid.\" It's hard to argue with how you feel, and there's no crowd to show off to."
+  - text: "Tell the group one of their secrets, so they know how it feels."
+    call: risky
+    why: "Then two people have broken a secret, and the argument is about you as well."
+  - text: "Wait until you've calmed down, and see if they notice that you're upset."
+    call: okay
+    why: "Waiting until you're calmer is wise. Hoping they'll notice isn't. They may have no idea, and you'll be angry for both of you."
+principle: "Talk to the person, not to the crowd."

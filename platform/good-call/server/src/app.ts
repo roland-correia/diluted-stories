@@ -11,7 +11,7 @@ import { randomUUID } from 'node:crypto';
 import { HttpError, Router, type Request } from './http.ts';
 import type { Tokens } from './tokens.ts';
 import { type MemoryStore, type User, type Membership } from './store.ts';
-import { type AgeBand, type Content, type Course, ageOf, canSeeScenario, isPrivate, moduleOf, orgAgeOf, visibleCourses } from './content.ts';
+import { type AgeBand, type Call, type Content, type Course, ageOf, canSeeScenario, isPrivate, moduleOf, orgAgeOf, visibleCourses } from './content.ts';
 import { Gateway, promptsFor } from './coach/gateway.ts';
 import type { Provider } from './coach/providers.ts';
 import { RateLimiter } from './ratelimit.ts';
@@ -20,6 +20,7 @@ import { addPublicRoutes } from './public.ts';
 
 /** Fewer answers than this, and a class's per-scenario figures are not shown, so no one can be singled out. */
 export const MIN_GROUP = 5;
+const DAY = 86_400_000;
 
 const AGE_BANDS: AgeBand[] = ['under13', '13to15', '16to17', 'adult'];
 const ORG_BANDS = ['13+', '16+', 'adult'] as const;
@@ -435,6 +436,7 @@ export function createApp(deps: AppDeps): Router {
    * A class's results: completion by module, and per scenario the good-call rate and
    * the most-chosen weaker answer, only once enough pupils have answered. No ranking.
    * Individual answers only where the school has turned on per-student detail.
+   * Where questions have come back in a recap, how the class did then beside the first time.
    */
   function classResults(classId: string) {
     const cls = store.classes.get(classId)!;
@@ -474,9 +476,24 @@ export function createApp(deps: AppDeps): Router {
         .map((m) => ({ course: c.id, courseName: c.name, module: m.id, name: m.name, completed: students.filter((st) => finished(st.id, c.id, m.id)).length })),
     );
 
+    // A later answer counts as coming back once two days have passed; the latest one is used. What
+    // is private is left out, and there is nothing to see until enough pupils have had a recap.
+    const pairs = students.map((st) => {
+      const latest = new Map<string, Call>();
+      for (const a of store.attemptsOf(st.id)) {
+        const first = answers.get(st.id)!.get(a.scenarioId);
+        if (first && !a.isFirst && Date.parse(a.createdAt) - Date.parse(first.createdAt) >= 2 * DAY && !isPrivate(content, a.scenarioId)) latest.set(a.scenarioId, a.call);
+      }
+      return [...latest].map(([id, call]) => ({ first: answers.get(st.id)!.get(id)!.call, now: call }));
+    });
+    const back = pairs.flat();
+    const good = (which: 'first' | 'now') => back.filter((pair) => pair[which] === 'best').length / back.length;
+    const cameBack = pairs.filter((p) => p.length > 0).length >= MIN_GROUP ? { first: good('first'), now: good('now') } : null;
+
     return {
       class: { id: cls.id, name: cls.name },
       students: students.length,
+      cameBack,
       notStarted: students.filter((st) => answers.get(st.id)!.size === 0).map((st) => st.displayName),
       episodes,
       scenarios,

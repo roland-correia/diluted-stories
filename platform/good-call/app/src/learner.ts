@@ -7,6 +7,7 @@
 //                by the sign-in, see api.ts)
 //   gc-stats     time spent, learning days and questions answered each day
 //   gc-games     how the games are going: levels, what is due back, and daily mixes finished
+//   gc-recap     when each question answered comes back, and the days a recap was finished
 //
 // Points, streaks and achievements are never stored: they are worked out each time,
 // with the website's own rules (website.ts), from what is here.
@@ -19,7 +20,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
 import type { Call } from './content-types';
-import { achievements, cleanGames, currentStreak, dayKey, defaultCharacter, emptyGames, GAMES_KEY, isCharacter, keyNow, longestStreak, POINTS, type Character, type Facts, type GamesRecord, type SpaceId } from './website';
+import { achievements, answeredAgain, answeredFirst, cleanGames, cleanRecaps, currentStreak, dayKey, defaultCharacter, emptyGames, emptyRecaps, finishedRecap, forgotten, GAMES_KEY, isCharacter, keyNow, longestStreak, POINTS, RECAP_KEY, type Character, type Facts, type GamesRecord, type Recaps, type SpaceId } from './website';
 
 export interface Answer {
   call: Call;
@@ -62,15 +63,16 @@ export interface Record_ {
   me: Me;
   stats: Stats;
   games: GamesRecord;
+  recaps: Recaps;
 }
 
-const KEYS = { progress: 'gc-progress', me: 'gc-me', stats: 'gc-stats', games: GAMES_KEY } as const;
+const KEYS = { progress: 'gc-progress', me: 'gc-me', stats: 'gc-stats', games: GAMES_KEY, recaps: RECAP_KEY } as const;
 /** Kept by older versions of the app, and no longer used. */
 const RETIRED = ['gc-seasons'];
 
 const emptyMe = (): Me => ({ character: { ...defaultCharacter }, customised: false, seen: [], plans: [] });
 const emptyStats = (): Stats => ({ seconds: 0, days: {}, answeredDays: [], counts: {} });
-const empty = (): Record_ => ({ progress: {}, me: emptyMe(), stats: emptyStats(), games: emptyGames() });
+const empty = (): Record_ => ({ progress: {}, me: emptyMe(), stats: emptyStats(), games: emptyGames(), recaps: emptyRecaps() });
 
 let record: Record_ = empty();
 let ready = false;
@@ -119,6 +121,7 @@ function clean(saved: Partial<Record<keyof Record_, unknown>>): Record_ {
   const stats = saved.stats as Partial<Stats> | undefined;
   if (stats && typeof stats === 'object') out.stats = { ...out.stats, ...stats };
   out.games = cleanGames(saved.games);
+  out.recaps = cleanRecaps(saved.recaps);
   return out;
 }
 
@@ -212,11 +215,21 @@ export function saveGames(games: GamesRecord) {
 /** An answer is final: once one is saved for a question it is never replaced. Returns false if there was one already. */
 export function recordAnswer(id: string, answer: Answer): boolean {
   if (record.progress[id]) return false;
-  record = { ...record, progress: { ...record.progress, [id]: answer }, stats: withAnswerToday() };
+  record = { ...record, progress: { ...record.progress, [id]: answer }, stats: withAnswerToday(), recaps: answeredFirst(record.recaps, id, answer.call, dayKey()) };
   save('progress');
+  save('recaps');
   save('stats');
   emit();
   return true;
+}
+
+/** A question that came back in a recap: how it went, and whether it was the last of them. The first answer stays as it is. */
+export function recordAgain(id: string, before: Call, call: Call, last: boolean) {
+  const recaps = answeredAgain(record.recaps, id, before, call, dayKey());
+  record = { ...record, recaps: last ? finishedRecap(recaps, dayKey()) : recaps, stats: withAnswerToday() };
+  save('recaps');
+  save('stats');
+  emit();
 }
 
 export const hasRestored = () => restored;
@@ -238,8 +251,9 @@ export function mergeAnswers(answers: Record<string, Answer>) {
 export function clearAnswers(ids: string[]) {
   const progress = { ...record.progress };
   for (const id of ids) delete progress[id];
-  record = { ...record, progress };
+  record = { ...record, progress, recaps: forgotten(record.recaps, ids) };
   save('progress');
+  save('recaps');
   emit();
 }
 
@@ -298,12 +312,12 @@ export function learningDays(stats = record.stats): Set<string> {
 
 export const habitsDone = (me = record.me) => me.plans.filter((plan) => plan.status === 'done').length;
 
-/** Every point earned: one amount per answer, a bonus for each finished module, and one for each habit tried and daily mix finished. */
+/** Every point earned: one amount per answer, a bonus for each finished module, and one for each habit tried, daily mix, weekly challenge and recap finished. */
 export function pointsEarned(modules: ModuleIds, r = record): number {
   let points = 0;
   for (const answer of Object.values(r.progress)) points += POINTS[answer.call];
   for (const state of moduleStates(modules, r.progress)) if (state.complete) points += POINTS.moduleComplete;
-  return points + habitsDone(r.me) * POINTS.followThrough + r.games.mixes.length * POINTS.dailyMix + Object.keys(r.games.challenges).length * POINTS.weeklyChallenge;
+  return points + habitsDone(r.me) * POINTS.followThrough + r.games.mixes.length * POINTS.dailyMix + Object.keys(r.games.challenges).length * POINTS.weeklyChallenge + r.recaps.days.length * POINTS.recap;
 }
 
 export function factsOf(modules: ModuleIds, r = record): Facts {

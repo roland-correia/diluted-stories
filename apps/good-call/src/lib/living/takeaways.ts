@@ -82,4 +82,16 @@ export const livingTakeaways: Record<string, Takeaways> = {
     words: [word('Climate', 'What the weather is usually like in a place, over about 30 years.'), word('Greenhouse gas', 'A gas that keeps heat in, such as carbon dioxide or methane.'), word('Greenwashing', 'Making something sound better for the planet than it is.')],
     learned: [from('so-much-for-warming', 'Weather is today. Climate is 30 years.'), from('three-videos-later', 'Do one thing, with someone.'), from('kind-to-the-planet', 'Ask what "eco-friendly" means.')],
   },
+  'arriving/papers': {
+    words: [word('eVisa', 'A record of your visa, kept online instead of on a card.'), word('Share code', 'A code that lets somebody check what you\'re allowed to do in the UK.'), word('National Insurance number', 'Your own number for tax and pensions. You keep it for life.')],
+    learned: [from('a-passport-and-no-card', 'Use a share code to show that you can work.'), from('you-start-on-monday', 'You can start work before your National Insurance number comes.'), from('just-this-once', 'Every week is counted on its own. Know your limit.')],
+  },
+  'arriving/bills': {
+    words: [word('Council Tax', 'What homes pay towards local services, such as bins and libraries.'), word('Meter reading', 'The number on a gas or electricity meter. It shows how much has been used.'), word('SIM-only', 'Paying for calls and data, without paying for a phone as well.')],
+    learned: [from('four-students-one-bill', 'All students? Tell the council, and prove it.'), from('somebody-elses-winter', 'Photograph the meters before you unpack.'), from('every-april', 'Look at the whole price, not at the month.')],
+  },
+  'arriving/home': {
+    words: [word('Homesick', 'Sad because you miss home.'), word('Culture shock', 'Feeling lost or worn out because everything works in a different way.')],
+    learned: [from('crying-most-evenings', 'Missing home doesn\'t mean that you chose wrong.'), from('it-all-tastes-of-nothing', 'Bring a bit of home with you, and share it.'), from('we-must-have-you-round', 'Every place has rules that nobody writes down. Ask.')],
+  },
 };

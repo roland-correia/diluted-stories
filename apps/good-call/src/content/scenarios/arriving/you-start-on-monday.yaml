@@ -1,0 +1,21 @@
+set: arriving
+category: papers
+order: 2
+minAge: 16
+title: "You start on Monday"
+topic: "A National Insurance number"
+draft: false
+scene: desk
+situation: "Your first job in the UK starts on Monday. You have the right to work here, but you don't have a National Insurance number yet. It can take four weeks."
+question: "What is the best call?"
+options:
+  - text: "Ask them to move your first day."
+    call: okay
+    why: "They might say yes, but you'd lose weeks of pay for no reason. You don't need the number to start."
+  - text: "Use your cousin's number for now."
+    call: risky
+    why: "Your tax would go on their record, and you could both be in real trouble. Each number belongs to one person."
+  - text: "Apply online today, start on Monday, and give them the number when it comes."
+    call: best
+    why: "You can start without it, as long as you can prove that you're allowed to work here. It's yours for life, so you only do this once."
+principle: "You need the right to work to start. The number can follow."

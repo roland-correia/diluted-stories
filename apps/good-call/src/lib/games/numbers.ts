@@ -3,19 +3,8 @@
 // Money is worked out in pence, so nothing is ever rounded.
 
 import type { Random } from './random';
+import { comma } from './say';
 import type { ChoiceQuestion, GameId, Level, Option, Table } from './types';
-
-export const numberSkills: Record<string, string> = {
-  percent: 'Percentages of an amount',
-  mean: 'Averages',
-  pay: 'Hours and pay',
-  ratio: 'Ratios',
-  change: 'Percentage change',
-  unit: 'Best value',
-  target: 'Hitting an average',
-  reverse: 'Working backwards',
-  each: 'Fair comparisons',
-};
 
 export const numberLevels: Record<Level, string[]> = {
   1: ['percent', 'mean', 'pay', 'ratio'],
@@ -23,7 +12,6 @@ export const numberLevels: Record<Level, string[]> = {
   3: ['reverse', 'each', 'target', 'change'],
 };
 
-export const comma = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 /** Pence as pounds: £12 or £12.50. */
 export const pounds = (pence: number) => `£${comma(Math.floor(pence / 100))}${pence % 100 ? `.${String(pence % 100).padStart(2, '0')}` : ''}`;
 const tidy = (n: number) => String(Math.round(n * 10) / 10);

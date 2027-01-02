@@ -1,0 +1,21 @@
+set: growing
+category: changes
+order: 4
+minAge: 13
+title: "A quiet word after PE"
+topic: "Sweat and smell"
+draft: false
+scene: gym
+situation: "After PE, a friend tells you quietly that you smell a bit."
+question: "What is the best call?"
+options:
+  - text: "Thank them. Wash every day with soap and water, and put clean clothes on."
+    call: best
+    why: "You sweat more during puberty, so what worked last year may not now. Soap and water is enough. Deodorant helps some people later in the day."
+  - text: "Spray plenty of something strong on top."
+    call: okay
+    why: "It covers it for an hour. The sweat is still there on your skin and your clothes, so wash first."
+  - text: "Stop doing PE, so that it can't happen again."
+    call: risky
+    why: "You'd lose the sport, and you'd still sweat on the bus. This one is easy to fix."
+principle: "A friend who tells you quietly is a good friend."
