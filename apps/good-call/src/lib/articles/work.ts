@@ -529,7 +529,7 @@ export const work: Article[] = [
     icon: 'mend',
     title: 'Not the results you wanted? What to do next',
     summary: 'It feels as if everything has ended. It hasn\'t. What you can do today for GCSEs, A levels and BTECs, and what can wait until next week.',
-    also: 'failed exams resit resits retake clearing remark appeal grades gcse a level',
+    also: 'results day failed exams resit resits retake clearing remark appeal grades gcse a level',
     spaces: ['work'],
     minAge: 13,
     published: day,

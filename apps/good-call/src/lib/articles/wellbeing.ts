@@ -136,7 +136,7 @@ export const wellbeing: Article[] = [
   },
   {
     id: 'a-friend-who-is-struggling',
-    icon: 'cloud',
+    icon: 'ask',
     title: 'When a friend isn\'t all right: how to ask, and how to listen',
     summary: 'You can\'t fix it for them, and you don\'t have to. Listening well is a real help. So is knowing when to bring somebody else in.',
     spaces: ['wellbeing', 'relationships', 'parenting'],
