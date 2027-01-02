@@ -204,6 +204,16 @@ export const stages: Stage[] = [
     changed: 'A few days after a module, three of its questions come back for two minutes. There are four new groups: friendship, growing up, arriving in the UK and clear thinking, and Dating now covers break-ups and control. Two new games are about telling love from control, and finding the weak spot in an argument. Money has a group on sending things back, missing parcels and subscriptions, and first aid covers seizures, allergies and fainting.',
     why: 'People forget most of what they read once. Trying to remember it a few days later is one of the best-tested ways to keep it. The new groups are about things that many people look up alone: a first period, a friend who has gone quiet, a partner who checks the phone. We typed 273 everyday searches, and wrote something for many of the ones that found nothing. Periods and control never show on Home afterwards, as somebody else may pick the phone up.',
   },
+  {
+    date: '2027-01-02',
+    title: 'Brains, and small first steps',
+    shots: [
+      { file: 'm22-brains', alt: 'The Brains group in Wellbeing, with a pink and green brain, and modules on ADHD, autism, dyslexia, dyspraxia, answers and support.' },
+      { file: 'm22-steps', alt: 'The Steps game: you keep picking up your phone during homework, and there are three things that you could do now.' },
+    ],
+    changed: 'A new group, Brains, is about ADHD, autism, dyslexia and dyspraxia: what helps, how to find out, and how to ask for support. Study now covers notes and essays, and Online covers passwords, hacked accounts and lost phones. Living covers ears and eyes, cleaning and pests. Steps is a new game about starting something that feels too big.',
+    why: 'Good Call was made to be easy for everybody to read, but it said very little to people whose brains work differently. Waiting for an answer can take years, so each module starts with what you can try today, and with who to ask for help now. We write about differences, and not about faults. Nothing in this group shows on Home afterwards, in case somebody else is looking.',
+  },
 ];
 
 export const lessons: { title: string; text: string }[] = [
