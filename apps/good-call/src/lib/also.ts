@@ -131,7 +131,7 @@ export const also: Record<string, string> = {
   'friendship/meeting': 'making friends new school freshers shy lonely nobody small talk conversation social anxiety',
   'friendship/rows': 'argument argue fight fell falling out apologise sorry secret gossip drama conflict',
   'friendship/distance': 'left out excluded fomo drifting growing apart lost touch fake friends toxic used ignored',
-  'dating/endings': 'breakup break up broken heart heartbreak ex dumped split divorce moving on getting over',
+  'dating/endings': 'breakup break up broken heart heartbreak ex dumped split moving on getting over',
   'dating/control': 'controlling boyfriend girlfriend husband wife toxic red flags jealous jealousy possessive abusive coercive gaslighting',
   'growing/changes': 'puberty growing up body hair voice breaking hormones erection wet dream breasts sweat smell deodorant late early',
   'growing/periods': 'period pads tampon tampons menstruation menstrual cramps pms endometriosis sanitary towels pcos first',

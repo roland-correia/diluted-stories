@@ -663,15 +663,15 @@ export function Disclosure({ summary, children, open: initial = false }: { summa
   );
 }
 
-/** The website's list with a tick before each item, or with `plain`, a dot. */
-export function Ticks({ items, plain }: { items: string[]; plain?: boolean }) {
+/** The website's list with a tick before each item, or with `plain` a dot, or with `never` a cross. */
+export function Ticks({ items, plain, never }: { items: string[]; plain?: boolean; never?: boolean }) {
   const t = useTheme();
   return (
     <View style={{ gap: 10 }}>
       {items.map((item) => (
         <View key={item} style={{ flexDirection: 'row', gap: 11 }}>
-          <T w={800} color={t.accent}>
-            {plain ? '•' : '✓'}
+          <T w={800} color={never ? t.risky.ink : plain ? t.muted : t.accent} importantForAccessibility="no">
+            {never ? '×' : plain ? '•' : '✓'}
           </T>
           <Inset less={t.rem * 1.9}>
             <T reading style={{ flex: 1 }}>

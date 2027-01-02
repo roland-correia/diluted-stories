@@ -123,6 +123,7 @@ export const relationshipsLessons: Record<string, Lesson> = {
       },
       {
         heading: 'Signs to look for',
+        mark: 'dot',
         items: ['They come between you and your friends or family', 'They check your phone, or want to know where you are all the time', 'They decide what you wear, who you see or what you spend', 'They put you down, and then say that you\'re too sensitive', 'You\'re careful all the time, so that they don\'t get angry'],
         after: 'One of them, once, may be a bad day. Look for a pattern. In England and Wales, controlling a partner again and again can be a crime.',
       },

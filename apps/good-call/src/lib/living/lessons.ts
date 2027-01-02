@@ -110,6 +110,7 @@ export const livingLessons: Record<string, Lesson> = {
       },
       {
         heading: 'Always 999',
+        mark: 'dot',
         items: ['Chest pain that doesn\'t go away.', 'A face that drops on one side, a weak arm, or muddled speech.', 'Somebody who isn\'t breathing, or won\'t wake up.', 'Heavy bleeding that won\'t stop.', 'A stiff neck, or a rash that doesn\'t fade when you press it.'],
       },
       {
@@ -661,6 +662,7 @@ export const livingLessons: Record<string, Lesson> = {
     sections: [
       {
         heading: 'Never mix bleach with',
+        mark: 'no',
         items: ['Toilet cleaner, drain cleaner or anything for limescale', 'Vinegar', 'Anything with ammonia in it, like some glass cleaners', 'Any other cleaning product'],
         after: 'Breathed some in? Get into fresh air, and call 111. If it\'s hard to breathe, call 999.',
       },

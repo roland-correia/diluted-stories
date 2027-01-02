@@ -327,7 +327,7 @@ export function StepLearn({ section }: { section: LessonSection }) {
         </View>
       ) : null}
       {section.items && !quotes && !selfCheck ? (
-        <Ticks items={section.items} />
+        <Ticks items={section.items} plain={section.mark === 'dot'} never={section.mark === 'no'} />
       ) : null}
       {section.after ? (
         <View style={{ paddingVertical: 13, paddingHorizontal: t.rem * 0.9, borderRadius: 18, backgroundColor: t.surface2 }}>

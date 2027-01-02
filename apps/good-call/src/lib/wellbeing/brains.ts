@@ -91,6 +91,7 @@ export const brainsLessons: Record<string, Lesson> = {
       },
       {
         heading: 'It isn\'t only reading',
+        mark: 'dot',
         items: ['Remembering things in order', 'Planning, and managing your time', 'Telling left from right', 'Numbers'],
         after: 'It can touch all of these. Lots of dyslexic people are also good at explaining things, and at solving problems.',
       },

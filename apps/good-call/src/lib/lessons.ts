@@ -30,6 +30,11 @@ export interface LessonSection {
   /** Points with a bold lead-in: "Your brain is biased." then the rest. */
   points?: { term: string; text: string }[];
   items?: string[];
+  /**
+   * What is beside each item: a tick, unless it says otherwise. A tick says "do this", so signs,
+   * symptoms and facts get a dot, and what is never right gets a cross.
+   */
+  mark?: 'dot' | 'no';
   /** Pictures with a name and a few words each: signs, lights and crossings (src/lib/driving/pictures.ts). */
   pictures?: { art: string; term: string; text: string }[];
   /** A self-check: the items get boxes to tick, kept on screen only. (With `points`, it changes nothing.) */
@@ -315,6 +320,7 @@ export const lessons: Record<string, Lesson> = {
     sections: [
       {
         heading: "What's on your file?",
+        mark: 'dot',
         items: ['Where you live, and where you lived before.', "If you're registered to vote.", 'The accounts that you have, and if you pay on time.', 'People that you share an account or a loan with.', 'Who has looked you up in the last year.'],
         after: 'Three companies keep one on you: Experian, Equifax and TransUnion. Most things stay on it for six years.',
       },
@@ -1000,6 +1006,7 @@ export const lessons: Record<string, Lesson> = {
     sections: [
       {
         heading: 'Behaviours that cross the line',
+        mark: 'no',
         items: [
           'Staring, or looking her up and down.',
           'Comments about her body, even "compliments" from a stranger.',
@@ -1286,6 +1293,7 @@ export const lessons: Record<string, Lesson> = {
     sections: [
       {
         heading: 'Stop for a second if it',
+        mark: 'dot',
         items: ['Makes you furious, or delighted.', 'Is happening right now, and nobody official has said so.', 'Asks you to share it.', 'Has no name, no date and no link.'],
       },
       {
@@ -1660,6 +1668,7 @@ export const lessons: Record<string, Lesson> = {
     sections: [
       {
         heading: 'What it learns from',
+        mark: 'dot',
         items: ['What you watch, and how much of it.', 'What you watch twice.', 'What you like, save, share and comment on, even if the comment is angry.', 'What you skip, and what you say you\'re not interested in.'],
       },
       {
@@ -1706,6 +1715,7 @@ export const lessons: Record<string, Lesson> = {
       },
       {
         heading: 'More likely to be fake',
+        mark: 'no',
         items: ['Lots of five stars in the same few days.', 'The same phrases, again and again.', 'All praise and no detail.', 'The review is about a different product.'],
         after: "In the UK, it's against the law to post fake reviews, or to hide that a review was paid for.",
       },
@@ -1851,6 +1861,7 @@ export const lessons: Record<string, Lesson> = {
       },
       {
         heading: 'The law in the UK',
+        mark: 'dot',
         items: ['It is illegal to sell vapes or alcohol to anyone under 18.', 'Having illegal drugs on you is a crime.', 'Giving or sharing them is a more serious one, even if no money changes hands.'],
       },
       {
@@ -1914,6 +1925,7 @@ export const lessons: Record<string, Lesson> = {
     sections: [
       {
         heading: 'What to look out for',
+        mark: 'dot',
         items: ['They stop coming to things they used to like', "They seem very tired, sad or angry, and it doesn't lift", 'They stop answering, or only answer late at night', "They say things such as \"What's the point?\""],
         after: "None of these proves anything. They're a reason to ask.",
       },
@@ -2031,6 +2043,7 @@ export const lessons: Record<string, Lesson> = {
       },
       {
         heading: 'Go to hospital, or call 999, if it is',
+        mark: 'dot',
         items: ['Large or deep', 'On the face, or between the legs', 'From a chemical, or from electricity'],
         after: "Not sure? In the UK, call 111. No ice, no butter, no cream and no popping blisters.",
       },
@@ -2056,6 +2069,7 @@ export const lessons: Record<string, Lesson> = {
       },
       {
         heading: 'Signs it is taking over',
+        mark: 'dot',
         items: ['Spending more than you can afford to lose', 'Betting more to win back what you lost', 'Borrowing or selling things to bet', 'Hiding it, or feeling guilty about it'],
         after: 'In the UK, you have to be 18 to bet. The National Gambling Helpline is free, day and night, for you or for anyone in your family: 0808 8020 133.',
       },

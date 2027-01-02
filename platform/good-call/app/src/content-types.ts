@@ -63,6 +63,7 @@ export interface LessonSection {
   /** Pictures by name (the website's src/lib/driving/pictures.ts). */
   pictures?: { art: string; term: string; text: string }[];
   items?: string[];
+  mark?: 'dot' | 'no';
   ordered?: boolean;
   after?: string;
 }

@@ -328,6 +328,7 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 .ticks li::before { content: '\2713'; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
 /* For what is not so, not covered or still to come, where a tick would say the opposite. */
 .ticks.plain li::before { content: '\2022'; left: 0.3rem; color: var(--muted); }
+.ticks.never li::before { content: '\00d7'; left: 0.1rem; color: var(--risky-ink); }
 
 .support { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
 .support summary { display: flex; align-items: center; justify-content: space-between; min-height: 3.3rem; padding: 0.65rem 0.9rem; font-weight: 700; cursor: pointer; list-style: none; }

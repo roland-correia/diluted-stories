@@ -78,6 +78,7 @@ test('everyday words find the right thing', () => {
     'how to write a cv': 'applying/cvs',
     'cover letter': 'applying/letters',
     // Brains, and the newer modules in Online, Study, Health and House.
+    divorce: 'talking/separation', 'parents splitting up': 'talking/separation', snoring: 'body/sleep', 'maternity leave': 'sexism/work', 'imposter syndrome': 'mind/thoughts',
     autism: 'brains/autism', 'sensory overload': 'brains/autism', dyslexic: 'brains/dyslexia', clumsy: 'brains/dyspraxia', 'am i autistic': 'brains/answers', senco: 'brains/support',
     'password manager': 'online/accounts', 'note taking': 'study/notes', plagiarism: 'study/essays', tinnitus: 'health/senses', 'eye test': 'health/senses', bleach: 'house/cleaning', 'bed bugs': 'house/pests', 'mice in flat': 'house/pests',
     reference: 'applying/references',

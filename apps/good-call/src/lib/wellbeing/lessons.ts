@@ -32,6 +32,7 @@ export const wellbeingLessons: Record<string, Lesson> = {
       },
       {
         heading: 'See a doctor if',
+        mark: 'dot',
         items: ['It started before you were 8', 'Nothing has started by the time you\'re 15', 'Something hurts, itches or worries you'],
         after: 'It\'s usually nothing. You can go on your own, and you can write it down instead of saying it.',
       },
@@ -69,6 +70,7 @@ export const wellbeingLessons: Record<string, Lesson> = {
       },
       {
         heading: 'See a doctor if',
+        mark: 'dot',
         items: ['It stops you going to school, to work or out', 'You change your pad or tampon every hour or two', 'It lasts for more than 7 days', 'You bleed between periods'],
         after: 'If you suddenly feel ill with a tampon or a cup in, take it out, ring 111 and tell them. In an emergency, ring 999.',
       },
@@ -118,6 +120,7 @@ export const wellbeingLessons: Record<string, Lesson> = {
       },
       {
         heading: 'See a GP about',
+        mark: 'dot',
         items: ['A new lump or swelling.', 'A change in size, shape or skin.', 'An ache or a pain that doesn\'t go away.', 'Anything that isn\'t normal for you.'],
         after: 'Most of the time, it\'s something harmless. If it isn\'t, finding it early makes it easier to treat.',
       },
@@ -192,6 +195,7 @@ export const wellbeingLessons: Record<string, Lesson> = {
     sections: [
       {
         heading: 'It\'s an emergency if',
+        mark: 'dot',
         items: ['Their lips, tongue or throat swell up.', 'They wheeze, or struggle to breathe or swallow.', 'They go pale, blue or grey, or feel cold.', 'They\'re suddenly dizzy or confused, or they faint.'],
         after: 'They may have an itchy rash too. Not everybody does. On darker skin, look for a change of colour on the palms of their hands.',
       },
@@ -234,8 +238,8 @@ export const wellbeingLessons: Record<string, Lesson> = {
     opener: ['When parents split up, a lot changes at once.', 'It isn\'t your fault, and it isn\'t your job to fix it.'],
     sections: [
       {
-        heading: 'What isn\'t your job',
-        items: ['Taking sides.', 'Passing on messages.', 'Keeping a secret for one of them.', 'Looking after how they feel.'],
+        heading: 'What you\'re allowed to do',
+        items: ['Love both of them.', 'Say no to passing on messages.', 'Say no to keeping a secret for one of them.', 'Be sad, angry or fine, whatever they feel.'],
         after: 'You can say, "Please talk to each other about that."',
       },
       {

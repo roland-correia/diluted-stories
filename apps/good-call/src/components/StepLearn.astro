@@ -135,7 +135,7 @@ const selfCheck = section.items && section.ordered;
 
   {
     section.items && !quotes && !selfCheck && (
-      <ul class="ticks">
+      <ul class:list={['ticks', { plain: section.mark === 'dot', never: section.mark === 'no' }]}>
         {section.items.map((item) => (
           <li>{item}</li>
         ))}

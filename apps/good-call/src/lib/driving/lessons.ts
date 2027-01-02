@@ -142,6 +142,7 @@ export const drivingLessons: Record<string, Lesson> = {
       },
       {
         heading: 'Slower than the limit',
+        mark: 'dot',
         items: ['Near a school, or an ice cream van', 'In rain, fog, ice or the dark', 'On a bend, or over the top of a hill', 'Where people could step out between parked cars'],
       },
     ],
@@ -295,6 +296,7 @@ export const drivingLessons: Record<string, Lesson> = {
       },
       {
         heading: 'Never here',
+        mark: 'no',
         items: ['Within 10 metres of a junction', 'On a bend, or near the top of a hill', 'Across a dropped kerb', 'At a bus stop', 'On the pavement, in London or Scotland. Anywhere else, think about a wheelchair or a pram'],
       },
       {
@@ -860,6 +862,7 @@ export const drivingLessons: Record<string, Lesson> = {
       },
       {
         heading: 'What eats the battery',
+        mark: 'dot',
         items: ['Speed, more than anything else', 'Cold weather', 'The heater. Heated seats use much less', 'A roof box, or a heavy load'],
       },
       {
@@ -890,6 +893,7 @@ export const drivingLessons: Record<string, Lesson> = {
       },
       {
         heading: 'What you need to keep it going',
+        mark: 'dot',
         items: ['Petrol, diesel or electricity', 'A service, about once a year', 'Tyres and brakes, as they wear out', 'Parking', 'Something put by for the day it goes wrong'],
       },
       {

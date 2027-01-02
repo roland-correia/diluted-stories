@@ -63,3 +63,20 @@ test('nothing is called a course: there are spaces, and modules in them', () => 
   ].filter(Boolean);
   for (const text of shown) assert.ok(!/\b(this|a|the|each|every|whole|next|first) course\b|\bepisodes?\b/i.test(text), text);
 });
+
+test('a list is ticked only if its items are things to do', async () => {
+  const { lessons } = await lib('lessons.ts');
+  // A tick beside "Vinegar" under "Never mix bleach with" says the opposite of what it means.
+  const not = /^never\b|n't allowed|cross the line|be fake/i;
+  const fact = /\bsigns\b|^see a (doctor|gp)|emergency if|call 999|^always 999|look out for/i;
+  let marked = 0;
+  for (const [key, lesson] of Object.entries(lessons) as [string, any][]) {
+    for (const section of lesson.sections) {
+      if (!section.items || section.ordered) continue;
+      if (not.test(section.heading)) assert.equal(section.mark, 'no', `${key}: ${section.heading}`);
+      else if (fact.test(section.heading)) assert.equal(section.mark, 'dot', `${key}: ${section.heading}`);
+      if (section.mark) marked++;
+    }
+  }
+  assert.ok(marked >= 24, `${marked} lists have a mark of their own`);
+});
