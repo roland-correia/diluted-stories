@@ -294,7 +294,7 @@ export const categories: Record<SetId, Record<string, Category>> = {
   study: {
     revision: { name: 'Revision', full: 'Ways to revise that work', blurb: 'What works, and what only feels like it' },
     focus: { name: 'Focus', full: 'Getting started, phones and breaks', blurb: 'Getting started, phones and breaks' },
-    notes: { name: 'Notes', full: 'Taking notes that you can use later', blurb: 'Notes that you can use later' },
+    notes: { name: 'Notes', full: 'Taking notes that you can use later', blurb: 'Ones that you can use later' },
     essays: { name: 'Essays', full: 'Planning an essay, and saying where things came from', blurb: 'Plan it, write it, and say who said it' },
     exams: { name: 'Exams', full: 'Nerves, sleep and the day itself', blurb: 'Nerves, sleep and the day itself' },
     talks: { name: 'Talks', full: 'Speaking to a class or a group', blurb: 'Speaking to a room' },
@@ -391,7 +391,7 @@ export const categories: Record<SetId, Record<string, Category>> = {
     gas: { name: 'Gas', full: 'Gas leaks and carbon monoxide', blurb: 'Leaks, and the gas you can\'t smell' },
     fire: { name: 'Fire', full: 'Smoke alarms, sockets, batteries and a way out', blurb: 'Alarms, sockets and batteries' },
     cleaning: { name: 'Cleaning', full: 'Cleaning safely: bleach, labels and accidents', blurb: 'Bleach, labels and accidents' },
-    pests: { name: 'Pests', full: 'Bedbugs, mice and who has to deal with them', blurb: 'Bedbugs, mice, and whose job it is' },
+    pests: { name: 'Pests', full: 'Bedbugs, mice and who has to deal with them', blurb: 'Bedbugs, mice, and who pays' },
   },
   travel: {
     passport: { name: 'Passports', full: 'Passports: dates, names and websites that overcharge', blurb: 'Dates, names and costly websites' },

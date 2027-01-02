@@ -4,7 +4,7 @@
 import { sets } from '../site';
 import type { SpaceId } from '../spaces';
 import {
-  budgetSkills, chartsSkills, checkSkills, codeSkills, customerSkills, dealSkills, detectiveSkills, emailSkills, fairnessSkills, flagsSkills, flawsSkills, founderSkills, fridgeSkills, handoverSkills, hazardsSkills, headlinesSkills, inboxSkills, interviewSkills, labelsSkills, numberSkills, oddsSkills, patternSkills, payslipSkills, pitchSkills, prioritySkills, profitSkills, readingSkills, reframeSkills, repairsSkills, rescueSkills, rotaSkills, safetySkills, signalSkills, signsSkills, stoppingSkills, storySkills, theorySkills, tradesSkills, upkeepSkills, wattSkills,
+  budgetSkills, chartsSkills, checkSkills, codeSkills, customerSkills, dealSkills, detectiveSkills, emailSkills, fairnessSkills, flagsSkills, flawsSkills, founderSkills, fridgeSkills, handoverSkills, hazardsSkills, headlinesSkills, inboxSkills, interviewSkills, labelsSkills, numberSkills, oddsSkills, patternSkills, payslipSkills, pitchSkills, prioritySkills, profitSkills, readingSkills, reframeSkills, repairsSkills, rescueSkills, rotaSkills, safetySkills, signalSkills, signsSkills, stepsSkills, stoppingSkills, storySkills, theorySkills, tradesSkills, upkeepSkills, wattSkills,
 } from './skills';
 import type { GameId, Level } from './types';
 import { isWords } from './words';
@@ -381,6 +381,25 @@ export const games: Game[] = [
       { name: 'St John Ambulance, First aid advice', url: 'https://www.sja.org.uk/first-aid-advice/' },
       { name: 'London Fire Brigade, Water survival and rescue', url: 'https://www.london-fire.gov.uk/safety/water-safety/survival-and-rescue' },
       { name: 'NHS, Burns and scalds', url: 'https://www.nhs.uk/conditions/burns-and-scalds/' },
+    ],
+  },
+  {
+    id: 'steps',
+    name: 'Steps',
+    space: 'wellbeing',
+    added: '2027-01-02',
+    blurb: 'A big job, and you can\'t start. Find the first small step.',
+    why: 'When something is too big to start, you can cut it down. In studies, people who had decided when and where to act were more likely to begin.',
+    tips: ['Make the first step so small that it feels silly.', 'Say when, where, and for how long.', 'Ask what can\'t be done until something else is.'],
+    module: 'brains/adhd',
+    icon: '<path d="M4 20h5v-4.5h5V11h5V6.5h1.5"/><path d="M5.5 11.5L11 6M7.5 5.8H11.2v3.7"/>',
+    skills: stepsSkills,
+    round: 5,
+    seconds: 45,
+    sources: [
+      { name: 'NHS, ADHD in children and young people', url: 'https://www.nhs.uk/conditions/adhd-children-teenagers/' },
+      { name: 'NHS, Solving problems', url: 'https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/problem-solving/' },
+      { name: 'National Cancer Institute, Implementation intentions: what the studies found', url: 'https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions' },
     ],
   },
   words('wellbeing', WORDS_ICON),

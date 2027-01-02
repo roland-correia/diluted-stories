@@ -87,6 +87,7 @@ export const brainsLessons: Record<string, Lesson> = {
             ['Something important', 'Ask somebody to read it before you send it.'],
           ],
         },
+        after: 'You can do some of this here too. Press "Aa" at the top for bigger letters, more space and other backgrounds.',
       },
       {
         heading: 'It isn\'t only reading',

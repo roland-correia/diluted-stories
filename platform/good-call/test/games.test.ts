@@ -796,7 +796,7 @@ test('written questions: ids are unique, one best answer, and every option has a
     }
   }
   // The best answer is not always in the same place.
-  for (const game of ['customers', 'emails', 'signals', 'safety', 'fairness', 'flaws', 'reframe', 'founder', 'labels', 'headlines', 'theory', 'signs', 'pitch', 'priority', 'repairs', 'hazards', 'stories']) {
+  for (const game of ['customers', 'emails', 'signals', 'safety', 'fairness', 'flaws', 'reframe', 'founder', 'labels', 'headlines', 'theory', 'signs', 'pitch', 'priority', 'repairs', 'hazards', 'stories', 'steps']) {
     const choices = g.written[game].flatMap((w: any) => ['a', 'b', 'c', 'd', 'e', 'f'].map((s) => w.build(s))).filter((q: any) => q.kind === 'choice');
     const at = [0, 1, 2].map((i) => choices.filter((q: any) => q.options[i].call === 'best').length);
     assert.ok(Math.min(...at) > choices.length / 6, `${game}: best answers by place: ${at}`);

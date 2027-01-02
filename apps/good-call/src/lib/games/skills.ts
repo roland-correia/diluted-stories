@@ -157,6 +157,13 @@ export const rescueSkills: Record<string, string> = {
   spot: 'Knowing the signs',
 };
 
+export const stepsSkills: Record<string, string> = {
+  size: 'Small enough to start',
+  when: 'When and where',
+  order: 'What comes first',
+  stuck: 'Getting unstuck',
+};
+
 export const storySkills: Record<string, string> = {
   money: 'Making money last',
   health: 'Looking after yourself',
