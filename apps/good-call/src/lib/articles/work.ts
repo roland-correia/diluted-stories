@@ -34,10 +34,10 @@ export const work: Article[] = [
       },
       {
         heading: 'Not dated yet',
-        text: ['People on zero-hours and low-hours contracts will get a right to guaranteed hours if they want them, fair notice of shifts, and pay when a shift is cancelled or cut short. The government has not said when.'],
+        text: ['People on zero-hours and low-hours contracts will get a right to guaranteed hours if they want them, fair notice of shifts, and pay when a shift is cancelled or cut short. The government hasn\'t said when.'],
       },
       {
-        heading: 'What has not changed',
+        heading: 'What hasn\'t changed',
         text: [
           'Some reasons for dismissing someone are unfair from the first day, such as being pregnant. Discrimination is against the law from the first day too, and when you apply.',
           'These changes are for England, Scotland and Wales. Northern Ireland makes its own employment law, though the minimum wage is the same across the UK.',
@@ -45,7 +45,7 @@ export const work: Article[] = [
       },
       {
         heading: 'If it happens to you',
-        text: ['Ask for the reason in writing and note the date. For most problems since 1 October 2026 you have six months, less a day, to start a claim. Talking to your employer does not stop that clock. Ring Acas early, on 0300 123 1100. It is free.'],
+        text: ['Ask for the reason in writing and note the date. For most problems since 1 October 2026 you have six months, less a day, to start a claim. Talking to your employer doesn\'t stop that clock. Ring Acas early, on 0300 123 1100. It is free.'],
       },
     ],
     sources: [
@@ -85,7 +85,7 @@ export const work: Article[] = [
       },
       {
         heading: 'English and maths',
-        text: ['If you do not have a grade 4 in English or maths, your school or college helps you keep working on it as part of your studies. Each school and college decides what grades it asks for, so look before you apply.'],
+        text: ['If you don\'t have a grade 4 in English or maths, your school or college helps you keep working on it as part of your studies. Each school and college decides what grades it asks for, so look before you apply.'],
       },
       {
         heading: 'Help with the cost',
@@ -93,8 +93,8 @@ export const work: Article[] = [
       },
       {
         heading: 'Choosing well',
-        dos: ['Go to open days, even for places you are not sure about.', 'Ask what people went on to do afterwards.', 'Apply for more than one thing.'],
-        donts: ['Do not choose something only because your friends have.', 'Do not keep quiet if it turns out to be wrong for you. Ask early about changing.'],
+        dos: ['Go to open days, even for places you aren\'t sure about.', 'Ask what people went on to do afterwards.', 'Apply for more than one thing.'],
+        donts: ['Don\'t choose something only because your friends have.', 'Don\'t keep quiet if it turns out to be wrong for you. Ask early about changing.'],
       },
     ],
     sources: [
@@ -137,7 +137,7 @@ export const work: Article[] = [
       },
       {
         heading: 'Leave these off',
-        text: ['Your age, date of birth, nationality and whether you are married. An employer does not need them to decide whether to interview you.'],
+        text: ['Your age, date of birth, nationality and whether you are married. An employer doesn\'t need them to decide whether to interview you.'],
       },
       {
         heading: 'Getting past the software',
@@ -146,7 +146,7 @@ export const work: Article[] = [
       {
         heading: 'Before you send it',
         dos: ['Keep it to two pages at most. One is fine.', 'Change it for each job, using words from the advert.', 'Ask someone to read it and look for mistakes.'],
-        donts: ['Do not use tables, text boxes or photos.', 'Do not claim anything you could not talk about in an interview.', 'Do not let AI fill in facts about you. It makes things up.'],
+        donts: ['Don\'t use tables, text boxes or photos.', 'Don\'t claim anything you couldn\'t talk about in an interview.', 'Don\'t let AI fill in facts about you. It makes things up.'],
       },
     ],
     sources: [
@@ -192,7 +192,7 @@ export const work: Article[] = [
       },
       {
         heading: 'Questions to ask first',
-        list: ['What will I be able to do by the end?', 'When does the training happen, and where?', 'How many of your last apprentices finished, and how many stayed on?', 'What happens at the end? A job afterwards is not guaranteed.'],
+        list: ['What will I be able to do by the end?', 'When does the training happen, and where?', 'How many of your last apprentices finished, and how many stayed on?', 'What happens at the end? A job afterwards isn\'t guaranteed.'],
       },
     ],
     sources: [
@@ -218,7 +218,7 @@ export const work: Article[] = [
         heading: 'How to tell',
         text: ['There is no fixed number of hours in the law. What matters is whether it is really a test of you, or a shift that needed doing. The government gives examples like these.'],
         list: [
-          'Probably does not have to be paid: two hours in a café, with the owner watching how you get on and showing you what to do.',
+          'Probably doesn\'t have to be paid: two hours in a café, with the owner watching how you get on and showing you what to do.',
           'Probably has to be paid: eight hours of moving boxes in a warehouse, left alone until the end.',
           'More than one day: very likely to have to be paid, whatever they call it.',
         ],
@@ -234,7 +234,7 @@ export const work: Article[] = [
       },
       {
         heading: 'If you should have been paid',
-        text: ['Write down the date, your hours and what you did, and keep the messages. Ask for the money in writing. If that does not work, ring Acas on 0300 123 1100 or complain to HMRC through GOV.UK. HMRC looks into every complaint about the minimum wage.'],
+        text: ['Write down the date, your hours and what you did, and keep the messages. Ask for the money in writing. If that doesn\'t work, ring Acas on 0300 123 1100 or complain to HMRC through GOV.UK. HMRC looks into every complaint about the minimum wage.'],
       },
     ],
     sources: [
@@ -263,17 +263,17 @@ export const work: Article[] = [
       },
       {
         heading: 'At any time',
-        text: ['You cannot start before 7am or finish after 7pm, and you need an hour of break if you work more than four hours. These limits apply until you can legally leave school, even if you have turned 16.'],
+        text: ['You can\'t start before 7am or finish after 7pm, and you need an hour of break if you work more than four hours. These limits apply until you can legally leave school, even if you have turned 16.'],
       },
       {
         heading: 'The permit',
-        text: ['Most councils say the employer must get a permit for you. It matters: without one, their insurance may not cover you if you are hurt. Your council also has a list of jobs you cannot do at your age. School work experience does not need a permit.'],
+        text: ['Most councils say the employer must get a permit for you. It matters: without one, their insurance may not cover you if you are hurt. Your council also has a list of jobs you can\'t do at your age. School work experience doesn\'t need a permit.'],
       },
       {
         heading: 'Pay',
         text: [
           'There is no minimum wage until you reach school leaving age, so agree the amount before you start. After that, it is at least £8 an hour at 16 and 17.',
-          'If someone asks you to pay them to start work, or to keep the job secret from home, it is not a real job.',
+          'If someone asks you to pay them to start work, or to keep the job secret from home, it isn\'t a real job.',
         ],
       },
     ],
@@ -301,7 +301,7 @@ export const work: Article[] = [
           'What you want to change, and from when.',
           'Whether you have asked before, and when.',
         ],
-        after: 'You do not have to give a reason. It can help to say how the work will still get done.',
+        after: 'You don\'t have to give a reason. It can help to say how the work will still get done.',
       },
       {
         heading: 'What happens next',
@@ -316,7 +316,7 @@ export const work: Article[] = [
       },
       {
         heading: 'Where it applies',
-        text: ['This is the law in England, Scotland and Wales, and it is for employees. Northern Ireland has its own rules. If you are not sure whether you are an employee, ask Acas on 0300 123 1100.'],
+        text: ['This is the law in England, Scotland and Wales, and it is for employees. Northern Ireland has its own rules. If you aren\'t sure whether you are an employee, ask Acas on 0300 123 1100.'],
       },
     ],
     sources: [
@@ -328,7 +328,7 @@ export const work: Article[] = [
   {
     id: 'disability-confident-badge',
     icon: 'tick',
-    title: 'What a Disability Confident badge tells you, and what it does not',
+    title: 'What a Disability Confident badge tells you, and what it doesn\'t',
     summary: 'The badge shows an employer has signed up to a government scheme. It is a reason to ask good questions, not a promise about the job.',
     spaces: ['work', 'equality'],
     minAge: 13,
@@ -345,9 +345,9 @@ export const work: Article[] = [
       {
         heading: 'What is changing',
         text: [
-          'The scheme is being reformed because disabled people said it was not clear what the badge meant. The changes start on 1 April 2027 and arrive in stages, as each employer renews.',
+          'The scheme is being reformed because disabled people said it wasn\'t clear what the badge meant. The changes start on 1 April 2027 and arrive in stages, as each employer renews.',
           'The levels will be called Foundation, Practitioner and Champion. Employers at the second level will write a progress statement every year, and checks at the third level will be stronger.',
-          'The government says plainly that the badge does not guarantee every disabled person the same experience.',
+          'The government says plainly that the badge doesn\'t guarantee every disabled person the same experience.',
         ],
       },
       {
@@ -356,11 +356,11 @@ export const work: Article[] = [
           'Which level are you, and when did you last renew?',
           'How do I ask for an adjustment at the interview, and who sees my request?',
           'What adjustments have you made for people in this team?',
-          'Who would I talk to if an adjustment was not working?',
+          'Who would I talk to if an adjustment wasn\'t working?',
         ],
       },
       {
-        heading: 'If it does not match what happened to you',
+        heading: 'If it doesn\'t match what happened to you',
         text: ['GOV.UK lists the employers that have joined, and explains how to raise a problem with one. Your rights under the Equality Act apply to every employer in England, Scotland and Wales, with or without a badge. Northern Ireland has its own disability discrimination law.'],
       },
     ],
@@ -383,19 +383,19 @@ export const work: Article[] = [
       {
         heading: 'Reasonable adjustments',
         text: [
-          'If you are disabled, an employer has to make reasonable adjustments so you are not at a disadvantage. That can mean different hours, a piece of equipment, or changing how an interview or test is run. It applies when you are applying as well as once you have the job.',
+          'If you are disabled, an employer has to make reasonable adjustments so you aren\'t at a disadvantage. That can mean different hours, a piece of equipment, or changing how an interview or test is run. It applies when you are applying as well as once you have the job.',
         ],
       },
       {
         heading: 'Access to Work',
         text: [
-          'Access to Work is a government grant for people in England, Scotland and Wales who have a disability or health condition and are in work or about to start. It does not have to be paid back, and it does not affect your other benefits. Northern Ireland has its own scheme.',
-          'It can help pay for things your employer does not have to provide. It cannot be used for the reasonable adjustments your employer must make.',
+          'Access to Work is a government grant for people in England, Scotland and Wales who have a disability or health condition and are in work or about to start. It doesn\'t have to be paid back, and it doesn\'t affect your other benefits. Northern Ireland has its own scheme.',
+          'It can help pay for things your employer doesn\'t have to provide. It can\'t be used for the reasonable adjustments your employer must make.',
         ],
         list: [
           'Special equipment and software',
           'A support worker, such as a British Sign Language interpreter or a job coach',
-          'Travel to and from work, if you cannot use public transport',
+          'Travel to and from work, if you can\'t use public transport',
           'Communication support at a job interview',
           'Support with your mental health at work',
         ],
@@ -436,7 +436,7 @@ export const work: Article[] = [
           'You are asked to pay for a background check, training or equipment.',
           'The pay is high for easy work, such as liking videos or rating products.',
           'They want your bank details or passport before there is a contract.',
-          'They only use a messaging app, and the email address does not match the company.',
+          'They only use a messaging app, and the email address doesn\'t match the company.',
           'You are asked to receive money or parcels and pass them on.',
         ],
       },
@@ -447,11 +447,11 @@ export const work: Article[] = [
           'Ring the company on a number from its website and ask if the job is real.',
           'Ask for the contract in writing before you send any documents.',
         ],
-        donts: ['Do not pay to get a job.', 'Do not let anyone move money through your account.', 'Do not carry on in a chat app because it feels friendly.'],
+        donts: ['Don\'t pay to get a job.', 'Don\'t let anyone move money through your account.', 'Don\'t carry on in a chat app because it feels friendly.'],
       },
       {
         heading: 'Why passing on money is serious',
-        text: ['Moving money for someone else can be money laundering, even if you did not know where it came from. Your account can be closed, and it can lead to prison. If it has already happened, stop, and tell your bank.'],
+        text: ['Moving money for someone else can be money laundering, even if you didn\'t know where it came from. Your account can be closed, and it can lead to prison. If it has already happened, stop, and tell your bank.'],
       },
       {
         heading: 'Where to report it',
@@ -478,11 +478,11 @@ export const work: Article[] = [
         heading: 'Practise the real thing',
         text: [
           'A large review of brain-training studies found that people get better at the exercises they practise. There was less evidence that they improve at similar tasks, and very little that it helps in everyday life.',
-          "So our games copy the real tasks: the questions in employers' tests, checking records, planning a rota, sorting an inbox, answering a customer and building an interview answer. A better score here means you are better at this kind of question. It does not mean you are cleverer, and it does not predict how you will do at work.",
+          "So our games copy the real tasks: the questions in employers' tests, checking records, planning a rota, sorting an inbox, answering a customer and building an interview answer. A better score here means you are better at this kind of question. It doesn't mean you are cleverer, and it doesn't predict how you will do at work.",
         ],
       },
       {
-        heading: 'You do not need hundreds of tests',
+        heading: 'You don\'t need hundreds of tests',
         text: ['Researchers put together 122 studies of people who took the same kind of ability test more than once. Scores went up with practice, but there were no more gains after the third time. Getting used to the questions is useful. After that, spend the time on what you keep getting wrong.'],
       },
       {
@@ -510,7 +510,7 @@ export const work: Article[] = [
           'Ask for adjustments, such as extra time, as soon as you are invited. Disabled candidates can ask for these.',
           'If you are stuck on a question, make your best guess and move on.',
         ],
-        donts: ['Do not leave it all to the night before.', 'Do not use leaked questions, or ask someone else to take the test for you.'],
+        donts: ['Don\'t leave it all to the night before.', 'Don\'t use leaked questions, or ask someone else to take the test for you.'],
       },
     ],
     sources: [
@@ -528,28 +528,33 @@ export const work: Article[] = [
     id: 'results-day',
     icon: 'mend',
     title: 'Not the results you wanted? What to do next',
-    summary: 'It feels as if everything has ended. It hasn\'t. Here is what you can do today, and what can wait until next week.',
+    summary: 'It feels as if everything has ended. It hasn\'t. What you can do today for GCSEs, A levels and BTECs, and what can wait until next week.',
+    also: 'failed exams resit resits retake clearing remark appeal grades gcse a level',
     spaces: ['work'],
-    minAge: 16,
+    minAge: 13,
     published: day,
-    checked: day,
+    checked: '2027-01-02',
     parts: [
       {
         heading: 'Before you do anything',
-        text: ['Have something to eat, and tell one person. Then sign in to UCAS and check, because universities sometimes take people who missed their grades by a little.'],
+        text: ['Have something to eat, and tell one person. Then talk to somebody at your school or college, that same day if you can. They have done this many times.'],
       },
       {
-        heading: 'If you still want to go this year',
-        text: ['Clearing is how universities fill the places they have left. More than 50,000 people a year find theirs that way. In 2026 it ran from 2 July to 19 October, and it opens at about the same time each summer.'],
+        heading: 'If you think the mark is wrong',
+        text: ['In England, you can\'t ask the exam board yourself for a GCSE or an A level. Ask your school or college to ask for a review. There is a deadline, and it is soon. Ask them first whether your grade could go down.'],
+      },
+      {
+        heading: 'If it\'s GCSE English or maths',
+        text: ['You don\'t have to stop everything for a year. In England, if you get less than a grade 4, you carry on with it alongside whatever you do next, at school or college.'],
+      },
+      {
+        heading: 'If you missed your university offer',
+        text: ['Sign in to UCAS before you ring anyone. Universities sometimes take people who missed their grades by a little. If yours hasn\'t, Clearing is how universities fill the places they have left. More than 50,000 people a year find theirs that way. In 2026 it ran from 2 July to 19 October, and it opens at about the same time each summer.'],
         list: ['Search the list on ucas.com.', 'Ring the university yourself. They want to hear from you, not from your mum.', 'Have your grades, your UCAS number and your questions in front of you.', 'Ask about somewhere to live before you say yes.'],
       },
       {
-        heading: 'If you want to try again',
-        list: ['Ask your school about having a paper marked again. There is a deadline, and it is soon.', 'Resit, and apply next year.', 'Apply with the grades you have, for something else.'],
-      },
-      {
         heading: 'If you are having second thoughts',
-        text: ['Then this may be good news. You can do an apprenticeship at any level up to a full degree, and be paid while you do it. You can work for a year and apply later. Lots of people do, and arrive surer of what they want.'],
+        text: ['Then this may be good news. You can do an apprenticeship at any level up to a full degree, and be paid while you do it. You can resit, or work for a year, and apply later. Lots of people do, and arrive surer of what they want.'],
       },
       {
         heading: 'What to leave alone today',
@@ -562,11 +567,13 @@ export const work: Article[] = [
       },
     ],
     sources: [
+      { name: 'GOV.UK: Challenging a grade or a result', url: 'https://www.gov.uk/appeal-qualification-result' },
+      { name: 'GOV.UK: English and maths from 16 to 19', url: 'https://www.gov.uk/government/publications/16-to-19-funding-maths-and-english-condition-of-funding' },
       { name: 'UCAS: What is Clearing?', url: 'https://www.ucas.com/applying/after-you-apply/clearing-and-results-day/what-is-clearing' },
       { name: 'UCAS: Results day', url: 'https://www.ucas.com/applying/after-you-apply/clearing-and-results-day/results-day' },
       { name: 'GOV.UK: Become an apprentice', url: 'https://www.gov.uk/become-apprentice' },
     ],
-    module: 'routes/changing',
+    module: 'routes/choosing',
   },
   {
     id: 'a-cover-letter-in-four-parts',
@@ -654,49 +661,6 @@ export const work: Article[] = [
       { name: 'Health and Safety Executive: Training', url: 'https://www.hse.gov.uk/simple-health-safety/training/decide.htm' },
     ],
     module: 'progress/starting',
-  },
-  {
-    id: 'results-not-what-you-hoped',
-    icon: 'target',
-    title: 'Results not what you hoped for? What you can still do',
-    summary: 'Ask for a review, take it again, or go another way. What is open to you on the day, for GCSEs, A levels and BTECs.',
-    also: 'results day failed exams resit resits retake clearing remark appeal grades gcse a level',
-    spaces: ['work'],
-    minAge: 13,
-    published: '2027-01-02',
-    checked: '2027-01-02',
-    parts: [
-      {
-        heading: 'Give it an hour',
-        text: ['It feels like the end of something. It hardly ever is. Don\'t post anything, and don\'t decide anything yet. Then talk to somebody at your school or college, that same day if you can. They have done this many times.'],
-      },
-      {
-        heading: 'If you think that the mark is wrong',
-        text: ['In England, you can\'t ask the exam board yourself for a GCSE or an A level. Ask your school or college to ask for a review. Do it quickly, because there is a deadline. Ask them first whether your grade could go down.'],
-      },
-      {
-        heading: 'If it\'s GCSE English or maths',
-        text: ['You don\'t have to stop everything for a year. In England, if you get less than a grade 4, you carry on with it alongside whatever you do next, at school or college.'],
-      },
-      {
-        heading: 'If you missed your university offer',
-        text: ['Look at your UCAS page before you ring anyone, because the university may have taken you anyway. If not, there is Clearing: places that universities still have. It runs from July to October, and more than 50,000 people find a place that way each year.'],
-      },
-      {
-        heading: 'Before you ring a university',
-        list: ['Have your UCAS number and your grades in front of you.', 'Ring yourself. They want to talk to you, not to your mum.', 'Ask what the year costs, and where you would live.', 'Write down who you spoke to.'],
-      },
-      {
-        heading: 'If none of that fits',
-        text: ['You could take a year, start an apprenticeship, or find a job and come back to it. Lots of people get to the same place by a longer road.'],
-      },
-    ],
-    sources: [
-      { name: 'GOV.UK: Challenging a grade or a result', url: 'https://www.gov.uk/appeal-qualification-result' },
-      { name: 'UCAS: What is Clearing?', url: 'https://www.ucas.com/applying/after-you-apply/clearing-and-results-day/what-is-clearing' },
-      { name: 'GOV.UK: English and maths from 16 to 19', url: 'https://www.gov.uk/government/publications/16-to-19-funding-maths-and-english-condition-of-funding' },
-    ],
-    module: 'routes/choosing',
   },
   {
     id: 'ways-in-without-uni',

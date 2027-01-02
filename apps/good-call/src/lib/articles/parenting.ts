@@ -52,7 +52,7 @@ export const parenting: Article[] = [
     id: 'first-phone',
     icon: 'phone',
     title: 'A first phone: what to agree before you hand it over',
-    summary: 'Most children get a smartphone around the move to secondary school. You do not have to be first, and a short agreement now saves a lot of arguments later.',
+    summary: 'Most children get a smartphone around the move to secondary school. You don\'t have to be first, and a short agreement now saves a lot of arguments later.',
     spaces: ['parenting'],
     minAge: 18,
     published: day,
@@ -65,10 +65,10 @@ export const parenting: Article[] = [
       {
         heading: 'What the government says',
         list: [
-          'On 17 December 2026 it said it will consult on advice that children of primary school age or younger should not have a smartphone.',
+          'On 17 December 2026 it said it will consult on advice that children of primary school age or younger shouldn\'t have a smartphone.',
           'Advice on screens for ages 5 to 18 is due in the New Year.',
           'Since September 2026, schools in England are expected to stop phones being used during the school day. Ask what yours does before you buy one.',
-          'Draft rules would keep social media accounts for people of 16 and over from 26 May 2027. Parliament has not approved them yet.',
+          'Draft rules would keep social media accounts for people of 16 and over from 26 May 2027. Parliament hasn\'t approved them yet.',
         ],
       },
       {
@@ -82,13 +82,13 @@ export const parenting: Article[] = [
           'When it is put away for everyone, adults too, such as at meals.',
           'Who says yes to a new app.',
           'What happens if it breaks or gets lost.',
-          'What to do if something upsetting comes up. "Show me, and you will not lose your phone."',
+          'What to do if something upsetting comes up. "Show me, and you won\'t lose your phone."',
         ],
       },
       {
         heading: 'Set it up',
-        dos: ['Give their real age on every account. Some protections for under-18s only work if you do.', 'Turn location off for apps that do not need it.', 'Do the settings with them, so they know what is on and why.'],
-        donts: ['Do not check it in secret. If you are going to look, say so.', 'Do not count on filters alone. Children tell you about problems when it feels safe to.'],
+        dos: ['Give their real age on every account. Some protections for under-18s only work if you do.', 'Turn location off for apps that don\'t need it.', 'Do the settings with them, so they know what is on and why.'],
+        donts: ['Don\'t check it in secret. If you are going to look, say so.', 'Don\'t count on filters alone. Children tell you about problems when it feels safe to.'],
       },
     ],
     sources: [
@@ -136,7 +136,7 @@ export const parenting: Article[] = [
       },
       {
         heading: 'Extra charges',
-        text: ['A nursery can ask you to pay for meals, nappies or trips. For the free hours, you do not have to say yes. They should agree something else, such as bringing your own. If they will not, tell your council.'],
+        text: ['A nursery can ask you to pay for meals, nappies or trips. For the free hours, you don\'t have to say yes. They should agree something else, such as bringing your own. If they won\'t, tell your council.'],
       },
     ],
     sources: [
@@ -160,7 +160,7 @@ export const parenting: Article[] = [
           'Your child can have them if you get Universal Credit, whatever you earn. Before September 2026 there was an income limit.',
           'Some other benefits count too.',
           'All children in reception, year 1 and year 2 at a government-funded school get them already.',
-          'If you cannot claim benefits because of your immigration status, ask the school or council. Your child may still qualify.',
+          'If you can\'t claim benefits because of your immigration status, ask the school or council. Your child may still qualify.',
         ],
         after: 'Apply through your council on GOV.UK. If your child is in the first three years, tell them about your benefits anyway, because the school can get extra money.',
       },
@@ -171,7 +171,7 @@ export const parenting: Article[] = [
       {
         heading: 'Healthy Start',
         text: [
-          'This is for you if you are more than 10 weeks pregnant or have a child under 4, get Universal Credit, and take home £408 or less a month from work. If you are under 18 and pregnant, you do not need to get any benefits.',
+          'This is for you if you are more than 10 weeks pregnant or have a child under 4, get Universal Credit, and take home £408 or less a month from work. If you are under 18 and pregnant, you don\'t need to get any benefits.',
           'You get a card with money added every four weeks. It buys milk, fruit, vegetables, pulses and infant formula, and you can collect free vitamins with it.',
         ],
       },
@@ -208,12 +208,12 @@ export const parenting: Article[] = [
       },
       {
         heading: 'If your child is little',
-        dos: ['Let them turn the pages and stop where they like.', 'Read the same book again. They ask for it because they know what comes next.', 'Talk about the pictures. You do not have to read every word.', 'Use the language you speak best.'],
+        dos: ['Let them turn the pages and stop where they like.', 'Read the same book again. They ask for it because they know what comes next.', 'Talk about the pictures. You don\'t have to read every word.', 'Use the language you speak best.'],
       },
       {
         heading: 'If your child is older',
         dos: ['Let them choose. Comics, football books and recipes all count.', 'Keep reading to them after they can do it alone, if they still like it.', 'Read your own book in the same room.'],
-        donts: ['Do not turn it into a test.', 'Do not take it away as a punishment, or make it one.'],
+        donts: ['Don\'t turn it into a test.', 'Don\'t take it away as a punishment, or make it one.'],
       },
       {
         heading: 'If reading is hard for you',
@@ -233,7 +233,7 @@ export const parenting: Article[] = [
     id: 'missing-school',
     icon: 'calendar',
     title: 'Missing school in England: what is allowed, and what a fine costs',
-    summary: 'A child can only miss school if they are too ill or the school has agreed first. If your child does not want to go, ask for help before it becomes a pattern.',
+    summary: 'A child can only miss school if they are too ill or the school has agreed first. If your child doesn\'t want to go, ask for help before it becomes a pattern.',
     spaces: ['parenting'],
     minAge: 18,
     published: day,
@@ -241,7 +241,7 @@ export const parenting: Article[] = [
     parts: [
       {
         heading: 'What is allowed',
-        text: ['Your child can be off if they are too ill to go in, or if the school said yes in advance. Schools can agree to a day off in exceptional circumstances. A holiday is not usually one of them.'],
+        text: ['Your child can be off if they are too ill to go in, or if the school said yes in advance. Schools can agree to a day off in exceptional circumstances. A holiday isn\'t usually one of them.'],
       },
       {
         heading: 'What a fine costs',
@@ -252,14 +252,14 @@ export const parenting: Article[] = [
         ],
       },
       {
-        heading: 'If your child will not go',
+        heading: 'If your child won\'t go',
         text: ['There is usually a reason. It can be a friendship, a lesson, noise, worry or something at home. Schools and councils have to deal with attendance, but they can also help you.'],
         dos: ['Ask "What is the hardest part of the day?" It is easier to answer than "Why?"', 'Email the school early, and say what you have noticed.', 'Ask for a meeting and a plan, with one named person.', 'If you think they may need extra support to learn, ask for the SENCO.'],
-        donts: ['Do not wait until the letters start.', 'Do not say they are ill if they are not. It hides the reason.'],
+        donts: ['Don\'t wait until the letters start.', 'Don\'t say they are ill if they aren\'t. It hides the reason.'],
       },
       {
         heading: 'If they are ill for a long time',
-        text: ['Extra support is there for a child who cannot go to school because of their health. Ask the school and your council what they can arrange.'],
+        text: ['Extra support is there for a child who can\'t go to school because of their health. Ask the school and your council what they can arrange.'],
       },
       {
         heading: 'Outside England',
@@ -272,7 +272,7 @@ export const parenting: Article[] = [
     id: 'screens-under-five',
     icon: 'play',
     title: 'Screens under five: what the new guidance says',
-    summary: 'For two to five year olds, aim for no more than an hour a day. Under two, keep screens for things you do together.',
+    summary: 'For two to five-year-olds, aim for no more than an hour a day. Under two, keep screens for things you do together.',
     spaces: ['parenting'],
     minAge: 18,
     published: '2026-12-30',
@@ -280,7 +280,7 @@ export const parenting: Article[] = [
     parts: [
       {
         heading: 'The short version',
-        text: ['In March 2026 the government published its first screen time guidance for parents of under-fives in England. It was written with parents and an expert panel, and it says avoiding screens altogether is not realistic for most families.'],
+        text: ['In March 2026 the government published its first screen time guidance for parents of under-fives in England. It was written with parents and an expert panel, and it says avoiding screens altogether isn\'t realistic for most families.'],
         list: [
           'Under two: avoid screens, except for things you share and talk about together.',
           'Two to five: aim for no more than one hour a day.',
@@ -295,11 +295,11 @@ export const parenting: Article[] = [
       {
         heading: 'Small swaps to try',
         dos: ['A story in place of a programme before bed.', 'A simple game at the table, such as I spy.', 'Put your own phone away at the same time.'],
-        donts: ['Do not try to change everything in one day.', 'Do not feel you have failed after a hard day with more screen time than you planned.'],
+        donts: ['Don\'t try to change everything in one day.', 'Don\'t feel you have failed after a hard day with more screen time than you planned.'],
       },
       {
         heading: 'If your child uses a screen to communicate or learn',
-        text: ['The guidance says these limits should not apply in the same way to screens used as assistive technology by children with special educational needs or disabilities.'],
+        text: ['The guidance says these limits shouldn\'t apply in the same way to screens used as assistive technology by children with special educational needs or disabilities.'],
       },
     ],
     sources: [
@@ -320,8 +320,8 @@ export const parenting: Article[] = [
       {
         heading: 'What is different about them',
         text: [
-          'A toy with a chatbot inside listens, sends what your child says over the internet and makes up a new answer each time. That is not the same as a toy that plays recorded phrases. Its answers can be wrong, and they can change as a conversation goes on.',
-          'In November 2026, tests in the UK found some of these toys could give answers that were not suitable for children. They are not banned. The product safety regulator is looking into them.',
+          'A toy with a chatbot inside listens, sends what your child says over the internet and makes up a new answer each time. That isn\'t the same as a toy that plays recorded phrases. Its answers can be wrong, and they can change as a conversation goes on.',
+          'In November 2026, tests in the UK found some of these toys could give answers that weren\'t suitable for children. They aren\'t banned. The product safety regulator is looking into them.',
         ],
       },
       {
@@ -338,7 +338,7 @@ export const parenting: Article[] = [
       {
         heading: 'If you do have one',
         dos: ['Set it up yourself, with as little information as possible.', 'Keep it in a room you share.', 'Explain that it is a computer program, not a friend, and that it can be wrong.'],
-        donts: ['Do not leave it in a bedroom overnight.', 'Do not let your child give it their full name, school, address or secrets.'],
+        donts: ['Don\'t leave it in a bedroom overnight.', 'Don\'t let your child give it their full name, school, address or secrets.'],
       },
       {
         heading: 'If it says something worrying',
@@ -371,10 +371,10 @@ export const parenting: Article[] = [
           'Name the feeling: "I know you are angry that we have to go."',
         ],
         donts: [
-          'Do not shout back. It does not end the tantrum.',
-          'Do not change a no into a yes to make it stop.',
-          'Do not bribe with sweets.',
-          'Do not hit, bite or kick back. It teaches that hurting is allowed.',
+          'Don\'t shout back. It doesn\'t end the tantrum.',
+          'Don\'t change a no into a yes to make it stop.',
+          'Don\'t bribe with sweets.',
+          'Don\'t hit, bite or kick back. It teaches that hurting is allowed.',
         ],
       },
       {
@@ -392,7 +392,7 @@ export const parenting: Article[] = [
   {
     id: 'baby-monitors',
     icon: 'video',
-    title: 'Baby monitors: what they can and cannot do',
+    title: 'Baby monitors: what they can and can\'t do',
     summary: 'A monitor can give you peace of mind. There is no research showing that one prevents sudden infant death, so safer sleep still comes first.',
     spaces: ['parenting'],
     minAge: 18,
@@ -409,13 +409,13 @@ export const parenting: Article[] = [
         heading: 'If you choose a movement monitor',
         list: [
           'Look for one classed as a medical device, with a CE or UKCA mark. Many are sold only as "reassurance" monitors.',
-          'They do not work reliably if you share a bed with your baby, because they pick up your movement.',
+          'They don\'t work reliably if you share a bed with your baby, because they pick up your movement.',
           'More detail, such as heart rate, can add to worry rather than ease it.',
         ],
       },
       {
         heading: 'Know what you would do',
-        text: ['Read what to do if the alarm sounds before you use it, and share it with anyone who looks after your baby. If a baby does not respond, call 999.'],
+        text: ['Read what to do if the alarm sounds before you use it, and share it with anyone who looks after your baby. If a baby doesn\'t respond, call 999.'],
       },
     ],
     sources: [{ name: 'The Lullaby Trust: Baby monitors', url: 'https://www.lullabytrust.org.uk/baby-safety/baby-product-information/baby-monitors/' }],

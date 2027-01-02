@@ -279,7 +279,7 @@ export function judge(q: Question, answer: Answer): Verdict {
     const why = presses.length > TOO_MANY ? 'Press when you see something, and not all the way through.' : points === 0 && presses.length && presses.every((t) => t < q.from) ? 'You pressed before anything had started to go wrong.' : '';
     return { right, call: right ? 'best' : points ? 'okay' : 'risky', title, notes: [q.what, why, score].filter(Boolean) };
   }
-  throw new Error('That answer does not go with that question.');
+  throw new Error('That answer doesn\'t go with that question.');
 }
 
 /** How to answer each kind, in a line. */

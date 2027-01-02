@@ -257,7 +257,7 @@ export const living: Article[] = [
       },
       {
         heading: 'Protest',
-        text: ['You have a right to protest peacefully, and the police can set limits on where and when. Go with people you know, tell somebody at home, and leave if it turns ugly. You can go whenever you like.'],
+        text: ['You have a right to protest peacefully, and the police can set limits on where and when. Go with people you know, tell somebody at home, and leave early if it starts to turn ugly.'],
       },
       {
         heading: 'If they say no',
@@ -429,7 +429,7 @@ export const living: Article[] = [
       },
       {
         heading: 'What you buy',
-        text: ['Nearly everything takes energy to make. Keeping your phone for another year, or buying a coat second hand, means that one fewer has to be made. It\'s also cheaper.'],
+        text: ['Nearly everything takes energy to make. Keeping your phone for another year, or buying a second-hand coat, means that one fewer has to be made. It\'s also cheaper.'],
       },
       {
         heading: 'What only works together',

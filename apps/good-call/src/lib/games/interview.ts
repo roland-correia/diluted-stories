@@ -71,7 +71,7 @@ const gaps: { id: string; level: Level; question: string; parts: (string | null)
     level: 1,
     question: 'Tell me about a time something went wrong at work.',
     parts: ['At the café where I work, the card machine broke in the lunch rush.', 'I had to keep the queue moving.', null, 'Everyone was served, and nobody left without paying.'],
-    why: 'It jumps from the problem to the happy ending. The interviewer still does not know what you did.',
+    why: 'It jumps from the problem to the happy ending. The interviewer still doesn\'t know what you did.',
   },
   {
     id: 'website',
@@ -116,7 +116,7 @@ const lines: { id: string; level: Level; skill: string; scene: string; ask: stri
     ask: 'Which line makes the best Result?',
     best: ['Finding an item now takes about one minute instead of ten, and I learned to ask the people who use a room before I change it.', 'It shows the difference and what you learned.'],
     okay: ['It was much tidier, and people were pleased.', 'It is good news, but there is nothing to measure it by.'],
-    risky: ['I think it went quite well in the end.', 'It sounds unsure, and does not say what changed.'],
+    risky: ['I think it went quite well in the end.', 'It sounds unsure, and doesn\'t say what changed.'],
     method: ['Say what was different afterwards. A time, a number or something a person said all work.', 'Finish with what you learned.'],
   },
   {
@@ -128,7 +128,7 @@ const lines: { id: string; level: Level; skill: string; scene: string; ask: stri
     best: ['I used to say yes to everything. Now I check my week first, and offer a date I can keep.', 'It is real, and it shows what you are doing about it.'],
     okay: ['I sometimes take on too much.', 'It is honest, but it stops too early. What do you do about it?'],
     risky: ["I'm a perfectionist. I just care too much.", 'It is a boast dressed as a weakness, and it tells them very little.'],
-    method: ['Choose something true that would not stop you doing the job.', 'Spend most of the answer on what you do about it.'],
+    method: ['Choose something true that wouldn\'t stop you doing the job.', 'Spend most of the answer on what you do about it.'],
   },
   {
     id: 'leading',
@@ -139,7 +139,7 @@ const lines: { id: string; level: Level; skill: string; scene: string; ask: stri
     best: ["I haven't led people at work yet. At my football club I run the warm-up for 15 children, so I plan it and keep everyone moving.", 'It is honest about work and gives real evidence from somewhere else. Examples from home, hobbies and volunteering count.'],
     okay: ["I haven't done that in a job, but I learn quickly.", 'It is honest, but it gives no evidence. Is there an example outside work?'],
     risky: ['Make up an example from a job, so you have something to say.', 'It can fall apart at the first follow-up question, and a false answer can cost you the job.'],
-    method: ['Say plainly what you have not done.', 'Then give the nearest real example, from anywhere in your life.'],
+    method: ['Say plainly what you haven\'t done.', 'Then give the nearest real example, from anywhere in your life.'],
   },
   {
     id: 'differently',

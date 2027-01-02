@@ -63,13 +63,13 @@ export const equality: Article[] = [
         list: [
           'Direct: treated worse because of one of the nine. A shop turns someone away because of their religion.',
           'Indirect: one rule for everyone that is harder on some people, with no good reason. Everyone must work Saturdays, whatever their faith.',
-          'Harassment: unwanted behaviour that humiliates or frightens someone, or makes a place feel hostile. "It was only a joke" does not make it legal.',
+          'Harassment: unwanted behaviour that humiliates or frightens someone, or makes a place feel hostile. "It was only a joke" doesn\'t make it legal.',
           'Victimisation: treating someone badly because they complained, or backed up someone who did.',
         ],
       },
       {
-        heading: 'It is not always against the law',
-        text: ['A different rule can be legal if there is a good enough reason for it. An organisation can also give extra help to a group that is at a disadvantage. If you are not sure, ask for advice.'],
+        heading: 'It isn\'t always against the law',
+        text: ['A different rule can be legal if there is a good enough reason for it. An organisation can also give extra help to a group that is at a disadvantage. If you aren\'t sure, ask for advice.'],
       },
       {
         heading: 'If it happens to you',
@@ -89,7 +89,7 @@ export const equality: Article[] = [
     id: 'stepping-in-safely',
     icon: 'hand',
     title: 'You see someone being harassed. What can you do?',
-    summary: 'You do not have to confront anyone. There are five ways to help, and four of them keep you out of the argument.',
+    summary: 'You don\'t have to confront anyone. There are five ways to help, and four of them keep you out of the argument.',
     spaces: ['equality', 'relationships'],
     minAge: 13,
     published: day,
@@ -97,7 +97,7 @@ export const equality: Article[] = [
     parts: [
       {
         heading: 'First, your own safety',
-        text: ['If someone is threatening, or you think they might hurt you or the other person, do not challenge them. Move away and call 999.'],
+        text: ['If someone is threatening, or you think they might hurt you or the other person, don\'t challenge them. Move away and call 999.'],
       },
       {
         heading: 'The five Ds',
@@ -105,8 +105,8 @@ export const equality: Article[] = [
           'Distract. Ask the person the time, or act as if you know them: "There you are! We are over here."',
           'Delegate. Find someone whose job it is: a driver, a teacher, a guard or bar staff.',
           'Document. If someone is already helping, note what happens or film it. Give it to the person, and never post it without their permission.',
-          'Delay. Afterwards, ask "Are you all right? That was not OK." It matters more than people think.',
-          'Direct. Say calmly, "Leave them alone," then turn to the person. If you get an answer back, do not argue. This is the last resort.',
+          'Delay. Afterwards, ask "Are you all right? That wasn\'t OK." It matters more than people think.',
+          'Direct. Say calmly, "Leave them alone," then turn to the person. If you get an answer back, don\'t argue. This is the last resort.',
         ],
       },
       {
@@ -116,7 +116,7 @@ export const equality: Article[] = [
       {
         heading: 'What to say to them',
         dos: ['"I saw that. Are you all right?"', '"Would you like me to stay with you?"', '"I can tell them what I saw, if you want to report it."'],
-        donts: ['Do not decide for them whether to report it.', 'Do not ask what they did to start it.'],
+        donts: ['Don\'t decide for them whether to report it.', 'Don\'t ask what they did to start it.'],
       },
     ],
     sources: [
@@ -130,7 +130,7 @@ export const equality: Article[] = [
     id: 'raising-a-problem-at-work',
     icon: 'flag',
     title: 'Raising a problem at work, from first chat to formal complaint',
-    summary: 'Start with a conversation. If that does not fix it, put it in writing. Keep an eye on the calendar, because the time limit for a legal claim keeps running.',
+    summary: 'Start with a conversation. If that doesn\'t fix it, put it in writing. Keep an eye on the calendar, because the time limit for a legal claim keeps running.',
     also: 'grievance trade union acas complaint complain tribunal bullied',
     spaces: ['equality', 'work'],
     minAge: 16,
@@ -148,7 +148,7 @@ export const equality: Article[] = [
       {
         heading: 'Put it in writing',
         list: ['What happened, with dates.', 'How it has affected you.', 'What you would like them to do.'],
-        after: 'Your employer should hold a meeting. You can bring a colleague or someone from a union. If you do not agree with the decision, you can appeal.',
+        after: 'Your employer should hold a meeting. You can bring a colleague or someone from a union. If you don\'t agree with the decision, you can appeal.',
       },
       {
         heading: 'If it is discrimination or harassment',
@@ -159,7 +159,7 @@ export const equality: Article[] = [
       },
       {
         heading: 'Watch the date',
-        text: ['For most problems since 1 October 2026 you have six months, less a day, to start a tribunal claim. A grievance does not pause that. Telling Acas that you may claim does. Ring them on 0300 123 1100, for free, before you run short of time.'],
+        text: ['For most problems since 1 October 2026 you have six months, less a day, to start a tribunal claim. A grievance doesn\'t pause that. Telling Acas that you may claim does. Ring them on 0300 123 1100, for free, before you run short of time.'],
       },
     ],
     sources: [
@@ -181,23 +181,23 @@ export const equality: Article[] = [
     checked: day,
     parts: [
       {
-        heading: 'Someone who cannot see well',
+        heading: 'Someone who can\'t see well',
         text: ['If you think someone may need a hand, say hello and ask. The RNIB, a sight loss charity, suggests this if they say yes.'],
         list: [
           'Say who you are, and talk to them, not to whoever is with them.',
           'Ask how they like to be guided.',
           'Say when you come to a kerb or steps, and whether they go up or down.',
           'Tell them about anything in the way, and where it is.',
-          'Say when you are leaving, so they are not left talking to nobody.',
+          'Say when you are leaving, so they aren\'t left talking to nobody.',
         ],
       },
       {
         heading: 'Someone wearing a sunflower',
-        text: ['A lanyard with sunflowers on it is a quiet way to say, "I have a disability you may not see." It means the person might need a hand, some understanding or more time. You do not need to ask what it is for. Slow down, and be patient in the queue.'],
+        text: ['A lanyard with sunflowers on it is a quiet way to say, "I have a disability you may not see." It means the person might need a hand, some understanding or more time. You don\'t need to ask what it is for. Slow down, and be patient in the queue.'],
       },
       {
         heading: 'Someone who needs longer to speak',
-        text: ['Wait. Do not finish their sentence. If you did not catch it, say so and ask again. Pretending you understood is worse than asking twice.'],
+        text: ['Wait. Don\'t finish their sentence. If you didn\'t catch it, say so and ask again. Pretending you understood is worse than asking twice.'],
       },
       {
         heading: 'If you get it wrong',
@@ -236,8 +236,8 @@ export const equality: Article[] = [
         heading: 'At university',
         text: [
           'Disabled Students\' Allowance is for people from England with a disability, a long-term illness, a mental health condition, or a learning difficulty such as dyslexia or ADHD. It can pay for software, equipment, a note taker or some travel. It can be up to £27,783 a year.',
-          'You do not pay it back, and it does not depend on what your family earns. You will need proof, such as a letter from a doctor. Wait for the needs assessment before you buy anything, because they will not refund it. If you get a computer, you pay the first £200.',
-          'You cannot get it on a degree apprenticeship. There, Access to Work and your employer can help. Scotland, Wales and Northern Ireland have their own support.',
+          'You don\'t pay it back, and it doesn\'t depend on what your family earns. You will need proof, such as a letter from a doctor. Wait for the needs assessment before you buy anything, because they won\'t refund it. If you get a computer, you pay the first £200.',
+          'You can\'t get it on a degree apprenticeship. There, Access to Work and your employer can help. Scotland, Wales and Northern Ireland have their own support.',
         ],
       },
       {
@@ -256,7 +256,7 @@ export const equality: Article[] = [
     id: 'reporting-hate-crime',
     icon: 'shield',
     title: 'Reporting a hate crime: what counts and how to do it',
-    summary: 'If someone commits a crime against you because of who you are, it can be recorded as a hate crime. You do not need proof of why they did it to report it.',
+    summary: 'If someone commits a crime against you because of who you are, it can be recorded as a hate crime. You don\'t need proof of why they did it to report it.',
     also: 'islamophobia islamophobic antisemitism antisemitic homophobia homophobic transphobia transphobic racism racist attacked abuse religion',
     spaces: ['equality'],
     minAge: 13,
@@ -274,7 +274,7 @@ export const equality: Article[] = [
         heading: 'How to report it',
         list: [
           'If it is happening now, or anyone is in danger: call 999.',
-          'If it is not an emergency: call 101, or report it online through GOV.UK or your local police.',
+          'If it isn\'t an emergency: call 101, or report it online through GOV.UK or your local police.',
           'You can ask someone you trust to help you report it.',
         ],
       },
@@ -308,7 +308,7 @@ export const equality: Article[] = [
       {
         heading: 'How old you have to be',
         list: ['To choose the UK Parliament: 18.', 'Local councils in England: 18.', 'Local councils in Scotland and Wales: 16.', 'The Scottish Parliament and the Senedd in Wales: 16.'],
-        after: 'Parliament has been looking at a law to make it 16 across the UK. It had not passed when we checked, on 31 December 2026.',
+        after: 'Parliament has been looking at a law to make it 16 across the UK. It hadn\'t passed when we checked, on 31 December 2026.',
       },
       {
         heading: 'Sign up early',
@@ -320,7 +320,7 @@ export const equality: Article[] = [
       },
       {
         heading: 'What to bring',
-        text: ['For many elections in the UK, you have to show photo ID to vote in person. A passport, a provisional driving licence or a PASS card all work, even if they are out of date, as long as the photo still looks like you. A picture on your phone does not.', 'No ID? You can ask for a free Voter Authority Certificate.'],
+        text: ['For many elections in the UK, you have to show photo ID to vote in person. A passport, a provisional driving licence or a PASS card all work, even if they are out of date, as long as the photo still looks like you. A picture on your phone doesn\'t.', 'No ID? You can ask for a free Voter Authority Certificate.'],
       },
       {
         heading: 'On the day',

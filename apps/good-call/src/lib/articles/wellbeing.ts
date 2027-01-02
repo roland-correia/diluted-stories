@@ -137,12 +137,12 @@ export const wellbeing: Article[] = [
   {
     id: 'a-friend-who-is-struggling',
     icon: 'cloud',
-    title: 'When a friend isn\'t all right',
+    title: 'When a friend isn\'t all right: how to ask, and how to listen',
     summary: 'You can\'t fix it for them, and you don\'t have to. Listening well is a real help. So is knowing when to bring somebody else in.',
-    spaces: ['wellbeing', 'relationships'],
+    spaces: ['wellbeing', 'relationships', 'parenting'],
     minAge: 13,
     published: day,
-    checked: day,
+    checked: '2027-01-02',
     parts: [
       {
         heading: 'What you might notice',
@@ -155,7 +155,8 @@ export const wellbeing: Article[] = [
       },
       {
         heading: 'How to listen',
-        dos: ['Put your phone away.', 'Leave gaps. They may be finding the words.', 'Say back what you heard: "So it\'s been worse since the summer?"'],
+        text: ['You don\'t need the right words. Samaritans teach five things: show you care, have patience, ask open questions, say it back, and don\'t be scared of a silence.'],
+        dos: ['Put your phone away.', 'Leave gaps. They may be finding the words.', 'Say back what you heard: "So it\'s been worse since the summer?"', 'Ask, "Do you want ideas, or do you want me to listen?"'],
         donts: ['Don\'t jump in with a plan.', 'Don\'t turn it into a story about you.', 'Don\'t tell them that others have it worse.'],
       },
       {
@@ -169,6 +170,7 @@ export const wellbeing: Article[] = [
     ],
     sources: [
       { name: 'Samaritans: How to support someone you\'re worried about', url: 'https://www.samaritans.org/how-we-can-help/if-youre-worried-about-someone-else/how-support-someone-youre-worried-about/' },
+      { name: 'Samaritans: What to do if you think someone is struggling', url: 'https://www.samaritans.org/how-we-can-help/if-youre-worried-about-someone-else/how-support-someone-youre-worried-about/what-do-if-you-think-someone-struggling/' },
       { name: 'Samaritans: Looking after yourself', url: 'https://www.samaritans.org/how-we-can-help/if-youre-worried-about-someone-else/how-support-someone-youre-worried-about/looking-after-yourself/' },
     ],
     module: 'talking/friends',

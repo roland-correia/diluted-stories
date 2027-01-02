@@ -1565,13 +1565,13 @@ export const takeaways: Record<string, Takeaways> = {
   },
   'parent-school/growing': {
     words: [
-      { term: 'SENCo', meaning: 'Special educational needs coordinator: the person in every school who organises support for children who learn differently.' },
+      { term: 'SENCO', meaning: 'Special educational needs coordinator: the person in every school who organises support for children who learn differently.' },
       { term: 'Dyslexia', meaning: 'A common learning difference that mainly affects reading and spelling. It is not about intelligence.' },
       { term: 'Puberty', meaning: 'The body changes of growing up. For some children it starts at eight or nine.' },
       { term: 'Sight test', meaning: 'An eye check at an optician. The NHS pays for these until a child is 16.' },
     ],
     learned: [
-      { from: 'reading-struggles', text: 'If your child is struggling to learn, trust your instinct and ask the SENCo early.' },
+      { from: 'reading-struggles', text: 'If your child is struggling to learn, trust your instinct and ask the SENCO early.' },
       { from: 'early-puberty', text: 'Talk about puberty before it starts, in small, calm conversations.' },
       { from: 'squinting', text: 'Children rarely say they cannot see well. Squinting and sitting close are clues worth checking.' },
     ],

@@ -11,7 +11,7 @@ question: "What is the best call?"
 options:
   - text: "Help her to ask for what's missing."
     call: best
-    why: "At 21, the minimum wage goes up. The rates are on GOV.UK, and it isn't a raise that she has to earn. If they won't put it right, Acas can help for free, on 0300 123 1100."
+    why: "At 21, the minimum wage goes up. The rates are on GOV.UK, and it isn't a pay rise that she has to earn. If they won't put it right, Acas can help for free, on 0300 123 1100."
   - text: "Tell her to wait for her review."
     call: risky
     why: "She's being paid less than the law says. Every week that she waits is money that she's owed."

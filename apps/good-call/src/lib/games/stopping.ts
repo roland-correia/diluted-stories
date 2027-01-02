@@ -30,7 +30,7 @@ const makers: Record<string, (level: Level, r: Random) => Draft> = {
         { text: metres(think + brake), why: 'This is the whole distance, with the braking added.' },
         { text: metres(mph / 10), why: `This is ${mph} ÷ 10. Each of those is 3 metres.` },
         { text: metres(think + 6), why: 'This is how far you would go at 20 mph more.' },
-        { text: metres(mph), why: 'The speed and the distance are not the same number.' },
+        { text: metres(mph), why: 'The speed and the distance aren\'t the same number.' },
       ],
       method: [`${mph} ÷ 10 = ${mph / 10}.`, `${mph / 10} × 3 = ${think} metres.`, 'If you are tired, or on your phone, it is further.'],
     };
@@ -123,7 +123,7 @@ const makers: Record<string, (level: Level, r: Random) => Draft> = {
       ask: `How much time would you save at ${fast} mph?`,
       right: { text: minutes(saved), why: `At ${fast} mph, it takes ${minutes(short)}, and ${long} take away ${short} is ${saved}.` },
       wrong: [
-        { text: minutes(10), why: 'It is 10 mph faster. It is not 10 minutes faster.' },
+        { text: minutes(10), why: 'It is 10 mph faster. It isn\'t 10 minutes faster.' },
         { text: minutes(short), why: `This is how long the whole trip takes at ${fast} mph.` },
         { text: minutes(saved + 4), why: `Work out the faster time first: ${miles} miles at ${fast} mph.` },
         { text: minutes(saved + 2), why: `Work out the faster time first: ${miles} miles at ${fast} mph.` },

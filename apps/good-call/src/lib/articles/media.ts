@@ -287,7 +287,7 @@ export const media: Article[] = [
     parts: [
       {
         heading: 'What is new',
-        text: ['New UK rules on subscriptions started on 1 January 2027. It covers most things you sign up to that carry on, and charge you, until you say stop: streaming, apps, boxes in the post, gyms.'],
+        text: ['New UK rules on subscriptions started on 1 January 2027. They cover most things you sign up to that carry on, and charge you, until you say stop: streaming, apps, boxes in the post, gyms.'],
       },
       {
         heading: 'What companies have to do',

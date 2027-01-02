@@ -35,7 +35,7 @@ const faults: Fault[] = [
     id: 'oil-light', level: 1, skill: 'lights', part: 'oil', lamp: 'oil',
     scene: 'This light comes on while you are driving home.', ask: DO,
     best: ["Stop as soon as it's safe, and turn off the engine", 'Without oil, metal rubs on metal. A few more minutes can wreck it.'],
-    wrong: [['Drive home slowly, and top up the oil when you get there', 'Going slowly does not help. The engine may be ruined before you are home.'], ['Turn the engine off and on again while you drive', "You'd lose the help with your brakes and steering, and the oil would still be missing."]],
+    wrong: [['Drive home slowly, and top up the oil when you get there', 'Going slowly doesn\'t help. The engine may be ruined before you are home.'], ['Turn the engine off and on again while you drive', "You'd lose the help with your brakes and steering, and the oil would still be missing."]],
     rule: 'Red means stop when it is safe.',
   },
   {
@@ -62,7 +62,7 @@ const faults: Fault[] = [
   {
     id: 'battery-light', level: 2, skill: 'lights', part: 'alternator', lamp: 'battery',
     scene: 'This comes on while you drive in the dark. Slowly, your headlights get dimmer.', ask: WRONG,
-    best: ['The battery is not being charged as you drive', 'The alternator makes the electricity. Without it, the car runs the battery down, and then it stops.'],
+    best: ['The battery isn\'t being charged as you drive', 'The alternator makes the electricity. Without it, the car runs the battery down, and then it stops.'],
     wrong: [['The bulbs are old, and need to be changed', "Two bulbs wouldn't fade together, and this light isn't about bulbs."], ["It's cold, and the lights will get brighter once it warms up", 'They will keep getting dimmer until the car stops.']],
     rule: 'Turn off what you can do without, such as the radio, and stop somewhere safe.',
   },
@@ -85,7 +85,7 @@ const faults: Fault[] = [
     scene: 'The handbrake is off, but this stays on.', ask: DO,
     best: ["Don't drive it. Look at the brake fluid", "If it's low, it may be leaking. Without it, the pedal can't push on the brakes."],
     wrong: [['Pull the handbrake on and off until it goes out', "It may only be the switch. But you can't tell, and the other reason is no brakes."], ['Drive there, but leave a bigger gap than usual', 'A bigger gap is no help if the pedal goes to the floor.']],
-    rule: 'Anything red that is about brakes: do not drive.',
+    rule: 'Anything red that is about brakes: don\'t drive.',
   },
   {
     id: 'hot-light', level: 3, skill: 'lights', part: 'coolant', lamp: 'hot',
@@ -114,7 +114,7 @@ const faults: Fault[] = [
     id: 'loud', level: 1, skill: 'noises', part: 'exhaust',
     scene: 'The car has got louder over a few weeks. Something rattles under the floor.', ask: WRONG,
     best: ['The exhaust has a hole in it, or is coming loose', 'It makes the engine quieter, so a hole lets the noise out. The gas is poisonous too.'],
-    wrong: [['The gearbox is too full of oil', 'It would not get louder like this.'], ['The radio is broken, and it buzzes through the speakers', 'Turn it off, and listen again. It is still there.']],
+    wrong: [['The gearbox is too full of oil', 'It wouldn\'t get louder like this.'], ['The radio is broken, and it buzzes through the speakers', 'Turn it off, and listen again. It is still there.']],
     rule: 'Open a window if you smell fumes, and get it mended soon.',
   },
   {
@@ -135,7 +135,7 @@ const faults: Fault[] = [
     id: 'overnight', level: 3, skill: 'noises', part: 'converter',
     scene: 'The car was fine last night. This morning, it starts with a roar.', ask: 'What has most likely happened?',
     best: ['Somebody has stolen a part of the exhaust', 'Thieves cut off the catalytic converter for the metals in it. It only takes them minutes.'],
-    wrong: [['It got cold in the night, so the oil froze', 'Oil gets thicker in the cold, but it would not roar.'], ['The exhaust wore out slowly, as they all do', 'That gets louder over weeks. This was overnight.']],
+    wrong: [['It got cold in the night, so the oil froze', 'Oil gets thicker in the cold, but it wouldn\'t roar.'], ['The exhaust wore out slowly, as they all do', 'That gets louder over weeks. This was overnight.']],
     rule: 'Sudden is different from slow. Ring the police on 101, and your insurance.',
   },
   {
@@ -151,7 +151,7 @@ const faults: Fault[] = [
     id: 'pulls', level: 1, skill: 'feels', part: 'tyres',
     scene: 'The road is straight and flat. The car keeps pulling to the left, and the wheel feels heavy.', ask: 'What do you check first?',
     best: ['The air in the tyres', "It's free, it's the most likely, and it's quick. If they're fine, ask about the brakes and the wheels."],
-    wrong: [['The engine, for any damage', 'The engine moves the car. It does not turn it.'], ['The gears, one at a time', "They don't change which way you go."]],
+    wrong: [['The engine, for any damage', 'The engine moves the car. It doesn\'t turn it.'], ['The gears, one at a time', "They don't change which way you go."]],
     rule: 'Start with the thing that is cheapest to check.',
   },
   {
@@ -165,7 +165,7 @@ const faults: Fault[] = [
     id: 'soft-pedal', level: 2, skill: 'feels', part: 'fluid',
     scene: 'The brake pedal feels soft. It goes down further than it did last week.', ask: DO,
     best: ["Don't drive it. Have it looked at where it is", 'There may be air in the pipes, or a leak. The next time, it could go all the way down.'],
-    wrong: [['Press it twice each time, and carry on', 'It works for a while. Then it does not, and you find out at a red light.'], ['Drive it to the garage on a motorway, to get there sooner', "You'd be going faster, with brakes that may not work."]],
+    wrong: [['Press it twice each time, and carry on', 'It works for a while. Then it doesn\'t, and you find out at a red light.'], ['Drive it to the garage on a motorway, to get there sooner', "You'd be going faster, with brakes that may not work."]],
     rule: 'A soft brake pedal means no driving.',
   },
   {
@@ -177,7 +177,7 @@ const faults: Fault[] = [
   },
   {
     id: 'slipping', level: 3, skill: 'feels', part: 'clutch',
-    scene: 'Going up a hill, the engine gets louder and louder. The car does not go any faster.', ask: WRONG,
+    scene: 'Going up a hill, the engine gets louder and louder. The car doesn\'t go any faster.', ask: WRONG,
     best: ['The clutch is slipping', 'The engine is turning, but it has lost its grip on the wheels. It will get worse.'],
     wrong: [['The tyres are slipping on the road', 'You would feel it slide, and a light would flash.'], ['You are in a gear that is too high', 'Then the engine would go quiet and shake, and not get louder.']],
     rule: 'Rest your foot beside the pedal, and not on it, to make a clutch last.',
@@ -207,7 +207,7 @@ const faults: Fault[] = [
   },
   {
     id: 'green-puddle', level: 2, skill: 'leaks', part: 'coolant',
-    scene: 'There is a green puddle under the front of the car. It smells, so it is not water.', ask: 'What is it, and what do you do?',
+    scene: 'There is a green puddle under the front of the car. It smells, so it isn\'t water.', ask: 'What is it, and what do you do?',
     best: ['Coolant. Check its tank when the engine is cold, before you drive', "If it has run low, the engine will get too hot. Keep pets away from it, as it's poisonous."],
     wrong: [['Screen wash. Fill it up again, and go', "It may be coloured too, so look at both tanks. Don't drive until you know."], ['Rain that has run off a tree, so ignore it', "Rain has no colour, and it wouldn't smell."]],
     rule: 'Slide some white card under the car. The colour tells you what it is.',
@@ -231,7 +231,7 @@ const faults: Fault[] = [
     scene: 'There is a wet, oily patch on the inside of one wheel. The brake pedal has started to feel soft.', ask: DO,
     best: ['Leave it parked. It looks like brake fluid', 'Two clues point the same way. If it runs out, you have no brakes.'],
     wrong: [['Wipe the wheel clean, and see if it comes back', 'You would be testing your brakes on the road.'], ['Top up the engine oil', 'Engine oil drips from the middle, and not from a wheel.']],
-    rule: 'A drip by a wheel, with a soft pedal: do not drive.',
+    rule: 'A drip by a wheel, with a soft pedal: don\'t drive.',
   },
 
   // ---------------------------------------------------------------- before you set off
@@ -260,8 +260,8 @@ const faults: Fault[] = [
     id: 'bulge', level: 2, skill: 'before', part: 'tyres',
     scene: 'There is a bump like half an egg on the side of a tyre. It has plenty of air.', ask: 'Can you drive on it?',
     best: ['No. Change it first', 'The inside is broken, and it could burst at any time.'],
-    wrong: [['Yes, if you let a little air out of it', 'The air is not the problem. Less of it makes the tyre weaker.'], ['Yes, as long as you keep off the motorway', "It can burst at 30 as well. It's against the law on any road."]],
-    rule: 'Cuts and bumps on the side of a tyre: do not drive.',
+    wrong: [['Yes, if you let a little air out of it', 'The air isn\'t the problem. Less of it makes the tyre weaker.'], ['Yes, as long as you keep off the motorway', "It can burst at 30 as well. It's against the law on any road."]],
+    rule: 'Cuts and bumps on the side of a tyre: don\'t drive.',
   },
   {
     id: 'wrong-fuel', level: 2, skill: 'before', part: 'fuel',
@@ -282,7 +282,7 @@ const faults: Fault[] = [
     scene: 'You find a car that you like. It has done 92,000 miles, and nobody knows if the timing belt was ever changed.', ask: 'What do you do?',
     best: ['Ask for proof, or allow for the cost of a new one', 'If it snaps, it can wreck the engine, and there is often no warning. A new one is about £430.'],
     wrong: [['Listen to the engine. If it sounds good, buy the car', "You can't hear it coming."], ['Wait for the MOT, as they test it', "They don't. It's behind a cover."]],
-    rule: 'No proof means that it was not done.',
+    rule: 'No proof means that it wasn\'t done.',
   },
 ];
 

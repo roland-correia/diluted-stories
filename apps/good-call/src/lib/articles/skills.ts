@@ -109,7 +109,7 @@ export const skills: Article[] = [
       },
       {
         heading: 'People who are starting out',
-        text: ['Researchers at Stanford University looked at pay records for millions of workers in the United States, up to June 2026. They found no sign of AI wiping out jobs across the country.', 'For people aged 22 to 25, in the jobs most open to AI, it was different. There were 19% fewer of them than if those jobs had kept up with others. Mostly, they had not been hired in the first place.'],
+        text: ['Researchers at Stanford University looked at pay records for millions of workers in the United States, up to June 2026. They found no sign of AI wiping out jobs across the country.', 'For people aged 22 to 25, in the jobs most open to AI, it was different. There were 19% fewer of them than if those jobs had kept up with others. Mostly, they hadn\'t been hired in the first place.'],
       },
       {
         heading: 'What made the difference',

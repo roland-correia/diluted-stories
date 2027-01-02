@@ -154,7 +154,7 @@ export const money: Article[] = [
     parts: [
       {
         heading: 'What they are',
-        text: ['A chest, a pack, a spin or a crate, with something inside that you can\'t see. It might be a rare skin. It is usually something you already have. Many people call them loot boxes.', 'Some are won by playing. This is about the ones you pay for.'],
+        text: ['A chest, a pack, a spin or a crate, with something inside that you can\'t see. It might be a rare skin. Most often, it\'s something common. Many people call them loot boxes.', 'Some are won by playing. This is about the ones you pay for.'],
       },
       {
         heading: 'Why they are so hard to stop',
@@ -220,13 +220,13 @@ export const money: Article[] = [
         heading: 'What is left',
         text: [
           '£823 take away £447 and £45 leaves £331. That is about £76 a week for going out, saving and everything else.',
-          'If your answer is below zero, more is going out than coming in. Look first at what you could change this month. If you cannot cover the basics, StepChange gives free debt advice on 0800 138 1111.',
+          'If your answer is below zero, more is going out than coming in. Look first at what you could change this month. If you can\'t cover the basics, StepChange gives free debt advice on 0800 138 1111.',
         ],
       },
       {
         heading: 'Make it yours',
         dos: ['Look at last month in your bank app, not in your memory.', 'If your pay changes, use a low month.', 'Do it again when something changes, such as a new job or a new bill.'],
-        donts: ['Do not aim for perfect. Close is good enough to start.', 'Do not leave out the fun. A budget with none in it rarely lasts.'],
+        donts: ['Don\'t aim for perfect. Close is good enough to start.', 'Don\'t leave out the fun. A budget with none in it rarely lasts.'],
       },
     ],
     sources: [
@@ -258,14 +258,14 @@ export const money: Article[] = [
         text: [
           'You pay this from the age of 16, and it goes by what you earn in each week or month. In 2026 to 2027 most employees pay nothing on the first £242 a week, then 8% on what is above it, up to £967.',
           'So on £300 in one week, you would pay 8% of £58. That is £4.64.',
-          'It can come off even if you pay no Income Tax. That is not a mistake.',
+          'It can come off even if you pay no Income Tax. That isn\'t a mistake.',
         ],
       },
       {
         heading: 'Your tax code',
         text: [
           'The code tells your employer how much you can earn before tax. In 2026 to 2027 most people with one job have 1257L.',
-          'If yours ends in W1, M1, X or NONCUM, it is an emergency code. That often happens when you start a job and your new employer does not have your details. It is usually temporary, but you could pay too much until it is fixed.',
+          'If yours ends in W1, M1, X or NONCUM, it is an emergency code. That often happens when you start a job and your new employer doesn\'t have your details. It is usually temporary, but you could pay too much until it is fixed.',
         ],
         list: ['Give your new employer the P45 from your last job.', 'If you never got one, ask your old employer for it.', 'Check your code in your personal tax account on GOV.UK.'],
       },
@@ -319,9 +319,9 @@ export const money: Article[] = [
       {
         heading: 'The part people find worrying',
         text: [
-          'Interest is added even while you are earning too little to repay. It is 4.1% on Plan 5 at the moment. The total can look frightening, but it does not change what you pay each month.',
+          'Interest is added even while you are earning too little to repay. It is 4.1% on Plan 5 at the moment. The total can look frightening, but it doesn\'t change what you pay each month.',
           'Whatever is left on Plan 5 is written off 40 years after the April you were first due to repay.',
-          'A student loan does not appear on your credit report. A mortgage lender may still ask about it, because it affects what you can afford each month.',
+          'A student loan doesn\'t appear on your credit report. A mortgage lender may still ask about it, because it affects what you can afford each month.',
         ],
       },
       {
@@ -329,7 +329,7 @@ export const money: Article[] = [
         text: ['You can pay more whenever you like, and nobody will charge you for it. You might not gain from it, though, if your loan would have been written off anyway. Look at when yours ends before you decide.'],
       },
       {
-        heading: 'If you are not from England',
+        heading: 'If you aren\'t from England',
         text: ['Loans from Scotland, Wales and Northern Ireland work in the same way, but on other plans with other thresholds. Your online account tells you which plan you are on. Thresholds change every April.'],
       },
     ],
@@ -339,7 +339,7 @@ export const money: Article[] = [
   {
     id: 'buy-now-pay-later-rules',
     icon: 'card',
-    title: 'Buy now, pay later: what you can expect since July 2026',
+    title: 'Buy now, pay later: what the lender has to do for you',
     summary: 'Most interest-free pay-later lenders now have to follow rules. They must check that you can afford it, tell you the cost first, and help if you struggle.',
     spaces: ['money'],
     minAge: 16,
@@ -360,7 +360,7 @@ export const money: Article[] = [
           'Tell you first how much you are borrowing, when you pay, how much each time, and what a late fee would be.',
           'Contact you if you miss a payment, and explain what it means.',
           'Support you if you are struggling.',
-          'Look into a complaint. If you are not happy with the answer, you can go to the Financial Ombudsman Service.',
+          'Look into a complaint. If you aren\'t happy with the answer, you can go to the Financial Ombudsman Service.',
         ],
       },
       {
@@ -368,13 +368,13 @@ export const money: Article[] = [
         text: ['You may be able to get your money back from the lender. The same law that protects credit card shoppers, Section 75, now applies here too.'],
       },
       {
-        heading: 'What is not covered',
+        heading: 'What isn\'t covered',
         list: ['Credit that comes from the shop itself.', 'Anything you agreed to before 15 July 2026.'],
       },
       {
         heading: 'Before you tap the button',
         dos: ['Look the lender up on the FCA Firm Checker. A few are still working under temporary permission, which the FCA also lists.', 'Add up everything you already owe this way. Three small plans can make one big month.', 'Set a reminder a day before each payment.'],
-        donts: ['Do not use it because the shop offers it first. It is still borrowing.', 'Do not borrow somewhere else to keep up with it.'],
+        donts: ['Don\'t use it because the shop offers it first. It is still borrowing.', 'Don\'t borrow somewhere else to keep up with it.'],
       },
     ],
     sources: [{ name: 'FCA: Buy Now Pay Later', url: 'https://www.fca.org.uk/consumers/buy-now-pay-later' }],
@@ -384,7 +384,7 @@ export const money: Article[] = [
   {
     id: 'cannot-pay-a-bill',
     icon: 'help',
-    title: 'Cannot pay a bill? What to say, and who to ring',
+    title: 'Can\'t pay a bill? What to say, and who to ring',
     summary: 'Get in touch before the date, not after it. You can ask for a plan, a pause or a smaller payment, and free advice is there if there is more than one bill.',
     spaces: ['money'],
     minAge: 16,
@@ -401,7 +401,7 @@ export const money: Article[] = [
       {
         heading: 'Words you can use',
         list: [
-          'I cannot pay this in full on the 1st. I can pay £10 now. Can we agree a plan for the rest?',
+          'I can\'t pay this in full on the 1st. I can pay £10 now. Can we agree a plan for the rest?',
           'Can you pause my payments while I get advice?',
           'Do you have a hardship fund, and how do I apply?',
           'Could you send me what we agreed in writing?',
@@ -410,13 +410,13 @@ export const money: Article[] = [
       {
         heading: 'If it is gas or electricity',
         text: ['Ask your supplier for a payment plan, a payment break or lower payments, and ask about hardship funds. If you need help with that:'],
-        list: ['England: Citizens Advice, 0808 144 8844', 'Scotland: Energyadvice.scot, 0808 196 8660', 'Wales: Advicelink Cymru, 0800 702 2020'],
+        list: ['England: Citizens Advice, 0800 144 8848', 'Scotland: Energyadvice.scot, 0808 196 8660', 'Wales: Advicelink Cymru, 0800 702 2020'],
       },
       {
         heading: 'If there is more than one',
         text: [
           'StepChange is a charity and its debt advice is free, online or on 0800 138 1111.',
-          'In England and Wales, a debt adviser can apply for Breathing Space. For up to 60 days, companies cannot contact you about the debts in it or add interest. You still need to make your repayments during that time. Scotland has something similar, called a debt moratorium.',
+          'In England and Wales, a debt adviser can apply for Breathing Space. For up to 60 days, companies can\'t contact you about the debts in it or add interest. You still need to make your repayments during that time. Scotland has something similar, called a debt moratorium.',
         ],
       },
       {
@@ -474,7 +474,7 @@ export const money: Article[] = [
       },
       {
         heading: 'Is it safe?',
-        text: ['Savings with an authorised UK bank, building society or credit union are protected up to £120,000 for each person, for each firm. Investments can still lose value. That protection does not stop them going down.'],
+        text: ['Savings with an authorised UK bank, building society or credit union are protected up to £120,000 for each person, for each firm. Investments can still lose value. That protection doesn\'t stop them going down.'],
       },
     ],
     sources: [
@@ -498,10 +498,10 @@ export const money: Article[] = [
       {
         heading: 'Before you sign',
         list: [
-          'The advert has to give one exact rent. A landlord or agent cannot ask for more, or accept a higher offer.',
+          'The advert has to give one exact rent. A landlord or agent can\'t ask for more, or accept a higher offer.',
           'They can ask for up to one week of rent to hold the place for you.',
-          'They cannot ask for rent before you have signed. After that, they can ask for one month at most before you move in.',
-          'They cannot turn you down because you get benefits or have children.',
+          'They can\'t ask for rent before you have signed. After that, they can ask for one month at most before you move in.',
+          'They can\'t turn you down because you get benefits or have children.',
           'They have to check that you have the right to rent in England. They must check everyone.',
         ],
       },
@@ -522,7 +522,7 @@ export const money: Article[] = [
       {
         heading: 'Leaving',
         text: [
-          'To leave, give your notice in writing. Your agreement says how much, and it cannot be more than two months. If it does not say, give two months. A landlord needs a reason the law accepts, and has to give notice too, usually two to four months. "No-fault" notices under section 21 have ended.',
+          'To leave, give your notice in writing. Your agreement says how much, and it can\'t be more than two months. If it doesn\'t say, give two months. A landlord needs a reason the law accepts, and has to give notice too, usually two to four months. "No-fault" notices under section 21 have ended.',
           'If you are asked to leave, get advice before you go. Shelter and Citizens Advice both help for free.',
         ],
       },
@@ -555,7 +555,7 @@ export const money: Article[] = [
           'Fear. A fine, a crime, a child in trouble.',
           'Trust. A bank, the police, a famous face, or a friend whose account was taken over.',
           'Hope. A job, a partner, a win, a way out of debt.',
-          'Secrecy. "Do not tell anyone, not even your bank."',
+          'Secrecy. "Don\'t tell anyone, not even your bank."',
         ],
       },
       {
@@ -569,7 +569,7 @@ export const money: Article[] = [
       {
         heading: 'If someone you know was caught',
         dos: ['Say "I am glad you told me."', 'Help them ring the bank straight away.'],
-        donts: ['Do not ask how they could fall for it.', 'Do not take over their money or their phone without asking.'],
+        donts: ['Don\'t ask how they could fall for it.', 'Don\'t take over their money or their phone without asking.'],
       },
     ],
     sources: [
@@ -592,7 +592,7 @@ export const money: Article[] = [
         heading: 'Straight away',
         list: [
           'Call your bank. For most UK banks you can dial 159, which takes you to your bank safely.',
-          'Stop talking to the person. Do not warn them.',
+          'Stop talking to the person. Don\'t warn them.',
           'If they were on your computer or phone, turn off its internet connection.',
           'Change the password on your email first, then your bank and anything that shared the same password.',
         ],
@@ -618,7 +618,7 @@ export const money: Article[] = [
       },
       {
         heading: 'Be kind to yourself',
-        text: ['Feeling ashamed is common, and it is not your fault. Victim Support is free on 08 08 16 89 111, day or night, whether or not you have told the police.'],
+        text: ['Feeling ashamed is common, and it isn\'t your fault. Victim Support is free on 08 08 16 89 111, day or night, whether or not you have told the police.'],
       },
     ],
     sources: [

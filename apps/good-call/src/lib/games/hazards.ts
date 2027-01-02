@@ -130,7 +130,7 @@ const clips: Clip[] = [
     id: 'side-road', level: 2, skill: 'cars', scene: 'There is a road on the left that you can\'t see into.',
     from: 3.25, to: 6,
     what: 'A car came out of the side road without stopping.', act: 'Ease off near any side road, and have your foot over the brake.',
-    clue: 'The front of it came past the hedge, and it was not slowing down.', at: 4, ring: [49, -5.8, 0.7, 26],
+    clue: 'The front of it came past the hedge, and it wasn\'t slowing down.', at: 4, ring: [49, -5.8, 0.7, 26],
     drive: {
       seconds: 9, speed: [[0, 6.5], [5.5, 6.5], [7.25, 0], [9, 0]],
       things: inOrder(
@@ -183,7 +183,7 @@ const clips: Clip[] = [
     id: 'pushchair', level: 3, skill: 'people', scene: 'There is a van parked on the left. You can\'t see past it.',
     from: 3, to: 5.75,
     what: 'Somebody was crossing from behind the van, with a pushchair in front of them.', act: 'Slow down for anything that you can\'t see round. Move out a little, if it is clear.',
-    clue: 'The front of the pushchair came out first. They could not see you yet.', at: 3.5, ring: [47.5, -1.4, 0.5, 25],
+    clue: 'The front of the pushchair came out first. They couldn\'t see you yet.', at: 3.5, ring: [47.5, -1.4, 0.5, 25],
     drive: {
       seconds: 9, speed: [[0, 6.5], [5.5, 6.5], [7, 0], [9, 0]],
       things: inOrder(
@@ -196,7 +196,7 @@ const clips: Clip[] = [
     id: 'dog', level: 3, skill: 'people', scene: 'You are driving past a park. It is on your right.',
     from: 3.25, to: 6,
     what: 'A dog ran across the road, and its owner ran after it.', act: 'Look at both pavements, and not only the one beside you. After one thing crosses, look for the next.',
-    clue: 'The dog was not on a lead, and it turned towards the road.', at: 3.5, ring: [51, 4.6, 0.4, 20],
+    clue: 'The dog wasn\'t on a lead, and it turned towards the road.', at: 3.5, ring: [51, 4.6, 0.4, 20],
     drive: {
       seconds: 9, speed: [[0, 6.5], [5.75, 6.5], [7.25, 0], [9, 0]],
       things: inOrder(
@@ -292,7 +292,7 @@ const stills: Still[] = [
   {
     id: 'off-the-bus', level: 2, skill: 'people',
     things: inOrder(street(HERE), dashes(HERE), busStop({ far: 21, side: LEFT - 0.9 }), bus({ far: 19, side: -2.2 }), person({ coat: '#7b52c7', skin: 1 })({ far: 19.5, side: -4.7 }), person({ coat: '#2f9e8f', skin: 2 })({ far: 24, side: -5.1 })),
-    says: 'A bus has stopped on the left, and people are getting off. It is not signalling.',
+    says: 'A bus has stopped on the left, and people are getting off. It isn\'t signalling.',
     best: ['Somebody crosses the road in front of the bus', "They've just got off, and the bus hides them from you."],
     wrong: [['The bus sets off, as it has been there for a while', "It isn't signalling yet. People are still getting off."], ['Everybody waits until you have gone past', 'Somebody always wants to get home.']],
     tip: 'Look under and in front of a bus for feet.',

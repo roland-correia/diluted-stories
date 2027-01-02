@@ -2065,7 +2065,7 @@ export const lessons: Record<string, Lesson> = {
             ['"Only two hours left"', 'It rushes you, the same way a scam does.'],
           ],
         },
-        after: 'In 2026, about one in five 11 to 17 year olds in Great Britain said they had opened loot boxes with their own money.',
+        after: 'In 2026, about one in five 11 to 17-year-olds in Great Britain said they had opened loot boxes with their own money.',
       },
       {
         heading: 'Signs it is taking over',

@@ -50,6 +50,12 @@ export const movedCourses: Record<string, string> = {
   driving: 'driving',
 };
 
+/** Articles that became part of another one. Their old addresses lead there. */
+export const movedArticles: Record<string, string> = {
+  'how-to-listen': 'a-friend-who-is-struggling',
+  'results-not-what-you-hoped': 'results-day',
+};
+
 /** A module's key now, given the one it had. */
 export const keyNow = (key: string): string => movedModules[key] ?? key;
 

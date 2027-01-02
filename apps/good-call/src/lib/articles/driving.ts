@@ -367,7 +367,7 @@ export const driving: Article[] = [
       },
       {
         heading: 'When your mind goes blank',
-        text: ['Breathe out slowly. Then say what you can see: "red light, one car, people waiting." It gives your mind a job, and it is the job that you are there to do.', 'You can ask the examiner to say it again. Going the wrong way is not a fault, if you do it safely.'],
+        text: ['Breathe out slowly. Then say what you can see: "red light, one car, people waiting." It gives your mind a job, and it is the job that you are there to do.', 'You can ask the examiner to say it again. Going the wrong way isn\'t a fault, if you do it safely.'],
       },
       {
         heading: 'When you make a mistake',
@@ -489,7 +489,7 @@ export const driving: Article[] = [
       },
       {
         heading: 'While you drive',
-        text: ['Loosen your hands. You can\'t hold the wheel tightly and breathe slowly at the same time.', 'Look further ahead. Nervous people stare at the car in front, and then everything comes as a surprise.', 'Leave a bigger gap. It gives you time, and time is what calms you down.'],
+        text: ['Loosen your hands. It is hard to breathe slowly while you are gripping the wheel.', 'Look further ahead. Nervous people stare at the car in front, and then everything comes as a surprise.', 'Leave a bigger gap. It gives you time, and time is what calms you down.'],
       },
       {
         heading: 'When somebody is pushing you from behind',

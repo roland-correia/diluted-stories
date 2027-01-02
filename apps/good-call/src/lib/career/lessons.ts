@@ -196,7 +196,7 @@ export const careerLessons: Record<string, Lesson> = {
         points: [
           { term: 'Your birthday.', text: 'The minimum wage goes up at 18, and again at 21.' },
           { term: 'Every April.', text: 'The rates change on 1 April.' },
-          { term: 'Your contract.', text: 'If it promises a raise when you do certain things, and you\'ve done them, they have to pay it.' },
+          { term: 'Your contract.', text: 'If it promises a pay rise when you do certain things, and you\'ve done them, they have to pay it.' },
         ],
         after: 'Otherwise, it\'s their choice. So it helps to give them good reasons.',
       },

@@ -35,7 +35,7 @@ export const careerTakeaways: Record<string, Takeaways> = {
     learned: [from('one-of-five', 'Give people a job that they can start today.'), from('youre-the-captain', 'Say what will change before you need it to.'), from('the-loudest-idea', 'Write first, and talk after.')],
   },
   'progress/raises': {
-    words: [word('Raise', 'More pay for the job that you already do.'), word('Negotiate', 'To talk until you both agree on something.')],
+    words: [word('Pay rise', 'More pay for the job that you already do.'), word('Negotiate', 'To talk until you both agree on something.')],
     learned: [from('a-year-and-nothing', 'Ask for a time, and bring proof.'), from('she-turned-21', 'Check your pay after every birthday.'), from('not-right-now', 'Turn a no into a date.')],
   },
   'progress/leaving': {
