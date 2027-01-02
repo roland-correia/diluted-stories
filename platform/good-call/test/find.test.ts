@@ -276,9 +276,11 @@ test('someone in trouble is shown who to call', () => {
 });
 
 test('a search is quick', () => {
-  const start = performance.now();
+  // The time spent working, not the time that went by, so a busy computer doesn't make it fail.
+  const start = process.cpuUsage();
   for (let i = 0; i < 40; i++) for (const query of ['i', 'in', 'interveiw', 'how do i ask for a day off', 'zzzzzzzzzzzz']) find(query, adult);
-  const each = (performance.now() - start) / 200;
+  const { user, system } = process.cpuUsage(start);
+  const each = (user + system) / 1000 / 200;
   assert.ok(each < 12, `${each.toFixed(1)} ms each`);
 });
 

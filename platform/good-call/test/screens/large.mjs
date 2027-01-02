@@ -147,7 +147,21 @@ await Promise.all([
     await p.sleep(700);
     const gap = await p.js(`(()=>{const words=[...document.querySelectorAll('div[dir=auto]')].filter(e=>/^Achievement unlocked/.test(e.innerText)).pop();let box=words;while(box&&getComputedStyle(box).boxShadow==='none')box=box.parentElement;const button=[...document.querySelectorAll('[role=button]')].filter(e=>e.getAttribute('aria-label')==='Continue').pop();return box&&button?Math.round(button.getBoundingClientRect().top-box.getBoundingClientRect().bottom):null})()`);
     gap !== null && gap >= 0 ? ok++ : bad.push('step: a message is over the button: ' + gap);
-    await shot(p, 'verdict');
+    await look(p, 'verdict');
+    // The rest of the questions, and the last screen, with its habit.
+    for (let i = 0; i < 8 && (await p.there('Continue')); i++) {
+      await p.click('Continue');
+      await p.sleep(300);
+      if (!(await p.js(`Boolean(document.querySelector('[role=radio][aria-checked]')) && !document.body.innerText.includes('Try this')`))) break;
+      await p.tap('[role=radio]');
+      await p.wait(() => p.there('Make the call'), 60);
+      await p.click('Make the call');
+      await p.wait(() => p.there('Continue'), 40);
+    }
+    await look(p, 'finish');
+    (await p.has('Try this')) ? ok++ : bad.push('journey: the last screen did not come');
+    await p.click("I'll try it");
+    await look(p, 'planned');
   }),
 ]);
 a.close();

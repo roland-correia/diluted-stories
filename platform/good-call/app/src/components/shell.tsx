@@ -653,12 +653,19 @@ export function Disclosure({ summary, children, open: initial = false }: { summa
         onPress={() => setOpen(!open)}
         style={{ minHeight: t.rem * 3.3, paddingVertical: 11, paddingHorizontal: t.rem, flexDirection: 'row', alignItems: 'center', gap: 12 }}
       >
-        <T w={700} style={{ flex: 1 }}>
-          {summary}
-        </T>
+        {/* What is left beside the arrow. */}
+        <Inset less={t.rem * 2 + 31}>
+          <T w={700} style={{ flex: 1 }}>
+            {summary}
+          </T>
+        </Inset>
         <Chevron open={open} />
       </Pressable>
-      {open ? <View style={{ paddingHorizontal: t.rem, paddingBottom: t.rem, gap: 12 }}>{children}</View> : null}
+      {open ? (
+        <View style={{ paddingHorizontal: t.rem, paddingBottom: t.rem, gap: 12 }}>
+          <Inset less={t.rem * 2 + 2}>{children}</Inset>
+        </View>
+      ) : null}
     </View>
   );
 }
