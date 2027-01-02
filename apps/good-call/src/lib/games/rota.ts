@@ -5,11 +5,6 @@
 import type { Random } from './random';
 import type { Level, RotaClue, RotaQuestion } from './types';
 
-export const rotaSkills: Record<string, string> = {
-  rule: 'Ruling days out',
-  order: 'Before and after',
-  gaps: 'Who is next to whom',
-};
 export const rotaLevels: Record<Level, string[]> = { 1: ['rule', 'order'], 2: ['rule', 'order', 'gaps'], 3: ['order', 'gaps', 'rule'] };
 
 const PEOPLE = ['Ana', 'Ben', 'Dee', 'Eli', 'Fay', 'Gus', 'Ivy', 'Kai', 'Leo', 'Mia', 'Raj', 'Zoe'];

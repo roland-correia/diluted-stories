@@ -4,16 +4,6 @@
 
 import { bankOf } from './written';
 
-export const safetySkills: Record<string, string> = {
-  burns: 'Burns and scalds',
-  choking: 'Choking',
-  poison: 'Swallowing things',
-  water: 'Water',
-  sleep: 'Safer sleep',
-  falls: 'Falls and head bumps',
-  ill: 'When to get help',
-};
-
 export const safetyBank = bankOf('safety', 'What do you do first?', [
   {
     id: 'scald', level: 1, skill: 'burns',

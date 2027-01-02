@@ -5,15 +5,6 @@ import { fromDraft, pounds, type Draft } from './numbers';
 import type { Random } from './random';
 import type { ChoiceQuestion, Level } from './types';
 
-export const budgetSkills: Record<string, string> = {
-  left: 'What is left after bills',
-  weeks: 'Making it last until payday',
-  goal: 'Saving for something',
-  yearly: 'Bills that come once a year',
-  gap: 'Closing a gap',
-  fair: 'Sharing costs fairly',
-};
-
 export const budgetLevels: Record<Level, string[]> = {
   1: ['left', 'weeks', 'goal'],
   2: ['goal', 'yearly', 'left', 'weeks'],

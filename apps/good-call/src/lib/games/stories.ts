@@ -5,14 +5,6 @@
 
 import type { ChoiceQuestion, Level, Option } from './types';
 
-export const storySkills: Record<string, string> = {
-  money: 'Making money last',
-  health: 'Looking after yourself',
-  safe: 'Staying safe',
-  people: 'Talking to people',
-  check: 'Checking first',
-};
-
 type Call = 'best' | 'okay' | 'risky';
 
 /** How a story is going: what is left, what was chosen at each turn, and how many were the best call. */

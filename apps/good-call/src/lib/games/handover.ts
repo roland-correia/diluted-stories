@@ -4,13 +4,6 @@
 
 import type { ChoiceQuestion, Level } from './types';
 
-export const handoverSkills: Record<string, string> = {
-  chores: 'Everyday jobs',
-  facts: 'Facts and figures',
-  learning: 'When you are learning',
-  people: 'When it is about people',
-};
-
 type Who = 'give' | 'check' | 'keep';
 const NAMES: Record<Who, string> = { give: 'Hand it over', check: 'Hand it over, then check it', keep: 'Do it yourself' };
 const ORDER: Who[] = ['give', 'check', 'keep'];

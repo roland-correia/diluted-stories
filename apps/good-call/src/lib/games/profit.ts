@@ -5,16 +5,6 @@ import { fromDraft, pounds, type Draft } from './numbers';
 import type { Random } from './random';
 import type { ChoiceQuestion, Level } from './types';
 
-export const profitSkills: Record<string, string> = {
-  each: 'Profit on one sale',
-  day: 'Profit for the day',
-  cover: 'Covering your costs',
-  fee: 'When a website takes a share',
-  hour: 'What your time earns',
-  lower: 'What a discount costs',
-  target: 'Setting a price',
-};
-
 export const profitLevels: Record<Level, string[]> = {
   1: ['each', 'day', 'cover'],
   2: ['day', 'cover', 'fee', 'hour'],

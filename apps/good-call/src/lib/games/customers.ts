@@ -3,13 +3,6 @@
 
 import type { ChoiceQuestion, Level, Line } from './types';
 
-export const customerSkills: Record<string, string> = {
-  listen: 'Listening first',
-  clear: 'Saying what happens next',
-  own: 'Owning a mistake',
-  limits: 'Kind but firm',
-};
-
 type Reply = [text: string, why: string];
 interface Turn {
   skill: string;

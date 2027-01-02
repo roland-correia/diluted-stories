@@ -4,14 +4,6 @@
 
 import type { ChoiceQuestion, Level, OrderQuestion } from './types';
 
-export const interviewSkills: Record<string, string> = {
-  order: 'Putting it in order',
-  missing: 'Finding the gap',
-  action: 'Saying what you did',
-  result: 'Showing what changed',
-  honest: 'Honest answers',
-};
-
 const SLOTS = ['Situation', 'Task', 'Action', 'Result'];
 const starWhy = ['Situation: where you were and what was going on.', 'Task: what you had to do.', 'Action: what you did, step by step.', 'Result: what happened, and what you learned.'];
 

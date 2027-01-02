@@ -5,17 +5,6 @@ import { fromDraft, type Draft } from './numbers';
 import type { Random } from './random';
 import type { ChoiceQuestion, Level } from './types';
 
-export const upkeepSkills: Record<string, string> = {
-  year: 'A whole year',
-  fuel: 'Fuel for a trip',
-  wait: 'Mend it now, or later',
-  mile: 'What a mile costs',
-  loan: 'What a loan adds',
-  save: 'Saving up for it',
-  swap: 'Petrol or electric',
-  instead: 'Car or bus',
-};
-
 export const upkeepLevels: Record<Level, string[]> = {
   1: ['year', 'fuel', 'wait'],
   2: ['year', 'fuel', 'mile', 'loan', 'save'],

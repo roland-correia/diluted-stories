@@ -4,13 +4,6 @@
 
 import type { Level, OrderQuestion } from './types';
 
-export const inboxSkills: Record<string, string> = {
-  safety: 'Safety first',
-  deadline: 'Real deadlines',
-  waiting: 'Who is waiting on you',
-  noise: 'Loud or important',
-};
-
 interface Tray {
   id: string;
   level: Level;

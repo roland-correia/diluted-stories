@@ -3,13 +3,6 @@
 
 import { bankOf } from './written';
 
-export const headlinesSkills: Record<string, string> = {
-  risk: 'Big words, small numbers',
-  cause: 'What caused it',
-  some: 'Some, most and all',
-  slant: 'Words that lean',
-};
-
 export const headlinesBank = bankOf('headlines', 'Which headline is fair?', [
   {
     id: 'six-of-ten', level: 1, skill: 'some',

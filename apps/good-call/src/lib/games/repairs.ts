@@ -6,16 +6,8 @@
 import { partArt } from '../driving/garage-art';
 import { partById } from '../driving/garage';
 import { stillOf } from '../driving/layers';
-import { lamps } from '../driving/pictures';
+import { lamps } from '../driving/lamps';
 import type { ChoiceQuestion, Level } from './types';
-
-export const repairsSkills: Record<string, string> = {
-  lights: 'Warning lights',
-  noises: 'Noises',
-  feels: 'How it drives',
-  leaks: 'Drips and smells',
-  before: 'Before you set off',
-};
 
 type Reply = [text: string, why: string];
 interface Fault {

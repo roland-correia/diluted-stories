@@ -3,14 +3,6 @@
 
 import { bankOf } from './written';
 
-export const signalSkills: Record<string, string> = {
-  yes: 'Noticing a real yes',
-  pressure: 'Spotting pressure',
-  boundaries: 'Saying no, and hearing it',
-  repair: 'Putting things right',
-  support: 'Being there for someone',
-};
-
 export const signalBank = bankOf('signals', 'What is the best thing to do?', [
   {
     id: 'hug', level: 1, skill: 'boundaries',

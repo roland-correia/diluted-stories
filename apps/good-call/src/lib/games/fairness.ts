@@ -4,13 +4,6 @@
 
 import { bankOf } from './written';
 
-export const fairnessSkills: Record<string, string> = {
-  law: 'What the law says',
-  speaking: 'Speaking up',
-  access: 'Making room for everyone',
-  words: 'What words do',
-};
-
 export const fairnessBank = bankOf('fairness', 'What is the best thing to do?', [
   {
     id: 'which', level: 1, skill: 'law',

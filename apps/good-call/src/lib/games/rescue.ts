@@ -5,13 +5,6 @@
 import type { ChoiceQuestion, Level, OrderQuestion } from './types';
 import { bankOf } from './written';
 
-export const rescueSkills: Record<string, string> = {
-  order: 'What comes first',
-  act: 'What to do',
-  leave: 'What not to do',
-  spot: 'Knowing the signs',
-};
-
 const steps: { id: string; level: Level; scene: string; items: [text: string, why: string][]; tip: string }[] = [
   {
     id: 'hot-oil', level: 1,

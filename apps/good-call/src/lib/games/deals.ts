@@ -5,15 +5,6 @@ import { fromDraft, pounds, type Draft } from './numbers';
 import type { Random } from './random';
 import type { ChoiceQuestion, Level } from './types';
 
-export const dealSkills: Record<string, string> = {
-  offer: 'Comparing offers',
-  contract: 'What a contract costs in all',
-  trial: 'Free trials',
-  borrow: 'What borrowing costs',
-  parts: 'Paying in parts',
-  phone: 'Phone deals',
-};
-
 export const dealLevels: Record<Level, string[]> = {
   1: ['offer', 'contract', 'trial'],
   2: ['borrow', 'trial', 'offer', 'parts'],

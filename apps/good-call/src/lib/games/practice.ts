@@ -11,18 +11,19 @@
 // missed day costs nothing, and the clock is off unless it is asked for.
 
 import { challengeGame, weekKey } from '../week';
-import { hazardPoints, TOO_MANY } from './hazards';
-import { gameOf, makeQuestion, mixed, mockOf, randomFrom, skillsAt, written, type GameId, type Level, type Option, type Question } from './index';
+import { makeQuestion, mockOf, skillsAt, storyOf, writtenIn } from './banks';
+import { hazardPoints, TOO_MANY } from './hazard-marks';
+import { gameOf, mixed } from './list';
+import { randomFrom } from './random';
 import type { GamesRecord, SkillRecord } from './record';
-import { beginning, endingOf, onward, storiesBank, type Going } from './stories';
+import type { Going } from './stories';
+import type { GameId, Level, Option, Question } from './types';
 
 export * from './record';
 
 /** Days until something that went well comes back, by how many times in a row it has. */
 const GAPS = [1, 3, 7, 14, 30];
 export const MIX_LENGTH = 5;
-/** Where a story can start. */
-const STARTS = new Set(storiesBank.filter((q) => q.starts).map((q) => q.id));
 
 /** What can be played: a game, the day's mix, or the week's challenge. */
 export type Play = GameId | 'mix' | 'challenge';
@@ -63,7 +64,7 @@ export function mark(record: GamesRecord, q: Question, right: boolean, today: st
   if (keepLevel || q.level !== level) streak = now.run;
   else if (streak >= 3 && level < 3) [level, streak] = [(level + 1) as Level, 0];
   else if (streak <= -2 && level > 1) [level, streak] = [(level - 1) as Level, 0];
-  const isWritten = written[q.game]?.some((w) => w.id === q.id);
+  const isWritten = writtenIn(q.game)?.some((w) => w.id === q.id);
   return {
     record: {
       ...record,
@@ -84,12 +85,12 @@ export function choose(record: GamesRecord, game: GameId, today: string, seed: s
   const seen = (skill: string) => record.skills[`${game}/${skill}`]?.seen ?? 0;
   const rank = (skill: string) => (due.has(skill) ? 0 : 1000) + seen(skill) + (skill === o.avoid ? 5000 : 0);
   const skill = o.skill && open.includes(o.skill) ? o.skill : r.shuffle(open).sort((a, b) => rank(a) - rank(b))[0];
-  const pool = written[game];
+  const pool = writtenIn(game);
   if (!pool) return makeQuestion(game, skill, level, seed);
 
   // Written questions: one not seen before if there is one, then the one seen longest ago.
   const used = new Set(o.used ?? []);
-  const first = game === 'customers' ? pool.filter((q) => q.id.endsWith('-0')) : game === 'stories' ? pool.filter((q) => STARTS.has(q.id)) : pool;
+  const first = game === 'customers' ? pool.filter((q) => q.id.endsWith('-0')) : game === 'stories' ? pool.filter((q) => storyOf(game).starts.has(q.id)) : pool;
   const fits = first.filter((q) => q.level === level && !used.has(q.id));
   const list = fits.length ? fits : first.filter((q) => !used.has(q.id));
   const age = (id: string) => record.asked.indexOf(id); // -1 if never asked
@@ -106,6 +107,12 @@ export function mixGames(record: GamesRecord, today: string): GameId[] {
   return order.sort((a, b) => Number(due.has(b)) - Number(due.has(a))).slice(0, MIX_LENGTH);
 }
 
+/** The games a round draws its questions from, a practice test's included: what has to be loaded before it starts. */
+export function gamesFor(play: Play, record: GamesRecord, today: string, now = new Date()): GameId[] {
+  const games = play === 'mix' ? mixGames(record, today) : play === 'challenge' ? [challengeGame(now)] : [play];
+  return [...new Set(games.flatMap((game) => [game, ...(Object.keys(gameOf(game).mock?.from ?? {}) as GameId[])]))];
+}
+
 /**
  * The week's challenge: one game, and six questions from easy to hard, the same for everyone.
  * They depend only on the week, so the website and the app ask the same ones.
@@ -114,7 +121,7 @@ export function challengeOf(now = new Date()): { week: string; game: GameId; que
   const week = weekKey(now);
   const game = challengeGame(now);
   const r = randomFrom(`challenge/${week}`);
-  const pool = written[game];
+  const pool = writtenIn(game);
   const questions = ([1, 2, 3] as Level[]).flatMap((level) => {
     if (pool) return r.shuffle(pool.filter((q) => q.level === level)).slice(0, 2).map((q) => q.build(`challenge/${week}`));
     const skills = r.shuffle(skillsAt(game, level));
@@ -169,7 +176,7 @@ export class Round {
     // A conversation carries on to its end.
     if (this.game === 'customers' && last) {
       const [, id, part] = last.id.match(/^(.*)-(\d+)$/)!;
-      const follows = written.customers!.find((q) => q.id === `${id}-${Number(part) + 1}`);
+      const follows = writtenIn('customers')!.find((q) => q.id === `${id}-${Number(part) + 1}`);
       if (follows) return (this.current = follows.build(seed));
     }
     // So does a story, by what was chosen.
@@ -188,14 +195,14 @@ export class Round {
 
   /** How a story came out. */
   get ending(): { title: string; text: string } | undefined {
-    return this.#story && !this.#story.next ? endingOf(this.#story.so) : undefined;
+    return this.#story && !this.#story.next ? storyOf('stories').endingOf(this.#story.so) : undefined;
   }
 
   /** Saves the answer to the current question. A miss comes back before the round ends. In a story, the call decides what happens. */
   answer(record: GamesRecord, right: boolean, call: Verdict['call'] = right ? 'best' : 'risky'): Marked & { back: boolean } {
     const q = this.current!;
     this.results.push({ question: q, right });
-    if (this.game === 'stories') this.#story = onward(this.#story?.so ?? beginning(q.id), q.id, call);
+    if (this.game === 'stories') this.#story = storyOf('stories').onward(this.#story?.so ?? storyOf('stories').beginning(q.id), q.id, call);
     const marked = mark(record, q, right, this.#today, this.mock || this.game === 'challenge');
     // Up to two come back in a round. The mix, the challenge, a practice test, conversations and rotas keep their length.
     const back = !right && !this.mock && this.#again < 2 && !['mix', 'challenge', 'customers', 'rota', 'stories'].includes(this.game);

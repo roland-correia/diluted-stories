@@ -6,22 +6,7 @@
 import type { ChoiceQuestion, Level } from './types';
 import { topics } from './theory-topics';
 import type { Reply } from './written';
-
-export const theorySkills: Record<string, string> = {
-  alert: 'Staying alert',
-  attitude: 'Staying patient',
-  hazards: 'Spotting danger',
-  space: 'Speed and space',
-  handling: 'Weather, night and control',
-  people: 'Other people',
-  vehicles: 'Lorries, buses and trams',
-  rules: 'Rules of the road',
-  motorways: 'Motorways',
-  car: 'Looking after the car',
-  loads: 'Loads and passengers',
-  papers: 'Licence, tax and insurance',
-  emergency: 'Emergencies',
-};
+import { theorySkills } from './skills';
 
 export interface Rule {
   id: string;

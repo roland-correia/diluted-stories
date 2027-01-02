@@ -100,6 +100,10 @@ const title = game && isWords(game.id) ? `${game.name}: ${space.name}` : look.na
           )
         }
       </form>
+      <div class="notice" role="alert" data-game-problem hidden>
+        <p>The questions didn't load. Check your connection, then try again.</p>
+        <button type="button" class="btn ghost block">Load again</button>
+      </div>
       <script is:inline>
         // In its place from the start, so the tips below it don't jump. src/scripts/games.ts brings it to life.
         (function (form) {

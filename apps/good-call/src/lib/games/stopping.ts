@@ -5,15 +5,6 @@ import { fromDraft, type Draft } from './numbers';
 import type { Random } from './random';
 import type { ChoiceQuestion, Level } from './types';
 
-export const stoppingSkills: Record<string, string> = {
-  think: 'Before you brake',
-  total: 'The whole distance',
-  faster: 'Ten miles an hour more',
-  rain: 'Rain and ice',
-  see: 'What you can see',
-  trip: 'The time you save',
-};
-
 export const stoppingLevels: Record<Level, string[]> = {
   1: ['think', 'total', 'faster'],
   2: ['total', 'faster', 'rain', 'trip'],

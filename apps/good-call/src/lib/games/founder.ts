@@ -3,13 +3,6 @@
 
 import { bankOf } from './written';
 
-export const founderSkills: Record<string, string> = {
-  test: 'Finding out first',
-  money: 'Looking after the money',
-  people: 'Customers and partners',
-  rules: 'Doing it properly',
-};
-
 export const founderBank = bankOf('founder', 'What is the best thing to do?', [
   {
     id: 'flavours', level: 1, skill: 'test',

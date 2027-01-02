@@ -5,15 +5,6 @@ import { fromDraft, pounds, type Draft } from './numbers';
 import type { Random } from './random';
 import type { ChoiceQuestion, Level } from './types';
 
-export const oddsSkills: Record<string, string> = {
-  gems: 'Game money in real money',
-  again: 'The next one',
-  total: 'In, against out',
-  year: 'What it comes to in a year',
-  kept: 'What the company keeps',
-  average: 'What one really costs',
-};
-
 export const oddsLevels: Record<Level, string[]> = {
   1: ['gems', 'again', 'total'],
   2: ['again', 'gems', 'year', 'kept'],

@@ -6,13 +6,6 @@ import { fromDraft, type Draft } from './numbers';
 import type { Random } from './random';
 import type { ChoiceQuestion, Level } from './types';
 
-export const codeSkills: Record<string, string> = {
-  order: 'One line at a time',
-  repeat: 'Doing it again',
-  choose: 'If and if not',
-  bug: 'Finding the bug',
-};
-
 export const codeLevels: Record<Level, string[]> = {
   1: ['order', 'repeat', 'choose'],
   2: ['repeat', 'choose', 'bug', 'order'],
