@@ -12,9 +12,9 @@ options:
   - text: "Leave it. You're doing A levels."
     call: risky
     why: "You'd be ruling out paid training because of an old idea. You can do your A levels and still look."
-  - text: "Keep it in mind as a back-up, in case your A levels don't go as planned."
+  - text: "Keep it in mind as a backup, in case your A levels don't go as planned."
     call: okay
-    why: "Better than nothing. Popular ones can close as soon as they have enough applications, so a back-up plan can come too late."
+    why: "Better than nothing. Popular ones can close as soon as they have enough applications, so a backup plan can come too late."
   - text: "Look at them properly. They go all the way up to a degree."
     call: best
     why: "In England they run from level 2, about the same as GCSEs, to level 7, the same as a master's degree. You're paid while you train, and you don't pay for the training."

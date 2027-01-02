@@ -28,7 +28,7 @@ export const wellbeingTakeaways: Record<string, Takeaways> = {
   },
   'aid/fits': {
     words: [word('Seizure', 'A burst of activity in the brain. It can make somebody fall and shake. Also called a fit.'), word('Epilepsy', 'A condition that causes seizures. Lots of people have it.')],
-    learned: [from('her-usual-two-minutes', 'Cushion the head, and watch the clock.'), from('a-stranger-on-the-pavement', 'First fit, or over five minutes? Ring 999.'), from('it-has-stopped', 'On their side. Nothing to eat or drink yet.')],
+    learned: [from('her-usual-two-minutes', 'Cushion the head, and watch the clock.'), from('a-stranger-on-the-pavement', 'First fit, or over five minutes? Call 999.'), from('it-has-stopped', 'On their side. Nothing to eat or drink yet.')],
   },
   'aid/allergy': {
     words: [word('Anaphylaxis', 'A very bad allergic reaction. It comes on fast, and it can kill.'), word('Adrenaline pen', 'An injection for anaphylaxis, like an EpiPen. People carry two.')],

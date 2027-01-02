@@ -228,7 +228,7 @@ export const media: Article[] = [
       },
     ],
     sources: [
-      { name: 'GOV.UK: Social media endorsements', url: 'https://www.gov.uk/government/publications/social-media-endorsements-guide-for-influencers/social-media-endorsements-being-transparent-with-your-followers' },
+      { name: 'GOV.UK: Social media endorsements', url: 'https://www.gov.uk/government/publications/social-media-endorsements-guidance-for-content-creators/social-media-endorsements-being-transparent-with-your-followers' },
       { name: 'Advertising Standards Authority: Influencer ads should be clearly labelled (2026)', url: 'https://www.asa.org.uk/news/public-want-influencer-ads-to-be-clearly-labelled-new-research-shows.html' },
     ],
     module: 'influence/ads',
@@ -287,7 +287,7 @@ export const media: Article[] = [
     parts: [
       {
         heading: 'What is new',
-        text: ['New UK rules on subscriptions started on 1 January 2027. It covers most things you sign up to that carry on, and charge you, until you say stop: streaming, apps, boxes in the post, gyms.'],
+        text: ['New UK rules on subscriptions started on 1 January 2027. They cover most things you sign up to that carry on, and charge you, until you say stop: streaming, apps, boxes in the post, gyms.'],
       },
       {
         heading: 'What companies have to do',

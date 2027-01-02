@@ -37,7 +37,7 @@ const makers: Record<string, (level: Level, r: Random) => Draft> = {
       table: { caption: 'Four offers', head: ['Shop', 'Offer'], rows: list.map((o) => [o.shop, o.say]) },
       right: { text: best.shop, why: `${n === 2 ? 'Two' : 'Three'} come to ${pounds(best.cost)}, the lowest.` },
       wrong: list.filter((o) => o !== best).map((o) => ({ text: o.shop, why: `${n === 2 ? 'Two' : 'Three'} come to ${pounds(o.cost)}, which is ${pounds(o.cost - low)} more.${o.say.startsWith('Three') && n === 2 ? ' The offer only helps if you want three.' : ''}` })),
-      method: [`Work out what ${n === 2 ? 'two' : 'three'} cost in each shop.`, ...list.map((o) => `${o.shop}: ${pounds(o.cost)}.`), 'A big offer on more than you need is not a saving.'],
+      method: [`Work out what ${n === 2 ? 'two' : 'three'} cost in each shop.`, ...list.map((o) => `${o.shop}: ${pounds(o.cost)}.`), 'A big offer on more than you need isn\'t a saving.'],
     };
   },
 
@@ -124,7 +124,7 @@ const makers: Record<string, (level: Level, r: Random) => Draft> = {
       ask: 'What did it cost in the end?',
       right: { text: pounds(total), why: `${n} × ${pounds(each)} is ${pounds(price)}, and ${missed === 1 ? 'one late fee' : 'two late fees'} of ${pounds(fee)} makes ${pounds(total)}.` },
       wrong: [
-        { text: pounds(price), why: 'No interest is not the same as no cost. The late fees go on top.' },
+        { text: pounds(price), why: 'No interest isn\'t the same as no cost. The late fees go on top.' },
         ...(missed === 2 ? [{ text: pounds(price + fee), why: 'This counts one late fee. Two payments were late.' }] : [{ text: pounds(price + fee * n), why: `This adds a fee to every payment. Only one was late.` }]),
         { text: pounds(price + each), why: 'This adds a whole extra payment, not a fee.' },
         { text: pounds(fee * missed), why: 'This is only the fees.' },
@@ -160,7 +160,7 @@ const makers: Record<string, (level: Level, r: Random) => Draft> = {
       ask: 'Which one costs the least over the two years?',
       table: { caption: 'Four ways to pay', head: ['Deal', 'Today', 'Each month'], rows: rows.map((x) => [x.name, x.upfront ? pounds(x.upfront) : 'Nothing', pounds(x.month)]) },
       right: { text: best.name, why: `${pounds(best.upfront)} today and 24 × ${pounds(best.month)} is ${pounds(low)}, the lowest.` },
-      wrong: rows.filter((x) => x !== best).map((x) => ({ text: x.name, why: `It comes to ${pounds(x.total)}, which is ${pounds(x.total - low)} more.${x.upfront === 0 ? ' Nothing to pay today is not the same as cheap.' : ''}` })),
+      wrong: rows.filter((x) => x !== best).map((x) => ({ text: x.name, why: `It comes to ${pounds(x.total)}, which is ${pounds(x.total - low)} more.${x.upfront === 0 ? " Nothing to pay today isn't the same as cheap." : ''}` })),
       method: ['Multiply each monthly price by 24, then add what you pay today.', ...rows.map((x) => `${x.name}: 24 × ${pounds(x.month)} + ${pounds(x.upfront)} = ${pounds(x.total)}.`)],
     };
   },

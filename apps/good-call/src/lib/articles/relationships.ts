@@ -16,7 +16,7 @@ export const relationships: Article[] = [
     checked: day,
     parts: [
       {
-        heading: 'You are not the odd one out',
+        heading: 'You aren\'t the odd one out',
         text: ['The NHS says people aged 16 to 34 are one of the groups most likely to feel lonely. It often comes with a change: a new school, university, a break-up, a baby, or becoming a carer. Sometimes there is no reason at all.'],
       },
       {
@@ -28,7 +28,7 @@ export const relationships: Article[] = [
         heading: 'What that means for you',
         text: [
           'Time spent working side by side counted for less. Hanging out, joking and playing games counted for more.',
-          'So choose something that happens every week with the same people. A club that meets for two hours gets you further than one big party. It is an estimate from a few hundred people in the United States, not a rule, so do not count the hours.',
+          'So choose something that happens every week with the same people. A club that meets for two hours gets you further than one big party. It is an estimate from a few hundred people in the United States, not a rule, so don\'t count the hours.',
         ],
       },
       {
@@ -39,10 +39,10 @@ export const relationships: Article[] = [
           'Meet new people somewhere public.',
           'Tell someone you trust how you have been feeling.',
         ],
-        donts: ['Do not measure your life against what other people post. They mostly share the good bits.', 'Do not take one "no" as the final answer. People get busy.'],
+        donts: ['Don\'t measure your life against what other people post. They mostly share the good bits.', 'Don\'t take one "no" as the final answer. People get busy.'],
       },
       {
-        heading: 'If it will not lift',
+        heading: 'If it won\'t lift',
         text: ['Loneliness that lasts can affect your health, so it is worth telling a doctor. Samaritans are there day or night on 116 123. If you are under 19, Childline is on 0800 1111. Both are free.'],
       },
     ],
@@ -50,51 +50,6 @@ export const relationships: Article[] = [
       { name: 'NHS: Loneliness', url: 'https://www.nhs.uk/every-mind-matters/lifes-challenges/loneliness/' },
       { name: 'University of Kansas: How many hours it takes to make a friend', url: 'https://news.ku.edu/news/article/2018/03/06/study-reveals-number-hours-it-takes-make-friend' },
       { name: 'Childline', url: 'https://www.childline.org.uk/' },
-    ],
-  },
-  {
-    id: 'how-to-listen',
-    icon: 'ask',
-    title: 'How to listen when a friend is struggling',
-    summary: 'You do not need the right words, and you do not need to fix it. Samaritans teach five simple things that make it easier for someone to talk.',
-    spaces: ['relationships', 'parenting'],
-    minAge: 13,
-    published: day,
-    checked: day,
-    parts: [
-      {
-        heading: 'Five things, one word',
-        text: ['Samaritans call it SHUSH.'],
-        list: [
-          'Show you care. Put your phone away and give them your attention.',
-          'Have patience. It can take a few tries before someone is ready.',
-          'Use open questions, the kind that need more than yes or no.',
-          'Say it back, to check you have understood.',
-          'Have courage. A silence is fine, and so is a "not now".',
-        ],
-      },
-      {
-        heading: 'Questions that open a door',
-        list: ['Instead of "Are you OK?", try "How are you feeling today?"', 'Instead of "Have you had a bad week?", try "What has been going on for you this week?"', 'Then, "Tell me more."'],
-      },
-      {
-        heading: 'What to hold back',
-        text: ['Try not to give advice, solve it, or tell the story of when it happened to you. It is kind, but it moves the talk away from them. If you are not sure what they want, ask: "Do you want ideas, or do you want me to listen?"'],
-      },
-      {
-        heading: 'If you are worried about their safety',
-        text: [
-          'If someone is in immediate danger, call 999.',
-          'Do not keep it to yourself, even if you promised. Tell an adult you trust. You can also ring Samaritans yourself, on 116 123, to talk about how to help. It is free, day or night.',
-        ],
-      },
-      {
-        heading: 'Look after yourself',
-        text: ['Listening is tiring. You can be a good friend and still say, "I want to hear this properly. Can we talk after college?"'],
-      },
-    ],
-    sources: [
-      { name: 'Samaritans: What to do if you think someone is struggling', url: 'https://www.samaritans.org/how-we-can-help/if-youre-worried-about-someone-else/how-support-someone-youre-worried-about/what-do-if-you-think-someone-struggling/' },
     ],
   },
   {
@@ -115,7 +70,7 @@ export const relationships: Article[] = [
         list: [
           'Most important: saying it was your fault.',
           'Next: offering to put it right.',
-          'Then: saying you regret it, explaining what went wrong, and saying you will not do it again.',
+          'Then: saying you regret it, explaining what went wrong, and saying you won\'t do it again.',
           'Least important: asking to be forgiven.',
         ],
       },
@@ -126,13 +81,13 @@ export const relationships: Article[] = [
       {
         heading: 'Before you say it',
         dos: ['Say what you did, in plain words.', 'Offer one real thing you can do about it.', 'Give them time. They may still be angry, and that is allowed.'],
-        donts: ['Do not explain first. It sounds like an excuse.', 'Do not ask "Are we OK now?" straight away.'],
+        donts: ['Don\'t explain first. It sounds like an excuse.', 'Don\'t ask "Are we OK now?" straight away.'],
       },
       {
         heading: 'Two things to know',
         text: [
           'In the study, people read about an apology for a mistake at work. Real life has history, faces and voices in it, so use this as a guide.',
-          'And an apology is not a reset button. If someone hurts you, says sorry and does it again, look at what they do, not what they say. The National Domestic Abuse Helpline is free, day or night, on 0808 2000 247.',
+          'And an apology isn\'t a reset button. If someone hurts you, says sorry and does it again, look at what they do, not what they say. The National Domestic Abuse Helpline is free, day or night, on 0808 2000 247.',
         ],
       },
     ],
@@ -146,7 +101,7 @@ export const relationships: Article[] = [
     id: 'sharing-your-location',
     icon: 'pin',
     title: 'Sharing your location: a five-minute check',
-    summary: 'Your phone may be telling more people where you are than you realise. Check who can see it, and switch off what you do not need.',
+    summary: 'Your phone may be telling more people where you are than you realise. Check who can see it, and switch off what you don\'t need.',
     spaces: ['relationships'],
     minAge: 13,
     published: day,
@@ -173,7 +128,7 @@ export const relationships: Article[] = [
       {
         heading: 'Good habits',
         dos: ['Post about a place after you have left it.', 'Ask before you tag a friend, or show their home.', 'Use your real age on apps. Some switch location off for under-18s.'],
-        donts: ['Do not leave sharing on for someone you no longer trust.', 'Do not share where you are with people you only know online.'],
+        donts: ['Don\'t leave sharing on for someone you no longer trust.', 'Don\'t share where you are with people you only know online.'],
       },
       {
         heading: 'If someone is tracking you',
@@ -192,7 +147,7 @@ export const relationships: Article[] = [
     id: 'social-media-under-16',
     icon: 'shout',
     title: 'Social media and under-16s: what the draft rules would change',
-    summary: 'The government wants social media accounts to be for people aged 16 and over from 26 May 2027. Parliament has not approved it yet.',
+    summary: 'The government wants social media accounts to be for people aged 16 and over from 26 May 2027. Parliament hasn\'t approved it yet.',
     spaces: ['relationships', 'parenting'],
     minAge: 13,
     published: '2026-12-30',
@@ -209,7 +164,7 @@ export const relationships: Article[] = [
         heading: 'What would be covered',
         text: [
           'It depends on how a service works, such as whether it has an endless feed. Ofcom, the regulator, is due to publish the list in May 2027.',
-          'Services mainly for messaging, calls, playing games, listening to audio, maps, or buying and selling would not be included. Educational and health services would be left out too.',
+          'Services mainly for messaging, calls, playing games, listening to audio, maps, or buying and selling wouldn\'t be included. Educational and health services would be left out too.',
           'The government has said more rules will follow on livestreaming and on strangers contacting children.',
         ],
       },
@@ -219,13 +174,13 @@ export const relationships: Article[] = [
           'Save photos and messages you want to keep, in good time.',
           'Swap numbers with friends you know in real life but only talk to in an app.',
           'Think about what you use it for, and where else you could get that.',
-          'If something bad happens online, you can still tell someone. You will not be in trouble for asking for help. Childline is free on 0800 1111.',
+          'If something bad happens online, you can still tell someone. You won\'t be in trouble for asking for help. Childline is free on 0800 1111.',
         ],
       },
       {
         heading: 'If you are a parent',
         dos: ['Ask what they would miss, and listen to the answer.', 'Plan the change together, before the date.'],
-        donts: ['Do not treat it as a punishment.', 'Do not assume every risk goes away. Games and messages are not covered.'],
+        donts: ['Don\'t treat it as a punishment.', 'Don\'t assume every risk goes away. Games and messages aren\'t covered.'],
       },
     ],
     sources: [
@@ -248,7 +203,7 @@ export const relationships: Article[] = [
       {
         heading: 'What Ofcom found in 2026',
         list: [
-          '81% of 8 to 17 year olds had used an AI chatbot in the last six months, compared with 64% of adults.',
+          '81% of 8 to 17-year-olds had used an AI chatbot in the last six months, compared with 64% of adults.',
           'Around half of the children who use one do so for schoolwork.',
           '9% of children who use one have turned to it for company or someone to talk to.',
           'Of those who use one for advice or to talk, three in ten said it was because it is always there, or quicker to reply than friends.',
@@ -258,7 +213,7 @@ export const relationships: Article[] = [
         heading: 'Good to know',
         text: [
           'A chatbot is built to sound like a person, but nobody is there. It can be wrong and still sound sure. Ofcom found that the longer adults use one, the more human it can seem.',
-          'What you type may be kept. Leave out names, addresses, your school and anything you would not want repeated.',
+          'What you type may be kept. Leave out names, addresses, your school and anything you wouldn\'t want repeated.',
         ],
       },
       {
@@ -272,7 +227,7 @@ export const relationships: Article[] = [
       {
         heading: 'If you are talking to a child about it',
         dos: ['Ask them to show you how they use it.', 'Ask what it does well, before what worries you.'],
-        donts: ['Do not laugh at them for liking it.', 'Do not read their chats in secret, unless you believe they are in danger.'],
+        donts: ['Don\'t laugh at them for liking it.', 'Don\'t read their chats in secret, unless you believe they are in danger.'],
       },
       {
         heading: 'If things feel heavy',
@@ -352,7 +307,7 @@ export const relationships: Article[] = [
       },
       {
         heading: 'If it is you',
-        dos: ['Tell one person who isn\'t part of it.', 'Ring a helpline. You don\'t have to be sure, and you don\'t have to leave first.', 'Use a phone that they don\'t check. They may be able to see what you have looked at on yours.', 'Ring 999 if you are in danger. If you can\'t speak, press 55 on a mobile when you are asked.'],
+        dos: ['Tell one person who isn\'t part of it.', 'Ring a helpline. You don\'t have to be sure, and you don\'t have to leave first.', 'Use a phone that they don\'t check. They may be able to see what you have looked at on yours.', 'Call 999 if you are in danger. If you can\'t speak, press 55 on a mobile when you are asked.'],
         donts: ['Think that it is your fault. It isn\'t.', 'Tell them that you are going, if you are afraid of what they will do. Talk to a helpline first.'],
       },
       {
@@ -406,7 +361,7 @@ export const relationships: Article[] = [
       },
       {
         heading: 'When to ask for help',
-        text: ['If you have felt low most of the time for more than two weeks, see a doctor. If you can\'t cope tonight, Samaritans are on 116 123, day and night. Under 19? Childline is on 0800 1111. Both are free.', 'If your ex won\'t leave you alone, or frightens you, that isn\'t heartbreak. Tell somebody, and ring 999 if you are in danger.'],
+        text: ['If you have felt low most of the time for more than two weeks, see a doctor. If you can\'t cope tonight, Samaritans are on 116 123, day and night. Under 19? Childline is on 0800 1111. Both are free.', 'If your ex won\'t leave you alone, or frightens you, that isn\'t heartbreak. Tell somebody, and call 999 if you are in danger.'],
       },
     ],
     sources: [

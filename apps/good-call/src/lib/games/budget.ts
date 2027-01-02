@@ -77,7 +77,7 @@ const makers: Record<string, (level: Level, r: Random) => Draft> = {
         ...(saved ? [{ text: pounds(Math.ceil(price / weeks / 10) * 10), why: `This forgets the ${pounds(saved)} you have already.` }] : []),
         { text: pounds(each * 2), why: `This gets there in half the time. You have ${weeks} weeks.` },
         { text: pounds(each + 200), why: `${weeks} weeks at ${pounds(each + 200)} is ${pounds((each + 200) * weeks)}, more than you need.` },
-        { text: pounds(Math.max(100, each - 200)), why: `${weeks} weeks at ${pounds(Math.max(100, each - 200))} is ${pounds(Math.max(100, each - 200) * weeks)}, which is not enough.` },
+        { text: pounds(Math.max(100, each - 200)), why: `${weeks} weeks at ${pounds(Math.max(100, each - 200))} is ${pounds(Math.max(100, each - 200) * weeks)}, which isn't enough.` },
       ],
       method: [...(saved ? [`Take off what you have: ${pounds(price)} − ${pounds(saved)} = ${pounds(need)}.`] : []), `Divide by the weeks: ${pounds(need)} ÷ ${weeks} = ${pounds(each)} a week.`],
     };
@@ -99,7 +99,7 @@ const makers: Record<string, (level: Level, r: Random) => Draft> = {
         { text: pounds(bills[0][1] / 12), why: `This only covers ${bills[0][0].toLowerCase()}.` },
         { text: pounds(Math.round(total / 5200) * 100), why: 'This is about what it comes to each week, not each month.' },
         { text: pounds(month + 1000), why: `This would come to ${pounds((month + 1000) * 12)} over the year, more than you need.` },
-        { text: pounds(month - 500), why: `This would come to ${pounds((month - 500) * 12)} over the year, which is not enough.` },
+        { text: pounds(month - 500), why: `This would come to ${pounds((month - 500) * 12)} over the year, which isn't enough.` },
       ],
       method: [`Add them up: ${bills.map(([, p]) => pounds(p)).join(' + ')} = ${pounds(total)}.`, `Divide by 12: ${pounds(month)} a month.`],
     };

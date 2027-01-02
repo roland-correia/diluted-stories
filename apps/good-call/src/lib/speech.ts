@@ -19,7 +19,7 @@ const sayings: [RegExp, string][] = [
   // "A&E" is already said "ay and ee".
   [/\bU=U\b/g, 'U equals U'],
   [/\bPrEP\b/g, 'prep'],
-  [/\bSENCo\b/g, 'senco'],
+  [/\bSENCO\b/g, 'senco'],
   [/\bNHS\b/g, 'N H S'],
   [/\bHIV\b/g, 'H I V'],
   [/\bADHD\b/g, 'A D H D'],

@@ -12,6 +12,7 @@
     "astro": "astro",
     "check": "astro check",
     "check-pages": "node scripts/check-pages.mjs",
+    "check-outside": "node scripts/check-outside.mjs",
     "check-opportunities": "node scripts/check-opportunities.mjs",
     "find-opportunities": "node finder/find.ts"
   },

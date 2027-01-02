@@ -2,7 +2,7 @@
 // Old addresses. Good Call used to have course pages, a page for every question and pages of
 // topics; each of those leads to where its content is now (src/lib/moved.ts).
 import { href, absolute } from '../lib/paths';
-import { movedCourses, movedModules, movedQuestions, pathOfKey } from '../lib/moved';
+import { movedArticles, movedCourses, movedModules, movedQuestions, pathOfKey } from '../lib/moved';
 import { getModules, slugOf } from '../lib/scenarios';
 import { groupSlug, sets, type SetId } from '../lib/site';
 import { spaces } from '../lib/spaces';
@@ -35,6 +35,7 @@ export async function getStaticPaths() {
   for (const module of modules) if (module.key.startsWith('machines/')) old.set(module.path.replace(/^\/spaces\/skills\/(.*?)\/?$/, 'spaces/media/$1'), { to: module.path });
   // Driving began as a group in Skills, and is a space of its own now.
   for (const key of Object.keys(movedModules)) if (key.startsWith('driving/')) old.set(key.replace('driving/', 'spaces/skills/driving/'), { to: pathOfKey(key) });
+  for (const [id, now] of Object.entries(movedArticles)) old.set(`articles/${id}`, { to: `/articles/${now}/` });
   old.set('explore', { to: '/search/' });
   old.set('spaces', { to: '/' });
   old.set('parenting', { to: '/spaces/parenting/' });

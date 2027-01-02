@@ -55,7 +55,7 @@ export const livingTakeaways: Record<string, Takeaways> = {
     learned: [from('its-only-a-week', 'Buy insurance on the day you book.'), from('the-question-about-your-health', 'Tell them everything about your health.'), from('quad-bikes-at-four', 'Check what it leaves out before you do it.')],
   },
   'travel/abroad': {
-    words: [word('Embassy', 'Your country\'s office in another country.'), word('Methanol', 'A poisonous kind of alcohol, sometimes found in home-made or fake spirits.')],
+    words: [word('Embassy', 'Your country\'s office in another country.'), word('Methanol', 'A poisonous kind of alcohol, sometimes found in homemade or fake spirits.')],
     learned: [from('everything-in-one-bag', 'Police report, bank, embassy.'), from('free-shots-at-the-bar', 'If you don\'t know what\'s in it, don\'t drink it.'), from('tablets-in-your-bag', 'Look up the rules for your medicine before you go.')],
   },
   'law/stops': {

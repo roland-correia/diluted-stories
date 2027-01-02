@@ -316,7 +316,7 @@ export const driving: Article[] = [
         text: ['Is it safe to go near? Look for cars that are still moving, for fuel, and for smoke. If you get hurt as well, you can\'t help anybody.', 'If you are in a car, stop somewhere safe and put the hazard lights on.'],
       },
       {
-        heading: 'Ring 999',
+        heading: 'Call 999',
         text: ['Say where you are, how many cars there are, and how many people are hurt. Put your phone on speaker. They will stay with you, and tell you what to do.', 'If you don\'t know where you are, the phone\'s map does. On a motorway, read out the number on the small blue or white posts at the side.'],
       },
       {
@@ -367,7 +367,7 @@ export const driving: Article[] = [
       },
       {
         heading: 'When your mind goes blank',
-        text: ['Breathe out slowly. Then say what you can see: "red light, one car, people waiting." It gives your mind a job, and it is the job that you are there to do.', 'You can ask the examiner to say it again. Going the wrong way is not a fault, if you do it safely.'],
+        text: ['Breathe out slowly. Then say what you can see: "red light, one car, people waiting." It gives your mind a job, and it is the job that you are there to do.', 'You can ask the examiner to say it again. Going the wrong way isn\'t a fault, if you do it safely.'],
       },
       {
         heading: 'When you make a mistake',
@@ -489,7 +489,7 @@ export const driving: Article[] = [
       },
       {
         heading: 'While you drive',
-        text: ['Loosen your hands. You can\'t hold the wheel tightly and breathe slowly at the same time.', 'Look further ahead. Nervous people stare at the car in front, and then everything comes as a surprise.', 'Leave a bigger gap. It gives you time, and time is what calms you down.'],
+        text: ['Loosen your hands. It is hard to breathe slowly while you are gripping the wheel.', 'Look further ahead. Nervous people stare at the car in front, and then everything comes as a surprise.', 'Leave a bigger gap. It gives you time, and time is what calms you down.'],
       },
       {
         heading: 'When somebody is pushing you from behind',
@@ -756,7 +756,7 @@ export const driving: Article[] = [
       },
       {
         heading: 'If something goes wrong',
-        text: ['Leave at the next exit if you can. If not, stop in an emergency area or as far left as possible, with your hazard lights on. Get out on the left, get behind the barrier, and ring for help.', 'If you can\'t get to the left lane or get out safely, keep your belts on and ring 999.'],
+        text: ['Leave at the next exit if you can. If not, stop in an emergency area or as far left as possible, with your hazard lights on. Get out on the left, get behind the barrier, and ring for help.', 'If you can\'t get to the left lane or get out safely, keep your belts on and call 999.'],
       },
       {
         heading: 'Take a break',

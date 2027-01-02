@@ -136,13 +136,13 @@ export const wellbeing: Article[] = [
   },
   {
     id: 'a-friend-who-is-struggling',
-    icon: 'cloud',
-    title: 'When a friend isn\'t all right',
+    icon: 'ask',
+    title: 'When a friend isn\'t all right: how to ask, and how to listen',
     summary: 'You can\'t fix it for them, and you don\'t have to. Listening well is a real help. So is knowing when to bring somebody else in.',
-    spaces: ['wellbeing', 'relationships'],
+    spaces: ['wellbeing', 'relationships', 'parenting'],
     minAge: 13,
     published: day,
-    checked: day,
+    checked: '2027-01-02',
     parts: [
       {
         heading: 'What you might notice',
@@ -155,7 +155,8 @@ export const wellbeing: Article[] = [
       },
       {
         heading: 'How to listen',
-        dos: ['Put your phone away.', 'Leave gaps. They may be finding the words.', 'Say back what you heard: "So it\'s been worse since the summer?"'],
+        text: ['You don\'t need the right words. Samaritans teach five things: show you care, have patience, ask open questions, say it back, and don\'t be scared of a silence.'],
+        dos: ['Put your phone away.', 'Leave gaps. They may be finding the words.', 'Say back what you heard: "So it\'s been worse since the summer?"', 'Ask, "Do you want ideas, or do you want me to listen?"'],
         donts: ['Don\'t jump in with a plan.', 'Don\'t turn it into a story about you.', 'Don\'t tell them that others have it worse.'],
       },
       {
@@ -169,6 +170,7 @@ export const wellbeing: Article[] = [
     ],
     sources: [
       { name: 'Samaritans: How to support someone you\'re worried about', url: 'https://www.samaritans.org/how-we-can-help/if-youre-worried-about-someone-else/how-support-someone-youre-worried-about/' },
+      { name: 'Samaritans: What to do if you think someone is struggling', url: 'https://www.samaritans.org/how-we-can-help/if-youre-worried-about-someone-else/how-support-someone-youre-worried-about/what-do-if-you-think-someone-struggling/' },
       { name: 'Samaritans: Looking after yourself', url: 'https://www.samaritans.org/how-we-can-help/if-youre-worried-about-someone-else/how-support-someone-youre-worried-about/looking-after-yourself/' },
     ],
     module: 'talking/friends',
@@ -400,7 +402,7 @@ export const wellbeing: Article[] = [
       },
       {
         heading: 'Pads, pants, tampons or a cup?',
-        text: ['All of them are safe to start with. Pads and period pants are the easiest. A tampon or a cup goes inside, and can\'t get lost there. It may take a few tries, and it shouldn\'t hurt.', 'Follow the leaflet on how many hours you can leave a tampon or a cup in. Toxic shock syndrome is rare, and it is an emergency. If you suddenly feel ill with one in, take it out and ring 111 or 999.'],
+        text: ['All of them are safe to start with. Pads and period pants are the easiest. A tampon or a cup goes inside, and can\'t get lost there. It may take a few tries, and it shouldn\'t hurt.', 'Follow the leaflet on how many hours you can leave a tampon or a cup in. Toxic shock syndrome is rare, and it is an emergency. If you suddenly feel ill with one in, take it out and call 111 or 999.'],
       },
       {
         heading: 'When it hurts',
@@ -534,7 +536,7 @@ export const wellbeing: Article[] = [
     id: 'new-piercing',
     icon: 'star',
     title: 'A new piercing: what\'s normal, and what isn\'t',
-    summary: 'How to pick somebody safe, how to look after it, and the signs that mean you should ring 111.',
+    summary: 'How to pick somebody safe, how to look after it, and the signs that mean you should call 111.',
     also: 'piercing pierced ear nose belly button infected infection earring jewellery',
     spaces: ['wellbeing'],
     minAge: 13,
@@ -556,7 +558,7 @@ export const wellbeing: Article[] = [
       {
         heading: 'Get help today if',
         list: ['It\'s swollen, hot, and getting more painful.', 'There\'s blood or pus.', 'You feel hot, cold or shivery.'],
-        after: 'Ring 111, or ask your GP for an urgent appointment. Leave the jewellery in, unless a doctor tells you to take it out.',
+        after: 'Call 111, or ask your GP for an urgent appointment. Leave the jewellery in, unless a doctor tells you to take it out.',
       },
     ],
     sources: [
@@ -727,7 +729,7 @@ export const wellbeing: Article[] = [
       },
       {
         heading: 'Who you can tell',
-        text: ['A nurse at a clinic, your GP, or Brook if you\'re under 25. They won\'t be shocked. If you\'re 16 or under, they don\'t usually have to tell your parents, but they may ask if there\'s an adult who could support you.'],
+        text: ['A nurse at a clinic, your GP, or Brook if you\'re under 25. They won\'t be shocked. If you\'re under 16, they don\'t usually have to tell your parents, but they may ask if there\'s an adult who could support you.'],
         after: 'If they think you\'re being hurt, they may need to tell somebody, to keep you safe.',
       },
       {
@@ -741,7 +743,7 @@ export const wellbeing: Article[] = [
       },
       {
         heading: 'Get help now',
-        text: ['If you\'re pregnant and bleeding, ring 111 or your maternity unit. Ring 999 if you\'re soaking through a pad quickly, if the pain is very bad or in your shoulder, or if you feel faint.', 'Bleeding can be a miscarriage, but it isn\'t always. Either way, it isn\'t your fault.'],
+        text: ['If you\'re pregnant and bleeding, call 111 or your maternity unit. Call 999 if you\'re soaking through a pad quickly, if the pain is very bad or in your shoulder, or if you feel faint.', 'Bleeding can be a miscarriage, but it isn\'t always. Either way, it isn\'t your fault.'],
         after: 'If you didn\'t agree to the sex, that wasn\'t your fault either. A sexual assault referral centre can help, even if you don\'t want the police.',
       },
     ],

@@ -211,4 +211,120 @@ export const equalityLessons: Record<string, Lesson> = {
     ],
     habit: { name: 'One person', text: 'I\'ll think of one person who I could tell, even if I\'m not ready yet.' },
   },
+  // --------------------------------------------------------------- racism
+  // What the law says is from Acas and True Vision, read on 2 January 2027.
+  'racism/everyday': {
+    opener: ['Everyday racism often arrives as a question or a joke. Impact matters more than intent.'],
+    sections: [
+      {
+        heading: 'What gets said, and what gets heard',
+        table: {
+          head: ['They say', 'It can sound like'],
+          rows: [
+            ['"Where are you really from?"', 'You can\'t be from here.'],
+            ['"Your English is so good"', 'I didn\'t expect much from you.'],
+            ['"Can I touch your hair?"', 'You\'re something to look at.'],
+            ['"It was only a joke"', 'The problem is you, for minding.'],
+          ],
+        },
+      },
+      {
+        heading: 'If you see it happen',
+        points: [
+          { term: 'Go to them.', text: 'Not to the person who\'s doing it. Say hello, and sit down.' },
+          { term: 'Get help.', text: 'From the driver, the guard or a teacher. Call 999 if it isn\'t safe.' },
+          { term: 'Ask.', text: '"Are you all right? What would you like me to do?"' },
+        ],
+      },
+      {
+        heading: 'If it happens to you',
+        text: 'You don\'t have to explain it, or laugh along. Tell somebody you trust, and write down what was said. You can report a hate crime to the police, or online with True Vision.',
+      },
+    ],
+    habit: { name: "That's not OK", text: 'Have one short line ready, such as "That\'s not OK", and use it the next time you hear a racist remark.' },
+  },
+  'racism/online': {
+    opener: ['Online, silence lets hate spread. A report, a reply or a kind message to the person targeted all count.'],
+    sections: [
+      {
+        heading: 'Three things that help',
+        points: [
+          { term: 'Don\'t pass it on.', text: 'Not even to show how awful it is.' },
+          { term: 'Report it.', text: 'Take a screenshot first, because posts disappear.' },
+          { term: 'Write to them.', text: '"I saw that. I\'m sorry. Are you all right?"' },
+        ],
+      },
+      {
+        heading: 'What to type',
+        table: {
+          head: ['They post', 'You could say'],
+          rows: [
+            ['A racist joke', '"Not funny."'],
+            ['"Can\'t you take a joke?"', '"Not that one."'],
+            ['"Nobody cares"', '"I do."'],
+            ['Something that you wrote, years ago', '"You\'re right, and I\'m sorry. I\'ve taken it down."'],
+          ],
+        },
+      },
+    ],
+    habit: { name: 'Report, then reach out', text: 'When you see racist content, report it. If you know the person targeted, send them a short message of support.' },
+  },
+  'racism/work': {
+    opener: ['At work, racism often hides in small decisions: who is trusted, named, hired or watched.'],
+    sections: [
+      {
+        heading: 'One question that helps',
+        table: {
+          head: ['What you see', 'You could say'],
+          rows: [
+            ['A CV put to one side', '"Which thing on our list don\'t they have?"'],
+            ['Two customers being followed round the shop', '"What did they actually do?"'],
+            ['"I want somebody English"', '"Farid will help you today."'],
+            ['A name that people skip over', '"How do you say it? I\'d like to get it right."'],
+          ],
+        },
+      },
+      {
+        heading: 'What the law says',
+        points: [
+          { term: 'It\'s against the law.', text: 'To treat somebody worse because of their colour, their nationality or where their family comes from.' },
+          { term: 'It isn\'t only hiring.', text: 'Jokes, nights out with work and group chats count too.' },
+          { term: 'You can speak up.', text: 'You mustn\'t be punished for complaining, or for backing somebody else up.' },
+          { term: 'Ask Acas.', text: 'It\'s free, on 0300 123 1100.' },
+        ],
+        after: 'This is for England, Scotland and Wales. Northern Ireland has laws of its own.',
+      },
+    ],
+    habit: { name: 'Check the reason', text: 'Before a decision about someone at work, ask: would I decide the same if their name or skin colour were different?' },
+  },
+  'racism/family': {
+    opener: ['Children learn what is normal from the adults they love, including what is said about skin colour.'],
+    sections: [
+      {
+        heading: 'When a child says it',
+        table: {
+          head: ['They say', 'You could say'],
+          rows: [
+            ['"His skin\'s dirty"', '"It\'s clean. It\'s brown, like lots of people\'s."'],
+            ['"She can\'t play. She\'s brown"', '"That would really hurt her. Where did you hear it?"'],
+            ['"Is my skin too dark?"', '"Your skin\'s right, just as it is."'],
+          ],
+        },
+        after: 'They aren\'t in trouble for asking. If you go quiet, they\'ll ask somebody else.',
+      },
+      {
+        heading: 'When it\'s a grown-up',
+        points: [
+          { term: 'Say it once.', text: '"I don\'t agree with that."' },
+          { term: 'Say it then.', text: 'The children are listening. They\'ll remember who spoke.' },
+          { term: 'Talk later.', text: 'On your own, about what you\'d like to change.' },
+        ],
+      },
+      {
+        heading: 'Every day, at home',
+        items: ['Pick books, toys and films with all kinds of people in them.', 'Say people\'s names properly, and help your child to as well.', 'Give a plain answer when they ask about skin.'],
+      },
+    ],
+    habit: { name: 'Notice the message', text: 'Notice one comment at home about skin colour or race, and question it gently, most of all when children can hear.' },
+  },
 };

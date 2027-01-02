@@ -166,7 +166,7 @@ export interface Help {
 const HELP: (Help & { when: RegExp[] })[] = [
   {
     id: 'medical',
-    title: 'Is it happening now? Ring 999',
+    title: 'Is it happening now? Call 999',
     when: [
       /\b(?:cant|cannot|can not|struggling to|hard to) breathe\b/,
       /\b(?:not|stopped|isnt) breathing\b/,

@@ -1,0 +1,23 @@
+name: Good Call, the pages it sends people to
+
+# Once a week, opens every outside page that Good Call links to: helplines, the NHS, GOV.UK
+# and the rest. If one has gone, or says that its service has closed, this run fails, and
+# GitHub emails whoever looks after the project. It changes nothing and publishes nothing.
+on:
+  schedule:
+    - cron: '40 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node apps/good-call/scripts/check-outside.mjs

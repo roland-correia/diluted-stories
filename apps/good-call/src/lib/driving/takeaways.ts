@@ -140,7 +140,7 @@ export const drivingTakeaways: Record<string, Takeaways> = {
   },
   'trouble/breakdowns': {
     words: [word('Hazard lights', 'All four orange lights flashing together, to warn people that you have stopped.'), word('Hard shoulder', 'The strip at the left edge of a motorway, for emergencies only.')],
-    learned: [from('the-hard-shoulder', 'Out on the left, behind the barrier, then ring.'), from('first-one-there', 'Ring 999, warn others, stay. Leave their helmet on.'), from('smoke-from-the-bonnet', 'Smoke: stop, out, away, 999. Leave the bonnet shut.')],
+    learned: [from('the-hard-shoulder', 'Out on the left, behind the barrier, then ring.'), from('first-one-there', 'Call 999, warn others, stay. Leave their helmet on.'), from('smoke-from-the-bonnet', 'Smoke: stop, out, away, 999. Leave the bonnet shut.')],
   },
   'trouble/crashes': {
     words: [word('Third party', 'Anyone in a crash who isn\'t you. The law says your insurance has to cover them.'), word('Excess', 'The part of a repair that you pay yourself before the insurance pays the rest.')],
@@ -167,7 +167,7 @@ export const drivingTakeaways: Record<string, Takeaways> = {
     learned: [from('red-light-far-away', 'Look far ahead, and let the car do the slowing.'), from('the-empty-roof-box', 'Weight, wind and heavy feet cost you money.')],
   },
   'better/trips': {
-    words: [word('Micro-sleep', 'Falling asleep for a few seconds without noticing. At 70 mph, that is 30 metres a second.'), word('Services', 'A place to stop beside a motorway, with toilets, food and fuel.')],
+    words: [word('Micro-sleep', 'Falling asleep for a few seconds without noticing. At 70 mph, that is 31 metres a second.'), word('Services', 'A place to stop beside a motorway, with toilets, food and fuel.')],
     learned: [from('two-hours-to-go', 'If you have lost a mile, stop.'), from('turn-around-says-the-phone', 'Gone wrong? Stop first, then look.'), from('on-the-other-side', 'Every time you set off: which side?')],
   },
 };

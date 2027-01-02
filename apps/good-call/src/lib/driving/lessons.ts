@@ -948,13 +948,13 @@ export const drivingLessons: Record<string, Lesson> = {
         heading: 'If the car stops',
         items: ['Get as far left as you can, and put the hazard lights on.', 'Everyone gets out by the side that is furthest from the traffic.', 'Stand well back, behind a barrier if there is one.', 'Ring for help. On a motorway, the orange phones tell them where you are.'],
         ordered: true,
-        after: "On a fast road, if you can't get out safely, stay in with your seat belts on, and ring 999.",
+        after: "On a fast road, if you can't get out safely, stay in with your seat belts on, and call 999.",
       },
       {
         heading: 'If someone is hurt',
         points: [
           { term: 'Keep it safe.', text: 'Hazard lights on. Ask people to turn off their engines, and not to smoke.' },
-          { term: 'Ring 999.', text: 'Say where you are, and how many people are hurt.' },
+          { term: 'Call 999.', text: 'Say where you are, and how many people are hurt.' },
           { term: 'Don\'t move them.', text: 'Only if they are in danger where they are. Leave a helmet on.' },
           { term: 'Stay.', text: 'Talk to them until help comes.' },
         ],

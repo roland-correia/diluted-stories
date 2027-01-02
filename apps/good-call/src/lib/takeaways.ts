@@ -150,12 +150,12 @@ export const takeaways: Record<string, Takeaways> = {
       { term: 'Forced marriage', meaning: 'A marriage that one or both people do not freely agree to. It is illegal in the UK.' },
       { term: 'FGM', meaning: "Female genital mutilation: cutting or injuring a girl's genitals for no medical reason. It is child abuse, and illegal in the UK." },
       { term: 'Honour-based abuse', meaning: "Abuse carried out to protect a family's or community's so-called honour." },
-      { term: 'Virginity testing', meaning: 'Examining someone to "check" whether they are a virgin. It is illegal in England, as is hymenoplasty.' },
+      { term: 'Virginity testing', meaning: 'Examining someone to "check" whether they are a virgin. It is illegal in the UK, as is hymenoplasty.' },
     ],
     learned: [
-      { from: 'a-wedding-abroad', text: 'Forced marriage, and causing anyone under 18 to marry, is illegal. Get expert help before someone is taken abroad.' },
+      { from: 'a-wedding-abroad', text: 'Forced marriage is illegal, and in England and Wales so is arranging a marriage for anyone under 18. Get expert help before someone is taken abroad.' },
       { from: 'a-special-ceremony', text: 'FGM is child abuse. Tell a teacher, the police or the NSPCC FGM helpline before the trip.' },
-      { from: 'proof-for-the-family', text: 'Virginity testing and hymenoplasty are illegal in England. Confidential help is available.' },
+      { from: 'proof-for-the-family', text: 'Virginity testing and hymenoplasty are illegal in the UK. Confidential help is available.' },
     ],
   },
   'dating/messages': {
@@ -1461,13 +1461,13 @@ export const takeaways: Record<string, Takeaways> = {
   },
   'parent-toddler/growing': {
     words: [
-      { term: 'Readiness', meaning: 'Signs a child is able to learn a skill, such as staying dry for a couple of hours before potty training.' },
+      { term: 'Potty training', meaning: 'Almost all children can learn between 18 months and two and a half. You don\'t have to wait for a sign.' },
       { term: 'Speech and language therapy', meaning: 'Specialist help with talking and understanding. Your health visitor can refer you.' },
       { term: 'Fussy eating', meaning: 'Refusing new or particular foods. It is normal in toddlers, and pressure makes it worse.' },
       { term: 'Fluoride toothpaste', meaning: 'Toothpaste that protects teeth from decay. Under 3s need a smear, twice a day.' },
     ],
     learned: [
-      { from: 'potty-pressure', text: 'Children are ready for the potty when they are ready, not by a date. Look for the signs.' },
+      { from: 'potty-pressure', text: 'You don\'t have to wait for signs. Start the potty gently, and expect accidents.' },
       { from: 'not-talking-yet', text: 'If you are worried about talking, ask your health visitor early. Help starts sooner when someone asks.' },
       { from: 'fussy-eater', text: 'Keep offering, eat it yourself, and take the pressure off. A new food can take 10 to 15 tries.' },
     ],
@@ -1565,13 +1565,13 @@ export const takeaways: Record<string, Takeaways> = {
   },
   'parent-school/growing': {
     words: [
-      { term: 'SENCo', meaning: 'Special educational needs coordinator: the person in every school who organises support for children who learn differently.' },
+      { term: 'SENCO', meaning: 'Special educational needs coordinator: the person in every school who organises support for children who learn differently.' },
       { term: 'Dyslexia', meaning: 'A common learning difference that mainly affects reading and spelling. It is not about intelligence.' },
       { term: 'Puberty', meaning: 'The body changes of growing up. For some children it starts at eight or nine.' },
       { term: 'Sight test', meaning: 'An eye check at an optician. The NHS pays for these until a child is 16.' },
     ],
     learned: [
-      { from: 'reading-struggles', text: 'If your child is struggling to learn, trust your instinct and ask the SENCo early.' },
+      { from: 'reading-struggles', text: 'If your child is struggling to learn, trust your instinct and ask the SENCO early.' },
       { from: 'early-puberty', text: 'Talk about puberty before it starts, in small, calm conversations.' },
       { from: 'squinting', text: 'Children rarely say they cannot see well. Squinting and sitting close are clues worth checking.' },
     ],

@@ -15,9 +15,9 @@ options:
   - text: Watch him closely for the next day, and know the signs that mean 111 or 999.
     call: best
     why: >-
-      Crying straight away, then settling and feeding normally, is reassuring. Watching him is what the NHS
-      advises for a minor bump. Go to A&E or call 999 if he is hard to wake, vomits or has a fit, and call 111
-      if anything else worries you.
+      Crying straight away, then settling and feeding normally, is reassuring. Watch him for 24 hours. Call
+      999 if a bruise or swelling comes up on his head, because he is under one, or if he has a fit or is hard
+      to wake. Call 111 if he is sick, or if anything else worries you.
 
   - text: Rush to A&E straight away, even though he seems fine.
     call: okay

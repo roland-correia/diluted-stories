@@ -72,7 +72,7 @@ export const wellbeingLessons: Record<string, Lesson> = {
         heading: 'See a doctor if',
         mark: 'dot',
         items: ['It stops you going to school, to work or out', 'You change your pad or tampon every hour or two', 'It lasts for more than 7 days', 'You bleed between periods'],
-        after: 'If you suddenly feel ill with a tampon or a cup in, take it out, ring 111 and tell them. In an emergency, ring 999.',
+        after: 'If you suddenly feel ill with a tampon or a cup in, take it out, call 111 and tell them. In an emergency, call 999.',
       },
     ],
     habit: { name: 'A spare in every bag', text: 'I\'ll keep a pad in my bag, for me or for whoever needs it.' },
@@ -175,7 +175,7 @@ export const wellbeingLessons: Record<string, Lesson> = {
         after: 'Only move them if they\'re in danger, like in a road. Never put anything in their mouth.',
       },
       {
-        heading: 'Ring 999 if',
+        heading: 'Call 999 if',
         points: [
           { term: 'It\'s their first.', text: 'Or you don\'t know if it is.' },
           { term: 'It goes on.', text: 'Longer than is usual for them, or longer than five minutes.' },
@@ -201,7 +201,7 @@ export const wellbeingLessons: Record<string, Lesson> = {
       },
       {
         heading: 'What to do',
-        items: ['Use the pen. The steps are on the side.', 'Ring 999. Say "anaphylaxis" (an-a-fil-ax-is).', 'Lie them down. If it\'s hard to breathe, let them sit up slowly.', 'No better after five minutes? Use the second pen.'],
+        items: ['Use the pen. The steps are on the side.', 'Call 999. Say "anaphylaxis" (an-a-fil-ax-is).', 'Lie them down. If it\'s hard to breathe, let them sit up slowly.', 'No better after five minutes? Use the second pen.'],
         ordered: true,
         after: 'They shouldn\'t stand or walk, even if they feel better.',
       },
@@ -214,15 +214,15 @@ export const wellbeingLessons: Record<string, Lesson> = {
       {
         heading: 'Somebody faints',
         points: [
-          { term: 'Are they breathing?', text: 'Tilt their head back, and listen for ten seconds. If not, ring 999 and start CPR.' },
+          { term: 'Are they breathing?', text: 'Tilt their head back, and listen for ten seconds. If not, call 999 and start CPR.' },
           { term: 'Lay them flat.', text: 'Lift their legs. If they\'re pregnant, lay them on their side.' },
-          { term: 'Wait.', text: 'Most people wake up within 30 seconds. If they don\'t within a minute, ring 999.' },
+          { term: 'Wait.', text: 'Most people wake up within 30 seconds. If they don\'t within a minute, call 999.' },
         ],
-        after: 'Ring 999 too if it happened while they were exercising or lying down, or if their chest hurts.',
+        after: 'Call 999 too if it happened while they were exercising or lying down, or if their chest hurts.',
       },
       {
         heading: 'Low blood sugar',
-        text: 'It can happen to people with diabetes: shaky, sweaty, hungry, cross or confused. Give them juice, a sugary drink or four big jelly babies. Check again in 10 to 15 minutes. If they pass out, give them nothing by mouth, put them on their side and ring 999.',
+        text: 'It can happen to people with diabetes: shaky, sweaty, hungry, cross or confused. Give them juice, a sugary drink or four big jelly babies. Check again in 10 to 15 minutes. If they pass out, give them nothing by mouth, put them on their side and call 999.',
       },
       {
         heading: 'A nosebleed',
@@ -264,7 +264,7 @@ export const wellbeingLessons: Record<string, Lesson> = {
       },
       {
         heading: 'If somebody\'s getting hurt',
-        text: 'Hitting, threats and being afraid at home aren\'t a normal part of splitting up. Ring Childline on 0800 1111. If somebody\'s in danger now, ring 999.',
+        text: 'Hitting, threats and being afraid at home aren\'t a normal part of splitting up. Ring Childline on 0800 1111. If somebody\'s in danger now, call 999.',
       },
     ],
     habit: { name: 'One person outside', text: 'I\'ll choose one person outside my family, and tell them how it\'s going.' },

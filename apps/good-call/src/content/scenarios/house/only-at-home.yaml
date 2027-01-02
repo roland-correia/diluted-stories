@@ -14,7 +14,7 @@ options:
     why: "A virus doesn't stop at the front door. Painkillers hide the only warning you're getting."
   - text: "Get outside, and get medical help. Don't go back in until it's been checked."
     call: best
-    why: "Carbon monoxide has no smell and no colour. Two people ill in the same place is the clue. 111 can tell you what to do, and 0800 111 999 will send someone. If anybody is confused or passes out, ring 999."
+    why: "Carbon monoxide has no smell and no colour. Two people ill in the same place is the clue. 111 can tell you what to do, and 0800 111 999 will send someone. If anybody is confused or passes out, call 999."
   - text: "Turn the boiler off, open the windows, and have an early night."
     call: okay
     why: "The first two are right. Sleeping there isn't, as people don't wake up if it gets worse."

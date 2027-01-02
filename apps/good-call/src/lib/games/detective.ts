@@ -25,9 +25,9 @@ export const cases: Case[] = [
   // ---------------------------------------------------------------- easy
   {
     id: 'parcel', level: 1, skill: 'messages',
-    scene: 'You are not expecting a parcel.',
+    scene: 'You aren\'t expecting a parcel.',
     from: 'A number you don\'t know', says: 'We tried to deliver your parcel. Pay £1.45 to book again today: parcel-rebook.example',
-    is: 'scam', why: 'A small fee, a rush and a link you did not ask for. The fee is not what they want: it is your card details.',
+    is: 'scam', why: 'A small fee, a rush and a link you didn\'t ask for. The fee isn\'t what they want: it is your card details.',
     not: { real: 'You have nothing on its way. Real couriers leave a card, or a message in their own app.', unsure: 'There is enough here: a fee, a rush and a strange link.' },
     tip: 'Never pay through a link in a message. Go to the company yourself.',
   },
@@ -44,7 +44,7 @@ export const cases: Case[] = [
     scene: 'You are a parent. This arrives from a number you don\'t have saved.',
     from: 'Unknown number', says: 'Hi Mum, I dropped my phone down the toilet, this is my new number. Can you pay a bill for me? It has to be today x',
     is: 'scam', why: 'A new number, an emergency and a payment. It never says whose child it is, because it was sent to thousands of people.',
-    not: { real: 'Your child would not mind you ringing the old number first.', unsure: 'A new number and a payment that can\'t wait is the whole pattern.' },
+    not: { real: 'Your child wouldn\'t mind you ringing the old number first.', unsure: 'A new number and a payment that can\'t wait is the whole pattern.' },
     tip: 'Ring the number you already have. A real person can wait five minutes.',
   },
   {
@@ -102,7 +102,7 @@ export const cases: Case[] = [
     from: 'The person who interviewed you', says: 'We\'d love to offer you the job. The contract is attached. Please bring your passport on your first day so we can check your right to work.',
     is: 'real', why: 'You met them, the address is right, and employers do have to check your right to work. Nobody has asked for money.',
     not: { scam: 'It asks to see your passport in person, on your first day, which is how it should be done.', unsure: 'You have met them, and the address matches. That is good evidence.' },
-    tip: 'Showing documents in person after an interview is normal. Sending them to a stranger beforehand is not.',
+    tip: 'Showing documents in person after an interview is normal. Sending them to a stranger beforehand isn\'t.',
   },
   {
     id: 'trainers', level: 2, skill: 'shopping',
@@ -116,7 +116,7 @@ export const cases: Case[] = [
     scene: 'You know the company. The email came from a free address, not the company\'s, and it has no typing mistakes.',
     from: 'A recruiter', says: 'I saw your CV and think you\'d suit a role with us. Could we speak on Thursday?',
     is: 'unsure', why: 'Some small agencies do use free addresses. Nothing has been asked for yet, but nothing proves who they are.',
-    not: { real: 'Knowing the company\'s name is not the same as working there.', scam: 'It might be. But it asks for nothing so far, so check before you delete it.' },
+    not: { real: 'Knowing the company\'s name isn\'t the same as working there.', scam: 'It might be. But it asks for nothing so far, so check before you delete it.' },
     tip: 'Find the company\'s number on its own website, and ask if they know the person.',
   },
   {
@@ -141,7 +141,7 @@ export const cases: Case[] = [
     scene: 'You lost £600 to a fake shop last year. The caller knows the exact amount.',
     from: 'A caller', says: 'We\'ve recovered your money. There\'s a £99 release fee, and it will be back with you by Friday.',
     is: 'scam', why: 'People who have been scammed once are put on a list and sold. A fee to get your own money back is the second scam.',
-    not: { real: 'Knowing the amount is not proof. The people who took it know it too.', unsure: 'A fee before you get your money back is enough.' },
+    not: { real: 'Knowing the amount isn\'t proof. The people who took it know it too.', unsure: 'A fee before you get your money back is enough.' },
     tip: 'Nobody genuine charges you to give you your own money.',
   },
   {
@@ -179,9 +179,9 @@ export const cases: Case[] = [
   {
     id: 'door', level: 3, skill: 'calls',
     scene: 'She holds up an ID card and doesn\'t try to come in.',
-    from: 'Someone at your door', says: 'I\'m a police officer. I\'d like to ask about a break-in next door. Please ring 101 to check who I am. I\'ll wait out here.',
+    from: 'Someone at your door', says: 'I\'m a police officer. I\'d like to ask about a break-in next door. Please call 101 to check who I am. I\'ll wait out here.',
     is: 'real', why: 'She wants you to check, tells you how, and waits outside. Someone pretending would hurry you, or tell you not to ring.',
-    not: { scam: 'A scammer would never ask you to ring 101.', unsure: 'You can be sure in two minutes: ring 101, as she says.' },
+    not: { scam: 'A scammer would never ask you to call 101.', unsure: 'You can be sure in two minutes: call 101, as she says.' },
     tip: 'Genuine people are glad to be checked. Police will never ask for your card, your PIN or your cash.',
   },
 ];

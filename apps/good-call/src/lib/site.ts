@@ -200,7 +200,7 @@ export const categories: Record<SetId, Record<string, Category>> = {
     separation: { name: 'Separation', full: 'When parents split up, new partners, and family court', blurb: 'When parents split up' },
   },
   aid: {
-    collapse: { name: 'Collapse', full: 'Someone who will not wake: CPR, defibrillators and the recovery position', blurb: 'CPR, defibrillators and the recovery position' },
+    collapse: { name: 'Collapse', full: 'Someone who won\'t wake: CPR, defibrillators and the recovery position', blurb: 'CPR, defibrillators and the recovery position' },
     choking: { name: 'Choking', full: 'Choking: coughing, back blows and thrusts', blurb: 'Coughing, back blows and thrusts' },
     bleeding: { name: 'Bleeding', full: 'Severe bleeding, and shock', blurb: 'Pressing on it, and what comes next' },
     burns: { name: 'Burns', full: 'Burns and scalds', blurb: 'Twenty minutes under the tap' },
@@ -255,7 +255,7 @@ export const categories: Record<SetId, Record<string, Category>> = {
     starting: { name: 'Starting', full: 'The first days in a job', blurb: 'First days, questions and mistakes' },
     feedback: { name: 'Feedback', full: 'Getting feedback, asking for it and giving it', blurb: 'Getting it, and giving it' },
     leading: { name: 'Leading', full: 'Leading a group, with or without a title', blurb: 'Group work, friends and loud ideas' },
-    raises: { name: 'Raises', full: 'Asking for more pay', blurb: 'When to ask, and what to say' },
+    raises: { name: 'Rises', full: 'Asking for a pay rise', blurb: 'When to ask for more pay, and how' },
     leaving: { name: 'Leaving', full: 'Giving notice, redundancy and last days', blurb: 'Notice, redundancy and last days' },
   },
   interview: {
@@ -290,7 +290,7 @@ export const categories: Record<SetId, Record<string, Category>> = {
     choosing: { name: 'Choosing', full: 'Working out what suits you', blurb: "What suits you, not what's expected" },
     university: { name: 'University', full: 'University: what to ask, and what it costs', blurb: 'What to ask, and what it costs' },
     apprenticeships: { name: 'Apprenticeships', full: 'Apprenticeships: choosing one, and what you should get', blurb: 'Choosing one, and what you should get' },
-    changing: { name: 'Changing', full: 'When it is not working out, or it is time for something new', blurb: "When it isn't working out" },
+    changing: { name: 'Changing', full: "When it isn't working out, or it's time for something new", blurb: "When it isn't working out" },
   },
   study: {
     revision: { name: 'Revision', full: 'Ways to revise that work', blurb: 'What works, and what only feels like it' },

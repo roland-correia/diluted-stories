@@ -47,7 +47,7 @@ const meetings: Meeting[] = [
     says: 'You are turning right into a side road. Car A is coming towards you, going straight on.',
     ask: WHO,
     best: ['Car A, as you would cut across it', 'Wait in the middle of the road until there is a safe gap.'],
-    wrong: [['You, if you signal in good time', "A signal asks. It doesn't give you the right to go."], ['You, as it should slow down for you', 'You are crossing its lane. It is not crossing yours.']],
+    wrong: [['You, if you signal in good time', "A signal asks. It doesn't give you the right to go."], ['You, as it should slow down for you', 'You are crossing its lane. It isn\'t crossing yours.']],
     rule: 'Turning right, you cross a lane. Whoever is in it goes first.', from: 'rule 180',
   },
   {
@@ -130,7 +130,7 @@ const meetings: Meeting[] = [
     says: 'Your light is green, and you are going straight on. There is a yellow box in front of you. Cars A and B have stopped just after it.',
     ask: 'Do you go?',
     best: ['No. Wait behind the line until there is room', 'If you stop on the box, nobody else can cross when their light changes.'],
-    wrong: [['Yes, as your light is green', 'Green means go if the way is clear. There is nowhere to go to.'], ['Yes, as they will have moved on by the time you get there', 'You are guessing. If they have not, you get a fine in many towns.']],
+    wrong: [['Yes, as your light is green', 'Green means go if the way is clear. There is nowhere to go to.'], ['Yes, as they will have moved on by the time you get there', 'You are guessing. If they haven\'t, you get a fine in many towns.']],
     rule: 'You need a way out before you go in.', from: 'rule 174',
   },
   {
@@ -157,7 +157,7 @@ const meetings: Meeting[] = [
     says: 'You come to a crossroads. None of the traffic lights are working. Car A is coming from the left.',
     ask: WHO,
     best: ['Nobody does, so go very carefully', 'Treat it as a junction with no signs. Look at every road, and be ready to stop.'],
-    wrong: [['You, as the last light that you saw was green', "That was for a different moment. Now, nobody knows whose turn it is."], ['Whoever is on the wider road', 'They may think so. It is not a rule, so watch them.']],
+    wrong: [['You, as the last light that you saw was green', "That was for a different moment. Now, nobody knows whose turn it is."], ['Whoever is on the wider road', 'They may think so. It isn\'t a rule, so watch them.']],
     rule: 'No lights means no turns.', from: 'rule 176',
   },
 
@@ -233,7 +233,7 @@ const meetings: Meeting[] = [
     says: 'A bus is at a stop in front of you. Its right indicator starts to flash.',
     ask: WHO,
     best: ['The bus, if you can slow down safely', "It's full of people, and it can't see well beside it. Look for anybody crossing in front of it, too."],
-    wrong: [['You, as long as you can get past it in time', 'It may pull out as you do, and there is a lane coming the other way.'], ['You, as it is not moving yet', 'It is about to. That is what the light says.']],
+    wrong: [['You, as long as you can get past it in time', 'It may pull out as you do, and there is a lane coming the other way.'], ['You, as it isn\'t moving yet', 'It is about to. That is what the light says.']],
     rule: 'Let a bus out if it is safe to.', from: 'rule 223',
   },
   {
@@ -272,7 +272,7 @@ const meetings: Meeting[] = [
     ask: WHO,
     best: ['You, but be ready in case it pulls out', "It's on A's side, so A should wait. Not everybody does."],
     wrong: [['Car A, as it has to get past something', 'That is why it waits.'], ['You, so speed up before it moves', "It may not have seen you. Going first isn't the same as going fast."]],
-    rule: 'Going first is no use if they have not seen you.', from: 'rule 163',
+    rule: 'Going first is no use if they haven\'t seen you.', from: 'rule 163',
   },
   {
     id: 'sign-wait', level: 2, skill: 'narrow',

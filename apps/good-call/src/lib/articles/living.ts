@@ -194,7 +194,7 @@ export const living: Article[] = [
     parts: [
       {
         heading: 'If somebody is hurt',
-        text: ['Ring 112 anywhere in the EU. It is free, and often somebody speaks English. Everywhere else, look up the number before you go.', 'Ask for a public hospital, and show your free health card, the GHIC. Ring your insurance as soon as you can, and before you agree to anything big.'],
+        text: ['Call 112 anywhere in the EU. It is free, and often somebody speaks English. Everywhere else, look up the number before you go.', 'Ask for a public hospital, and show your free health card, the GHIC. Ring your insurance as soon as you can, and before you agree to anything big.'],
       },
       {
         heading: 'If you have been robbed',
@@ -257,7 +257,7 @@ export const living: Article[] = [
       },
       {
         heading: 'Protest',
-        text: ['You have a right to protest peacefully, and the police can set limits on where and when. Go with people you know, tell somebody at home, and leave if it turns ugly. You can go whenever you like.'],
+        text: ['You have a right to protest peacefully, and the police can set limits on where and when. Go with people you know, tell somebody at home, and leave early if it starts to turn ugly.'],
       },
       {
         heading: 'If they say no',
@@ -394,7 +394,7 @@ export const living: Article[] = [
     ],
     sources: [
       { name: 'Centre for Sustainable Energy: How much electricity am I using?', url: 'https://www.cse.org.uk/advice/how-much-electricity-am-i-using/' },
-      { name: 'Ofgem: Energy price cap unit rates and standing charges', url: 'https://www.ofgem.gov.uk/information-consumers/energy-advice-households/energy-price-cap-unit-rates-and-standing-charges' },
+      { name: 'Ofgem: Energy price cap unit rates and standing charges', url: 'https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges' },
     ],
     module: 'planet/energy',
     game: 'watts',
@@ -429,7 +429,7 @@ export const living: Article[] = [
       },
       {
         heading: 'What you buy',
-        text: ['Nearly everything takes energy to make. Keeping your phone for another year, or buying a coat second hand, means that one fewer has to be made. It\'s also cheaper.'],
+        text: ['Nearly everything takes energy to make. Keeping your phone for another year, or buying a second-hand coat, means that one fewer has to be made. It\'s also cheaper.'],
       },
       {
         heading: 'What only works together',
@@ -707,7 +707,7 @@ export const living: Article[] = [
     parts: [
       {
         heading: 'If you see one now',
-        text: ['Get away from it, and take your friends with you. Then ring 999. Don\'t try to take it off anybody.'],
+        text: ['Get away from it, and take your friends with you. Then call 999. Don\'t try to take it off anybody.'],
       },
       {
         heading: 'What the law says',
@@ -715,7 +715,7 @@ export const living: Article[] = [
       },
       {
         heading: 'Does it keep you safer?',
-        text: ['It can feel that way. But people who carry a knife are more likely to use one, and then there\'s no going back for anybody.'],
+        text: ['It can feel that way. But most people your age don\'t carry one, whatever it looks like online. A knife can be taken from you, and used on you. And it can turn a row into something that nobody can take back.'],
       },
       {
         heading: 'What you can say to a friend',
@@ -730,6 +730,7 @@ export const living: Article[] = [
     ],
     sources: [
       { name: 'GOV.UK: Selling, buying and carrying knives', url: 'https://www.gov.uk/buying-carrying-knives' },
+      { name: 'Department for Education: What schools teach about safety', url: 'https://www.gov.uk/government/publications/relationships-education-relationships-and-sex-education-rse-and-health-education' },
       { name: 'Lancashire Police: Knives and the law', url: 'https://lancashire.police.uk/help-advice/safer-communities/knife-crime/knives-and-the-law' },
       { name: 'No Knives Better Lives: Young people', url: 'https://noknivesbetterlives.com/young-people/' },
       { name: 'Fearless: Tell them what you know', url: 'https://crimestoppers-uk.org/fearless' },
@@ -749,12 +750,12 @@ export const living: Article[] = [
     parts: [
       {
         heading: 'If you think that somebody\'s following you',
-        list: ['Cross the road. Turn and look at who\'s there.', 'Still behind you? Keep moving, and don\'t go home.', 'Go where there are people: a shop, a garage, a bus with a driver.', 'Tell somebody there, "I\'m being followed."', 'If a car pulls up next to you, turn round and go the other way.', 'If you\'re in danger, ring 999.'],
+        list: ['Cross the road. Turn and look at who\'s there.', 'Still behind you? Keep moving, and don\'t go home.', 'Go where there are people: a shop, a garage, a bus with a driver.', 'Tell somebody there, "I\'m being followed."', 'If a car pulls up next to you, turn round and go the other way.', 'If you\'re in danger, call 999.'],
         after: 'Trust the feeling. You don\'t have to be sure, and nobody will mind if you were wrong.',
       },
       {
         heading: 'If you can\'t speak',
-        text: ['Ring 999 from your mobile. If you can, whisper, cough or tap the screen. When a voice asks you to press 55, press it, and you\'ll be put through to the police.', 'Pressing 55 doesn\'t tell them where you are. Stay on the line, and answer them any way you can.'],
+        text: ['Call 999 from your mobile. If you can, whisper, cough or tap the screen. When a voice asks you to press 55, press it, and you\'ll be put through to the police.', 'Pressing 55 doesn\'t tell them where you are. Stay on the line, and answer them any way you can.'],
       },
       {
         heading: 'Before you go out',

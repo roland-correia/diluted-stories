@@ -14,8 +14,8 @@ options:
     why: "Never put anything in her mouth, not even your fingers. It doesn't help, and you could both get hurt."
   - text: "Put something soft under her head, and check the time."
     call: best
-    why: "Move hard things out of her way too. The time matters, because how long it lasts tells you whether to ring 999."
-  - text: "Ring 999 before you do anything else."
+    why: "Move hard things out of her way too. The time matters, because how long it lasts tells you whether to call 999."
+  - text: "Call 999 before you do anything else."
     call: okay
     why: "Ringing is never wrong if you're worried. For a fit that's usual for her, you may not need to. Her head comes first."
 principle: "Cushion the head. Clear the space. Watch the clock."

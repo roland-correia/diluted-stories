@@ -34,6 +34,7 @@ Stop it with `Ctrl+C`. `npm run dev` also shows **draft** scenarios.
 | `npm run build` | Builds the real site into `dist/`. Drafts are left out. |
 | `npm run check-pages` | Reads every built page: its title, headings, sharing picture, and that each link within the site leads somewhere. GitHub runs it on each pull request. |
 | `npm run find-opportunities` | Looks for opportunities, checks them and writes the list. It runs by itself four times a day: see [`finder/README.md`](finder/README.md). |
+| `npm run check-outside` | Opens every outside page that Good Call links to, and says which have gone or look as if the service has closed. Runs by itself every Monday, and fails if it finds one, so that GitHub emails you. |
 | `npm run check-opportunities` | Reads the links in the articles, the scam library and the opportunities a person chose, and says what has closed, broken or changed. |
 | `npm run preview` | Serves what `build` produced. |
 

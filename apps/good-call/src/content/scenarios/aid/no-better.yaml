@@ -15,7 +15,7 @@ options:
   - text: "Save it, in case he needs it on the way to hospital."
     call: risky
     why: "Nobody knows how long the ambulance will be. He needs it now."
-  - text: "Ring 999 again, and ask if you should."
+  - text: "Call 999 again, and ask if you should."
     call: okay
     why: "They'll say yes. It's fine to ask, but it costs time. After five minutes with no change, go ahead."
 principle: "No better after five minutes? Use the second one."

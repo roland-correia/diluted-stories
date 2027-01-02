@@ -14,7 +14,7 @@ options:
     why: "You have the right idea. It's been in all day already, though, so go now, and set an alarm next time."
   - text: "Leave it until tomorrow. It isn't full yet."
     call: risky
-    why: "It's the hours that matter, not how full it is. If you suddenly feel ill with one in, take it out, ring 111, and tell them that you were using one. If it's an emergency, ring 999."
+    why: "It's the hours that matter, not how full it is. If you suddenly feel ill with one in, take it out, call 111, and tell them that you were using one. If it's an emergency, call 999."
   - text: "Join the queue, and change it now."
     call: best
     why: "Leaving one in for longer than the leaflet says raises the risk of toxic shock syndrome. It's rare, and it's very serious. The leaflet tells you how many hours."

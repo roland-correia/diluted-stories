@@ -147,7 +147,7 @@ const makers: Record<string, (level: Level, r: Random) => Draft> = {
       right: { text: String(big), why: `There are ${a + b} equal parts of ${share}, and ${a} × ${share} is ${big}.` },
       wrong: [
         { text: String(b * share), why: 'This is the smaller share.' },
-        { text: String(total / 2), why: `This splits them equally. The ratio ${a}:${b} is not equal.` },
+        { text: String(total / 2), why: `This splits them equally. The ratio ${a}:${b} isn't equal.` },
         { text: String(share), why: `This is one part. The bigger share is ${a} parts.` },
         { text: tidy(total / a), why: `This divides by ${a}. Divide by all the parts together: ${a} + ${b} = ${a + b}.` },
         { text: String(big + share), why: `This is ${a + 1} parts. The bigger share is ${a}.` },
@@ -192,7 +192,7 @@ const makers: Record<string, (level: Level, r: Random) => Draft> = {
       ask: `Which pack costs the least for each ${what.slice(0, -1)}?`,
       table: { caption: `Packs of ${what}`, head: ['Pack', 'Price'], rows: sizes.map((s, i) => [name(i), pounds(s * each[i])]) },
       right: { text: name(best), why: `${pounds(sizes[best] * low)} ÷ ${sizes[best]} is ${low}p each, the lowest.` },
-      wrong: sizes.map((s, i) => ({ text: name(i), why: `${pounds(s * each[i])} ÷ ${s} is ${each[i]}p each. ${i === 0 ? 'The smallest price is not always the best value.' : i === 3 ? 'The biggest pack is not always the best value.' : `The ${name(best).toLowerCase()} is ${low}p each.`}` })).filter((_, i) => i !== best),
+      wrong: sizes.map((s, i) => ({ text: name(i), why: `${pounds(s * each[i])} ÷ ${s} is ${each[i]}p each. ${i === 0 ? "The smallest price isn't always the best value." : i === 3 ? "The biggest pack isn't always the best value." : `The ${name(best).toLowerCase()} is ${low}p each.`}` })).filter((_, i) => i !== best),
       method: ['Divide each price by how many are in the pack.', ...sizes.map((s, i) => `${name(i)}: ${pounds(s * each[i])} ÷ ${s} = ${each[i]}p each.`), `The lowest is the ${name(best).toLowerCase()}.`],
     };
   },
