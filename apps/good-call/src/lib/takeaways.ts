@@ -150,12 +150,12 @@ export const takeaways: Record<string, Takeaways> = {
       { term: 'Forced marriage', meaning: 'A marriage that one or both people do not freely agree to. It is illegal in the UK.' },
       { term: 'FGM', meaning: "Female genital mutilation: cutting or injuring a girl's genitals for no medical reason. It is child abuse, and illegal in the UK." },
       { term: 'Honour-based abuse', meaning: "Abuse carried out to protect a family's or community's so-called honour." },
-      { term: 'Virginity testing', meaning: 'Examining someone to "check" whether they are a virgin. It is illegal in England, as is hymenoplasty.' },
+      { term: 'Virginity testing', meaning: 'Examining someone to "check" whether they are a virgin. It is illegal in the UK, as is hymenoplasty.' },
     ],
     learned: [
-      { from: 'a-wedding-abroad', text: 'Forced marriage, and causing anyone under 18 to marry, is illegal. Get expert help before someone is taken abroad.' },
+      { from: 'a-wedding-abroad', text: 'Forced marriage is illegal, and in England and Wales so is arranging a marriage for anyone under 18. Get expert help before someone is taken abroad.' },
       { from: 'a-special-ceremony', text: 'FGM is child abuse. Tell a teacher, the police or the NSPCC FGM helpline before the trip.' },
-      { from: 'proof-for-the-family', text: 'Virginity testing and hymenoplasty are illegal in England. Confidential help is available.' },
+      { from: 'proof-for-the-family', text: 'Virginity testing and hymenoplasty are illegal in the UK. Confidential help is available.' },
     ],
   },
   'dating/messages': {

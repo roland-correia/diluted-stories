@@ -88,7 +88,7 @@ export const rescueChoices: ChoiceQuestion[] = bankOf('rescue', 'What should you
   {
     id: 'nosebleed', level: 1, skill: 'act',
     scene: 'Your little cousin has a nosebleed.',
-    best: ['Sit her down, lean her forward, and pinch the soft part of her nose for 10 minutes', 'Leaning forward lets the blood come out, not go down her throat. Ten minutes is long enough for it to seal.'],
+    best: ['Sit her down, lean her forward, and pinch the soft part of her nose for 10 to 15 minutes', 'Leaning forward lets the blood come out, not go down her throat. Holding on without checking gives it time to seal.'],
     okay: ['Give her a tissue, and tell her to hold it there', 'She will need the tissue. It is the pinching that stops it.'],
     risky: ['Tip her head back', 'The blood runs down her throat, and could block her airway or make her sick.'],
     tip: 'Forward, not back. If it lasts longer than 15 minutes, go to A&E.',

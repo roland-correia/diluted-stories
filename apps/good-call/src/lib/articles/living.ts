@@ -394,7 +394,7 @@ export const living: Article[] = [
     ],
     sources: [
       { name: 'Centre for Sustainable Energy: How much electricity am I using?', url: 'https://www.cse.org.uk/advice/how-much-electricity-am-i-using/' },
-      { name: 'Ofgem: Energy price cap unit rates and standing charges', url: 'https://www.ofgem.gov.uk/information-consumers/energy-advice-households/energy-price-cap-unit-rates-and-standing-charges' },
+      { name: 'Ofgem: Energy price cap unit rates and standing charges', url: 'https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges' },
     ],
     module: 'planet/energy',
     game: 'watts',

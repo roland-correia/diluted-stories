@@ -199,7 +199,7 @@ const support: Partial<Record<SetId, Help>> = {
       {
         name: 'NHS Talking Therapies',
         detail: 'For low mood, anxiety or stress, including when it is linked to porn. Refer yourself in England, or see your GP.',
-        url: 'https://www.nhs.uk/mental-health/talking-therapies-medicine-treatments/talking-therapies-and-counselling/nhs-talking-therapies/',
+        url: 'https://www.nhs.uk/tests-and-treatments/talking-therapies/',
       },
       {
         name: 'Relate',
@@ -313,7 +313,7 @@ support.study = {
     { name: 'Childline', detail: 'For anyone under 19, about anything, day or night. 0800 1111.', url: 'https://www.childline.org.uk/' },
     { name: 'YoungMinds', detail: 'What helps when exams feel like too much.', url: 'https://www.youngminds.org.uk/young-person/coping-with-life/exam-stress/' },
     { name: 'BBC Bitesize', detail: 'Free lessons and quizzes for school subjects across the UK.', url: 'https://www.bbc.co.uk/bitesize' },
-    { name: 'Student Space', detail: 'Support for students at university in England and Wales.', url: 'https://studentspace.org.uk/' },
+    { name: 'Student Minds', detail: 'Advice for students at university, and for friends who are worried about one.', url: 'https://www.studentminds.org.uk/get-support/' },
     { name: 'National Careers Service', detail: 'Free advice in England on what to do next, whatever your results. 0800 100 900.', url: 'https://nationalcareers.service.gov.uk/' },
   ],
 };
@@ -381,7 +381,7 @@ support.arriving = {
     { name: 'UKCISA', detail: 'Advice for students from other countries: visas, work, money and settling in.', url: 'https://www.ukcisa.org.uk/' },
     { name: 'Citizens Advice', detail: 'Free help with bills, housing and work. In England, 0800 144 8848.', url: 'https://www.citizensadvice.org.uk/' },
     { name: 'NHS: Signing up with a GP', detail: 'Find a surgery near you, in England.', url: 'https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/' },
-    { name: 'Student Space', detail: 'Support for students at university in England and Wales.', url: 'https://studentspace.org.uk/' },
+    { name: 'Student Minds', detail: 'Advice for students at university, and for friends who are worried about one.', url: 'https://www.studentminds.org.uk/get-support/' },
   ],
 };
 // Every module in these spaces shares one list.
@@ -408,12 +408,12 @@ const spaceSupport: Partial<Record<SpaceId, Help>> = {
       {
         name: 'NHS Talking Therapies',
         detail: 'For worry, stress and low mood. In England you can refer yourself from 18, or from 16 in some areas.',
-        url: 'https://www.nhs.uk/mental-health/talking-therapies-medicine-treatments/talking-therapies-and-counselling/nhs-talking-therapies/',
+        url: 'https://www.nhs.uk/tests-and-treatments/talking-therapies/',
       },
       { name: 'YoungMinds', detail: 'What helps with how you feel, written with young people.', url: 'https://www.youngminds.org.uk/young-person/' },
       { name: 'FRANK', detail: 'The facts about vapes, alcohol and drugs, without the lecture. 0300 123 6600, day or night.', url: 'https://www.talktofrank.com/' },
       { name: 'Cruse', detail: 'Support when someone has died, at any age. 0808 808 1677.', url: 'https://www.cruse.org.uk/' },
-      { name: 'Student Space', detail: 'Support for students at university in England and Wales.', url: 'https://studentspace.org.uk/' },
+      { name: 'Student Minds', detail: 'Advice for students at university, and for friends who are worried about one.', url: 'https://www.studentminds.org.uk/get-support/' },
     ],
   },
   media: {
@@ -522,14 +522,14 @@ const spaceSupport: Partial<Record<SpaceId, Help>> = {
         url: 'https://pandasfoundation.org.uk/',
       },
       {
-        name: 'Family Lives',
+        name: 'Coram Family Lives',
         detail: 'A free, confidential helpline for any parenting worry, at any age.',
-        url: 'https://www.familylives.org.uk/',
+        url: 'https://www.coramfamilylives.org.uk/',
       },
       {
         name: 'YoungMinds Parents Helpline',
         detail: "Advice if you are worried about your child's mental health.",
-        url: 'https://www.youngminds.org.uk/parent/parents-helpline-and-webchat/',
+        url: 'https://www.youngminds.org.uk/parent/parents-helpline/',
       },
       {
         name: 'CEOP',

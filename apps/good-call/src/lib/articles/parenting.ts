@@ -383,7 +383,7 @@ export const parenting: Article[] = [
       },
       {
         heading: 'When to ask for help',
-        text: ['If you are worried about how your child behaves, talk to your health visitor or GP. Family Lives has a free helpline on 0808 800 2222. Asking is a sign of a good parent, not a bad one.'],
+        text: ['If you are worried about how your child behaves, talk to your health visitor or GP. Coram Family Lives has a free helpline on 0808 800 2222. Asking is a sign of a good parent, not a bad one.'],
       },
     ],
     sources: [{ name: 'NHS: Temper tantrums', url: 'https://www.nhs.uk/baby/babys-development/behaviour/temper-tantrums/' }],

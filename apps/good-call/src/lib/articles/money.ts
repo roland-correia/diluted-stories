@@ -663,7 +663,7 @@ export const money: Article[] = [
     ],
     sources: [
       { name: 'Age UK: AI scams', url: 'https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/ai-scams/' },
-      { name: 'Financial Conduct Authority: ScamSmart', url: 'https://www.fca.org.uk/scamsmart' },
+      { name: 'Financial Conduct Authority: Protect yourself from scams', url: 'https://www.fca.org.uk/consumers/protect-yourself-scams' },
     ],
     module: 'scams/impostors',
   },

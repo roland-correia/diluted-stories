@@ -167,7 +167,7 @@ export const drivingTakeaways: Record<string, Takeaways> = {
     learned: [from('red-light-far-away', 'Look far ahead, and let the car do the slowing.'), from('the-empty-roof-box', 'Weight, wind and heavy feet cost you money.')],
   },
   'better/trips': {
-    words: [word('Micro-sleep', 'Falling asleep for a few seconds without noticing. At 70 mph, that is 30 metres a second.'), word('Services', 'A place to stop beside a motorway, with toilets, food and fuel.')],
+    words: [word('Micro-sleep', 'Falling asleep for a few seconds without noticing. At 70 mph, that is 31 metres a second.'), word('Services', 'A place to stop beside a motorway, with toilets, food and fuel.')],
     learned: [from('two-hours-to-go', 'If you have lost a mile, stop.'), from('turn-around-says-the-phone', 'Gone wrong? Stop first, then look.'), from('on-the-other-side', 'Every time you set off: which side?')],
   },
 };

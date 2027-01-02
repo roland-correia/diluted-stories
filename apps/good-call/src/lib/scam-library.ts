@@ -33,7 +33,7 @@ export type ScamReader = keyof typeof SCAM_READERS;
 const SOURCES = {
   rf: { name: 'Report Fraud, A to Z', url: 'https://www.reportfraud.police.uk/collection/a-z-fraud/' },
   stf: { name: 'Stop! Think Fraud', url: 'https://stopthinkfraud.campaign.gov.uk/how-to-spot-fraud/' },
-  fca: { name: 'FCA ScamSmart', url: 'https://www.fca.org.uk/scamsmart' },
+  fca: { name: 'FCA, Protect yourself from scams', url: 'https://www.fca.org.uk/consumers/protect-yourself-scams' },
   age: { name: 'Age UK', url: 'https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/' },
   jobs: { name: 'JobsAware', url: 'https://www.jobsaware.co.uk/' },
   which: { name: 'Which?', url: 'https://www.which.co.uk/consumer-rights/scams' },
@@ -41,8 +41,8 @@ const SOURCES = {
   whatsapp: { name: 'Which?, WhatsApp scams', url: 'https://www.which.co.uk/consumer-rights/advice/how-to-spot-a-whatsapp-scam-a7Lyx1W6HCVK' },
   ncsc: { name: 'National Cyber Security Centre', url: 'https://www.ncsc.gov.uk/blogs/sim-swap-fraud-how-criminals-use-phone-numbers-to-access-your-online-accounts' },
   im: { name: 'Internet Matters', url: 'https://www.internetmatters.org/issues/online-scams/learn-about-online-scams/' },
-  pets: { name: 'GOV.UK, Get your pet safely', url: 'https://getyourpetsafely.campaign.gov.uk/' },
-  hmrc: { name: 'GOV.UK, HMRC scams', url: 'https://www.gov.uk/topic/dealing-with-hmrc/phishing-scams' },
+  pets: { name: 'GOV.UK, Get your pet safely', url: 'https://www.gov.uk/guidance/buying-a-cat-or-dog' },
+  hmrc: { name: 'GOV.UK, HMRC scams', url: 'https://www.gov.uk/government/collections/hmrc-phishing-and-scams-detailed-information' },
 } as const;
 export type ScamSource = keyof typeof SOURCES;
 export const scamSources: Record<ScamSource, { name: string; url: string }> = SOURCES;

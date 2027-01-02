@@ -31,8 +31,8 @@ const facts: Record<string, Fact> = {
   'consent/pressure': strangulation,
   'porn/reality': strangulation,
   'consent/family': {
-    text: 'Forced marriage, and marrying before the age of 18, are both illegal in England.',
-    source: RSHE,
+    text: 'Forced marriage is illegal in the UK. In England and Wales, so is arranging a marriage for anyone under 18, even if they agree to it.',
+    source: { name: 'GOV.UK: Forced marriage', url: 'https://www.gov.uk/stop-forced-marriage' },
   },
   'online/nudes': reportRemove,
   'online/fakes': deepfakes,

@@ -463,8 +463,8 @@ export const games: Game[] = [
     round: 6,
     seconds: 60,
     sources: [
-      { name: 'Ofgem, Energy price cap and standing charges explained', url: 'https://www.ofgem.gov.uk/information-consumers/energy-advice-households/energy-price-cap-explained' },
-      { name: 'Ofgem, Energy price cap unit rates and standing charges', url: 'https://www.ofgem.gov.uk/information-consumers/energy-advice-households/energy-price-cap-unit-rates-and-standing-charges' },
+      { name: 'Ofgem, Energy price cap and standing charges explained', url: 'https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-and-standing-charges-explained' },
+      { name: 'Ofgem, Energy price cap unit rates and standing charges', url: 'https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges' },
     ],
   },
   words('living', WORDS_ICON),
@@ -521,7 +521,7 @@ export const games: Game[] = [
     seconds: 45,
     sources: [
       { name: 'Advertising Standards Authority, Influencer ads should be clearly labelled (2026)', url: 'https://www.asa.org.uk/news/public-want-influencer-ads-to-be-clearly-labelled-new-research-shows.html' },
-      { name: 'GOV.UK, Social media endorsements', url: 'https://www.gov.uk/government/publications/social-media-endorsements-guide-for-influencers/social-media-endorsements-being-transparent-with-your-followers' },
+      { name: 'GOV.UK, Social media endorsements', url: 'https://www.gov.uk/government/publications/social-media-endorsements-guidance-for-content-creators/social-media-endorsements-being-transparent-with-your-followers' },
     ],
   },
   {
@@ -575,10 +575,10 @@ export const games: Game[] = [
       { name: 'NHS, Baby and toddler safety', url: 'https://www.nhs.uk/baby/first-aid-and-safety/safety/baby-and-toddler-safety/' },
       { name: 'NHS, How to stop a child from choking', url: 'https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/' },
       { name: 'NHS, Burns and scalds', url: 'https://www.nhs.uk/conditions/burns-and-scalds/' },
-      { name: 'NHS, High temperature in children', url: 'https://www.nhs.uk/conditions/fever-in-children/' },
-      { name: 'NHS, Head injury', url: 'https://www.nhs.uk/conditions/minor-head-injury/' },
+      { name: 'NHS, High temperature in children', url: 'https://www.nhs.uk/symptoms/fever-in-children/' },
+      { name: 'NHS, Head injury', url: 'https://www.nhs.uk/conditions/head-injury-and-concussion/' },
       { name: 'NHS, Poisoning', url: 'https://www.nhs.uk/conditions/poisoning/' },
-      { name: 'NHS, Safer sleep', url: 'https://www.nhs.uk/baby/caring-for-a-newborn/reduce-the-risk-of-sudden-infant-death-syndrome/' },
+      { name: 'NHS, Safer sleep', url: 'https://www.nhs.uk/baby/caring-for-a-newborn/sudden-infant-death-syndrome-sids/' },
       { name: 'Child Accident Prevention Trust, Button batteries', url: 'https://capt.org.uk/button-battery-safety/' },
     ],
   },

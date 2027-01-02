@@ -228,7 +228,7 @@ export const media: Article[] = [
       },
     ],
     sources: [
-      { name: 'GOV.UK: Social media endorsements', url: 'https://www.gov.uk/government/publications/social-media-endorsements-guide-for-influencers/social-media-endorsements-being-transparent-with-your-followers' },
+      { name: 'GOV.UK: Social media endorsements', url: 'https://www.gov.uk/government/publications/social-media-endorsements-guidance-for-content-creators/social-media-endorsements-being-transparent-with-your-followers' },
       { name: 'Advertising Standards Authority: Influencer ads should be clearly labelled (2026)', url: 'https://www.asa.org.uk/news/public-want-influencer-ads-to-be-clearly-labelled-new-research-shows.html' },
     ],
     module: 'influence/ads',
