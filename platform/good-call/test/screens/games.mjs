@@ -173,13 +173,16 @@ for (const given of list.split(',')) {
         }
         if (n === 0 && level !== 2)
           await p.shot(out + `${given}-${width}-${level}-${mode}.png`);
-        const m = round.answer(rec, right);
+        const m = round.answer(rec, right, f.call);
         rec = m.record;
         const last = round.results.length >= round.length;
         await click(by(last ? 'Finish' : 'Next'));
         await p.sleep(150);
       }
-      check(tag + ' ends', await p.js(`document.body.innerText.includes(${JSON.stringify(G.roundUp(round.results, g, mock).title)})`));
+      const end = round.ending ?? G.roundUp(round.results, g, mock);
+      check(tag + ' ends', await p.js(`document.body.innerText.includes(${JSON.stringify(end.title)})`), end.title);
+      if (round.ending)
+        check(tag + ' says how it came out', await p.js(`document.body.innerText.includes(${JSON.stringify(end.text)})&&document.body.innerText.includes('Another story')`), end.text);
       if (mock)
         check(tag + ' says what would pass', await p.js(`document.body.innerText.includes(${JSON.stringify(G.roundUp(round.results, g, true).text)})`));
       if (!isGame(g))
@@ -187,7 +190,8 @@ for (const given of list.split(',')) {
       await p.sleep(100);
       const saved = await p.js(`localStorage.getItem('gc-games')`);
       check(tag + ' saved the same', JSON.stringify(G.cleanGames(JSON.parse(saved || 'null'))) === JSON.stringify(rec), `${saved} / ${JSON.stringify(rec)}`.slice(0, 300));
-      check(tag + ' counted', await p.js(`(JSON.parse(localStorage.getItem('gc-stats')||'{}').counts||{})['${D.dayKey()}']`) === n);
+      // Every day's together: a game can start before midnight and end after it.
+      check(tag + ' counted', await p.js(`Object.values(JSON.parse(localStorage.getItem('gc-stats')||'{}').counts||{}).reduce((sum,day)=>sum+day,0)`) === n);
       if (level === 1 && mode === 'wrong')
         await p.shot(out + `${given}-${width}-end.png`);
       check(tag + ' errors', p.errors.length === 0, p.errors.slice(0, 2).join(' || '));

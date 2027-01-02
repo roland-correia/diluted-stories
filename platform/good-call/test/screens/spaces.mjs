@@ -175,6 +175,15 @@ const jobs = {
     await q.click('Continue. ' + m.name, true);
     check('continue opens it', await q.wait(() => q.there('Close'), 40));
     await end(q, 'continue');
+    // A private module is never offered on Home, even as the one opened last; anything else still is.
+    const quiet = cat.modules.find(x => x.key === 'lgbt/you');
+    const one = { [quiet.questions[0].id]: { call: 'best', choice: 0 } };
+    for (const [store, shown] of [[one, null], [{ ...one, [m.questions[0].id]: { call: 'best', choice: 0 } }, m.name]]) {
+      const r = await a.open({ ...opt, store: { 'gc-progress': store, 'gc-me': { lastModule: quiet.key } } });
+      check('home keeps a private module to itself', !(await r.there('Continue. ' + quiet.name, true)));
+      check(shown ? 'and offers the other one' : 'and offers nothing else', (await r.there('Continue', true)) === Boolean(shown));
+      await end(r, 'home, private');
+    }
   },
   async spaces() {
     await Promise.all([[13, '13to15'], [16, '16to17'], [18, 'adult']].map(async ([age, band]) => {

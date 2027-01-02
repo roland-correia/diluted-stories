@@ -56,6 +56,8 @@ async function play([id, mock], i) {
         check(`${name} leaves a flag for each press`, (await p.js(`document.querySelectorAll('.film-flag').length`)) === 2);
         check(`${name} moves`, await p.js(`document.querySelector('.film [data-move]').getAnimations().length>0`));
         for (let i = 0; i < 120 && !(await p.js(`Boolean(document.querySelector('.game-verdict'))`)); i++) await p.sleep(100);
+        // The page moves to the answer first.
+        await p.sleep(400);
         await p.tap(button('Watch it again'));
         await p.sleep(300);
         check(`${name} plays again`, await p.js(`document.querySelectorAll('.film .layer').length>20`));
@@ -71,6 +73,7 @@ async function play([id, mock], i) {
   const length = mock ? 50 : id === 'mix' ? 5 : id === 'challenge' ? 6 : X.gameOf(id).round;
   check(`${name} ends`, await p.js(`Boolean(document.querySelector('.game-end h2')?.innerText)`));
   check(`${name} is as long as it should be`, mock ? answered.any === length : answered.any >= length && answered.any <= length + 2, `${answered.any}, not ${length}`);
+  if (id === 'stories') check('a story says how it came out', await p.js(`document.querySelector('.game-end p')?.innerText.length>40&&document.querySelector('.game-end').innerText.includes('Another story')`));
   if (id === 'signs' || mock) check(`${name} shows its signs`, answered.pictures >= (mock ? 14 : length), answered.pictures);
   if (mock) check('the mock test says what would pass', await p.js(`/You need 43|That would be a pass/.test(document.querySelector('.game-end').innerText)`));
   check(`${name} is kept`, await p.js(`Object.keys(JSON.parse(localStorage.getItem('gc-games')||'{}')).length>0`));

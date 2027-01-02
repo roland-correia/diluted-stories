@@ -121,6 +121,14 @@ await Promise.all([
     await p.tap('[data-continue]');
     await p.sleep(900);
     ok(await p.js(`/consent\\/asking/.test(location.pathname)`), 'continue goes to ' + await p.js('location.pathname'));
+    // A private module is never offered on Home, even as the one opened last.
+    const kept = await p.js(`[localStorage.getItem('gc-progress'),localStorage.getItem('gc-profile')]`);
+    await p.js(`localStorage.setItem('gc-progress',JSON.stringify({'lgbt/if-they-found-out':{call:'best',choice:0}}));localStorage.setItem('gc-profile',JSON.stringify({...JSON.parse(localStorage.getItem('gc-profile')),lastModule:'lgbt/you'}))`);
+    await p.go('/');
+    ok(await p.js(`document.querySelector('[data-continue]').hidden`), 'home keeps a private module to itself');
+    await p.js(`localStorage.setItem('gc-progress',${JSON.stringify(kept[0])});localStorage.setItem('gc-profile',${JSON.stringify(kept[1])})`);
+    await p.go('/');
+    ok(await p.js(`!document.querySelector('[data-continue]').hidden`), 'and still offers the others');
     await p.go('/spaces/relationships/');
     ok(await p.js(`document.querySelector('a[data-module="consent/touch"] .ring').classList.contains('done')`), 'ring done');
     // character
@@ -302,13 +310,17 @@ await Promise.all([
     }
     await p.go('/search/?q=zzqx');
     ok(await p.js(`document.querySelector('[data-no-results]').checkVisibility()&&[...document.querySelectorAll('.wall')].some(e=>e.checkVisibility())`), 'nothing found, and the topics');
-    ok(await p.js(`document.querySelector('[data-help-now]').hidden`), 'no help card for an ordinary word');
+    ok(await p.js(`[...document.querySelectorAll('[data-help-now]')].every(e=>e.hidden)`), 'no help card for an ordinary word');
     await p.go('/search/?q=interveiw');
     ok(await p.js(`document.querySelector('[data-search-instead]').innerText==='Showing results for interview'&&[...document.querySelectorAll('.module-card')].some(e=>e.checkVisibility())`), 'puts the spelling right, and says so');
     await p.go('/search/?q=rent');
     ok(await p.js(`[...document.querySelectorAll('.module-card')].filter(e=>e.checkVisibility()).every(e=>!e.classList.contains('hue-parenting'))`), 'rent is not in parenting');
     await p.go('/search/?q=my+dad+hits+me');
-    ok(await p.js(`(()=>{const h=document.querySelector('[data-help-now]');return h.checkVisibility()&&h.querySelectorAll('a[href^="tel:"]').length===2&&!document.querySelector('[data-no-results]').checkVisibility()&&![...document.querySelectorAll('.wall')].some(e=>e.checkVisibility())})()`), 'someone in trouble sees who to call');
+    ok(await p.js(`(()=>{const seen=[...document.querySelectorAll('[data-help-now]')].filter(e=>e.checkVisibility());const h=seen[0];return seen.length===1&&h.dataset.helpNow==='now'&&h.querySelectorAll('a[href^="tel:"]').length===2&&!document.querySelector('[data-no-results]').checkVisibility()&&![...document.querySelectorAll('.wall')].some(e=>e.checkVisibility())})()`), 'someone in trouble sees who to call');
+    for (const [query, card, calls] of [['domestic+abuse', 'home', 7], ['forced+marriage', 'marriage', 4], ['eating+disorder', 'eating', 1], ['nowhere+to+live', 'nowhere', 3]]) {
+      await p.go('/search/?q=' + query);
+      ok(await p.js(`(()=>{const seen=[...document.querySelectorAll('[data-help-now]')].filter(e=>e.checkVisibility());return seen.length===1&&seen[0].dataset.helpNow==='${card}'&&seen[0].querySelectorAll('a[href^="tel:"]').length===${calls}&&seen[0].scrollWidth<=seen[0].clientWidth+1})()`), 'the right numbers for ' + query);
+    }
     if (p.errors.length) {
       bad++;
       console.log(p.errors);

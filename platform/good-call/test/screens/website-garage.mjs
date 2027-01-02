@@ -66,8 +66,18 @@ async function visit(width, height, dark, reduced) {
   const met = [];
   for (const id of order) {
     met.push(await p.js(`location.hash.slice(1)`));
-    await p.tap(`[data-panel="${id}"] [data-next]`);
+    await p.tap(`[data-panel="${id}"] [data-next]`).catch(async (e) => {
+      const open = await p.js(`[location.hash,scrollY,[...document.querySelectorAll('[data-panel]')].filter(e=>e.checkVisibility()).map(e=>e.dataset.panel).join(),[...document.querySelectorAll('[data-bay]')].filter(e=>e.checkVisibility()).map(e=>e.dataset.bay).join()]`);
+      throw new Error(`${tag} next, after ${met.slice(-2).join()}: ${e.message}; open: ${JSON.stringify(open)}`);
+    });
     await p.sleep(reduced ? 40 : 500);
+    // It glides back up to the picture, for longer on a busy computer. Nobody presses until it stops.
+    for (let i = 0, was = NaN; i < 30; i++) {
+      const now = await p.js('scrollY');
+      if (now === was) break;
+      was = now;
+      await p.sleep(reduced ? 20 : 100);
+    }
   }
   check(`${tag} next goes round them all`, met.join() === order.join() && (await p.js(`location.hash`)) === `#${order[0]}`, met.join());
   check(`${tag} no errors`, !p.errors.length, p.errors.slice(0, 2).join(' | '));
@@ -101,7 +111,7 @@ async function off() {
   }
 }
 
-await Promise.all([visit(375, 812, true, false), visit(320, 690, false, false), visit(375, 812, false, true), visit(1280, 900, true, false), links(), off()].map((one) => one.catch((e) => bad.push(e.message.slice(0, 200)))));
+await Promise.all([visit(375, 812, true, false), visit(320, 690, false, false), visit(375, 812, false, true), visit(1280, 900, true, false), links(), off()].map((one) => one.catch((e) => bad.push(e.message.slice(0, 400)))));
 console.log('passed', ok, 'failed', bad.length);
 bad.slice(0, 20).forEach((x) => console.log(' -', x));
 b.close();

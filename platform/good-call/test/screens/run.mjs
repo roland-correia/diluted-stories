@@ -22,7 +22,7 @@ const runs = [
   ['App: the garage, every part, moving and still (320, light)', 'spaces.mjs', '320', 'l', 'garage'],
   ...['0/3', '1/3', '2/3'].map((shard) => [`App: every module, start to finish (375, dark, part ${shard})`, 'spaces.mjs', '375', 'd', 'modules', shard]),
   ...['0/3', '1/3', '2/3'].map((shard) => [`App: every module, start to finish (320, light, part ${shard})`, 'spaces.mjs', '320', 'l', 'modules', shard]),
-  ...['patterns,numbers', 'checking,reading,mix', 'rota,inbox', 'customers,interview', 'emails,budget,challenge', 'deals,payslip', 'detective,signals,safety', 'odds,profit', 'founder,reframe,rescue', 'fairness,words-relationships,words-money', 'words-work,words-parenting,words-equality', 'words-wellbeing,words-business,words-media', 'charts,labels,headlines', 'theory,signs', 'stopping,code', 'hazards', 'priority,repairs', 'upkeep,trades,pitch', 'handover,words-skills', 'mock'].flatMap((games) => [
+  ...['patterns,numbers', 'checking,reading,mix', 'rota,inbox', 'customers,interview', 'emails,budget,challenge', 'deals,payslip', 'detective,signals,safety', 'odds,profit', 'founder,reframe,rescue', 'fairness,words-relationships,words-money', 'words-work,words-parenting,words-equality', 'words-wellbeing,words-business,words-media', 'charts,labels,headlines', 'theory,signs', 'stopping,code', 'hazards', 'priority,repairs', 'upkeep,trades,pitch', 'handover,words-skills', 'stories', 'fridge,watts,words-living', 'mock'].flatMap((games) => [
     [`App: games, every level, right and wrong: ${games} (375, dark)`, 'games.mjs', '375', 'dark', games],
     [`App: games, every level, right and wrong: ${games} (320, light)`, 'games.mjs', '320', 'light', games],
     [`App: games with the phone's own text at twice its size: ${games} (320, light)`, 'games.mjs', '320', 'light', games, '2'],
@@ -38,6 +38,13 @@ const runs = [
   ],
 ];
 
+// Stopping this stops everything that it started.
+const running = new Set();
+for (const signal of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.once(signal, () => {
+  for (const child of running) child.kill();
+  process.exit(1);
+});
+
 function run([name, file, ...given]) {
   // "1/3" is the part to run. The rest goes to the check as it is.
   const shard = given.find((x) => x.includes('/'));
@@ -45,9 +52,11 @@ function run([name, file, ...given]) {
   return new Promise((done) => {
     const started = Date.now();
     const child = spawn(process.execPath, [here + file, ...args], { env: { ...process.env, ...(shard ? { SHARD: shard } : {}) }, stdio: ['ignore', 'pipe', 'inherit'] });
+    running.add(child);
     let out = '';
     child.stdout.on('data', (data) => (out += data));
     child.on('close', () => {
+      running.delete(child);
       const [, passed, failed] = /passed (\d+) failed (\d+)/.exec(out) ?? [null, 0, 1];
       const result = { name, passed: Number(passed), failed: Number(failed), seconds: Math.round((Date.now() - started) / 1000), out };
       console.log(`${result.failed ? '✗' : '✓'} ${name}: ${result.passed} passed, ${result.failed} failed (${result.seconds} s)`);
