@@ -670,9 +670,11 @@ export function Ticks({ items, plain, never }: { items: string[]; plain?: boolea
     <View style={{ gap: 10 }}>
       {items.map((item) => (
         <View key={item} style={{ flexDirection: 'row', gap: 11 }}>
-          <T w={800} color={never ? t.risky.ink : plain ? t.muted : t.accent} importantForAccessibility="no">
-            {never ? '×' : plain ? '•' : '✓'}
-          </T>
+          <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden>
+            <T w={800} color={never ? t.risky.ink : plain ? t.muted : t.accent}>
+              {never ? '×' : plain ? '•' : '✓'}
+            </T>
+          </View>
           <Inset less={t.rem * 1.9}>
             <T reading style={{ flex: 1 }}>
               {item}
