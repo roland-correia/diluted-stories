@@ -1,0 +1,21 @@
+set: dating
+category: endings
+order: 1
+minAge: 13
+title: "You keep putting it off"
+topic: "Breaking up with somebody"
+draft: false
+scene: cafe
+situation: "You've been with somebody for five months, and you don't want to be any more. You keep putting off telling them."
+question: "What is the best call?"
+options:
+  - text: "Tell them soon, and say clearly that it's over."
+    call: best
+    why: "\"I don't want us to be together any more\" leaves nothing to puzzle over. Face to face is kindest. If you're afraid of how they'll react, do it by message, or with somebody nearby."
+  - text: "Reply less and less, until they get the idea."
+    call: risky
+    why: "They'll spend weeks wondering what they did. It feels gentler to you, and it hurts them for longer."
+  - text: "Send them a long message that explains everything that went wrong."
+    call: okay
+    why: "It's much better than silence, and it's the right way if you don't feel safe with them. Otherwise, after five months, most people would rather hear your voice."
+principle: "Clear is kind. Slow isn't."

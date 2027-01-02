@@ -326,4 +326,94 @@ export const relationships: Article[] = [
     ],
     module: 'respect/bullying',
   },
+  {
+    id: 'love-or-control',
+    icon: 'eye',
+    title: 'Is it love, or is it control? The signs, and who can help',
+    summary: 'Control rarely starts with shouting. It often starts with somebody who wants to know where you are. Here is what to look for, in yours or in a friend\'s.',
+    also: 'domestic abuse controlling boyfriend girlfriend toxic relationship red flags coercive',
+    spaces: ['relationships', 'wellbeing'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Why it is hard to see',
+        text: ['At the start it can feel like being loved a lot. Somebody messages all day, wants all of your time, and worries when you are out. Each thing is small, and each has a reason.', 'So don\'t judge one evening. Look at the last three months. Do you have more people in your life, or fewer? Do you feel freer, or more careful?'],
+      },
+      {
+        heading: 'What to look for',
+        list: ['They come between you and your friends or family.', 'They read your messages, or want to know where you are all the time.', 'They decide what you wear, where you go or how you spend your money.', 'They put you down, then say that you can\'t take a joke.', 'They blame you when they lose their temper.', 'You are careful about what you say, so that they don\'t get angry.'],
+        after: 'It doesn\'t have to include hitting. It can happen to anyone, at any age, in any kind of relationship.',
+      },
+      {
+        heading: 'What the law says',
+        text: ['In England and Wales, controlling a partner, an ex or somebody in your family again and again can be a crime when it has a serious effect on them. Courts look at the pattern, and not only at one day.', 'If you are worried about somebody\'s past, you can ask the police whether they have been abusive before. You can ask about a friend\'s partner too.'],
+      },
+      {
+        heading: 'If it is you',
+        dos: ['Tell one person who isn\'t part of it.', 'Ring a helpline. You don\'t have to be sure, and you don\'t have to leave first.', 'Use a phone that they don\'t check. They may be able to see what you have looked at on yours.', 'Ring 999 if you are in danger. If you can\'t speak, press 55 on a mobile when you are asked.'],
+        donts: ['Think that it is your fault. It isn\'t.', 'Tell them that you are going, if you are afraid of what they will do. Talk to a helpline first.'],
+      },
+      {
+        heading: 'If it is a friend',
+        text: ['Say what you have noticed, and not what you think of their partner. "You never come out now, and I miss you" is easier to hear than "He is awful." Keep asking them to things. If they ever want to leave, they will need somebody who is still there.'],
+      },
+      {
+        heading: 'Who to ring',
+        list: ['Under 19: Childline, on 0800 1111.', 'Women in England: the National Domestic Abuse Helpline, on 0808 2000 247, day and night.', 'Men: the Men\'s Advice Line, on 0808 801 0327.', 'LGBT+ people: Galop, on 0800 999 5428.', 'Worried about how you treat somebody? The Respect Phoneline, on 0808 802 4040.'],
+        after: 'Scotland, Wales and Northern Ireland have their own free lines. GOV.UK lists them all on one page.',
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Domestic abuse, and how to get help', url: 'https://www.gov.uk/guidance/domestic-abuse-how-to-get-help' },
+      { name: 'NHS: Domestic violence and abuse', url: 'https://www.nhs.uk/live-well/getting-help-for-domestic-violence/' },
+      { name: 'Crown Prosecution Service: Controlling or coercive behaviour', url: 'https://www.cps.gov.uk/prosecution-guidance/controlling-or-coercive-behaviour-intimate-or-family-relationship' },
+    ],
+    module: 'dating/control',
+  },
+  {
+    id: 'after-a-break-up',
+    icon: 'heart',
+    title: 'After a break-up: how to get through the first two weeks',
+    summary: 'It can feel like being ill, and it does pass. Here is what to do with the evenings, the photos and the urge to look at their page.',
+    also: 'heartbreak broken heart ex dumped split up getting over moving on',
+    spaces: ['relationships', 'wellbeing'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'The first day',
+        list: ['Tell one person. You don\'t have to tell everybody yet.', 'Eat something, even if it is toast.', 'Don\'t write to your ex tonight. Write it in your notes, and read it again on Sunday.'],
+      },
+      {
+        heading: 'Their page',
+        text: ['A study of 464 people found that those who kept looking at an ex\'s page were more upset, and missed them more. It can\'t prove that looking made it worse, since people who are more upset may look more. It is still a good reason to make looking hard.', 'Mute them, or unfollow them for now. You can undo it one day. Put the photos in a folder that you don\'t open, and ask a friend to keep it for you if you need to.'],
+      },
+      {
+        heading: 'The evenings',
+        text: ['The hard part is often the time when you used to talk. Put something else there, and decide it in the morning: a walk, a game with a friend, cooking something that takes an hour. It doesn\'t have to be fun. It only has to be there.'],
+      },
+      {
+        heading: 'What helps, and what doesn\'t',
+        dos: ['Sleep and eat at your usual times.', 'See people who knew you before.', 'Do one thing that you stopped doing while you were together.', 'Let yourself cry, and then have a shower.'],
+        donts: ['Ask friends to report what your ex is doing.', 'Drink to get through the evening. It can make you feel lower.', 'Post things that are only meant for them.'],
+      },
+      {
+        heading: 'If you ended it',
+        text: ['You can be sure, and still be sad. You can miss somebody without having made a mistake. If you both want to be friends one day, leave it for a while first. It is hard to change that quickly.'],
+      },
+      {
+        heading: 'When to ask for help',
+        text: ['If you have felt low most of the time for more than two weeks, see a doctor. If you can\'t cope tonight, Samaritans are on 116 123, day and night. Under 19? Childline is on 0800 1111. Both are free.', 'If your ex won\'t leave you alone, or frightens you, that isn\'t heartbreak. Tell somebody, and ring 999 if you are in danger.'],
+      },
+    ],
+    sources: [
+      { name: 'Marshall (2012), a study of looking at an ex\'s page', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3472530/' },
+      { name: 'NHS: Loneliness', url: 'https://www.nhs.uk/every-mind-matters/lifes-challenges/loneliness/' },
+      { name: 'NHS: Feeling lonely, and when to get help', url: 'https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/feeling-lonely/' },
+    ],
+    module: 'dating/endings',
+  },
 ];

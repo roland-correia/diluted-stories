@@ -1,0 +1,21 @@
+set: aid
+category: allergy
+order: 3
+minAge: 13
+title: "No better"
+topic: "The second pen"
+draft: false
+scene: cafe
+situation: "It's been five minutes since his first pen, and he's no better. There's a second one in his bag. The ambulance isn't here yet."
+question: "What is the best call?"
+options:
+  - text: "Use the second pen."
+    call: best
+    why: "That's what it's for. People are given two because one isn't always enough."
+  - text: "Save it, in case he needs it on the way to hospital."
+    call: risky
+    why: "Nobody knows how long the ambulance will be. He needs it now."
+  - text: "Ring 999 again, and ask if you should."
+    call: okay
+    why: "They'll say yes. It's fine to ask, but it costs time. After five minutes with no change, go ahead."
+principle: "No better after five minutes? Use the second one."

@@ -1,0 +1,21 @@
+set: growing
+category: changes
+order: 3
+minAge: 13
+title: "Is this normal?"
+topic: "Wet dreams"
+draft: false
+scene: bedroom
+situation: "You wake up, and the sheet is wet. You're sure that it isn't wee."
+question: "What is the best call?"
+options:
+  - text: "Ask somebody you trust about it."
+    call: okay
+    why: "A good idea if it worries you. You don't have to tell anyone, though, if you'd rather not."
+  - text: "Change the sheet. It was a wet dream, which is normal."
+    call: best
+    why: "It's semen, which can come out while you sleep. It happens to a lot of boys at this age. You did nothing wrong."
+  - text: "Ask on a forum what's wrong with you, and read what strangers say."
+    call: risky
+    why: "You'll get ten answers, and some of them will frighten you. Brook and the NHS explain it properly, and nobody sees that you looked."
+principle: "If you aren't sure that it's normal, ask somebody who knows, not everybody."

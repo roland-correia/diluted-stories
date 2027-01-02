@@ -1,0 +1,21 @@
+set: aid
+category: faints
+order: 3
+minAge: 13
+title: "Shaky and snappy"
+topic: "Low blood sugar"
+draft: false
+scene: cafe
+situation: "Your friend has type 1 diabetes. He's sweating and shaking, and he's snapping at everyone, which isn't like him."
+question: "What is the best call?"
+options:
+  - text: "Leave him to it until he's in a better mood."
+    call: risky
+    why: "It isn't a mood. Low blood sugar can make people cross and confused, and it can get worse fast."
+  - text: "Ask him to check his blood sugar."
+    call: okay
+    why: "It's the right question. If he can do it at once, good. If he's shaky and muddled, sugar first, and check in ten minutes."
+  - text: "Get him juice, or a fizzy drink with sugar in it, now."
+    call: best
+    why: "This looks like low blood sugar, and it has to come up quickly. A diet drink won't work, because there's no sugar in it."
+principle: "Shaky, sweaty and cross? Think sugar."

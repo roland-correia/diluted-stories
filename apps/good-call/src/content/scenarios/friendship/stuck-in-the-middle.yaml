@@ -1,0 +1,21 @@
+set: friendship
+category: rows
+order: 3
+minAge: 13
+title: "Stuck in the middle"
+topic: "Two friends at war"
+draft: false
+scene: park
+situation: "Two of your friends have fallen out. They both message you about it all day, and they both want you on their side."
+question: "What is the best call?"
+options:
+  - text: "Listen to each of them, and keep what they say to yourself."
+    call: okay
+    why: "That's kind, and you'll keep their trust. It can wear you out, though, if you're the only place where either of them talks."
+  - text: "Agree with whoever you're talking to at the time."
+    call: risky
+    why: "It keeps the peace for a day. When they make up, they'll compare what you said."
+  - text: "Tell them both that you care about them, and that you won't pass messages on or pick a side."
+    call: best
+    why: "They hear the same thing from you, so nobody can feel tricked. And it puts the row back with the two people who can end it."
+principle: "You can be a friend to both of them without being the messenger."

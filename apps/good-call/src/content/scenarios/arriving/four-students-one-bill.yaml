@@ -1,0 +1,21 @@
+set: arriving
+category: bills
+order: 1
+minAge: 16
+title: "Four students, one bill"
+topic: "Council Tax"
+draft: false
+scene: kitchen
+situation: "You share a house with three friends. All four of you are full-time students. A Council Tax bill arrives."
+question: "What is the best call?"
+options:
+  - text: "Tell the council that you're all students, and send them proof."
+    call: best
+    why: "When everybody in a home is a full-time student, there's no Council Tax to pay. The council doesn't always know that, so you have to tell them."
+  - text: "Ask the landlord what to do with it, since it's their house and they'll know."
+    call: okay
+    why: "They may know. But the bill is in your names, and only you can prove that you're students."
+  - text: "Put it in the bin. Students don't pay it."
+    call: risky
+    why: "You're right that you don't have to pay. The council doesn't know that yet, and it'll keep asking for the money."
+principle: "You may not have to pay. You do have to say so."

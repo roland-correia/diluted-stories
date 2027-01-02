@@ -25,16 +25,18 @@ export interface Group {
 
 export const sets = {
   // Relationships
+  friendship: { name: 'Friendship', full: 'Making friends, falling out and growing apart', blurb: 'Make them, and keep them', space: 'relationships' },
   consent: { name: 'Consent', full: 'Consent, sex and sexual health', blurb: 'What a real yes sounds like', space: 'relationships' },
-  dating: { name: 'Dating', full: 'Dating, apps and meeting up', blurb: 'Messages, apps and first dates', space: 'relationships' },
+  dating: { name: 'Dating', full: 'Dating: messages, meeting up, control and breaking up', blurb: 'First dates to break-ups', space: 'relationships' },
   online: { name: 'Online', full: 'Privacy, nudes, feeds and fakes', blurb: 'Privacy, nudes and feeds', space: 'relationships' },
   respect: { name: 'Respect', full: 'Bullying, harassment, and speaking up among friends', blurb: 'Bullying, and speaking up', space: 'relationships' },
   porn: { name: 'Porn', full: 'Pornography, habits and relationships', blurb: 'What it leaves out', space: 'relationships' },
   // Wellbeing
   mind: { name: 'Mind', full: 'Stress, worry, low mood and harsh thoughts', blurb: 'Stress, worry and low days', space: 'wellbeing' },
-  body: { name: 'Body', full: 'Sleep, being active, and drugs', blurb: 'Sleep, moving, and drugs', space: 'wellbeing' },
+  body: { name: 'Body', full: 'Sleep, being active, muscle, and drugs', blurb: 'Sleep, moving, and drugs', space: 'wellbeing' },
+  growing: { name: 'Growing', full: 'Puberty, periods, skin and checking yourself', blurb: 'Puberty, periods and skin', space: 'wellbeing' },
   talking: { name: 'Talking', full: 'Asking for help, being there for a friend, and loss', blurb: 'Asking for help, and giving it', space: 'wellbeing' },
-  aid: { name: 'Emergencies', full: 'First aid: collapse, choking, bleeding and burns', blurb: 'First aid until help comes', space: 'wellbeing' },
+  aid: { name: 'Emergencies', full: 'First aid: collapse, choking, bleeding, burns, fits, allergies and fainting', blurb: 'First aid until help comes', space: 'wellbeing' },
   // Living
   health: { name: 'Health', full: 'Seeing a doctor, pharmacist or dentist, and where to go when it can\'t wait', blurb: 'Doctors, dentists and 111', space: 'living' },
   kitchen: { name: 'Kitchen', full: 'Food: keeping it, dates on packets, and cooking it safely', blurb: 'Keep it, date it, cook it', space: 'living' },
@@ -42,8 +44,10 @@ export const sets = {
   travel: { name: 'Travel', full: 'Passports, travel insurance, and when things go wrong abroad', blurb: 'Passports, cover and trouble', space: 'living' },
   law: { name: 'Law', full: 'You and the police, and making yourself heard', blurb: 'The police, and your say', space: 'living' },
   planet: { name: 'Planet', full: 'Energy at home, waste, and the climate', blurb: 'Energy, waste and climate', space: 'living' },
+  arriving: { name: 'Arriving', full: 'New to the UK, or living away from home for the first time: papers, bills and missing home', blurb: 'New here, or new to bills', space: 'living' },
   // Money
   budgeting: { name: 'Budgeting', full: 'Planning, borrowing, credit files, debt and saving', blurb: 'Plan, borrow and save', space: 'money' },
+  buying: { name: 'Buying', full: 'Buying: sending things back, missing parcels and subscriptions', blurb: 'Returns, parcels and trials', space: 'money' },
   renting: { name: 'Renting', full: 'Renting a home in England: finding one, living there and leaving', blurb: 'Your home, and your rights', space: 'money' },
   scams: { name: 'Scams', full: 'Scams, and what to do if it happens', blurb: 'Spot them and stop them', space: 'money' },
   earning: { name: 'Schemes', full: 'Easy money: get-rich-quick schemes, gurus, day trading, betting, fake jobs and exploitation', blurb: 'Gurus, day trading and bets', space: 'money' },
@@ -56,10 +60,11 @@ export const sets = {
   progress: { name: 'Progress', full: 'Getting on in a job: first days, feedback, leading, pay and leaving', blurb: 'First days to better pay', space: 'work' },
   rights: { name: 'Rights', full: 'Your rights at work: pay, breaks, holiday, sick pay and contracts', blurb: 'Pay, breaks and contracts', space: 'work' },
   routes: { name: 'Routes', full: 'What comes next: university, an apprenticeship, work or your own business', blurb: 'Uni, training, work or your own', space: 'work' },
-  study: { name: 'Study', full: 'Studying: revision, focus, exams and AI', blurb: 'Revise, focus and sit exams', space: 'work' },
+  study: { name: 'Study', full: 'Studying: revision, focus, exams, speaking to a class and AI', blurb: 'Revise, focus and sit exams', space: 'work' },
   // Skills
   machines: { name: 'AI', full: 'AI: asking well, everyday jobs, wrong answers, and what to keep for yourself', blurb: 'Ask well, and check the answer', space: 'skills' },
   learning: { name: 'Learning', full: 'Teaching yourself a skill, and showing what you can do', blurb: 'Teach yourself, and prove it', space: 'skills' },
+  thinking: { name: 'Thinking', full: 'Making decisions, weighing up reasons and reaching goals', blurb: 'Decide, reason and plan', space: 'skills' },
   building: { name: 'Building', full: 'Making an app or a website with AI: planning, testing and sharing it', blurb: 'Make an app or a site with AI', space: 'skills' },
   // Driving
   learner: { name: 'Learner', full: 'Learning to drive: your licence, lessons, the theory test and the driving test', blurb: 'Your licence, and both tests', space: 'driving' },
@@ -121,6 +126,11 @@ export interface Category {
 
 // The modules of each group, in the order they are shown.
 export const categories: Record<SetId, Record<string, Category>> = {
+  friendship: {
+    meeting: { name: 'Meeting', full: 'Making friends when you know nobody', blurb: 'When you don\'t know anybody yet' },
+    rows: { name: 'Rows', full: 'Falling out with a friend, and making up', blurb: 'Falling out, and making up' },
+    distance: { name: 'Distance', full: 'Being left out, and growing apart', blurb: 'Left out, or growing apart' },
+  },
   consent: {
     touch: { name: 'Touch', full: 'Bodily autonomy', blurb: 'Hugs, tickling and offering help', strand: 'relationships' },
     asking: { name: 'Asking', full: 'Mixed signals and checking', blurb: 'Is it a signal, or are they just friendly?', strand: 'relationships' },
@@ -134,6 +144,8 @@ export const categories: Record<SetId, Record<string, Category>> = {
   dating: {
     messages: { name: 'Messages', full: 'Texting, interest and rejection', blurb: 'Left on read, turned down, or being asked', strand: 'relationships' },
     dates: { name: 'Dates', full: 'Dating apps and meeting up safely', blurb: 'Fake profiles, first dates and getting home', strand: 'relationships' },
+    control: { name: 'Control', full: 'Controlling relationships: the signs, and who can help', blurb: 'When love comes with rules', strand: 'relationships' },
+    endings: { name: 'Endings', full: 'Breaking up, and getting over it', blurb: 'Breaking up, and getting over it', strand: 'relationships' },
   },
   online: {
     privacy: { name: 'Privacy', full: 'Secrets, screenshots and photos', blurb: 'Secrets, screenshots and other people\'s photos', strand: 'relationships' },
@@ -162,7 +174,14 @@ export const categories: Record<SetId, Record<string, Category>> = {
   body: {
     sleep: { name: 'Sleep', full: 'Falling asleep, waking up and late nights', blurb: 'Falling asleep, waking up and late nights' },
     moving: { name: 'Moving', full: 'Being active, and how it helps your mood', blurb: 'Small ways to move, and why they help' },
+    muscle: { name: 'Muscle', full: 'Building muscle: powders, steroids and how you see yourself', blurb: 'Powders, steroids and mirrors' },
     drugs: { name: 'Drugs', full: 'Vapes, alcohol and other drugs', blurb: 'Vapes, alcohol and other drugs' },
+  },
+  growing: {
+    changes: { name: 'Changes', full: 'Puberty: what happens, and when', blurb: 'What happens, and when' },
+    periods: { name: 'Periods', full: 'Periods: what to expect, what to use and when to get help', blurb: 'What to expect, and what to use' },
+    skin: { name: 'Skin', full: 'Spots and acne', blurb: 'Spots, and what helps' },
+    checks: { name: 'Checks', full: 'Checking yourself for changes, and the HPV vaccine', blurb: 'Knowing what\'s normal for you' },
   },
   talking: {
     asking: { name: 'Asking', full: 'Asking for help with your mental health', blurb: 'What to say, and who to say it to' },
@@ -174,6 +193,19 @@ export const categories: Record<SetId, Record<string, Category>> = {
     choking: { name: 'Choking', full: 'Choking: coughing, back blows and thrusts', blurb: 'Coughing, back blows and thrusts' },
     bleeding: { name: 'Bleeding', full: 'Severe bleeding, and shock', blurb: 'Pressing on it, and what comes next' },
     burns: { name: 'Burns', full: 'Burns and scalds', blurb: 'Twenty minutes under the tap' },
+    fits: { name: 'Fits', full: 'Seizures: what to do, and what not to', blurb: 'Seizures, and what not to do' },
+    allergy: { name: 'Allergy', full: 'A bad allergic reaction, and how to use an adrenaline pen', blurb: 'A bad reaction, and the pen' },
+    faints: { name: 'Faints', full: 'Fainting, low blood sugar and nosebleeds', blurb: 'Faints, low sugar and nosebleeds' },
+  },
+  arriving: {
+    papers: { name: 'Papers', full: 'Your eVisa, a National Insurance number, work on a student visa and signing up with a doctor', blurb: 'Visas, work and a doctor' },
+    bills: { name: 'Bills', full: 'Council Tax, meters, phone contracts and sharing bills', blurb: 'What to pay, and what not to' },
+    home: { name: 'Home', full: 'Missing home, and settling in', blurb: 'Missing it, and settling in' },
+  },
+  buying: {
+    returns: { name: 'Returns', full: 'Sending something back, whether you went off it or it\'s faulty', blurb: 'Gone off it, or it\'s broken' },
+    parcels: { name: 'Parcels', full: 'Parcels that don\'t come, and sellers who don\'t answer', blurb: 'When nothing comes' },
+    subscriptions: { name: 'Subscriptions', full: 'Trials, renewals and how to leave', blurb: 'Trials, renewals and leaving' },
   },
   budgeting: {
     planning: { name: 'Planning', full: 'Making a budget', blurb: 'Where money goes, and a plan that lasts' },
@@ -253,6 +285,7 @@ export const categories: Record<SetId, Record<string, Category>> = {
     revision: { name: 'Revision', full: 'Ways to revise that work', blurb: 'What works, and what only feels like it' },
     focus: { name: 'Focus', full: 'Getting started, phones and breaks', blurb: 'Getting started, phones and breaks' },
     exams: { name: 'Exams', full: 'Nerves, sleep and the day itself', blurb: 'Nerves, sleep and the day itself' },
+    talks: { name: 'Talks', full: 'Speaking to a class or a group', blurb: 'Speaking to a room' },
     ai: { name: 'AI', full: 'Using AI to learn, and the rules for coursework', blurb: 'Help that helps, and the rules' },
   },
   machines: {
@@ -267,6 +300,11 @@ export const categories: Record<SetId, Record<string, Category>> = {
     choosing: { name: 'Choosing', full: 'Choosing a skill that is worth your time', blurb: 'Which skill is worth your time' },
     practice: { name: 'Practice', full: 'Getting good at something: practice, feedback and getting stuck', blurb: 'Getting good, and getting unstuck' },
     proof: { name: 'Proof', full: 'Showing what you can do without a qualification', blurb: 'Showing what you can do' },
+  },
+  thinking: {
+    deciding: { name: 'Deciding', full: 'Making a decision', blurb: 'Stuck, rushed or torn' },
+    reasons: { name: 'Reasons', full: 'Good and bad arguments', blurb: 'Spot a weak argument' },
+    goals: { name: 'Goals', full: 'Reaching a goal, and building a habit', blurb: 'From a wish to a habit' },
   },
   building: {
     planning: { name: 'Planning', full: 'Deciding what to make, and describing it to AI', blurb: 'Starting small, and saying it clearly' },

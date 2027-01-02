@@ -1,0 +1,21 @@
+set: dating
+category: endings
+order: 3
+minAge: 13
+title: "\"I don't know what I'll do\""
+topic: "Being told you have to come back"
+draft: false
+scene: kitchen
+situation: "Your ex says that they can't cope. \"If you don't come back, I don't know what I'll do.\""
+question: "What is the best call?"
+options:
+  - text: "Give them the number for Samaritans, 116 123."
+    call: okay
+    why: "It's free, day and night, and it's a good number to have. Tell somebody near them as well, so that it doesn't all depend on one message."
+  - text: "Go back to them, so that nothing happens."
+    call: risky
+    why: "You'd be staying because you're frightened, not because you want to. When somebody uses this to keep you, it's a kind of control."
+  - text: "Take it seriously, and tell somebody who can be with them: their parent, a teacher, or 999 if it's now."
+    call: best
+    why: "It may be true, and it's too much for you to carry alone. Getting them help is the caring thing to do. Going back isn't what keeps them safe."
+principle: "You can care about somebody's safety without going back to them."

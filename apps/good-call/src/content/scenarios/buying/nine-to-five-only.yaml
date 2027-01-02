@@ -1,0 +1,21 @@
+set: buying
+category: subscriptions
+order: 1
+minAge: 13
+title: "Nine to five only"
+topic: "Leaving"
+draft: false
+scene: bedroom
+situation: "You joined a fitness app online this year. To leave, it says you have to ring them between nine and five. You're at school or work then."
+question: "What is the best call?"
+options:
+  - text: "Ring them at lunch, and ask for an email that says it's ended."
+    call: okay
+    why: "It works, and the email's your proof. You shouldn't have to, though. Leaving should be about as easy as joining was."
+  - text: "Look for a way to end it online. If there isn't one, write to them, and keep a copy."
+    call: best
+    why: "If you signed up in the UK on or after 1 January 2027, and you could join online, they have to let you leave online."
+  - text: "Stop the payment at your bank, and say nothing to them."
+    call: risky
+    why: "Your bank will stop it if you ask. But the deal itself isn't over, so they could still say that you owe them. Tell them too."
+principle: "End the deal, not just the payment. And keep the proof."

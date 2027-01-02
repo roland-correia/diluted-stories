@@ -1,0 +1,21 @@
+set: arriving
+category: bills
+order: 2
+minAge: 16
+title: "Somebody else's winter"
+topic: "Meter readings"
+draft: false
+scene: living
+situation: "You moved in two months ago. The first gas bill arrives, and it's far too high."
+question: "What is the best call?"
+options:
+  - text: "Send them the photo of the meter that you took on your first day."
+    call: best
+    why: "You pay for what's been used since the day you got the keys. A photo with a date on it shows what the meter said."
+  - text: "Pay it, and keep an eye on the next one."
+    call: risky
+    why: "You may be paying for what the last people used. Ask about it first."
+  - text: "Send them what the meter says today."
+    call: okay
+    why: "It helps, but it only shows where the meter is now. Without the first number, it's hard to show what was yours."
+principle: "Photograph the meters before you unpack."

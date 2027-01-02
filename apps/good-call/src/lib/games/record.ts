@@ -7,9 +7,9 @@ export const GAME_IDS: GameId[] = [
   'patterns', 'numbers', 'checking', 'reading', 'rota', 'inbox', 'customers', 'interview', 'emails',
   'budget', 'deals', 'payslip', 'detective', 'odds',
   'profit', 'founder', 'reframe', 'rescue',
-  'signals', 'safety', 'fairness',
+  'signals', 'flags', 'safety', 'fairness',
   'charts', 'labels', 'headlines',
-  'theory', 'signs', 'stopping', 'hazards', 'priority', 'repairs', 'upkeep', 'handover', 'code', 'trades', 'pitch',
+  'theory', 'signs', 'stopping', 'hazards', 'priority', 'repairs', 'upkeep', 'handover', 'code', 'flaws', 'trades', 'pitch',
   'stories', 'fridge', 'watts',
   'words-relationships', 'words-wellbeing', 'words-living', 'words-money', 'words-work', 'words-skills', 'words-driving', 'words-business', 'words-media', 'words-parenting', 'words-equality',
 ];

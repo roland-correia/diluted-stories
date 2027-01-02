@@ -54,6 +54,14 @@ test('every module has other words to be found by, and no others do', () => {
 
 test('everyday words find the right thing', () => {
   const expected: Record<string, string> = {
+    refund: 'buying/returns', 'faulty goods': 'buying/returns', 'missing parcel': 'buying/parcels', 'parcel not arrived': 'buying/parcels', 'cancel subscription': 'buying/subscriptions', 'gym membership': 'buying/subscriptions',
+    seizure: 'aid/fits', epilepsy: 'aid/fits', epipen: 'aid/allergy', 'nut allergy': 'aid/allergy', anaphylaxis: 'aid/allergy', fainting: 'aid/faints', fainted: 'aid/faints', nosebleed: 'aid/faints', 'low blood sugar': 'aid/faints',
+    steroids: 'body/muscle', creatine: 'body/muscle', 'protein shakes': 'body/muscle', 'smear test': 'growing/checks', 'testicular cancer': 'growing/checks', 'hpv vaccine': 'growing/checks',
+    'public speaking': 'study/talks', stammer: 'study/talks', 'flight delayed': 'article:late-flight-or-train', 'noisy neighbours': 'article:noisy-neighbours', 'donate blood': 'article:giving-blood', sunscreen: 'article:sun-and-skin',
+    'results day': 'article:results-not-what-you-hoped', resits: 'article:results-not-what-you-hoped', p45: 'article:first-payslip', 'trade union': 'article:raising-a-problem-at-work', grievance: 'article:raising-a-problem-at-work', bursary: 'article:after-gcses',
+    lonely: 'friendship/meeting', 'fell out': 'friendship/rows', 'left out': 'friendship/distance', dumped: 'dating/endings', 'broken heart': 'dating/endings', 'controlling boyfriend': 'dating/control', gaslighting: 'dating/control',
+    puberty: 'growing/changes', 'voice breaking': 'growing/changes', tampon: 'growing/periods', 'period pain': 'growing/periods', acne: 'growing/skin', skincare: 'growing/skin',
+    evisa: 'arriving/papers', 'student visa': 'arriving/papers', 'national insurance': 'arriving/papers', homesick: 'arriving/home', broadband: 'arriving/bills', habits: 'thinking/goals', overthinking: 'thinking/deciding', debate: 'thinking/reasons',
     landlord: 'renting/finding',
     dentist: 'health/teeth',
     toothache: 'health/teeth',
@@ -231,6 +239,7 @@ test('someone in trouble is shown who to call', () => {
   assert.deepEqual(ids('my dad hits me'), []);
   assert.equal(find('suicidl', adult).items.length, 0);
   const say: Record<string, string[]> = {
+    medical: ["can't breathe", 'chest pain', 'chest pains', 'heart attack', "she won't wake up", 'not breathing', "he's choking", 'having a seizure', 'throat is swelling'],
     home: ['domestic abuse', 'domestic violence', 'coercive control', 'controlling boyfriend', 'my husband controls me', 'abusive relationship'],
     marriage: ['forced marriage', 'forced to marry', 'honour based abuse'],
     stalking: ['stalking', 'stalker', 'my ex keeps following me', "he won't leave me alone"],
@@ -242,6 +251,7 @@ test('someone in trouble is shown who to call', () => {
   };
   assert.deepEqual(Object.keys(say), helpCards.map(({ id }: { id: string }) => id));
   for (const [id, queries] of Object.entries(say)) for (const query of queries) assert.equal(helpFor(query)?.id, id, query);
+  for (const query of ['breathing exercises', 'choking', 'seizure', 'first aid', 'breaststroke', 'chest of drawers', 'wake up early']) assert.equal(helpFor(query), undefined, query);
   for (const query of ['dog grooming', 'gambling', 'betting', 'marriage', 'self control', 'controlled assessment', 'eating well', 'followers', 'honours degree', 'kicking a ball', 'engagement']) assert.equal(helpFor(query), undefined, query);
   // Every number can be rung with a tap, and is one of the helplines' own.
   const known = ['08082000247', '08000271234', '08088010100', '08088021414', '08088010327', '08009995428', '08001111', '02070080151', '02070085000', '+442070080151', '08088020300', '08088010677', '116000', '08088004444', '08088000661', '08088020133', '116123'];
@@ -253,8 +263,9 @@ test('someone in trouble is shown who to call', () => {
       if (part.phone) rung.add(part.phone);
       else assert.doesNotMatch(part.text.replace('85258', ''), /\d{4,}|\d \d{3}/, `${id}: ${part.text}`);
     }
-    assert.ok(parts.some((part) => part.web === 'https://findahelpline.com/') || id === 'marriage', `${id}: somewhere to turn outside the UK`);
-    assert.ok(parts.some((part) => part.phone), id);
+    assert.ok(parts.some((part) => part.web === 'https://findahelpline.com/') || id === 'marriage' || id === 'medical', `${id}: somewhere to turn outside the UK`);
+    // 999 and 111 are said, not linked: one wrong tap would ring them.
+    assert.ok(parts.some((part) => part.phone) || id === 'medical', id);
   }
   // SHOUT's number is for texts, so it isn't one to ring.
   assert.deepEqual([...rung].sort(), known.sort());
@@ -273,6 +284,8 @@ test('every idea in the search box finds what it says, and there are enough for 
     'is this a scam': 'scams/', 'build an app': 'building/planning', "can't sleep": 'body/sleep', 'road signs': 'signs/', 'warning lights': 'car/warnings', 'driving test': 'learner/test', 'asking someone out': 'dating/messages', budgeting: 'budget', 'interview nerves': 'interview/',
     'fake photos': 'online/fakes', 'get rich quick': 'earning/riches', 'learn to code': 'building/', 'peer pressure': 'body/drugs', apprenticeship: 'openings', 'renting a flat': 'renting/finding', 'using AI well': 'machines/prompts',
     'seeing a doctor': 'health/doctor', passport: 'travel/passport', 'stop and search': 'law/stops', toothache: 'health/teeth', 'cover letter': 'applying/letters', 'credit score': 'budgeting/credit', 'climate change': 'planet/climate',
+    'missing parcel': 'buying/parcels', 'public speaking': 'study/talks', 'first aid': 'aid/',
+    'making friends': 'friendship/meeting', 'getting over an ex': 'dating/endings', 'council tax': 'arriving/bills', 'missing home': 'arriving/home', 'making a decision': 'thinking/deciding', spots: 'growing/skin', periods: 'growing/periods',
   };
   assert.deepEqual(Object.keys(finds).sort(), [...IDEAS].sort());
   for (const [idea, id] of Object.entries(finds)) {

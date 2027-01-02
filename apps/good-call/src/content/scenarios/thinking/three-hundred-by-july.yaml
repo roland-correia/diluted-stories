@@ -1,0 +1,21 @@
+set: thinking
+category: goals
+order: 4
+minAge: 13
+title: "£300 by July"
+topic: "Keeping count"
+draft: false
+scene: desk
+situation: "You want to have £300 saved by July."
+question: "What is the best call?"
+options:
+  - text: "Write down what you've got every Friday, and tell a friend."
+    call: best
+    why: "A review of 138 studies found that checking on a goal helps people to reach it. It worked better when they wrote it down, or when somebody else could see."
+  - text: "Look at your account whenever you think of it."
+    call: okay
+    why: "Looking is better than not looking. You'll think of it less when it's going badly, though, and that's when it would help most."
+  - text: "Don't look until July, so that it's a nice surprise when you finally do."
+    call: risky
+    why: "It will be. If it's going wrong in March, you want to know in March."
+principle: "Check on it, write it down, tell someone."

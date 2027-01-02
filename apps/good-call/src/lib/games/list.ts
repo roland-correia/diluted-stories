@@ -4,7 +4,7 @@
 import { sets } from '../site';
 import type { SpaceId } from '../spaces';
 import {
-  budgetSkills, chartsSkills, checkSkills, codeSkills, customerSkills, dealSkills, detectiveSkills, emailSkills, fairnessSkills, founderSkills, fridgeSkills, handoverSkills, hazardsSkills, headlinesSkills, inboxSkills, interviewSkills, labelsSkills, numberSkills, oddsSkills, patternSkills, payslipSkills, pitchSkills, prioritySkills, profitSkills, readingSkills, reframeSkills, repairsSkills, rescueSkills, rotaSkills, safetySkills, signalSkills, signsSkills, stoppingSkills, storySkills, theorySkills, tradesSkills, upkeepSkills, wattSkills,
+  budgetSkills, chartsSkills, checkSkills, codeSkills, customerSkills, dealSkills, detectiveSkills, emailSkills, fairnessSkills, flagsSkills, flawsSkills, founderSkills, fridgeSkills, handoverSkills, hazardsSkills, headlinesSkills, inboxSkills, interviewSkills, labelsSkills, numberSkills, oddsSkills, patternSkills, payslipSkills, pitchSkills, prioritySkills, profitSkills, readingSkills, reframeSkills, repairsSkills, rescueSkills, rotaSkills, safetySkills, signalSkills, signsSkills, stoppingSkills, storySkills, theorySkills, tradesSkills, upkeepSkills, wattSkills,
 } from './skills';
 import type { GameId, Level } from './types';
 import { isWords } from './words';
@@ -322,6 +322,24 @@ export const games: Game[] = [
     round: 5,
     seconds: 45,
   },
+  {
+    id: 'flags',
+    name: 'Flags',
+    space: 'relationships',
+    added: '2027-01-02',
+    blurb: 'Is it fine, worth a talk, or control?',
+    why: 'Control often looks like love at first, and small rows can look worse than they are. Telling them apart gets easier with practice.',
+    tips: ['Look at how often it happens, and not only at one day.', 'Ask what would happen if the person said no.', 'Is one of these about you? Childline, on 0800 1111, and the National Domestic Abuse Helpline, on 0808 2000 247, are free.'],
+    module: 'dating/control',
+    icon: '<path d="M6 20.5V4M6 5c3.7-1.8 6.3 1.8 11.5 0v8.5c-5.2 1.8-7.8-1.8-11.5 0"/>',
+    skills: flagsSkills,
+    round: 5,
+    seconds: 45,
+    sources: [
+      { name: 'GOV.UK, Domestic abuse and how to get help', url: 'https://www.gov.uk/guidance/domestic-abuse-how-to-get-help' },
+      { name: 'NHS, Domestic violence and abuse', url: 'https://www.nhs.uk/live-well/getting-help-for-domestic-violence/' },
+    ],
+  },
   words('relationships', WORDS_ICON),
 
   // ---------------------------------------------------------------- wellbeing
@@ -356,6 +374,10 @@ export const games: Game[] = [
     round: 5,
     seconds: 45,
     sources: [
+      { name: 'NHS, What to do if someone has a seizure', url: 'https://www.nhs.uk/symptoms/what-to-do-if-someone-has-a-seizure-fit/' },
+      { name: 'NHS, Anaphylaxis', url: 'https://www.nhs.uk/conditions/anaphylaxis/' },
+      { name: 'NHS, Low blood sugar', url: 'https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/' },
+      { name: 'NHS, Nosebleed', url: 'https://www.nhs.uk/conditions/nosebleed/' },
       { name: 'St John Ambulance, First aid advice', url: 'https://www.sja.org.uk/first-aid-advice/' },
       { name: 'London Fire Brigade, Water survival and rescue', url: 'https://www.london-fire.gov.uk/safety/water-safety/survival-and-rescue' },
       { name: 'NHS, Burns and scalds', url: 'https://www.nhs.uk/conditions/burns-and-scalds/' },
@@ -701,6 +723,20 @@ export const games: Game[] = [
     skills: codeSkills,
     round: 5,
     seconds: 75,
+  },
+  {
+    id: 'flaws',
+    name: 'Flaws',
+    space: 'skills',
+    added: '2027-01-02',
+    blurb: 'Somebody gives a reason. Find its weak spot, if it has one.',
+    why: 'Adverts, arguments and headlines all give reasons. A bad one can sound just as good as a good one.',
+    tips: ['Say the reason back in your own words first.', 'Ask what else could explain it.', 'Sometimes there is nothing wrong. Say so.'],
+    module: 'thinking/reasons',
+    icon: '<path d="M12 4.5v5l-2.6 2.6 3.6 2.4L11.5 19.5"/><path d="M12 4.5H6.5A2 2 0 0 0 4.5 6.5v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-11a2 2 0 0 0-2-2z"/>',
+    skills: flawsSkills,
+    round: 5,
+    seconds: 50,
   },
   words('skills', WORDS_ICON),
 

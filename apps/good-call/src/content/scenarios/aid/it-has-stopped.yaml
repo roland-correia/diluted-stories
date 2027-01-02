@@ -1,0 +1,21 @@
+set: aid
+category: fits
+order: 3
+minAge: 13
+title: "It's stopped"
+topic: "Afterwards"
+draft: false
+scene: gym
+situation: "The shaking's stopped. He's breathing, but he's dazed, and he doesn't know where he is."
+question: "What is the best call?"
+options:
+  - text: "Help him up, and give him some water."
+    call: risky
+    why: "Not yet. He mustn't eat or drink until he's fully awake, or he could choke. Let him lie there for now."
+  - text: "Move everybody back, and give him some space."
+    call: okay
+    why: "That's kind, and it helps. Somebody should stay right beside him too, until he's fully better."
+  - text: "Turn him on his side, and stay with him."
+    call: best
+    why: "He can breathe more easily on his side. Talk to him calmly until he's himself again. That can take a while."
+principle: "On their side, and stay. No food or drink until they're fully awake."

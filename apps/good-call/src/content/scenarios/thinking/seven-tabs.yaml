@@ -1,0 +1,21 @@
+set: thinking
+category: deciding
+order: 2
+minAge: 13
+title: "Seven tabs open"
+topic: "Too much choice"
+draft: false
+scene: desk
+situation: "You need a laptop. You've been comparing them for three weeks, and you've still got seven tabs open."
+question: "What is the best call?"
+options:
+  - text: "Keep looking. There might be a better one."
+    call: risky
+    why: "There always might. The weeks that you spend looking are part of the price."
+  - text: "Write down the three things that it has to do, and buy the first one that does them."
+    call: best
+    why: "Now you can tell when you've found it. Any of the seven would probably do, and you've already spent three weeks without one."
+  - text: "Ask a friend who knows about laptops."
+    call: okay
+    why: "It'll make the list shorter. Tell them what you need first, or you'll end up with the one that they'd want."
+principle: "Decide what good enough looks like before you start."

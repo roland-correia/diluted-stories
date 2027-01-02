@@ -1,0 +1,21 @@
+set: buying
+category: returns
+order: 2
+minAge: 13
+title: "Day ten"
+topic: "Buying online"
+draft: false
+scene: bedroom
+situation: "You ordered trainers online. They came ten days ago, and they pinch. You've only tried them on indoors."
+question: "What is the best call?"
+options:
+  - text: "Write to the seller today to say they're coming back."
+    call: best
+    why: "Online, you get 14 days from the day after it arrives to say so, for any reason. Then you've got another 14 days to post it."
+  - text: "Post them back today, with a note in the box that says why."
+    call: okay
+    why: "You're still in time, so it may be fine. An email as well gives you proof of the day you told them."
+  - text: "Wear them for a month, and see if they stretch."
+    call: risky
+    why: "The 14 days will have gone by then, and worn shoes are hard to send back. If they pinch now, act now."
+principle: "Bought online? You have 14 days to say that you've changed your mind."

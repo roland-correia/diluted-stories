@@ -13,6 +13,10 @@ import { careerLessons } from './career/lessons';
 import { drivingLessons } from './driving/lessons';
 import { equalityLessons } from './equality/lessons';
 import { livingLessons } from './living/lessons';
+import { moneyLessons } from './money/lessons';
+import { relationshipsLessons } from './relationships/lessons';
+import { skillsLessons } from './skills/lessons';
+import { wellbeingLessons } from './wellbeing/lessons';
 
 export interface LessonSection {
   heading: string;
@@ -44,8 +48,12 @@ export interface Lesson {
 export const lessons: Record<string, Lesson> = {
   ...drivingLessons,
   ...livingLessons,
+  ...moneyLessons,
   ...careerLessons,
   ...equalityLessons,
+  ...relationshipsLessons,
+  ...skillsLessons,
+  ...wellbeingLessons,
   // ---------------------------------------------------------------- scams (13+)
   'scams/tricks': {
     opener: [
@@ -564,6 +572,31 @@ export const lessons: Record<string, Lesson> = {
       },
     ],
     habit: { name: 'Ten minutes, then choose', text: "When you don't feel like starting, set a timer for ten minutes. When it goes off, you can stop or carry on." },
+  },
+  // The study is Brooks (2014), Harvard Business School; the rest is ordinary good practice.
+  'study/talks': {
+    opener: ['Nearly everybody is nervous before they speak to a room.', 'The good ones are nervous too. They\'ve just said it out loud before.'],
+    sections: [
+      {
+        heading: 'Getting ready',
+        items: ['Write one sentence: what do you want them to remember?', 'Pick three points. Cut the rest.', 'Say it out loud, standing up, with a timer.', 'Learn your first line and your last line.'],
+        ordered: true,
+      },
+      {
+        heading: 'On the day',
+        points: [
+          { term: 'Call it excitement.', text: 'In one study, people who said "I am excited" gave better talks than people who said "I am calm".' },
+          { term: 'Slow down.', text: 'You\'ll go faster than you think. Stop for a breath after each point.' },
+          { term: 'Find a kind face.', text: 'Talk to one person for a sentence. Then pick another.' },
+          { term: 'Keep a card.', text: 'A few words for each point, in big writing. Not the whole thing.' },
+        ],
+      },
+      {
+        heading: 'If you really can\'t',
+        text: 'Ask early, not on the day. You may be able to speak to a few people, record it, or sit down while you do it. If you stammer, or you\'re autistic or very anxious, that\'s a fair thing to ask for.',
+      },
+    ],
+    habit: { name: 'Out loud, once', text: 'Before I speak to a group, I\'ll say the whole thing out loud once, on my own.' },
   },
   'study/exams': {
     opener: ["It's normal to feel nervous before an exam. It doesn't mean you aren't ready.", 'A lot of what helps is done before the day: sleep, your bag, and a plan for the time.'],

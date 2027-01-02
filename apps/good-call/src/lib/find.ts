@@ -165,6 +165,28 @@ export interface Help {
  */
 const HELP: (Help & { when: RegExp[] })[] = [
   {
+    id: 'medical',
+    title: 'Is it happening now? Ring 999',
+    when: [
+      /\b(?:cant|cannot|can not|struggling to|hard to) breathe\b/,
+      /\b(?:not|stopped|isnt) breathing\b/,
+      /\bchest (?:pains?|hurts)\b/,
+      /\bheart attack\b/,
+      /\bhaving a (?:stroke|seizure|fit)\b/,
+      /\bunconscious\b/,
+      /\bwont wake(?: up)?\b/,
+      /\b(?:is|hes|shes|im|someones) choking\b/,
+      /\bthroat (?:is )?(?:swelling|swollen|closing)\b/,
+      /\bbleeding (?:a lot|badly|heavily)\b/,
+      /\bwont stop bleeding\b/,
+    ],
+    text: [
+      "Can't breathe? Chest pain? Somebody who won't wake up? Call 999 now, and they'll tell you what to do.",
+      "It can't wait, but it isn't life or death? Call 111, day or night.",
+      "Not in the UK? Call your own country's emergency number.",
+    ],
+  },
+  {
     id: 'home',
     title: 'Help with abuse from a partner or family',
     when: [

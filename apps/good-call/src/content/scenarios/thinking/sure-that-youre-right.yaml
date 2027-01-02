@@ -1,0 +1,21 @@
+set: thinking
+category: reasons
+order: 4
+minAge: 13
+title: "Sure that you're right"
+topic: "The best case against you"
+draft: false
+scene: desk
+situation: "There's a debate in class tomorrow. You're sure that you're right, and you've got twenty minutes left."
+question: "What is the best call?"
+options:
+  - text: "Think of a joke about the other team."
+    call: risky
+    why: "It gets a laugh, and then you still need an answer."
+  - text: "Look for the best reason against you, and work out your answer to it."
+    call: best
+    why: "It's what the other side will use. If you can't answer it tonight, you've learned something, and it's better to learn it at home."
+  - text: "Find two more facts for your own side."
+    call: okay
+    why: "More facts are good to have. You've got plenty, though, and none of them will help with the question that you haven't thought of."
+principle: "You know a subject when you can explain why somebody disagrees."

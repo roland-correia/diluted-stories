@@ -1,0 +1,21 @@
+set: thinking
+category: deciding
+order: 1
+minAge: 13
+title: "The £40 ticket"
+topic: "Money that has gone"
+draft: false
+scene: bedroom
+situation: "You paid £40 for a concert. Tonight you're ill, it's pouring, and your friends have dropped out. You can't get the money back."
+question: "What is the best call?"
+options:
+  - text: "Ask yourself what you'd do if the ticket had been free."
+    call: best
+    why: "The £40 has gone either way. All that's left to choose is what kind of evening you want."
+  - text: "Go. You've paid for it."
+    call: risky
+    why: "Then you pay twice: £40, and a miserable evening. The money doesn't come back because you suffered for it."
+  - text: "Try to sell the ticket, and decide after that what you'll do with your evening."
+    call: okay
+    why: "If there's time, you may get something back. What you do with your evening is still a separate question."
+principle: "Money that's gone shouldn't choose for you."

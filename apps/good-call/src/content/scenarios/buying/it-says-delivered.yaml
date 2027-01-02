@@ -1,0 +1,21 @@
+set: buying
+category: parcels
+order: 1
+minAge: 13
+title: "It says delivered"
+topic: "Missing parcels"
+draft: false
+scene: living
+situation: "The tracking says \"delivered\". There's nothing at the door, and nobody next door has it. The seller says, \"Talk to the courier.\""
+question: "What is the best call?"
+options:
+  - text: "Order another one, and forget about the first one. Life's too short."
+    call: risky
+    why: "That's paying twice for one thing. You're owed the first one, so ask for it in writing."
+  - text: "Ask the seller to send it again. Finding it is their job."
+    call: best
+    why: "When a business sells you something, it has to make sure that you get it. If they used a courier, they're the ones who should chase it."
+  - text: "Ring the courier yourself, and ask them where it went."
+    call: okay
+    why: "You might find out something useful. But you don't have a deal with the courier. The seller does."
+principle: "No parcel? It's the seller's job to put it right."

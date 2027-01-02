@@ -542,4 +542,84 @@ export const livingLessons: Record<string, Lesson> = {
     ],
     habit: { name: 'One thing, with someone', text: 'This month, I\'ll do one thing for the climate with somebody else.' },
   },
+
+  // ---------------------------------------------------------------- arriving
+  // From GOV.UK, the NHS, UKCISA, Ofcom and Citizens Advice, read on 2 January 2027.
+  'arriving/papers': {
+    opener: ['New to the UK? Most of what you need is online now, and most of it is free.', 'Be careful with anyone who wants money to "sort it out" for you.'],
+    sections: [
+      {
+        heading: 'Your first month',
+        points: [
+          { term: 'Your eVisa.', text: 'A record of your visa, kept online. Set up your account on GOV.UK, and check that it\'s right. It\'s free.' },
+          { term: 'A share code.', text: 'You make one in that account. It lets an employer or a landlord see what you\'re allowed to do.' },
+          { term: 'A National Insurance number.', text: 'For tax. Apply online once you\'re looking for work. You may have one already: look in your account first.' },
+          { term: 'A doctor.', text: 'In England, anyone can sign up with a GP for free, without ID or proof of address.' },
+        ],
+      },
+      {
+        heading: 'Working on a student visa',
+        table: {
+          head: ['You study', 'In term time, you can work'],
+          rows: [
+            ['For a degree, or higher', 'Up to 20 hours a week'],
+            ['For something below a degree', 'Up to 10 hours a week'],
+            ['Somewhere that isn\'t allowed to let you', 'Not at all'],
+          ],
+        },
+        after: 'A week runs from Monday to Sunday, and all of your jobs count together. Your visa says what yours is. Your college can explain it.',
+      },
+    ],
+    habit: { name: 'One folder', text: 'I\'ll keep my papers in one folder on my phone, and a copy somewhere else.' },
+  },
+  'arriving/bills': {
+    opener: ['The first bills come fast, and some of them aren\'t yours to pay.', 'Ten minutes on day one can save you hundreds of pounds.'],
+    sections: [
+      {
+        heading: 'Who pays what?',
+        points: [
+          { term: 'Gas and electricity.', text: 'From the day that you get the keys. Photograph the meters before you do anything else.' },
+          { term: 'Council Tax.', text: 'Nothing, if everybody there is a full-time student. You have to tell the council, and prove it.' },
+          { term: 'A TV Licence.', text: '£180 a year, if you watch live TV or use BBC iPlayer. You don\'t need one only for YouTube or Netflix.' },
+          { term: 'Broadband.', text: 'Ask how long the contract is. If you\'re there for nine months, don\'t sign for twenty-four.' },
+        ],
+      },
+      {
+        heading: 'Before you sign a phone contract',
+        items: ['What does it cost over the whole contract?', 'How much does it go up by, and when?', 'What does it cost to leave early?', 'Would a phone and a SIM on their own be cheaper?'],
+        ordered: true,
+        after: 'A company has to show you any rise in pounds and pence before you sign.',
+      },
+    ],
+    habit: { name: 'The day I move in', text: 'I\'ll photograph every meter and every mark before I unpack a single box.' },
+  },
+  'arriving/home': {
+    opener: ['Missing home is what happens when you have somewhere worth missing.', 'It comes in waves, and for most people the waves get smaller.'],
+    sections: [
+      {
+        heading: 'How it often goes',
+        table: {
+          head: ['When', 'What it can feel like'],
+          rows: [
+            ['At first', 'Everything is new, and it\'s exciting.'],
+            ['A little later', 'You\'re confused, tired and on your own. Small things upset you.'],
+            ['Then', 'You\'re cross with the place, and home looks perfect.'],
+            ['After a while', 'You know which bus to take, and somebody knows your name.'],
+          ],
+        },
+        after: 'Not everybody goes through all of them, or in that order.',
+      },
+      {
+        heading: 'What helps',
+        points: [
+          { term: 'A bit of home.', text: 'A photo on the wall, a meal that you know, your own music.' },
+          { term: 'A bit of here.', text: 'One thing that happens every week, with the same people.' },
+          { term: 'Some calls, not all evening.', text: 'Ring home often enough to feel better, and not so often that you\'re never here.' },
+          { term: 'Somebody to tell.', text: 'A tutor, a warden, or the university\'s advisers. They see it every autumn.' },
+        ],
+        after: 'If you feel low most days for more than two weeks, see a doctor.',
+      },
+    ],
+    habit: { name: 'One thing a week, here', text: 'I\'ll go to one thing every week where I\'ll see the same people again.' },
+  },
 };

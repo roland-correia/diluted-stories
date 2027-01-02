@@ -1,0 +1,21 @@
+set: dating
+category: control
+order: 1
+minAge: 13
+title: "\"If you had nothing to hide\""
+topic: "Reading your messages"
+draft: false
+scene: living
+situation: "Your girlfriend reads your messages while you're in the shower. \"If you had nothing to hide, you wouldn't mind.\""
+question: "What is the best call?"
+options:
+  - text: "Let her read all of them. It proves that she can trust you completely."
+    call: risky
+    why: "It doesn't, because she'll need to look again tomorrow. Checking feeds the worry. It doesn't end it."
+  - text: "Change your passcode, and say nothing about it."
+    call: okay
+    why: "You're allowed to, and it may be safer. But the checking is a sign of something, and a new passcode won't make that go away."
+  - text: "Tell her that they're private, and that it has to stop."
+    call: best
+    why: "Wanting privacy isn't the same as hiding something. What she does when you say no will tell you a lot. If that frightens you, talk to somebody you trust first."
+principle: "Trust is what you have when nobody needs to check."

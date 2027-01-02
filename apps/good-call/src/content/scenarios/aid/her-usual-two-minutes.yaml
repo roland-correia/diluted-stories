@@ -1,0 +1,21 @@
+set: aid
+category: fits
+order: 1
+minAge: 13
+title: "Her usual two minutes"
+topic: "Seizures"
+draft: false
+scene: school
+situation: "Your friend has epilepsy. She's fallen to the floor, and she's shaking all over. Her fits usually stop after two minutes."
+question: "What do you do first?"
+options:
+  - text: "Put something between her teeth, so that she doesn't bite her tongue."
+    call: risky
+    why: "Never put anything in her mouth, not even your fingers. It doesn't help, and you could both get hurt."
+  - text: "Put something soft under her head, and check the time."
+    call: best
+    why: "Move hard things out of her way too. The time matters, because how long it lasts tells you whether to ring 999."
+  - text: "Ring 999 before you do anything else."
+    call: okay
+    why: "Ringing is never wrong if you're worried. For a fit that's usual for her, you may not need to. Her head comes first."
+principle: "Cushion the head. Clear the space. Watch the clock."

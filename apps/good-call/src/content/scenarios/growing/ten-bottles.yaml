@@ -1,0 +1,21 @@
+set: growing
+category: skin
+order: 2
+minAge: 13
+title: "Ten bottles, £140"
+topic: "Skincare videos"
+draft: false
+scene: desk
+situation: "A video shows ten bottles that you use one after the other. They cost £140. \"My skin after two weeks!\""
+question: "What is the best call?"
+options:
+  - text: "Ask a pharmacist what might suit your skin, and start with one thing."
+    call: best
+    why: "It's free to ask. The NHS keeps it short: wash gently twice a day, and use things that don't block your pores. If you want a treatment, they'll tell you which one."
+  - text: "Buy one of the ten, and see how it goes."
+    call: okay
+    why: "It costs less, and you'll know what it does. Find out first whether the person in the video was paid to say it."
+  - text: "Buy the set. Look at the difference it made!"
+    call: risky
+    why: "You can't see the light, the filter, or who paid for it. And with ten new things at once, you'd never know which one helped, or which one hurt."
+principle: "One thing at a time, and ask somebody who isn't selling it."

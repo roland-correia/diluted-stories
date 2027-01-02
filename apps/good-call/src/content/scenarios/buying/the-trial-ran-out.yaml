@@ -1,0 +1,21 @@
+set: buying
+category: subscriptions
+order: 2
+minAge: 13
+title: "The trial ran out"
+topic: "Trials that renew"
+draft: false
+scene: living
+situation: "Your free trial ended four days ago, and the app took £48 for a whole year. You'd forgotten all about it."
+question: "What is the best call?"
+options:
+  - text: "Write today, to say that you're cancelling."
+    call: best
+    why: "In the UK, if you signed up on or after 1 January 2027, you have 14 days to change your mind when a trial turns into a payment. You may have to pay for the few days."
+  - text: "Turn off the renewal, so it can't happen again next year."
+    call: okay
+    why: "It's a good habit. But on its own, it leaves you paying £48 for something that you'd forgotten."
+  - text: "Leave it. It's gone through, so it's too late."
+    call: risky
+    why: "It may not be. You could still get most of it back, and it only takes a message to ask."
+principle: "A trial turned into a bill? You may have 14 days to change your mind."

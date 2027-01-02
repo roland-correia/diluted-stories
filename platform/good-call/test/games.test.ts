@@ -796,7 +796,7 @@ test('written questions: ids are unique, one best answer, and every option has a
     }
   }
   // The best answer is not always in the same place.
-  for (const game of ['customers', 'emails', 'signals', 'safety', 'fairness', 'reframe', 'founder', 'labels', 'headlines', 'theory', 'signs', 'pitch', 'priority', 'repairs', 'hazards', 'stories']) {
+  for (const game of ['customers', 'emails', 'signals', 'safety', 'fairness', 'flaws', 'reframe', 'founder', 'labels', 'headlines', 'theory', 'signs', 'pitch', 'priority', 'repairs', 'hazards', 'stories']) {
     const choices = g.written[game].flatMap((w: any) => ['a', 'b', 'c', 'd', 'e', 'f'].map((s) => w.build(s))).filter((q: any) => q.kind === 'choice');
     const at = [0, 1, 2].map((i) => choices.filter((q: any) => q.options[i].call === 'best').length);
     assert.ok(Math.min(...at) > choices.length / 6, `${game}: best answers by place: ${at}`);
@@ -806,6 +806,8 @@ test('written questions: ids are unique, one best answer, and every option has a
   assert.ok([0, 1, 2].every((i) => verdicts.filter((v: number) => v === i).length >= 3), `${verdicts}`);
   const handed = g.written.handover.map((w: any) => w.build('x').options.findIndex((o: any) => o.call === 'best'));
   assert.ok([0, 1, 2].every((i) => handed.filter((v: number) => v === i).length >= handed.length / 5), `${handed}`);
+  const flagged = g.written.flags.map((w: any) => w.build('x').options.findIndex((o: any) => o.call === 'best'));
+  assert.ok([0, 1, 2].every((i) => flagged.filter((v: number) => v === i).length >= flagged.length / 5), `${flagged}`);
 });
 
 test('every game is in a real space, with a module from it, and every space has a tab for its games', () => {

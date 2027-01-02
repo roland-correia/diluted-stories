@@ -313,6 +313,23 @@ export const codeSkills: Record<string, string> = {
   bug: 'Finding the bug',
 };
 
+export const flagsSkills: Record<string, string> = {
+  phones: 'Phones and messages',
+  time: 'Time and friends',
+  money: 'Money and presents',
+  feelings: 'Feelings and rows',
+};
+
+export const flawsSkills: Record<string, string> = {
+  person: 'The person, not the point',
+  cause: 'After isn\'t because',
+  choice: 'Only two ways',
+  proof: 'Not really proof',
+  crowd: 'Who was asked',
+  twist: 'Twisting the words',
+  sound: 'Nothing wrong with it',
+};
+
 export const fairnessSkills: Record<string, string> = {
   law: 'What the law says',
   speaking: 'Speaking up',

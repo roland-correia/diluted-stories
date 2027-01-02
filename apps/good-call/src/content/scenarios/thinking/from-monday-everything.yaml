@@ -1,0 +1,21 @@
+set: thinking
+category: goals
+order: 1
+minAge: 13
+title: "From Monday, everything"
+topic: "Starting too big"
+draft: false
+scene: bedroom
+situation: "It's Sunday night. From tomorrow you'll run every day, read a book a week, get up at six and learn Spanish."
+question: "What is the best call?"
+options:
+  - text: "Do all four, but only from Monday to Friday."
+    call: okay
+    why: "Weekends off will help. It's still four new things in one week, and each of them needs remembering."
+  - text: "Do all four. You need a fresh start."
+    call: risky
+    why: "It feels wonderful on Sunday night. By Thursday you've missed one, and it's easy to drop the rest along with it."
+  - text: "Pick one, and make it small enough for your worst day."
+    call: best
+    why: "Ten minutes of Spanish still happens when you're tired. Once it's a habit, you can make it longer, or add the next one."
+principle: "Start smaller than you want to."

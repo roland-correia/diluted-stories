@@ -1,0 +1,21 @@
+set: dating
+category: control
+order: 5
+minAge: 16
+title: "\"Look what you made me do\""
+topic: "Fear at home"
+draft: false
+scene: living
+situation: "Your partner gets angry and breaks your things. Afterwards they cry, and say that you push them to it."
+question: "What is the best call?"
+options:
+  - text: "Try harder not to upset them."
+    call: risky
+    why: "You can't be careful enough, because it isn't about what you do. Breaking your things is a way of frightening you."
+  - text: "Ring a helpline, and talk to somebody who's heard it before."
+    call: best
+    why: "It isn't your fault, whatever they say. In England, the National Domestic Abuse Helpline is free, day and night: 0808 2000 247. You don't have to be sure, and you don't have to be ready to leave."
+  - text: "Tell a friend what's been happening."
+    call: okay
+    why: "That takes courage, and it means that somebody knows. A helpline can also help you to plan what to do, and how to do it safely."
+principle: "You don't cause it, so you can't stop it by trying harder."

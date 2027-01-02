@@ -1,0 +1,21 @@
+set: growing
+category: periods
+order: 3
+minAge: 13
+title: "Since this morning"
+topic: "Changing a tampon"
+draft: false
+scene: park
+situation: "You're at a festival, and the queue for the toilets is long. You put a tampon in this morning. Now it's evening."
+question: "What is the best call?"
+options:
+  - text: "Take it out when you get back to the tent."
+    call: okay
+    why: "You have the right idea. It's been in all day already, though, so go now, and set an alarm next time."
+  - text: "Leave it until tomorrow. It isn't full yet."
+    call: risky
+    why: "It's the hours that matter, not how full it is. If you suddenly feel ill with one in, take it out, ring 111, and tell them that you were using one. If it's an emergency, ring 999."
+  - text: "Join the queue, and change it now."
+    call: best
+    why: "Leaving one in for longer than the leaflet says raises the risk of toxic shock syndrome. It's rare, and it's very serious. The leaflet tells you how many hours."
+principle: "Go by the hours, not by how full it is."

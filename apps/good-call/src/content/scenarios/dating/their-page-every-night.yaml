@@ -1,0 +1,21 @@
+set: dating
+category: endings
+order: 2
+minAge: 13
+title: "Their page, every night"
+topic: "Getting over somebody"
+draft: false
+scene: bedroom
+situation: "It ended two weeks ago. Every night, you look at your ex's page to see who they're with."
+question: "What is the best call?"
+options:
+  - text: "Post pictures of yourself having a great time, so that they see them."
+    call: risky
+    why: "Then you're still living for what they think, and you'll only look to see if they've seen it."
+  - text: "Mute them for now, and message a friend instead."
+    call: best
+    why: "It's hard to get over someone you see every night. Muting them isn't rude, and you can undo it one day. It gives your head a rest."
+  - text: "Promise yourself that you'll look less often from now on."
+    call: okay
+    why: "A good aim. It's hard to keep at midnight with the phone in your hand, so change the phone as well."
+principle: "Make it hard to look, and easy to talk."

@@ -47,3 +47,16 @@ test('every space takes a turn, nobody gets something above their age, and the g
     assert.deepEqual([...seen.games].sort(), theirs, `games at ${age}`);
   }
 });
+
+test('with nothing new, every space has a week before one comes round again, and then it is something else', () => {
+  for (const age of [13, 16, 18]) {
+    const theirs = mainSpaces.filter((space: any) => space.minAge <= age).length;
+    // Long after the last thing was added.
+    const later = Array.from({ length: theirs * 3 }, (_, i) => at(website, age, new Date(2028, 0, 3 + 7 * i, 9)).cards);
+    for (const [place, name] of [[0, 'article'], [1, 'game']] as const) {
+      const rounds = [0, 1, 2].map((r) => later.slice(r * theirs, (r + 1) * theirs).map((cards: any) => cards[place]));
+      for (const round of rounds) assert.equal(new Set(round.map((card: any) => card.hue)).size, theirs, `${name}s at ${age}: ${round.map((card: any) => card.hue)}`);
+      assert.ok(rounds[0].filter((card: any, i: number) => card.id === rounds[1][i].id).length <= 1, `${name}s at ${age}: the same ones twice`);
+    }
+  }
+});

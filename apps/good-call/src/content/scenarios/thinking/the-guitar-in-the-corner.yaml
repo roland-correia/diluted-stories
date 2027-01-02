@@ -1,0 +1,21 @@
+set: thinking
+category: goals
+order: 2
+minAge: 13
+title: "The guitar in the corner"
+topic: "When, and where"
+draft: false
+scene: living
+situation: "You want to play the guitar again. You always mean to, and then it's bedtime."
+question: "What is the best call?"
+options:
+  - text: "Wait for an evening when you feel like it."
+    call: risky
+    why: "You often feel like it only after you've started. So the evening that you're waiting for may not come."
+  - text: "Leave the guitar out, where you can see it."
+    call: okay
+    why: "It helps, because that's one thing less to do first. Give it a time as well, or you'll soon walk past it."
+  - text: "Choose the moment: \"When I've cleared the table, I'll play for ten minutes.\""
+    call: best
+    why: "A plan that says when and where works better than only wanting to. One review looked at 94 tests of this, and the difference was clear."
+principle: "Don't wait for the mood. Choose the moment."

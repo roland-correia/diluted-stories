@@ -1,0 +1,21 @@
+set: thinking
+category: reasons
+order: 3
+minAge: 13
+title: "Ban them all, or give up"
+topic: "Only two choices"
+draft: false
+scene: school
+situation: "\"Either we ban every phone in the building, or nobody here will ever learn anything.\""
+question: "What is the best call?"
+options:
+  - text: "Ask what else you could do, between those two."
+    call: best
+    why: "Phones away in lessons, or a box by the door? When somebody gives you only two choices, they've often left out the good ones."
+  - text: "Pick the one that sounds less bad."
+    call: risky
+    why: "Then you've agreed that there are only two, and that's the weakest part of what they said."
+  - text: "Say that phones can be useful for learning too."
+    call: okay
+    why: "It's a fair point, and a good start. You're still inside their two choices, though, so offer a third."
+principle: "When you're given two choices, look for the third."

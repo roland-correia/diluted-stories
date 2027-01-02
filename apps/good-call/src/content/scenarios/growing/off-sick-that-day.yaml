@@ -1,0 +1,21 @@
+set: growing
+category: checks
+order: 3
+minAge: 13
+title: "Off sick that day"
+topic: "The HPV vaccine"
+draft: false
+scene: school
+situation: "You were ill on the day that your class had the HPV vaccine. Nobody's said anything about it since."
+question: "What is the best call?"
+options:
+  - text: "Forget it. It was for twelve-year-olds."
+    call: risky
+    why: "That's when it's first offered. It isn't the only time that you can have it."
+  - text: "Ask your school nurse or GP surgery if you can still have it."
+    call: best
+    why: "In England, most people who missed it can have it for free until they turn 25. It helps to protect you from several kinds of cancer."
+  - text: "Wait for somebody to write to you about it."
+    call: okay
+    why: "They might. They might also have an old address for you, and asking takes one phone call."
+principle: "Missed it at school? You can usually still have it."

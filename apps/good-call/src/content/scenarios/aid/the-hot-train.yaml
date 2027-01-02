@@ -1,0 +1,21 @@
+set: aid
+category: faints
+order: 1
+minAge: 13
+title: "The hot train"
+topic: "Feeling faint"
+draft: false
+scene: train
+situation: "The train's packed and hot, and you missed breakfast. You're sweating, and the edges of everything are going dark."
+question: "What is the best call?"
+options:
+  - text: "Hold on to the rail, and push through it."
+    call: risky
+    why: "That's how people faint standing up, and hit their heads on the way down."
+  - text: "Get low: sit on the floor, with your head between your knees."
+    call: best
+    why: "It gets blood back to your head, and there's less far to fall. Lying down with your legs up is even better, if there's room."
+  - text: "Get off at the next stop for some air."
+    call: okay
+    why: "Cooler air will help. Sit down first, though, because you could faint before the doors open."
+principle: "Feel faint? Get low before you fall."

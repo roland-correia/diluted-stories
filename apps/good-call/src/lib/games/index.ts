@@ -8,9 +8,9 @@
 //   patterns, numbers, checking, rota, budget, deals, payslip,
 //   odds, profit, charts, stopping, upkeep, trades, code, fridge, watts made fresh each time, from a seed
 //   reading, inbox, customers, interview, emails, detective,
-//   signals, fairness, safety, reframe, rescue, founder, labels,
-//   headlines, theory, signs, pitch, handover, priority,
-//   repairs, hazards                                             written, with a reason for every answer
+//   signals, flags, fairness, flaws, safety, reframe, rescue,
+//   founder, labels, headlines, theory, signs, pitch, handover,
+//   priority, repairs, hazards                                   written, with a reason for every answer
 //   stories                                                      written, and each choice changes what comes next
 //   words                                                        the key words from the modules
 //   list.ts       every game's name, what it is for and its sources
@@ -33,6 +33,8 @@ import * as deals from './deals';
 import * as detective from './detective';
 import * as emails from './emails';
 import * as fairness from './fairness';
+import * as flags from './flags';
+import * as flaws from './flaws';
 import * as founder from './founder';
 import * as fridge from './fridge';
 import * as handover from './handover';
@@ -89,6 +91,8 @@ addBank('emails', shapes.emails(emails));
 addBank('signals', shapes.signals(signals));
 addBank('safety', shapes.safety(safety));
 addBank('fairness', shapes.fairness(fairness));
+addBank('flaws', shapes.flaws(flaws));
+addBank('flags', shapes.flags(flags));
 addBank('reframe', shapes.reframe(reframe));
 addBank('founder', shapes.founder(founder));
 addBank('labels', shapes.labels(labels));

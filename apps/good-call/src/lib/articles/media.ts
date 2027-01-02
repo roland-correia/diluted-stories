@@ -239,6 +239,7 @@ export const media: Article[] = [
     icon: 'sliders',
     title: 'Who chose your feed? You did. Here\'s how to change it',
     summary: 'Every app watches what you watch. That\'s why it feels as if it can read your mind, and why ten minutes in the settings can change it.',
+    also: 'algorithm comparing',
     spaces: ['media', 'wellbeing'],
     minAge: 13,
     published: day,
@@ -286,7 +287,7 @@ export const media: Article[] = [
     parts: [
       {
         heading: 'What is new',
-        text: ['A new part of UK law on subscriptions starts on 1 January 2027. It covers most things you sign up to that carry on, and charge you, until you say stop: streaming, apps, boxes in the post, gyms.'],
+        text: ['New UK rules on subscriptions started on 1 January 2027. It covers most things you sign up to that carry on, and charge you, until you say stop: streaming, apps, boxes in the post, gyms.'],
       },
       {
         heading: 'What companies have to do',
@@ -312,7 +313,7 @@ export const media: Article[] = [
     sources: [
       { name: 'legislation.gov.uk: The Consumer Subscription Contracts Regulations 2026', url: 'https://www.legislation.gov.uk/uksi/2026/1275/made' },
       { name: 'legislation.gov.uk: Digital Markets, Competition and Consumers Act 2024, Part 4', url: 'https://www.legislation.gov.uk/ukpga/2024/13/section/258' },
-      { name: 'GOV.UK: The new subscription contracts regime', url: 'https://www.gov.uk/government/consultations/consultation-on-the-implementation-of-the-new-subscription-contracts-regime' },
+      { name: 'GOV.UK: Subscription contracts, guidance (December 2026)', url: 'https://www.gov.uk/government/publications/subscription-contracts' },
     ],
     module: 'influence/nudges',
   },

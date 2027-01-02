@@ -1,0 +1,21 @@
+set: growing
+category: skin
+order: 1
+minAge: 13
+title: "The night before the wedding"
+topic: "Squeezing spots"
+draft: false
+scene: bedroom
+situation: "It's your sister's wedding tomorrow, and there's a big spot on your chin."
+question: "What is the best call?"
+options:
+  - text: "Put three times as much spot cream on it as usual, and go to bed hoping for the best."
+    call: okay
+    why: "A cream from the pharmacy can help if you keep using it. Three times as much won't clear it overnight, so stick to what the packet says."
+  - text: "Leave it alone, wash your face gently, and cover it tomorrow if you like."
+    call: best
+    why: "Squeezing it can leave a scar, and that lasts much longer than the spot. By tomorrow, you'll be the only one who's looking at it."
+  - text: "Squeeze it now, so that it's gone by the morning."
+    call: risky
+    why: "It may look worse by then, and it can leave a scar."
+principle: "Hands off. It'll be gone before the photos are printed."

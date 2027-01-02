@@ -1,0 +1,21 @@
+set: friendship
+category: meeting
+order: 1
+minAge: 13
+title: "By the door"
+topic: "Talking to somebody new"
+draft: false
+scene: school
+situation: "It's your first day at a new college. Everybody seems to know somebody already. You're standing by the door with your phone out."
+question: "What is the best call?"
+options:
+  - text: "Stay on your phone, so that nobody can tell you're alone."
+    call: risky
+    why: "It feels safer. It also says that you're busy, so the people who'd like to talk to you won't."
+  - text: "Stay where you are, look friendly, and wait for somebody to come over and talk to you."
+    call: okay
+    why: "It might happen. But plenty of people here are waiting for exactly the same thing, so somebody has to go first."
+  - text: "Put your phone away, and say hello to somebody else who's on their own."
+    call: best
+    why: "They're probably hoping that someone will. After a first chat, people tend to like you more than you think they did. Researchers have measured it."
+principle: "Most people are waiting for someone else to go first."

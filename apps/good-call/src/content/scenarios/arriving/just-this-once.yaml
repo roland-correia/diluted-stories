@@ -1,0 +1,21 @@
+set: arriving
+category: papers
+order: 3
+minAge: 16
+title: "Just this once"
+topic: "Work on a student visa"
+draft: false
+scene: shop
+situation: "On your student visa, you can work for up to 20 hours a week in term time. Your boss asks for 26 this week. \"Just this once.\""
+question: "What is the best call?"
+options:
+  - text: "Do it. You only did 14 last week, so it evens out."
+    call: risky
+    why: "It doesn't work like that. Each week is counted on its own."
+  - text: "Ask the advisers at your university before you give him an answer."
+    call: okay
+    why: "They know the rules, and they're free. This one is clear, though, so you can tell him no today."
+  - text: "Say no, and tell him that it's a rule of your visa."
+    call: best
+    why: "The limit is for each week, from Monday to Sunday. Going over it breaks a condition of your visa, and that can put your place here at risk. For some people the limit is 10, or none at all, so check your own."
+principle: "Know your own limit, and keep a note of your hours."
