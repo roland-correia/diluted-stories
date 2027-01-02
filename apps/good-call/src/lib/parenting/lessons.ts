@@ -26,7 +26,7 @@ export const parentingLessons: Record<string, Lesson> = {
         after: 'Crying often builds up from about two weeks old, and eases at about three months.',
       },
       {
-        heading: 'Who to ring, and when',
+        heading: 'Who to call, and when',
         table: {
           head: ['What you see', 'What to do'],
           rows: [

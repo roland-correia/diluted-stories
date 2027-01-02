@@ -715,7 +715,7 @@ export const living: Article[] = [
       },
       {
         heading: 'Does it keep you safer?',
-        text: ['It can feel that way. But people who carry a knife are more likely to use one, and then there\'s no going back for anybody.'],
+        text: ['It can feel that way. But most people your age don\'t carry one, whatever it looks like online. A knife can be taken from you, and used on you. And it can turn a row into something that nobody can take back.'],
       },
       {
         heading: 'What you can say to a friend',
@@ -730,6 +730,7 @@ export const living: Article[] = [
     ],
     sources: [
       { name: 'GOV.UK: Selling, buying and carrying knives', url: 'https://www.gov.uk/buying-carrying-knives' },
+      { name: 'Department for Education: What schools teach about safety', url: 'https://www.gov.uk/government/publications/relationships-education-relationships-and-sex-education-rse-and-health-education' },
       { name: 'Lancashire Police: Knives and the law', url: 'https://lancashire.police.uk/help-advice/safer-communities/knife-crime/knives-and-the-law' },
       { name: 'No Knives Better Lives: Young people', url: 'https://noknivesbetterlives.com/young-people/' },
       { name: 'Fearless: Tell them what you know', url: 'https://crimestoppers-uk.org/fearless' },

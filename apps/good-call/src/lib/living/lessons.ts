@@ -406,6 +406,7 @@ export const livingLessons: Record<string, Lesson> = {
       {
         heading: 'If you\'re under 18',
         points: [
+          { term: 'It starts at 10.', text: 'In England and Wales, you can be arrested from that age. Until you\'re 18, it\'s a youth court that deals with you.' },
           { term: 'An adult has to be there.', text: 'A parent, a carer, a relative, a social worker or a trained volunteer.' },
           { term: 'You can talk to them in private.', text: 'They look after you. They can\'t give you legal advice, so you need the solicitor as well.' },
           { term: 'You\'re kept away from adults.', text: 'You should never share a cell with one.' },

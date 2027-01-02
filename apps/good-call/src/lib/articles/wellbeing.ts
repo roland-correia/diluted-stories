@@ -729,7 +729,7 @@ export const wellbeing: Article[] = [
       },
       {
         heading: 'Who you can tell',
-        text: ['A nurse at a clinic, your GP, or Brook if you\'re under 25. They won\'t be shocked. If you\'re 16 or under, they don\'t usually have to tell your parents, but they may ask if there\'s an adult who could support you.'],
+        text: ['A nurse at a clinic, your GP, or Brook if you\'re under 25. They won\'t be shocked. If you\'re under 16, they don\'t usually have to tell your parents, but they may ask if there\'s an adult who could support you.'],
         after: 'If they think you\'re being hurt, they may need to tell somebody, to keep you safe.',
       },
       {
