@@ -405,6 +405,7 @@ export const cues: Record<string, [string, string]> = {
   'thinking/goals': ['On Sunday evening', 'Tonight'],
   'talking/friends': ['Next time a friend goes quiet', 'Next time we walk home'],
   'talking/loss': ['Next time I see them', 'On a day that matters'],
+  'talking/separation': ['Next time I feel stuck in the middle', 'This week'],
   'aid/collapse': ['Tomorrow', 'Next time I am at the station'],
   'aid/choking': ['At our next meal', 'On the first of the month'],
   'aid/bleeding': ['Tonight', 'On my next shift'],

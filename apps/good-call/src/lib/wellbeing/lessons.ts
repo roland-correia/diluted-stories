@@ -227,4 +227,42 @@ export const wellbeingLessons: Record<string, Lesson> = {
     ],
     habit: { name: 'Eat, drink, sit', text: 'On a hot day, I\'ll eat something, take water, and sit down if I feel dizzy.' },
   },
+
+  // -------------------------------------------------------------- when parents split up
+  // From Cafcass, Cafcass Cymru and YoungMinds, read on 2 January 2027.
+  'talking/separation': {
+    opener: ['When parents split up, a lot changes at once.', 'It isn\'t your fault, and it isn\'t your job to fix it.'],
+    sections: [
+      {
+        heading: 'What isn\'t your job',
+        items: ['Taking sides.', 'Passing on messages.', 'Keeping a secret for one of them.', 'Looking after how they feel.'],
+        after: 'You can say, "Please talk to each other about that."',
+      },
+      {
+        heading: 'What you can ask for',
+        table: {
+          head: ['When', 'You could say'],
+          rows: [
+            ['Nobody tells you anything', '"Where will I live, and when will I know?"'],
+            ['Your things are always in the wrong house', '"Could I have two chargers, and one calendar that we can all see?"'],
+            ['There\'s a new partner', '"Could we do something, just us two?"'],
+            ['It\'s too much', '"Can I talk to you?" Say it to a teacher, a friend\'s parent, or Childline.'],
+          ],
+        },
+      },
+      {
+        heading: 'If it goes to family court',
+        points: [
+          { term: 'Nobody\'s in trouble.', text: 'It isn\'t a court for crimes. A judge helps your family to decide.' },
+          { term: 'You don\'t usually have to go.', text: 'Somebody may come and ask you what you\'d like. In England, they\'re from Cafcass.' },
+          { term: 'The judge decides.', text: 'They\'ll hear what you want. It may not turn out that way, because they have to do what they think is best for you.' },
+        ],
+      },
+      {
+        heading: 'If somebody\'s getting hurt',
+        text: 'Hitting, threats and being afraid at home aren\'t a normal part of splitting up. Ring Childline on 0800 1111. If somebody\'s in danger now, ring 999.',
+      },
+    ],
+    habit: { name: 'One person outside', text: 'I\'ll choose one person outside my family, and tell them how it\'s going.' },
+  },
 };

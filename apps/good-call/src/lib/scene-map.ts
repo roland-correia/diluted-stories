@@ -184,6 +184,7 @@ const byModule: Record<string, string> = {
   'talking/asking': 'kitchen',
   'talking/friends': 'park',
   'talking/loss': 'living',
+  'talking/separation': 'kitchen',
   'aid/collapse': 'train',
   'aid/choking': 'cafe',
   'aid/bleeding': 'kitchen',

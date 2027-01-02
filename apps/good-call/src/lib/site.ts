@@ -36,7 +36,7 @@ export const sets = {
   brains: { name: 'Brains', full: 'ADHD, autism, dyslexia and dyspraxia: finding out, and getting support', blurb: 'ADHD, autism and dyslexia', space: 'wellbeing' },
   body: { name: 'Body', full: 'Sleep, being active, muscle, and drugs', blurb: 'Sleep, moving, and drugs', space: 'wellbeing' },
   growing: { name: 'Growing', full: 'Puberty, periods, skin and checking yourself', blurb: 'Puberty, periods and skin', space: 'wellbeing' },
-  talking: { name: 'Talking', full: 'Asking for help, being there for a friend, and loss', blurb: 'Asking for help, and giving it', space: 'wellbeing' },
+  talking: { name: 'Talking', full: 'Asking for help, being there for a friend, loss, and parents splitting up', blurb: 'Asking for help, and giving it', space: 'wellbeing' },
   aid: { name: 'Emergencies', full: 'First aid: collapse, choking, bleeding, burns, fits, allergies and fainting', blurb: 'First aid until help comes', space: 'wellbeing' },
   // Living
   health: { name: 'Health', full: 'Seeing a doctor, pharmacist or dentist, eyes and ears, and where to go when it can\'t wait', blurb: 'Doctors, dentists and 111', space: 'living' },
@@ -197,6 +197,7 @@ export const categories: Record<SetId, Record<string, Category>> = {
     asking: { name: 'Asking', full: 'Asking for help with your mental health', blurb: 'What to say, and who to say it to' },
     friends: { name: 'Friends', full: 'When a friend is struggling', blurb: 'What to say, and when to tell someone' },
     loss: { name: 'Loss', full: 'Grief, and being there for someone who is grieving', blurb: 'Grief, and being beside someone in it' },
+    separation: { name: 'Separation', full: 'When parents split up, new partners, and family court', blurb: 'When parents split up' },
   },
   aid: {
     collapse: { name: 'Collapse', full: 'Someone who will not wake: CPR, defibrillators and the recovery position', blurb: 'CPR, defibrillators and the recovery position' },

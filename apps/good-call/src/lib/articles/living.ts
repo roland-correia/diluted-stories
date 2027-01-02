@@ -654,4 +654,125 @@ export const living: Article[] = [
     ],
     module: 'house/cleaning',
   },
+  {
+    id: 'leaving-care',
+    icon: 'door',
+    title: 'Leaving care: what the council has to do for you',
+    summary: 'If you\'ve been in care, you may have a right to an adviser, a plan, money for your first home and help until you\'re 25.',
+    also: 'care leaver foster care looked after personal adviser pathway plan care home social worker leaving care grant',
+    spaces: ['living', 'money'],
+    minAge: 16,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Are you one?',
+        text: ['You should get the full help if you were in care for 13 weeks or more between the ages of 14 and 16, and that includes at least one day after you turned 16. Foster care and children\'s homes both count.', 'In care for less than that? The council still has to look at what you need.'],
+      },
+      {
+        heading: 'What they have to give you',
+        list: ['A personal adviser, until you\'re 21. You can ask to keep them until you\'re 25.', 'A written plan for leaving care. It\'s called a pathway plan, and it has to be looked at again at least every six months.', 'Help to find somewhere safe to live.', 'Money to set up your first home.', 'Help with the costs of studying, training and work.'],
+      },
+      {
+        heading: 'Extra money for studying',
+        list: ['£1,200 a year, if you stay at school or college. Ask them about the 16 to 19 bursary.', '£2,000 from the council, if you go to uni.', '£1,000 or £3,000, if you do an apprenticeship.'],
+      },
+      {
+        heading: 'Can I stay where I am?',
+        text: ['If you\'re in foster care, and you and your carer both want it, the council has to help you to stay on after you\'re 18. It might be until you\'re 21, or until you finish studying.'],
+      },
+      {
+        heading: 'If nobody\'s told you any of this',
+        text: ['Ring your council, and ask for the leaving care team. You can also ask for an advocate. That\'s somebody who\'s on your side, explains your rights, and comes to meetings with you.'],
+        after: 'These are the rules in England. They\'re a little different in Scotland, Wales and Northern Ireland.',
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Leaving foster or local authority care', url: 'https://www.gov.uk/leaving-foster-or-local-authority-care' },
+      { name: 'GOV.UK: The 16 to 19 bursary', url: 'https://www.gov.uk/1619-bursary-fund' },
+    ],
+    module: 'renting/finding',
+  },
+  {
+    id: 'somebody-has-a-knife',
+    icon: 'warning',
+    title: 'Somebody you know is carrying a knife',
+    summary: 'Most people who carry one say that they\'re scared. What the law says, what to do if you see one, and who you can tell without giving your name.',
+    also: 'knife crime knives stabbing stabbed blade weapon gang gangs carrying fearless crimestoppers',
+    spaces: ['living'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'If you see one now',
+        text: ['Get away from it, and take your friends with you. Then ring 999. Don\'t try to take it off anybody.'],
+      },
+      {
+        heading: 'What the law says',
+        list: ['You can\'t carry most knives in public without a good reason, like your job.', 'Being scared isn\'t a good reason in law.', 'An adult can go to prison for up to four years, just for having it on them.', 'Looking after it for a friend is carrying it.'],
+      },
+      {
+        heading: 'Does it keep you safer?',
+        text: ['It can feel that way. But people who carry a knife are more likely to use one, and then there\'s no going back for anybody.'],
+      },
+      {
+        heading: 'What you can say to a friend',
+        list: ['"I don\'t want to lose you."', '"What are you scared of?"', '"Who could we tell about that, together?"'],
+        after: 'Pick a calm time, when it\'s only the two of you, and when they don\'t have it with them. If it doesn\'t feel safe, don\'t.',
+      },
+      {
+        heading: 'Who to tell',
+        text: ['Any adult that you trust: a parent, a teacher, a youth worker. You can also tell Fearless, online. They don\'t ask for your name. If it\'s happening now, it\'s 999.'],
+        after: 'Telling somebody isn\'t getting your friend into trouble. It may be what keeps them alive.',
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Selling, buying and carrying knives', url: 'https://www.gov.uk/buying-carrying-knives' },
+      { name: 'No Knives Better Lives: Young people', url: 'https://noknivesbetterlives.com/young-people/' },
+      { name: 'Fearless: Tell them what you know', url: 'https://crimestoppers-uk.org/fearless' },
+    ],
+    module: 'law/stops',
+  },
+  {
+    id: 'getting-home-at-night',
+    icon: 'moon',
+    title: 'Getting home at night, and if somebody is following you',
+    summary: 'What to do if you think that you\'re being followed, and four small things to sort out before you go out.',
+    also: 'followed followed home walking alone stalked stalker being unsafe street dark late night taxi minicab self defence personal safety',
+    spaces: ['living', 'relationships'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'If you think that somebody\'s following you',
+        list: ['Cross the road. Turn and look at who\'s there.', 'Still behind you? Keep moving, and don\'t go home.', 'Go where there are people: a shop, a garage, a bus with a driver.', 'Tell somebody there, "I\'m being followed."', 'If you\'re in danger, or they\'re in a car, ring 999.'],
+        after: 'Trust the feeling. You don\'t have to be sure, and nobody will mind if you were wrong.',
+      },
+      {
+        heading: 'If you can\'t speak',
+        text: ['Ring 999 from your mobile. When they ask, cough or tap the screen. If you still can\'t talk, press 55, and you\'ll be put through to the police.'],
+      },
+      {
+        heading: 'Before you go out',
+        list: ['Work out how you\'ll get home, and have a second way.', 'Tell somebody where you\'ll be, and when you\'ll be back.', 'Charge your phone.', 'Take the busy, well-lit way, even if it\'s longer.'],
+      },
+      {
+        heading: 'On the way',
+        text: ['Take out at least one earphone, so that you can hear. Keep your phone in a pocket. Don\'t take a lift from somebody that you don\'t know well. Get into a taxi only if it\'s licensed, or if it\'s the one that you booked.'],
+      },
+      {
+        heading: 'If it keeps happening',
+        text: ['When the same person keeps turning up, following you or messaging you, it can be stalking, and it\'s a crime. Write down each time. Tell an adult or the police on 101, or ring the National Stalking Helpline on 0808 802 0300.'],
+        after: 'If somebody follows you, it\'s their fault. It\'s never about what you wore, or how late it was.',
+      },
+    ],
+    sources: [
+      { name: 'ProtectUK: Security away from home', url: 'https://www.protectuk.police.uk/security-away-home' },
+      { name: 'University of Kent: If you think that you are being followed', url: 'https://www.kent.ac.uk/commercial-services-estates/security/situational-awareness' },
+      { name: 'Suzy Lamplugh Trust: Stalking help and advice', url: 'https://www.suzylamplugh.org/stalking-help-and-advice' },
+    ],
+    module: 'respect/harassment',
+  },
 ];

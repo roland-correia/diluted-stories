@@ -1,0 +1,21 @@
+set: talking
+category: separation
+order: 2
+minAge: 13
+title: "They argued about you"
+topic: "It isn't your fault"
+draft: false
+scene: bedroom
+situation: "Your parents used to argue about your school reports. Now they're splitting up. You keep thinking that you caused it."
+question: "What is the best call?"
+options:
+  - text: "Get really good marks from now on, so that they'll want to stay together."
+    call: risky
+    why: "You can't fix it, because you didn't break it. That's a lot to put on yourself on top of everything else."
+  - text: "Tell yourself it isn't true, and keep it to yourself."
+    call: okay
+    why: "You're right that it isn't true. It's hard to believe on your own, though, and it helps to hear it from somebody else."
+  - text: "Tell one of them, or another adult, what you've been thinking."
+    call: best
+    why: "Lots of people think this when their parents split up. Once you've said it out loud, somebody can tell you why it isn't so."
+principle: "Parents split up because of what's between them. It's never a child's fault."

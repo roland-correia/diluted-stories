@@ -280,6 +280,7 @@ const chosen: Record<string, IconId> = {
   'thinking/goals': 'target',
   'talking/friends': 'hello',
   'talking/loss': 'heart',
+  'talking/separation': 'home',
   'aid/collapse': 'pulse',
   'aid/choking': 'help',
   'aid/bleeding': 'drop',
