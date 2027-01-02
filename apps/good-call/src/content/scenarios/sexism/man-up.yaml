@@ -1,0 +1,21 @@
+set: sexism
+category: boys
+order: 1
+minAge: 13
+title: "Man up"
+topic: "Boys and feelings"
+draft: false
+scene: park
+situation: "Your friend's dog died this morning. He starts to cry. Another boy says, \"Man up. It's a dog.\""
+question: "What is the best call?"
+options:
+  - text: "Change the subject, so that he can calm down."
+    call: okay
+    why: "It takes the eyes off him, which may help. He could also take it to mean that you didn't want to see it."
+  - text: "Tell him that it's only today, and he'll be fine by tomorrow."
+    call: risky
+    why: "You mean well. To him, it sounds like, \"Stop.\" He may not tell you the next time."
+  - text: "Say, \"He's allowed to be sad. What was she like?\""
+    call: best
+    why: "You've answered the other boy in five words, and then you've asked about the dog. Crying is what people do when they lose somebody."
+principle: "Being sad isn't being weak."

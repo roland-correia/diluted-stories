@@ -1,0 +1,21 @@
+set: faith
+category: practice
+order: 1
+minAge: 13
+title: "Nothing since five"
+topic: "Fasting"
+draft: false
+scene: school
+situation: "It's Ramadan, and your friend Amina is fasting. It's lunchtime, and you've got chips."
+question: "What is the best call?"
+options:
+  - text: "Hide, so that she can't see you eat."
+    call: okay
+    why: "It's thoughtful. Many people who fast would say that they don't mind, and would rather have the company."
+  - text: "Ask her, \"Do you mind if I eat here?\""
+    call: best
+    why: "She knows, and you don't. People feel differently about it. She may say yes, or she may like to go for a walk."
+  - text: "Say, \"Go on, one chip. Nobody will know.\""
+    call: risky
+    why: "She would. She's chosen something that's hard, and it's been going well."
+principle: "Ask. Then believe the answer."

@@ -1,0 +1,21 @@
+set: kitchen
+category: storing
+order: 1
+minAge: 13
+title: "Twice as much rice"
+topic: "Leftovers"
+draft: false
+scene: kitchen
+situation: "You've cooked twice as much rice as you need. You'd like to have the rest tomorrow."
+question: "What is the best call?"
+options:
+  - text: "Put the hot pan straight into the fridge, with the lid on."
+    call: okay
+    why: "You're right to be quick. A hot pan warms up everything around it, and the middle stays warm for hours. A wide, shallow box cools faster."
+  - text: "Leave it in the pan overnight, and fry it well tomorrow."
+    call: risky
+    why: "Frying it doesn't make it safe. The germs can leave a poison behind that heat won't remove. It's the night on the side that does it."
+  - text: "Spread it out to cool, and put it in the fridge within the hour."
+    call: best
+    why: "Rice can carry germs that survive cooking, and they grow when it sits around warm. Eat it by tomorrow, steaming hot, and only heat it up once."
+principle: "Cool rice fast, and have it in the fridge within an hour."

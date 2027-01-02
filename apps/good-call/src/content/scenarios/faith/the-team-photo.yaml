@@ -1,0 +1,21 @@
+set: faith
+category: practice
+order: 2
+minAge: 13
+title: "The team photo"
+topic: "What people wear"
+draft: false
+scene: park
+situation: "Harpreet is a Sikh, and wears a turban. The coach says, \"No hats in the team photo.\""
+question: "What is the best call?"
+options:
+  - text: "Tell Harpreet to take it off for one minute."
+    call: risky
+    why: "It isn't a hat, and it isn't a small thing. Nobody should have to choose between who they are and being in the picture."
+  - text: "Say that you could all wear hats."
+    call: okay
+    why: "It's funny, and it's on his side. It still treats his turban as a hat, and that's the part that the coach got wrong."
+  - text: "Say, \"It isn't a hat. It's part of his religion.\""
+    call: best
+    why: "Most people change their minds once they know. Look at Harpreet first, though, in case he wants to say it himself."
+principle: "It isn't a hat if it's part of who you are."

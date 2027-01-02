@@ -1,0 +1,21 @@
+set: lgbt
+category: you
+order: 3
+minAge: 16
+title: "It's only banter"
+topic: "At work"
+draft: false
+scene: shop
+situation: "You're gay, and everyone at work knows. Your supervisor makes a joke about it nearly every shift."
+question: "What is the best call?"
+options:
+  - text: "Laugh, or they'll say that you can't take a joke."
+    call: risky
+    why: "It keeps things easy today. It also tells your supervisor that you don't mind, and you do."
+  - text: "Write each one down, and tell a manager."
+    call: best
+    why: "Put the date, the words and who was there. If it makes you feel small at work, the law calls it harassment, even if it's meant as a joke. Acas will talk it through with you, for free."
+  - text: "Ask your supervisor to stop."
+    call: okay
+    why: "If you feel able to, it's a fair first step, and sometimes it's all it takes. Make a note that you asked."
+principle: "If it happens every shift, it isn't a joke."

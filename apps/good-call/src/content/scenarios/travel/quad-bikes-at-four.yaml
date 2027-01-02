@@ -1,0 +1,21 @@
+set: travel
+category: cover
+order: 3
+minAge: 13
+title: "Quad bikes at four o'clock"
+topic: "What it leaves out"
+draft: false
+scene: road
+situation: "It's day two. Your friends have found quad bikes to hire, and you've all had a couple of beers."
+question: "What is the best call?"
+options:
+  - text: "Say no for today, and check what your insurance says tonight."
+    call: best
+    why: "Most insurance doesn't cover quad bikes or mopeds, unless you pay extra. And if you've been drinking, most won't pay at all."
+  - text: "Have a look at your insurance on your phone, and then decide."
+    call: okay
+    why: "You've thought of the right thing. Look for the part on alcohol too, as that answers the question for today."
+  - text: "Go, but be the one who drives slowly."
+    call: risky
+    why: "You'd be on a road you don't know, after a drink, on something that tips over. If it goes wrong, you'd be paying for it all."
+principle: "Check what your insurance leaves out before you do it."

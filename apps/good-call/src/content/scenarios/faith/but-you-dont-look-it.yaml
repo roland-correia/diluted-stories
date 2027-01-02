@@ -1,0 +1,21 @@
+set: faith
+category: asking
+order: 1
+minAge: 13
+title: "But you don't look it"
+topic: "Guessing"
+draft: false
+scene: school
+situation: "Someone in your class says that she's Jewish. You nearly say, \"You don't look Jewish!\""
+question: "What is the best call?"
+options:
+  - text: "Say it. It's only a surprise."
+    call: risky
+    why: "She's probably heard it before. It tells her that you had a picture in your head, and that she's being checked against it."
+  - text: "Say, \"Oh, I didn't know!\" and carry on."
+    call: best
+    why: "That's all it needs. If you're curious, you can ask something later, such as what she does on a Friday night. She can say as much as she likes."
+  - text: "Say nothing at all."
+    call: okay
+    why: "Nobody's hurt. But a sudden silence can feel like something too, so a smile helps."
+principle: "There isn't a look."

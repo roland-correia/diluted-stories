@@ -1,0 +1,21 @@
+set: applying
+category: references
+order: 3
+minAge: 16
+title: "Only the dates"
+topic: "Short references"
+draft: false
+scene: meeting
+situation: "Your old job sent a reference. It says what your job was and when you were there, and nothing else."
+question: "What is the best call?"
+options:
+  - text: "Call your old manager, and demand a better one."
+    call: risky
+    why: "They don't have to write more. In most jobs, they don't have to give one at all. What they do say has to be fair and true."
+  - text: "Offer somebody else who knows your work."
+    call: best
+    why: "A short reference is allowed, and some firms have a rule about it. Say so, and let a second person say the rest."
+  - text: "Say nothing. It's probably fine."
+    call: okay
+    why: "It often is. But if they look unsure, a second name is an easy way to help them."
+principle: "Short isn't the same as bad."

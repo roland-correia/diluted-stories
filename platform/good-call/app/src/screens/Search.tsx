@@ -18,7 +18,7 @@ import { useNav } from '../nav';
 import { useSpaces } from '../spaces';
 import { useTheme } from '../theme';
 import { Inset, T, Title, useRoom } from '../ui';
-import { also, articles, asks, channels, find, findable, HELP_NOW, IDEAS, needsHelp, OPENINGS, parts, SCAM_GROUPS, scams, shelves, spaceOf, type Article, type Findable, type Game, type Part, type Scam, bays } from '../website';
+import { also, articles, asks, channels, find, findable, helpFor, IDEAS, OPENINGS, parts, SCAM_GROUPS, scams, shelves, spaceOf, type Article, type Findable, type Game, type Part, type Scam, bays } from '../website';
 
 type Entry = Findable & ({ kind: 'module'; item: LibraryModule } | { kind: 'article'; item: Article } | { kind: 'part'; item: Part & { bay: string } } | { kind: 'scam'; item: Scam } | { kind: 'game'; item: Game } | { kind: 'openings'; item: null });
 
@@ -44,7 +44,7 @@ export function Search() {
           const titles = m.questions.filter((q) => m.ids.includes(q.id)).map((q) => q.words);
           return { kind: 'module' as const, item: m, ...findable(`${m.name} ${group.name}`, m.full, m.blurb, group.full, spaceOf(m.space).name, also[m.key] ?? '', ...titles) };
         }),
-      ...(shows('articles') ? read(articles).filter((a) => a.spaces.some(isOpen)) : []).map((a) => ({ kind: 'article' as const, item: a, ...findable(a.title, a.summary, ...a.parts.map((part) => part.heading), ...a.spaces.map((id) => spaceOf(id).name)) })),
+      ...(shows('articles') ? read(articles).filter((a) => a.spaces.some(isOpen)) : []).map((a) => ({ kind: 'article' as const, item: a, ...findable(a.title, a.summary, a.also ?? '', ...a.parts.map((part) => part.heading), ...a.spaces.map((id) => spaceOf(id).name)) })),
       ...(isOpen('driving') && shows('garage') ? parts : []).map((p) => ({ kind: 'part' as const, item: p, ...findable(p.name, p.also, 'car part') })),
       ...(isOpen('money') && shows('library') ? scams : []).map((s) => ({ kind: 'scam' as const, item: s, ...findable(s.name, s.also ?? '', SCAM_GROUPS[s.group], 'scam') })),
       ...open.flatMap((s) => gamesOf(s.id)).map((g) => ({ kind: 'game' as const, item: g, ...findable(g.name, g.blurb, g.why, spaceOf(g.space).name, ...Object.values(g.skills), 'game practice test') })),
@@ -53,7 +53,7 @@ export function Search() {
 
   const ideas = useMemo(() => IDEAS.filter((idea) => find(idea, all).items.length > 0), [all]);
   const { items, instead } = useMemo(() => find(query, all), [query, all]);
-  const help = needsHelp(query);
+  const help = helpFor(query);
   const count = items.length;
   const results = {
     openings: items.some((e) => e.kind === 'openings'),
@@ -73,9 +73,9 @@ export function Search() {
         <View accessibilityLiveRegion="polite" style={{ gap: t.rem * 0.6, padding: t.rem * 1.2, borderRadius: 18, borderWidth: 2, borderColor: t.accent, backgroundColor: t.surface }}>
           <Inset less={t.rem * 2.4 + 4}>
             <T size="md" w={700} header>
-              {HELP_NOW.title}
+              {help.title}
             </T>
-            {HELP_NOW.text.map((line) => (
+            {help.text.map((line) => (
               <T key={line} reading>
                 <Words text={line} />
               </T>

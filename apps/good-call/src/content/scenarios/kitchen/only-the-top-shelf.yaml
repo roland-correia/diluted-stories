@@ -1,0 +1,21 @@
+set: kitchen
+category: storing
+order: 2
+minAge: 13
+title: "Only the top shelf is free"
+topic: "Raw meat"
+draft: false
+scene: kitchen
+situation: "You've bought raw chicken. The only space in the fridge is on the top shelf, above a bowl of salad."
+question: "What is the best call?"
+options:
+  - text: "Put it where it fits. It's wrapped, so it can't touch anything."
+    call: risky
+    why: "Shop trays often leak at the corners. You wouldn't see it on the salad, and you wouldn't taste it either."
+  - text: "Move things round, and put it in a box on the bottom shelf."
+    call: best
+    why: "Juice from raw chicken only has to drip once. You cook the chicken, so its germs die. Nobody cooks the salad."
+  - text: "Put it on the top shelf, in a second bag, just for tonight."
+    call: okay
+    why: "Two bags are better than one. Bags split, and everything under it would be at risk. Swapping two shelves takes a minute."
+principle: "Raw meat goes at the bottom, in a box that can't drip."

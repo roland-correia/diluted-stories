@@ -1,0 +1,21 @@
+set: planet
+category: energy
+order: 1
+minAge: 13
+title: "The charger gets the blame"
+topic: "What uses the most"
+draft: false
+scene: living
+situation: "The electricity bill at home has jumped. Everybody blames your phone charger."
+question: "What is the best call?"
+options:
+  - text: "Unplug the charger, and leave it at that."
+    call: risky
+    why: "It hardly uses anything. The bill will be just as big next time, and somebody else will get the blame."
+  - text: "Look at whatever makes heat: the shower, the dryer, the oven."
+    call: best
+    why: "Making heat takes far more power than light or sound. Ten minutes in a 9 kW electric shower uses as much as charging a phone every night for about two months."
+  - text: "Turn off the lights when you leave a room."
+    call: okay
+    why: "A good habit, and it helps a little. Start with the things that get hot."
+principle: "If it gets hot, it costs."

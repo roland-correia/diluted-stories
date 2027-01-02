@@ -1,0 +1,21 @@
+set: health
+category: teeth
+order: 3
+minAge: 13
+title: "Straight teeth by post"
+topic: "Braces"
+draft: false
+scene: bedroom
+situation: "An advert promises straight teeth by post. You press your teeth into a mould at home, pay £1,500, and wear clear braces for six months."
+question: "What is the best call?"
+options:
+  - text: "Ask the company who would check your teeth, and what happens if it goes wrong."
+    call: okay
+    why: "Good questions, and the answers tell you a lot. They don't replace a dentist looking for holes and gum trouble first."
+  - text: "Pay in instalments, so that you don't miss the offer."
+    call: risky
+    why: "The offer is there to hurry you. If your teeth or gums aren't healthy, moving them can do damage that costs more to put right."
+  - text: "Ask a dentist to look, and ask if you can have braces on the NHS."
+    call: best
+    why: "Braces are often free under 18, if your teeth are causing a problem. There may be a long wait, so ask early. At 18 or over, you'd usually pay, and a dentist can still tell you if it's safe."
+principle: "Before anybody moves your teeth, somebody should look at them."

@@ -1,0 +1,21 @@
+set: house
+category: damp
+order: 3
+minAge: 13
+title: "A fresh coat of paint"
+topic: "Viewings"
+draft: false
+scene: living
+situation: "You love the flat, but there's mould in one corner. \"We'll paint over that before you move in,\" says the agent."
+question: "What is the best call?"
+options:
+  - text: "Ask what's causing it, and get the repair in writing before you sign."
+    call: best
+    why: "Paint covers the mark, and not the leak or the cold wall behind it. Before you sign is when they most want to say yes to you."
+  - text: "Ask them to use the special paint for mould, and to give it two coats before you move in."
+    call: okay
+    why: "It can slow mould down. If the wall stays wet, it'll be back by the winter, and you'll be living with it."
+  - text: "Say yes. Once it's painted, you won't know that it was there."
+    call: risky
+    why: "You will, because it'll come through. And it's much harder to get something fixed once you've moved in."
+principle: "Paint hides mould. Ask what's causing it."

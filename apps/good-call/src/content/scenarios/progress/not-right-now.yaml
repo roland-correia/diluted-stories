@@ -1,0 +1,21 @@
+set: progress
+category: raises
+order: 3
+minAge: 16
+title: "Not right now"
+topic: "When they say no"
+draft: false
+scene: meeting
+situation: "You asked for more money, and did it well. \"Not right now,\" says your manager."
+question: "What is the best call?"
+options:
+  - text: "Do less, until they pay you more."
+    call: risky
+    why: "It gives them a reason to say no again. Anyone that you ask for a reference will remember it too."
+  - text: "Ask what would make it a yes, and when you can ask again."
+    call: best
+    why: "Now it's a plan, and not a no. Write down what they say, and send it to them, so that you both have it."
+  - text: "Say thank you, and start to look around."
+    call: okay
+    why: "That's fair, and looking is free. You may still get a yes here, so ask what it would take."
+principle: "Turn a no into a date."

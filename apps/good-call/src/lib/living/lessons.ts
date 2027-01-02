@@ -1,0 +1,545 @@
+// Living's lessons (src/lib/lessons.ts): one for each of its modules. What they say is from the
+// NHS, GOV.UK, the Food Standards Agency and the London Fire Brigade, read on 1 January 2027. Prices and
+// free treatment are England's, and the police rules are for England and Wales, unless it says so.
+
+import type { Lesson } from '../lessons';
+
+export const livingLessons: Record<string, Lesson> = {
+  // ---------------------------------------------------------------- health
+  'health/doctor': {
+    opener: ['You can sign up with a doctor for free, and ask to be seen on your own.', 'You don\'t have to be ill first. It\'s easier when you aren\'t.'],
+    sections: [
+      {
+        heading: 'Signing up',
+        points: [
+          { term: 'Where.', text: 'Pick a surgery near where you live now. You can look them up by postcode on the NHS website.' },
+          { term: 'How.', text: 'Online, or with a paper form from reception. It takes about 15 minutes. If you\'re under 16, a parent or carer usually does it.' },
+          { term: 'Then.', text: 'From 13, you can ask for the NHS App. It lets you book, and ask for medicine again.' },
+        ],
+      },
+      {
+        heading: 'What you say stays private',
+        text: 'The doctor only tells somebody else if they think you, or another person, could be badly hurt. They\'ll try to tell you first.',
+        after: 'From 16, you decide about your own treatment. Under 16, you can too, if the doctor thinks that you understand it.',
+      },
+      {
+        heading: 'Things you can say',
+        items: ['"I\'d like to be seen on my own, please."', '"I\'ve written it down, as I find this hard to say."', '"Could you say that again in plainer words?"', '"What should I do if it doesn\'t get better?"'],
+      },
+    ],
+    habit: { name: 'A note for the doctor', text: 'I\'ll keep a note on my phone with what\'s wrong, when it started, and my three questions.' },
+  },
+  'health/pharmacy': {
+    opener: ['A pharmacist has spent years learning about medicines. You can walk in and talk to one.', 'No appointment, and no charge for the advice.'],
+    sections: [
+      {
+        heading: 'What they can treat in England',
+        table: {
+          head: ['What', 'For whom'],
+          rows: [
+            ['Earache', 'Ages 1 to 17'],
+            ['Sore throat', 'From 5'],
+            ['Infected insect bites, and impetigo, a skin infection', 'From 1'],
+            ['Blocked, painful sinuses', 'From 12'],
+            ['A simple urine infection', 'Women from 16 to 64'],
+            ['Shingles', 'From 18'],
+          ],
+        },
+        after: 'They can give you medicine for these without a doctor, if you need it. Ask for a private room if you\'d rather not talk at the counter.',
+      },
+      {
+        heading: 'What it costs',
+        points: [
+          { term: 'England.', text: '£9.90 for each medicine. It\'s free under 16, and from 16 to 18 if you\'re in full-time education.' },
+          { term: 'Scotland, Wales and Northern Ireland.', text: 'Free for everybody.' },
+          { term: 'If you need a lot.', text: 'A certificate covers everything: £32.05 for three months, or £114.50 for a year.' },
+        ],
+      },
+      {
+        heading: 'Three rules',
+        items: ['Only take medicine that was meant for you.', 'Finish it, or ask before you stop.', 'Read the leaflet. Ask if it makes you sleepy.'],
+      },
+    ],
+    habit: { name: 'Ask there first', text: 'Next time I have a sore throat or a bite, I\'ll ask at a pharmacy before I ring the doctor.' },
+  },
+  'health/teeth': {
+    opener: ['NHS dentists are free until you turn 18, and until 19 if you\'re still in full-time education.', 'After that you pay, so the year before is a good time to go.'],
+    sections: [
+      {
+        heading: 'Every day',
+        points: [
+          { term: 'Twice.', text: 'Once just before you go to sleep, and one other time. About two minutes each.' },
+          { term: 'Fluoride.', text: 'Look for 1,350 ppm or more on the tube.' },
+          { term: 'The brush.', text: 'Electric or not, both work. What matters is reaching every side of every tooth.' },
+        ],
+      },
+      {
+        heading: 'Who to ask',
+        table: {
+          head: ['You have', 'Go to'],
+          rows: [
+            ['A tooth that hurts', 'A dentist. A GP can\'t treat teeth'],
+            ['Bad pain, and no dentist', '111 online, or ring 111'],
+            ['Swelling near your eye or neck, or trouble breathing or swallowing', 'A&E'],
+            ['Teeth that don\'t fit together', 'A dentist, who can send you to have braces'],
+          ],
+        },
+      },
+      {
+        heading: 'If you pay',
+        text: 'In England, a check-up with an NHS dentist is £27.90, and a filling is £76.60. Ask what it\'ll cost before they start. If money is tight, ask about the NHS Low Income Scheme.',
+      },
+    ],
+    habit: { name: 'Last thing at night', text: 'I\'ll brush just before I get into bed, and eat nothing after it.' },
+  },
+  'health/urgent': {
+    opener: ['There are five places to go, and only one of them is for emergencies.', 'If you don\'t know which, 111 will tell you, at any time of night.'],
+    sections: [
+      {
+        heading: 'Where to go',
+        table: {
+          head: ['When', 'Where'],
+          rows: [
+            ['Somebody could die', '999'],
+            ['You aren\'t sure, and it can\'t wait', '111 online, or ring 111'],
+            ['A sprain, a cut, or maybe a broken bone', 'An urgent treatment centre'],
+            ['A sore throat, a bite, an everyday illness', 'A pharmacy'],
+            ['Something that won\'t go away', 'Your doctor'],
+          ],
+        },
+      },
+      {
+        heading: 'Always 999',
+        items: ['Chest pain that doesn\'t go away.', 'A face that drops on one side, a weak arm, or muddled speech.', 'Somebody who isn\'t breathing, or won\'t wake up.', 'Heavy bleeding that won\'t stop.', 'A stiff neck, or a rash that doesn\'t fade when you press it.'],
+      },
+      {
+        heading: 'If it\'s your mind',
+        text: 'You can ring 111 and choose the mental health option. If you might hurt yourself now, ring 999. You won\'t be wasting anybody\'s time.',
+      },
+    ],
+    habit: { name: 'Look it up once', text: 'I\'ll find my nearest urgent treatment centre tonight, and save when it\'s open.' },
+  },
+  // ---------------------------------------------------------------- kitchen
+  'kitchen/storing': {
+    opener: ['Most food poisoning at home comes down to two things: how warm it was, and what it touched.', 'A fridge at 5°C and a box at the bottom take care of a lot of it.'],
+    sections: [
+      {
+        heading: 'Where it goes',
+        table: {
+          head: ['Shelf', 'What'],
+          rows: [
+            ['Top and middle', 'Cooked food, leftovers, and things you eat as they are'],
+            ['Bottom', 'Raw meat and fish, in a closed box'],
+            ['Drawers', 'Fruit, vegetables and salad'],
+            ['Freezer, at -18°C', 'Anything you won\'t get to in time'],
+          ],
+        },
+      },
+      {
+        heading: 'Leftovers',
+        points: [
+          { term: 'Cool it.', text: 'In small, shallow boxes, and in the fridge within one to two hours. For rice, one.' },
+          { term: 'Eat it.', text: 'Within two days. Rice, the next day.' },
+          { term: 'Heat it.', text: 'Until it\'s steaming all the way through, and only once.' },
+        ],
+      },
+    ],
+    habit: { name: 'Boxes out first', text: 'When I cook too much, I\'ll put the rest in boxes before I sit down to eat.' },
+  },
+  'kitchen/dates': {
+    opener: ['There are two kinds of date on food. One is about safety, and the other is about taste.', 'Know which is which, and you\'ll waste less and be ill less.'],
+    sections: [
+      {
+        heading: 'Two dates',
+        table: {
+          head: ['It says', 'It means'],
+          rows: [
+            ['Use by', 'Not safe after this day, even if it smells fine'],
+            ['Best before', 'Past its best. Look at it, smell it and decide'],
+          ],
+        },
+        after: '"Display until" is for the shop. You can ignore it.',
+      },
+      {
+        heading: 'How to buy more time',
+        points: [
+          { term: 'Freeze it.', text: 'Any time up to midnight on the use-by date. Write on the bag what it is, and when.' },
+          { term: 'Cook it.', text: 'By the use-by date. Then you have two more days in the fridge.' },
+          { term: 'Thaw it.', text: 'In the fridge, and use it within 24 hours.' },
+        ],
+      },
+      {
+        heading: 'If you have an allergy',
+        text: 'Fourteen things have to be pointed out in the list of ingredients, often in bold: nuts, milk, eggs, sesame and more. "Vegan" doesn\'t mean safe for a milk or egg allergy.',
+      },
+    ],
+    habit: { name: 'The front of the shelf', text: 'When I unpack my shopping, I\'ll move whatever goes off first to the front.' },
+  },
+  'kitchen/cooking': {
+    opener: ['Three meals you can cook well will feed you for years.', 'Here is how to make them without getting ill, or setting fire to anything.'],
+    sections: [
+      {
+        heading: 'Is it done?',
+        table: {
+          head: ['Food', 'Look for'],
+          rows: [
+            ['Chicken and pork', 'No pink, clear juice, steaming hot'],
+            ['Burgers, sausages and kebabs', 'The same, right through to the middle'],
+            ['A steak', 'Brown on every side. The middle can be pink'],
+            ['Anything you\'re warming up', 'Steam from the middle, and not only the edges'],
+          ],
+        },
+        after: 'With a thermometer: 70°C in the middle, for two minutes.',
+      },
+      {
+        heading: 'Clean as you go',
+        items: ['Wash your hands for raw meat, before and after.', 'Cut the vegetables first, and the meat last.', 'Never wash raw chicken.', 'Use a clean plate for the cooked food.'],
+      },
+      {
+        heading: 'If a pan catches fire',
+        items: ['No water.', 'Turn off the heat, if you can reach it.', 'Get everyone out, and shut the door.', 'Ring 999.'],
+        ordered: true,
+        after: 'Most fires at home start in the kitchen. If you walk away, turn it off.',
+      },
+    ],
+    habit: { name: 'One new dinner', text: 'Once a week, I\'ll cook one thing that I haven\'t made before.' },
+  },
+  // ---------------------------------------------------------------- house
+  'house/damp': {
+    opener: ['Mould needs one thing: water that stays.', 'Some of that is steam, and some is a leak. It matters which.'],
+    sections: [
+      {
+        heading: 'Whose job is it?',
+        table: {
+          head: ['You', 'Your landlord'],
+          rows: [
+            ['Open a window, or use the fan, when you cook or wash', 'Leaks, gutters and broken pipes'],
+            ['Put lids on pans, and dry washing in one room', 'A fan that doesn\'t work, or isn\'t there'],
+            ['Leave a gap between furniture and the wall', 'Heating that doesn\'t work'],
+            ['Tell them early, in writing', 'Finding the cause, and not blaming you for living there'],
+          ],
+        },
+      },
+      {
+        heading: 'Your health',
+        text: 'Damp and mould can affect your breathing, your skin and your eyes. Babies, older people and anyone with asthma are at most risk. If you live with one of them, say so when you write.',
+      },
+      {
+        heading: 'If nobody does anything',
+        text: 'Keep your messages and photos, and go on paying the rent. Then ask your council\'s housing team to look. They can make a landlord act.',
+      },
+    ],
+    habit: { name: 'Ten minutes of air', text: 'After each shower, I\'ll shut the bathroom door and leave the window or the fan on.' },
+  },
+  'house/gas': {
+    opener: ['You can smell a gas leak. You can\'t smell carbon monoxide.', 'So one of them needs your nose, and the other needs an alarm.'],
+    sections: [
+      {
+        heading: 'If you smell gas',
+        items: ['Open the doors and windows.', 'Leave lights, plugs and switches alone. No flames.', 'Go outside.', 'Ring 0800 111 999. It\'s free, day and night.'],
+        ordered: true,
+      },
+      {
+        heading: 'Carbon monoxide',
+        points: [
+          { term: 'What it is.', text: 'A poisonous gas from things that burn: boilers, cookers, fires and barbecues.' },
+          { term: 'How it feels.', text: 'A headache, feeling dizzy, sick, weak or confused. It eases off when you go out.' },
+          { term: 'What to do.', text: 'Get out, and get medical help. Don\'t go back in until somebody has checked.' },
+        ],
+      },
+      {
+        heading: 'In a rented home',
+        text: 'Your landlord has to have the gas checked each year, and give you a copy. In England, they also have to fit a carbon monoxide alarm in any room with a boiler or a fire, but not for a gas cooker.',
+      },
+    ],
+    habit: { name: 'Save the number', text: 'I\'ll put 0800 111 999 in my phone as "Gas emergency".' },
+  },
+  'house/fire': {
+    opener: ['A smoke alarm and a way out. Almost everything about fire comes back to those two.', 'Both take less than a minute to check.'],
+    sections: [
+      {
+        heading: 'Before you go to sleep',
+        items: ['Cooker off.', 'Heaters off, and nothing drying on them.', 'Candles out.', 'Chargers unplugged, and not under a pillow.', 'Doors shut, and the way out clear.'],
+        ordered: true,
+      },
+      {
+        heading: 'Plugs',
+        points: [
+          { term: 'Straight into the wall.', text: 'Heaters, kettles, toasters, hair straighteners and tumble dryers.' },
+          { term: 'Fine on an extension.', text: 'Lamps, chargers, a television and a laptop.' },
+          { term: 'Never.', text: 'One extension lead plugged into another.' },
+        ],
+      },
+      {
+        heading: 'If there\'s a fire',
+        items: ['Shout, and get everybody out.', 'Stay low, where there\'s less smoke.', 'Shut doors behind you.', 'Ring 999 when you\'re outside.', 'Don\'t go back in for anything.'],
+        ordered: true,
+        after: 'In a big block of flats, the plan may be different. It should be on a sign near the door.',
+      },
+    ],
+    habit: { name: 'Test it on the first', text: 'On the first of each month, I\'ll press the button on the smoke alarm.' },
+  },
+  // ---------------------------------------------------------------- travel
+  'travel/passport': {
+    opener: ['More holidays are lost to a date in a passport than to the weather.', 'Look at yours before you book, and not the night before.'],
+    sections: [
+      {
+        heading: 'For most of Europe',
+        points: [
+          { term: 'The start date.', text: 'Less than 10 years before the day you arrive.' },
+          { term: 'The end date.', text: 'At least three months after the day you leave.' },
+          { term: 'At the border.', text: 'They may take your fingerprints and a photo. It\'s free, and there\'s nothing to do beforehand.' },
+        ],
+        after: 'Every country has its own rules. Look yours up under "foreign travel advice" on GOV.UK.',
+      },
+      {
+        heading: 'What it costs',
+        table: {
+          head: ['Who', 'Online', 'On paper'],
+          rows: [
+            ['16 and over', '£102', '£115.50'],
+            ['Under 16', '£66.50', '£80'],
+          ],
+        },
+        after: 'Start at GOV.UK. Other sites charge more for the same passport.',
+      },
+      {
+        heading: 'The form for Europe that isn\'t here yet',
+        text: 'The EU plans to ask visitors to apply online before they go, for about €20. It\'s called ETIAS, and it hasn\'t started. Anyone who sells you one now is a scammer.',
+      },
+    ],
+    habit: { name: 'Two dates in my phone', text: 'I\'ll put my passport\'s end date in my calendar, with a reminder nine months before.' },
+  },
+  'travel/cover': {
+    opener: ['You don\'t buy travel insurance for a lost suitcase. You buy it for a hospital.', 'It starts working on the day you buy it.'],
+    sections: [
+      {
+        heading: 'What it can cost without it',
+        table: {
+          head: ['What happened', 'The bill'],
+          rows: [
+            ['A broken leg in Spain', '£25,000 or more'],
+            ['A quad bike accident in Greece', '£80,000 or more'],
+            ['A stomach bug in the USA', '£150,000 or more'],
+          ],
+        },
+        after: 'These are the government\'s own examples, with a flight home.',
+      },
+      {
+        heading: 'The free card',
+        text: 'The GHIC is a free card from the NHS. In the EU and a few other countries, you get treated like somebody who lives there. It doesn\'t pay for private hospitals, mountain rescue or getting you home.',
+      },
+      {
+        heading: 'Read these four lines first',
+        items: ['Does it cover everywhere that you\'re going, and every day?', 'Have I told them about my health, including my mental health?', 'Does it cover what I want to do there?', 'What does it say about alcohol?'],
+        ordered: true,
+      },
+    ],
+    habit: { name: 'The same day', text: 'When I book a trip, I\'ll buy the insurance before I close the laptop.' },
+  },
+  'travel/abroad': {
+    opener: ['Things go wrong on good holidays too.', 'Ten minutes before you go makes most of them fixable.'],
+    sections: [
+      {
+        heading: 'Before you go',
+        items: ['A photo of my passport and my insurance, kept online.', 'A second way to pay, in a different bag.', 'The local emergency number. In the EU, it\'s 112.', 'Somebody at home who knows where I\'m staying.'],
+        ordered: true,
+      },
+      {
+        heading: 'If it goes wrong',
+        table: {
+          head: ['What', 'First'],
+          rows: [
+            ['Something is stolen', 'The local police, and a written report'],
+            ['Your passport has gone', 'GOV.UK, for an emergency travel document'],
+            ['You\'re ill or hurt', 'The emergency number, then your insurer'],
+            ['You\'re arrested', 'Ask them to tell the British embassy'],
+          ],
+        },
+      },
+      {
+        heading: 'What an embassy can\'t do',
+        text: 'It can help you find a lawyer, a doctor or an interpreter, and tell your family. It can\'t get you out of prison, pay your bills or change that country\'s laws.',
+      },
+    ],
+    habit: { name: 'Three photos', text: 'Before my next trip, I\'ll save photos of my passport, my tickets and my insurance.' },
+  },
+  // ---------------------------------------------------------------- law
+  'law/stops': {
+    opener: ['Being stopped can be frightening, even when you\'ve done nothing wrong.', 'It helps to know what they have to tell you.'],
+    sections: [
+      {
+        heading: 'Two different things',
+        table: {
+          head: ['They ask you questions', 'They want to search you'],
+          rows: [
+            ['You don\'t have to answer', 'You can\'t refuse, if they have good reasons'],
+            ['Staying quiet isn\'t a reason to arrest you, by itself', 'It isn\'t an arrest'],
+            ['You can ask if you\'re free to go', 'You can ask for a copy of the record'],
+          ],
+        },
+      },
+      {
+        heading: 'Before a search, they have to tell you',
+        items: ['Their name and police station.', 'What they expect to find.', 'Why they want to search you.', 'The law that lets them.', 'How you can get a record of it.'],
+      },
+      {
+        heading: 'What keeps you safe',
+        points: [
+          { term: 'Keep your hands where they can see them.', text: 'Move slowly, and say what you\'re doing.' },
+          { term: 'Stay polite, even if they aren\'t.', text: 'You\'re not giving in. You\'re keeping the record on your side.' },
+          { term: 'Remember the details.', text: 'The time, the place, and the number on their shoulder.' },
+        ],
+        after: 'This is the law in England and Wales. Scotland and Northern Ireland have their own.',
+      },
+    ],
+    habit: { name: 'Three questions', text: 'I\'ll learn three questions: "Why?", "Am I free to go?" and "Can I have a copy of the record?"' },
+  },
+  'law/arrest': {
+    opener: ['Being arrested doesn\'t mean that you\'re guilty. It means they want to ask you about something.', 'You have rights from the first minute.'],
+    sections: [
+      {
+        heading: 'At the police station, you can',
+        items: ['Have a solicitor, for free.', 'Have somebody told where you are.', 'See a doctor or a nurse, if you feel ill.', 'Read the rules that the police have to follow.', 'Have an interpreter.'],
+      },
+      {
+        heading: 'If you\'re under 18',
+        points: [
+          { term: 'An adult has to be there.', text: 'A parent, a carer, a relative, a social worker or a trained volunteer.' },
+          { term: 'You can talk to them in private.', text: 'They look after you. They can\'t give you legal advice, so you need the solicitor as well.' },
+          { term: 'You\'re kept away from adults.', text: 'You should never share a cell with one.' },
+        ],
+      },
+      {
+        heading: 'The words they\'ll say',
+        text: 'You can stay quiet. But if you leave something out now, and bring it up later in court, it can count against you. That\'s why you ask for the solicitor first. They know when to speak, and when not to.',
+        after: 'They can usually keep you for up to 24 hours. Then they have to charge you or let you go. This is for England and Wales.',
+      },
+    ],
+    habit: { name: 'One sentence', text: 'I\'ll remember one sentence: "I\'d like the duty solicitor, please."' },
+  },
+  'law/voice': {
+    opener: ['Voting is one day. There are all the others too.', 'You can do most of this at any age.'],
+    sections: [
+      {
+        heading: 'Who decides what?',
+        table: {
+          head: ['About', 'Ask'],
+          rows: [
+            ['Bins, parks, libraries and many buses', 'Your local councillor'],
+            ['Laws, tax and the whole country', 'Your MP'],
+            ['Schools and hospitals in Scotland, Wales or Northern Ireland', 'Your MSP, MS or MLA'],
+            ['Your college or your job', 'A student or staff rep'],
+          ],
+        },
+      },
+      {
+        heading: 'A letter that works',
+        items: ['Where you live, so that they know you\'re one of theirs.', 'What has happened to you, in three sentences.', 'The one thing that you want them to do.', 'When you need an answer by.'],
+        ordered: true,
+      },
+      {
+        heading: 'A petition to Parliament',
+        points: [
+          { term: 'To start.', text: 'One clear thing that the government or Parliament can do, and five people who agree.' },
+          { term: '10,000 names.', text: 'The government has to answer.' },
+          { term: '100,000 names.', text: 'It may be talked about in Parliament.' },
+        ],
+        after: 'It stays open for six months.',
+      },
+    ],
+    habit: { name: 'One letter', text: 'This month, I\'ll write to one person about one thing that I\'d like to change.' },
+  },
+  // ---------------------------------------------------------------- planet
+  'planet/energy': {
+    opener: ['You pay for energy in units, and a unit is one kilowatt-hour.', 'Once you know that, a bill is easy to read.'],
+    sections: [
+      {
+        heading: 'What is a unit?',
+        text: 'It\'s 1,000 watts for one hour. Look for the watts on the label: 2,000 W is 2 kW. Then multiply it by the hours. A 2 kW heater for three hours uses 6 units.',
+        after: 'In January 2027, a unit of electricity was about 33p at most, if you pay by Direct Debit. The cap changes every three months.',
+      },
+      {
+        heading: 'Hot costs more',
+        table: {
+          head: ['Ten minutes of', 'Uses about'],
+          rows: [
+            ['An electric shower (9\u00a0kW)', '1.5 units'],
+            ['An oven or a dryer (2.5\u00a0kW)', '0.4 units'],
+            ['A TV (100\u00a0W)', '0.02 units'],
+            ['An LED bulb (9\u00a0W)', '0.0015 units'],
+          ],
+        },
+      },
+      {
+        heading: 'What\'s on the bill?',
+        points: [
+          { term: 'The unit rate.', text: 'What you pay for each unit that you use.' },
+          { term: 'The standing charge.', text: 'What you pay every day, even if you use nothing.' },
+          { term: 'The cap.', text: 'The most that they can charge for those two. It isn\'t a limit on your bill.' },
+        ],
+        after: 'That\'s how it works in England, Scotland and Wales. Northern Ireland has its own rules.',
+      },
+    ],
+    habit: { name: 'Watts times hours', text: 'Before I leave something on, I\'ll look at its label, and work out what an hour costs.' },
+  },
+  'planet/waste': {
+    opener: ['The best thing to do with something is to keep using it.', 'The bin is the last place for it, and not the first.'],
+    sections: [
+      {
+        heading: 'In this order',
+        ordered: true,
+        items: ['Can I keep it, or mend it?', 'Can I sell it, lend it or give it away?', 'Can I recycle it?', 'Only then, the bin.'],
+      },
+      {
+        heading: 'What goes where?',
+        table: {
+          head: ['You have', 'Put it'],
+          rows: [
+            ['Paper, card, tins, bottles and jars', 'In the recycling'],
+            ['Food', 'In the food waste'],
+            ['Batteries, vapes, chargers and earbuds', 'Back to a shop, or at a recycling point'],
+            ['A drinking glass or a mirror', 'In the rubbish, wrapped up. It isn\'t the same glass as a jar.'],
+            ['Plastic marked "compostable"', 'Wherever your council says'],
+          ],
+        },
+        after: 'This is for England. Each council has a page that tells you more.',
+      },
+      {
+        heading: 'Why not batteries?',
+        text: 'If one is crushed in a lorry, it can start a fire. Any shop that sells vapes has to take old ones back.',
+      },
+    ],
+    habit: { name: 'The battery bag', text: 'I\'ll keep one bag for dead batteries and old cables, and take it with me when I go shopping.' },
+  },
+  'planet/climate': {
+    opener: ['The world is getting warmer, and people are the cause.', 'That\'s settled. What we do about it isn\'t.'],
+    sections: [
+      {
+        heading: 'What\'s happening?',
+        points: [
+          { term: 'We burn coal, oil and gas.', text: 'That puts carbon dioxide in the air.' },
+          { term: 'It acts like a blanket.', text: 'It keeps in heat that would have gone back to space.' },
+          { term: 'The world warms up.', text: 'By more than 1 °C so far. It means more heatwaves, heavier rain and higher seas.' },
+        ],
+      },
+      {
+        heading: 'Some choices are bigger than others',
+        table: {
+          head: ['Going one kilometre', 'Makes about'],
+          rows: [
+            ['By train in the UK', '31 g'],
+            ['In a petrol car, on your own', '162 g'],
+            ['On a flight inside the UK', '229 g'],
+          ],
+        },
+        after: 'With food, what you eat matters far more than how far it came.',
+      },
+      {
+        heading: 'If it feels like too much',
+        items: ['Feeling worried makes sense. You\'re paying attention.', 'Stop the videos for today.', 'Pick one thing, and do it with someone.', 'If the worry doesn\'t go away, talk to somebody you trust.'],
+      },
+    ],
+    habit: { name: 'One thing, with someone', text: 'This month, I\'ll do one thing for the climate with somebody else.' },
+  },
+};

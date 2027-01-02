@@ -251,7 +251,9 @@ device.
 completion. Per scenario, they see the good-call rate and the most-chosen weaker
 answer, but only once at least 5 pupils have answered, so no one can be singled
 out. Nothing is ranked. Individual answers are shown only if the school turns that
-on.
+on, and never for private modules (mental health, sex, being LGBT+ and the like, in
+`apps/good-call/src/lib/private.ts`), which are left out of the results altogether
+until at least 5 pupils have answered.
 
 **The coach.** It's switched off on the server for now: without `COACH=on`, no
 school can switch it on and its routes answer 403 `coach_unavailable`. With it on,

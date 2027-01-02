@@ -1,0 +1,21 @@
+set: lgbt
+category: telling
+order: 3
+minAge: 13
+title: "She's called Ellie now"
+topic: "Names"
+draft: false
+scene: school
+situation: "Somebody in your year has come back after the summer with a new name, and says that they're trans. You keep getting the name wrong."
+question: "What is the best call?"
+options:
+  - text: "Put it right, say sorry once, and carry on."
+    call: best
+    why: "\"Sorry, Ellie.\" That's enough. People can tell the difference between a slip and doing it on purpose."
+  - text: "Say sorry for ages, and explain how hard it is."
+    call: okay
+    why: "You feel bad, and that's because you care. But now they have to make you feel better, in front of everybody."
+  - text: "Keep using the old name. You didn't agree to this."
+    call: risky
+    why: "People don't all agree about sex and gender, and you can have your own view. Calling somebody a name that they've asked you not to use, again and again, is unkind, and it can be bullying."
+principle: "You don't have to agree with somebody to be kind to them."

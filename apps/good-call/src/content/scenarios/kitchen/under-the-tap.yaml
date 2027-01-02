@@ -1,0 +1,21 @@
+set: kitchen
+category: cooking
+order: 2
+minAge: 13
+title: "Under the tap"
+topic: "Raw chicken"
+draft: false
+scene: kitchen
+situation: "Your housemate is holding raw chicken under the tap. \"It gets the germs off,\" they say."
+question: "What is the best call?"
+options:
+  - text: "Tell them it spreads the germs, and help them wipe everything down."
+    call: best
+    why: "Water splashes off the chicken, and on to the sink, the plates and you. Heat kills the germs. Hot, soapy water deals with the worktop."
+  - text: "Say nothing, and clean the sink yourself when they've gone."
+    call: okay
+    why: "The cleaning helps. They'll do it again tomorrow, when you aren't there."
+  - text: "Do the same with yours. It can't do any harm."
+    call: risky
+    why: "It can. It looks clean and does the opposite, and the salad by the sink gets the worst of it."
+principle: "Don't wash raw chicken. Cooking is what makes it safe."

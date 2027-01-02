@@ -1,0 +1,21 @@
+set: health
+category: pharmacy
+order: 1
+minAge: 13
+title: "Nothing until next week"
+topic: "Pharmacists"
+draft: false
+scene: shop
+situation: "Your sister is 15. Her ear has hurt since yesterday, and the surgery has no appointments until next week."
+question: "What is the best call?"
+options:
+  - text: "Go to a pharmacy with her today, after school."
+    call: best
+    why: "In England, a pharmacist can treat earache for anyone from 1 to 17, with medicine if they need it. They do sore throats and infected insect bites too. You don't have to book."
+  - text: "Take the appointment next week, and tell her to put up with it until then."
+    call: okay
+    why: "Keep it if you like, in case it doesn't clear up. But that's a week of earache that she may not need to have."
+  - text: "Use up the ear drops your brother had last year."
+    call: risky
+    why: "They were for his ear, and maybe for something else. Old drops can be out of date, and some are harmful if there is a hole in the eardrum."
+principle: "For lots of everyday illnesses, ask at a pharmacy first."

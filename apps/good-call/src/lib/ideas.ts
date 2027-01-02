@@ -29,6 +29,13 @@ export const IDEAS = [
   'apprenticeship',
   'renting a flat',
   'using AI well',
+  'seeing a doctor',
+  'passport',
+  'stop and search',
+  'toothache',
+  'cover letter',
+  'credit score',
+  'climate change',
 ];
 
 /** How many go by before it rests. */

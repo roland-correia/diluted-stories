@@ -184,6 +184,16 @@ export const stages: Stage[] = [
     changed: 'Driving is now a space of its own. It covers the whole theory test, every sign, crossing and signal, staying calm, and what a car costs to keep. In the garage, you tap a part of a car to zoom in and see how it works. Four new games are about hazards, who goes first, faults and money.',
     why: 'Learning answers by heart can get you through a test, but not past a ball that rolls into the road. So each rule comes with its reason, in short steps, and one thing at a time. The road only moves when you start it, and it can be a set of still pictures instead. A good garage is easier to talk to when you know what the part is for.',
   },
+  {
+    date: '2027-01-01',
+    title: 'Living, and what people look for',
+    shots: [
+      { file: 'm20-living', alt: 'The Living space, with groups for health, the kitchen, the house, travel, the law and the planet, and a list of health modules.' },
+      { file: 'm20-stories', alt: 'The Stories game: somebody wakes up with a sore throat, has nine out of ten energy, and has three choices.' },
+    ],
+    changed: 'A new space, Living: doctors, dentists, cooking, a safe home, travel, the police, energy bills and the climate. Career now covers CVs, cover letters, first days, pay rises and leaving. Equality now covers sexism, faith, and being LGBT+. Three new games are about a week that turns on what you choose, food dates, and what things cost to run.',
+    why: 'We typed about 250 everyday searches into Good Call, and nearly a third found nothing. Those gaps became the plan. In Stories, one choice changes the next day, because that is how it goes in real life. Searches about danger at home now show the right helpline first.',
+  },
 ];
 
 export const lessons: { title: string; text: string }[] = [

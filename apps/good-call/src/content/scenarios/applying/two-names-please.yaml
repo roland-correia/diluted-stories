@@ -1,0 +1,21 @@
+set: applying
+category: references
+order: 1
+minAge: 13
+title: "Two names, please"
+topic: "Who can speak for you"
+draft: false
+scene: school
+situation: "A form asks for two people who can say what you're like. You've never had a job."
+question: "What is the best call?"
+options:
+  - text: "Put your nan. Nobody knows you better."
+    call: okay
+    why: "That's true. But most employers want somebody who isn't family. A neighbour that you've helped would be better."
+  - text: "Put your friend's mum, and say that you worked for her."
+    call: risky
+    why: "Now two people have to keep up the same story. It falls apart at the first question."
+  - text: "Ask a teacher and your coach if they'd do it."
+    call: best
+    why: "Anybody who has seen you work hard or turn up on time counts. Ask first, and tell them about the job, so that the call isn't a surprise."
+principle: "Ask them before you write their name."

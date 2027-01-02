@@ -1,0 +1,21 @@
+set: kitchen
+category: dates
+order: 3
+minAge: 13
+title: "Nine o'clock tonight"
+topic: "Freezing"
+draft: false
+scene: kitchen
+situation: "It's nine in the evening. You have two chicken breasts with today as the use-by date, and you've just eaten."
+question: "What is the best call?"
+options:
+  - text: "Cook them now, and have them over the next few days."
+    call: okay
+    why: "Cooking them tonight works. Cool them, put them in the fridge, and eat them within two days. \"The next few\" is a bit too long."
+  - text: "Leave them in the fridge, and have them tomorrow night."
+    call: risky
+    why: "It's only one day, and it's the day that counts. Tonight you still have two good choices. Tomorrow you have none."
+  - text: "Freeze them now, with the date on the bag."
+    call: best
+    why: "You can freeze food until midnight on its use-by date. Let it thaw in the fridge when you want it, and cook it within 24 hours."
+principle: "You can freeze food right up to midnight on its use-by date."

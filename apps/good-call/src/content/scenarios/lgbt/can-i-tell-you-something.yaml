@@ -1,0 +1,21 @@
+set: lgbt
+category: telling
+order: 1
+minAge: 13
+title: "Can I tell you something?"
+topic: "When a friend tells you"
+draft: false
+scene: bedroom
+situation: "Your friend goes quiet, and then says, \"I think I'm gay.\""
+question: "What is the best call?"
+options:
+  - text: "Say, \"I know. I've always known!\""
+    call: okay
+    why: "You mean that it's no big deal. But it took them a lot to say it, and you've just made it about what you knew."
+  - text: "Say, \"Thank you for telling me. How are you feeling?\""
+    call: best
+    why: "It tells them that nothing's changed, and that you're listening. Then ask, \"Who else knows?\" so that you don't tell anyone by mistake."
+  - text: "Say, \"Are you sure? It may only be a phase that you're in.\""
+    call: risky
+    why: "They've probably asked themselves that for months. What they'll hear is that you don't believe them."
+principle: "Thank them. Then listen."

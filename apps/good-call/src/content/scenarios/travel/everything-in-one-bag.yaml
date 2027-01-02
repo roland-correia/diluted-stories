@@ -1,0 +1,21 @@
+set: travel
+category: abroad
+order: 1
+minAge: 13
+title: "Everything in one bag"
+topic: "Theft"
+draft: false
+scene: street
+situation: "You're in Rome. Your bag has gone, with your passport, your bank card and your phone in it."
+question: "What is the best call?"
+options:
+  - text: "Borrow a phone, block your card, and sort the rest out at home."
+    call: okay
+    why: "Blocking the card fast is right. But you can't fly home without a passport or an emergency one, and the police report has to come from there."
+  - text: "Go to the airport, and explain what has happened."
+    call: risky
+    why: "They can't let you on without a travel document. You'd have lost a day, and you'd be miles from anyone who can give you one."
+  - text: "Go to the police and ask for a report. Then ring your bank and the British embassy."
+    call: best
+    why: "Your insurer will ask for the police report. The bank can block your card. The embassy can help you get an emergency travel document to fly home with."
+principle: "Police report, bank, embassy. In that order, and today."

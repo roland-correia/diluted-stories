@@ -20,6 +20,7 @@ const stopping = await lib('games/stopping.ts');
 const signs = await lib('games/signs.ts');
 const hazards = await lib('games/hazards.ts');
 const driving = await lib('driving/garage.ts');
+const st = await lib('games/stories.ts');
 const { wagesOn } = await lib('wages.ts');
 
 // The word games are given their words before they start, as the pages and the app do.
@@ -520,6 +521,148 @@ test('code: run line by line, every program gives the answer that is marked righ
   }
 });
 
+test('watts: every sum is right when it is worked out again from the words', () => {
+  const pence = (text: string) => (text.startsWith('£') ? Math.round(Number(text.slice(1).replace(/,/g, '')) * 100) : Number(text.replace('p', '')));
+  const number = (text: string) => Number(text.replace(/,/g, ''));
+  const minutes = (text: string) => (/minute/.test(text) ? parseFloat(text) : parseFloat(text) * 60);
+  for (const q of made('watts', 300)) {
+    const said = q.scene.join(' ');
+    const [right, ...more] = rightOf(q);
+    assert.ok(right && more.length === 0 && q.options.length === 4, `${q.id}: ${q.options.map((o: any) => o.text)}`);
+    assert.doesNotMatch([said, q.ask, ...q.method, ...q.options.flatMap((o: any) => [o.text, o.why])].join(' '), /(?<![\d.])1 units|\ba oven|\d\.\d{4,}|NaN|undefined/, q.id);
+    const all = [...said.matchAll(/([\d,]+)\sW\b/g)].map((m) => number(m[1]));
+    const price = Number(said.match(/(\d+)p a unit|at (\d+)p each|A unit is (\d+)p/)?.slice(1).find(Boolean));
+    const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-6, `${q.id}: ${a}, not ${b}. ${said}`);
+    if (q.skill === 'units') near(number(right.text), (all[0] * Number(said.match(/for (\d+) hours/)![1])) / 1000);
+    if (q.skill === 'cost') near(pence(right.text), ((all[0] * minutes(said.match(/is on for ([\d.]+ \w+)/)![1])) / 60_000) * price);
+    if (q.skill === 'most') {
+      const used = q.table.rows.map(([name, w, time]: string[]) => [name, (number(w) * minutes(time)) / 60]);
+      used.sort((a: any, b: any) => b[1] - a[1]);
+      assert.equal(right.text, used[0][0], q.id);
+      assert.ok(used[1][1] <= used[0][1] * 0.8 + 1e-9, `${q.id}: too close to call`);
+    }
+    if (q.skill === 'habit') {
+      const days = Number(q.ask.match(/in (\d+) days/)![1]);
+      const cut = said.match(/for (\d+) minutes a day\. You cut it to (\d+)/);
+      near(pence(right.text), ((all[0] * (cut ? Number(cut[1]) - Number(cut[2]) : minutes(said.match(/on for ([\d.]+ \w+) a day/)![1]))) / 60_000) * price * days);
+    }
+    if (q.skill === 'bill') {
+      const [standing, days] = said.match(/(\d+)p a day, for (\d+) days/)!.slice(1).map(Number);
+      const read = said.match(/said ([\d,]+)\. Today, it says ([\d,]+)/);
+      const n = read ? number(read[2]) - number(read[1]) : Number(said.match(/used (\d+) units/)![1]);
+      near(pence(right.text), n * price + standing * days);
+    }
+    if (q.skill === 'swap') {
+      const month = ((all[0] - all[1]) * Number(said.match(/for (\d+) hours/)![1]) * 30 * price) / 1000;
+      near(Number(right.text), pence(said.match(/costs (£[\d.,]*\d)/)![1]) / month);
+    }
+  }
+});
+
+test('fridge: right when worked out again from the dates on screen', () => {
+  const DAY = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const since = (from: string, to: string) => (DAY.indexOf(to) - DAY.indexOf(from) + 7) % 7;
+  const WIDE = ['one', 'two', 'three', 'four', 'five'];
+  const seen: Record<string, Set<string>> = {};
+  for (const q of made('fridge', 250)) {
+    const said = q.scene.join(' ');
+    const right = rightOf(q);
+    assert.equal(right.length, 1, q.id);
+    assert.ok(q.options.every((o: any) => o.why.length >= 15), `${q.id}: ${JSON.stringify(q.options)}`);
+    const answer = right[0].text;
+    const n = (pattern: RegExp) => Number(said.match(pattern)?.[1]);
+    const expect = (text: string) => assert.equal(answer, text, `${q.id}: ${said}`);
+    (seen[q.skill] ??= new Set()).add(answer);
+    if (q.skill === 'dates') {
+      const today = n(/It is (?:the evening of )?(\d+)/);
+      if (/best before/.test(said)) expect('Eat it');
+      else {
+        const by = n(/use by(?: date of)? (\d+)/);
+        if (by < today) expect('Bin it');
+        else if (/out tomorrow/.test(said)) expect('Freeze it today');
+        else assert.ok(['Eat it', 'Cook it'].includes(answer) && by > today, q.id);
+      }
+    }
+    if (q.skill === 'leftovers') {
+      const [today, cooked] = [said.match(/It is (\w+) evening/)?.[1], said.match(/on (\w+) evening/)?.[1]];
+      const days = today && cooked ? since(cooked, today) : 0;
+      if (/all night|heated it all up/.test(said)) expect('Bin it');
+      else if (/away until/.test(said)) expect('Freeze it today');
+      else expect(days > (/rice/.test(said) ? 1 : 2) ? 'Bin it' : 'Eat it');
+    }
+    if (q.skill === 'opened') {
+      const useBy = n(/Use by (\d+)/);
+      const open = n(/open(?:ed)? it on (\d+)/);
+      const last = Math.min(useBy, open + WIDE.indexOf(said.match(/within (\w+) days/)![1]) + 1);
+      if (q.level === 3) assert.equal(Number(answer.split(' ')[0]), last, q.id);
+      else expect(n(/Today is (\d+)/) <= last ? 'Eat it' : 'Bin it');
+      if (q.level === 3) assert.equal(q.options.length, 4, q.id);
+    }
+    if (q.skill === 'first') {
+      const today = n(/It is (\d+)/);
+      const last = q.table.rows.map(([, label]: string[]) => {
+        const d = Number(label.match(/\d+/)![0]);
+        return /Use by/.test(label) ? d : /made/.test(label) ? d + 2 : /Opened/.test(label) ? d + WIDE.indexOf(label.match(/within (\w+) days/)![1]) + 1 : 99;
+      });
+      assert.ok(last.every((d: number) => d >= today), `${q.id}: something is already past its day`);
+      assert.equal(last.filter((d: number) => d === Math.min(...last)).length, 1, q.id);
+      expect(q.table.rows[last.indexOf(Math.min(...last))][0]);
+    }
+  }
+  // No answer is always right.
+  for (const [skill, answers] of Object.entries(seen)) assert.ok(answers.size >= 2, `${skill}: ${[...answers]}`);
+});
+
+test('stories: every way through is five turns long, makes sense with what is left, and has an end', () => {
+  assert.ok([1, 2, 3].every((level) => st.stories.filter((s: any) => s.level === level).length >= 2));
+  for (const story of st.stories) {
+    const visited = new Set<string>();
+    const endings = new Set<string>();
+    let ways = 0;
+    const walk = (so: any, q: any, turns: number, used: string[]) => {
+      visited.add(q.id);
+      assert.ok(!used.includes(q.id), `${q.id} comes round twice`);
+      assert.equal(q.scene.length, 1);
+      for (const call of ['best', 'okay', 'risky']) {
+        const next = st.onward(so, q.id, call);
+        assert.ok(next.so.left >= 0 && Number.isInteger(next.so.left), `${q.id} ${call}: ${next.so.left}`);
+        if (next.next) walk(next.so, next.next, turns + 1, [...used, q.id]);
+        else {
+          ways += 1;
+          assert.equal(turns, 5, `${story.id}: ${[...used, q.id].join(' > ')}`);
+          endings.add(st.endingOf(next.so).title);
+        }
+      }
+    };
+    const start = st.storiesBank.find((q: any) => q.starts && q.id.startsWith(`stories-${story.id}-`));
+    walk(st.beginning(start.id), start, 1, []);
+    assert.equal(ways, 3 ** 5, story.id);
+    assert.equal(visited.size, story.turns.length, `${story.id}: a turn that nobody reaches`);
+    assert.equal(endings.size, new Set(story.ends.map((e: any) => e.title)).size, `${story.id}: an end that nobody reaches: ${[...endings]}`);
+  }
+});
+
+test('stories: what you choose decides what comes next, in a round', () => {
+  for (const call of ['best', 'okay', 'risky']) {
+    let record = p.emptyGames();
+    const round = new p.Round('stories', record, today, 's');
+    const ids: string[] = [];
+    for (let q = round.next(record); q; q = round.next(record)) {
+      ids.push(q.id);
+      assert.equal(round.ending, undefined, 'no ending before the end');
+      const choice = q.options.findIndex((o: any) => o.call === call);
+      const f = p.explain(q, { choice });
+      record = round.answer(record, f.right, f.call).record;
+    }
+    assert.equal(ids.length, 5);
+    assert.equal(new Set(ids.map((id) => id.split('-')[1])).size, 1, 'one story');
+    assert.ok(round.ending!.title && round.ending!.text);
+    // The next round tells the other story at the same level, or a harder one.
+    const again = new p.Round('stories', record, today, 't');
+    assert.notEqual(again.next(record).id.split('-')[1], ids[0].split('-')[1]);
+  }
+});
+
 test('signs: every picture is ours, said in words, and mixed up with signs that mean something else', () => {
   const byId = new Map(signs.signs.map((s: any) => [s.id, s]));
   assert.equal(byId.size, signs.signs.length);
@@ -652,7 +795,7 @@ test('written questions: ids are unique, one best answer, and every option has a
     }
   }
   // The best answer is not always in the same place.
-  for (const game of ['customers', 'emails', 'signals', 'safety', 'fairness', 'reframe', 'founder', 'labels', 'headlines', 'theory', 'signs', 'pitch', 'priority', 'repairs', 'hazards']) {
+  for (const game of ['customers', 'emails', 'signals', 'safety', 'fairness', 'reframe', 'founder', 'labels', 'headlines', 'theory', 'signs', 'pitch', 'priority', 'repairs', 'hazards', 'stories']) {
     const choices = g.written[game].flatMap((w: any) => ['a', 'b', 'c', 'd', 'e', 'f'].map((s) => w.build(s))).filter((q: any) => q.kind === 'choice');
     const at = [0, 1, 2].map((i) => choices.filter((q: any) => q.options[i].call === 'best').length);
     assert.ok(Math.min(...at) > choices.length / 6, `${game}: best answers by place: ${at}`);
@@ -785,7 +928,7 @@ test('a round: misses come back, written questions do not repeat until all are s
       assert.ok(ids.length < 12);
     }
     assert.equal(ids.length, round.length, game.id);
-    assert.equal(ids.length, game.round + (['customers', 'rota'].includes(game.id) ? 0 : 1), game.id);
+    assert.equal(ids.length, game.round + (['customers', 'rota', 'stories'].includes(game.id) ? 0 : 1), game.id);
     assert.equal(new Set(ids).size, ids.length, `${game.id} repeated a question: ${ids}`);
   }
   // Reading has 36 questions: seven rounds of five are all different.

@@ -1,0 +1,21 @@
+set: progress
+category: leading
+order: 2
+minAge: 13
+title: "You're the captain"
+topic: "Leading your friends"
+draft: false
+scene: park
+situation: "You've been made captain of the team that you play in. Most of your friends are on it."
+question: "What is the best call?"
+options:
+  - text: "Pick your friends first. They'd do it for you."
+    call: risky
+    why: "The others see it straight away, and stop trying. Your friends don't get better either."
+  - text: "Carry on as before, and hope that it works out."
+    call: okay
+    why: "Nobody likes a friend who changes overnight. But the first time you have to say no, it'll come as a shock."
+  - text: "Tell them what will change, and what won't."
+    call: best
+    why: "\"I still want to go for chips. I'll also be the one who picks the team, and I'll be fair.\" Said early, it saves ten arguments."
+principle: "Say it before you need it."

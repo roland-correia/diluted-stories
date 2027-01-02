@@ -1,0 +1,21 @@
+set: kitchen
+category: storing
+order: 3
+minAge: 13
+title: "Nine degrees"
+topic: "Fridges"
+draft: false
+scene: kitchen
+situation: "Your flat's fridge feels a bit warm. You put a thermometer in it, and it says 9°C. Nothing smells bad."
+question: "What is the best call?"
+options:
+  - text: "Turn it down, and look at the thermometer again tomorrow."
+    call: best
+    why: "It should be between 0 and 5°C. In the meantime, don't trust meat or ready meals that have been sitting at 9. If it won't go lower, tell your landlord."
+  - text: "Eat the meat and the milk first, before they go off."
+    call: okay
+    why: "It sounds sensible. But those are the foods that get risky first in a warm fridge, and you can't tell by looking."
+  - text: "Leave it. You'd smell it if anything had gone bad."
+    call: risky
+    why: "You can't smell the germs that make you ill. Food that smells fine can still be the problem."
+principle: "A fridge should be 5°C or colder."

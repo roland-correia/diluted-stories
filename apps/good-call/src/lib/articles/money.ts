@@ -240,6 +240,7 @@ export const money: Article[] = [
     icon: 'paper',
     title: 'Your first payslip, and where the money went',
     summary: 'Your pay before anything comes off is called gross. What reaches your bank is called net. The lines in between are mostly tax, National Insurance and a pension.',
+    also: 'national insurance pension tax code',
     spaces: ['money', 'work'],
     minAge: 16,
     published: day,
@@ -665,5 +666,53 @@ export const money: Article[] = [
       { name: 'Financial Conduct Authority: ScamSmart', url: 'https://www.fca.org.uk/scamsmart' },
     ],
     module: 'scams/impostors',
+  },
+  {
+    id: 'what-is-on-your-credit-file',
+    icon: 'lens',
+    title: 'What is on your credit file, and how to see it for free',
+    summary: 'Three companies keep a record of how you borrow. Here is what is in it, what isn\'t, and how to put a mistake right.',
+    spaces: ['money'],
+    minAge: 16,
+    published: '2027-01-01',
+    checked: '2027-01-01',
+    parts: [
+      {
+        heading: 'What it is',
+        text: ['When you ask for a loan, a card or a phone contract, they want to know if you\'re likely to pay. So they look at a file about you. Three companies keep them in the UK: Experian, Equifax and TransUnion.'],
+      },
+      {
+        heading: 'What is in it',
+        list: ['Where you\'re registered to vote.', 'Your accounts, and if you\'ve paid on time.', 'Court judgments about money, and bankruptcy.', 'People you share an account or a loan with.', 'Who has looked at your file in the last 12 months.', 'A warning, if somebody has used your name for fraud.'],
+        after: 'Most of it stays for six years.',
+      },
+      {
+        heading: 'There isn\'t one score',
+        text: ['Each lender gives you points in its own way, and won\'t tell you how many you got. The number in an app is that company\'s own guess. So one lender can say no, and the next can say yes.'],
+      },
+      {
+        heading: 'See it for free',
+        text: ['Ask each of the three for your "statutory credit report". By law, it\'s free. They may try to sell you something bigger, or offer a free trial. If you start one, put the day that it ends in your phone, or you could be charged.'],
+      },
+      {
+        heading: 'If something is wrong',
+        dos: ['Write to the company that keeps the file, and ask them to change it.', 'Add a note that explains what happened, if it\'s true but there\'s more to say.', 'Ask the lender that said no which company it used.'],
+        donts: ['Pay somebody to "clean" it. You can do it all yourself, and nobody can take off what\'s true.', 'Apply to lots of places to see who says yes. Each one may leave a mark.'],
+      },
+      {
+        heading: 'If you have no file yet',
+        text: ['That\'s normal at 18, and it isn\'t a bad mark. Register to vote, pay your phone bill on time, and give it a year. Don\'t borrow money that you don\'t need just to build it up.'],
+      },
+      {
+        heading: 'If you\'re behind',
+        text: ['Talk to somebody before you borrow more. StepChange is free, on 0800 138 1111.'],
+      },
+    ],
+    sources: [
+      { name: 'Citizens Advice: How lenders decide whether to give you credit', url: 'https://www.citizensadvice.org.uk/debt-and-money/borrowing-money/how-lenders-decide-whether-to-give-you-credit/' },
+      { name: 'GOV.UK: Register to vote', url: 'https://www.gov.uk/register-to-vote' },
+      { name: 'StepChange: Free debt advice', url: 'https://www.stepchange.org/' },
+    ],
+    module: 'budgeting/credit',
   },
 ];

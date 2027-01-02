@@ -1,0 +1,21 @@
+set: progress
+category: leading
+order: 1
+minAge: 13
+title: "One of five"
+topic: "Somebody who does nothing"
+draft: false
+scene: school
+situation: "There are five of you in the group. One of you has done nothing, and it's due on Friday."
+question: "What is the best call?"
+options:
+  - text: "Ask them if they're OK, and give them one small job with a day on it."
+    call: best
+    why: "People often do nothing because they don't know where to start, or something is wrong. One clear job fixes the first, and asking finds the second."
+  - text: "Tell the person in charge now."
+    call: okay
+    why: "You may have to. Try asking first, as it's the first question that they'll have for you."
+  - text: "Say nothing, and leave their name off."
+    call: risky
+    why: "It's a surprise at the worst moment. They may say that nobody told them what to do, and they may be right."
+principle: "Give people a job that they can start today."

@@ -1,0 +1,21 @@
+set: travel
+category: cover
+order: 1
+minAge: 13
+title: "It's only a week"
+topic: "Insurance"
+draft: false
+scene: cafe
+situation: "You've booked a week in Greece with your friends for £300. Insurance would be another £12. \"I've got a health card,\" says Ade."
+question: "What is the best call?"
+options:
+  - text: "Get the health card, and buy insurance at the airport."
+    call: okay
+    why: "Get the card, as it's free from the NHS. If you buy insurance today, it usually covers you if you're too ill to go as well."
+  - text: "Leave it. You're all young, and it's only seven days."
+    call: risky
+    why: "Broken legs don't care how long you're there. Being young saves you money on the insurance, and not on the hospital."
+  - text: "Buy it today. The card doesn't bring you home."
+    call: best
+    why: "The free health card gets you treated like somebody who lives there. It doesn't pay for private hospitals or a flight home. A serious accident there can cost £80,000."
+principle: "Buy insurance on the day you book, and not the day you go."

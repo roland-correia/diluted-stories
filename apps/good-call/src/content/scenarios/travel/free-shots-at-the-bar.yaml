@@ -1,0 +1,21 @@
+set: travel
+category: abroad
+order: 2
+minAge: 13
+title: "Free shots at the bar"
+topic: "Drinks"
+draft: false
+scene: bar
+situation: "At the beach bar, a man is pouring free shots from a bottle with no label."
+question: "What is the best call?"
+options:
+  - text: "Have one. Everybody else has, and they look fine."
+    call: risky
+    why: "It can take hours before anybody feels ill, and it looks like a hangover at first. \"They look fine\" tells you nothing yet."
+  - text: "Say no thanks, and have something from a sealed bottle."
+    call: best
+    why: "In some places, home-made spirits have methanol in them. It can blind or kill you, and you can't taste it. Free and no label is the warning."
+  - text: "Take one to be polite, and leave it on the table."
+    call: okay
+    why: "You're safe, and nobody's offended. Tell your friends why, or they'll drink theirs, and maybe yours."
+principle: "If you don't know what's in it, don't drink it."

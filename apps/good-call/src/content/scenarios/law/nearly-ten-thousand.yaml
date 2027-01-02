@@ -1,0 +1,21 @@
+set: law
+category: voice
+order: 2
+minAge: 13
+title: "Nearly ten thousand"
+topic: "Petitions"
+draft: false
+scene: desk
+situation: "Your petition on the Parliament website has 9,400 names, and three weeks to go."
+question: "What is the best call?"
+options:
+  - text: "Ask five groups who care about it to share it this week."
+    call: best
+    why: "At 10,000, the government has to reply in writing. People who care already will sign and pass it on, and you only need 600 more."
+  - text: "Let it run. It's nearly there."
+    call: okay
+    why: "It might get there. Most petitions slow right down at the end, and when six months are up, it closes for good."
+  - text: "Sign it again from your other email addresses."
+    call: risky
+    why: "Each person can sign once. If extra names are found, people will doubt the real ones as well."
+principle: "10,000 names gets an answer. 100,000 may get a debate."

@@ -1,0 +1,21 @@
+set: planet
+category: climate
+order: 1
+minAge: 13
+title: "So much for warming"
+topic: "Weather and climate"
+draft: false
+scene: living
+situation: "It's the coldest week in years. \"So much for global warming,\" says your uncle."
+question: "What is the best call?"
+options:
+  - text: "\"That's the weather. Climate is what it does over 30 years.\""
+    call: best
+    why: "One cold week is a page, and climate is the whole book. The world is already more than 1 °C warmer than it was before we burned coal, oil and gas."
+  - text: "\"Only an idiot would say that.\""
+    call: risky
+    why: "Now it's about him, and not about the weather. Nobody has ever changed their mind because they were called a name."
+  - text: "Let it go. It's a joke."
+    call: okay
+    why: "Sometimes that's right. If he means it, one friendly sentence is enough."
+principle: "Weather is today. Climate is 30 years."

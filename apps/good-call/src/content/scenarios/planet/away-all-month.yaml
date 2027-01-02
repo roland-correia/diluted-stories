@@ -1,0 +1,21 @@
+set: planet
+category: energy
+order: 3
+minAge: 16
+title: "Away all month"
+topic: "The standing charge"
+draft: false
+scene: bedroom
+situation: "Your friend was away all month, with everything switched off. There's still a bill."
+question: "What is the best call?"
+options:
+  - text: "Tell her to check the meter."
+    call: okay
+    why: "Always worth doing, as it shows if something was left on. It won't explain all of it, though."
+  - text: "Tell her not to pay. She wasn't even there."
+    call: risky
+    why: "She'd owe it, and the letters would start. Look at what it's for first."
+  - text: "Tell her to look for the standing charge."
+    call: best
+    why: "You pay it every day, even on a day when you use nothing. It keeps you connected. It's on every bill, next to the price of a unit."
+principle: "Read the two prices: one for each day, and one for each unit."

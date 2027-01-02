@@ -104,7 +104,7 @@ export function find<Item extends Findable>(query: string, all: readonly Item[])
   const joined = useful(query.replace(/(?<=\w)-(?=\w)/g, ''));
   if (joined.length < terms.length && joined.every((term) => all.some(({ words }) => has(words, term)))) terms = joined;
 
-  const trouble = needsHelp(query);
+  const trouble = Boolean(helpFor(query));
   let instead: string | undefined;
   if (!trouble && terms.some((term) => !all.some(({ words }) => has(words, term)))) {
     const vocabulary = [...new Set(all.flatMap(({ words }) => words.split(' ').filter((word) => word.length > 3)))];
@@ -148,16 +148,112 @@ const TROUBLE = [
   /\babus(?:e|ed|ing|ive)\b/,
   /\bassault/,
 ];
-export const needsHelp = (query: string): boolean => {
+/** Everyone is told these, whatever the trouble is. */
+const DANGER = "If you're in danger, call 999, or your own country's emergency number.";
+const ABROAD = 'Not in the UK? Find a free helpline near you at findahelpline.com.';
+
+export interface Help {
+  id: string;
+  title: string;
+  text: string[];
+}
+
+/**
+ * Who to call, for what was typed. The first that fits is shown, so the one for anything
+ * comes last. The numbers are from GOV.UK, the NHS and the helplines' own pages, read on
+ * 1 January 2027.
+ */
+const HELP: (Help & { when: RegExp[] })[] = [
+  {
+    id: 'home',
+    title: 'Help with abuse from a partner or family',
+    when: [
+      /\bdomestic (?:abuse|violence)\b/,
+      /\bcoerci(?:ve|on)\b/,
+      /\bcontrolling (?:partner|boyfriend|girlfriend|husband|wife|relationship|parents?|behaviou?r)\b/,
+      /\b(?:partner|boyfriend|girlfriend|husband|wife|ex|he|she) (?:is |keeps )?(?:control(?:s|ling)|threaten(?:s|ing)) me\b/,
+      /\babusive (?:partner|boyfriend|girlfriend|husband|wife|relationship|home|parents?)\b/,
+    ],
+    text: [
+      "If you're in danger, call 999. If you can't speak, press 55 on a mobile.",
+      'In England, the National Domestic Abuse Helpline is free, day or night, on 0808 2000 247. Scotland: 0800 027 1234. Wales: 0808 80 10 100. Northern Ireland: 0808 802 1414.',
+      "There is a line for men on 0808 801 0327, and one for LGBT+ people on 0800 999 5428. If you're under 19, Childline is free on 0800 1111.",
+      ABROAD,
+    ],
+  },
+  {
+    id: 'marriage',
+    title: 'Help with a forced marriage',
+    when: [/\bforced marriage\b/, /\bforc(?:e|ed|ing) (?:me |him |her |them )?(?:to marry|into (?:a )?marriage)\b/, /\bmade to marry\b/, /\bhonou?r (?:based|abuse|violence|killing)\b/],
+    text: [
+      "You choose who you marry, when, and whether you do. If you're in danger, call 999.",
+      "The Forced Marriage Unit gives free advice, and can help you to find somewhere safe. Call 020 7008 0151 on a weekday, or 020 7008 5000 at other times.",
+      "Already abroad? Call +44 20 7008 0151. If you're under 19 and in the UK, Childline is free on 0800 1111.",
+    ],
+  },
+  {
+    id: 'stalking',
+    title: 'Help with stalking',
+    when: [/\bstalk(?:ing|er|ers|ed|s)?\b/, /\b(?:following|watching|tracking) me\b/, /\bwont leave me alone\b/],
+    text: [
+      "Being followed, watched or messaged again and again is a crime. If you're in danger, call 999. If not, call the police on 101.",
+      'The National Stalking Helpline gives advice on weekdays, on 0808 802 0300.',
+      ABROAD,
+    ],
+  },
+  {
+    id: 'eating',
+    title: 'Help with eating',
+    when: [/\beating disorders?\b/, /\banorexi/, /\bbulimi/, /\bbinge ?eat/, /\barfid\b/, /\b(?:scared|afraid) (?:to eat|of (?:food|eating))\b/, /\bcant stop eating\b/, /\bstarv(?:e|ing) my ?self\b/],
+    text: [
+      "Anyone can have trouble with food, whatever they weigh. Most people can recover with treatment, so see a GP as soon as you can.",
+      'The charity Beat listens in confidence, on 0808 801 0677.',
+      'If you feel very ill, call 111, or 999 in an emergency.',
+      ABROAD,
+    ],
+  },
+  {
+    id: 'gangs',
+    title: 'Help with getting out',
+    when: [/\bcounty lines?\b/, /\bgangs?\b/, /\b(?:made|make|making|forced|forcing) me (?:to )?(?:sell|carry|deliver|hold)\b/, /^(?!.*\b(?:dog|cat|pet|hair)s?\b).*\bgroom(?:ed|ing|er)\b/, /\bexploit(?:ed|ing|ation)\b/],
+    text: [
+      "If someone is using you, it isn't your fault, and you can get out. If you're in danger, call 999.",
+      "Call or text Missing People on 116 000. It's free, and you don't have to give your name.",
+      "If you're under 19, Childline is free on 0800 1111.",
+      ABROAD,
+    ],
+  },
+  {
+    id: 'nowhere',
+    title: 'Somewhere to sleep tonight',
+    when: [/\bnowhere to (?:live|sleep|stay|go)\b/, /\bkick(?:ed|ing)? (?:me )?out\b/, /\bthrown out of (?:my )?home\b/, /\bsleeping rough\b/, /\brun(?:ning)? away\b/, /\bran away\b/, /\bhomeless(?:ness)?\b/],
+    text: [
+      "Tell your council today. They have a duty to help people who are homeless, or about to be. If you're in danger, call 999.",
+      "In England, Shelter's free line is open on weekdays, on 0808 800 4444. If you're 16 to 25, Centrepoint can help too, on 0808 800 0661.",
+      "Thinking of leaving home, or already away? Call or text Missing People on 116 000. It's free, and you don't have to give your name.",
+      ABROAD,
+    ],
+  },
+  {
+    id: 'gambling',
+    title: 'Help with gambling',
+    when: [/\bgambling (?:addiction|problems?|help)\b/, /\baddicted to (?:gambling|betting)\b/, /\bcant stop (?:gambling|betting)\b/],
+    text: ['The National Gambling Helpline is free, day or night, on 0808 8020 133. You can call about yourself or somebody else.', ABROAD],
+  },
+  {
+    id: 'now',
+    title: 'Talk to someone now',
+    when: TROUBLE,
+    text: [
+      DANGER,
+      'Samaritans listen for free, day or night, on 116 123. If you are under 19, Childline is free on 0800 1111.',
+      "If you can't talk out loud, text SHOUT to 85258.",
+      ABROAD,
+    ],
+  },
+];
+export const helpCards: Help[] = HELP;
+export const helpFor = (query: string): Help | undefined => {
   const text = split(query).join(' ');
-  return TROUBLE.some((pattern) => pattern.test(text));
-};
-export const HELP_NOW = {
-  title: 'Talk to someone now',
-  text: [
-    "If you're in danger, call 999, or your own country's emergency number.",
-    'Samaritans listen for free, day or night, on 116 123. If you are under 19, Childline is free on 0800 1111.',
-    "If you can't talk out loud, text SHOUT to 85258.",
-    'Not in the UK? Find a free helpline near you at findahelpline.com.',
-  ],
+  return HELP.find(({ when }) => when.some((pattern) => pattern.test(text)));
 };

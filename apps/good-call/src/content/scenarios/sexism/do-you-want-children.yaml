@@ -1,0 +1,21 @@
+set: sexism
+category: work
+order: 1
+minAge: 16
+title: "Do you want children?"
+topic: "At an interview"
+draft: false
+scene: meeting
+situation: "You're a woman of 24, at a job interview. They ask, \"Are you planning to have children soon?\""
+question: "What is the best call?"
+options:
+  - text: "Say no, whatever the truth is."
+    call: risky
+    why: "It may get you past the question. But now you've started with a lie, and they think that it's fine to ask."
+  - text: "Say, \"I'd rather not answer that one, if you don't mind.\""
+    call: okay
+    why: "You don't have to, and that's a clear way to say it. It can go quiet afterwards, so have the next sentence ready."
+  - text: "Ask, \"Is there something about the job that worries you?\""
+    call: best
+    why: "You've turned it back to the work, where it belongs. They can't turn you down because you might have a baby. Write down what they said, and when, in case you need it."
+principle: "Bring it back to the job."

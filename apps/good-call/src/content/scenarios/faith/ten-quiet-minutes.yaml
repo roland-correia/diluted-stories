@@ -1,0 +1,21 @@
+set: faith
+category: practice
+order: 3
+minAge: 13
+title: "Ten quiet minutes"
+topic: "Time to pray"
+draft: false
+scene: office
+situation: "You've just started a job, and you'd like to pray in the middle of the day. It takes about ten minutes."
+question: "What is the best call?"
+options:
+  - text: "Ask for it, and say how it could work."
+    call: best
+    why: "Try: \"Could I take ten minutes at one, and have a shorter lunch?\" They should think about it properly. If they say no, they need a good reason, and \"nobody else does\" isn't one."
+  - text: "Go off and do it without telling anyone."
+    call: risky
+    why: "Somebody will wonder where you are. It looks like you've got something to hide, when you haven't."
+  - text: "Wait until you get home, every day."
+    call: okay
+    why: "It's your choice, and some people do. Just don't decide that the answer's no before you've asked."
+principle: "Ask early, and bring a plan."

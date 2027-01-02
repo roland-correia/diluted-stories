@@ -124,7 +124,8 @@ to about keeping and using messages.
 Your teacher can see whether you've started, and how many in your class have
 finished each module. Your own answers are only shown to them as part of the
 whole class, and only when at least five pupils have answered, unless your school
-has chosen to let teachers see each pupil's answers.
+has chosen to let teachers see each pupil's answers. Answers about private things,
+like mental health, sex or being LGBT+, are never shown to them by name.
 
 We don't show ads, we don't track you, and we don't sell or share your data with
 anyone else. Your answers are never used to build a profile of you.

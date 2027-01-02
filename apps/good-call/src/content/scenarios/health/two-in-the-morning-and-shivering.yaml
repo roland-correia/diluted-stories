@@ -1,0 +1,21 @@
+set: health
+category: urgent
+order: 3
+minAge: 13
+title: "Shivering at two in the morning"
+topic: "111"
+draft: false
+scene: bedroom
+situation: "It's two in the morning. You have a high temperature, you're shivering, and you can't tell how serious it is. Your surgery opens at eight."
+question: "What is the best call?"
+options:
+  - text: "Describe it to a chatbot, and go by what it says."
+    call: risky
+    why: "It can't see you, and it can sound sure and be wrong. 111 is free, awake, and made for this."
+  - text: "Answer the questions on 111 online, or ring 111."
+    call: best
+    why: "They're open all night. They'll tell you to wait, to see someone, or to get help now. A stiff neck, a rash that doesn't fade when you press it, or confusion means 999."
+  - text: "Set an alarm for eight, and ring the surgery as soon as it opens."
+    call: okay
+    why: "That may turn out to be the right answer. 111 can tell you if six hours is safe to wait."
+principle: "Not sure how serious it is? That's what 111 is for."

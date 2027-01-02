@@ -6,11 +6,12 @@
 // The website and the app run this same code, so a game is the same on both.
 //   types.ts      what a question is made of
 //   patterns, numbers, checking, rota, budget, deals, payslip,
-//   odds, profit, charts, stopping, upkeep, trades, code         made fresh each time, from a seed
+//   odds, profit, charts, stopping, upkeep, trades, code, fridge, watts made fresh each time, from a seed
 //   reading, inbox, customers, interview, emails, detective,
 //   signals, fairness, safety, reframe, rescue, founder, labels,
 //   headlines, theory, signs, pitch, handover, priority,
 //   repairs, hazards                                             written, with a reason for every answer
+//   stories                                                      written, and each choice changes what comes next
 //   words                                                        the key words from the modules
 //   practice.ts   what to ask next, how hard, and what comes back
 //   record.ts     what is kept on the device
@@ -28,6 +29,8 @@ import { detectiveBank, detectiveSkills } from './detective';
 import { emailBank, emailSkills } from './emails';
 import { fairnessBank, fairnessSkills } from './fairness';
 import { founderBank, founderSkills } from './founder';
+import { wattLevels, wattSkills, makeWatts } from './watts';
+import { fridgeLevels, fridgeSkills, makeFridge } from './fridge';
 import { handoverBank, handoverSkills } from './handover';
 import { hazardsBank, hazardsSkills } from './hazards';
 import { headlinesBank, headlinesSkills } from './headlines';
@@ -51,6 +54,7 @@ import { safetyBank, safetySkills } from './safety';
 import { signalBank, signalSkills } from './signals';
 import { signQuestion, signs, signsSkills } from './signs';
 import { makeStopping, stoppingLevels, stoppingSkills } from './stopping';
+import { storiesBank, storySkills } from './stories';
 import { theoryBank, theorySkills } from './theory';
 import { makeTrade, tradesLevels, tradesSkills } from './trades';
 import type { ChoiceQuestion, GameId, Level, Question } from './types';
@@ -417,6 +421,68 @@ export const games: Game[] = [
   },
   words('wellbeing', WORDS_ICON),
 
+  // ---------------------------------------------------------------- living
+  {
+    id: 'stories',
+    name: 'Stories',
+    space: 'living',
+    added: '2027-01-01',
+    blurb: 'Five choices, and each one changes what happens next.',
+    why: 'In real life, one small choice leads to the next. Here you can take the wrong turn, and try it again.',
+    tips: ['There is usually more than one way through.', 'Look at what you have left before you choose.', 'Play it twice, and choose differently the second time.'],
+    module: 'health/urgent',
+    icon: '<circle cx="5.5" cy="12" r="2"/><path d="M7.5 12H11c3 0 2.5-5.5 5.5-5.5M11 12c3 0 2.5 5.5 5.5 5.5"/><circle cx="18.5" cy="6.5" r="2"/><circle cx="18.5" cy="17.5" r="2"/>',
+    skills: storySkills,
+    round: 5,
+    seconds: 60,
+    sources: [
+      { name: 'NHS, Meningitis', url: 'https://www.nhs.uk/conditions/meningitis/' },
+      { name: 'GOV.UK, Entry rules for Spain', url: 'https://www.gov.uk/foreign-travel-advice/spain/entry-requirements' },
+      { name: 'GOV.UK, Get a passport urgently', url: 'https://www.gov.uk/get-a-passport-urgently' },
+      { name: 'GOV.UK, Tenancy deposits', url: 'https://www.gov.uk/tenancy-deposit-protection' },
+      { name: 'Cifas, Money mules', url: 'https://www.cifas.org.uk/dont-be-fooled' },
+      { name: 'The Highway Code, rule 286', url: 'https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287' },
+    ],
+  },
+  {
+    id: 'fridge',
+    name: 'Fridge',
+    space: 'living',
+    added: '2027-01-01',
+    blurb: 'Eat it, freeze it or bin it?',
+    why: 'Knowing the dates stops you getting ill, and stops you throwing money away.',
+    tips: ['"Use by" is about safety. "Best before" isn\'t.', 'Your nose can\'t find the germs that make you ill.', 'Count the days from when it was cooked, opened or defrosted.'],
+    module: 'kitchen/dates',
+    icon: '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12M9 6v1.6M9 13v3"/>',
+    skills: fridgeSkills,
+    round: 6,
+    seconds: 45,
+    sources: [
+      { name: 'Food Standards Agency, Chilling, freezing and defrosting', url: 'https://www.gov.uk/government/publications/how-to-chill-freeze-and-defrost-food-safely/how-to-chill-freeze-and-defrost-food-safely' },
+      { name: 'Food Standards Agency, Cooking and leftovers', url: 'https://www.gov.uk/government/publications/cooking-your-food/cooking-your-food' },
+      { name: 'Food Standards Agency, Rice, dates and the sniff test', url: 'https://www.gov.uk/government/publications/home-food-fact-checker/home-food-fact-checker' },
+    ],
+  },
+  {
+    id: 'watts',
+    name: 'Watts',
+    space: 'living',
+    added: '2027-01-01',
+    blurb: 'What does it cost to leave it on?',
+    why: 'Once you can read a label and a bill, you know what to turn off first.',
+    tips: ['A unit is 1,000 watts for one hour.', 'Minutes first: 6 minutes is a tenth of an hour.', 'It takes both: a lot of watts, and a lot of time.'],
+    module: 'planet/energy',
+    icon: '<path d="M9 3.5V8M15 3.5V8M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v3.5"/>',
+    skills: wattSkills,
+    round: 6,
+    seconds: 60,
+    sources: [
+      { name: 'Ofgem, Energy price cap and standing charges explained', url: 'https://www.ofgem.gov.uk/information-consumers/energy-advice-households/energy-price-cap-explained' },
+      { name: 'Ofgem, Energy price cap unit rates and standing charges', url: 'https://www.ofgem.gov.uk/information-consumers/energy-advice-households/energy-price-cap-unit-rates-and-standing-charges' },
+    ],
+  },
+  words('living', WORDS_ICON),
+
   // ---------------------------------------------------------------- business
   {
     id: 'profit',
@@ -744,6 +810,8 @@ const made: Partial<Record<GameId, { at: Record<Level, string[]>; make: (skill: 
   charts: { at: chartsLevels, make: (skill, level, seed) => makeChart(skill, level, randomFrom(seed), seed) },
   stopping: { at: stoppingLevels, make: (skill, level, seed) => makeStopping(skill, level, randomFrom(seed), seed) },
   upkeep: { at: upkeepLevels, make: (skill, level, seed) => makeUpkeep(skill, level, randomFrom(seed), seed) },
+  watts: { at: wattLevels, make: (skill, level, seed) => makeWatts(skill, level, randomFrom(seed), seed) },
+  fridge: { at: fridgeLevels, make: (skill, level, seed) => makeFridge(skill, level, randomFrom(seed), seed) },
   trades: { at: tradesLevels, make: (skill, level, seed) => makeTrade(skill, level, randomFrom(seed), seed) },
   code: { at: codeLevels, make: (skill, level, seed) => makeCode(skill, level, randomFrom(seed), seed) },
 };
@@ -783,6 +851,7 @@ export const written: Partial<Record<GameId, Written[]>> = {
     return made.kind === 'choice' ? { ...made, options: shuffled(made.options, `${q.id}/${seed}`) } : made;
   } })),
   pitch: choices(pitchBank),
+  stories: choices(storiesBank),
   // Hand it over, check it, or do it yourself: always in the same order.
   handover: handoverBank.map((q) => ({ id: q.id, skill: q.skill, level: q.level, build: () => q })),
   rescue: [

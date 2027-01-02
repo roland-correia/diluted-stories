@@ -14,6 +14,9 @@ export const BASE = process.env.BASE || 'http://localhost:4342/projects/good-cal
 export async function launch() {
   const dir = mkdtempSync(join(tmpdir(), 'good-call-'));
   const p = spawn(CHROME, ['--headless=new', '--disable-gpu', '--no-first-run', '--hide-scrollbars', '--remote-debugging-port=0', '--user-data-dir=' + dir, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  // However this ends, the browser it opened goes too.
+  process.on('exit', () => p.kill());
+  for (const signal of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.once(signal, () => process.exit(1));
   const ws = await new Promise(r => {
     let b = '';
     p.stderr.on('data', d => {
@@ -110,7 +113,15 @@ export async function launch() {
         },
         async tap(sel) {
           const q = typeof sel === 'string' ? `document.querySelector(${JSON.stringify(sel)})` : sel.js;
-          const b = await P.js(`(()=>{const e=${q};if(!e)return null;e.scrollIntoView({block:'center',behavior:'instant'});const r=e.getBoundingClientRect();const x=r.x+r.width/2,y=r.y+r.height/2;const h=document.elementFromPoint(x,y);return{x,y,w:r.width,h:r.height,hit:!!h&&(e===h||e.contains(h)||h.contains(e))}})()`);
+          const look = () => P.js(`(()=>{const e=${q};if(!e)return null;e.scrollIntoView({block:'center',behavior:'instant'});const r=e.getBoundingClientRect();const x=r.x+r.width/2,y=r.y+r.height/2;const h=document.elementFromPoint(x,y);return{x,y,w:r.width,h:r.height,hit:!!h&&(e===h||e.contains(h)||h.contains(e))}})()`);
+          // On a busy computer a page can still be drawing, or gliding to where it is going: give it
+          // two seconds to be there and stand still, as a person would.
+          let b = await look();
+          for (let i = 0, was = null; i < 20 && !(b && b.w && was && Math.abs(b.x - was.x) < 1 && Math.abs(b.y - was.y) < 1); i++) {
+            was = b;
+            await P.sleep(b && b.w ? 30 : 100);
+            b = await look();
+          }
           if (!b || !b.w)
             throw new Error('cannot tap ' + (sel.js || sel));
           if (!b.hit)

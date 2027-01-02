@@ -23,6 +23,8 @@ export interface Article {
   title: string;
   /** One or two sentences: the whole point, for people who read no further. */
   summary: string;
+  /** Other words that people search for (src/lib/find.ts). Nobody sees them. */
+  also?: string;
   /** The first is where it lives; it is listed in the others too. */
   spaces: SpaceId[];
   minAge: number;

@@ -1,0 +1,446 @@
+// Living's articles (src/lib/articles/types.ts says what each part is for). General guidance,
+// not medical or legal advice. NHS costs and housing rules are England's unless they say so.
+
+import type { Article } from './types';
+
+const day = '2027-01-01';
+
+export const living: Article[] = [
+  {
+    id: 'first-week-in-your-own-place',
+    icon: 'key',
+    title: 'Your first week in your own place: ten small jobs',
+    summary: 'None of these takes more than ten minutes, and each one saves you money, an argument or a very bad night.',
+    also: 'moving out moved council tax broadband',
+    spaces: ['living', 'money'],
+    minAge: 16,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'On the first day',
+        list: ['Photograph every room, and every mark, before you unpack. It is how you get your deposit back.', 'Photograph the gas, electricity and water meters. You only pay from today.', 'Press the button on every smoke alarm.', 'Find the tap that turns off all of the water, and the box with the electricity switches. Ask, if you can\'t see them.'],
+      },
+      {
+        heading: 'In the first few days',
+        list: ['Find out who supplies the gas and electricity, and give them your meter photos.', 'Sign up with a doctor nearby. You don\'t have to be ill.', 'Tell your bank, your employer and the DVLA your new address.', 'Sign up to vote, if you are 16 or over. It takes about five minutes.'],
+      },
+      {
+        heading: 'Council Tax',
+        text: ['If everybody in the home is a full-time student, there is none to pay. If a bill comes, don\'t ignore it: tell the council, and they will cancel it.', 'If one of you isn\'t a student, there will be a bill, and it may be smaller.'],
+      },
+      {
+        heading: 'Do I need a TV Licence?',
+        text: ['You need one to watch live TV on any channel or app, or to use BBC iPlayer. It is £180 a year. You don\'t need one only to watch YouTube videos or other things on demand.', 'If you share a home and signed one agreement together, one licence covers all of you. If you each have your own agreement, and watch in your own room, you need your own.'],
+      },
+      {
+        heading: 'Talk about it early',
+        text: ['If you share, spend ten minutes on three things: who pays which bill, how you split the cleaning, and how you will tell each other when something annoys you. It is an easy chat in week one, and a hard one in week ten.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Council Tax for full-time students', url: 'https://www.gov.uk/council-tax/discounts-for-full-time-students' },
+      { name: 'GOV.UK: TV Licence', url: 'https://www.gov.uk/find-licences/tv-licence' },
+      { name: 'GOV.UK: Register to vote', url: 'https://www.gov.uk/register-to-vote' },
+      { name: 'NHS: Signing up with a GP', url: 'https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/' },
+    ],
+    module: 'house/fire',
+    game: 'stories',
+  },
+  {
+    id: 'seeing-a-doctor-on-your-own',
+    icon: 'message',
+    title: 'Seeing a doctor on your own: what to say, and who finds out',
+    summary: 'You can go alone, even if you are under 16. Here is how to book, what to write down first, and when they would have to tell somebody.',
+    spaces: ['living', 'wellbeing'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'Booking it',
+        text: ['Ring, go in, or use the NHS App, which you can have from 13. You can say, "I would like to see somebody on my own, please." You can ask for a man or a woman, and for a longer appointment if there is a lot to say.', 'They may ask what it is about, so that they can send you to the right person. "It\'s private" is a fine answer.'],
+      },
+      {
+        heading: 'Write this down first',
+        list: ['What is wrong, and when it started.', 'What makes it better, and what makes it worse.', 'Anything you take, including vitamins.', 'The two or three things you most want to ask.'],
+        after: 'Put the hardest one first. Lots of people leave it until they are at the door.',
+      },
+      {
+        heading: 'If you can\'t say it out loud',
+        text: ['Write it in your phone, and hand it over. Doctors see this every day. You can also bring a friend.'],
+      },
+      {
+        heading: 'Who finds out?',
+        text: ['Your parents don\'t have to know, even if you are under 16. The doctor may ask if you would like to tell them, and can help you to do it.', 'They only pass it on without your say so if they think that you, or somebody else, could be badly hurt. They should talk to you about it first, if they can.'],
+      },
+      {
+        heading: 'Who decides?',
+        text: ['From 16, you can say yes to your own treatment. Before that, you can too, if the doctor is sure that you understand what it means. For bigger things, they will want an adult you trust to be part of it.'],
+      },
+      {
+        heading: 'Before you leave',
+        list: ['Ask what happens next, and when.', 'Ask what to do if it gets worse.', 'If you didn\'t understand something, say so. It is their job to put it in plain words.'],
+      },
+    ],
+    sources: [
+      { name: 'NHS: What to ask your doctor', url: 'https://www.nhs.uk/nhs-services/gps/what-to-ask-your-doctor/' },
+      { name: 'NHS: Consent and young people', url: 'https://www.nhs.uk/tests-and-treatments/consent-to-treatment/children/' },
+      { name: 'Care Quality Commission: Under-16s and doctors', url: 'https://www.cqc.org.uk/guidance-providers/gps/gp-mythbusters/gp-mythbuster-8-gillick-competency-fraser-guidelines' },
+      { name: 'NHS: Who can use the NHS App', url: 'https://www.nhs.uk/nhs-app/nhs-app-help-and-support/getting-started-with-the-nhs-app/who-can-use-the-nhs-app/' },
+    ],
+    module: 'health/doctor',
+  },
+  {
+    id: 'mould-what-to-write',
+    icon: 'drop',
+    title: 'Mould at home: what to write, and who to write to',
+    summary: 'Mould can make you ill, and a landlord can\'t just blame your showers. A message you can copy, and what to do if nothing happens.',
+    spaces: ['living', 'money'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'Start with proof',
+        text: ['Take photos with the date on them, before you clean anything. Write down where it is, when you first saw it, and if anybody has a cough, asthma or a new baby.'],
+      },
+      {
+        heading: 'A message you can copy',
+        text: ['"Hello. There is mould in [the bedroom, on the outside wall]. I first saw it on [date], and the photos are attached. [Somebody here has asthma.] Please can you find out what is causing it, and tell me by [a week from today] when somebody will come?"'],
+        after: 'Send it in writing, even if you have told them on the phone.',
+      },
+      {
+        heading: 'If they say it is your fault',
+        text: ['Steam from cooking, showers and wet washing does add to it, so open a window and use the fan. But people have to wash and cook. The government\'s advice to landlords is to find the cause, and not to blame how people live.'],
+      },
+      {
+        heading: 'Council or housing association home',
+        list: ['If it is an emergency, they have to look at it and make it safe within 24 hours.', 'If it is serious, they have ten working days to look into it, and then five to make it safe.', 'You don\'t have to know which one it is. Report it, and they have to decide.'],
+        after: 'This is Awaab\'s Law, in England. It is named after a two-year-old boy who died because of the mould in his home.',
+      },
+      {
+        heading: 'Renting from a private landlord',
+        text: ['They still have to keep the home safe to live in. If they don\'t answer, ask your council for the environmental health team. They can come and look, and they can make a landlord put it right.'],
+      },
+      {
+        heading: 'What not to do',
+        donts: ['Stop paying the rent. You could lose your home.', 'Paint over it. It comes back.', 'Scrub a big patch yourself. Cleaning throws it into the air.'],
+        dos: ['Keep every message.', 'Get free advice from Shelter or Citizens Advice.', 'See a doctor if you can\'t shake off a cough.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Damp and mould, for landlords', url: 'https://www.gov.uk/government/publications/damp-and-mould-understanding-and-addressing-the-health-risks-for-rented-housing-providers' },
+      { name: 'GOV.UK: Awaab\'s Law, for tenants', url: 'https://www.gov.uk/government/publications/awaabs-law-guidance-for-tenants-in-social-housing/awaabs-law-guidance-for-tenants-in-social-housing' },
+      { name: 'GOV.UK: Repairs in private renting', url: 'https://www.gov.uk/private-renting/repairs' },
+      { name: 'Shelter: Damp and mould', url: 'https://england.shelter.org.uk/housing_advice/repairs/damp_and_mould_in_rented_homes' },
+    ],
+    module: 'house/damp',
+  },
+  {
+    id: 'before-you-book-a-trip',
+    icon: 'passport',
+    title: 'Before you book a trip: the boring ten minutes',
+    summary: 'Most ruined holidays are ruined at a desk in the airport. Five things to look at before you pay for anything.',
+    spaces: ['living'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'Two dates in your passport',
+        list: ['When it was made: under ten years before the day you arrive.', 'When it runs out: at least three months after the day you leave.'],
+        after: 'That is for Spain, France, Italy and most of Europe. Other countries have their own rules, so look yours up on GOV.UK.',
+      },
+      {
+        heading: 'Your name',
+        text: ['The name on the ticket has to match the passport, letter for letter. Put in the name on the passport, even if nobody calls you that.'],
+      },
+      {
+        heading: 'Something new at the border',
+        text: ['Most of Europe now takes your photo and fingerprints when you arrive. It is free, and it is done at the border. Leave more time for the queue.', 'Later on, you will also need an online permit, called ETIAS, for about 20 euros. It hasn\'t started yet. Any website that sells you one now is a scam.'],
+      },
+      {
+        heading: 'Insurance, on the same day',
+        text: ['Buy it when you book. Then it can also help if you are too ill to go. GOV.UK says that a broken leg in Spain can cost more than £25,000, and a stomach bug in an American hospital more than £150,000.', 'Tell them about any illness that you have, and anything risky you plan to do. If you leave it out, they may not pay.'],
+      },
+      {
+        heading: 'If you are under 18',
+        text: ['Going with a friend\'s family, or with one parent? Take a letter from the parent who isn\'t going, with their phone number and the dates. You may be asked for it.'],
+      },
+      {
+        heading: 'Medicine',
+        text: ['Keep it in the box, with your name on it, in your hand luggage. Some medicines that are normal here are banned in other countries, so look it up first.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Travel advice by country', url: 'https://www.gov.uk/foreign-travel-advice' },
+      { name: 'GOV.UK: The EU\'s new border checks', url: 'https://www.gov.uk/guidance/eu-entryexit-system' },
+      { name: 'GOV.UK: Travel insurance', url: 'https://www.gov.uk/guidance/foreign-travel-insurance' },
+      { name: 'GOV.UK: Taking a child abroad', url: 'https://www.gov.uk/permission-take-child-abroad' },
+      { name: 'GOV.UK: Travelling with medicine', url: 'https://www.gov.uk/take-medicine-in-or-out-uk' },
+    ],
+    module: 'travel/passport',
+  },
+  {
+    id: 'the-first-hour-abroad',
+    icon: 'globe',
+    title: 'When it goes wrong abroad: the first hour',
+    summary: 'Robbed, hurt or stuck without a passport? What to do first, and in what order. Save this before you go.',
+    spaces: ['living'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'If somebody is hurt',
+        text: ['Ring 112 anywhere in the EU. It is free, and often somebody speaks English. Everywhere else, look up the number before you go.', 'Ask for a public hospital, and show your free health card, the GHIC. Ring your insurance as soon as you can, and before you agree to anything big.'],
+      },
+      {
+        heading: 'If you have been robbed',
+        list: ['Get somewhere safe, with people in it.', 'Ring your bank, and have your cards blocked.', 'Lock your phone from somebody else\'s.', 'Go to the police, and ask for a report on paper. Your insurance will want it.'],
+      },
+      {
+        heading: 'If your passport has gone',
+        text: ['Report it straight away, on GOV.UK. Then it can\'t be used by anybody else. You can apply for an emergency travel document, which gets you home.'],
+      },
+      {
+        heading: 'If somebody has attacked you',
+        text: ['You can ring the British embassy at any time, day or night. From anywhere in the world, the number is +44 20 7008 5000. They can help you with the police, a doctor and a lawyer, and can tell your family if you want them to.', 'If you want it looked into, most countries need you to report it before you leave.'],
+      },
+      {
+        heading: 'What the embassy can\'t do',
+        text: ['They can\'t pay your bills, get you out of prison or find out who did it. They can find people who can help.'],
+      },
+      {
+        heading: 'Do this tonight',
+        text: ['Put photos of your passport, your insurance and your tickets somewhere that you can get to without your phone. Email them to yourself, and to somebody at home.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Victims of crime abroad', url: 'https://www.gov.uk/guidance/victim-of-crime-abroad' },
+      { name: 'GOV.UK: Emergency travel documents', url: 'https://www.gov.uk/emergency-travel-document' },
+      { name: 'NHS: The free health card', url: 'https://www.nhs.uk/using-the-nhs/healthcare-abroad/apply-for-a-free-uk-global-health-insurance-card-ghic/' },
+      { name: 'GOV.UK: Travel checklist', url: 'https://www.gov.uk/guidance/foreign-travel-checklist' },
+    ],
+    module: 'travel/abroad',
+    game: 'stories',
+  },
+  {
+    id: 'how-to-get-something-changed',
+    icon: 'flag',
+    title: 'How to get something changed, when you are too young to vote',
+    summary: 'A broken street light, a bus that was cut, a law that you hate. Who decides, and what makes them listen.',
+    also: 'petition campaign politics',
+    spaces: ['living', 'media'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'Find out who decides',
+        list: ['Bins, parks, street lights and planning: your council.', 'School rules: the head, and then the governors.', 'Laws, schools and the NHS in England: your MP. Scotland, Wales and Northern Ireland decide many of these for themselves.'],
+        after: 'Ask the wrong person, and the best you can get is a polite no.',
+      },
+      {
+        heading: 'Write to one person',
+        text: ['You don\'t have to be 18 to write to a councillor or an MP. They work for everybody who lives there. Put your address in, because they only deal with people from their area.'],
+      },
+      {
+        heading: 'A letter that works',
+        list: ['One problem, in one sentence.', 'What it does to you, with a real example.', 'One thing that you want them to do.', 'When you would like to hear back.'],
+        after: 'Half a page is plenty. Your own words beat anything you have copied.',
+      },
+      {
+        heading: 'Petitions',
+        text: ['You can sign one to Parliament if you are British, or if you live here. You don\'t have to be old enough to vote. It needs five supporters to begin, and it stays open for six months. At 10,000 names, the government has to answer. At 100,000, it may be debated.', 'For something local, a petition to your council works with far fewer names.'],
+      },
+      {
+        heading: 'Protest',
+        text: ['You have a right to protest peacefully, and the police can set limits on where and when. Go with people you know, tell somebody at home, and leave if it turns ugly. You can go whenever you like.'],
+      },
+      {
+        heading: 'If they say no',
+        text: ['Ask why, and what would change their mind. Then come back with more people. Plenty of things that changed were turned down the first time.'],
+      },
+    ],
+    sources: [
+      { name: 'UK Parliament: How petitions work', url: 'https://petition.parliament.uk/help' },
+      { name: 'GOV.UK: Find your councillors', url: 'https://www.gov.uk/find-your-local-councillors' },
+      { name: 'UK Parliament: Find your MP', url: 'https://members.parliament.uk/FindYourMP' },
+      { name: 'Liberty: Your right to protest', url: 'https://www.libertyhumanrights.org.uk/advice_information/right-to-protest/' },
+    ],
+    module: 'law/voice',
+  },
+  {
+    id: 'five-dinners-one-shop',
+    icon: 'pan',
+    title: 'Five dinners from one small shop, if you can hardly cook',
+    summary: 'One bag of food, one pan, and five dinners that share the same things. Nothing is left over to go off.',
+    also: 'recipes meals cheap healthy eating',
+    spaces: ['living', 'money'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'The bag',
+        list: ['Onions, garlic, carrots and a bag of spinach.', 'Eggs and cheese.', 'Two tins of tomatoes, one of beans and one of chickpeas.', 'Pasta, rice and wraps.', 'Something to make it taste good: curry powder, and a stock cube.'],
+      },
+      {
+        heading: 'Start every one the same way',
+        text: ['Cut up an onion, and cook it gently in a little oil for eight minutes, until it is soft. Add the garlic for the last one. That is how nearly every good dinner begins.'],
+      },
+      {
+        heading: 'The five',
+        list: ['Pasta: a tin of tomatoes on the onion for 15 minutes, with cheese on top.', 'Curry: curry powder, chickpeas and the other tin of tomatoes, with a big handful of spinach at the end. Have it with rice.', 'Omelette: three eggs, cheese, and whatever is left of the spinach.', 'Wraps: the beans, squashed in the pan with a little curry powder, with cheese and grated carrot.', 'Soup: carrots, an onion and a stock cube, boiled until they are soft, and mashed.'],
+      },
+      {
+        heading: 'Make more, once',
+        text: ['Make twice as much curry, and freeze half of it. That is a dinner for a night when you can\'t face cooking.'],
+      },
+      {
+        heading: 'Keep it safe',
+        list: ['Put leftovers in the fridge within two hours, and eat them within two days.', 'Put rice in the fridge within an hour, and eat it the next day.', 'Heat leftovers up once, until they steam all the way through.'],
+      },
+      {
+        heading: 'If money is very tight',
+        text: ['You aren\'t the only one. Citizens Advice, your school or your college can send you to a food bank, and they won\'t judge you.'],
+      },
+    ],
+    sources: [
+      { name: 'Food Standards Agency: Cooking and leftovers', url: 'https://www.gov.uk/government/publications/cooking-your-food/cooking-your-food' },
+      { name: 'Food Standards Agency: Rice, dates and the sniff test', url: 'https://www.gov.uk/government/publications/home-food-fact-checker/home-food-fact-checker' },
+      { name: 'NHS: Cheap and healthy recipes', url: 'https://www.nhs.uk/healthier-families/recipes/' },
+    ],
+    module: 'kitchen/cooking',
+    game: 'fridge',
+  },
+  {
+    id: 'laundry-without-the-disasters',
+    icon: 'tag',
+    title: 'Laundry, without the disasters: how to read the label',
+    summary: 'Five small pictures tell you everything. Learn them once, and nothing will shrink, or turn pink, again.',
+    spaces: ['living'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'The five pictures',
+        list: ['A tub of water: washing. The number is the hottest it can be.', 'A triangle: bleach.', 'A square: drying. With a circle inside, it is for the tumble dryer.', 'An iron: ironing. More dots mean hotter.', 'A circle on its own: dry cleaning, by a professional.'],
+        after: 'A cross through any of them means don\'t.',
+      },
+      {
+        heading: 'The small print',
+        list: ['A line under the tub: a gentler wash. Two lines: gentler still.', 'A hand in the tub: wash it by hand.'],
+      },
+      {
+        heading: 'Three piles',
+        text: ['Dark, light, and anything new and bright. New clothes lose the most colour, so wash them with dark things the first few times. If you only have enough for one wash, use 30 degrees.'],
+      },
+      {
+        heading: 'What ruins clothes',
+        list: ['Wool in a hot wash or a tumble dryer. It shrinks, and you can\'t undo it.', 'A tissue in a pocket. Look first.', 'Too full. Leave a hand\'s width at the top, or nothing gets clean.', 'Too much powder. It stays in the cloth, and makes it stiff.'],
+      },
+      {
+        heading: 'Drying it',
+        text: ['A load of wet washing puts a lot of water into the air, and that is how mould starts. Dry it outside if you can. Inside, open a window, and shut the door to the other rooms.', 'Hang things up as soon as the wash ends. If you forget, and it smells, wash it again.'],
+      },
+    ],
+    sources: [
+      { name: 'Ginetex: What the care symbols mean', url: 'https://www.ginetex.net/GB/labelling/care-symbols.asp' },
+      { name: 'GOV.UK: Damp and mould at home', url: 'https://www.gov.uk/government/publications/damp-and-mould-understanding-and-addressing-the-health-risks-for-rented-housing-providers' },
+    ],
+    module: 'house/damp',
+  },
+  {
+    id: 'what-uses-the-most-electricity',
+    icon: 'plug',
+    title: 'What uses the most electricity at home? It isn\'t your charger',
+    summary: 'What ten everyday things cost to run in January 2027, and the one rule that lets you work out the rest.',
+    spaces: ['living', 'money'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'The rule',
+        text: ['Hot costs more. Anything that heats air, water or food uses far more than anything with a screen or a light.'],
+      },
+      {
+        heading: 'What it costs',
+        list: ['A shower of ten minutes, if it\'s electric: 49p.', 'An electric heater for an hour: up to 82p.', 'A tumble dryer for an hour: up to 82p.', 'An oven for an hour: up to 69p. It turns itself off and on, so it\'s often less.', 'An air fryer for 20 minutes: up to 22p.', 'A kettle for three minutes: 5p.', 'A TV or a games console for an hour: 4p.', 'A laptop for an hour: under 2p.', 'A light bulb for three hours: 1p.'],
+        after: 'This uses typical sizes, and 33p for each unit of electricity. Yours will be a bit different.',
+      },
+      {
+        heading: 'Work out your own',
+        text: ['Find the watts on the label, and divide by 1,000. Multiply that by the hours, and then by what you pay for a unit. A 2,000 W heater for three hours: 2 x 3 x 33p is £1.98.'],
+      },
+      {
+        heading: 'The ones that never stop',
+        text: ['A fridge isn\'t strong, but it\'s always on. So it still adds up. Keep the door shut, and don\'t put hot food in it.'],
+      },
+      {
+        heading: 'What is worth doing',
+        dos: ['Take a few minutes off an electric shower.', 'Dry clothes on a rack by an open window, if you can.', 'Boil the water that you need, and no more.', 'Cook two things while the oven is hot.'],
+        donts: ['Worry about phone chargers. They cost next to nothing.', 'Sit in the cold. If you can\'t afford to heat your home, call your supplier and ask for a payment plan.'],
+      },
+      {
+        heading: 'The part that you can\'t cut',
+        text: ['There\'s also a charge for every day, even if you use nothing. In January 2027, it was about 55p for electricity and 30p for gas.'],
+      },
+    ],
+    sources: [
+      { name: 'Centre for Sustainable Energy: How much electricity am I using?', url: 'https://www.cse.org.uk/advice/how-much-electricity-am-i-using/' },
+      { name: 'Ofgem: Energy price cap unit rates and standing charges', url: 'https://www.ofgem.gov.uk/information-consumers/energy-advice-households/energy-price-cap-unit-rates-and-standing-charges' },
+    ],
+    module: 'planet/energy',
+    game: 'watts',
+  },
+  {
+    id: 'which-climate-choices-matter-most',
+    icon: 'grow',
+    title: 'Which choices make the most difference to the climate?',
+    summary: 'Some small things take a lot of effort and change very little. A few big ones do most of the work.',
+    spaces: ['living'],
+    minAge: 13,
+    published: day,
+    checked: day,
+    parts: [
+      {
+        heading: 'First, it isn\'t all on you',
+        text: ['Governments and big companies decide how electricity is made, and if there\'s a bus. You didn\'t cause this on your own, and you can\'t fix it on your own. But some choices do count, and it helps to know which.'],
+      },
+      {
+        heading: 'How you travel',
+        list: ['A kilometre by train in the UK makes about 31 grams of greenhouse gas.', 'The same in an average petrol car, on your own, makes 162.', 'The same on a flight inside the UK makes 229.'],
+        after: 'With four people in the car, it\'s about 40 grams each, and close to the train.',
+      },
+      {
+        heading: 'What you eat',
+        list: ['A kilo of beef makes about 60 kilos of greenhouse gas.', 'Lamb and cheese make more than 20.', 'Pork makes 7, and chicken makes 6.', 'Peas make 1.'],
+        after: 'You don\'t have to give anything up. Chicken in place of beef, once a week, is a real change.',
+      },
+      {
+        heading: 'What matters less than people think',
+        text: ['How far your food came. For most foods, transport is less than a tenth of the total. For beef, it\'s about half of one percent. What it is matters more than where it\'s from.'],
+      },
+      {
+        heading: 'What you buy',
+        text: ['Nearly everything takes energy to make. Keeping your phone for another year, or buying a coat second hand, means that one fewer has to be made. It\'s also cheaper.'],
+      },
+      {
+        heading: 'What only works together',
+        text: ['Ask your school to change one thing, such as the lunch menu or the lights. Write to your councillor or your MP. When you can, vote. One person asking can change what 1,000 people do.'],
+      },
+    ],
+    sources: [
+      { name: 'Our World in Data: Which form of transport has the smallest carbon footprint?', url: 'https://ourworldindata.org/travel-carbon-footprint' },
+      { name: 'Our World in Data: Food, what you eat and where it is from', url: 'https://ourworldindata.org/food-choice-vs-eating-local' },
+      { name: 'Climate Change Committee: What is climate change?', url: 'https://www.theccc.org.uk/what-is-climate-change/' },
+      { name: 'Met Office: What is climate change?', url: 'https://www.metoffice.gov.uk/weather/climate-change/what-is-climate-change' },
+    ],
+    module: 'planet/climate',
+  },
+];

@@ -1,0 +1,21 @@
+set: kitchen
+category: cooking
+order: 1
+minAge: 13
+title: "Pink in the middle"
+topic: "Burgers"
+draft: false
+scene: kitchen
+situation: "You're making burgers for your friends. One is brown outside and pink inside. \"Leave it,\" says Jay. \"I have my steak like that.\""
+question: "What is the best call?"
+options:
+  - text: "Let him have it, as it's his stomach."
+    call: okay
+    why: "He can decide for himself, once he knows that a burger isn't like a steak. Tell him first. It only needs a few more minutes."
+  - text: "Serve them all. The outside is well done, so they must be ready."
+    call: risky
+    why: "Pans and barbecues burn the outside long before the middle is hot. Cut one open to check, each time."
+  - text: "Put it back until it's steaming hot, with no pink left."
+    call: best
+    why: "A steak has its germs on the outside, where the heat is. Mincing mixes them all the way through, so a burger has to be cooked all the way through too."
+principle: "Steak can be pink. Burgers, sausages and chicken can't."

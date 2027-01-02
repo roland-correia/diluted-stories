@@ -1,0 +1,21 @@
+set: health
+category: doctor
+order: 3
+minAge: 13
+title: "Three things at once"
+topic: "Appointments"
+draft: false
+scene: clinic
+situation: "You have a doctor's appointment on Thursday. It's a short one, and three different things are bothering you."
+question: "What is the best call?"
+options:
+  - text: "Mention the easiest one, and see if the others clear up by themselves."
+    call: risky
+    why: "You have the appointment already, so use it. Doctors hear embarrassing things all day long."
+  - text: "Write all three down, and start with the one that worries you most."
+    call: best
+    why: "The doctor can only help with what they hear about. If time runs out, the one that matters has been dealt with, and you can ask about another appointment for the rest."
+  - text: "Say all three as you think of them, and see how far you get."
+    call: okay
+    why: "It's good to mention them all. But people often save the hardest one until the end, when there's no time left for it."
+principle: "Write it down before you go, and say the most worrying thing first."

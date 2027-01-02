@@ -1,0 +1,21 @@
+set: applying
+category: cvs
+order: 2
+minAge: 13
+title: "The beautiful template"
+topic: "CV templates"
+draft: false
+scene: desk
+situation: "You've found a CV template with two columns, a photo and little bars for your skills."
+question: "What is the best call?"
+options:
+  - text: "Use it, and fill in your date of birth too."
+    call: risky
+    why: "Your age and your date of birth don't belong on a CV. They don't show that you can do the job."
+  - text: "Use it, but save it as a PDF."
+    call: okay
+    why: "A PDF keeps the look. But some employers use software to read CVs first, and it can get lost in columns and pictures."
+  - text: "Choose a plain one, in one column."
+    call: best
+    why: "It's quick for a person to read, and for the software that some employers use first. Keep it to two pages or fewer."
+principle: "Plain gets read."

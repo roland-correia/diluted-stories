@@ -5,25 +5,25 @@ uses them as a person would: it taps every space, tab, module, answer, game, art
 setting, and checks what shows, what is saved, that nothing is cut off or wider than the screen, that nothing
 is too small to tap, and that there are no errors.
 
-**80,936 checks passed, 0 failed.**
+**89,081 checks passed, 0 failed.**
 
 | What | Passed | Failed |
 | --- | --- | --- |
-| Website: every page, at three sizes | 1,134 | 0 |
-| Website: a first visit, a teenager, old addresses | 128 | 0 |
+| Website: every page, at three sizes | 1,311 | 0 |
+| Website: a first visit, a teenager, old addresses | 136 | 0 |
 | Website: the reader's own text up to twice its size, on phones | 648 | 0 |
-| Website: every game, played to the end | 2,132 | 0 |
+| Website: every game, played to the end | 2,300 | 0 |
 | Website: the garage, every part, at three sizes and still | 1,592 | 0 |
-| App: every space, tab, article, opportunity, scam and setting (375, dark) | 2,661 | 0 |
-| App: every space, tab, article, opportunity, scam and setting (320, light) | 2,661 | 0 |
+| App: every space, tab, article, opportunity, scam and setting (375, dark) | 3,002 | 0 |
+| App: every space, tab, article, opportunity, scam and setting (320, light) | 3,002 | 0 |
 | App: the garage, every part, moving and still (375, dark) | 642 | 0 |
 | App: the garage, every part, moving and still (320, light) | 642 | 0 |
-| App: every module, start to finish (375, dark, part 0/3) | 1,734 | 0 |
-| App: every module, start to finish (375, dark, part 1/3) | 1,732 | 0 |
-| App: every module, start to finish (375, dark, part 2/3) | 1,716 | 0 |
-| App: every module, start to finish (320, light, part 0/3) | 1,734 | 0 |
-| App: every module, start to finish (320, light, part 1/3) | 1,732 | 0 |
-| App: every module, start to finish (320, light, part 2/3) | 1,716 | 0 |
+| App: every module, start to finish (375, dark, part 0/3) | 2,097 | 0 |
+| App: every module, start to finish (375, dark, part 1/3) | 2,097 | 0 |
+| App: every module, start to finish (375, dark, part 2/3) | 2,098 | 0 |
+| App: every module, start to finish (320, light, part 0/3) | 2,097 | 0 |
+| App: every module, start to finish (320, light, part 1/3) | 2,097 | 0 |
+| App: every module, start to finish (320, light, part 2/3) | 2,098 | 0 |
 | App: games, every level, right and wrong: patterns,numbers (375, dark) | 782 | 0 |
 | App: games, every level, right and wrong: patterns,numbers (320, light) | 782 | 0 |
 | App: games with the phone's own text at twice its size: patterns,numbers (320, light) | 782 | 0 |
@@ -81,6 +81,12 @@ is too small to tap, and that there are no errors.
 | App: games, every level, right and wrong: handover,words-skills (375, dark) | 782 | 0 |
 | App: games, every level, right and wrong: handover,words-skills (320, light) | 782 | 0 |
 | App: games with the phone's own text at twice its size: handover,words-skills (320, light) | 782 | 0 |
+| App: games, every level, right and wrong: stories (375, dark) | 337 | 0 |
+| App: games, every level, right and wrong: stories (320, light) | 337 | 0 |
+| App: games with the phone's own text at twice its size: stories (320, light) | 337 | 0 |
+| App: games, every level, right and wrong: fridge,watts,words-living (375, dark) | 1,293 | 0 |
+| App: games, every level, right and wrong: fridge,watts,words-living (320, light) | 1,293 | 0 |
+| App: games with the phone's own text at twice its size: fridge,watts,words-living (320, light) | 1,293 | 0 |
 | App: games, every level, right and wrong: mock (375, dark) | 1,045 | 0 |
 | App: games, every level, right and wrong: mock (320, light) | 1,045 | 0 |
 | App: games with the phone's own text at twice its size: mock (320, light) | 1,045 | 0 |
@@ -91,6 +97,6 @@ is too small to tap, and that there are no errors.
 | App: a school, its classes, codes and pupils (375, dark) | 122 | 0 |
 | App: a school, its classes, codes and pupils (320, light) | 122 | 0 |
 
-Run again after the last change: 13 of the 81, the ones it touches.
+Run again after the last change: 5 of the 87, the ones it touches.
 
 It does not cover phones: real taps in Expo Go are listed in the README, under "Not tested".

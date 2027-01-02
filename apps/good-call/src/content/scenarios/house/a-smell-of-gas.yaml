@@ -1,0 +1,21 @@
+set: house
+category: gas
+order: 1
+minAge: 13
+title: "A smell of gas"
+topic: "Leaks"
+draft: false
+scene: living
+situation: "You open your front door, and you can smell gas."
+question: "What is the best call?"
+options:
+  - text: "Open the windows, go outside, and ring 0800 111 999."
+    call: best
+    why: "It's free, and it's answered day and night. Somebody will usually be there within an hour or two. Leave the lights and plugs alone, as a switch can make a spark."
+  - text: "Turn the cooker off, and wait to see if the smell goes away."
+    call: okay
+    why: "Checking the cooker is right. But gas can come from a pipe as well, and waiting in it isn't safe. Ring, even if the smell fades."
+  - text: "Put the light on, and try to find out where it's coming from."
+    call: risky
+    why: "A light switch can make a tiny spark, and that can be enough. Finding the leak is somebody else's job."
+principle: "Smell gas? Windows open, lights alone, get out, and ring 0800 111 999."

@@ -401,7 +401,7 @@ export function Admin({ profile, onBack, onSchoolDeleted }: { profile: Profile; 
       <Choice label="Who uses Good Call here?" options={[...bands]} value={dash.ageBand} onChange={(ageBand) => !busy && ageBand !== dash.ageBand && settings({ ageBand }, 'Saved.')} />
       <Toggle
         label="Show each pupil's answers to their teacher"
-        hint="Off: teachers see the class together, once enough have answered."
+        hint="Off: teachers see the class together, once enough have answered. Private modules, like mental health, never show who answered."
         value={dash.perStudentDetail}
         disabled={busy}
         onChange={(v) => settings({ perStudentDetail: v }, 'Saved.')}

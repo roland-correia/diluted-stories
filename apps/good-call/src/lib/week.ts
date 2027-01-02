@@ -28,10 +28,10 @@ const turn = <T>(list: readonly T[], n: number): T => list[((n % list.length) + 
 
 /**
  * The games that take a turn as the week's challenge, one a week: a different subject each
- * time, and all of them fine from 13. Conversations are left out, as they can't be made to
+ * time, and all of them fine from 13. Conversations and stories are left out, as they can't be made to
  * six questions, and so are the word games, which depend on someone's age.
  */
-export const CHALLENGES: GameId[] = ['budget', 'signals', 'patterns', 'detective', 'fairness', 'numbers', 'deals', 'emails', 'checking', 'payslip', 'reading', 'inbox', 'interview', 'profit', 'rescue', 'odds', 'founder', 'reframe', 'labels', 'charts', 'headlines', 'signs', 'pitch', 'handover', 'stopping', 'code', 'theory', 'trades', 'hazards', 'priority', 'repairs', 'upkeep'];
+export const CHALLENGES: GameId[] = ['budget', 'signals', 'patterns', 'detective', 'fairness', 'numbers', 'deals', 'emails', 'checking', 'payslip', 'reading', 'inbox', 'interview', 'profit', 'rescue', 'odds', 'founder', 'reframe', 'labels', 'charts', 'headlines', 'signs', 'pitch', 'handover', 'stopping', 'code', 'theory', 'trades', 'hazards', 'priority', 'repairs', 'upkeep', 'fridge', 'watts'];
 export const challengeGame = (now = new Date()): GameId => turn(CHALLENGES, weekNumber(now));
 
 export const isNew = (added: string, now = new Date()): boolean => {

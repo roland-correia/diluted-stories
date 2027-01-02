@@ -1,0 +1,21 @@
+set: applying
+category: letters
+order: 3
+minAge: 16
+title: "The missing year"
+topic: "Gaps"
+draft: false
+scene: kitchen
+situation: "You were ill for most of last year, and there's a gap. You're writing the letter."
+question: "What is the best call?"
+options:
+  - text: "Say it in one line, and move on."
+    call: best
+    why: "You don't have to name the illness. One calm line answers the question before they ask it. Then say what you've done since, and what you can do."
+  - text: "Leave it out, and see if they ask."
+    call: okay
+    why: "That's your choice. You don't have to tell anyone about your health. Have a line ready, in case they do ask."
+  - text: "Change the dates, so that it doesn't show."
+    call: risky
+    why: "A gap is normal. Wrong dates look like a lie, and they come out when somebody checks."
+principle: "One calm line, and then move on."

@@ -1,0 +1,21 @@
+set: applying
+category: contacts
+order: 2
+minAge: 13
+title: "The first message"
+topic: "What to ask for"
+draft: false
+scene: desk
+situation: "Your teacher knows somebody who does the job that you want, and offers to pass on a message."
+question: "What is the best call?"
+options:
+  - text: "Ask if they could get you a job."
+    call: risky
+    why: "It's a big thing to ask from somebody who has never met you. Most people won't answer."
+  - text: "Send your CV, and ask what they think of it."
+    call: okay
+    why: "Kind people will look. But it's work for them. A few quick questions are easier to say yes to."
+  - text: "Ask three short questions."
+    call: best
+    why: "\"How did you start?\" is a good one. People like to talk about what they know, and it takes them five minutes. It's also how you find out if you'd like it."
+principle: "Ask for something small."

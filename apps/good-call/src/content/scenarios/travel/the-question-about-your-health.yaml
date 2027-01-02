@@ -1,0 +1,21 @@
+set: travel
+category: cover
+order: 2
+minAge: 13
+title: "The question about your health"
+topic: "Telling them"
+draft: false
+scene: desk
+situation: "The form asks about your health, including your mental health. You've had panic attacks. Saying yes makes it £20 dearer."
+question: "What is the best call?"
+options:
+  - text: "Say no. They'll never find out."
+    call: risky
+    why: "For a big claim, they can ask to see your medical records. That's the worst time for them to find out."
+  - text: "Say yes, and get prices from a few companies."
+    call: best
+    why: "If you leave it out, they can refuse to pay for anything. Prices vary a lot, and some companies are used to questions like these."
+  - text: "Ring them, and ask if it counts."
+    call: okay
+    why: "It's good to ask, and mental health does count. Make a note of who you spoke to, and what they said."
+principle: "Tell them everything. Cover that won't pay isn't cover."

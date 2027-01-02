@@ -1,0 +1,21 @@
+set: lgbt
+category: words
+order: 3
+minAge: 13
+title: "Two dads"
+topic: "Somebody's family"
+draft: false
+scene: school
+situation: "A boy in your class has two dads. Somebody asks him, \"So who's the mum?\""
+question: "What is the best call?"
+options:
+  - text: "Laugh. It's a fair question."
+    call: risky
+    why: "He's had it since he was five. When people laugh, it says that there's something wrong with his family."
+  - text: "Say, \"Leave him alone. He gets asked that all the time.\""
+    call: okay
+    why: "You're on his side, and that's good. It does make it sound like there's something to be upset about."
+  - text: "Say, \"Neither. That's the point of two dads.\""
+    call: best
+    why: "It's quick and true, and there's no fuss. Plenty of people have one parent, or three, or a gran. Nobody has to explain who makes the packed lunch."
+principle: "Every family has its own way."

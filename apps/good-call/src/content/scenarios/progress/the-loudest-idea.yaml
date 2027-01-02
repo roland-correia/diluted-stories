@@ -1,0 +1,21 @@
+set: progress
+category: leading
+order: 3
+minAge: 13
+title: "The loudest idea"
+topic: "Hearing everyone"
+draft: false
+scene: meeting
+situation: "Your group has ten minutes to choose an idea. One person is talking over everybody else."
+question: "What is the best call?"
+options:
+  - text: "Have a vote right now."
+    call: okay
+    why: "Quick, and it looks fair. But you're only voting on the ideas that were loud enough to hear."
+  - text: "Ask everyone to write one down before anybody speaks."
+    call: best
+    why: "Two quiet minutes, and you have five ideas and not one. The quiet people often have the one that you need."
+  - text: "Go with the loud one. It's quicker."
+    call: risky
+    why: "Loud and good aren't the same. The others won't work hard on something that they never agreed to."
+principle: "Write first, and talk after."

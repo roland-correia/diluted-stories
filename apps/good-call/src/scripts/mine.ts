@@ -12,6 +12,7 @@ import { PROGRESS_EVENT } from './progress';
 import { facts, moduleStates, PROFILE_EVENT, readProfile, readStats, type ModuleState } from './store';
 import { DAILY_GOAL, dayKey } from '../lib/game';
 import { ownBanner } from '../lib/banners';
+import { isPrivate } from '../lib/private';
 import { greeting, skyAt } from '../lib/sky';
 import { artOf, avatarSvg, backgroundColour } from './avatar';
 
@@ -33,9 +34,10 @@ function paint(stage: HTMLElement, colour: string) {
   stage.toggleAttribute('data-dark', ink === '#ffffff');
 }
 
-/** The module opened last, if it is started and unfinished; otherwise any that is. */
+/** The module opened last, if it is started and unfinished; otherwise any that is. Never a
+    private one: Home is the page that other people see. */
 export function toContinue(states: ModuleState[], last?: string): ModuleState | undefined {
-  const open = states.filter((state) => state.answered > 0 && !state.complete);
+  const open = states.filter((state) => state.answered > 0 && !state.complete && !isPrivate(state.module.key));
   return open.find((state) => state.module.key === last) ?? open[0];
 }
 

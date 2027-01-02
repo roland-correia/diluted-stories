@@ -1,0 +1,21 @@
+set: law
+category: stops
+order: 1
+minAge: 13
+title: "Where are you off to?"
+topic: "Questions"
+draft: false
+scene: street
+situation: "A police officer stops you on your way home. \"What's your name, and where are you off to?\" You haven't done anything."
+question: "What is the best call?"
+options:
+  - text: "Stay calm, and ask if you have to answer."
+    call: best
+    why: "In England and Wales, you don't have to. Staying quiet isn't a reason to search or arrest you, by itself. Being polite keeps it short, whatever you decide."
+  - text: "Tell them your name, and where you're going."
+    call: okay
+    why: "That's up to you, and it may be the quickest way home. It's good to know that it was your choice."
+  - text: "Walk off quickly without a word."
+    call: risky
+    why: "You may be free to go, so ask. Running or storming off can make them think there's a reason to stop you."
+principle: "You can ask why, and if you're free to go."

@@ -1,0 +1,21 @@
+set: health
+category: teeth
+order: 1
+minAge: 13
+title: "When you drink something cold"
+topic: "Dentists"
+draft: false
+scene: kitchen
+situation: "Your friend is 17. One tooth hurts with every cold drink, and the family says that the dentist costs too much."
+question: "What is the best advice?"
+options:
+  - text: "Chew on the other side until the next check-up."
+    call: okay
+    why: "It hurts less that way, and the hole goes on growing. With no check-up booked, there may not be a next one."
+  - text: "Take painkillers when it hurts, and forget about it when it doesn't."
+    call: risky
+    why: "The pain can stop when the nerve dies, and that isn't the same as getting better. An infection can follow."
+  - text: "Ring an NHS dentist and ask for an appointment. It's free at 17."
+    call: best
+    why: "There's nothing to pay under 18, or under 19 in full-time education. A small hole is quick to fix. A big one isn't."
+principle: "NHS dentists are free until you're 18, and until 19 if you're still studying."

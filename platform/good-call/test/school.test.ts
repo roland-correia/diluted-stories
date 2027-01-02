@@ -1,10 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { setup } from './helpers.ts';
+import { content, setup } from './helpers.ts';
+import { MIN_GROUP } from '../server/src/app.ts';
 import { listener } from '../server/src/http.ts';
 import { MemoryStore } from '../server/src/store.ts';
 import { loadStore, saveStore } from '../server/src/persist.ts';
@@ -303,4 +305,38 @@ test('activity: a summary of the last 7 days, the latest 100, and every entry ev
   assert.equal(everything.entries.at(-1).target, store.audit.find((e) => e.orgId === org.id)!.target, 'oldest last');
   assert.equal(store.audit.at(-1)!.action, 'activity-downloaded', 'the download is itself recorded');
   assert.equal((await call('GET', `/v1/orgs/${org.id}/audit-log?all=true`, { as: teacher.id })).status, 403);
+});
+
+test('private modules are never shown by name, and only counted once enough pupils have answered', async () => {
+  // The fixture's module, made private.
+  const quiet = structuredClone(content);
+  quiet.courses.find((c) => c.id === 'respect-first')!.modules.find((m) => m.id === 'signals')!.private = true;
+  const { call, store, org, cls, teacher, admin, pupils } = setup({ content: quiet });
+  const answer = (as: string) => call('POST', '/v1/attempts', { as, body: { id: randomUUID(), scenarioId: 'respect-first/one', optionIndex: 0 } });
+  const results = async () => (await call('GET', `/v1/classes/${cls.id}/results`, { as: teacher.id })).body as any;
+  await call('PATCH', `/v1/orgs/${org.id}/settings`, { as: admin.id, body: { perStudentDetail: true } });
+
+  // One pupil has opened it, and nothing says so, even with names switched on.
+  assert.equal((await answer(pupils[0].id)).status, 201);
+  let seen = await results();
+  assert.deepEqual([seen.scenarios, seen.episodes], [[], []]);
+  assert.ok(seen.perStudent.length > 0);
+  for (const pupil of seen.perStudent) assert.deepEqual(pupil.answers, {});
+
+  // With enough answers, the class is counted together, and still nobody is named.
+  for (const p of pupils.slice(1)) await answer(p.id);
+  for (let i = pupils.length; i < MIN_GROUP; i++) {
+    const u = store.createUser({ displayName: `Pupil ${i + 1}`, ageBand: '13to15', authProvider: 'dev' });
+    store.addMember(u.id, org.id, 'student');
+    store.joinClass(cls.id, u.id);
+    await answer(u.id);
+  }
+  seen = await results();
+  assert.equal(seen.scenarios[0].answered, MIN_GROUP);
+  for (const pupil of seen.perStudent) assert.deepEqual(pupil.answers, {});
+
+  // Nor does the school's download. The pupil's own has everything.
+  const school = (await call('GET', `/v1/orgs/${org.id}/export`, { as: admin.id })).body as any;
+  assert.deepEqual([school.attempts, school.privateAttemptsLeftOut], [[], MIN_GROUP]);
+  assert.equal(((await call('GET', '/v1/me/export', { as: pupils[0].id })).body as any).attempts.length, 1);
 });

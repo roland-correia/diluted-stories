@@ -1,0 +1,21 @@
+set: planet
+category: waste
+order: 2
+minAge: 13
+title: "It says compostable"
+topic: "Labels"
+draft: false
+scene: park
+situation: "You've finished your drink. The plastic cup says \"compostable\"."
+question: "What is the best call?"
+options:
+  - text: "Put it in the recycling. It's good for the planet."
+    call: risky
+    why: "One wrong thing can spoil a lot of the right ones. It isn't the same as the plastic that they recycle."
+  - text: "Check what your council takes."
+    call: best
+    why: "In England, councils don't have to collect plastic that's marked \"compostable\", with the plastic or with the food. If yours doesn't, it goes in the rubbish."
+  - text: "Put it in the rubbish."
+    call: okay
+    why: "That's often the right place, even if it feels wrong. Look it up once, and you'll know for next time."
+principle: "The label says what it's made of. Your council says where it goes."

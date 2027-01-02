@@ -173,7 +173,7 @@ function setUp(root: HTMLElement) {
       const f = explain(q, answer);
       const right = f.right && !helped;
       if (left > 0 && right) inTime += 1;
-      const marked = round.answer(readGames(), right);
+      const marked = round.answer(readGames(), right, f.call);
       markAnsweredToday();
       save(marked.record);
       card.classList.add('locked');
@@ -535,7 +535,7 @@ function setUp(root: HTMLElement) {
 
   function finish() {
     stopClock();
-    const { title, text, strong, again } = roundUp(round.results, game, round.mock, round.mock && left <= 0);
+    const { title, text, strong, again } = { ...roundUp(round.results, game, round.mock, round.mock && left <= 0), ...round.ending };
     const record = readGames();
     const list = (name: string, items: string[]) => items.length > 0 && h('div', { class: 'group' }, h('h3', {}, name), h('ul', { class: 'signs' }, ...items.map((item) => h('li', {}, item))));
     const hero = root.querySelector<HTMLTemplateElement>('[data-game-hero]')!.content.firstElementChild!.cloneNode(true) as HTMLElement;
@@ -547,12 +547,12 @@ function setUp(root: HTMLElement) {
       hero,
       !isGame(game) && h('p', { class: 'notice' }, finished[game].text, h('span', { 'data-reward': true }, ` ${finished[game].earned}`)),
       list('Going well', strong),
-      list(game === 'challenge' ? 'To go over' : 'Coming back tomorrow', again),
+      list(game === 'challenge' || game === 'stories' ? 'To go over' : 'Coming back tomorrow', again),
       record.clock && !round.mock && h('p', { class: 'fine' }, `Right and inside the time: ${inTime} of ${round.results.length}.`),
       h('button', { type: 'button', class: 'btn block', onclick: () => {
         showSetup();
         start(round.mock);
-      } }, round.mock ? 'Try again' : 'Play again'),
+      } }, round.mock ? 'Try again' : game === 'stories' ? 'Another story' : 'Play again'),
       game === 'challenge' && h('a', { class: 'btn ghost block', href: href(`/games/${round.results[0].question.game}/`) }, `Play ${gameOf(round.results[0].question.game).name}`),
       h('a', { class: 'btn ghost block', href: href(`/spaces/${isGame(game) ? gameOf(game).space : 'work'}/games/`) }, 'Choose another game'),
     ));

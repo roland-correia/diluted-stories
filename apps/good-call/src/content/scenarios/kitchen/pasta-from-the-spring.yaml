@@ -1,0 +1,21 @@
+set: kitchen
+category: dates
+order: 2
+minAge: 13
+title: "Pasta from the spring"
+topic: "Best before"
+draft: false
+scene: kitchen
+situation: "You find a sealed bag of pasta at the back of the cupboard. It was best before March, and it's now June."
+question: "What is the best call?"
+options:
+  - text: "Cook it, and do the same from now on with anything that's out of date."
+    call: risky
+    why: "The pasta is fine. The habit isn't: with \"use by\", looking and smelling can't tell you if it's safe."
+  - text: "Cook it, if the bag is still sealed and it looks all right."
+    call: best
+    why: "\"Best before\" is about quality. Dried pasta may taste a little older, and that's all. People throw away a lot of good food over this date."
+  - text: "Throw it away. It's better to be safe than sorry."
+    call: okay
+    why: "You won't come to any harm, and you've thrown away dinner. Keep that rule for \"use by\"."
+principle: "\"Best before\" is about taste. Look, smell, and then decide."

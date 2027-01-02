@@ -152,7 +152,7 @@ export const work: Article[] = [
       { name: 'National Careers Service: How to write a CV', url: 'https://nationalcareers.service.gov.uk/careers-advice/cv-sections' },
       { name: 'Jobhelp: No work experience?', url: 'https://jobhelp.campaign.gov.uk/improve-your-chances-of-getting-a-job/cv-job-applications-interviews/make-your-cv-stand-out/no-work-experience-focus-on-what-you-do-have/' },
     ],
-    module: 'interview/examples',
+    module: 'applying/cvs',
     game: 'interview',
   },
   {
@@ -565,5 +565,92 @@ export const work: Article[] = [
       { name: 'GOV.UK: Become an apprentice', url: 'https://www.gov.uk/become-apprentice' },
     ],
     module: 'routes/changing',
+  },
+  {
+    id: 'a-cover-letter-in-four-parts',
+    icon: 'mail',
+    title: 'A cover letter in four parts, with an example to pull apart',
+    summary: 'Who it goes to, what goes in each part, and one short letter for a Saturday job, with the reason for every line.',
+    spaces: ['work'],
+    minAge: 13,
+    published: '2027-01-01',
+    checked: '2027-01-01',
+    parts: [
+      {
+        heading: 'Who it goes to',
+        text: ['Try to find a name. Look at the advert, then at their website, and then phone and ask. If you can\'t find one, "Dear Sir or Madam" is fine.'],
+      },
+      {
+        heading: 'The four parts',
+        list: ['Which job it is, and where you saw it.', 'Why them. One true thing about them that you like.', 'Why you. Two things from the advert, and a time when you did each.', 'Thank you, and how to reach you.'],
+        after: 'Three to five short paragraphs are enough, and it can be an email.',
+      },
+      {
+        heading: 'An example',
+        text: ['This one starts with "Dear Ms Okafor", and goes on:', 'I\'d like to apply for the Saturday job in your bakery, which I saw in the window on Tuesday.', 'I walk past at eight most mornings, and there\'s always a queue. I\'ve noticed that your staff remember people\'s orders, and I\'d like to learn to do that.', 'You ask for somebody who\'s on time and good with customers. I\'ve had a paper round for a year, and I\'ve missed one day. At my school\'s summer fair, I ran the drinks stall for three hours, and took the money.', 'Thank you for reading this. You can reach me on the number below, any day after four.'],
+        after: 'It ends with "Yours sincerely", and a name: Ade Brown.',
+      },
+      {
+        heading: 'Why it works',
+        list: ['The second part could only be about this shop.', 'It answers what the advert asked for, in the same words.', 'It says what Ade did, and not what Ade is like. "I\'ve missed one day" is better than "I\'m very reliable".', 'It can be read in less than a minute.'],
+      },
+      {
+        heading: 'If you use AI',
+        text: ['Write down your own facts first, and ask it to help with the order and the spelling. Then read it out loud. If it doesn\'t sound like you, change it. They may ask you about any line in it.'],
+      },
+      {
+        heading: 'Before you send it',
+        dos: ['Check their name, and the name of the company.', 'Use the same font as your CV.', 'Keep a copy. You\'ll want it before the interview.'],
+        donts: ['Send the same one to everybody.', 'Tell them your life story.', 'Say sorry for what you haven\'t done yet.'],
+      },
+    ],
+    sources: [
+      { name: 'National Careers Service: How to write a cover letter', url: 'https://nationalcareers.service.gov.uk/careers-advice/covering-letter' },
+      { name: 'National Careers Service: How to write a CV', url: 'https://nationalcareers.service.gov.uk/careers-advice/cv-sections' },
+    ],
+    module: 'applying/letters',
+  },
+  {
+    id: 'the-first-week-in-a-job',
+    icon: 'hello',
+    title: 'The first week in a job: what you should be given, and what to ask',
+    summary: 'What your employer has to tell you on the first day, what you should be shown, and what to do if nobody does.',
+    spaces: ['work'],
+    minAge: 13,
+    published: '2027-01-01',
+    checked: '2027-01-01',
+    parts: [
+      {
+        heading: 'On the first day, in writing',
+        text: ['Everybody who is an employee or a worker should get the main facts about the job on day one. It isn\'t a favour.'],
+        list: ['Who you work for, and what your job is.', 'What you\'re paid, and when.', 'Your hours and days, and if they can change.', 'How much holiday you get.', 'How long any trial period is, and any training that you have to do.'],
+      },
+      {
+        heading: 'On the first day, shown to you',
+        list: ['Where the fire exits are, and who does first aid.', 'How to tell someone that a thing isn\'t safe.', 'The tools, the logins and the clothes that you need.', 'The toilets, and where you can have lunch.', 'Somebody to ask when you\'re stuck.'],
+      },
+      {
+        heading: 'If nobody shows you',
+        text: ['It\'s often because they\'re busy, and not because it\'s a bad place. Try: "Could someone show me how to do this safely before I start?" If the answer is always no, that tells you something.', 'They have to give you the health and safety training that you need, and they can\'t charge you for it.'],
+      },
+      {
+        heading: 'What people remember about you',
+        list: ['That you were there five minutes early.', 'That you wrote things down.', 'That you said "I don\'t know how to do this yet", and not "fine".', 'That you learned two or three names.'],
+      },
+      {
+        heading: 'If you\'re tired and lost by Wednesday',
+        text: ['So is nearly everybody. You\'re learning people, places and rules all at once. Give it three or four weeks before you decide how you feel about the job.'],
+      },
+      {
+        heading: 'When it isn\'t nerves',
+        text: ['Tell somebody if you aren\'t paid for your training, if anybody shouts at you or touches you, or if something isn\'t safe. Acas is free, on 0300 123 1100. If you\'re at school or college, tell them too.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Written statement of employment particulars', url: 'https://www.gov.uk/employment-contracts-and-conditions/written-statement-of-employment-particulars' },
+      { name: 'Acas: Induction checklist', url: 'https://www.acas.org.uk/template-checklist-for-induction-of-new-staff' },
+      { name: 'Health and Safety Executive: Training', url: 'https://www.hse.gov.uk/simple-health-safety/training/decide.htm' },
+    ],
+    module: 'progress/starting',
   },
 ];

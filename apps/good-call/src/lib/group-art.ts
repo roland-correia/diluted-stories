@@ -102,6 +102,77 @@ export const groupArt: Record<SetId, string> = {
     <path d="M146 146c10 6 24 6 36 0M150 174c6-8 22-10 30-2" ${thin}/>
     <path d="M176 40v34M176 92v1" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/>`,
 
+  // A plaster, and something for the pain.
+  health: `
+    <path d="M26 118 112 32a30 30 0 0 1 42 42L68 160a30 30 0 0 1-42-42z" fill="#ffd9b8" ${line}/>
+    <path d="m64 80 42 42 24-24-42-42z" fill="#fff6ea" ${line}/>
+    <g fill="${INK}"><circle cx="85" cy="84" r="4"/><circle cx="97" cy="96" r="4"/><circle cx="98" cy="74" r="4"/><circle cx="110" cy="86" r="4"/></g>
+    <path d="M118 138h50a20 20 0 0 1 0 40h-50a20 20 0 0 1 0-40z" fill="#ff7d92" ${line}/>
+    <path d="M143 138h25a20 20 0 0 1 0 40h-25z" fill="#fff6ea" ${line}/>`,
+
+  // Something good, in a pan.
+  kitchen: `
+    <path d="M60 70c-12-14 12-22 0-38M92 70c-12-14 12-22 0-38M124 70c-12-14 12-22 0-38" ${thin}/>
+    <path d="M146 110h42a8 8 0 0 1 0 16h-42z" fill="#5a4c56" ${line}/>
+    <path d="M22 92h134v36a40 40 0 0 1-40 40H62a40 40 0 0 1-40-40z" fill="#ff7d92" ${line}/>
+    <path d="M14 92h150" fill="none" stroke="${INK}" stroke-width="12" stroke-linecap="round"/>
+    <path d="M40 116v10a22 22 0 0 0 12 20" fill="none" stroke="#fff6ea" stroke-width="7" stroke-linecap="round"/>`,
+
+  // A house, with the light on.
+  house: `
+    <path d="M140 54V28h20v42" fill="#e87a95" ${line}/>
+    <path d="M36 176V82l64-54 64 54v94z" fill="#fff6ea" ${line}/>
+    <path d="M14 98 100 26l86 72" fill="none" stroke="${INK}" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M14 98 100 26l86 72" fill="none" stroke="#ff7d92" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M54 110h40v36H54z" fill="#ffd25e" ${line}/><path d="M74 110v36M54 128h40" ${thin}/>
+    <path d="M114 176v-56a6 6 0 0 1 6-6h22a6 6 0 0 1 6 6v56z" fill="#7db7ff" ${line}/><circle cx="138" cy="146" r="4" fill="${INK}"/>`,
+
+  // A suitcase that has been places.
+  travel: `
+    <path d="M74 52V34a12 12 0 0 1 12-12h28a12 12 0 0 1 12 12v18" ${thin}/>
+    <path d="M36 52h128a16 16 0 0 1 16 16v86a16 16 0 0 1-16 16H36a16 16 0 0 1-16-16V68a16 16 0 0 1 16-16z" fill="#ff9a4d" ${line}/>
+    <path d="M52 52v118M148 52v118" ${thin}/>
+    <circle cx="100" cy="110" r="30" fill="#7db7ff" ${line}/>
+    <path d="M70 110h60M100 80c14 16 14 44 0 60M100 80c-14 16-14 44 0 60" ${thin}/>
+    <path d="M44 170v10M156 170v10" fill="none" stroke="${INK}" stroke-width="12" stroke-linecap="round"/>`,
+
+  // A judge's hammer.
+  law: `
+    <path d="m92 92 76 62a11 11 0 0 1-15 16L84 102z" fill="#ffd25e" ${line}/>
+    <path d="m38 84 50-50 42 42-50 50z" fill="#c98a5a" ${line}/>
+    <path d="m26 82 14-12 50 50-12 14zM78 30l14-12 50 50-12 14z" fill="#e0a877" ${line}/>
+    <path d="M20 164h74a8 8 0 0 1 8 8v10H12v-10a8 8 0 0 1 8-8z" fill="#5a4c56" ${line}/>`,
+
+  // The world, with something growing on it.
+  planet: `
+    <circle cx="94" cy="112" r="72" fill="#7db7ff" ${line}/>
+    <path d="M34 84c18-4 24 8 38 6 14-3 10-18 26-20 10-1 16 6 14 16-3 14-18 12-20 24-2 11 10 14 8 26-2 13-18 14-26 26-4 6-8 10-12 12A72 72 0 0 1 34 84z" fill="#5fddb0" ${line}/>
+    <path d="M128 122c10-6 22-4 34 2a72 72 0 0 1-30 50c-10-6-6-16-10-26-3-10-4-20 6-26z" fill="#5fddb0" ${line}/>
+    <path d="M118 52V24" ${thin}/>
+    <path d="M118 34c2-18 16-24 36-22 0 18-14 28-36 22z" fill="#ffd25e" ${line}/>
+    <path d="M118 46c-4-14-16-18-32-14 2 14 14 22 32 14z" fill="#ff7d92" ${line}/>`,
+
+  // A page about one person, and a pen.
+  applying: `
+    <path d="M30 18h92l26 26v138H30z" fill="#fff6ea" ${line}/>
+    <path d="M122 18v26h26" ${thin}/>
+    <path d="M46 40h40v42H46z" fill="#7db7ff" ${line}/>
+    <circle cx="66" cy="55" r="8" fill="#ffd25e" ${line}/>
+    <path d="M53 81a13 13 0 0 1 26 0" fill="#ff7d92" ${line}/>
+    <path d="M100 62h26M46 104h78M46 126h78M46 148h40" ${thin}/>
+    <path d="m108 166 58-62 16 15-58 62-22 7z" fill="#ffd25e" ${line}/>
+    <path d="m156 115 16 15" ${thin}/>`,
+
+  // Steps up, and a flag at the top.
+  progress: `
+    <path d="M14 178v-32h44v-34h44V78h44v100z" fill="#7db7ff" ${line}/>
+    <path d="M58 146v32M102 112v66" ${thin}/>
+    <path d="M124 78V18" ${thin}/>
+    <path d="M124 20h50l-12 16 12 16h-50z" fill="#ff7d92" ${line}/>
+    <path d="M26 146h20M70 112h20" fill="none" stroke="#fff6ea" stroke-width="5" stroke-linecap="round" transform="translate(0 12)"/>
+    <path d="M168 178v-62" ${thin}/>
+    <path d="m154 130 14-16 14 16" ${thin}/>`,
+
   // A wheel, and something to fix it with.
   car: `
     <circle cx="88" cy="106" r="74" fill="#5a4c56" ${line}/>
@@ -361,6 +432,35 @@ export const groupArt: Record<SetId, string> = {
     <path d="M92 118h16v68H92z" fill="#ffb84d" ${line}/>
     <path d="M32 18h136a10 10 0 0 1 10 10v82a10 10 0 0 1-10 10H32a10 10 0 0 1-10-10V28a10 10 0 0 1 10-10z" fill="#fff6ea" ${line}/>
     <path d="M66 54h68M66 86h68" fill="none" stroke="#ff7d92" stroke-width="18" stroke-linecap="round"/>`,
+
+  // Two that could swap places, and nothing would change.
+  sexism: `
+    <path d="M40 74c8-32 32-50 62-50 26 0 46 12 58 32" ${thin}/>
+    <path d="m166 26-4 32-30-10" ${thin}/>
+    <path d="M160 126c-8 32-32 50-62 50-26 0-46-12-58-32" ${thin}/>
+    <path d="m34 174 4-32 30 10" ${thin}/>
+    <circle cx="56" cy="100" r="32" fill="#7db7ff" ${line}/>
+    <circle cx="144" cy="100" r="32" fill="#ffd25e" ${line}/>
+    <path d="M42 94h28M42 108h28M130 94h28M130 108h28" ${thin}/>`,
+
+  // A lamp, lit, and the moon.
+  faith: `
+    <path d="M148 22a40 40 0 1 0 30 66 46 46 0 0 1-30-66z" fill="#ffd25e" ${line}/>
+    <path d="M78 52c20 22 28 36 28 50a28 28 0 0 1-56 0c0-14 8-28 28-50z" fill="#ff9a4d" ${line}/>
+    <path d="M78 82c9 11 12 17 12 24a12 12 0 0 1-24 0c0-7 3-13 12-24z" fill="#ffe9a8" ${line}/>
+    <path d="M14 126h128c0 30-22 50-52 50H66c-30 0-52-20-52-50z" fill="#7db7ff" ${line}/>
+    <path d="M46 186h64" ${thin}/>
+    <path d="M36 146h84" ${thin}/>`,
+
+  // A rainbow, and a heart under it.
+  lgbt: `
+    <path d="M10 134a90 90 0 0 1 180 0z" fill="#ff7d92" ${line}/>
+    <path d="M25 134a75 75 0 0 1 150 0z" fill="#ff9a4d"/>
+    <path d="M39 134a61 61 0 0 1 122 0z" fill="#ffd25e"/>
+    <path d="M53 134a47 47 0 0 1 94 0z" fill="#5fddb0"/>
+    <path d="M67 134a33 33 0 0 1 66 0z" fill="#7db7ff"/>
+    <path d="M10 134h180" ${thin}/>
+    <path d="M100 190c-32-22-46-38-44-56 3-20 28-26 44-6 16-20 41-14 44 6 2 18-12 34-44 56z" fill="#fff6ea" ${line}/>`,
 
   // A way in, for everyone.
   disability: `

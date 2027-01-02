@@ -1,0 +1,21 @@
+set: law
+category: stops
+order: 2
+minAge: 13
+title: "They want to search you"
+topic: "Searches"
+draft: false
+scene: street
+situation: "An officer says that they're going to search you, because you look like somebody they are after. You've got nothing on you."
+question: "What is the best call?"
+options:
+  - text: "Say clearly that you don't agree, and stand still."
+    call: okay
+    why: "You can say so. You can't stop it if they have good reasons. Ask for the record as well, so that you have something to go on."
+  - text: "Pull your arm away, and tell them that you know your rights and they can't touch you."
+    call: risky
+    why: "That can get you arrested, even if you have nothing on you. Your rights work better on paper than on the pavement."
+  - text: "Let them, and ask for their name, the reason and a copy of the record."
+    call: best
+    why: "They have to tell you all of that. Being searched isn't being arrested. If it wasn't fair, the record is what helps you afterwards."
+principle: "Don't fight it. Ask why, ask who, and ask for the record."

@@ -1,0 +1,21 @@
+set: sexism
+category: boys
+order: 3
+minAge: 13
+title: "You don't dance"
+topic: "Liking what you like"
+draft: false
+scene: school
+situation: "You're a boy, and you've joined the dance club. Your friends find out, and they won't stop going on about it."
+question: "What is the best call?"
+options:
+  - text: "Laugh along, and hope that they get bored."
+    call: okay
+    why: "They may well get bored. It can also teach them that it's fine to keep going."
+  - text: "Say, \"I like it, and I'm good at it. Come on Friday.\""
+    call: best
+    why: "You're not sorry about it, so there's less to poke at. Friends who are worth having will come, or will stop. If it goes on and on, that's bullying, and you can tell somebody."
+  - text: "Give it up."
+    call: risky
+    why: "They'd stop for a week, and find something else. You'd have lost a thing that you love."
+principle: "You don't need permission to like something."

@@ -1,0 +1,21 @@
+set: law
+category: stops
+order: 3
+minAge: 13
+title: "Just in case"
+topic: "Knives"
+draft: false
+scene: street
+situation: "Your friend has started to carry a kitchen knife. \"It's only in case something happens,\" he says. \"It's legal if you're protecting yourself.\""
+question: "What is the best call?"
+options:
+  - text: "Tell him it isn't legal, and help him tell an adult what he's scared of."
+    call: best
+    why: "You need a good reason to carry a knife, like work. \"Just in case\" isn't one, and adults can get up to four years in prison. What he's scared of is the real problem, and people can help with that."
+  - text: "Keep away from him when he has it on him."
+    call: okay
+    why: "It keeps you safer. He's still scared, and still carrying it. Could you tell someone, even without giving his name?"
+  - text: "Say you'll hold on to it for him when you're out."
+    call: risky
+    why: "Then you're the one who's carrying it. The law doesn't ask who it belongs to."
+principle: "\"Just in case\" isn't a good reason in law. Being scared is a good reason to tell someone."

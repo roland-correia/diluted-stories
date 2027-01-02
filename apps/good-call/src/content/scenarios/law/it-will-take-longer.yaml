@@ -1,0 +1,21 @@
+set: law
+category: arrest
+order: 1
+minAge: 13
+title: "It will take longer"
+topic: "Solicitors"
+draft: false
+scene: office
+situation: "You've been arrested after a fight that you didn't start. \"You can have a solicitor,\" says the officer. \"It might take longer, though.\""
+question: "What is the best call?"
+options:
+  - text: "Just explain what happened, so that you can get home."
+    call: risky
+    why: "It feels like the quick way, and it's being recorded. People who did nothing wrong get muddled when they're tired and upset."
+  - text: "Ask for the free one, and wait."
+    call: best
+    why: "It's free for everybody who is questioned at a police station. They aren't part of the police, and it doesn't make you look guilty. You can change your mind later if you said no."
+  - text: "Ask how long it'll be, and then decide."
+    call: okay
+    why: "A fair question. Whatever the answer is, an hour or two of waiting is nothing beside what you say on a recording."
+principle: "Always ask for the free solicitor, even if you've done nothing wrong."

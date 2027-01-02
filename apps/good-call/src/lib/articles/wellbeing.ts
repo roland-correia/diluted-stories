@@ -338,6 +338,7 @@ export const wellbeing: Article[] = [
     icon: 'drop',
     title: 'Fallen into cold water? Float first',
     summary: 'Cold water makes you gasp, however well you swim. It passes in about a minute. Until then, lie back and float.',
+    also: 'drowning drown swimming sea river lake beach float lifeguard',
     spaces: ['wellbeing'],
     minAge: 13,
     published: day,

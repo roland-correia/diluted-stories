@@ -3,7 +3,7 @@ import type { SpaceId } from './spaces';
 export const SITE_NAME = 'Good Call';
 export const TAGLINE = 'Practise the call before it counts.';
 export const DESCRIPTION =
-  'Short, realistic situations on relationships, wellbeing, money, work, AI, driving, business, media and equality. Choose what you would do, then see why each choice helps or harms. No timer and no account.';
+  'Short, realistic situations on relationships, wellbeing, everyday life, money, work, AI, driving, business, media and equality. Choose what you would do, then see why each choice helps or harms. No timer and no account.';
 
 // How Good Call is organised: a space (src/lib/spaces.ts) holds groups, and a group holds
 // modules. A visitor picks a space, then a module. A group is only a heading that keeps
@@ -35,16 +35,25 @@ export const sets = {
   body: { name: 'Body', full: 'Sleep, being active, and drugs', blurb: 'Sleep, moving, and drugs', space: 'wellbeing' },
   talking: { name: 'Talking', full: 'Asking for help, being there for a friend, and loss', blurb: 'Asking for help, and giving it', space: 'wellbeing' },
   aid: { name: 'Emergencies', full: 'First aid: collapse, choking, bleeding and burns', blurb: 'First aid until help comes', space: 'wellbeing' },
+  // Living
+  health: { name: 'Health', full: 'Seeing a doctor, pharmacist or dentist, and where to go when it can\'t wait', blurb: 'Doctors, dentists and 111', space: 'living' },
+  kitchen: { name: 'Kitchen', full: 'Food: keeping it, dates on packets, and cooking it safely', blurb: 'Keep it, date it, cook it', space: 'living' },
+  house: { name: 'House', full: 'A safe home: damp, gas, fire and electricity', blurb: 'Damp, gas and fire', space: 'living' },
+  travel: { name: 'Travel', full: 'Passports, travel insurance, and when things go wrong abroad', blurb: 'Passports, cover and trouble', space: 'living' },
+  law: { name: 'Law', full: 'You and the police, and making yourself heard', blurb: 'The police, and your say', space: 'living' },
+  planet: { name: 'Planet', full: 'Energy at home, waste, and the climate', blurb: 'Energy, waste and climate', space: 'living' },
   // Money
-  budgeting: { name: 'Budgeting', full: 'Planning, borrowing, debt and saving', blurb: 'Plan, borrow and save', space: 'money' },
+  budgeting: { name: 'Budgeting', full: 'Planning, borrowing, credit files, debt and saving', blurb: 'Plan, borrow and save', space: 'money' },
   renting: { name: 'Renting', full: 'Renting a home in England: finding one, living there and leaving', blurb: 'Your home, and your rights', space: 'money' },
   scams: { name: 'Scams', full: 'Scams, and what to do if it happens', blurb: 'Spot them and stop them', space: 'money' },
   earning: { name: 'Schemes', full: 'Easy money: get-rich-quick schemes, gurus, day trading, betting, fake jobs and exploitation', blurb: 'Gurus, day trading and bets', space: 'money' },
   // Career
+  applying: { name: 'Applying', full: 'CVs, cover letters, references and people to ask', blurb: 'CVs, letters and references', space: 'work' },
   interview: { name: 'Interviews', full: 'Interview skills', blurb: 'What to say, and how', space: 'work' },
   'work-tests': { name: 'Assessments', full: "Employers' tests and judgement questions", blurb: "Employers' online tests", space: 'work' },
   administrator: { name: 'Office', full: 'Office and administration', blurb: 'Working in an office', space: 'work' },
   'customer-service': { name: 'Customers', full: 'Customer service', blurb: 'Staying calm and helping', space: 'work' },
+  progress: { name: 'Progress', full: 'Getting on in a job: first days, feedback, leading, pay and leaving', blurb: 'First days to better pay', space: 'work' },
   rights: { name: 'Rights', full: 'Your rights at work: pay, breaks, holiday, sick pay and contracts', blurb: 'Pay, breaks and contracts', space: 'work' },
   routes: { name: 'Routes', full: 'What comes next: university, an apprenticeship, work or your own business', blurb: 'Uni, training, work or your own', space: 'work' },
   study: { name: 'Study', full: 'Studying: revision, focus, exams and AI', blurb: 'Revise, focus and sit exams', space: 'work' },
@@ -79,6 +88,9 @@ export const sets = {
   'parent-you': { name: 'Self-care', full: 'Looking after yourself as a parent', blurb: 'Looking after you, too', space: 'parenting' },
   // Equality
   racism: { name: 'Racism', full: 'Racism and colourism', blurb: 'What to say, and what helps', space: 'equality' },
+  sexism: { name: 'Sexism', full: 'Sexism: who does what, what boys are told, and fairness at work', blurb: 'Girls, boys and fair work', space: 'equality' },
+  faith: { name: 'Faith', full: 'Religion and belief: what to ask, and making room for it', blurb: 'What to ask, and making room', space: 'equality' },
+  lgbt: { name: 'LGBT+', full: 'Being lesbian, gay, bisexual or trans, and being a good friend', blurb: 'Friends, words, and being you', space: 'equality' },
   disability: { name: 'Disability', full: 'Disability: adjustments, access and hidden conditions', blurb: 'Access, support and rights', space: 'equality' },
 } as const satisfies Record<string, Group>;
 
@@ -166,12 +178,13 @@ export const categories: Record<SetId, Record<string, Category>> = {
   budgeting: {
     planning: { name: 'Planning', full: 'Making a budget', blurb: 'Where money goes, and a plan that lasts' },
     borrowing: { name: 'Borrowing', full: 'Loans, credit cards and buy now, pay later', blurb: 'Pay in three, loans and loan sharks' },
+    credit: { name: 'Credit', full: 'Credit files and scores, and who looks at them', blurb: 'Files, scores and who looks at them' },
     debt: { name: 'Debt', full: 'Dealing with debt, and free advice', blurb: 'Unopened letters, and what to pay first' },
     saving: { name: 'Saving', full: 'Starting to save, and keeping it safe', blurb: 'Starting small, and for a bad day' },
   },
   renting: {
     finding: { name: 'Finding', full: 'Finding a place, and what you can be asked to pay', blurb: 'What you can be asked for' },
-    living: { name: 'Living', full: 'Repairs, visits, bills and rent rises', blurb: 'Repairs, visits, bills and rent rises' },
+    living: { name: 'Staying', full: 'Repairs, visits, bills and rent rises', blurb: 'Repairs, visits, bills and rent rises' },
     leaving: { name: 'Leaving', full: 'Notice, deposits and being asked to go', blurb: 'Notice, deposits and being asked to go' },
   },
   scams: {
@@ -188,6 +201,19 @@ export const categories: Record<SetId, Record<string, Category>> = {
     betting: { name: 'Betting', full: 'Gambling, odds and loot boxes', blurb: 'Odds, loot boxes and stopping' },
     jobs: { name: 'Jobs', full: 'Fake jobs', blurb: 'Upfront fees and offers with no interview' },
     exploitation: { name: 'Exploitation', full: 'Money mules, county lines and debts', blurb: 'Easy money, favours and debts that are traps' },
+  },
+  applying: {
+    cvs: { name: 'CVs', full: 'CVs: short, plain and true', blurb: 'Short, plain and true' },
+    letters: { name: 'Letters', full: 'Cover letters, and who to write to', blurb: 'Why you, and why them' },
+    references: { name: 'References', full: 'References: who to ask, and when', blurb: 'Who to ask, and when' },
+    contacts: { name: 'Contacts', full: 'Finding people who can help, and what to ask them', blurb: 'Who to ask, and what to say' },
+  },
+  progress: {
+    starting: { name: 'Starting', full: 'The first days in a job', blurb: 'First days, questions and mistakes' },
+    feedback: { name: 'Feedback', full: 'Getting feedback, asking for it and giving it', blurb: 'Getting it, and giving it' },
+    leading: { name: 'Leading', full: 'Leading a group, with or without a title', blurb: 'Group work, friends and loud ideas' },
+    raises: { name: 'Raises', full: 'Asking for more pay', blurb: 'When to ask, and what to say' },
+    leaving: { name: 'Leaving', full: 'Giving notice, redundancy and last days', blurb: 'Notice, redundancy and last days' },
   },
   interview: {
     opening: { name: 'Opening', full: 'Opening questions', blurb: 'Tell me about yourself, and why this job' },
@@ -298,6 +324,37 @@ export const categories: Record<SetId, Record<string, Category>> = {
     aid: { name: 'Injuries', full: 'First aid at the roadside: helmets, CPR and defibrillators', blurb: 'First aid until help comes' },
     rails: { name: 'Rails', full: 'Level crossings, trams and tunnels', blurb: 'Level crossings, trams and tunnels' },
   },
+  health: {
+    doctor: { name: 'Doctors', full: 'Signing up with a doctor, and being seen on your own', blurb: 'Signing up, and being seen alone' },
+    pharmacy: { name: 'Pharmacy', full: 'What a pharmacist can treat, antibiotics, and what prescriptions cost', blurb: 'What they treat, and what it costs' },
+    teeth: { name: 'Teeth', full: 'Dentists, toothache and braces', blurb: 'Dentists, toothache and braces' },
+    urgent: { name: 'Urgent', full: 'Where to go when it can\'t wait: 111, urgent treatment centres, A&E and 999', blurb: '111, A&E or 999?' },
+  },
+  kitchen: {
+    storing: { name: 'Storing', full: 'Fridges, leftovers and raw meat', blurb: 'Fridges, leftovers and raw meat' },
+    dates: { name: 'Dates', full: 'Use by, best before and freezing', blurb: 'Use by, best before and freezing' },
+    cooking: { name: 'Cooking', full: 'Cooking meat safely, clean hands, and pan fires', blurb: 'Is it done, and is it safe?' },
+  },
+  house: {
+    damp: { name: 'Damp', full: 'Damp and mould: what causes it, and whose job it is', blurb: 'What causes it, and whose job it is' },
+    gas: { name: 'Gas', full: 'Gas leaks and carbon monoxide', blurb: 'Leaks, and the gas you can\'t smell' },
+    fire: { name: 'Fire', full: 'Smoke alarms, sockets, batteries and a way out', blurb: 'Alarms, sockets and batteries' },
+  },
+  travel: {
+    passport: { name: 'Passports', full: 'Passports: dates, names and websites that overcharge', blurb: 'Dates, names and costly websites' },
+    cover: { name: 'Insurance', full: 'Travel insurance, and the free health card', blurb: 'What it covers, and what it doesn\'t' },
+    abroad: { name: 'Abroad', full: 'Theft, drinks and medicine in another country', blurb: 'Theft, drinks and medicine' },
+  },
+  law: {
+    stops: { name: 'Stops', full: 'Being stopped or searched by the police, and knives', blurb: 'Questions, searches and knives' },
+    arrest: { name: 'Arrest', full: 'Being arrested: a free solicitor, being under 18, and complaining', blurb: 'A free solicitor, and your rights' },
+    voice: { name: 'Voice', full: 'Being heard between elections: councillors, petitions and protest', blurb: 'Councils, petitions and marches' },
+  },
+  planet: {
+    energy: { name: 'Energy', full: 'What uses the most at home, and how to read a bill', blurb: 'What uses the most, and the bill' },
+    waste: { name: 'Waste', full: 'Mending, recycling, and where batteries go', blurb: 'Mend it, recycle it, or bin it' },
+    climate: { name: 'Climate', full: 'The climate: what\'s happening, what helps, and green adverts', blurb: 'What\'s happening, and what helps' },
+  },
   better: {
     first: { name: 'Solo', full: 'Your first two years after passing', blurb: 'Your first two years after passing' },
     aware: { name: 'Awareness', full: 'Advanced driving: saying what you see, and learning from near misses', blurb: 'Saying what you see, and looking back' },
@@ -380,6 +437,20 @@ export const categories: Record<SetId, Record<string, Category>> = {
     online: { name: 'Online', full: 'Online abuse', blurb: 'Memes, comments and games' },
     work: { name: 'Work', full: 'Discrimination at work', blurb: 'Names, CVs and customers' },
     family: { name: 'Family', full: 'Children and colourism', blurb: 'What children hear, and repeat' },
+  },
+  sexism: {
+    roles: { name: 'Roles', full: 'Who does what: everyday sexism', blurb: 'Who carries, who cooks, and who decides' },
+    boys: { name: 'Boys', full: 'What boys and men are told', blurb: '"Man up", and the men in your feed' },
+    work: { name: 'Work', full: 'Sexism at work: interviews, pay and meetings', blurb: 'Interviews, pay and being heard' },
+  },
+  faith: {
+    asking: { name: 'Asking', full: 'Talking about religion and belief', blurb: 'What to say, and what not to guess' },
+    practice: { name: 'Practice', full: 'Fasting, clothes, prayer and festivals', blurb: 'Fasting, clothes and time to pray' },
+  },
+  lgbt: {
+    telling: { name: 'Telling', full: 'When a friend comes out to you', blurb: 'When a friend tells you something' },
+    words: { name: 'Words', full: 'Words and questions that hurt', blurb: 'What to say when you hear it' },
+    you: { name: 'You', full: 'If it is you: telling people, and staying safe', blurb: 'Your news, your time, your way' },
   },
   disability: {
     adjustments: { name: 'Adjustments', full: 'Reasonable adjustments in exams, interviews and work', blurb: 'In exams, interviews and at work' },

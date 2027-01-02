@@ -1,0 +1,21 @@
+set: house
+category: fire
+order: 3
+minAge: 13
+title: "One beep a minute"
+topic: "Smoke alarms"
+draft: false
+scene: bedroom
+situation: "Your smoke alarm has started to beep once a minute, and it's keeping you awake. You take the battery out."
+question: "What is the best call?"
+options:
+  - text: "Leave the battery out. You hardly ever cook."
+    call: risky
+    why: "Plenty of fires have nothing to do with cooking. Plugs, chargers and candles start them too."
+  - text: "Put a new battery in first thing tomorrow, and press the button to test it."
+    call: best
+    why: "One beep a minute usually means that the battery is running out. It matters most at night, when you're asleep and have less time to get out."
+  - text: "Ask your landlord to have a look, the next time they come round."
+    call: okay
+    why: "If it's sealed or wired in, it is their job. Send them a message today, as \"next time\" could be weeks away."
+principle: "One beep a minute means a new battery. Tonight's fix is tomorrow's first job."

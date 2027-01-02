@@ -1,0 +1,21 @@
+set: applying
+category: letters
+order: 1
+minAge: 13
+title: "Ten jobs tonight"
+topic: "The same letter"
+draft: false
+scene: desk
+situation: "You've found ten jobs that you could do. You have one good cover letter."
+question: "What is the best call?"
+options:
+  - text: "Send it to all ten. It's a numbers game."
+    call: risky
+    why: "It reads like a letter to nobody. Sooner or later, it goes out with another firm's name in it."
+  - text: "Pick four, and change it for each one."
+    call: best
+    why: "Say why them, and how you fit what the advert asks for. Four good ones take the same evening as ten that get skipped."
+  - text: "Change the name and the job title in all ten."
+    call: okay
+    why: "Better than nothing, and they can still tell. Add one line that could only be about them."
+principle: "If it could go to anyone, it isn't finished."

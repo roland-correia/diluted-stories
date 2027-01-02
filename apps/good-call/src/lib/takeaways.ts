@@ -11,6 +11,9 @@
 
 import { AGE_BANDS, suits, type Ages } from './ages';
 import { drivingTakeaways } from './driving/takeaways';
+import { careerTakeaways } from './career/takeaways';
+import { equalityTakeaways } from './equality/takeaways';
+import { livingTakeaways } from './living/takeaways';
 import type { SetId } from './site';
 
 export interface KeyWord {
@@ -36,6 +39,9 @@ export const LEARNED_SHOWN = 3;
 
 export const takeaways: Record<string, Takeaways> = {
   ...drivingTakeaways,
+  ...livingTakeaways,
+  ...careerTakeaways,
+  ...equalityTakeaways,
   'consent/touch': {
     words: [
       { term: 'Bodily autonomy', meaning: 'The right to decide what happens to your own body, including who touches it and how.' },
@@ -1070,6 +1076,18 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'pay-in-three', text: 'If you owe it, it is borrowing. Add all your plans together.' },
       { from: 'the-cheap-one', text: 'Compare the total you pay back, not the payment.' },
       { from: 'no-paperwork', text: 'A real lender puts it in writing, and never keeps your bank card.' },
+    ],
+  },
+  'budgeting/credit': {
+    words: [
+      { term: 'Credit file', meaning: 'A record of how you borrow and pay. Lenders look at it before they say yes.' },
+      { term: 'Credit score', meaning: 'A number that somebody works out from your file. Every company does it in its own way.' },
+      { term: 'Guarantor', meaning: "Somebody who signs to say that they'll pay if you don't." },
+    ],
+    learned: [
+      { from: 'turned-down', text: 'Look at your file before you try again.' },
+      { from: 'clean-it-for-150', text: "Mistakes are free to fix. Nobody can wipe what's true." },
+      { from: 'one-account-for-the-bills', text: 'A joint account links your files.' },
     ],
   },
   'budgeting/debt': {

@@ -11,7 +11,7 @@ import { randomUUID } from 'node:crypto';
 import { HttpError, Router, type Request } from './http.ts';
 import type { Tokens } from './tokens.ts';
 import { type MemoryStore, type User, type Membership } from './store.ts';
-import { type AgeBand, type Content, type Course, ageOf, canSeeScenario, moduleOf, orgAgeOf, visibleCourses } from './content.ts';
+import { type AgeBand, type Content, type Course, ageOf, canSeeScenario, isPrivate, moduleOf, orgAgeOf, visibleCourses } from './content.ts';
 import { Gateway, promptsFor } from './coach/gateway.ts';
 import type { Provider } from './coach/providers.ts';
 import { RateLimiter } from './ratelimit.ts';
@@ -447,7 +447,10 @@ export function createApp(deps: AppDeps): Router {
       const module = theirs.get(pupil)!.find((c) => c.id === courseId)?.modules.find((m) => m.id === moduleId);
       return Boolean(module) && module!.scenarios.every((id) => answers.get(pupil)!.has(id));
     };
-    const scenarioIds = [...new Set([...answers.values()].flatMap((a) => [...a.keys()]))];
+    // What is private stays private: never by name, and not at all until enough pupils have
+    // answered that nobody can be picked out.
+    const answeredBy = (id: string) => students.filter((st) => answers.get(st.id)!.has(id)).length;
+    const scenarioIds = [...new Set([...answers.values()].flatMap((a) => [...a.keys()]))].filter((id) => !isPrivate(content, id) || answeredBy(id) >= MIN_GROUP);
 
     const scenarios = scenarioIds.map((id) => {
       const s = content.scenarios[id];
@@ -478,7 +481,7 @@ export function createApp(deps: AppDeps): Router {
       episodes,
       scenarios,
       perStudent: settings.perStudentDetail
-        ? students.map((st) => ({ name: st.displayName, answers: Object.fromEntries([...answers.get(st.id)!].map(([id, a]) => [id, a.call])) }))
+        ? students.map((st) => ({ name: st.displayName, answers: Object.fromEntries([...answers.get(st.id)!].filter(([id]) => !isPrivate(content, id)).map(([id, a]) => [id, a.call])) }))
         : undefined,
     };
   }

@@ -1,0 +1,21 @@
+set: applying
+category: letters
+order: 2
+minAge: 13
+title: "Dear who?"
+topic: "Who to write to"
+draft: false
+scene: living
+situation: "You're writing a cover letter. The advert doesn't say who it should go to."
+question: "What is the best call?"
+options:
+  - text: "Start with \"Dear Sir or Madam\"."
+    call: okay
+    why: "That's polite, and nobody minds. Spend two minutes looking for a name first."
+  - text: "Start with \"Hey guys\", so that you stand out."
+    call: risky
+    why: "You will, for the wrong reason. Let what you say about the job stand out instead."
+  - text: "Look for a name on their website first."
+    call: best
+    why: "A name shows that you've looked. If there isn't one, \"Dear Sir or Madam\" is fine, and then you end with \"Yours faithfully\"."
+principle: "Two minutes of looking shows."

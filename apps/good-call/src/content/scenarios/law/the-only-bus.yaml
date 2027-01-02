@@ -1,0 +1,21 @@
+set: law
+category: voice
+order: 1
+minAge: 13
+title: "The only bus"
+topic: "Councils"
+draft: false
+scene: busstop
+situation: "Your council wants to stop the only bus that goes to the college. Your friend takes it every day, and is too young to vote in council elections."
+question: "What is the best advice?"
+options:
+  - text: "Start a petition on the Parliament website."
+    call: okay
+    why: "Good energy, wrong place. Parliament turns down petitions about things that your council decides. Many councils take petitions of their own."
+  - text: "Wait until you're old enough to vote, and remember it then."
+    call: risky
+    why: "The bus will have gone by then. Most councils ask people what they think before they decide, and that's the moment to speak."
+  - text: "Write to your councillor, and say what it would do to your week."
+    call: best
+    why: "Councillors work for everyone who lives there, and not only for voters. One true story about one real week does more than a long list of points."
+principle: "You don't have to be able to vote to be heard."

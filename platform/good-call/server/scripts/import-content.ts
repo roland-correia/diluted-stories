@@ -27,6 +27,7 @@ const site = await lib('site.ts');
 const { spaceOf } = await lib('spaces.ts');
 const { takeawaysFor } = await lib('takeaways.ts');
 const { optionOrder } = await lib('option-order.ts');
+const { isPrivate } = await lib('private.ts');
 
 const scenarios: Record<string, Scenario> = {};
 const courses: Course[] = [];
@@ -58,6 +59,7 @@ for (const [courseId, group] of Object.entries<any>(site.sets)) {
       full: module.full ?? module.name,
       blurb: module.blurb,
       sexEducation: module.strand === 'sex',
+      ...(isPrivate(`${courseId}/${moduleId}`) ? { private: true } : {}),
       minAge: Math.min(...inModule.map((q) => q.data.minAge)),
       scenarios: inModule.map((q) => q.id),
       words,

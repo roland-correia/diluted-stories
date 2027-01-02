@@ -16,7 +16,7 @@ import { also, OPENINGS } from '../lib/also';
 import { articles } from '../lib/articles';
 import { bays } from '../lib/driving/garage';
 import { shelves, type Shelf, type Tile } from '../lib/explore';
-import { HELP_NOW } from '../lib/find';
+import { helpCards } from '../lib/find';
 import { games } from '../lib/games/index';
 import { href } from '../lib/paths';
 import { SCAM_GROUPS, scams } from '../lib/scam-library';
@@ -60,10 +60,18 @@ const linkOf = ({ space, group, channel }: Tile) => href(channel ? `/spaces/${sp
 
   <p class="visually-hidden" data-search-count role="status"></p>
 
-  <section class="help-now" aria-labelledby="help-now" data-help-now hidden>
-    <h2 id="help-now">{HELP_NOW.title}</h2>
-    {HELP_NOW.text.map((line) => <p><Words text={line} /></p>)}
-  </section>
+  {
+    helpCards.map(({ id, title, text }) => (
+      <section class="help-now" aria-labelledby={`help-${id}`} data-help-now={id} hidden>
+        <h2 id={`help-${id}`}>{title}</h2>
+        {text.map((line) => (
+          <p>
+            <Words text={line} />
+          </p>
+        ))}
+      </section>
+    ))
+  }
 
   <p class="search-instead" data-search-instead hidden>Showing results for <b></b></p>
 
@@ -104,7 +112,7 @@ const linkOf = ({ space, group, channel }: Tile) => href(channel ? `/spaces/${sp
       <ul class="article-list">
         {
           articles.map((article) => (
-            <li data-min-age={article.minAge} data-name={article.title} data-words={[article.summary, ...article.parts.map((part) => part.heading), ...article.spaces.map((id) => spaceOf(id).name)].join(' . ')} hidden>
+            <li data-min-age={article.minAge} data-name={article.title} data-words={[article.summary, article.also ?? '', ...article.parts.map((part) => part.heading), ...article.spaces.map((id) => spaceOf(id).name)].join(' . ')} hidden>
               <ArticleCard article={article} />
             </li>
           ))

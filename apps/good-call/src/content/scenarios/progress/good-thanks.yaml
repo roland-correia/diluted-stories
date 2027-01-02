@@ -1,0 +1,21 @@
+set: progress
+category: feedback
+order: 2
+minAge: 13
+title: "Good, thanks"
+topic: "When nobody says much"
+draft: false
+scene: desk
+situation: "You've handed in three pieces of work. All that you ever hear back is, \"Good, thanks.\""
+question: "What is the best call?"
+options:
+  - text: "Ask, \"What's one thing that would make it better?\""
+    call: best
+    why: "It's hard to answer \"Any feedback?\" It's easy to think of one thing. You'll be surprised how often they have one ready."
+  - text: "Take it as good news."
+    call: okay
+    why: "It probably is. It doesn't tell you how to get better, though."
+  - text: "Stop trying so hard. Nobody's looking."
+    call: risky
+    why: "Somebody usually is, and they've just not said so. You'd be the one who stops learning."
+principle: "Ask for one thing, not for feedback."

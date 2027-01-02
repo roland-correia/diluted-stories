@@ -1,0 +1,21 @@
+set: sexism
+category: roles
+order: 2
+minAge: 13
+title: "You throw like a girl"
+topic: "Everyday words"
+draft: false
+scene: gym
+situation: "In PE, a boy drops the ball. Someone shouts, \"You throw like a girl!\" Everyone laughs."
+question: "What is the best call?"
+options:
+  - text: "Say, \"So, like somebody in the first team?\""
+    call: best
+    why: "It's light, and it makes the point. The joke only works if being a girl is a bad thing, and there are girls standing right there."
+  - text: "Talk to him after, and check that he's all right."
+    call: okay
+    why: "It's kind, and he may need it. It doesn't change what everyone else just heard."
+  - text: "Laugh. It isn't about you."
+    call: risky
+    why: "It tells the boys not to try, and it tells the girls what people think of them. Small jokes add up when you hear them every week."
+principle: "Listen for who the joke is really about."

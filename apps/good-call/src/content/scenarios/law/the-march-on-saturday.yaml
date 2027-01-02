@@ -1,0 +1,21 @@
+set: law
+category: voice
+order: 3
+minAge: 13
+title: "The march on Saturday"
+topic: "Protest"
+draft: false
+scene: street
+situation: "On Saturday there's a march about something that you care about. You've never been on one, and you'd like to go."
+question: "What is the best call?"
+options:
+  - text: "Go with a friend, and agree where to meet if you get split up."
+    call: best
+    why: "Peaceful protest is a right. Read what the organisers say about the route, charge your phone, and take water. If it stops feeling safe, leave."
+  - text: "Watch it live, and share it with people who might care."
+    call: okay
+    why: "That counts as well, and it's a good choice if crowds are hard for you. You could write to your MP on the same day."
+  - text: "Go by yourself, and follow the loudest group."
+    call: risky
+    why: "You don't know what they have planned. If they block a road or break something, you could be stopped along with them."
+principle: "Go with somebody, know the plan, and know when to leave."
