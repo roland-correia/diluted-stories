@@ -27,8 +27,8 @@ const fits = async (p, where) => {
 };
 const by = (label, starts) => ({ js: `[...document.querySelectorAll('[role=button],button,[role=radio],[role=link]')].filter(e=>e.getBoundingClientRect().width>0).findLast(e=>{const l=(e.getAttribute('aria-label')||e.innerText||'').trim();return ${starts ? `l.startsWith(${JSON.stringify(label)})` : `l===${JSON.stringify(label)}`}})` });
 const there = (p, sel) => p.js(`Boolean(${sel.js})`);
-const until = async (p, what, sel) => {
-  for (let i = 0; i < 100; i++) {
+const until = async (p, what, sel, tries = 100) => {
+  for (let i = 0; i < tries; i++) {
     if (await there(p, sel)) return true;
     await p.sleep(60);
   }
@@ -51,7 +51,8 @@ async function visitor(age, progress, extra = {}) {
 }
 const open = async (p) => {
   await p.go('http://localhost:8081/');
-  await until(p, 'Home opens', by('Settings'));
+  // The first one can be slow, on a computer with a lot to do.
+  await until(p, 'Home opens', by('Settings'), 500);
   // The opening screen goes by itself.
   for (let i = 0; i < 80 && !(await p.js(`(()=>{const e=${by('Settings').js};const r=e.getBoundingClientRect();const h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!h&&(e===h||e.contains(h))})()`)); i++) await p.sleep(100);
 };

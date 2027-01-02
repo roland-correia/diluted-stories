@@ -114,12 +114,13 @@ export async function launch() {
         async tap(sel) {
           const q = typeof sel === 'string' ? `document.querySelector(${JSON.stringify(sel)})` : sel.js;
           const look = () => P.js(`(()=>{const e=${q};if(!e)return null;e.scrollIntoView({block:'center',behavior:'instant'});const r=e.getBoundingClientRect();const x=r.x+r.width/2,y=r.y+r.height/2;const h=document.elementFromPoint(x,y);return{x,y,w:r.width,h:r.height,hit:!!h&&(e===h||e.contains(h)||h.contains(e))}})()`);
-          // On a busy computer a page can still be drawing, or gliding to where it is going: give it
-          // two seconds to be there and stand still, as a person would.
+          // On a busy computer a page can still be drawing, or gliding to where it is going, or have
+          // something closing on top of it: give it two seconds to be there, in the clear and standing
+          // still, as a person would.
           let b = await look();
-          for (let i = 0, was = null; i < 20 && !(b && b.w && was && Math.abs(b.x - was.x) < 1 && Math.abs(b.y - was.y) < 1); i++) {
+          for (let i = 0, was = null; i < 20 && !(b && b.w && b.hit && was && Math.abs(b.x - was.x) < 1 && Math.abs(b.y - was.y) < 1); i++) {
             was = b;
-            await P.sleep(b && b.w ? 30 : 100);
+            await P.sleep(b && b.w && b.hit ? 30 : 100);
             b = await look();
           }
           if (!b || !b.w)

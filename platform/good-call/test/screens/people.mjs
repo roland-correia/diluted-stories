@@ -137,6 +137,16 @@ try {
   await has(t, 'teacher sees it', '1 of 4 finished');
   await look(t, 'class with pupils');
   await t.shot(out + `class-${width}.png`);
+  // How questions went when they came back needs five pupils and two days (test/api.test.ts has the
+  // sums), so the page is given a class where that has happened.
+  check('nothing has come back yet', !(await t.has('When questions came back')));
+  await t.js(`{const real=window.fetch;window.fetch=async(...a)=>{const r=await real(...a);if(!/\\/results$/.test(String(a[0]?.url??a[0])))return r;const body=await r.json();window.fetch=real;return new Response(JSON.stringify({...body,cameBack:{first:.4,now:.8}}),{status:r.status,headers:{'Content-Type':'application/json'}})}}`);
+  await t.click('‹ Classes');
+  await t.click(name, true);
+  await has(t, 'what came back', 'When questions came back');
+  check('now, and the first time', (await t.has('80% good calls')) && (await t.has('40% the first time')));
+  await look(t, 'class with a recap');
+  await t.shot(out + `class-recap-${width}.png`);
   await t.click({ js: `[...document.querySelectorAll('[role=button]')].find(e=>/^Open one at a time/.test((e.getAttribute('aria-label')||e.innerText).trim()))` });
   await has(t, 'one at a time', 'Opened.');
   await t.sleep(300);
