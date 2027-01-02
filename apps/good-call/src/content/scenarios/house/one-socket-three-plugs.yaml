@@ -1,0 +1,21 @@
+set: house
+category: fire
+order: 1
+minAge: 13
+title: "One socket, three plugs"
+topic: "Sockets"
+draft: false
+scene: kitchen
+situation: "There's one socket in your kitchen. You've put the kettle, the toaster and a heater into one extension lead."
+question: "What is the best call?"
+options:
+  - text: "Buy a second extension lead, and plug it into the first one."
+    call: risky
+    why: "That gives you more holes and no more power. Everything still goes through the same socket in the wall."
+  - text: "Take the heater off it, and use the kettle and the toaster one at a time."
+    call: best
+    why: "Things that make heat use the most power, and too much through one lead can start a fire. A heater should always go straight into the wall."
+  - text: "Carry on, and feel the plug now and then to see if it's hot."
+    call: okay
+    why: "A hot plug is a real warning, so it's good to know. By the time you can feel it, it has been too much for a while."
+principle: "Anything that makes heat gets its own socket."

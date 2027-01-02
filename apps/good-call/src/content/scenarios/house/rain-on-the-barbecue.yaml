@@ -1,0 +1,21 @@
+set: house
+category: gas
+order: 3
+minAge: 13
+title: "Rain on the barbecue"
+topic: "Camping"
+draft: false
+scene: park
+situation: "It's pouring with rain at the campsite. Your friends want to bring the barbecue into the tent. \"The flames have gone out,\" they say."
+question: "What is the best call?"
+options:
+  - text: "Bring it in, and leave the door unzipped for some air."
+    call: risky
+    why: "People have died like this with the door open. One gap isn't enough, and by the time you feel ill, it can be hard to move."
+  - text: "Leave it outside, and get under cover without it."
+    call: best
+    why: "Coals still give off carbon monoxide after the flames have gone. You can't see or smell it, and it can kill people in a tent while they sleep."
+  - text: "Put it in the porch of the tent, with the sides open."
+    call: okay
+    why: "More air is better than less. The gas still drifts in, and so can a spark. Get it right out into the open."
+principle: "A barbecue never goes in a tent, even after the flames have gone."

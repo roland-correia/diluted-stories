@@ -1,0 +1,21 @@
+set: lgbt
+category: you
+order: 1
+minAge: 13
+title: "Do I have to tell them?"
+topic: "Coming out"
+draft: false
+scene: bedroom
+situation: "You've known for a while that you like girls, and you're a girl. Your friends are all talking about boys."
+question: "What is the best call?"
+options:
+  - text: "Make up a boy, so that they stop asking."
+    call: okay
+    why: "It buys you time, and lots of people have done it. It can get lonely, though, to have a story that you need to keep up."
+  - text: "Tell everybody at once, online, tonight."
+    call: risky
+    why: "It may go well. But you can't choose who sees it, or how fast it gets home. Start with one person, and see how that feels."
+  - text: "Tell one person that you trust, when you're ready."
+    call: best
+    why: "There's no deadline, and you don't owe it to anybody. Think of who's been kind about this sort of thing before. Before you tell them, decide what you'd like them to keep to themselves."
+principle: "Your news, your time, your way."

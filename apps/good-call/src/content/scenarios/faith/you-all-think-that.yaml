@@ -1,0 +1,21 @@
+set: faith
+category: asking
+order: 2
+minAge: 13
+title: "You all think that"
+topic: "One person, one answer"
+draft: false
+scene: school
+situation: "There's been an attack in another country. Somebody turns to Yusuf, who's Muslim, and says, \"Why do you lot do that?\""
+question: "What is the best call?"
+options:
+  - text: "Wait, and ask Yusuf later if he's all right."
+    call: okay
+    why: "He'll be glad that somebody did. It'd help him more if he hadn't had to face it on his own."
+  - text: "Say that Yusuf's one of the nice ones."
+    call: risky
+    why: "It's meant to be kind. It also says that the others aren't, and that he had to prove it."
+  - text: "Say, \"That's nothing to do with Yusuf.\""
+    call: best
+    why: "It's short, it's true, and it means that he doesn't have to say it himself. If it goes on, tell a teacher. Blaming somebody for what strangers did is how hate starts."
+principle: "Nobody has to answer for everybody."

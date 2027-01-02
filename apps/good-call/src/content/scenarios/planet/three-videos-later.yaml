@@ -1,0 +1,21 @@
+set: planet
+category: climate
+order: 2
+minAge: 13
+title: "Three videos later"
+topic: "When it feels too big"
+draft: false
+scene: bedroom
+situation: "You've watched three videos about the climate. You feel hopeless, and a bit sick."
+question: "What is the best call?"
+options:
+  - text: "Talk to a friend about it."
+    call: okay
+    why: "That helps, and you'll find that they feel it too. Then pick something to do together."
+  - text: "Stop watching, and pick one thing to do with other people."
+    call: best
+    why: "A repair day, a school group, a letter to your council. Doing something can feel better than watching, and things change faster with more people."
+  - text: "Keep watching, so that you know the worst."
+    call: risky
+    why: "The next video is chosen to keep you there, and not to help you. You already know enough to start."
+principle: "Do one thing, with someone."

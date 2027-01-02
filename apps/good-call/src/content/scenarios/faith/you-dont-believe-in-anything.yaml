@@ -1,0 +1,21 @@
+set: faith
+category: asking
+order: 3
+minAge: 13
+title: "You don't believe in anything?"
+topic: "No religion"
+draft: false
+scene: kitchen
+situation: "You're at a friend's house for dinner. Her gran asks which church you go to. You don't have a religion."
+question: "What is the best call?"
+options:
+  - text: "Say, \"I don't go to one. What's yours like?\""
+    call: best
+    why: "It's honest, and it's friendly. She gets to tell you about something that she loves, and you don't have to pretend."
+  - text: "Say, \"I'm not sure,\" and eat your dinner."
+    call: okay
+    why: "It gets you through the meal. You don't owe anybody a speech about what you believe."
+  - text: "Tell her that it's all made up."
+    call: risky
+    why: "You can think so, and the law protects that as well. But you're at her table, and she asked a kind question."
+principle: "You can be honest and kind at once."

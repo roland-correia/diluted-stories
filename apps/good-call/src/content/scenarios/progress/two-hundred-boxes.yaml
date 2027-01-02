@@ -1,0 +1,21 @@
+set: progress
+category: starting
+order: 2
+minAge: 16
+title: "Two hundred boxes"
+topic: "Your first mistake"
+draft: false
+scene: shop
+situation: "On your third day, you order 200 boxes. You needed 20."
+question: "What is the best call?"
+options:
+  - text: "Call the supplier first, and tell your manager if it doesn't work."
+    call: okay
+    why: "Trying to fix it is good. But if it goes wrong, your manager hears about it late, and from somebody else."
+  - text: "Tell your manager now, and what you've done about it so far."
+    call: best
+    why: "Everyone makes mistakes. The ones that people remember are the ones that were hidden. Early, most of them are easy to fix."
+  - text: "Say nothing. They may not notice."
+    call: risky
+    why: "Two hundred boxes will notice for them. By then, it's too late to send them back."
+principle: "Say it early, and bring a next step."

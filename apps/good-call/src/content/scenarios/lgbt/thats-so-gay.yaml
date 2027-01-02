@@ -1,0 +1,21 @@
+set: lgbt
+category: words
+order: 1
+minAge: 13
+title: "That's so gay"
+topic: "Used to mean bad"
+draft: false
+scene: busstop
+situation: "On the bus, your friend's phone dies. He says, \"That's so gay.\""
+question: "What is the best call?"
+options:
+  - text: "Say, \"You can't say that any more. It isn't allowed.\""
+    call: okay
+    why: "You've said something, and that counts. But it sounds like a rule, and he may only learn not to say it near you."
+  - text: "Say, \"What's gay about a flat battery?\""
+    call: best
+    why: "It's light, and it makes him think about what he said. He's using it to mean \"bad\". Somebody on that bus is gay, and has just heard it."
+  - text: "Ignore it. He isn't talking about a person."
+    call: risky
+    why: "He doesn't mean to be. But if you hear it every day, you learn what people think of you, and that it isn't safe to say."
+principle: "Ask what it means. Then wait."

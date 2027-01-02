@@ -23,6 +23,15 @@ export const spaceArt: Record<SpaceId, string> = {
     <path d="M62 172a34 34 0 0 1-4-68 44 44 0 0 1 84-4 36 36 0 0 1 4 72z" fill="#fff6ea" ${line}/>
     <path d="M100 160s-22-13-22-28a11.5 11.5 0 0 1 22-4.5 11.5 11.5 0 0 1 22 4.5c0 15-22 28-22 28z" fill="#ff7d92" ${line}/>`,
 
+  // Your own front door key.
+  living: `
+    <path d="M118 96 176 154a8 8 0 0 1 0 11l-9 9-14-14-10 10-14-14 9-9-34-34z" fill="#ffd25e" ${line}/>
+    <circle cx="86" cy="72" r="48" fill="#ffd25e" ${line}/>
+    <circle cx="74" cy="60" r="15" fill="#fff6ea" ${line}/>
+    <path d="M66 72c-20 16-30 30-32 44" ${thin}/>
+    <path d="M36 112 8 138v46h56v-46z" fill="#ff7d92" ${line}/>
+    <path d="M26 184v-22h20v22" fill="#fff6ea" ${line}/>`,
+
   // Savings, looked after.
   money: `
     <circle cx="112" cy="40" r="23" fill="#fff0b8" ${line}/>

@@ -6,12 +6,13 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { lib } from '../server/scripts/website-content.ts';
 
-type Article = { id: string; title: string; summary: string; minAge: number; spaces: string[]; parts: { heading: string }[] };
+type Article = { id: string; title: string; summary: string; also?: string; minAge: number; spaces: string[]; parts: { heading: string }[] };
 type Scam = { id: string; name: string; also?: string; group: string };
 type Openings = { name: string; also: string };
 const { also, OPENINGS }: { also: Record<string, string>; OPENINGS: Openings } = await lib('also.ts');
 const { articles }: { articles: Article[] } = await lib('articles.ts');
-const { asks, find, findable, HELP_NOW, needsHelp } = await lib('find.ts');
+const { asks, find, findable, helpCards, helpFor } = await lib('find.ts');
+const needsHelp = (query: string) => Boolean(helpFor(query));
 const { IDEAS, ROUND, round, typing } = await lib('ideas.ts');
 const { pieces } = await lib('phones.ts');
 const { SCAM_GROUPS, scams }: { SCAM_GROUPS: Record<string, string>; scams: Scam[] } = await lib('scam-library.ts');
@@ -35,7 +36,7 @@ const everything = (age: number) => [
   ...catalogue.modules
     .filter((m) => m.questions.some((q) => suits(q, age)))
     .map((m) => ({ id: m.key, ...findable(`${m.name} ${groupOf(m.group).name}`, m.full, m.blurb, groupOf(m.group).full, spaceOf(m.space).name, also[m.key] ?? '', ...m.questions.filter((q) => suits(q, age)).map((q) => q.words)) })),
-  ...articles.filter((a) => a.minAge <= age).map((a) => ({ id: `article:${a.id}`, ...findable(a.title, a.summary, ...a.parts.map((part) => part.heading), ...a.spaces.map((id) => spaceOf(id).name)) })),
+  ...articles.filter((a) => a.minAge <= age).map((a) => ({ id: `article:${a.id}`, ...findable(a.title, a.summary, a.also ?? '', ...a.parts.map((part) => part.heading), ...a.spaces.map((id) => spaceOf(id).name)) })),
   ...scams.map((s) => ({ id: `scam:${s.id}`, ...findable(s.name, s.also ?? '', SCAM_GROUPS[s.group], 'scam') })),
 ];
 const adult = everything(18);
@@ -54,6 +55,45 @@ test('every module has other words to be found by, and no others do', () => {
 test('everyday words find the right thing', () => {
   const expected: Record<string, string> = {
     landlord: 'renting/finding',
+    dentist: 'health/teeth',
+    toothache: 'health/teeth',
+    braces: 'health/teeth',
+    gp: 'health/doctor',
+    chemist: 'health/pharmacy',
+    ambulance: 'health/urgent',
+    leftovers: 'kitchen/storing',
+    'use by': 'kitchen/dates',
+    'carbon monoxide': 'house/gas',
+    'smoke alarm': 'house/fire',
+    passport: 'travel/passport',
+    cv: 'applying/cvs',
+    'how to write a cv': 'applying/cvs',
+    'cover letter': 'applying/letters',
+    reference: 'applying/references',
+    networking: 'applying/contacts',
+    'first day at work': 'progress/starting',
+    leadership: 'progress/leading',
+    feedback: 'progress/feedback',
+    'pay rise': 'progress/raises',
+    negotiation: 'progress/raises',
+    redundancy: 'progress/leaving',
+    'how to quit my job': 'progress/leaving',
+    'credit score': 'budgeting/credit',
+    'credit check': 'budgeting/credit',
+    'smart meter': 'planet/energy',
+    'energy bill': 'planet/energy',
+    recycling: 'planet/waste',
+    batteries: 'planet/waste',
+    'climate change': 'planet/climate',
+    drowning: 'article:cold-water',
+    islamophobia: 'article:reporting-hate-crime',
+    homophobic: 'article:reporting-hate-crime',
+    'two factor': 'online/privacy',
+    greenwashing: 'planet/climate',
+    'travel insurance': 'travel/cover',
+    'stop and search': 'law/stops',
+    arrested: 'law/arrest',
+    petition: 'law/voice',
     landlords: 'renting/living',
     mould: 'renting/living',
     evicted: 'renting/leaving',
@@ -161,7 +201,7 @@ test('a slip in the spelling is put right, and said', () => {
   // Nothing is made of a word that isn't close to anything, or of one that is right.
   assert.deepEqual(find('zzqx', adult), { items: [] });
   assert.equal(find('interview', adult).instead, undefined);
-  assert.equal(find('politics', adult).items.length, 0);
+  assert.equal(find('astronomy', adult).items.length, 0);
 });
 
 test('small words alone ask for nothing', () => {
@@ -190,9 +230,34 @@ test('someone in trouble is shown who to call', () => {
   // Only what fits all of it is listed under the numbers, and the spelling is left alone.
   assert.deepEqual(ids('my dad hits me'), []);
   assert.equal(find('suicidl', adult).items.length, 0);
-  const numbers = HELP_NOW.text.flatMap((line: string) => pieces(line).flatMap(({ phone }: { phone?: string }) => (phone ? [phone] : [])));
-  assert.deepEqual(numbers, ['116123', '08001111']);
-  assert.ok(HELP_NOW.text.some((line: string) => pieces(line).some(({ web }: { web?: string }) => web === 'https://findahelpline.com/')), 'somewhere to turn outside the UK');
+  const say: Record<string, string[]> = {
+    home: ['domestic abuse', 'domestic violence', 'coercive control', 'controlling boyfriend', 'my husband controls me', 'abusive relationship'],
+    marriage: ['forced marriage', 'forced to marry', 'honour based abuse'],
+    stalking: ['stalking', 'stalker', 'my ex keeps following me', "he won't leave me alone"],
+    eating: ['eating disorder', 'anorexia', 'bulimia', 'scared to eat'],
+    gangs: ['county lines', 'gang', 'they make me sell drugs', 'grooming', 'being groomed'],
+    nowhere: ['nowhere to live', 'kicked out', 'homeless', 'running away'],
+    gambling: ['gambling addiction', "can't stop betting"],
+    now: ['suicide', 'self harm', 'my dad hits me', 'abuse'],
+  };
+  assert.deepEqual(Object.keys(say), helpCards.map(({ id }: { id: string }) => id));
+  for (const [id, queries] of Object.entries(say)) for (const query of queries) assert.equal(helpFor(query)?.id, id, query);
+  for (const query of ['dog grooming', 'gambling', 'betting', 'marriage', 'self control', 'controlled assessment', 'eating well', 'followers', 'honours degree', 'kicking a ball', 'engagement']) assert.equal(helpFor(query), undefined, query);
+  // Every number can be rung with a tap, and is one of the helplines' own.
+  const known = ['08082000247', '08000271234', '08088010100', '08088021414', '08088010327', '08009995428', '08001111', '02070080151', '02070085000', '+442070080151', '08088020300', '08088010677', '116000', '08088004444', '08088000661', '08088020133', '116123'];
+  const rung = new Set<string>();
+  for (const { id, title, text } of helpCards) {
+    assert.ok(title.length <= 40 && text.length <= 4, id);
+    const parts = text.flatMap((line: string) => pieces(line)) as { text: string; phone?: string; web?: string }[];
+    for (const part of parts) {
+      if (part.phone) rung.add(part.phone);
+      else assert.doesNotMatch(part.text.replace('85258', ''), /\d{4,}|\d \d{3}/, `${id}: ${part.text}`);
+    }
+    assert.ok(parts.some((part) => part.web === 'https://findahelpline.com/') || id === 'marriage', `${id}: somewhere to turn outside the UK`);
+    assert.ok(parts.some((part) => part.phone), id);
+  }
+  // SHOUT's number is for texts, so it isn't one to ring.
+  assert.deepEqual([...rung].sort(), known.sort());
 });
 
 test('a search is quick', () => {
@@ -207,6 +272,7 @@ test('every idea in the search box finds what it says, and there are enough for 
     'day trading': 'earning/trading', 'theory test': 'learner/theory', 'exam stress': 'mind/stress', 'first payslip': 'article:first-payslip', 'start a business': 'starting/', 'saturday job': 'openings',
     'is this a scam': 'scams/', 'build an app': 'building/planning', "can't sleep": 'body/sleep', 'road signs': 'signs/', 'warning lights': 'car/warnings', 'driving test': 'learner/test', 'asking someone out': 'dating/messages', budgeting: 'budget', 'interview nerves': 'interview/',
     'fake photos': 'online/fakes', 'get rich quick': 'earning/riches', 'learn to code': 'building/', 'peer pressure': 'body/drugs', apprenticeship: 'openings', 'renting a flat': 'renting/finding', 'using AI well': 'machines/prompts',
+    'seeing a doctor': 'health/doctor', passport: 'travel/passport', 'stop and search': 'law/stops', toothache: 'health/teeth', 'cover letter': 'applying/letters', 'credit score': 'budgeting/credit', 'climate change': 'planet/climate',
   };
   assert.deepEqual(Object.keys(finds).sort(), [...IDEAS].sort());
   for (const [idea, id] of Object.entries(finds)) {

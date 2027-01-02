@@ -1,0 +1,21 @@
+set: travel
+category: passport
+order: 2
+minAge: 13
+title: "The first result"
+topic: "Copycat sites"
+draft: false
+scene: desk
+situation: "You search for \"renew my passport\". The first result looks official. It wants £180 to check and send your form."
+question: "What is the best call?"
+options:
+  - text: "Close it, and type gov.uk in yourself."
+    call: best
+    why: "It costs £102 for an adult, online. Sites like this charge you more, and then send off the same form. The first result is often an advert."
+  - text: "Look at their reviews before you pay."
+    call: okay
+    why: "Reviews can be bought. Ask a different question: is this the government's own site? The address ends in gov.uk, or it isn't."
+  - text: "Pay, as it says that they'll catch any mistakes."
+    call: risky
+    why: "You'd give a stranger your name, address, date of birth and card. That's all they need to pretend to be you."
+principle: "Start at GOV.UK, and not at a search result."

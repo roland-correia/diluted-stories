@@ -1,0 +1,21 @@
+set: house
+category: damp
+order: 1
+minAge: 13
+title: "Water on the window"
+topic: "Steam"
+draft: false
+scene: bedroom
+situation: "Your room is cold, and you dry your washing on the radiator with the window shut. Every morning there's water running down the glass."
+question: "What is the best call?"
+options:
+  - text: "Turn the heating off, as it must be what's making the steam."
+    call: risky
+    why: "Cold walls collect more water, and not less. A little heat, often, and some fresh air work better together."
+  - text: "Dry it in one room, with the door shut and the window open a little."
+    call: best
+    why: "Wet washing puts a lot of water into the air. Let it out, and it doesn't settle on your walls. A fan in the bathroom does the same job."
+  - text: "Wipe the window each morning with a towel, and hang the towel on the radiator to dry."
+    call: okay
+    why: "It's a good habit, and it helps. There's water on the walls as well, where you can't see it, and that's where mould starts."
+principle: "Steam has to go somewhere. Let it out, or it goes into the walls."

@@ -1,0 +1,21 @@
+set: lgbt
+category: telling
+order: 2
+minAge: 13
+title: "Somebody let it slip"
+topic: "It isn't yours to tell"
+draft: false
+scene: school
+situation: "Mia told you that she's bisexual. Now a friend asks you, \"Is Mia into girls?\""
+question: "What is the best call?"
+options:
+  - text: "Say yes. She won't mind."
+    call: risky
+    why: "You don't know that. It could get back to her family, and that isn't safe for everybody. Once it's out, she can't take it back."
+  - text: "Say no."
+    call: okay
+    why: "It stops the question, and you were trying to protect her. But now there's a lie that Mia may have to explain."
+  - text: "Say, \"That's one to ask Mia.\""
+    call: best
+    why: "It works for any question about anybody, so it doesn't give anything away. Then let Mia know that people are asking."
+principle: "It's their news, and not yours."

@@ -1,0 +1,21 @@
+set: sexism
+category: boys
+order: 2
+minAge: 13
+title: "The man in the videos"
+topic: "What you get shown"
+draft: false
+scene: bedroom
+situation: "You watched one gym video. Now your feed is full of men who say that women only want money, and that real men never say sorry."
+question: "What is the best call?"
+options:
+  - text: "Ask what he's selling, and tell your feed to stop."
+    call: best
+    why: "Most of them have something to sell: a membership, a training plan, more videos. Press \"Not interested\" on a few, and look up something that you like."
+  - text: "Keep the gym tips, and take no notice of the rest of it."
+    call: okay
+    why: "Some of the gym tips may be fine. But the more you watch, the more you'll be sent, and it gets harder to hear the other bit as strange."
+  - text: "Keep watching. He's the only one being honest."
+    call: risky
+    why: "It feels like that, because he says it loudly and never shows you the other side. Talk to a few women you know, and see if it fits."
+principle: "Ask who gets paid when you're angry."

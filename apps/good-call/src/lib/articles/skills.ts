@@ -133,6 +133,7 @@ export const skills: Article[] = [
     icon: 'climb',
     title: 'Teach yourself almost anything, for nothing',
     summary: 'Some of the best lessons in the world are free. What they cost is your time, so choose one thing, and finish it.',
+    also: 'python coding languages learn online free',
     spaces: ['skills'],
     minAge: 13,
     published: day,

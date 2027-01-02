@@ -23,6 +23,7 @@ export interface Tile {
 // community isn't open yet.
 const sections: [SpaceId, 'games' | 'library' | 'opportunities' | 'garage', string][] = [
   ['wellbeing', 'games', 'First aid, and fairer thoughts'],
+  ['living', 'games', 'Your fridge, and six stories'],
   ['money', 'games', 'Budgets, deals, odds and scams'],
   ['money', 'library', 'Every known scam, explained'],
   ['work', 'games', "Practice for employers' tests"],

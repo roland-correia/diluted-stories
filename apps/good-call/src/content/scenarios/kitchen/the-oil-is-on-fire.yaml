@@ -1,0 +1,21 @@
+set: kitchen
+category: cooking
+order: 3
+minAge: 13
+title: "The oil is on fire"
+topic: "Pan fires"
+draft: false
+scene: kitchen
+situation: "You looked at your phone for a minute. The oil in the pan is now on fire."
+question: "What is the best call?"
+options:
+  - text: "Turn off the heat if you can reach it, get out, shut the door and call 999."
+    call: best
+    why: "That's what the London Fire Brigade tells people to do. Tell everyone else on your way out. A closed door slows a fire down."
+  - text: "Carry the pan outside, away from everything."
+    call: okay
+    why: "You're thinking of the house. But you'd be walking with burning oil, and it only has to slop once. Leave it where it is."
+  - text: "Fill a jug with water, and throw it on."
+    call: risky
+    why: "Water on burning oil can go up in a ball of fire. It's the one thing never to do."
+principle: "Never put water on burning oil. Get out, shut the door, call 999."

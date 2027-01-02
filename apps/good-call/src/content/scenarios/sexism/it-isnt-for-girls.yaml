@@ -1,0 +1,21 @@
+set: sexism
+category: roles
+order: 3
+minAge: 13
+title: "It isn't for girls"
+topic: "Choosing what you like"
+draft: false
+scene: bedroom
+situation: "You're a girl, and you want to take computing. Your uncle says, \"That's more of a boys' thing.\""
+question: "What is the best call?"
+options:
+  - text: "Pick something else. He knows about jobs."
+    call: risky
+    why: "He knows about his job. If you choose by what other people expect, you're the one who sits through two years of it."
+  - text: "Take it if you like it, and tell him why."
+    call: best
+    why: "You could say, \"I made a game last month, and I want to know how to make a better one.\" It's hard to argue with somebody who's already started."
+  - text: "Say that you'll think about it, and change the subject."
+    call: okay
+    why: "It keeps the peace at dinner, and that's fine. Just make sure that you do the thinking, and not him."
+principle: "Choose the thing, and not who it's \"for\"."

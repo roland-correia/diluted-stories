@@ -1,0 +1,21 @@
+set: progress
+category: leaving
+order: 3
+minAge: 16
+title: "Any last words?"
+topic: "Your last day"
+draft: false
+scene: cafe
+situation: "It's your last day. They ask what they could do better. You have a long list."
+question: "What is the best call?"
+options:
+  - text: "Pick the one thing that would help the next person."
+    call: best
+    why: "One fair point, said kindly, may change something. You also leave as somebody that they'd want back."
+  - text: "Say that it was all fine."
+    call: okay
+    why: "Nobody is hurt, and nothing gets better. If something was unsafe or unfair, it's worth saying."
+  - text: "Read out the whole list, with names."
+    call: risky
+    why: "They'll remember the names, and not the points. You may need one of those people one day."
+principle: "Leave the door open behind you."

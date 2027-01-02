@@ -1,0 +1,21 @@
+set: kitchen
+category: dates
+order: 1
+minAge: 13
+title: "The ham from yesterday"
+topic: "Use by"
+draft: false
+scene: kitchen
+situation: "The ham says \"use by\" yesterday. It looks fine, and it smells fine."
+question: "What is the best call?"
+options:
+  - text: "Trust your nose. Dates are only there to make you buy more."
+    call: risky
+    why: "That's nearly true of \"best before\", which is about taste. \"Use by\" is only on food that can make you ill."
+  - text: "Throw it away."
+    call: best
+    why: "A use-by date is about safety, and the germs it protects you from don't smell. Losing some ham is cheaper than losing three days."
+  - text: "Fry it until it's crisp, to be on the safe side."
+    call: okay
+    why: "Cooking it before the date would have been a good idea, and it gives you two more days. After the date, it's too late."
+principle: "\"Use by\" is about safety. After that day, bin it."

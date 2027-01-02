@@ -1,0 +1,21 @@
+set: health
+category: doctor
+order: 1
+minAge: 13
+title: "On your own at the doctor"
+topic: "Privacy"
+draft: false
+scene: clinic
+situation: "There's something you want to ask a doctor. You don't want your mum to know about it yet."
+question: "What is the best call?"
+options:
+  - text: "Look it up at home, and leave it if nothing sounds too serious."
+    call: risky
+    why: "Searching can't look at you or ask you questions. If it was worth wondering about, it's worth ten minutes with a doctor."
+  - text: "Ask to be seen on your own."
+    call: best
+    why: "You can ask at any age. What you say stays private, unless they think you or somebody else isn't safe. Tell them you'd rather your mum didn't know."
+  - text: "Take a friend with you, and ask them to do the talking if you get stuck."
+    call: okay
+    why: "A friend can come along, and it helps to have company. Try to say the main thing yourself, because you know it best."
+principle: "You can ask to see a doctor by yourself, whatever your age."

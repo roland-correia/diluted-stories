@@ -1,0 +1,21 @@
+set: house
+category: fire
+order: 2
+minAge: 13
+title: "Charging in the hall"
+topic: "Batteries"
+draft: false
+scene: living
+situation: "Your housemate charges their e-bike in the hall every night, while you all sleep. The hall is the only way out."
+question: "What is the best call?"
+options:
+  - text: "Put a smoke alarm right above it."
+    call: okay
+    why: "An alarm is a good thing to have. It would wake you up, and the fire would still be in front of the only door."
+  - text: "Put a coat over it, so that the light doesn't keep you up."
+    call: risky
+    why: "Chargers and batteries get hot. Covering one keeps the heat in, which is how some fires begin."
+  - text: "Ask them to charge it when they're up, somewhere that isn't the way out."
+    call: best
+    why: "When a battery that size catches fire, it's fast and very hard to put out. In the hall, it's between you and the door."
+principle: "Charge it while you're awake, and never in the way out."

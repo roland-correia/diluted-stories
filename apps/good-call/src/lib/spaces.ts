@@ -5,7 +5,7 @@
 // Anyone can switch off a section they are not interested in (under Aa, "Sections").
 // The choice is kept in gc-settings as `off`, a list of section ids.
 
-export type SpaceId = 'relationships' | 'wellbeing' | 'money' | 'work' | 'skills' | 'driving' | 'business' | 'media' | 'equality' | 'parenting';
+export type SpaceId = 'relationships' | 'wellbeing' | 'living' | 'money' | 'work' | 'skills' | 'driving' | 'business' | 'media' | 'equality' | 'parenting';
 export type ChannelId = 'games' | 'garage' | 'articles' | 'opportunities' | 'library' | 'community';
 
 export interface Channel {
@@ -98,6 +98,17 @@ export const spaces: Space[] = [
     note: "General guidance, not medical advice. In an emergency, call 999 in the UK, 112 across the EU, or your own country's number.",
   },
   {
+    id: 'living',
+    name: 'Living',
+    blurb: 'Health, food, home, travel and the law',
+    colour: { light: '#0b6b4a', dark: '#7fe3b8' },
+    banner: { back: '#58d9a6', ink: '#032a1c', light: '#8be8c4', deep: '#35bd88' },
+    icon: '<circle cx="8" cy="8" r="4.2"/><path d="M11 11l8.5 8.5M16 16l2.4-2.4M19.5 19.5l1.4-1.4"/>',
+    minAge: 13,
+    channels: ['games', 'articles'],
+    note: "General guidance, not medical or legal advice. In an emergency, call 999 in the UK, 112 across the EU, or your own country's number. NHS costs are for England, and the police rules are for England and Wales.",
+  },
+  {
     id: 'money',
     name: 'Money',
     blurb: 'Budgeting, renting, trading and scams',
@@ -168,7 +179,7 @@ export const spaces: Space[] = [
   {
     id: 'equality',
     name: 'Equality',
-    blurb: 'Racism, disability and your rights',
+    blurb: 'Being treated fairly, and treating people fairly',
     colour: { light: '#6846b0', dark: '#c0aaf5' },
     banner: { back: '#6b40cf', ink: '#ffffff', light: '#8660de', deep: '#5832b3' },
     icon: '<path d="M12 4.5v15M7 19.5h10M5 8h14M5 8l-2.3 5.5a2.7 2.7 0 0 0 4.6 0zM19 8l-2.3 5.5a2.7 2.7 0 0 0 4.6 0z"/>',

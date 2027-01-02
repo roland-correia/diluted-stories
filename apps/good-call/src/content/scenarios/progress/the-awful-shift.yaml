@@ -1,0 +1,21 @@
+set: progress
+category: leaving
+order: 1
+minAge: 16
+title: "The awful shift"
+topic: "Giving notice"
+draft: false
+scene: shop
+situation: "It's been an awful shift. You want to walk out, and text them later."
+question: "What is the best call?"
+options:
+  - text: "Tell your manager tonight that you're leaving."
+    call: okay
+    why: "Better than a text. But you're angry, and you don't know your notice yet. Sleep on it if you can."
+  - text: "Finish the shift, and sleep on it."
+    call: best
+    why: "You can still leave, with your pay and a reference. Check your contract first. After a month in a job, you have to give at least a week's notice, and sometimes more."
+  - text: "Go. They deserve it."
+    call: risky
+    why: "For ten minutes, it feels great. Then you need your last pay, and somebody to speak for you."
+principle: "Decide on a good day, and not on a bad one."

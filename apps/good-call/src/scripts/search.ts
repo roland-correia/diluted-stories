@@ -3,7 +3,7 @@
 // browser's Back button. Nothing is sent anywhere. While the box is empty, ideas of what to
 // look for are typed out in it (src/lib/ideas.ts).
 
-import { asks, find, findable, HELP_NOW, needsHelp, type Findable } from '../lib/find';
+import { asks, find, findable, helpFor, type Findable } from '../lib/find';
 import { IDEAS, round, saying, typing } from '../lib/ideas';
 import { AGE_EVENT } from './ages';
 import { still } from './motion';
@@ -19,7 +19,7 @@ if (form) {
   const none = document.querySelector<HTMLElement>('[data-no-results]')!;
   const count = document.querySelector<HTMLElement>('[data-search-count]')!;
 
-  const help = document.querySelector<HTMLElement>('[data-help-now]')!;
+  const helps = document.querySelectorAll<HTMLElement>('[data-help-now]');
   const instead = document.querySelector<HTMLElement>('[data-search-instead]')!;
 
   let all: (Findable & { item: HTMLElement })[] = [];
@@ -78,13 +78,14 @@ if (form) {
     groups.forEach((group) => (group.hidden = !group.querySelector('[data-words]:not([hidden])')));
 
     const many = found.size;
-    help.hidden = !needsHelp(query);
+    const help = helpFor(query);
+    helps.forEach((card) => (card.hidden = card.dataset.helpNow !== help?.id));
     instead.hidden = !right;
     instead.querySelector('b')!.textContent = right ?? '';
     results.hidden = many === 0;
-    explore.hidden = many > 0 || !help.hidden;
-    none.hidden = !asks(query) || many > 0 || !help.hidden;
-    count.textContent = [help.hidden ? '' : `${HELP_NOW.title}.`, asks(query) ? `${many} ${many === 1 ? 'result' : 'results'}` : ''].filter(Boolean).join(' ');
+    explore.hidden = many > 0 || Boolean(help);
+    none.hidden = !asks(query) || many > 0 || Boolean(help);
+    count.textContent = [help ? `${help.title}.` : '', asks(query) ? `${many} ${many === 1 ? 'result' : 'results'}` : ''].filter(Boolean).join(' ');
     history.replaceState(null, '', query ? `?${new URLSearchParams({ q: query })}` : location.pathname);
   }
 

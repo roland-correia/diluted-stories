@@ -1,0 +1,21 @@
+set: planet
+category: waste
+order: 3
+minAge: 13
+title: "Only the screen"
+topic: "Repair or replace"
+draft: false
+scene: busstop
+situation: "Your phone's screen has cracked. It still works, and a new one comes out on Friday."
+question: "What is the best call?"
+options:
+  - text: "Sell it as it is."
+    call: okay
+    why: "Somebody will mend it and use it, which is good. Wipe it first. But you may be giving away a phone that only needed a screen."
+  - text: "Buy the new one, and put the old one in a drawer."
+    call: risky
+    why: "You pay the most, and a phone that still works helps nobody. It could have been sold, or mended and given away."
+  - text: "Find out what a repair costs first."
+    call: best
+    why: "It's often a small part of the price of a new one. Ask if the repair comes with a guarantee, and save your photos first."
+principle: "Mend it, pass it on, and recycle it last."

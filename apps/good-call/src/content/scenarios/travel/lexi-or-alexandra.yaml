@@ -1,0 +1,21 @@
+set: travel
+category: passport
+order: 3
+minAge: 13
+title: "Lexi or Alexandra"
+topic: "Tickets"
+draft: false
+scene: desk
+situation: "Everybody calls you Lexi, so that's what you put when you booked the flight. Your passport says Alexandra."
+question: "What is the best call?"
+options:
+  - text: "Leave it. Anyone can see that they're the same name."
+    call: risky
+    why: "People can, and computers can't. If you're stopped at the desk, a new ticket may be the only way on."
+  - text: "Ring the airline today, and ask them to change it."
+    call: best
+    why: "The name on your ticket has to match your passport. Small changes are often cheap or free if you ask early. At the airport, they aren't."
+  - text: "Take your birth certificate along, to show that it's you."
+    call: okay
+    why: "It proves who you are, and the names still don't match. Some staff may let it go, and you can't count on that."
+principle: "Book in the name that's in your passport, letter for letter."

@@ -1,0 +1,21 @@
+set: applying
+category: contacts
+order: 3
+minAge: 13
+title: "Tell him I sent you"
+topic: "Following up"
+draft: false
+scene: train
+situation: "At an open day, someone gave you a name. \"Tell him I sent you,\" they said. That was a week ago."
+question: "What is the best call?"
+options:
+  - text: "Finish your CV first, and then write."
+    call: okay
+    why: "A fair plan, if it takes one evening. If it takes a month, the moment has gone. He doesn't need your CV to answer you."
+  - text: "Write today, and say who sent you."
+    call: best
+    why: "Two or three lines are enough. Most people never follow up, so you're already ahead."
+  - text: "Leave it. It's too late now."
+    call: risky
+    why: "A week is nothing. He doesn't know that you've been putting it off."
+principle: "A name is only useful if you use it."

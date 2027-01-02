@@ -1,0 +1,21 @@
+set: budgeting
+category: credit
+order: 2
+minAge: 16
+title: "Clean it for £150"
+topic: "Credit repair"
+draft: false
+scene: bedroom
+situation: "An advert says that they can wipe bad marks off your credit file, for £150."
+question: "What is the best call?"
+options:
+  - text: "Look at your file yourself, for free."
+    call: best
+    why: "If there's a mistake, ask for it to be fixed. That costs nothing either. Nobody can take off something that's true, whatever they charge."
+  - text: "Ask them exactly what they'd do."
+    call: okay
+    why: "A good question. The honest answer is, \"Write the letter that you could write.\""
+  - text: "Pay it. It's cheaper than a bad score."
+    call: risky
+    why: "You'd have the same file, and £150 less. True marks usually go by themselves after six years."
+principle: "Mistakes are free to fix. The truth isn't for sale."

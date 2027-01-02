@@ -1,0 +1,21 @@
+set: applying
+category: cvs
+order: 3
+minAge: 13
+title: "It sounds amazing"
+topic: "CVs and AI"
+draft: false
+scene: bedroom
+situation: "You asked an AI to help with your CV. It says that you \"led a team of six\". You didn't."
+question: "What is the best call?"
+options:
+  - text: "Take it out, and put the rest in your own words."
+    call: best
+    why: "\"Tell me about that team\" is the next thing they'll ask. Some employers also check for CVs written by AI, and turn them down."
+  - text: "Leave it in. Everyone exaggerates."
+    call: risky
+    why: "You'll have to make up six people in an interview. A lie on a CV can also cost you the job after you've got it."
+  - text: "Delete the whole thing, and start again without any AI."
+    call: okay
+    why: "Honest, and more work than you need. It can still help you with ideas and spelling. You decide what's true."
+principle: "You should be able to talk about every line."

@@ -1,0 +1,21 @@
+set: sexism
+category: work
+order: 2
+minAge: 16
+title: "She just said that"
+topic: "In a meeting"
+draft: false
+scene: office
+situation: "In a meeting, your colleague Ana has an idea. Nobody answers. Ten minutes later, Tom says the same thing, and everybody loves it."
+question: "What is the best call?"
+options:
+  - text: "Tell Ana after the meeting that you noticed."
+    call: okay
+    why: "It matters, because she'll have wondered if it was only her. The people who got it wrong still don't know."
+  - text: "Say, \"That's what Ana said earlier. Ana, how would it work?\""
+    call: best
+    why: "It takes six seconds. Nobody's been told off, and the person whose idea it was gets to talk about it."
+  - text: "Let it go. It's the idea that counts."
+    call: risky
+    why: "Until it's time to choose who gets promoted, and people remember that it was Tom's."
+principle: "Give ideas back to the person who had them."

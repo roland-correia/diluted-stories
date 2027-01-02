@@ -1,0 +1,21 @@
+set: health
+category: urgent
+order: 1
+minAge: 13
+title: "It might be broken"
+topic: "Injuries"
+draft: false
+scene: park
+situation: "You came down badly on your ankle at football. It's swollen, and you can't put weight on it. You're wide awake, and grumpy."
+question: "What is the best call?"
+options:
+  - text: "Go to A&E. It's open, and they'll have an X-ray machine."
+    call: okay
+    why: "They will look after you. They will also see everybody with a life-threatening problem first, so you could be there for many hours."
+  - text: "Strap it up, and see how it feels when you play on Saturday."
+    call: risky
+    why: "If it's broken, playing on it can turn a few weeks into a few months. Not being able to stand on it is a reason to have it looked at."
+  - text: "Go to an urgent treatment centre, or ask 111 online where to go."
+    call: best
+    why: "They treat sprains and breaks, and many can take an X-ray. You don't need a GP or an address. Look up the opening times first."
+principle: "An urgent treatment centre is for things that can't wait, and won't kill you."

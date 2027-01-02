@@ -1,0 +1,21 @@
+set: health
+category: doctor
+order: 2
+minAge: 13
+title: "Two hundred miles from home"
+topic: "Registering"
+draft: false
+scene: desk
+situation: "You've moved to a new city to study. Your doctor is 200 miles away, and you feel fine."
+question: "What is the best call?"
+options:
+  - text: "Keep the doctor at home. You can always go back if you get ill."
+    call: risky
+    why: "You may be too ill to travel, and your home surgery can't send anyone 200 miles. Medicine you take every month gets harder to sort out too."
+  - text: "Register with a surgery near you this week."
+    call: best
+    why: "It's free, and you can do it online. You usually hear back within five days. Your old surgery is told for you, so there's nothing to cancel."
+  - text: "Wait until you need a doctor, and register then."
+    call: okay
+    why: "Any surgery can treat you in an emergency, for up to 14 days. But filling in forms is the last thing you want when you feel awful."
+principle: "Register while you're well. It's free, and it takes about 15 minutes."

@@ -1,0 +1,21 @@
+set: health
+category: pharmacy
+order: 3
+minAge: 13
+title: "Three medicines a month"
+topic: "Prescriptions"
+draft: false
+scene: shop
+situation: "Your flatmate has a job in England, and needs three medicines every month, at £9.90 each. Money is tight."
+question: "What is the best advice?"
+options:
+  - text: "Take each one every other day, so that they last for two months."
+    call: risky
+    why: "Half the dose often doesn't do half the job. Some medicines stop working at all, or make you ill if you keep stopping and starting."
+  - text: "Ask about a prepayment certificate, and if you can get help with the cost."
+    call: best
+    why: "Paying each time comes to £89.10 over three months. A certificate for the same three months is £32.05, and it covers everything on prescription. Some people on a low income pay nothing."
+  - text: "Ask the pharmacist which of the three matters most, and buy that one this month."
+    call: okay
+    why: "That's far better than guessing. It still leaves your flatmate without medicine that a doctor asked for, when there is a cheaper way to have all three."
+principle: "If you pay for a lot of prescriptions, one certificate covers them all."

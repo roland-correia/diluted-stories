@@ -1,0 +1,21 @@
+set: travel
+category: passport
+order: 1
+minAge: 13
+title: "Two months left"
+topic: "Expiry dates"
+draft: false
+scene: bedroom
+situation: "You fly to Spain on Friday, for a week. Your passport runs out in two months."
+question: "What is the best call?"
+options:
+  - text: "Ring the airline, and ask if they'll let you on."
+    call: okay
+    why: "It's a good call to make, and you'll get an answer today. The answer is no. The rule is the country's, and not theirs."
+  - text: "Go to the airport as planned. It hasn't run out yet, and you'll be home weeks before it does."
+    call: risky
+    why: "It looks fine to you, and it'll be turned down at the desk. You'd lose the flight, and most insurance doesn't pay for that."
+  - text: "Look into an urgent renewal today, and ring the airline if you can't get one."
+    call: best
+    why: "Spain wants three months left on your passport, counted from the day you leave. Without it, you can be turned away before you've even left. An urgent one costs more."
+principle: "For most of Europe, you need three months left on the day you come home."

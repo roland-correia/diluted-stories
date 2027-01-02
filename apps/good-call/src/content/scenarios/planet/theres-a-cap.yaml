@@ -1,0 +1,21 @@
+set: planet
+category: energy
+order: 2
+minAge: 13
+title: "There's a cap"
+topic: "The price cap"
+draft: false
+scene: kitchen
+situation: "\"There's a price cap now,\" says your cousin. \"So the bill can only go so high.\""
+question: "What is the best call?"
+options:
+  - text: "\"It's only a cap on each unit.\""
+    call: best
+    why: "It isn't on the whole bill. It's the most that a supplier can charge for each unit, and for each day. Use more, and you pay more. The yearly figure on the news is for a typical home."
+  - text: "\"Are you sure? Look it up before you tell anyone.\""
+    call: okay
+    why: "A fair thing to say. Ofgem's website explains it in a few lines. It's the price of a unit that has a limit."
+  - text: "\"Great. Let's put the heating on.\""
+    call: risky
+    why: "Every extra hour goes on the bill. There's no top to it."
+principle: "The cap is on the price, and not on you."

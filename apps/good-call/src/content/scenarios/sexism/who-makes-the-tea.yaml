@@ -1,0 +1,21 @@
+set: sexism
+category: roles
+order: 1
+minAge: 13
+title: "Who makes the tea?"
+topic: "Who does what"
+draft: false
+scene: school
+situation: "Your group is running a stall at the summer fair. The boys are told to carry the tables. The girls are told to do the cakes."
+question: "What is the best call?"
+options:
+  - text: "Do your part, and say nothing."
+    call: okay
+    why: "The stall gets done, and nobody's hurt. But two people may be doing the job that they'd like least, because nobody asked."
+  - text: "Ask who'd like to do what."
+    call: best
+    why: "One question, and nobody's in trouble. Some girls will pick the tables, some boys will pick the cakes, and some people will stay where they are."
+  - text: "Tell the teacher in front of everyone that they're sexist."
+    call: risky
+    why: "You may be right about the plan. But they'll defend themselves, and the jobs will stay the same."
+principle: "Ask people. Don't sort them."

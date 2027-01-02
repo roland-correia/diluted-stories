@@ -1,0 +1,21 @@
+set: house
+category: gas
+order: 2
+minAge: 13
+title: "Only when you are at home"
+topic: "Carbon monoxide"
+draft: false
+scene: living
+situation: "You and your flatmate have both had headaches all week, and you feel sick. It goes off when you're at work, and comes back at home."
+question: "What is the best call?"
+options:
+  - text: "Put it down to a virus going round, and take something for the headache."
+    call: risky
+    why: "A virus doesn't stop at the front door. Painkillers hide the only warning you're getting."
+  - text: "Get outside, and get medical help. Don't go back in until it's been checked."
+    call: best
+    why: "Carbon monoxide has no smell and no colour. Two people ill in the same place is the clue. 111 can tell you what to do, and 0800 111 999 will send someone. If anybody is confused or passes out, ring 999."
+  - text: "Turn the boiler off, open the windows, and have an early night."
+    call: okay
+    why: "The first two are right. Sleeping there isn't, as people don't wake up if it gets worse."
+principle: "Headaches that stop when you leave home can be carbon monoxide."

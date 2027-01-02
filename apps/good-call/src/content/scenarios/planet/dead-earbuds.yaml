@@ -1,0 +1,21 @@
+set: planet
+category: waste
+order: 1
+minAge: 13
+title: "Dead earbuds"
+topic: "Batteries"
+draft: false
+scene: bedroom
+situation: "Your earbuds have died. The bin is right there."
+question: "What is the best call?"
+options:
+  - text: "Take them to a recycling point."
+    call: best
+    why: "Lots of shops have one for electricals. There's a battery inside. Crushed in a lorry, it can start a fire. More than 2,800 battery fires were reported in the UK in 2025."
+  - text: "Put them in a drawer until you think of something."
+    call: okay
+    why: "Safe enough, and better than the bin. Put them in your bag the next time that you go to the shops."
+  - text: "Bin them. They're tiny."
+    call: risky
+    why: "So is the battery that starts the fire. If it lights up, buzzes or moves without a plug, it doesn't go in a bin at home."
+principle: "If it has a battery, it doesn't go in the bin."

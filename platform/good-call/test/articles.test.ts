@@ -98,6 +98,7 @@ test('every space has plenty to read, and nothing is listed twice', () => {
 test('every phone number can be tapped, and nothing else can', () => {
   const dial = (line: string) => pieces(line).filter((p: any) => p.phone).map((p: any) => p.phone);
   assert.deepEqual(dial('Ring 0300 123 1100, or 08 08 16 89 111 at night.'), ['03001231100', '08081689111']);
+  assert.deepEqual(dial('From abroad, ring +44 20 7008 5000.'), ['+442070085000']);
   assert.deepEqual(dial('Childline is on 0800 1111. Samaritans: 116 123.'), ['08001111', '116123']);
   assert.deepEqual(dial('Call 999 or 159. Earn £12,570 in 2026 to 2027, or £270 a year.'), []);
   assert.equal(pieces('On 0300 123 1100.').map((p: any) => p.text).join(''), 'On 0300\u00a0123\u00a01100.');

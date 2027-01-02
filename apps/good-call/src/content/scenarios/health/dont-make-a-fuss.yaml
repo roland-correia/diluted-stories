@@ -1,0 +1,21 @@
+set: health
+category: urgent
+order: 2
+minAge: 13
+title: "Don't make a fuss"
+topic: "Chest pain"
+draft: false
+scene: living
+situation: "Your grandad has had a tight feeling in his chest for ten minutes. He's sweating. \"Don't make a fuss,\" he says."
+question: "What is the best call?"
+options:
+  - text: "Call 999 now, whatever he says, and stay with him until they come."
+    call: best
+    why: "Chest pain with sweating can be a heart attack, and every minute counts. If it turns out to be something else, nobody will be cross with you."
+  - text: "Ring 111, and ask them what you should do."
+    call: okay
+    why: "They would tell you to ring 999, and you would have lost minutes that matter. 111 is for when you aren't sure it's an emergency. This is one."
+  - text: "Let him lie down, and look in on him in an hour."
+    call: risky
+    why: "Lots of people don't want to be a bother, and that is why they wait too long. You can be the one who makes the fuss."
+principle: "Chest pain that doesn't go away, with sweating or feeling sick: 999."

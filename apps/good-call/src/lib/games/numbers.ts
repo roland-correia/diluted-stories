@@ -23,7 +23,7 @@ export const numberLevels: Record<Level, string[]> = {
   3: ['reverse', 'each', 'target', 'change'],
 };
 
-const comma = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+export const comma = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 /** Pence as pounds: £12 or £12.50. */
 export const pounds = (pence: number) => `£${comma(Math.floor(pence / 100))}${pence % 100 ? `.${String(pence % 100).padStart(2, '0')}` : ''}`;
 const tidy = (n: number) => String(Math.round(n * 10) / 10);

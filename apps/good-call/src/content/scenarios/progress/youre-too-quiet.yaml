@@ -1,0 +1,21 @@
+set: progress
+category: feedback
+order: 1
+minAge: 13
+title: "You're too quiet"
+topic: "When it stings"
+draft: false
+scene: school
+situation: "After a group project, you're told, \"You need to speak up more.\" It stings."
+question: "What is the best call?"
+options:
+  - text: "Say that the others never let you."
+    call: risky
+    why: "It may be true. But now it's an argument, and you've learned nothing that you can use."
+  - text: "Ask, \"When would it have helped?\""
+    call: best
+    why: "\"Speak up more\" is hard to do. \"Tell us when you disagree, like on Tuesday\" is easy. One example turns a sting into something useful."
+  - text: "Say thank you, and think about it at home."
+    call: okay
+    why: "A calm answer, and it gives you time. Ask for an example when you're ready, or you'll only be guessing."
+principle: "Ask for one example."

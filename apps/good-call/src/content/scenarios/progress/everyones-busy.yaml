@@ -1,0 +1,21 @@
+set: progress
+category: starting
+order: 1
+minAge: 16
+title: "Everyone's busy"
+topic: "The first morning"
+draft: false
+scene: office
+situation: "It's your first morning. Somebody shows you the kettle, and then disappears."
+question: "What is the best call?"
+options:
+  - text: "Write down your questions for when they're free."
+    call: best
+    why: "Nobody minds questions on the first day. A list means that you only stop them once."
+  - text: "Sit and look at your phone until they come back."
+    call: risky
+    why: "It's what they'll remember about your first day, even though it wasn't your fault."
+  - text: "Find something to tidy."
+    call: okay
+    why: "It shows that you want to help. You still need to know what the job is, so ask as well."
+principle: "Questions are free in your first week."

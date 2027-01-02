@@ -1,0 +1,21 @@
+set: progress
+category: starting
+order: 3
+minAge: 16
+title: "Nobody does the training"
+topic: "Being shown first"
+draft: false
+scene: shop
+situation: "The box is heavy. \"Nobody does the training,\" says somebody that you work with. \"Just lift it.\""
+question: "What is the best call?"
+options:
+  - text: "Lift it. You don't want them to think that you're weak."
+    call: risky
+    why: "A hurt back can last for years. They won't be the one who has it."
+  - text: "Ask them to take the other end."
+    call: okay
+    why: "Better than lifting it alone. But neither of you has been shown how, so now two people can get hurt."
+  - text: "Say that you'd like to be shown first."
+    call: best
+    why: "Your employer has to give you the training that you need to do your job safely, for free. Asking for it isn't being difficult."
+principle: "Learn how, and then lift."

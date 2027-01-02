@@ -1,0 +1,21 @@
+set: lgbt
+category: you
+order: 2
+minAge: 13
+title: "If they found out"
+topic: "When home isn't safe"
+draft: false
+scene: bedroom
+situation: "You're gay. You've heard your dad say what he'd do if one of his children was, and it frightens you."
+question: "What is the best call?"
+options:
+  - text: "Talk to somebody outside your home first."
+    call: best
+    why: "You don't have to tell your family. Switchboard is free, on 0800 0119 100, and so is Childline, on 0800 1111 if you're under 19. They can help you to plan, whatever you decide."
+  - text: "Keep it to yourself for now."
+    call: okay
+    why: "If you think that you wouldn't be safe, that's a good reason to wait. Just don't be alone with it. There are people who you can talk to without giving your name."
+  - text: "Tell him tonight, and get it over with."
+    call: risky
+    why: "You may want it out in the open. But he's told you that he could be dangerous. Make sure that you've got somewhere to go, and somebody who knows, before you do anything."
+principle: "Being safe comes before being open."

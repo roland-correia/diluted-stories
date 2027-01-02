@@ -1,0 +1,21 @@
+set: planet
+category: climate
+order: 3
+minAge: 13
+title: "Kind to the planet"
+topic: "Green adverts"
+draft: false
+scene: shop
+situation: "A T-shirt says that it's \"eco-friendly\". It costs £10 more, and it doesn't say why."
+question: "What is the best call?"
+options:
+  - text: "Buy it. It's the right thing to do."
+    call: risky
+    why: "You've paid £10 for two words. They may mean something, or nothing at all."
+  - text: "Buy the cheap one."
+    call: okay
+    why: "Your money, and a fair choice. The greenest T-shirt is usually one that you already have, or one that somebody else has finished with."
+  - text: "Look for what it means."
+    call: best
+    why: "If they don't say, leave it. In the UK, a green claim has to be true, clear and backed up. \"Made from 60% recycled cotton\" tells you something. \"Eco-friendly\" doesn't."
+principle: "Ask, \"Compared with what?\""

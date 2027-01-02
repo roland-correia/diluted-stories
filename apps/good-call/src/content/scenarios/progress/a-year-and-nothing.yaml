@@ -1,0 +1,21 @@
+set: progress
+category: raises
+order: 1
+minAge: 16
+title: "A year, and nothing"
+topic: "Asking for more"
+draft: false
+scene: office
+situation: "You've been in your job for a year. You do a lot more than when you started, for the same pay."
+question: "What is the best call?"
+options:
+  - text: "Mention it at the end of a shift."
+    call: okay
+    why: "At least you've said it. But they're tired, and so are you. It's easy to forget a question that was asked at the door."
+  - text: "Say that you'll leave if they don't pay you more."
+    call: risky
+    why: "They may say, \"OK, then.\" Only say it if you have another job, and mean it."
+  - text: "Ask for a meeting, and bring proof."
+    call: best
+    why: "Three things are enough. Say what you do now that you didn't before, and what the same job pays in adverts. Nobody has to give you a raise, so make it easy to say yes."
+principle: "Ask for a time, and bring proof."

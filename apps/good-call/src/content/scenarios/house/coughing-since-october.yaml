@@ -1,0 +1,21 @@
+set: house
+category: damp
+order: 2
+minAge: 13
+title: "Coughing since October"
+topic: "Health"
+draft: false
+scene: bedroom
+situation: "You rent a room, and you've had a cough since October. It's worse in bed. There's black mould behind the wardrobe."
+question: "What is the best call?"
+options:
+  - text: "Tell your landlord in writing, with photos, and tell your doctor about the mould."
+    call: best
+    why: "Mould can affect your breathing. A cough that lasts more than three weeks needs a doctor anyway, and your landlord has to deal with what's causing the damp."
+  - text: "Clean it off, and see if the cough goes away."
+    call: okay
+    why: "Cleaning it helps for now. If it comes back, something is causing it, such as a leak or a fan that doesn't work, and that's for your landlord to fix."
+  - text: "Push the wardrobe back against the wall, and sleep with your head at the other end of the bed."
+    call: risky
+    why: "You'd still be breathing it in. Furniture tight against a cold wall gives it a good place to grow."
+principle: "Tell your landlord and your doctor. Each of them needs to know about the other half."

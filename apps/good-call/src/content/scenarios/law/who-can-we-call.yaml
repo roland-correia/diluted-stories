@@ -1,0 +1,21 @@
+set: law
+category: arrest
+order: 2
+minAge: 13
+title: "Who can we call?"
+topic: "Under 18"
+draft: false
+scene: office
+situation: "Your friend is 16, and has been arrested. \"Who can we call to come and be with you?\" the police ask. Your friend doesn't want their parents to know."
+question: "What is the best advice?"
+options:
+  - text: "Say that you're 18, to keep your family out of it."
+    call: risky
+    why: "You'd lose the extra protection that you get at 16, and they'll find out your age. It makes everything else that you say harder to believe."
+  - text: "Ask if it can be another adult that you trust."
+    call: best
+    why: "It can be a relative, a social worker or a trained volunteer. They're there to look after you, and not to tell you off. The police still have to try to tell a parent or carer."
+  - text: "Give them your dad's number, and ask to speak to him first."
+    call: okay
+    why: "That's fine too, and it might go better than you think. Parents are usually more scared than angry on that call."
+principle: "Under 18, an adult has to be there for you. It doesn't have to be a parent."

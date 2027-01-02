@@ -1,0 +1,21 @@
+set: applying
+category: references
+order: 2
+minAge: 13
+title: "Can we call your boss?"
+topic: "Your job now"
+draft: false
+scene: office
+situation: "You've applied for another job. The form asks to contact your manager now, before there's an interview."
+question: "What is the best call?"
+options:
+  - text: "Ask them to wait until there's an offer."
+    call: best
+    why: "It's normal to ask for that. Your manager doesn't know that you're looking, and the best time for references is at the end."
+  - text: "Say yes, and hope that nobody mentions it."
+    call: risky
+    why: "Your manager finds out from a stranger. That can cost you, even if you don't get the new job."
+  - text: "Give them your last manager instead."
+    call: okay
+    why: "That can work, if it wasn't long ago. They'll often want to hear from your job now as well, so say when they can."
+principle: "References come after an offer."

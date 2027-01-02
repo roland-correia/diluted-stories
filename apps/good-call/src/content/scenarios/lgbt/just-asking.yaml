@@ -1,0 +1,21 @@
+set: lgbt
+category: words
+order: 2
+minAge: 13
+title: "Just asking"
+topic: "Questions that are too much"
+draft: false
+scene: party
+situation: "At a party, somebody finds out that your friend Sam is trans, and starts to ask about Sam's body."
+question: "What is the best call?"
+options:
+  - text: "Say, \"You wouldn't ask me that,\" and change the subject."
+    call: best
+    why: "It's a fair test for any question. Sam didn't come to the party to talk about that, and now Sam doesn't have to."
+  - text: "Let Sam deal with it. Sam must be used to it."
+    call: risky
+    why: "Being used to it is the problem. It's tiring to be the only one who ever says, \"Stop.\""
+  - text: "Take Sam to another room."
+    call: okay
+    why: "It gets Sam out of there, which is the main thing. You could also have a quiet word with whoever was asking."
+principle: "If you wouldn't ask a friend, don't ask."

@@ -1,0 +1,21 @@
+set: progress
+category: leaving
+order: 2
+minAge: 16
+title: "The job is going"
+topic: "Redundancy"
+draft: false
+scene: kitchen
+situation: "Your friend has been in her job for 14 months. Today, they told her that it's going."
+question: "What is the best call?"
+options:
+  - text: "Sign what they gave her, so that it's over."
+    call: risky
+    why: "Once it's signed, it's hard to undo. She should never sign on the same day."
+  - text: "Help her to look for another job, starting tonight."
+    call: okay
+    why: "A good thing to do together. But first, make sure that she gets everything that she's owed."
+  - text: "Get her to ask for the reasons in writing."
+    call: best
+    why: "Why, when, and how they chose. She should get notice, and be chosen fairly. By law, redundancy pay starts at two years, but her contract may give her some. Acas will check it for free, on 0300 123 1100."
+principle: "Get it in writing, and sign nothing today."

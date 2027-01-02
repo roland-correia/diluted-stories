@@ -1,0 +1,21 @@
+set: law
+category: arrest
+order: 3
+minAge: 13
+title: "The way they spoke to you"
+topic: "Complaints"
+draft: false
+scene: bedroom
+situation: "You were searched last night and nothing was found. What stays with you is how the officer spoke to you."
+question: "What is the best call?"
+options:
+  - text: "Tell your friends, and agree to avoid that road."
+    call: okay
+    why: "It helps to talk about it. Nobody who could change anything will hear about it, though, and you've lost a road."
+  - text: "Post a video of the officer with their name, and ask who knows where they live."
+    call: risky
+    why: "Being angry makes sense. This could put someone in danger and get you into trouble, and then it's about you, and not about what they did."
+  - text: "Write down what you remember today, and complain to that police force."
+    call: best
+    why: "You can do it online or on 101. Put in the time, the place, and any name or number. It costs nothing."
+principle: "Write it down while it's fresh. Then complain."

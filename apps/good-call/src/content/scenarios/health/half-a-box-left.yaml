@@ -1,0 +1,21 @@
+set: health
+category: pharmacy
+order: 2
+minAge: 13
+title: "Half a box left"
+topic: "Antibiotics"
+draft: false
+scene: kitchen
+situation: "You've had a heavy cold for three days. Your flatmate has half a box of antibiotics left, and offers them to you."
+question: "What is the best call?"
+options:
+  - text: "Take them. It's only three days' worth, and it might clear it up."
+    call: risky
+    why: "They can't clear up a cold, and they can still make you feel sick. They were chosen for someone else, and for a different illness."
+  - text: "Leave them, rest, and ask a pharmacist what would help."
+    call: best
+    why: "A cold is a virus, and antibiotics only work on bacteria. Taking them when you don't need to can mean they won't work on the day that you do."
+  - text: "Ring your doctor, and ask them for some antibiotics of your own."
+    call: okay
+    why: "At least somebody would check first. They will almost certainly say no, because antibiotics do nothing for a cold."
+principle: "Antibiotics don't work on colds or flu."

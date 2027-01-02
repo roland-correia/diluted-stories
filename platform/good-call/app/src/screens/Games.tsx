@@ -161,7 +161,7 @@ export function GameScreen({ id }: { id: Play }) {
     const feedback = explain(q, answer);
     const right = feedback.right && !draft.helped;
     if (record.clock && left > 0 && right) inTime.current += 1;
-    const marked = round.current!.answer(getRecord().games, right);
+    const marked = round.current!.answer(getRecord().games, right, feedback.call);
     countAnswer();
     saveGames(marked.record);
     const notes = [
@@ -226,7 +226,7 @@ export function GameScreen({ id }: { id: Play }) {
         header={bar}
         footer={
           <>
-            <Button label={mock ? 'Try again' : 'Play again'} onPress={() => start(mock)} />
+            <Button label={mock ? 'Try again' : id === 'stories' ? 'Another story' : 'Play again'} onPress={() => start(mock)} />
             {id === 'challenge' ? <Button kind="secondary" label={`Play ${gameOf(challengeOf().game).name}`} onPress={() => nav.replace({ name: 'game', id: challengeOf().game })} /> : null}
             <Button kind="secondary" label={id === 'challenge' ? 'Back to Home' : 'Choose another game'} onPress={back} />
           </>
@@ -394,7 +394,7 @@ function Intro({ id, onMock }: { id: Play; onMock: () => void }) {
 function End({ id, round, inTime, late }: { id: Play; round: Round; inTime: number | null; late: boolean }) {
   const t = useTheme();
   const { character } = useRecord().me;
-  const { title, text, strong, again } = useMemo(() => roundUp(round.results, id, round.mock, late), [round, id, late]);
+  const { title, text, strong, again } = useMemo(() => ({ ...roundUp(round.results, id, round.mock, late), ...round.ending }), [round, id, late]);
   useEffect(() => AccessibilityInfo.announceForAccessibility(`${title}. ${text}`), [title, text]);
   return (
     <>
@@ -406,7 +406,7 @@ function End({ id, round, inTime, late }: { id: Play; round: Round; inTime: numb
         </Group>
       ) : null}
       {again.length ? (
-        <Group title={id === 'challenge' ? 'To go over' : 'Coming back tomorrow'}>
+        <Group title={id === 'challenge' || id === 'stories' ? 'To go over' : 'Coming back tomorrow'}>
           <Bullets items={again} />
         </Group>
       ) : null}

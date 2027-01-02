@@ -1,0 +1,21 @@
+set: budgeting
+category: credit
+order: 3
+minAge: 16
+title: "One account for the bills"
+topic: "Linked files"
+draft: false
+scene: kitchen
+situation: "Your flatmate wants to open a joint bank account for the bills. They've missed a few payments before."
+question: "What is the best call?"
+options:
+  - text: "Open it, but only ever put the bill money in."
+    call: okay
+    why: "It limits what you can lose. It still links you, and a joint account means that either of you can be asked for all of what's owed."
+  - text: "Open it. It's only for bills."
+    call: risky
+    why: "It joins your files together. The next time that you apply for something, the lender can look at theirs too."
+  - text: "Keep your own accounts, and split each bill."
+    call: best
+    why: "A shared list or an app does the same job. Nobody's missed payments end up next to your name."
+principle: "Share the bills, and not the account."

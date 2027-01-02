@@ -1,0 +1,21 @@
+set: health
+category: teeth
+order: 2
+minAge: 13
+title: "Not taking new patients"
+topic: "Emergencies"
+draft: false
+scene: bedroom
+situation: "You have terrible toothache. Your gum is swollen, and it's Saturday. Every dentist you have rung says they aren't taking new patients."
+question: "What is the best call?"
+options:
+  - text: "Ring your GP on Monday morning and ask what they can do."
+    call: okay
+    why: "A GP can't treat teeth, and will tell you to find a dentist. You would have waited two days to hear that."
+  - text: "Press on the swelling to let it drain, and rinse with salt water."
+    call: risky
+    why: "Pressing on it won't clear the infection, and it will hurt. Only a dentist can treat this, even if the pain eases off."
+  - text: "Use 111 online, or ring 111."
+    call: best
+    why: "They can look for an emergency dentist near you. If the swelling reaches your eye or neck, or makes it hard to breathe, swallow or speak, go to A&E."
+principle: "No dentist, and it can't wait? 111 can find you one."

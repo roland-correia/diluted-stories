@@ -1,0 +1,21 @@
+set: progress
+category: feedback
+order: 3
+minAge: 13
+title: "Three days late"
+topic: "When you have to say it"
+draft: false
+scene: bedroom
+situation: "You're making a video with a friend. Their part is late again, and it isn't very good."
+question: "What is the best call?"
+options:
+  - text: "Do their part yourself tonight."
+    call: okay
+    why: "The video gets done. Your friend doesn't know that anything's wrong, so next time will be the same."
+  - text: "Say it in the group chat, so that everybody knows."
+    call: risky
+    why: "Now it's about who is watching, and not about the video. Your friend will defend themselves, and not listen."
+  - text: "Ask them what's going on, just the two of you."
+    call: best
+    why: "Say what you saw: \"It was due on Monday, and I couldn't start.\" Then ask, and wait. There's often a reason."
+principle: "Say what happened, and not what they're like."

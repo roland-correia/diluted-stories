@@ -14,12 +14,15 @@ import { challengeGame, weekKey } from '../week';
 import { hazardPoints, TOO_MANY } from './hazards';
 import { gameOf, makeQuestion, mixed, mockOf, randomFrom, skillsAt, written, type GameId, type Level, type Option, type Question } from './index';
 import type { GamesRecord, SkillRecord } from './record';
+import { beginning, endingOf, onward, storiesBank, type Going } from './stories';
 
 export * from './record';
 
 /** Days until something that went well comes back, by how many times in a row it has. */
 const GAPS = [1, 3, 7, 14, 30];
 export const MIX_LENGTH = 5;
+/** Where a story can start. */
+const STARTS = new Set(storiesBank.filter((q) => q.starts).map((q) => q.id));
 
 /** What can be played: a game, the day's mix, or the week's challenge. */
 export type Play = GameId | 'mix' | 'challenge';
@@ -86,7 +89,7 @@ export function choose(record: GamesRecord, game: GameId, today: string, seed: s
 
   // Written questions: one not seen before if there is one, then the one seen longest ago.
   const used = new Set(o.used ?? []);
-  const first = game === 'customers' ? pool.filter((q) => q.id.endsWith('-0')) : pool;
+  const first = game === 'customers' ? pool.filter((q) => q.id.endsWith('-0')) : game === 'stories' ? pool.filter((q) => STARTS.has(q.id)) : pool;
   const fits = first.filter((q) => q.level === level && !used.has(q.id));
   const list = fits.length ? fits : first.filter((q) => !used.has(q.id));
   const age = (id: string) => record.asked.indexOf(id); // -1 if never asked
@@ -139,6 +142,8 @@ export class Round {
   #today: string;
   #seed: string;
   #again = 0;
+  /** How a story is going, and what comes next in it. */
+  #story?: { so: Going; next?: Question };
 
   constructor(game: Play, record: GamesRecord, today: string, seed: string, now = new Date(), mock = false) {
     this.game = game;
@@ -167,6 +172,11 @@ export class Round {
       const follows = written.customers!.find((q) => q.id === `${id}-${Number(part) + 1}`);
       if (follows) return (this.current = follows.build(seed));
     }
+    // So does a story, by what was chosen.
+    if (this.game === 'stories' && last) {
+      const follows = this.#story!.next!;
+      return (this.current = { ...follows, ...(follows.kind === 'choice' ? { options: randomFrom(`${follows.id}/${seed}`).shuffle(follows.options) } : {}) } as Question);
+    }
     const used = this.results.map((r) => r.question.id);
     return (this.current = choose(record, step.game, this.#today, seed, { skill: step.skill, avoid: step.skill ? undefined : last?.skill, used }));
   }
@@ -176,13 +186,19 @@ export class Round {
     return this.results.filter((r) => r.right).length;
   }
 
-  /** Saves the answer to the current question. A miss comes back before the round ends. */
-  answer(record: GamesRecord, right: boolean): Marked & { back: boolean } {
+  /** How a story came out. */
+  get ending(): { title: string; text: string } | undefined {
+    return this.#story && !this.#story.next ? endingOf(this.#story.so) : undefined;
+  }
+
+  /** Saves the answer to the current question. A miss comes back before the round ends. In a story, the call decides what happens. */
+  answer(record: GamesRecord, right: boolean, call: Verdict['call'] = right ? 'best' : 'risky'): Marked & { back: boolean } {
     const q = this.current!;
     this.results.push({ question: q, right });
+    if (this.game === 'stories') this.#story = onward(this.#story?.so ?? beginning(q.id), q.id, call);
     const marked = mark(record, q, right, this.#today, this.mock || this.game === 'challenge');
     // Up to two come back in a round. The mix, the challenge, a practice test, conversations and rotas keep their length.
-    const back = !right && !this.mock && this.#again < 2 && !['mix', 'challenge', 'customers', 'rota'].includes(this.game);
+    const back = !right && !this.mock && this.#again < 2 && !['mix', 'challenge', 'customers', 'rota', 'stories'].includes(this.game);
     if (back) {
       this.#again += 1;
       this.#plan.push({ game: q.game, skill: q.skill });

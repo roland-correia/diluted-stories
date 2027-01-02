@@ -1,0 +1,21 @@
+set: budgeting
+category: credit
+order: 1
+minAge: 16
+title: "Turned down"
+topic: "When they say no"
+draft: false
+scene: shop
+situation: "You're turned down for a phone contract. You've never borrowed a penny."
+question: "What is the best call?"
+options:
+  - text: "Try four more shops today."
+    call: risky
+    why: "Each one that checks leaves a mark that the next can see. Lots at once can look like somebody who's in trouble."
+  - text: "Look at your credit file."
+    call: best
+    why: "It's free, and they have to tell you which company they checked with. It may be a mistake, or only that there's nothing there yet. Being on the electoral roll helps them to see that you're you."
+  - text: "Ask your mum to get it in her name."
+    call: okay
+    why: "It works, and plenty of people do it. But the bill is hers. If you miss one, it goes on her file, and not on yours."
+principle: "Look at your file before you try again."

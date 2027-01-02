@@ -1,0 +1,21 @@
+set: applying
+category: cvs
+order: 1
+minAge: 13
+title: "Nothing to put on it"
+topic: "An empty CV"
+draft: false
+scene: cafe
+situation: "A café wants a CV for a Saturday job. You've never had a job."
+question: "What is the best call?"
+options:
+  - text: "Say that you don't have one, and ask to come in for a chat."
+    call: okay
+    why: "Brave, and it can work in a small place. Most will still want something on paper, so bring half a page."
+  - text: "Put what you've done at school and at home."
+    call: best
+    why: "Looking after a brother, running a stall, helping at a club: each one shows something that a café needs. Say what you did, in two lines."
+  - text: "Add a job at your uncle's shop. He'll back you up."
+    call: risky
+    why: "One phone call can undo it. If they find out later, you could lose the job over it."
+principle: "You've done more than you think. Say what you did."

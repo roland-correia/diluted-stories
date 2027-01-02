@@ -9,7 +9,10 @@
 // Keep every claim to what the evidence or the law supports, and describe nothing
 // in detail: these are read by people aged 13 and over.
 
+import { careerLessons } from './career/lessons';
 import { drivingLessons } from './driving/lessons';
+import { equalityLessons } from './equality/lessons';
+import { livingLessons } from './living/lessons';
 
 export interface LessonSection {
   heading: string;
@@ -40,6 +43,9 @@ export interface Lesson {
 
 export const lessons: Record<string, Lesson> = {
   ...drivingLessons,
+  ...livingLessons,
+  ...careerLessons,
+  ...equalityLessons,
   // ---------------------------------------------------------------- scams (13+)
   'scams/tricks': {
     opener: [
@@ -293,6 +299,34 @@ export const lessons: Record<string, Lesson> = {
       },
     ],
     habit: { name: 'Multiply it out', text: 'Before you agree to pay in parts, multiply the payment by how many there are. Decide on the total.' },
+  },
+  'budgeting/credit': {
+    opener: ['When you ask to borrow, they look you up first.', "There's no secret number that follows you around. Each lender works out its own."],
+    sections: [
+      {
+        heading: "What's on your file?",
+        items: ['Where you live, and where you lived before.', "If you're registered to vote.", 'The accounts that you have, and if you pay on time.', 'People that you share an account or a loan with.', 'Who has looked you up in the last year.'],
+        after: 'Three companies keep one on you: Experian, Equifax and TransUnion. Most things stay on it for six years.',
+      },
+      {
+        heading: 'What helps, and what hurts',
+        table: {
+          head: ['It helps to', "It hurts to"],
+          rows: [
+            ['Pay on time, every time', 'Miss a payment, even a small one'],
+            ['Register to vote', 'Apply to lots of places at once'],
+            ['Fix mistakes on your file', 'Share an account with someone who misses theirs'],
+          ],
+        },
+      },
+      {
+        heading: 'Look at yours for free',
+        ordered: true,
+        items: ['I\'ve asked for my "statutory credit report". It has to be free.', 'I\'ve checked every address and account.', "I've told them about anything that's wrong.", "I haven't paid anyone to do this for me."],
+        after: 'Watch out for free trials. Some of them start to charge you later.',
+      },
+    ],
+    habit: { name: 'Once a year', text: "On the same day each year, I'll look at my file. It's free, and it's how I'd spot somebody using my name." },
   },
   'budgeting/debt': {
     opener: ['Debt feels bigger when you face it alone.', 'Open it, list it and tell someone. Free help is there from the first day.'],

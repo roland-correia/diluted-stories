@@ -1,0 +1,21 @@
+set: travel
+category: abroad
+order: 3
+minAge: 13
+title: "Tablets in your bag"
+topic: "Medicine"
+draft: false
+scene: bedroom
+situation: "You take medicine for ADHD every day. Next month you're going on holiday outside Europe."
+question: "What is the best call?"
+options:
+  - text: "Put it in your suitcase, in the box it came in."
+    call: okay
+    why: "The box is right. The suitcase isn't: bags get lost, and medicine like this has to be in your hand luggage."
+  - text: "Put a week's worth in a plain pot, so that there's less to carry."
+    call: risky
+    why: "Loose tablets with no name on them look like something else. You'd have no way to show what they are, or who they're for."
+  - text: "Look up the rules for that country now, and ask your doctor for a letter."
+    call: best
+    why: "Some medicines given out every day in the UK are banned or controlled elsewhere. Carry it in your hand luggage, in its box, with proof that it's yours."
+principle: "Medicine that's legal here can be against the law somewhere else."

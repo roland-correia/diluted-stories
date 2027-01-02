@@ -1,0 +1,21 @@
+set: applying
+category: contacts
+order: 1
+minAge: 13
+title: "Nobody you know"
+topic: "Finding people"
+draft: false
+scene: school
+situation: "You'd love to work in film. Nobody in your family does anything like it."
+question: "What is the best call?"
+options:
+  - text: "Ask three adults that you trust who they know."
+    call: best
+    why: "You know more people than you think, and each of them knows others. Most chains start with somebody ordinary."
+  - text: "Read about the jobs online first."
+    call: okay
+    why: "A good start, and it gives you better questions. Then talk to a person, as they'll tell you what a website won't."
+  - text: "Forget it. You have to be born into it."
+    call: risky
+    why: "Some people do get a head start. Plenty of others started with one question to one person."
+principle: "You don't need to know them. You need to know who to ask."

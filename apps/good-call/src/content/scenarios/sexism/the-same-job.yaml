@@ -1,0 +1,21 @@
+set: sexism
+category: work
+order: 3
+minAge: 16
+title: "The same job"
+topic: "Equal pay"
+draft: false
+scene: shop
+situation: "You and Jack started on the same day, in the same job. You find out that he's paid £1 more an hour. You're a woman."
+question: "What is the best call?"
+options:
+  - text: "Ask your manager how your pay is worked out."
+    call: best
+    why: "Ask calmly, and ask for it in writing. There may be a reason, such as more experience. If the only difference is that he's a man, that's against the law."
+  - text: "Tell Jack that he shouldn't have taken it."
+    call: risky
+    why: "He didn't set the pay. He's also the person who told you, and you may need him to say so."
+  - text: "Look for a better job."
+    call: okay
+    why: "You might find one, and that's fine. But you could be owed money for the time that you've already worked. Acas can tell you, for free."
+principle: "Ask how it's worked out, and get it in writing."
