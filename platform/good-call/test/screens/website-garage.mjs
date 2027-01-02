@@ -25,6 +25,14 @@ async function visit(width, height, dark, reduced) {
     }
   };
   const settle = () => p.sleep(reduced ? 60 : 720);
+  /** True once it is, for up to three seconds: a busy computer can take longer than the zoom does. */
+  const soon = async (js) => {
+    for (let i = 0; i < 30; i++) {
+      if (await p.js(js)) return true;
+      await p.sleep(100);
+    }
+    return false;
+  };
   await p.go('/spaces/driving/garage/');
   await fits('start');
   for (const bay of bays) {
@@ -56,7 +64,7 @@ async function visit(width, height, dark, reduced) {
       if (SHOTS && i === 0) await p.shot(`${SHOTS}garage-${width}-${part.id}.png`);
       await p.tap(`${panel} [data-out]`);
       await settle();
-      check(`${at} closes`, await p.js(`![...document.querySelectorAll('[data-panel],[data-closer]')].some(e=>e.checkVisibility())&&!location.hash`));
+      check(`${at} closes`, await soon(`![...document.querySelectorAll('[data-panel],[data-closer]')].some(e=>e.checkVisibility())&&!location.hash`));
     }
   }
   // Next goes round every part and back to the first one.

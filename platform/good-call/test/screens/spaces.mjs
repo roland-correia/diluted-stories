@@ -522,6 +522,8 @@ const jobs = {
           check(at + ' has a button only if it moves', (await p.there('Stop')) || (await p.there('Play')) === moves);
           if (moves) {
             check(at + ' starts by itself unless things are still', await p.there(reduced ? 'Play' : 'Stop'));
+            // It rests by itself after a few seconds. If a busy computer got there first, it is played again.
+            if (!reduced && !(await p.there('Stop'))) await p.click('Play');
             await p.click(reduced ? 'Play' : 'Stop');
             check(at + ' changes when pressed', await p.wait(() => p.there(reduced ? 'Stop' : 'Play'), 20));
           }
