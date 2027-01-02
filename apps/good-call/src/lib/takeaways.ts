@@ -17,6 +17,7 @@ import { livingTakeaways } from './living/takeaways';
 import { moneyTakeaways } from './money/takeaways';
 import { relationshipsTakeaways } from './relationships/takeaways';
 import { skillsTakeaways } from './skills/takeaways';
+import { brainsTakeaways } from './wellbeing/brains';
 import { wellbeingTakeaways } from './wellbeing/takeaways';
 import type { SetId } from './site';
 
@@ -50,6 +51,7 @@ export const takeaways: Record<string, Takeaways> = {
   ...relationshipsTakeaways,
   ...skillsTakeaways,
   ...wellbeingTakeaways,
+  ...brainsTakeaways,
   'consent/touch': {
     words: [
       { term: 'Bodily autonomy', meaning: 'The right to decide what happens to your own body, including who touches it and how.' },
@@ -1604,7 +1606,7 @@ export const takeaways: Record<string, Takeaways> = {
     words: [
       { term: 'Self-harm', meaning: 'Hurting yourself on purpose, usually as a way of coping with overwhelming feelings.' },
       { term: 'Coming out', meaning: 'Telling someone about your sexual orientation or gender identity.' },
-      { term: 'Papyrus HOPELINE247', meaning: 'A free, confidential suicide prevention line for young people and anyone worried about them: 0800 068 4141.' },
+      { term: 'Samaritans', meaning: 'Someone to talk to, day or night, for them or for you. Free on 116 123.' },
       { term: 'Side-by-side talk', meaning: 'Talking while doing something together, like driving or cooking. Many teenagers find it easier.' },
     ],
     learned: [

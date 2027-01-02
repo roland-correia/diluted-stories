@@ -32,6 +32,7 @@ export const wellbeingLessons: Record<string, Lesson> = {
       },
       {
         heading: 'See a doctor if',
+        mark: 'dot',
         items: ['It started before you were 8', 'Nothing has started by the time you\'re 15', 'Something hurts, itches or worries you'],
         after: 'It\'s usually nothing. You can go on your own, and you can write it down instead of saying it.',
       },
@@ -69,6 +70,7 @@ export const wellbeingLessons: Record<string, Lesson> = {
       },
       {
         heading: 'See a doctor if',
+        mark: 'dot',
         items: ['It stops you going to school, to work or out', 'You change your pad or tampon every hour or two', 'It lasts for more than 7 days', 'You bleed between periods'],
         after: 'If you suddenly feel ill with a tampon or a cup in, take it out, ring 111 and tell them. In an emergency, ring 999.',
       },
@@ -118,6 +120,7 @@ export const wellbeingLessons: Record<string, Lesson> = {
       },
       {
         heading: 'See a GP about',
+        mark: 'dot',
         items: ['A new lump or swelling.', 'A change in size, shape or skin.', 'An ache or a pain that doesn\'t go away.', 'Anything that isn\'t normal for you.'],
         after: 'Most of the time, it\'s something harmless. If it isn\'t, finding it early makes it easier to treat.',
       },
@@ -192,6 +195,7 @@ export const wellbeingLessons: Record<string, Lesson> = {
     sections: [
       {
         heading: 'It\'s an emergency if',
+        mark: 'dot',
         items: ['Their lips, tongue or throat swell up.', 'They wheeze, or struggle to breathe or swallow.', 'They go pale, blue or grey, or feel cold.', 'They\'re suddenly dizzy or confused, or they faint.'],
         after: 'They may have an itchy rash too. Not everybody does. On darker skin, look for a change of colour on the palms of their hands.',
       },
@@ -226,5 +230,43 @@ export const wellbeingLessons: Record<string, Lesson> = {
       },
     ],
     habit: { name: 'Eat, drink, sit', text: 'On a hot day, I\'ll eat something, take water, and sit down if I feel dizzy.' },
+  },
+
+  // -------------------------------------------------------------- when parents split up
+  // From Cafcass, Cafcass Cymru and YoungMinds, read on 2 January 2027.
+  'talking/separation': {
+    opener: ['When parents split up, a lot changes at once.', 'It isn\'t your fault, and it isn\'t your job to fix it.'],
+    sections: [
+      {
+        heading: 'What you\'re allowed to do',
+        items: ['Love both of them.', 'Say no to passing on messages.', 'Say no to keeping a secret for one of them.', 'Be sad, angry or fine, whatever they feel.'],
+        after: 'You can say, "Please talk to each other about that."',
+      },
+      {
+        heading: 'What you can ask for',
+        table: {
+          head: ['When', 'You could say'],
+          rows: [
+            ['Nobody tells you anything', '"Where will I live, and when will I know?"'],
+            ['Your things are always in the wrong house', '"Could I have two chargers, and one calendar that we can all see?"'],
+            ['There\'s a new partner', '"Could we do something, just us two?"'],
+            ['It\'s too much', '"Can I talk to you?" Say it to a teacher, a friend\'s parent, or Childline.'],
+          ],
+        },
+      },
+      {
+        heading: 'If it goes to family court',
+        points: [
+          { term: 'Nobody\'s in trouble.', text: 'It isn\'t a court for crimes. A judge helps your family to decide.' },
+          { term: 'You don\'t usually have to go.', text: 'Somebody may come and ask you what you\'d like. In England, they\'re from Cafcass.' },
+          { term: 'The judge decides.', text: 'They\'ll hear what you want. It may not turn out that way, because they have to do what they think is best for you.' },
+        ],
+      },
+      {
+        heading: 'If somebody\'s getting hurt',
+        text: 'Hitting, threats and being afraid at home aren\'t a normal part of splitting up. Ring Childline on 0800 1111. If somebody\'s in danger now, ring 999.',
+      },
+    ],
+    habit: { name: 'One person outside', text: 'I\'ll choose one person outside my family, and tell them how it\'s going.' },
   },
 };

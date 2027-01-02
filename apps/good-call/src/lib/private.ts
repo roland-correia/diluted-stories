@@ -12,8 +12,9 @@ export const quiet: Partial<Record<SetId, true | readonly string[]>> = {
   respect: ['bullying'],
   porn: true,
   mind: true,
+  brains: true,
   body: ['drugs', 'muscle'],
-  talking: ['asking', 'loss'],
+  talking: ['asking', 'loss', 'separation'],
   earning: ['betting', 'exploitation'],
   lgbt: true,
 };

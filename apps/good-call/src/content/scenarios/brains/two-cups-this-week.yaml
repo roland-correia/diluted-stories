@@ -1,0 +1,21 @@
+set: brains
+category: dyspraxia
+order: 1
+minAge: 13
+title: "Two cups this week"
+topic: "Dropping things"
+draft: false
+scene: cafe
+situation: "You help out at a café on Saturdays, and you've dropped two cups today. The owner sighed. You have dyspraxia, and you haven't told her."
+question: "What is the best call?"
+options:
+  - text: "Laugh, and say that you're just clumsy."
+    call: risky
+    why: "She'll believe you, and it'll look like your fault. And nothing will be any easier next Saturday."
+  - text: "Tell her, and say what would help: a smaller tray, and more trips."
+    call: best
+    why: "She can't change what she doesn't know about. It's a small thing, it costs nothing, and it's easy to say yes to."
+  - text: "Carry less at a time, and don't say why."
+    call: okay
+    why: "You'll drop fewer. But to her you may just look slow, when there's a good reason for it."
+principle: "Say what's hard and what would fix it, both at once."

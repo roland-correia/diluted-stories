@@ -130,9 +130,11 @@ function DoList({ title, mark, items, tone }: { title: string; mark: string; ite
       </T>
       {items.map((item) => (
         <View key={item} style={{ flexDirection: 'row', gap: 11 }}>
-          <T w={800} color={tone.ink} importantForAccessibility="no">
-            {mark}
-          </T>
+          <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden>
+            <T w={800} color={tone.ink}>
+              {mark}
+            </T>
+          </View>
           <Inset less={t.rem * 3.6 + 2}>
             <T color={tone.ink} lh={1.5} style={{ flex: 1 }}>
               {item}

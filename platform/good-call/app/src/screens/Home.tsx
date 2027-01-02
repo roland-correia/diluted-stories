@@ -21,7 +21,7 @@ import { useSession } from '../session';
 import { useSpaces } from '../spaces';
 import { hue, mix, useTheme } from '../theme';
 import { Beside, Button, Notice, spoken, T, TextButton, useRoom } from '../ui';
-import { art, articlePick, articles, challengeText, chosen, DAILY_GOAL, dayKey, gamePick, greeting, iconOf, KIND_LOOK, minutesToRead, moduleIcon, openingPick, POINTS, RECAP_ICON, recapWords, skies, skyArt, skyAt, spaceOf, SUN_BOX, sunArt, VIEW_BOX, weekKey, type GameId, type WeekCard } from '../website';
+import { art, articlePick, articles, challengeText, chosen, DAILY_GOAL, dayKey, featured, gamePick, greeting, iconOf, KIND_LOOK, minutesToRead, moduleIcon, openingPick, POINTS, RECAP_ICON, recapWords, skies, skyArt, skyAt, spaceOf, SUN_BOX, sunArt, VIEW_BOX, weekKey, type GameId, type WeekCard } from '../website';
 import { useDue } from './Recap';
 
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
@@ -281,7 +281,7 @@ function Week() {
     () =>
       chosen(
         {
-          articles: shows('articles') ? read(articles).filter((a) => a.spaces.some((id) => open.some((s) => s.id === id))).map((a) => articlePick(a, minutesToRead(a), iconOf(a.icon))) : [],
+          articles: shows('articles') ? read(articles).filter((a) => featured(a) && a.spaces.some((id) => open.some((s) => s.id === id))).map((a) => articlePick(a, minutesToRead(a), iconOf(a.icon))) : [],
           games: open.flatMap((space) => gamesOf(space.id).map((game) => gamePick(game, space))),
           openings: work && channelsOf(work).includes('opportunities') ? openings.map((o) => openingPick(o, KIND_LOOK[o.kind].colour, iconOf(KIND_LOOK[o.kind].icon))) : [],
         },

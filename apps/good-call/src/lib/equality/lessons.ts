@@ -65,6 +65,7 @@ export const equalityLessons: Record<string, Lesson> = {
     sections: [
       {
         heading: 'What isn\'t allowed',
+        mark: 'no',
         items: ['Turning you down because you\'re a woman, or a man.', 'Turning you down because you\'re pregnant, or might be one day.', 'Paying you less than a man, or a woman, who does the same work, just because of your sex.', 'Sexual jokes, comments or touching that you don\'t want.'],
         after: 'Your employer has to try to stop the last one before it happens, and not only after.',
       },
@@ -117,6 +118,7 @@ export const equalityLessons: Record<string, Lesson> = {
     sections: [
       {
         heading: 'What it can look like',
+        mark: 'dot',
         items: ['Not eating or drinking until the sun goes down.', 'A turban, a headscarf, a cross or a skullcap.', 'Ten quiet minutes to pray.', 'A day off for a festival.', 'Food without pork, without beef, or with no meat at all.'],
         after: 'Plenty of people with a faith do none of these.',
       },
@@ -174,6 +176,7 @@ export const equalityLessons: Record<string, Lesson> = {
       },
       {
         heading: 'Questions that nobody has to answer',
+        mark: 'dot',
         items: ['About their body.', 'About what they do in bed.', 'About what they used to be called.', 'How they know.'],
       },
       {

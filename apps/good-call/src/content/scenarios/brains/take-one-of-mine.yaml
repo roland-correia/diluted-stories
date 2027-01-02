@@ -1,0 +1,21 @@
+set: brains
+category: adhd
+order: 3
+minAge: 13
+title: "Take one of mine"
+topic: "Medicine"
+draft: false
+scene: school
+situation: "It's exam week. A friend with ADHD offers you one of their tablets. \"They help me focus. Take one.\""
+question: "What is the best call?"
+options:
+  - text: "Say no, and tell them that it's against the law to share them."
+    call: best
+    why: "In the UK, giving one to a friend counts as supplying a drug. They may not know that, so you'd be doing them a favour."
+  - text: "Take half of it. It's only once, and your friend takes one every day."
+    call: risky
+    why: "It's been matched to your friend by a specialist, not to you. And having it without a prescription is a crime."
+  - text: "Say no, and talk about something else."
+    call: okay
+    why: "No is the right answer. Somebody should tell them about the law, though, before they offer one to anyone else."
+principle: "Medicine is for the person whose name is on the box."

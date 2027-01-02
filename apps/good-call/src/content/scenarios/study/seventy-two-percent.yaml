@@ -1,0 +1,21 @@
+set: study
+category: essays
+order: 2
+minAge: 13
+title: "Seventy-two percent"
+topic: "Sources"
+draft: false
+scene: desk
+situation: "Your essay's nearly done. It says \"72% of people agree\", and you can't remember where you got that from."
+question: "What is the best call?"
+options:
+  - text: "Look for somewhere else that says the same."
+    call: okay
+    why: "That's fine, if it's a good source. Make sure that it says exactly that, and not just something close."
+  - text: "Put down a website that sounds about right."
+    call: risky
+    why: "Making up a source is cheating, and it only takes a minute to check. It could cost you the whole essay."
+  - text: "Take it out, unless you can find it again."
+    call: best
+    why: "If you can't show where it came from, nobody can check it. Next time, save the link when you save the fact."
+principle: "No source, no fact."

@@ -1,0 +1,21 @@
+set: study
+category: essays
+order: 1
+minAge: 13
+title: "Forty minutes on one line"
+topic: "Starting"
+draft: false
+scene: desk
+situation: "You've spent 40 minutes on the first sentence of an essay. It's due on Thursday."
+question: "What is the best call?"
+options:
+  - text: "Keep going until that first line's right."
+    call: risky
+    why: "You can't introduce something that isn't there yet. And a perfect first line won't help if nothing comes after it."
+  - text: "Leave it, and list the points that you want to make."
+    call: best
+    why: "Once you know what you're going to say, the start's much easier to write. Plenty of people write it last."
+  - text: "Start in the middle, with the part that you know best."
+    call: okay
+    why: "It gets you moving. Make a quick list first, though, or you may have to move it all around later."
+principle: "Plan, then the middle, then the start."

@@ -42,4 +42,12 @@ export const careerTakeaways: Record<string, Takeaways> = {
     words: [word('Notice', 'How long you keep working after you say that you\'re leaving, or after they say that your job is ending.'), word('Redundancy', 'When your job ends because the employer doesn\'t need it any more, and not because of you.')],
     learned: [from('the-awful-shift', 'Decide on a good day, and not on a bad one.'), from('the-job-is-going', 'Get it in writing, and sign nothing today.'), from('any-last-words', 'Leave the door open behind you.')],
   },
+  'study/notes': {
+    words: [word('Cornell method', 'A page in three parts: ideas, questions, and one line that sums it up.'), word('Summary', 'The main idea, in a few words of your own.')],
+    learned: [from('every-word-he-says', 'Main ideas, in your own words.'), from('but-not-if-cold', 'Go over them the same day.'), from('half-a-page-of-theirs', 'Shut the book before you write.')],
+  },
+  'study/essays': {
+    words: [word('Plagiarism', 'Using somebody else\'s words or ideas as if they were yours.'), word('Reference', 'A note that says where a fact, an idea or a quote came from.'), word('Paraphrase', 'To say somebody else\'s idea in your own words.')],
+    learned: [from('forty-minutes-on-one-line', 'Plan first. The start can wait.'), from('seventy-two-percent', 'No source, no fact.'), from('just-swap-some-words', 'Your words, and their name.')],
+  },
 };

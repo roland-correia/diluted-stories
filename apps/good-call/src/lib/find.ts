@@ -26,7 +26,7 @@ export const findable = (name: string, ...more: string[]): Findable => ({ name: 
 
 /** Words that say nothing about the subject: "how do i ask for a day off" is "ask", "day" and "off". */
 const SMALL = new Set(
-  'a about am an and any are as at be been can cant could did do does doesnt dont for from get gets getting got had has have having he her him his how i if im in is it its ive me much my of on one or our shall she should so some that the their them then there they this to was we were what whats when where which who why will with would you your youre'.split(' '),
+  'a about am an and any are as at be been can cant could did do does doesnt dont for from get gets getting going got had has have having he her him his how i if im in is it its ive me much my of on one or our shall she should so some that the their them then there they this to was we were what whats when where which who why will with would you your youre'.split(' '),
 );
 
 /** Words that say what someone wants of a subject. They only count alone: "debt help" is "debt". */

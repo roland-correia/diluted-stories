@@ -1,0 +1,21 @@
+set: brains
+category: dyspraxia
+order: 2
+minAge: 13
+title: "Two buses away"
+topic: "Finding your way"
+draft: false
+scene: busstop
+situation: "On Monday you start somewhere new, two buses away. You have dyspraxia, and it's easy for you to get lost."
+question: "What is the best call?"
+options:
+  - text: "Look at a map, and leave half an hour early."
+    call: okay
+    why: "Extra time's a good idea. A map won't show you which door it is, though, or which side of the road to wait on."
+  - text: "See how it goes on Monday. You can always ask somebody on the way."
+    call: risky
+    why: "New people, a new building and a new route are a lot for one morning. You can take one of them away today."
+  - text: "Do the whole trip this weekend, and take photos of the turns."
+    call: best
+    why: "You'll get lost on a day when it doesn't matter. On Monday you'll have your own pictures to follow."
+principle: "Practise the hard part before it counts."

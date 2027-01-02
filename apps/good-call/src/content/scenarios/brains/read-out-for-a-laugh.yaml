@@ -1,0 +1,21 @@
+set: brains
+category: dyslexia
+order: 3
+minAge: 16
+title: "Read out for a laugh"
+topic: "Spelling"
+draft: false
+scene: office
+situation: "You're dyslexic. You sent a customer an email with two spelling mistakes in it, and somebody at work read it out for a laugh."
+question: "What is the best call?"
+options:
+  - text: "Tell your manager what happened, and ask for software that checks your spelling."
+    call: best
+    why: "The laughing isn't OK, and your manager should deal with it. The software's a normal thing to ask for, and it may cost very little."
+  - text: "Stop sending emails, and ring people instead."
+    call: risky
+    why: "It'll work until somebody needs it in writing. And you'd be the one who changes, when you did nothing wrong."
+  - text: "Ask a friend at work to look over your emails from now on."
+    call: okay
+    why: "It helps with the big ones. But you can't do it with every email, and it doesn't deal with the joke."
+principle: "How you spell says nothing about how clever you are."

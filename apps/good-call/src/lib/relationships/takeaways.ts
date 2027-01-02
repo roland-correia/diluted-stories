@@ -27,4 +27,8 @@ export const relationshipsTakeaways: Record<string, Takeaways> = {
     words: [word('Coercive control', 'When somebody runs a partner\'s life by frightening them, watching them or cutting them off from others.'), word('Gaslighting', 'Making somebody doubt what they saw, heard or felt.'), word('Isolation', 'Being kept away from the people who care about you.')],
     learned: [from('nothing-to-hide', 'Trust is what you have when nobody needs to check.'), from('happier-when-you-stay-home', 'Love doesn\'t need you to have fewer people.'), from('he-worries', 'If it\'s a friend, keep the door open.')],
   },
+  'online/accounts': {
+    words: [word('Passkey', 'A way to sign in with your face, your finger or your phone\'s PIN, and no password.'), word('Password manager', 'An app that makes strong passwords, and remembers them for you.'), word('Two-step sign-in', 'A second check after your password, like a code. Also called 2FA.')],
+    learned: [from('her-name-and-a-seven', 'Your email first. Then a different one for everything.'), from('did-you-send-me-this', 'Only the company itself can give it back to you.'), from('it-is-in-the-river', 'Save your backup codes tonight.')],
+  },
 };

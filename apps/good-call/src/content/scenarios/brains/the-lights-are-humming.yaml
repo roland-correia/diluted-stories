@@ -1,0 +1,21 @@
+set: brains
+category: autism
+order: 1
+minAge: 13
+title: "The lights are humming"
+topic: "Too much at once"
+draft: false
+scene: cafe
+situation: "You're autistic. The café's packed, the lights are humming, and you can't follow what anyone's saying any more. Your friends want to stay."
+question: "What is the best call?"
+options:
+  - text: "Smile and nod until the others are ready to go."
+    call: risky
+    why: "Hiding it is called masking. Nobody else can see what it costs you, and it can leave you worn out."
+  - text: "Say \"I need ten minutes\", and go somewhere quiet."
+    call: best
+    why: "Some people call it overload: too much coming in at once. Leaving early is easier than getting over it later."
+  - text: "Put your earplugs in, and stay where you are until they've finished."
+    call: okay
+    why: "They help a lot of people, and half an hour ago they might have been enough. You're past that now, so get out first."
+principle: "Take the break before you need it. You don't have to earn it."

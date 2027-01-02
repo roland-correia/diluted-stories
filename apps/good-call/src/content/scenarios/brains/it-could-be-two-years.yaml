@@ -1,0 +1,21 @@
+set: brains
+category: answers
+order: 2
+minAge: 16
+title: "It could be two years"
+topic: "Waiting"
+draft: false
+scene: clinic
+situation: "Your GP has sent you for an ADHD assessment. The letter says that it could take two years."
+question: "What is the best call?"
+options:
+  - text: "Ask for changes at work or college now, and ask your GP about other clinics."
+    call: best
+    why: "You can ask for help without a diagnosis. And in England, you may be able to choose a clinic with a shorter wait."
+  - text: "Pay for a private one."
+    call: okay
+    why: "It can be much quicker, and it costs a lot. Ask your GP first if the NHS would take over afterwards. It doesn't always."
+  - text: "Get by on your own until the letter comes."
+    call: risky
+    why: "Two years is a long time to struggle. A lot of what helps isn't medicine, and you can try it this week."
+principle: "Help doesn't have to wait for a name."

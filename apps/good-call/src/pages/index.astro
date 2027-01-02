@@ -22,7 +22,7 @@ import { art, RECAP_ICON, spaceArt } from '../lib/space-art';
 import { mainSpaces, spaces, spaceOf } from '../lib/spaces';
 import { games } from '../lib/games/index';
 import { openingsOfWeek } from '../lib/week';
-import { article as articleCard, chosen, opening as openingCard, game as gameCard, type Picks } from '../lib/spotlight';
+import { article as articleCard, chosen, featured, opening as openingCard, game as gameCard, type Picks } from '../lib/spotlight';
 
 const modules = await getModules();
 // Enough for the script to choose this week's and next week's for any age, as the site is
@@ -31,7 +31,7 @@ const now = new Date();
 const next = new Date(now.getTime() + 7 * 86_400_000);
 const openings = [...new Set([now, next].flatMap((day) => AGE_BANDS.flatMap(({ age }) => openingsOfWeek(current().filter((o) => o.minAge <= age), day).slice(0, 3))))];
 const picks: Picks = {
-  articles: articles.map((a) => articleCard(a, minutesToRead(a), iconOf(a.icon))),
+  articles: articles.filter(featured).map((a) => articleCard(a, minutesToRead(a), iconOf(a.icon))),
   games: games.map((game) => gameCard(game, spaceOf(game.space))),
   openings: openings.map((o) => openingCard(o, KIND_LOOK[o.kind].colour, iconOf(KIND_LOOK[o.kind].icon))),
 };

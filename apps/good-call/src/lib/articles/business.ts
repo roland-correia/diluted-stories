@@ -387,4 +387,84 @@ export const business: Article[] = [
     module: 'lasting/setbacks',
     game: 'founder',
   },
+  {
+    id: 'your-first-client',
+    icon: 'hand',
+    title: 'Your first paid job for a client',
+    summary: 'Somebody wants to pay you for a logo, a video or a website. What to agree first, what goes on the bill, and what to do if they pay late.',
+    also: 'freelance freelancer freelancing client gig commission self employed invoice late payment youtuber streamer designer editor',
+    spaces: ['business', 'work'],
+    minAge: 16,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Before you start',
+        text: ['Write it down, even for a friend. An email is enough:'],
+        list: ['What you\'ll make, and when it\'ll be ready.', 'How many changes they can ask for.', 'The price, and the day that they\'ll pay.', 'What happens if they change their mind.'],
+        after: 'On a bigger job, ask for some of the money before you start.',
+      },
+      {
+        heading: 'The bill',
+        text: ['It\'s called an invoice. Put these on it:'],
+        list: ['The word "invoice", and a number of its own.', 'Your name and address, and theirs.', 'What you did, and when.', 'The date, and the total.'],
+        after: 'Add how to pay you, and by when. Keep a copy of every one.',
+      },
+      {
+        heading: 'If they pay late',
+        text: ['Send a friendly reminder first. Most late bills are just forgotten.', 'If the client is a business, and you didn\'t agree a date, the payment is late after 30 days. In the UK you can then add interest: 8%, plus the Bank of England\'s rate.'],
+      },
+      {
+        heading: 'Tell the tax office?',
+        text: ['You can start straight away. But if you earn more than £1,000 from your own work in a tax year, you have to register with HMRC. The year runs from 6 April to 5 April. That\'s what comes in, before you take off any costs.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Become a sole trader', url: 'https://www.gov.uk/become-sole-trader' },
+      { name: 'GOV.UK: What an invoice must include', url: 'https://www.gov.uk/invoicing-and-taking-payment-from-customers/invoices-what-they-must-include' },
+      { name: 'GOV.UK: Late payments between businesses', url: 'https://www.gov.uk/late-commercial-payments-interest-debt-recovery' },
+    ],
+    module: 'starting/pricing',
+  },
+  {
+    id: 'paid-to-make-videos',
+    icon: 'video',
+    title: 'Can you get paid to make videos?',
+    summary: 'You can, but it takes a while. What YouTube asks for before it pays, when you have to say "ad", and when to tell the tax office.',
+    also: 'youtuber youtube become tiktok streamer twitch influencer creator content monetise sponsor sponsorship brand deal famous',
+    spaces: ['business', 'money'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Before YouTube shares its advert money',
+        list: ['1,000 subscribers, and', '4,000 hours watched in a year, or 10 million views of Shorts in 90 days.', 'Then somebody checks your channel. That usually takes about a month.', 'Under 18? The money has to go to a parent or guardian\'s account.'],
+        after: 'Plan as if it will pay nothing, and treat anything else as a bonus.',
+      },
+      {
+        heading: 'What you get either way',
+        text: ['You learn to film, edit, write and explain something clearly. Those are real skills. Small businesses pay people for them, and you don\'t need a single subscriber.'],
+      },
+      {
+        heading: 'If a company gives you something',
+        text: ['Money, a free hoodie and a discount code that pays you all count, even if you never asked for them. People have to be able to tell straight away that it\'s an advert. Put "Ad" at the start, where nobody can miss it.'],
+      },
+      {
+        heading: 'If you earn from it',
+        list: ['Up to £1,000 a year, before costs, you don\'t usually have to tell HMRC.', 'Over that, register for Self Assessment.', 'Keep a list of what came in, and what you spent.'],
+      },
+      {
+        heading: 'Look after yourself',
+        list: ['Don\'t show your school, your street or where you are right now.', 'Ask your friends before you put them in it.', 'Turn comments off when you need to.', 'Don\'t pay anybody who says that they\'ll make you famous.'],
+      },
+    ],
+    sources: [
+      { name: 'YouTube: Partner Programme rules', url: 'https://support.google.com/youtube/answer/72851?hl=en-GB' },
+      { name: 'YouTube: If you\'re under 18', url: 'https://support.google.com/adsense/answer/2533300?hl=en-GB' },
+      { name: 'ASA: Recognising ads from influencers', url: 'https://www.asa.org.uk/advice-online/recognising-ads-social-media.html' },
+      { name: 'GOV.UK: Tax-free allowances on trading income', url: 'https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income' },
+    ],
+    module: 'starting/ideas',
+  },
 ];

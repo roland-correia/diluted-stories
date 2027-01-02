@@ -22,7 +22,7 @@ options:
     call: best
     why: >-
       Asking directly does not put the idea in his head. It shows you can hear the answer. Then get help
-      together: his GP, or Papyrus HOPELINE247 on 0800 068 4141. If he is in danger now, call 999.
+      together: call 111 and choose the mental health option, day or night. If he is in danger now, call 999.
 
   - text: Change the subject gently, and keep a closer eye on him from now on.
     call: okay
@@ -38,4 +38,4 @@ options:
 
 principle: >-
   If a young person talks about not wanting to be here, stay calm, ask directly about suicide, and listen.
-  Then get help together. Papyrus HOPELINE247 is 0800 068 4141. In danger now, call 999.
+  Then get help together. Call 111 and choose the mental health option. In danger now, call 999.

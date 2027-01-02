@@ -1,0 +1,21 @@
+set: talking
+category: separation
+order: 1
+minAge: 13
+title: "Whose side are you on?"
+topic: "Taking sides"
+draft: false
+scene: kitchen
+situation: "Your parents have split up. Your mum says, \"Your dad's ruined everything. You can see that, can't you?\""
+question: "What is the best call?"
+options:
+  - text: "Agree with her, because she's upset."
+    call: risky
+    why: "It may calm things down tonight. But you'll feel bad about it, and she'll ask you again."
+  - text: "Say, \"I love you both. Please don't ask me that.\""
+    call: best
+    why: "You aren't choosing between them, and you've told her so. Parents who are hurting sometimes need to hear it."
+  - text: "Talk about something else, and hope that she stops asking you."
+    call: okay
+    why: "It gets you through the evening. If it keeps happening, she needs to know what it's like for you."
+principle: "You can love both of them. Nobody gets to make you choose."

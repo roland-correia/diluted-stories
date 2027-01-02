@@ -38,4 +38,8 @@ export const wellbeingTakeaways: Record<string, Takeaways> = {
     words: [word('Faint', 'To pass out for a short time. Most people wake up within 30 seconds.'), word('Hypo', 'Low blood sugar. Mostly in people who take insulin for diabetes.')],
     learned: [from('the-hot-train', 'Feel faint? Get low before you fall.'), from('she-came-round', 'Keep them flat, with their legs up.'), from('shaky-and-snappy', 'Shaky, sweaty and cross? Think sugar.'), from('blood-on-the-shirt', 'Lean forward, and pinch.')],
   },
+  'talking/separation': {
+    words: [word('Family court', 'Where a judge helps a family to decide things, like where the children will live. It isn\'t for crimes.'), word('Cafcass', 'The people in England who ask children what they want, and tell the family court.'), word('Mediation', 'When somebody who doesn\'t take sides helps two people to agree.')],
+    learned: [from('whose-side-are-you-on', 'You can love both of them.'), from('they-argued-about-you', 'It\'s never a child\'s fault.'), from('somebody-from-the-court', 'Say what you think. The judge decides.')],
+  },
 };

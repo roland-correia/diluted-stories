@@ -1,0 +1,21 @@
+set: health
+category: senses
+order: 3
+minAge: 13
+title: "One more notch"
+topic: "Headphones"
+draft: false
+scene: train
+situation: "The train's noisy, so you turn your headphones up until they're nearly full. You listen like this for two hours every day."
+question: "What is the best call?"
+options:
+  - text: "Leave it as it is. You'd notice if it was doing you any harm."
+    call: risky
+    why: "You might not. It's slow, it doesn't hurt, and the hearing that you lose that way doesn't come back."
+  - text: "Give your ears two days off a week."
+    call: okay
+    why: "Less time does help. But when it's nearly full, a few hours a week can already be too much."
+  - text: "Get a pair that blocks out the noise, and turn them down."
+    call: best
+    why: "If you can't hear the train, you don't have to drown it out. Try to stay under 60% of the top volume."
+principle: "Under 60%, with breaks."

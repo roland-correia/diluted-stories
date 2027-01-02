@@ -1,0 +1,21 @@
+set: brains
+category: dyslexia
+order: 1
+minAge: 13
+title: "Your turn next"
+topic: "Reading aloud"
+draft: false
+scene: school
+situation: "You're dyslexic. The class is reading a page out loud, one by one. It's nearly your turn, and your stomach's in a knot."
+question: "What is the best call?"
+options:
+  - text: "Read it slowly, mistakes and all."
+    call: okay
+    why: "That takes courage, and it's fine if you're happy to. But you don't have to go through this every week."
+  - text: "Say \"pass\" today. After class, ask the teacher to let you know before."
+    call: best
+    why: "Then it's never a surprise. You could see your part the day before, or skip it. Most teachers will be glad that you said."
+  - text: "Ask to go to the toilet, like you did last week."
+    call: risky
+    why: "It gets you out of it. But nobody finds out why, so it'll happen again next week."
+principle: "Hiding it is hard work. Telling one teacher is less."

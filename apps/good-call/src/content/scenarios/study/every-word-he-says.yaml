@@ -1,0 +1,21 @@
+set: study
+category: notes
+order: 1
+minAge: 13
+title: "Every word he says"
+topic: "In class"
+draft: false
+scene: school
+situation: "You try to write down every word that your teacher says. By the end your hand hurts, and you can't remember what it was about."
+question: "What is the best call?"
+options:
+  - text: "Take a photo of the board instead."
+    call: okay
+    why: "It's handy for a diagram. But it's easy to take a photo, and never look at it again."
+  - text: "Write down less: only the main ideas, in your own words."
+    call: best
+    why: "To put it your way, you have to think about what it means. That's the part that helps you remember."
+  - text: "Write faster."
+    call: risky
+    why: "People talk faster than anybody can write. You'd be copying, not listening."
+principle: "Listen first. Then write what it means."

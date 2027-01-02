@@ -110,6 +110,7 @@ export const livingLessons: Record<string, Lesson> = {
       },
       {
         heading: 'Always 999',
+        mark: 'dot',
         items: ['Chest pain that doesn\'t go away.', 'A face that drops on one side, a weak arm, or muddled speech.', 'Somebody who isn\'t breathing, or won\'t wake up.', 'Heavy bleeding that won\'t stop.', 'A stiff neck, or a rash that doesn\'t fade when you press it.'],
       },
       {
@@ -621,5 +622,99 @@ export const livingLessons: Record<string, Lesson> = {
       },
     ],
     habit: { name: 'One thing a week, here', text: 'I\'ll go to one thing every week where I\'ll see the same people again.' },
+  },
+
+  // -------------------------------------------------------------- health, and the house
+  // From the World Health Organization, the NHS, the UK Health Security Agency, nidirect and
+  // Shelter, read on 2 January 2027.
+  'health/senses': {
+    opener: ['Loud sound does its harm slowly, and it doesn\'t hurt.', 'The hearing that you lose that way doesn\'t come back.'],
+    sections: [
+      {
+        heading: 'How loud is too loud?',
+        table: {
+          head: ['As loud as', 'Safe for, each week'],
+          rows: [
+            ['A doorbell, 80 decibels', '40 hours'],
+            ['Shouting, 90 decibels', '4 hours'],
+            ['A hair dryer, 100 decibels', '20 minutes'],
+          ],
+        },
+        after: 'Many phones can tell you how loud your headphones are.',
+      },
+      {
+        heading: 'Eye tests',
+        text: 'In England, they\'re free if you\'re under 16, or if you\'re 16, 17 or 18 and in full-time education. You can get help with the cost of glasses as well. Ask when you book.',
+      },
+      {
+        heading: 'Don\'t wait',
+        points: [
+          { term: 'Call 999 or go to A&E.', text: 'You suddenly can\'t see. Or your ears are ringing after a bang on the head, or along with sudden hearing loss.' },
+          { term: 'Call 111.', text: 'You suddenly can\'t hear as well, or an eye is red and hurts.' },
+          { term: 'See a GP.', text: 'The ringing keeps coming back, or it\'s stopping you from sleeping.' },
+        ],
+      },
+    ],
+    habit: { name: 'Sixty percent', text: 'I\'ll set my headphones to 60% or less, and leave them there.' },
+  },
+  'house/cleaning': {
+    opener: ['Used one at a time, most cleaning products are safe.', 'Mixed together, some of them make a poisonous gas.'],
+    sections: [
+      {
+        heading: 'Never mix bleach with',
+        mark: 'no',
+        items: ['Toilet cleaner, drain cleaner or anything for limescale', 'Vinegar', 'Anything with ammonia in it, like some glass cleaners', 'Any other cleaning product'],
+        after: 'Breathed some in? Get into fresh air, and call 111. If it\'s hard to breathe, call 999.',
+      },
+      {
+        heading: 'The signs on the label',
+        table: {
+          head: ['The sign', 'What it\'s telling you'],
+          rows: [
+            ['A hand being burned', 'It can burn your skin and your eyes. Wear gloves.'],
+            ['A flame', 'It catches fire easily. Keep it away from heat.'],
+            ['An exclamation mark', 'It can irritate your skin, or harm you if you swallow it.'],
+            ['A skull', 'It can kill. Even a little is dangerous.'],
+            ['A fish and a tree', 'It harms rivers and wildlife. Don\'t pour it away.'],
+          ],
+        },
+      },
+      {
+        heading: 'If somebody swallows some',
+        text: 'Call 999. Don\'t make them sick, and don\'t give them anything to eat or drink. Keep the bottle with you, so that you can say what it was.',
+      },
+    ],
+    habit: { name: 'One at a time', text: 'When I clean, I\'ll use one product, and put the lid on before I get another one out.' },
+  },
+  'house/pests': {
+    opener: ['Having pests doesn\'t mean that you\'re dirty.', 'They come in through a gap, in a bag, or inside a sofa.'],
+    sections: [
+      {
+        heading: 'What have you got?',
+        table: {
+          head: ['You see', 'It could be'],
+          rows: [
+            ['Itchy bites in a line, and brown spots on the bed', 'Bedbugs'],
+            ['Small dark droppings, and scratching at night', 'Mice'],
+            ['Tiny insects that jump, and a pet that can\'t stop scratching', 'Fleas'],
+          ],
+        },
+      },
+      {
+        heading: 'If you rent',
+        points: [
+          { term: 'Write today.', text: 'Tell your landlord, and send photos.' },
+          { term: 'Who pays?', text: 'Your landlord, if the pests were there before you, or got in through something broken.' },
+          { term: 'Nothing\'s happening?', text: 'Complain to the council. They can come and look.' },
+          { term: 'Keep paying your rent.', text: 'If you stop, you could lose your home.' },
+        ],
+        after: 'These are the rules in England.',
+      },
+      {
+        heading: 'Bedbugs',
+        items: ['Wash bedding and clothes at 60°C. Then put them in a hot dryer for 30 minutes.', 'Put what you can\'t wash in a bag, in the freezer, for two to three weeks.', 'Ask the council or a pest control company. It\'s very hard to do on your own.'],
+      },
+    ],
+    habit: { name: 'Look first', text: 'Before I bring something second-hand indoors, I\'ll look in every seam.' },
   },
 };

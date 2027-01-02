@@ -44,6 +44,7 @@ export const files: { [G in Filed]: () => Promise<Parameters<(typeof shapes)[G]>
   stories: () => import('./stories'),
   handover: () => import('./handover'),
   rescue: () => import('./rescue'),
+  steps: () => import('./steps'),
   detective: () => import('./detective'),
   interview: () => import('./interview'),
 };

@@ -1,0 +1,21 @@
+set: brains
+category: support
+order: 2
+minAge: 16
+title: "Only until Sunday"
+topic: "At uni"
+draft: false
+scene: desk
+situation: "You're dyslexic, and you start uni in the autumn. There's a laptop on sale until Sunday, and you've heard that there's money to help with one."
+question: "What is the best call?"
+options:
+  - text: "Ask the uni's disability team about it when you get there."
+    call: okay
+    why: "They'll help you. But it takes time to set up, so you could be weeks into term before you have what you need."
+  - text: "Buy it now, and claim it back."
+    call: risky
+    why: "They won't pay for anything that you bought before they'd looked at what you need. The sale could cost you more than it saves."
+  - text: "Apply for the money first, and don't buy anything yet."
+    call: best
+    why: "In England it's called Disabled Students' Allowance, and you don't pay it back. They look at what you need, and then they pay."
+principle: "Apply first. Buy later."

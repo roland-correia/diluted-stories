@@ -1,0 +1,21 @@
+set: house
+category: pests
+order: 1
+minAge: 13
+title: "Three in a row"
+topic: "Bedbugs"
+draft: false
+scene: bedroom
+situation: "You wake up with three itchy bites in a row on your arm. There are small brown spots on your sheet."
+question: "What is the best call?"
+options:
+  - text: "Sleep on the sofa until they've gone."
+    call: risky
+    why: "They won't go on their own. They could come along with your pillow, and then they're in the sofa too."
+  - text: "Wash the bedding at 60°C, and tell whoever looks after the building."
+    call: best
+    why: "It sounds like bedbugs. A hot wash helps, but it's very hard to get rid of them without the council or a pest control company."
+  - text: "Buy a spray for them."
+    call: okay
+    why: "Some bedbugs aren't bothered by sprays, and they hide where you can't reach. You'll still need somebody who knows how."
+principle: "It isn't about being dirty. Get help early."

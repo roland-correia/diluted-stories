@@ -1,0 +1,21 @@
+set: online
+category: accounts
+order: 2
+minAge: 13
+title: "Did you send me this?"
+topic: "Being hacked"
+draft: false
+scene: living
+situation: "Three friends ask why you've sent them a link to cheap trainers. You haven't. And now you can't log in."
+question: "What is the best call?"
+options:
+  - text: "Get back in through the app's own help pages, and change the password."
+    call: best
+    why: "That's the safest way back. Then log out everywhere else, and turn on two-step sign-in, so that a password alone isn't enough."
+  - text: "Ring your friends, and tell them not to open the link."
+    call: okay
+    why: "Do this today. It protects them. But somebody else is still in your account, so that comes next."
+  - text: "Pay the person online who says that they can get it back for £50."
+    call: risky
+    why: "That's another scam, aimed at people who've just been hacked. Only the company that runs the app can give it back."
+principle: "Get back in. Lock them out. Tell your friends."

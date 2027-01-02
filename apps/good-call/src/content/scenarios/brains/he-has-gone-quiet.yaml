@@ -1,0 +1,21 @@
+set: brains
+category: autism
+order: 2
+minAge: 13
+title: "He's gone quiet"
+topic: "Helping a friend"
+draft: false
+scene: park
+situation: "You're at a fair with a friend who's autistic. He's stopped talking, and he's rocking a little."
+question: "What would help him most?"
+options:
+  - text: "Ask him what's wrong, and what he needs, and what would help."
+    call: okay
+    why: "You're being kind. But if he can't answer just now, more questions can make it harder. Ask one short thing, then wait."
+  - text: "Hug him, and tell him to calm down."
+    call: risky
+    why: "When it's already too much, being touched can make it worse. And nobody calms down because they're told to."
+  - text: "Say less, and offer to go somewhere quieter with him."
+    call: best
+    why: "Talking is one more thing for him to take in. Somewhere calm takes things away. He can tell you about it later, if he likes."
+principle: "Less noise, fewer words, more time."

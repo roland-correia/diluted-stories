@@ -1,0 +1,21 @@
+set: brains
+category: adhd
+order: 2
+minAge: 13
+title: "Try harder"
+topic: "Losing things"
+draft: false
+scene: street
+situation: "It's the third time this month that you've lost your keys. Your sister says you should just try harder. You have ADHD."
+question: "What is the best call?"
+options:
+  - text: "Give them one home by the door, and put them there every time."
+    call: best
+    why: "Then there's nothing to remember. Losing things is common with ADHD, and a hook works better than a promise."
+  - text: "Put a tracker on them, so that your phone can tell you where they are."
+    call: okay
+    why: "It's handy once they're lost. A hook by the door means that it happens less often."
+  - text: "Promise that you'll concentrate from now on."
+    call: risky
+    why: "You've tried that, and it isn't about trying. All it does is leave you feeling bad the next time."
+principle: "Change the room, not yourself."

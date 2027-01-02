@@ -28,19 +28,20 @@ export const sets = {
   friendship: { name: 'Friendship', full: 'Making friends, falling out and growing apart', blurb: 'Make them, and keep them', space: 'relationships' },
   consent: { name: 'Consent', full: 'Consent, sex and sexual health', blurb: 'What a real yes sounds like', space: 'relationships' },
   dating: { name: 'Dating', full: 'Dating: messages, meeting up, control and breaking up', blurb: 'First dates to break-ups', space: 'relationships' },
-  online: { name: 'Online', full: 'Privacy, nudes, feeds and fakes', blurb: 'Privacy, nudes and feeds', space: 'relationships' },
+  online: { name: 'Online', full: 'Privacy, passwords, nudes, feeds and fakes', blurb: 'Privacy, nudes and feeds', space: 'relationships' },
   respect: { name: 'Respect', full: 'Bullying, harassment, and speaking up among friends', blurb: 'Bullying, and speaking up', space: 'relationships' },
   porn: { name: 'Porn', full: 'Pornography, habits and relationships', blurb: 'What it leaves out', space: 'relationships' },
   // Wellbeing
   mind: { name: 'Mind', full: 'Stress, worry, low mood and harsh thoughts', blurb: 'Stress, worry and low days', space: 'wellbeing' },
+  brains: { name: 'Brains', full: 'ADHD, autism, dyslexia and dyspraxia: finding out, and getting support', blurb: 'ADHD, autism and dyslexia', space: 'wellbeing' },
   body: { name: 'Body', full: 'Sleep, being active, muscle, and drugs', blurb: 'Sleep, moving, and drugs', space: 'wellbeing' },
   growing: { name: 'Growing', full: 'Puberty, periods, skin and checking yourself', blurb: 'Puberty, periods and skin', space: 'wellbeing' },
-  talking: { name: 'Talking', full: 'Asking for help, being there for a friend, and loss', blurb: 'Asking for help, and giving it', space: 'wellbeing' },
+  talking: { name: 'Talking', full: 'Asking for help, being there for a friend, loss, and parents splitting up', blurb: 'Asking for help, and giving it', space: 'wellbeing' },
   aid: { name: 'Emergencies', full: 'First aid: collapse, choking, bleeding, burns, fits, allergies and fainting', blurb: 'First aid until help comes', space: 'wellbeing' },
   // Living
-  health: { name: 'Health', full: 'Seeing a doctor, pharmacist or dentist, and where to go when it can\'t wait', blurb: 'Doctors, dentists and 111', space: 'living' },
+  health: { name: 'Health', full: 'Seeing a doctor, pharmacist or dentist, eyes and ears, and where to go when it can\'t wait', blurb: 'Doctors, dentists and 111', space: 'living' },
   kitchen: { name: 'Kitchen', full: 'Food: keeping it, dates on packets, and cooking it safely', blurb: 'Keep it, date it, cook it', space: 'living' },
-  house: { name: 'House', full: 'A safe home: damp, gas, fire and electricity', blurb: 'Damp, gas and fire', space: 'living' },
+  house: { name: 'House', full: 'A safe home: damp, gas, fire, cleaning and pests', blurb: 'Damp, gas, fire and pests', space: 'living' },
   travel: { name: 'Travel', full: 'Passports, travel insurance, and when things go wrong abroad', blurb: 'Passports, cover and trouble', space: 'living' },
   law: { name: 'Law', full: 'You and the police, and making yourself heard', blurb: 'The police, and your say', space: 'living' },
   planet: { name: 'Planet', full: 'Energy at home, waste, and the climate', blurb: 'Energy, waste and climate', space: 'living' },
@@ -60,7 +61,7 @@ export const sets = {
   progress: { name: 'Progress', full: 'Getting on in a job: first days, feedback, leading, pay and leaving', blurb: 'First days to better pay', space: 'work' },
   rights: { name: 'Rights', full: 'Your rights at work: pay, breaks, holiday, sick pay and contracts', blurb: 'Pay, breaks and contracts', space: 'work' },
   routes: { name: 'Routes', full: 'What comes next: university, an apprenticeship, work or your own business', blurb: 'Uni, training, work or your own', space: 'work' },
-  study: { name: 'Study', full: 'Studying: revision, focus, exams, speaking to a class and AI', blurb: 'Revise, focus and sit exams', space: 'work' },
+  study: { name: 'Study', full: 'Studying: notes, essays, revision, focus, exams, speaking to a class and AI', blurb: 'Notes, essays and exams', space: 'work' },
   // Skills
   machines: { name: 'AI', full: 'AI: asking well, everyday jobs, wrong answers, and what to keep for yourself', blurb: 'Ask well, and check the answer', space: 'skills' },
   learning: { name: 'Learning', full: 'Teaching yourself a skill, and showing what you can do', blurb: 'Teach yourself, and prove it', space: 'skills' },
@@ -153,6 +154,7 @@ export const categories: Record<SetId, Record<string, Category>> = {
     nudes: { name: 'Nudes', full: 'Nudes, sexting, sextortion and the law', blurb: 'Being asked, being threatened and getting help', strand: 'relationships' },
     feeds: { name: 'Feeds', full: 'Feeds, influencers, streaks and screen time', blurb: 'Influencers, comparison and switching off', strand: 'relationships' },
     fakes: { name: 'Fakes', full: 'Deepfakes, nudify apps and AI companions', blurb: 'Copied voices, fake pictures and AI friends', strand: 'relationships' },
+    accounts: { name: 'Accounts', full: 'Passwords, being hacked, and losing your phone', blurb: 'Passwords, hacks and lost phones', strand: 'relationships' },
   },
   respect: {
     bullying: { name: 'Bullying', full: 'Bullying, at school and online', blurb: 'When it\'s you, and when it\'s someone else', strand: 'relationships' },
@@ -171,6 +173,14 @@ export const categories: Record<SetId, Record<string, Category>> = {
     mood: { name: 'Mood', full: 'Low mood, and when to get help', blurb: 'Flat days, and when they last' },
     thoughts: { name: 'Thoughts', full: 'Harsh thoughts, and finding a fairer one', blurb: 'Being hard on yourself, and a fairer view' },
   },
+  brains: {
+    adhd: { name: 'ADHD', full: 'ADHD: starting, losing things, and medicine', blurb: 'Starting, stopping and losing things' },
+    autism: { name: 'Autism', full: 'Autism: when it is too much, and clear words', blurb: 'Noise, clear words and masking' },
+    dyslexia: { name: 'Dyslexia', full: 'Dyslexia: reading, writing and spelling', blurb: 'Reading, writing and spelling' },
+    dyspraxia: { name: 'Dyspraxia', full: 'Dyspraxia: movement, balance and finding your way', blurb: 'Movement, balance and planning' },
+    answers: { name: 'Answers', full: 'Finding out if you have ADHD, autism or dyslexia, and telling people', blurb: 'Finding out, and telling people' },
+    support: { name: 'Support', full: 'Support for ADHD, autism, dyslexia and dyspraxia at school, uni and work', blurb: 'At school, at uni and at work' },
+  },
   body: {
     sleep: { name: 'Sleep', full: 'Falling asleep, waking up and late nights', blurb: 'Falling asleep, waking up and late nights' },
     moving: { name: 'Moving', full: 'Being active, and how it helps your mood', blurb: 'Small ways to move, and why they help' },
@@ -187,6 +197,7 @@ export const categories: Record<SetId, Record<string, Category>> = {
     asking: { name: 'Asking', full: 'Asking for help with your mental health', blurb: 'What to say, and who to say it to' },
     friends: { name: 'Friends', full: 'When a friend is struggling', blurb: 'What to say, and when to tell someone' },
     loss: { name: 'Loss', full: 'Grief, and being there for someone who is grieving', blurb: 'Grief, and being beside someone in it' },
+    separation: { name: 'Separation', full: 'When parents split up, new partners, and family court', blurb: 'When parents split up' },
   },
   aid: {
     collapse: { name: 'Collapse', full: 'Someone who will not wake: CPR, defibrillators and the recovery position', blurb: 'CPR, defibrillators and the recovery position' },
@@ -284,6 +295,8 @@ export const categories: Record<SetId, Record<string, Category>> = {
   study: {
     revision: { name: 'Revision', full: 'Ways to revise that work', blurb: 'What works, and what only feels like it' },
     focus: { name: 'Focus', full: 'Getting started, phones and breaks', blurb: 'Getting started, phones and breaks' },
+    notes: { name: 'Notes', full: 'Taking notes that you can use later', blurb: 'Ones that you can use later' },
+    essays: { name: 'Essays', full: 'Planning an essay, and saying where things came from', blurb: 'Plan it, write it, and say who said it' },
     exams: { name: 'Exams', full: 'Nerves, sleep and the day itself', blurb: 'Nerves, sleep and the day itself' },
     talks: { name: 'Talks', full: 'Speaking to a class or a group', blurb: 'Speaking to a room' },
     ai: { name: 'AI', full: 'Using AI to learn, and the rules for coursework', blurb: 'Help that helps, and the rules' },
@@ -366,6 +379,7 @@ export const categories: Record<SetId, Record<string, Category>> = {
     doctor: { name: 'Doctors', full: 'Signing up with a doctor, and being seen on your own', blurb: 'Signing up, and being seen alone' },
     pharmacy: { name: 'Pharmacy', full: 'What a pharmacist can treat, antibiotics, and what prescriptions cost', blurb: 'What they treat, and what it costs' },
     teeth: { name: 'Teeth', full: 'Dentists, toothache and braces', blurb: 'Dentists, toothache and braces' },
+    senses: { name: 'Senses', full: 'Eyes and ears: loud music, headphones and eye tests', blurb: 'Loud music, and eye tests' },
     urgent: { name: 'Urgent', full: 'Where to go when it can\'t wait: 111, urgent treatment centres, A&E and 999', blurb: '111, A&E or 999?' },
   },
   kitchen: {
@@ -377,6 +391,8 @@ export const categories: Record<SetId, Record<string, Category>> = {
     damp: { name: 'Damp', full: 'Damp and mould: what causes it, and whose job it is', blurb: 'What causes it, and whose job it is' },
     gas: { name: 'Gas', full: 'Gas leaks and carbon monoxide', blurb: 'Leaks, and the gas you can\'t smell' },
     fire: { name: 'Fire', full: 'Smoke alarms, sockets, batteries and a way out', blurb: 'Alarms, sockets and batteries' },
+    cleaning: { name: 'Cleaning', full: 'Cleaning safely: bleach, labels and accidents', blurb: 'Bleach, labels and accidents' },
+    pests: { name: 'Pests', full: 'Bedbugs, mice and who has to deal with them', blurb: 'Bedbugs, mice, and who pays' },
   },
   travel: {
     passport: { name: 'Passports', full: 'Passports: dates, names and websites that overcharge', blurb: 'Dates, names and costly websites' },

@@ -1,0 +1,21 @@
+set: brains
+category: answers
+order: 3
+minAge: 13
+title: "Mum wants to tell everyone"
+topic: "Who gets to know"
+draft: false
+scene: living
+situation: "You've just found out that you're autistic. Your mum's proud of you, and she wants to tell the whole family tonight."
+question: "What is the best call?"
+options:
+  - text: "Tell her who's fine to tell now, and who can wait."
+    call: best
+    why: "It's your news. Some people can know today, some can know later, and some never need to."
+  - text: "Ask her to forget about it, and never bring it up again."
+    call: risky
+    why: "You don't have to make a big thing of it. But if nobody knows, nobody can help, and you'd be carrying it alone."
+  - text: "Let her. She means well."
+    call: okay
+    why: "She does, and it might go beautifully. But you can't take it back once it's out, so be sure that it's what you want."
+principle: "All of it, some of it or none of it: it's yours to tell."

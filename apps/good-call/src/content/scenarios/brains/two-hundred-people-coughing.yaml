@@ -1,0 +1,21 @@
+set: brains
+category: support
+order: 4
+minAge: 13
+title: "Two hundred people coughing"
+topic: "Exams"
+draft: false
+scene: school
+situation: "Your mock exams were in the hall. Every cough and every squeaky chair pulled you out of the question, and you didn't finish. The real ones are in five months."
+question: "What is the best call?"
+options:
+  - text: "Try harder to ignore it next time."
+    call: risky
+    why: "You were already trying. The noise will be the same in the summer, and the marks will count."
+  - text: "Ask the SENCO now if you could sit them somewhere smaller."
+    call: best
+    why: "Schools can ask for changes like a quieter room or more time. They need to show that it's what you need, so start early."
+  - text: "Ask to wear earplugs."
+    call: okay
+    why: "It could help, and some schools allow it. But ask well before the day, and ask about a quieter room as well."
+principle: "Ask about exams early. Changes take time to set up."

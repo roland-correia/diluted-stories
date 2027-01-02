@@ -1,0 +1,21 @@
+set: talking
+category: separation
+order: 3
+minAge: 13
+title: "A new person at breakfast"
+topic: "A new partner"
+draft: false
+scene: kitchen
+situation: "Your dad's girlfriend has moved in. Today she told you to tidy your room, and you didn't like it."
+question: "What is the best call?"
+options:
+  - text: "Ask your dad for some time on your own, and tell him how it felt."
+    call: best
+    why: "He may not have noticed. The two of you can agree on who asks you to do what, and keep some time just for you."
+  - text: "Tidy it, and don't say anything about it."
+    call: okay
+    why: "It keeps the peace, and she may just want to help. But if it bothers you every time, it'll come out as a row."
+  - text: "Shout, \"You're not my mum,\" and slam the door."
+    call: risky
+    why: "It's true, and it's how you feel. Now the row will be about the door."
+principle: "You don't have to love a new person straight away. You do get to say how it's going."

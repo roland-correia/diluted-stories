@@ -10,7 +10,7 @@ export type GameId =
   | 'signals' | 'flags' | 'safety' | 'fairness'
   | 'charts' | 'labels' | 'headlines'
   | 'theory' | 'signs' | 'stopping' | 'hazards' | 'priority' | 'repairs' | 'upkeep' | 'handover' | 'code' | 'flaws' | 'trades' | 'pitch'
-  | 'stories' | 'fridge' | 'watts'
+  | 'stories' | 'fridge' | 'watts' | 'steps'
   | 'words-relationships' | 'words-wellbeing' | 'words-living' | 'words-money' | 'words-work' | 'words-skills' | 'words-driving' | 'words-business' | 'words-media' | 'words-parenting' | 'words-equality';
 
 /** Easy, medium, hard. */

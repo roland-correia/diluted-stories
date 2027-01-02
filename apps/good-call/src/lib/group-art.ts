@@ -241,6 +241,14 @@ export const groupArt: Record<SetId, string> = {
     <path d="M59 168v14M100 160v22M141 168v14" ${thin}/>
     <path d="M22 60 10 50M178 60l12-10M100 14V4" ${thin}/>`,
 
+  // Two halves of one head, and no two lines the same.
+  brains: `
+    <path d="M96 34c-16-14-42-8-46 12-20 2-30 22-20 38-14 12-12 36 6 44 0 20 22 32 38 24 6 8 16 8 22 2z" fill="#ff7d92" ${line}/>
+    <path d="M104 34c16-14 42-8 46 12 20 2 30 22 20 38 14 12 12 36-6 44 0 20-22 32-38 24-6 8-16 8-22 2z" fill="#5fddb0" ${line}/>
+    <path d="M100 30v134" ${thin}/>
+    <path d="M72 60c-12 0-16 10-10 18M50 100c10-4 20 2 20 12M78 128c-8-2-16 2-18 10" ${thin}/>
+    <path d="M124 58h22v20M122 100l16-10 14 12M130 142v-14h18" ${thin}/>`,
+
   // A ball of thread, coming undone.
   mind: `
     <circle cx="86" cy="92" r="62" fill="#ff9db3" ${line}/>

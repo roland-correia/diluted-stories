@@ -1,0 +1,21 @@
+set: health
+category: senses
+order: 1
+minAge: 13
+title: "Still ringing"
+topic: "Loud music"
+draft: false
+scene: bedroom
+situation: "You were at a concert last night. This morning your ears are still ringing."
+question: "What is the best call?"
+options:
+  - text: "Turn your music up, so that you don't notice it."
+    call: risky
+    why: "That's more noise, for ears that have just had too much. Something soft in the background is fine."
+  - text: "Keep things quiet today, and take earplugs next time."
+    call: best
+    why: "The ringing often goes. But it means that it was too loud, and the harm adds up. If it doesn't stop, see a GP."
+  - text: "Wait for it to go."
+    call: okay
+    why: "It often does. But if you do the same thing again next week, so will the ringing, and one day it may stay."
+principle: "If they're ringing, it was too loud."

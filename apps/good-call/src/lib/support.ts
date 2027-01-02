@@ -350,6 +350,18 @@ support.routes = {
     { name: 'UCAS', detail: 'How to apply to a UK university or college, and how Clearing works.', url: 'https://www.ucas.com/' },
   ],
 };
+support.brains = {
+  summary: 'Help',
+  lead: 'You don\'t need a diagnosis to contact any of these.',
+  services: [
+    { name: 'ADHD UK', detail: 'What ADHD is, how to get assessed, and waiting times near you.', url: 'https://adhduk.co.uk/' },
+    { name: 'National Autistic Society', detail: 'Advice for autistic people and their families, across the UK.', url: 'https://www.autism.org.uk/' },
+    { name: 'British Dyslexia Association', detail: 'Help at school, at uni and at work, and how to find somebody to test you.', url: 'https://www.bdadyslexia.org.uk/' },
+    { name: 'NHS: Dyspraxia', detail: 'What it is, and who can help.', url: 'https://www.nhs.uk/conditions/developmental-coordination-disorder-dyspraxia/' },
+    { name: 'IPSEA', detail: 'Free legal advice on support at school or college, in England.', url: 'https://www.ipsea.org.uk/' },
+    { name: 'GOV.UK: Access to Work', detail: 'Money for support that you need to do a job.', url: 'https://www.gov.uk/access-to-work' },
+  ],
+};
 support.growing = {
   summary: 'Help',
   lead: 'These UK services are free and private. None of them will be surprised by your question.',

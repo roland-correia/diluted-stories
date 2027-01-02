@@ -94,4 +94,16 @@ export const livingTakeaways: Record<string, Takeaways> = {
     words: [word('Homesick', 'Sad because you miss home.'), word('Culture shock', 'Feeling lost or worn out because everything works in a different way.')],
     learned: [from('crying-most-evenings', 'Missing home doesn\'t mean that you chose wrong.'), from('it-all-tastes-of-nothing', 'Bring a bit of home with you, and share it.'), from('we-must-have-you-round', 'Every place has rules that nobody writes down. Ask.')],
   },
+  'health/senses': {
+    words: [word('Tinnitus', 'Ringing, buzzing or humming that isn\'t coming from outside you.'), word('Decibel', 'How we measure how loud something is. Written as dB.')],
+    learned: [from('still-ringing', 'If they\'re ringing, it was too loud.'), from('he-sits-at-the-front', 'Blurry? Book an eye test.'), from('one-more-notch', 'Block the noise out. Don\'t drown it out.')],
+  },
+  'house/cleaning': {
+    words: [word('Bleach', 'A strong cleaner that kills germs. It can hurt your skin, eyes and lungs.'), word('Chlorine', 'A poisonous gas. Bleach and acid make it.')],
+    learned: [from('twice-as-clean', 'Never add anything to bleach.'), from('the-lemonade-bottle', 'It stays in the tub that it came in.'), from('a-splash-in-his-eye', 'Keep rinsing, and call 999.')],
+  },
+  'house/pests': {
+    words: [word('Bedbugs', 'Small insects that hide in beds and sofas, and bite at night.'), word('Infestation', 'Lots of pests living in one place.')],
+    learned: [from('three-in-a-row', 'A hot wash, and help from somebody who knows how.'), from('scratching-at-night', 'Find the hole, and tell your landlord.'), from('free-please-take', 'Look in the seams before it comes indoors.')],
+  },
 };

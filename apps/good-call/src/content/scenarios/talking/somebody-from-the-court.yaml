@@ -1,0 +1,21 @@
+set: talking
+category: separation
+order: 4
+minAge: 13
+title: "Somebody from the court"
+topic: "Family court"
+draft: false
+scene: living
+situation: "Your parents can't agree on where you'll live. Somebody from the family court is coming to ask you what you want."
+question: "What is the best call?"
+options:
+  - text: "Say what your mum has told you to say."
+    call: risky
+    why: "Then the judge hears from your mum twice, and never hears from you."
+  - text: "Say that you don't mind where you live, so that neither of them gets hurt."
+    call: okay
+    why: "It's kind, and it's all right not to be sure. If there is something that you want, or something you're scared of, this is the time."
+  - text: "Say what you'd like, and what worries you, even if it's mixed up."
+    call: best
+    why: "It's their job to listen, and to tell the judge. You don't have to decide. The judge does that, and has to think about what's best for you."
+principle: "Say what you really think. Deciding is somebody else's job."

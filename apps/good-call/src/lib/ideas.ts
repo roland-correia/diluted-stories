@@ -28,6 +28,7 @@ export const IDEAS = [
   'interview nerves',
   'public speaking',
   'first aid',
+  'adhd',
   'fake photos',
   'get rich quick',
   'learn to code',
@@ -42,8 +43,10 @@ export const IDEAS = [
   'stop and search',
   'toothache',
   'spots',
+  'writing an essay',
   'periods',
   'cover letter',
+  'hacked account',
   'credit score',
   'climate change',
 ];

@@ -1,0 +1,21 @@
+set: brains
+category: dyspraxia
+order: 3
+minAge: 16
+title: "Everybody else has passed"
+topic: "Taking longer"
+draft: false
+scene: road
+situation: "All your friends have passed their driving tests. You have dyspraxia. After 40 hours of lessons, the gears are still hard."
+question: "What is the best call?"
+options:
+  - text: "Stop. You're just not made for it."
+    call: risky
+    why: "Dyspraxia can make driving harder to learn. Harder isn't the same as never, and there are still things to try."
+  - text: "Keep going as you are. It takes some people longer."
+    call: okay
+    why: "It does, and there's no time limit. But if the gears are the one thing that's in the way, you can do without them."
+  - text: "Try a lesson in an automatic."
+    call: best
+    why: "There's no clutch, and no gears to change, so that's less for your hands and feet to do. In the UK, a pass in one only lets you drive automatics."
+principle: "Keep the goal. Change the tool."

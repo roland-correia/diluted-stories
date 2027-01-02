@@ -514,6 +514,9 @@ const jobs = {
         check(`${n}: ${bay.id} names its parts`, await p.wait(async () => (await Promise.all(bay.parts.map((part) => p.there(part.name)))).every(Boolean), 20));
         for (const [i, part] of bay.parts.entries()) {
           const at = `${n}: ${part.id}`;
+          // A part rests after a few seconds, which a busy computer may take to get here. So the page
+          // itself notes whether it ever offered to stop, from before the part is opened.
+          await p.js(`(()=>{const stop=()=>{if(document.querySelector('[aria-label="Stop"]'))window.moved=true};window.moved=false;window.watching?.disconnect();window.watching=new MutationObserver(stop);window.watching.observe(document.body,{subtree:true,childList:true,attributes:true})})()`);
           // Every other one on the picture, and the rest by name.
           await p.click(i % 2 ? part.name : { js: `document.querySelector('[data-testid="spot-${part.id}"]')` });
           check(at + ' opens', await p.wait(() => p.js(`[...document.querySelectorAll('[role=heading],h1,h2,h3')].some(e=>(e.getAttribute('aria-label')||e.innerText)===${JSON.stringify(part.name)})&&[...document.querySelectorAll('[role=img]')].some(e=>e.getAttribute('aria-label')===${JSON.stringify(part.looks)})`), 30));
@@ -521,8 +524,8 @@ const jobs = {
           const moves = partArt[part.id].some((layer) => layer.move);
           check(at + ' has a button only if it moves', (await p.there('Stop')) || (await p.there('Play')) === moves);
           if (moves) {
-            check(at + ' starts by itself unless things are still', await p.there(reduced ? 'Play' : 'Stop'));
-            // It rests by itself after a few seconds. If a busy computer got there first, it is played again.
+            check(at + ' starts by itself unless things are still', (await p.js('window.moved')) === !reduced && (!reduced || (await p.there('Play'))));
+            // If it's resting already, it is played again.
             if (!reduced && !(await p.there('Stop'))) await p.click('Play');
             await p.click(reduced ? 'Play' : 'Stop');
             check(at + ' changes when pressed', await p.wait(() => p.there(reduced ? 'Stop' : 'Play'), 20));

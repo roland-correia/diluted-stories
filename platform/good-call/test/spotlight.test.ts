@@ -56,7 +56,22 @@ test('with nothing new, every space has a week before one comes round again, and
     for (const [place, name] of [[0, 'article'], [1, 'game']] as const) {
       const rounds = [0, 1, 2].map((r) => later.slice(r * theirs, (r + 1) * theirs).map((cards: any) => cards[place]));
       for (const round of rounds) assert.equal(new Set(round.map((card: any) => card.hue)).size, theirs, `${name}s at ${age}: ${round.map((card: any) => card.hue)}`);
-      assert.ok(rounds[0].filter((card: any, i: number) => card.id === rounds[1][i].id).length <= 1, `${name}s at ${age}: the same ones twice`);
+      // A space may only repeat itself if it has nothing else that Home can show.
+      const from = place ? website.games.filter((g: any) => !g.quiet && !g.id.startsWith('words-')) : website.articles;
+      const others = (card: any) => from.filter((pick: any) => pick.hue === card.hue && pick.minAge <= age).length - 1;
+      assert.deepEqual(rounds[0].filter((card: any, i: number) => card.id === rounds[1][i].id && others(card) > 0).map((card: any) => card.id), [], `${name}s at ${age}: the same ones twice`);
     }
   }
+});
+
+test('nothing that somebody would have to explain is put on Home', () => {
+  const byId = (id: string) => articles.find((a: any) => a.id === id);
+  // About a private module, or marked by hand.
+  for (const id of ['you-might-be-pregnant', 'somebody-has-a-knife', 'love-or-control', 'when-someone-dies']) assert.equal(s.featured(byId(id)), false, id);
+  for (const id of ['cheaper-buses-and-trains', 'teenage-sleep']) assert.equal(s.featured(byId(id)), true, id);
+  // A game about control is played from its space, and is never the week's game.
+  assert.ok(website.games.find((g: any) => g.id === 'flags').quiet);
+  for (const now of weeks) for (const picks of [website, app]) assert.ok(at(picks, 18, now).cards.every((card: any) => card.id !== 'flags'), now.toDateString());
+  // Still plenty left to choose from, at every age.
+  for (const age of [13, 16, 18]) assert.ok(articles.filter((a: any) => s.featured(a) && a.minAge <= age).length > 50);
 });

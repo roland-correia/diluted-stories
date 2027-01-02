@@ -123,6 +123,7 @@ export const relationshipsLessons: Record<string, Lesson> = {
       },
       {
         heading: 'Signs to look for',
+        mark: 'dot',
         items: ['They come between you and your friends or family', 'They check your phone, or want to know where you are all the time', 'They decide what you wear, who you see or what you spend', 'They put you down, and then say that you\'re too sensitive', 'You\'re careful all the time, so that they don\'t get angry'],
         after: 'One of them, once, may be a bad day. Look for a pattern. In England and Wales, controlling a partner again and again can be a crime.',
       },
@@ -147,5 +148,29 @@ export const relationshipsLessons: Record<string, Lesson> = {
       },
     ],
     habit: { name: 'One person who knows', text: 'I\'ll keep one person outside my relationship that I can tell anything to.' },
+  },
+
+  // -------------------------------------------------------------- online
+  // From the UK's National Cyber Security Centre: staying secure online (December 2026), and
+  // recovering a hacked account. Read on 2 January 2027.
+  'online/accounts': {
+    opener: ['Your email is the key to everything else that you use.', 'Look after that one first.'],
+    sections: [
+      {
+        heading: 'In this order',
+        ordered: true,
+        items: ['Start with your email.', 'If it offers a passkey, turn it on.', 'If it doesn\'t, use a password that you don\'t use anywhere else, and turn on two-step sign-in.', 'Get a password manager to make and remember the rest.', 'Keep your backup codes somewhere that isn\'t your phone.'],
+      },
+      {
+        heading: 'If somebody gets in',
+        ordered: true,
+        items: ['Get back in, through the company\'s own help pages.', 'In your email settings, check that nothing\'s being sent on to somebody else.', 'Change the password, there and anywhere else that you used it.', 'Log out everywhere.', 'Tell your friends. If you\'ve lost money, tell your bank.'],
+      },
+      {
+        heading: 'Selling your phone',
+        text: 'Copy what you want to keep. Then look for "erase all content" or "factory reset" in the settings. Deleting your photos isn\'t enough.',
+      },
+    ],
+    habit: { name: 'Email first', text: 'Tonight, I\'ll give my email its own password or passkey, and turn on two-step sign-in.' },
   },
 };

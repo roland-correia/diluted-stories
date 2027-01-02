@@ -1,0 +1,21 @@
+set: online
+category: accounts
+order: 1
+minAge: 13
+title: "Her name and a 7"
+topic: "Passwords"
+draft: false
+scene: bedroom
+situation: "You use one password for everything: your dog's name, and a 7. A shop that you once bought from has just been hacked."
+question: "What is the best call?"
+options:
+  - text: "Change the password for that shop."
+    call: okay
+    why: "Do that too. But whoever has it will try it on your other accounts, so they all need a new one."
+  - text: "Change your email's password first. Then get a password manager for the rest."
+    call: best
+    why: "Whoever's in your email can reset everything else. A password manager makes a different one for every site, and remembers them for you."
+  - text: "Change the 7 to an 8 everywhere."
+    call: risky
+    why: "It's still one password for everything, and a pet's name is easy to find out. Three random words would be stronger."
+principle: "Start with your email. It's the key to the rest."

@@ -77,6 +77,10 @@ test('everyday words find the right thing', () => {
     cv: 'applying/cvs',
     'how to write a cv': 'applying/cvs',
     'cover letter': 'applying/letters',
+    // Brains, and the newer modules in Online, Study, Health and House.
+    divorce: 'talking/separation', 'parents splitting up': 'talking/separation', snoring: 'body/sleep', 'maternity leave': 'sexism/work', 'imposter syndrome': 'mind/thoughts',
+    autism: 'brains/autism', 'sensory overload': 'brains/autism', dyslexic: 'brains/dyslexia', clumsy: 'brains/dyspraxia', 'am i autistic': 'brains/answers', senco: 'brains/support',
+    'password manager': 'online/accounts', 'note taking': 'study/notes', plagiarism: 'study/essays', tinnitus: 'health/senses', 'eye test': 'health/senses', bleach: 'house/cleaning', 'bed bugs': 'house/pests', 'mice in flat': 'house/pests',
     reference: 'applying/references',
     networking: 'applying/contacts',
     'first day at work': 'progress/starting',
@@ -285,6 +289,7 @@ test('every idea in the search box finds what it says, and there are enough for 
     'fake photos': 'online/fakes', 'get rich quick': 'earning/riches', 'learn to code': 'building/', 'peer pressure': 'body/drugs', apprenticeship: 'openings', 'renting a flat': 'renting/finding', 'using AI well': 'machines/prompts',
     'seeing a doctor': 'health/doctor', passport: 'travel/passport', 'stop and search': 'law/stops', toothache: 'health/teeth', 'cover letter': 'applying/letters', 'credit score': 'budgeting/credit', 'climate change': 'planet/climate',
     'missing parcel': 'buying/parcels', 'public speaking': 'study/talks', 'first aid': 'aid/',
+    adhd: 'brains/adhd', 'writing an essay': 'study/essays', 'hacked account': 'online/accounts',
     'making friends': 'friendship/meeting', 'getting over an ex': 'dating/endings', 'council tax': 'arriving/bills', 'missing home': 'arriving/home', 'making a decision': 'thinking/deciding', spots: 'growing/skin', periods: 'growing/periods',
   };
   assert.deepEqual(Object.keys(finds).sort(), [...IDEAS].sort());

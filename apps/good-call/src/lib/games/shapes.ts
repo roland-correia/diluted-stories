@@ -71,6 +71,7 @@ export const shapes = {
   }),
   handover: (m: typeof import('./handover')): Bank => ({ written: fixed(m.handoverBank) }),
   rescue: (m: typeof import('./rescue')): Bank => ({ written: [...orders(m.rescueOrders), ...choices(m.rescueChoices)] }),
+  steps: (m: typeof import('./steps')): Bank => ({ written: [...orders(m.stepsOrders), ...choices(m.stepsChoices)] }),
   detective: (m: typeof import('./detective')): Bank => ({ written: fixed(m.detectiveBank) }),
   // "Which part is missing?" keeps its order: Situation, Task, Action, Result.
   interview: (m: typeof import('./interview')): Bank => ({ written: [...orders(m.interviewOrders), ...m.interviewChoices.flatMap((q) => (q.skill === 'missing' ? fixed([q]) : choices([q])))] }),
