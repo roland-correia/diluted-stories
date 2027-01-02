@@ -706,4 +706,53 @@ export const wellbeing: Article[] = [
     ],
     module: 'growing/skin',
   },
+  {
+    id: 'you-might-be-pregnant',
+    icon: 'checklist',
+    title: 'You might be pregnant: what to do first',
+    summary: 'When a test works, who will help you without telling your parents, and what your choices are. Nobody else gets to choose for you.',
+    also: 'pregnancy test missed period late period abortion termination miscarriage morning after emergency contraception unplanned',
+    spaces: ['wellbeing', 'relationships'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'If it was in the last five days',
+        text: ['Emergency contraception may still stop a pregnancy. It\'s free from sexual health clinics, GPs and most pharmacies. Go today if you can. One kind of pill has to be taken within three days, and the other within five.'],
+      },
+      {
+        heading: 'Do a test',
+        list: ['Most work from the first day of a missed period.', 'Not sure when it\'s due? Wait until 21 days after you had sex.', 'Any time of day is fine.', 'Sexual health clinics do them for free, and so does Brook if you\'re under 25. Pharmacies and some supermarkets sell them.'],
+      },
+      {
+        heading: 'Who you can tell',
+        text: ['A nurse at a clinic, your GP, or Brook if you\'re under 25. They won\'t be shocked. If you\'re 16 or under, they don\'t usually have to tell your parents, but they may ask if there\'s an adult who could support you.'],
+        after: 'If they think you\'re being hurt, they may need to tell somebody, to keep you safe.',
+      },
+      {
+        heading: 'If it\'s positive',
+        list: ['You can go on with the pregnancy, and be a parent.', 'You can go on with it, and look into adoption.', 'You can end it. That\'s called an abortion, and it\'s usually free on the NHS.'],
+        after: 'It\'s your choice, and it\'s all right to need a few days. See somebody soon, though, because you\'ll have more options. In England, Scotland and Wales, most abortions are before 24 weeks. Northern Ireland has its own rules.',
+      },
+      {
+        heading: 'Be careful who you ask',
+        text: ['The NHS warns about some places called crisis pregnancy centres, which may not give you balanced advice. The ones that it lists are BPAS, MSI, NUPAS and Brook.'],
+      },
+      {
+        heading: 'Get help now',
+        text: ['If you\'re pregnant and bleeding, ring 111 or your maternity unit. Ring 999 if you\'re soaking through a pad quickly, if the pain is very bad or in your shoulder, or if you feel faint.', 'Bleeding can be a miscarriage, but it isn\'t always. Either way, it isn\'t your fault.'],
+        after: 'If you didn\'t agree to the sex, that wasn\'t your fault either. A sexual assault referral centre can help, even if you don\'t want the police.',
+      },
+    ],
+    sources: [
+      { name: 'NHS: Doing a pregnancy test', url: 'https://www.nhs.uk/pregnancy/trying-for-a-baby/doing-a-pregnancy-test/' },
+      { name: 'NHS: Emergency contraception', url: 'https://www.nhs.uk/contraception/emergency-contraception/' },
+      { name: 'NHS: Abortion', url: 'https://www.nhs.uk/tests-and-treatments/abortion/' },
+      { name: 'NHS: Miscarriage', url: 'https://www.nhs.uk/conditions/miscarriage/' },
+      { name: 'Brook: Pregnancy', url: 'https://www.brook.org.uk/topics/pregnancy/' },
+      { name: 'nidirect: Abortion services in Northern Ireland', url: 'https://www.nidirect.gov.uk/articles/abortion-services' },
+    ],
+    module: 'consent/health',
+  },
 ];

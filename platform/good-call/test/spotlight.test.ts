@@ -60,3 +60,12 @@ test('with nothing new, every space has a week before one comes round again, and
     }
   }
 });
+
+test('nothing that somebody would have to explain is put on Home', () => {
+  const byId = (id: string) => articles.find((a: any) => a.id === id);
+  // About a private module, or marked by hand.
+  for (const id of ['you-might-be-pregnant', 'somebody-has-a-knife', 'love-or-control', 'when-someone-dies']) assert.equal(s.featured(byId(id)), false, id);
+  for (const id of ['cheaper-buses-and-trains', 'teenage-sleep']) assert.equal(s.featured(byId(id)), true, id);
+  // Still plenty left to choose from, at every age.
+  for (const age of [13, 16, 18]) assert.ok(articles.filter((a: any) => s.featured(a) && a.minAge <= age).length > 50);
+});

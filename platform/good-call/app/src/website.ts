@@ -77,7 +77,7 @@ export {
 } from '../../../../apps/good-call/src/lib/games/index';
 export { challengeOf, cleanGames, dueSkills, emptyGames, explain, GAMES_KEY, howTo, levelOf, mixGames, Round, roundUp, setLevel, wraps, type Feedback, type GamesRecord, type Play } from '../../../../apps/good-call/src/lib/games/practice';
 export { challengeScore, finished, sittings } from '../../../../apps/good-call/src/lib/games/sittings';
-export { article as articlePick, challengeText, chosen, game as gamePick, opening as openingPick, type Card as WeekCard } from '../../../../apps/good-call/src/lib/spotlight';
+export { article as articlePick, challengeText, chosen, featured, game as gamePick, opening as openingPick, type Card as WeekCard } from '../../../../apps/good-call/src/lib/spotlight';
 export { weekKey } from '../../../../apps/good-call/src/lib/week';
 export { takeaways } from '../../../../apps/good-call/src/lib/takeaways';
 export { figureSvg } from '../../../../apps/good-call/src/lib/games/figures';

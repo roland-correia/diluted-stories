@@ -701,6 +701,7 @@ export const living: Article[] = [
     also: 'knife crime knives stabbing stabbed blade weapon gang gangs carrying fearless crimestoppers',
     spaces: ['living'],
     minAge: 13,
+    quiet: true,
     published: '2027-01-02',
     checked: '2027-01-02',
     parts: [
@@ -776,5 +777,45 @@ export const living: Article[] = [
       { name: 'Suzy Lamplugh Trust: Stalking help and advice', url: 'https://www.suzylamplugh.org/stalking-help-and-advice' },
     ],
     module: 'respect/harassment',
+  },
+  {
+    id: 'cheaper-buses-and-trains',
+    icon: 'cards',
+    title: 'Pay less for buses and trains',
+    summary: 'A £2 cap on many buses in England, free buses in Scotland if you\'re under 22, and half-price trains at 16 and 17.',
+    also: 'railcard bus pass saver student travel discount ticket tickets cheap fare fares season advance',
+    spaces: ['living', 'money'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Buses',
+        list: ['England: a single costs £2 at the most on the routes that have joined in. It runs until 31 December 2027.', 'Scotland: free if you live there and you\'re under 22. You need a Young Scot or National Entitlement Card first.', 'Anywhere: ask the bus company about young people\'s fares and day tickets.'],
+      },
+      {
+        heading: 'Trains, if you\'re 16 or 17',
+        text: ['The 16-17 Saver costs £35 for a year, and takes half off. It works at any time of day, and on season tickets too. If you take the train to school or college, look at this one first.'],
+      },
+      {
+        heading: 'Trains, if you\'re 16 to 25',
+        text: ['The 16-25 Railcard costs £35 for a year or £80 for three, and takes a third off. Older full-time students can have one too. Before 10am on weekdays there\'s a lowest fare of £12, except in July and August, on public holidays and on Advance tickets.'],
+      },
+      {
+        heading: 'Is a card worth it?',
+        list: ['With a third off, £35 comes back once you\'ve spent about £105 on tickets.', 'With half off, it comes back at £70.', 'Look up one trip that you really make, and count how often you make it.'],
+      },
+      {
+        heading: 'Before you buy a ticket',
+        list: ['For a long trip, look for an Advance ticket. They\'re often cheaper, and they can go on sale up to 12 weeks ahead.', 'An Advance ticket is only for the train that you chose.', 'Carry your railcard every time. You need it with your ticket.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: £2 national bus fare cap', url: 'https://www.gov.uk/guidance/2-national-bus-fare-cap' },
+      { name: 'Transport Scotland: Under 22s free bus travel', url: 'https://www.transport.gov.scot/concessionary-travel/under-22s-free-bus-travel/' },
+      { name: 'Railcard: 16-17 Saver', url: 'https://www.railcard.co.uk/16-17-saver/' },
+      { name: 'Railcard: 16-25 Railcard', url: 'https://www.railcard.co.uk/16-25-railcard/' },
+      { name: 'National Rail: Advance tickets', url: 'https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/advance-tickets/' },
+    ],
   },
 ];

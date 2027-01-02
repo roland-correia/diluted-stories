@@ -426,4 +426,45 @@ export const business: Article[] = [
     ],
     module: 'starting/pricing',
   },
+  {
+    id: 'paid-to-make-videos',
+    icon: 'video',
+    title: 'Can you get paid to make videos?',
+    summary: 'You can, but it takes a while. What YouTube asks for before it pays, when you have to say "ad", and when to tell the tax office.',
+    also: 'youtuber youtube become tiktok streamer twitch influencer creator content monetise sponsor sponsorship brand deal famous',
+    spaces: ['business', 'money'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Before YouTube shares its advert money',
+        list: ['1,000 subscribers, and', '4,000 hours watched in a year, or 10 million views of Shorts in 90 days.', 'Then somebody checks your channel. That usually takes about a month.', 'Under 18? The money has to go to a parent or guardian\'s account.'],
+        after: 'Plan as if it will pay nothing, and treat anything else as a bonus.',
+      },
+      {
+        heading: 'What you get either way',
+        text: ['You learn to film, edit, write and explain something clearly. Those are real skills. Small businesses pay people for them, and you don\'t need a single subscriber.'],
+      },
+      {
+        heading: 'If a company gives you something',
+        text: ['Money, a free hoodie and a discount code that pays you all count, even if you never asked for them. People have to be able to tell straight away that it\'s an advert. Put "Ad" at the start, where nobody can miss it.'],
+      },
+      {
+        heading: 'If you earn from it',
+        list: ['Up to £1,000 a year, before costs, you don\'t usually have to tell HMRC.', 'Over that, register for Self Assessment.', 'Keep a list of what came in, and what you spent.'],
+      },
+      {
+        heading: 'Look after yourself',
+        list: ['Don\'t show your school, your street or where you are right now.', 'Ask your friends before you put them in it.', 'Turn comments off when you need to.', 'Don\'t pay anybody who says that they\'ll make you famous.'],
+      },
+    ],
+    sources: [
+      { name: 'YouTube: Partner Programme rules', url: 'https://support.google.com/youtube/answer/72851?hl=en-GB' },
+      { name: 'YouTube: If you\'re under 18', url: 'https://support.google.com/adsense/answer/2533300?hl=en-GB' },
+      { name: 'ASA: Recognising ads from influencers', url: 'https://www.asa.org.uk/advice-online/recognising-ads-social-media.html' },
+      { name: 'GOV.UK: Tax-free allowances on trading income', url: 'https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income' },
+    ],
+    module: 'starting/ideas',
+  },
 ];

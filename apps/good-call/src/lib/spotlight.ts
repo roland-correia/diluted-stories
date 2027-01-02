@@ -4,6 +4,7 @@
 
 import { suits } from './ages';
 import type { Article } from './articles';
+import { isPrivate } from './private';
 import { spaceOf, type Space, type SpaceId } from './spaces';
 import { timeLeft } from './today';
 import { challengeGame, isNew, openingsOfWeek, pickOfWeek, turn, weekNumber } from './week';
@@ -38,6 +39,9 @@ export interface Card extends Pick {
   /** "New article", "Game", "Opportunity": what it is. */
   kind: string;
 }
+
+/** Whether an article may be on Home at all: nobody should have to explain why it's on their phone. */
+export const featured = (a: Article): boolean => !a.quiet && !(a.module && isPrivate(a.module));
 
 export const article = (a: Article, minutes: number, icon: string): Pick => ({ id: a.id, title: a.title, note: `${minutes} min read`, path: `/articles/${a.id}/`, hue: a.spaces[0], icon, minAge: a.minAge, added: a.published });
 export const game = (g: Game, space: Space): Pick => ({ id: g.id, title: g.name, note: g.blurb, path: `/games/${g.id}/`, hue: g.space, icon: g.icon, minAge: space.minAge, added: g.added });

@@ -28,6 +28,11 @@ export interface Article {
   /** The first is where it lives; it is listed in the others too. */
   spaces: SpaceId[];
   minAge: number;
+  /**
+   * Never in the spotlight on Home, where somebody else may see it and wonder. Those that lead
+   * to a private module (src/lib/private.ts) are left out without this.
+   */
+  quiet?: true;
   published: string;
   checked: string;
   parts: Part[];
