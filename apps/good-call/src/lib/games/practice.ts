@@ -10,6 +10,7 @@
 // It gets harder after three in a row, and easier after two misses. Nobody is ranked, a
 // missed day costs nothing, and the clock is off unless it is asked for.
 
+import { addDays } from '../game';
 import { challengeGame, weekKey } from '../week';
 import { makeQuestion, mockOf, skillsAt, storyOf, writtenIn } from './banks';
 import { hazardPoints, TOO_MANY } from './hazard-marks';
@@ -20,6 +21,7 @@ import type { Going } from './stories';
 import type { GameId, Level, Option, Question } from './types';
 
 export * from './record';
+export { addDays };
 
 /** Days until something that went well comes back, by how many times in a row it has. */
 const GAPS = [1, 3, 7, 14, 30];
@@ -27,13 +29,6 @@ export const MIX_LENGTH = 5;
 
 /** What can be played: a game, the day's mix, or the week's challenge. */
 export type Play = GameId | 'mix' | 'challenge';
-
-export function addDays(day: string, n: number): string {
-  const [y, m, d] = day.split('-').map(Number);
-  // Midday, so a clock change never moves the date.
-  const date = new Date(Date.UTC(y, m - 1, d + n, 12));
-  return date.toISOString().slice(0, 10);
-}
 
 export const levelOf = (record: GamesRecord, game: GameId): Level => record.levels[game]?.level ?? 1;
 export const setLevel = (record: GamesRecord, game: GameId, level: Level): GamesRecord => ({ ...record, levels: { ...record.levels, [game]: { level, run: 0 } } });

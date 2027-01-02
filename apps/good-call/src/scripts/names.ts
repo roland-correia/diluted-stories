@@ -11,7 +11,7 @@ const named = (text: string, name: string) => {
   return text.toLowerCase().replaceAll(`, ${plain}?`, '').split(/[^\p{L}'-]+/u).some((word) => word === plain || word === `${plain}'s`);
 };
 
-function render() {
+export function putNames() {
   const name = readProfile().character.name.trim();
   document.querySelectorAll<HTMLElement>('legend[data-question]').forEach((legend) => {
     const question = legend.dataset.question!;
@@ -21,5 +21,5 @@ function render() {
   });
 }
 
-render();
-document.addEventListener(PROFILE_EVENT, render);
+putNames();
+document.addEventListener(PROFILE_EVENT, putNames);

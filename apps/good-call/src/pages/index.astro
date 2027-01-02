@@ -1,7 +1,8 @@
 ---
 // Home: the visitor, in a view of the sky at their time of day (src/lib/sky.ts); the way
-// back into the module they were last reading; what is on this week, which changes every
-// Monday (src/scripts/week.ts); the spaces to choose from; and something picked for them. In
+// back into the module they were last reading; a recap, once three questions are ready to
+// come back (src/lib/recap.ts); what is on this week, which changes every Monday
+// (src/scripts/week.ts); the spaces to choose from; and something picked for them. In
 // between, "Did you try it?" about a habit planned on an earlier day (src/scripts/habits.ts).
 import Base from '../layouts/Base.astro';
 import StageArt from '../components/StageArt.astro';
@@ -12,11 +13,12 @@ import { bannerStyle, GREEN } from '../lib/banners';
 import { DAILY_GOAL } from '../lib/game';
 import { KIND_LOOK } from '../lib/kind-look';
 import { iconOf, moduleIcon } from '../lib/module-icons';
+import { recapWords } from '../lib/recap';
 import { current } from '../lib/opportunities';
 import { href } from '../lib/paths';
 import { getModules } from '../lib/scenarios';
 import { skies, skyArt, SUN_BOX, sunArt, VIEW_BOX, type Sky } from '../lib/sky';
-import { art, spaceArt } from '../lib/space-art';
+import { art, RECAP_ICON, spaceArt } from '../lib/space-art';
 import { mainSpaces, spaces, spaceOf } from '../lib/spaces';
 import { games } from '../lib/games/index';
 import { openingsOfWeek } from '../lib/week';
@@ -72,6 +74,16 @@ const { challenge, cards } = chosen(picks, UNKNOWN_AGE, now);
       <small>Continue</small>
       <b data-continue-name></b>
       <small data-continue-state></small>
+    </span>
+    <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5" /></svg></span>
+  </a>
+
+  <a class="continue recap" href={href('/recap/')} data-recap-card hidden>
+    <span class="continue-ring" aria-hidden="true"><svg class="continue-icon" viewBox="0 0 24 24" set:html={RECAP_ICON} /></span>
+    <span class="continue-words">
+      <small>{recapWords.name}</small>
+      <b>{recapWords.ask}</b>
+      <small>{recapWords.length}</small>
     </span>
     <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5" /></svg></span>
   </a>

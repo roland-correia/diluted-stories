@@ -1,8 +1,8 @@
 // Home, as on the website: the learner, out in a view of the sky at their time of day, with
-// today's goal; the module to carry on with; "Did you try it?" for a habit they planned;
-// what is on this week; the spaces to choose from; and something picked for them.
+// today's goal; the module to carry on with; a recap, once three questions are ready to come
+// back; "Did you try it?" for a habit they planned; what is on this week; the spaces to choose from; and something picked for them.
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Pressable, useWindowDimensions, View } from 'react-native';
 import { Circle, Svg, SvgXml } from 'react-native-svg';
 import { client } from '../api';
@@ -21,7 +21,8 @@ import { useSession } from '../session';
 import { useSpaces } from '../spaces';
 import { hue, mix, useTheme } from '../theme';
 import { Beside, Button, Notice, spoken, T, TextButton, useRoom } from '../ui';
-import { art, articlePick, articles, challengeText, chosen, DAILY_GOAL, dayKey, gamePick, greeting, iconOf, KIND_LOOK, minutesToRead, moduleIcon, openingPick, POINTS, skies, skyArt, skyAt, spaceOf, SUN_BOX, sunArt, VIEW_BOX, weekKey, type GameId, type WeekCard } from '../website';
+import { art, articlePick, articles, challengeText, chosen, DAILY_GOAL, dayKey, gamePick, greeting, iconOf, KIND_LOOK, minutesToRead, moduleIcon, openingPick, POINTS, RECAP_ICON, recapWords, skies, skyArt, skyAt, spaceOf, SUN_BOX, sunArt, VIEW_BOX, weekKey, type GameId, type WeekCard } from '../website';
+import { useDue } from './Recap';
 
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
@@ -48,6 +49,7 @@ export function Home() {
       {waiting > 0 ? <Notice>Some answers are saved on this device. They'll be sent when you're back online.</Notice> : null}
 
       {pick ? <Continue moduleKey={pick.key} /> : null}
+      <RecapCard />
       <CheckIn />
       <Week />
 
@@ -163,7 +165,43 @@ function Hello() {
   );
 }
 
-/** The way back into a module: plain, with a ring for how far they are, so it is never mistaken for a space. */
+/** A way in that is plain, with an outline, so it is never mistaken for a space. */
+function WayIn({ colour, ink, kicker, title, note, picture, onPress }: { colour: string; ink: string; kicker: string; title: string; note: string; picture: ReactNode; onPress: () => void }) {
+  const t = useTheme();
+  const size = t.rem * 3.7;
+  // On the smallest phones with larger text, the name needs the arrow's room.
+  const arrow = useRoom() > t.rem * Math.max(1, t.scale) * 14;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={spoken(kicker, title, note)}
+      onPress={onPress}
+      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: t.rem * 0.95, minHeight: t.rem * 5.2, paddingVertical: t.rem * 0.8, paddingHorizontal: t.rem * 0.9, borderRadius: 24, borderWidth: 2, borderColor: colour, backgroundColor: pressed ? mix(colour, 8, t.surface) : t.surface, transform: [{ scale: pressed && !t.reduced ? 0.985 : 1 }] })}
+    >
+      <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        {picture}
+      </View>
+      <View style={{ flex: 1 }}>
+        <T size="sm" lh={1.4} color={t.muted}>
+          {kicker}
+        </T>
+        <T size="lg" w={700} lh={1.25}>
+          {title}
+        </T>
+        <T size="sm" lh={1.4} color={t.muted}>
+          {note}
+        </T>
+      </View>
+      {arrow ? (
+        <View style={{ width: t.rem * 2.75, height: t.rem * 2.75, borderRadius: t.rem * 1.4, alignItems: 'center', justifyContent: 'center', backgroundColor: colour }}>
+          <Icon name="next" size={t.rem * 1.3} color={ink} width={2.6} />
+        </View>
+      ) : null}
+    </Pressable>
+  );
+}
+
+/** The way back into a module, with a ring for how far they are. */
 function Continue({ moduleKey }: { moduleKey: string }) {
   const t = useTheme();
   const nav = useNav();
@@ -172,41 +210,34 @@ function Continue({ moduleKey }: { moduleKey: string }) {
   if (!module || !state) return null;
   const { c, ink } = hue(t, module.space);
   const size = t.rem * 3.7;
-  // On the smallest phones with larger text, the name needs the arrow's room.
-  const arrow = useRoom() > t.rem * Math.max(1, t.scale) * 14;
   const round = 2 * Math.PI * 19.5;
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={spoken('Continue', module.name, describe(state))}
+    <WayIn
+      colour={c}
+      ink={ink}
+      kicker="Continue"
+      title={module.name}
+      note={describe(state)}
       onPress={() => nav.push({ name: 'reader', id: module.key })}
-      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: t.rem * 0.95, minHeight: t.rem * 5.2, paddingVertical: t.rem * 0.8, paddingHorizontal: t.rem * 0.9, borderRadius: 24, borderWidth: 2, borderColor: c, backgroundColor: pressed ? mix(c, 8, t.surface) : t.surface, transform: [{ scale: pressed && !t.reduced ? 0.985 : 1 }] })}
-    >
-      <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <Svg width={size} height={size} viewBox="0 0 44 44" style={{ position: 'absolute', transform: [{ rotate: '-90deg' }] }}>
-          <Circle cx={22} cy={22} r={19.5} fill="none" stroke={t.surface2} strokeWidth={5} />
-          <Circle cx={22} cy={22} r={19.5} fill="none" stroke={c} strokeWidth={5} strokeLinecap="round" strokeDasharray={[(round * state.answered) / state.total, round]} />
-        </Svg>
-        <Icon svg={moduleIcon(module.group, module.id)} size={t.rem * 1.7} color={c} width={1.8} />
-      </View>
-      <View style={{ flex: 1 }}>
-        <T size="sm" lh={1.4} color={t.muted}>
-          Continue
-        </T>
-        <T size="lg" w={700} lh={1.25}>
-          {module.name}
-        </T>
-        <T size="sm" lh={1.4} color={t.muted}>
-          {describe(state)}
-        </T>
-      </View>
-      {arrow ? (
-        <View style={{ width: t.rem * 2.75, height: t.rem * 2.75, borderRadius: t.rem * 1.4, alignItems: 'center', justifyContent: 'center', backgroundColor: c }}>
-          <Icon name="next" size={t.rem * 1.3} color={ink} width={2.6} />
-        </View>
-      ) : null}
-    </Pressable>
+      picture={
+        <>
+          <Svg width={size} height={size} viewBox="0 0 44 44" style={{ position: 'absolute', transform: [{ rotate: '-90deg' }] }}>
+            <Circle cx={22} cy={22} r={19.5} fill="none" stroke={t.surface2} strokeWidth={5} />
+            <Circle cx={22} cy={22} r={19.5} fill="none" stroke={c} strokeWidth={5} strokeLinecap="round" strokeDasharray={[(round * state.answered) / state.total, round]} />
+          </Svg>
+          <Icon svg={moduleIcon(module.group, module.id)} size={t.rem * 1.7} color={c} width={1.8} />
+        </>
+      }
+    />
   );
+}
+
+/** Three questions from before, once they are ready to come back. */
+function RecapCard() {
+  const t = useTheme();
+  const nav = useNav();
+  if (useDue().length === 0) return null;
+  return <WayIn colour={t.accent} ink={t.accentInk} kicker={recapWords.name} title={recapWords.ask} note={recapWords.length} onPress={() => nav.push({ name: 'recap' })} picture={<Icon svg={RECAP_ICON} size={t.rem * 2} color={t.accent} width={1.8} />} />;
 }
 
 /** Something picked for them, for anyone who came without a plan. */

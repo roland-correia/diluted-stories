@@ -138,7 +138,9 @@ function question(root: HTMLElement): string[] {
   const best = options.find((option) => option.dataset.call === 'best');
   if (chosen) {
     const call = chosen.dataset.call as Call;
-    out.push(`You chose: ${optionText(chosen)}`, `${pick(lines[call], id)} ${pointsLine(call)}`, text(chosen.querySelector('.why p')));
+    // In a recap there are no points for each question.
+    const earned = root.closest('[data-recap]') ? '' : ` ${pointsLine(call)}`;
+    out.push(`You chose: ${optionText(chosen)}`, `${pick(lines[call], id)}${earned}`, text(chosen.querySelector('.why p')));
   }
   if (best && best !== chosen) out.push(`The good call: ${optionText(best)}`, text(best.querySelector('.why p')));
   options.forEach((option, i) => {

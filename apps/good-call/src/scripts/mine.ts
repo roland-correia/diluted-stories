@@ -5,14 +5,15 @@
 // - the visitor's character in any [data-avatar], or standing on a banner ([data-me], with
 //   their colour on [data-own]), and a greeting and their name ([data-greeting],
 //   [data-hello]): "Good morning", "Sam",
-// - on Home, today's goal and the module to carry on with.
+// - on Home, today's goal, the module to carry on with, and the way into a recap.
 // Redraws when an answer or the profile changes.
 
-import { PROGRESS_EVENT } from './progress';
+import { PROGRESS_EVENT, readProgress, readRecaps } from './progress';
 import { facts, moduleStates, PROFILE_EVENT, readProfile, readStats, type ModuleState } from './store';
 import { DAILY_GOAL, dayKey } from '../lib/game';
 import { ownBanner } from '../lib/banners';
 import { isPrivate } from '../lib/private';
+import { recapOf } from '../lib/recap';
 import { greeting, skyAt } from '../lib/sky';
 import { artOf, avatarSvg, backgroundColour } from './avatar';
 
@@ -84,6 +85,9 @@ function render() {
     today.querySelector<HTMLElement>('[data-today-count]')!.textContent =
       (count >= DAILY_GOAL ? `${count} today` : `${count} of ${DAILY_GOAL} today`) + (streak > 1 ? `\n${streak} days in a row` : '');
   }
+
+  const recap = document.querySelector<HTMLElement>('[data-recap-card]');
+  if (recap) recap.hidden = recapOf(states.map(({ module }) => module), readProgress(), readRecaps(), dayKey()).length === 0;
 
   const card = document.querySelector<HTMLAnchorElement>('[data-continue]');
   if (card) {

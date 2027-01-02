@@ -31,6 +31,7 @@ import { Join } from './src/screens/Join';
 import { StaffStart } from './src/screens/StaffStart';
 import { Tabs } from './src/screens/Tabs';
 import { Reader } from './src/screens/Reader';
+import { Recap } from './src/screens/Recap';
 import { GameScreen } from './src/screens/Games';
 import { SpaceScreen } from './src/screens/Space';
 import { ArticleScreen } from './src/screens/Article';
@@ -271,6 +272,8 @@ function Screens({ route, profile }: { route: Route; profile: Profile | null }) 
       return profile ? <Tabs tab={route.tab} focus={route.focus} /> : <Start />;
     case 'reader':
       return <Reader id={route.id} />;
+    case 'recap':
+      return <Recap />;
     case 'space':
       return <SpaceScreen key={`${route.id}/${route.scam ?? route.opening ?? route.part ?? ''}`} id={route.id} channel={route.channel} group={route.group} scam={route.scam} opening={route.opening} part={route.part} />;
     case 'article':

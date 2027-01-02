@@ -6,8 +6,7 @@
 //   verdict), and when the page is left.
 // The script is in src/scripts/narrate.ts, the voices in src/scripts/voice.ts.
 
-import { SLIDE_EVENT } from './deck';
-import { CALL_EVENT } from './progress';
+import { CALL_EVENT, SLIDE_EVENT } from './progress';
 import { clipsFor, textFor } from './narrate';
 import { canSpeak, onVoiceState, speak, stopSpeaking, unlockAudio, voiceState } from './voice';
 

@@ -16,8 +16,8 @@
 // Without JavaScript every step is shown in order and this file does nothing.
 
 import { AGE_EVENT } from './ages';
-import { still } from './motion';
-import { readProgress, clearAnswers, callLabels, PROGRESS_EVENT, CALL_EVENT, THINK_EVENT, type Call } from './progress';
+import { still, toTop } from './motion';
+import { readProgress, clearAnswers, callLabels, PROGRESS_EVENT, CALL_EVENT, SLIDE_EVENT, THINK_EVENT, type Call } from './progress';
 import { moduleStates, readProfile, updateProfile, visitorAge } from './store';
 import { artOf } from './avatar';
 import { celebrate } from './confetti';
@@ -44,9 +44,6 @@ function countSkip() {
     // Private browsing can block storage: the count then lasts for this page.
   }
 }
-
-/** Sent on `document` each time a different step is shown, so the Listen button can stop. */
-export const SLIDE_EVENT = 'gc:slide';
 
 const MARKS: Record<Call, string> = { best: '✓', okay: '~', risky: '!' };
 const TIPS = [
@@ -154,8 +151,8 @@ function setUpDeck(deck: HTMLElement) {
 
     if (moveFocus) {
       // Back to the top, then move focus to the step's heading so screen readers
-      // announce it. The jump is instant, like turning a page.
-      if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' });
+      // announce it.
+      toTop();
       current.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
     }
   }

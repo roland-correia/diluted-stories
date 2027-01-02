@@ -16,6 +16,8 @@ export type Route =
   | { name: 'space'; id: SpaceId; channel?: ChannelId; group?: string; scam?: string; opening?: string; part?: string }
   // One module, by its key.
   | { name: 'reader'; id: string }
+  // Three questions that are ready to come back.
+  | { name: 'recap' }
   | { name: 'article'; id: string }
   | { name: 'game'; id: Play }
   | { name: 'about' }

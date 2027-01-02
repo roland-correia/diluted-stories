@@ -11,9 +11,10 @@
 //   never in the middle of a question.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, PanResponder, Platform, Pressable, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, PanResponder, Platform, View, type ScrollViewInstance } from 'react-native';
 import { Question, type QuestionHandle } from '../components/Question';
-import { HelpList, PointsChip, RoundButton, Sheet, useOpenSettings } from '../components/shell';
+import { ReadingFoot, ReadingTop } from '../components/reading';
+import { HelpList, PointsChip, RoundButton, Sheet } from '../components/shell';
 import { ease, planFor, StepFinish, StepIntro, StepLearn } from '../components/steps';
 import type { Call, GroupFile, LessonSection, ModuleFull, Scenario, Speech } from '../content-types';
 import { clearAnswers, getRecord, updateMe, useRecord } from '../learner';
@@ -22,7 +23,7 @@ import { useNav } from '../nav';
 import { useFacts, useModuleStates } from '../progress';
 import { useSession } from '../session';
 import { useTheme } from '../theme';
-import { Button, COLUMN, Notice, Screen, T, useRoom } from '../ui';
+import { Button, Notice, Screen, T } from '../ui';
 import { speak, stopSpeaking, useVoiceStatus } from '../voice';
 import { POINTS, spaceOf, suits } from '../website';
 
@@ -74,9 +75,7 @@ function Deck({ module, file, full }: { module: LibraryModule; file: GroupFile; 
   const record = useRecord();
   const facts = useFacts();
   const states = useModuleStates();
-  const openSettings = useOpenSettings();
   const voice = useVoiceStatus();
-  const { width } = useWindowDimensions();
   const group = groupOf(module.group);
   const space = spaceOf(module.space);
   const steps = useMemo(() => stepsOf(module, full, file, age), [module, full, file, age]);
@@ -256,66 +255,35 @@ function Deck({ module, file, full }: { module: LibraryModule; file: GroupFile; 
   useEffect(() => stopSpeaking, []);
 
   // ---------------------------------------------------------------- drawing
-  const narrow = width < 360;
-  const room = useRoom();
-  const round = narrow ? 48 : Math.max(52, t.rem * 3.2);
-  // What the main button's words have between Back and Listen.
-  const words = room - (round + (narrow ? 7 : 11)) * 2 - 24;
   const cast = record.me.character.cast;
   const reached = Math.round(((index + 1) / steps.length) * 100);
 
   const header = (
-    <View style={{ width: '100%', maxWidth: COLUMN + t.rem * 2.3, alignSelf: 'center', paddingHorizontal: t.rem * 1.15 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: narrow ? 7 : 11, minHeight: t.rem * 4 }}>
-        <RoundButton label="Close" icon="close" onPress={close} />
-        <View accessible accessibilityRole="progressbar" accessibilityLabel="Progress" accessibilityValue={{ min: 0, max: 100, now: reached }} style={{ flex: 1, height: t.rem * 0.5, borderRadius: 99, backgroundColor: t.surface2, overflow: 'hidden' }}>
-          <View style={{ width: `${reached}%`, height: '100%', borderRadius: 99, backgroundColor: t.accent }} />
-        </View>
-        <View>
-          <PointsChip points={facts.points} onPress={() => nav.reset({ name: 'tabs', tab: 'profile', focus: 'stats' })} />
-          {fly && t.settings.rewards === 'show' ? (
-            <Animated.View
-              key={fly.key}
-              pointerEvents="none"
-              style={{
-                position: 'absolute',
-                right: 9,
-                top: 0,
-                opacity: flyV.interpolate({ inputRange: [0, 0.25, 1], outputRange: [0, 1, 0] }),
-                transform: [{ translateY: flyV.interpolate({ inputRange: [0, 0.25, 1], outputRange: [t.rem * 2.2, t.rem * 1.4, -t.rem * 0.4] }) }],
-              }}
-            >
-              <T size="sm" w={800} color={t.gold}>
-                +{fly.n}
-              </T>
-            </Animated.View>
-          ) : null}
-        </View>
-        <RoundButton label="Settings" text="Aa" onPress={openSettings} />
+    <ReadingTop reached={reached} onClose={close}>
+      <View>
+        <PointsChip points={facts.points} onPress={() => nav.reset({ name: 'tabs', tab: 'profile', focus: 'stats' })} />
+        {fly && t.settings.rewards === 'show' ? (
+          <Animated.View
+            key={fly.key}
+            pointerEvents="none"
+            style={{
+              position: 'absolute',
+              right: 9,
+              top: 0,
+              opacity: flyV.interpolate({ inputRange: [0, 0.25, 1], outputRange: [0, 1, 0] }),
+              transform: [{ translateY: flyV.interpolate({ inputRange: [0, 0.25, 1], outputRange: [t.rem * 2.2, t.rem * 1.4, -t.rem * 0.4] }) }],
+            }}
+          >
+            <T size="sm" w={800} color={t.gold}>
+              +{fly.n}
+            </T>
+          </Animated.View>
+        ) : null}
       </View>
-    </View>
+    </ReadingTop>
   );
 
-  const bottom = (
-    <View style={{ paddingHorizontal: t.rem * 1.15, paddingVertical: 10, backgroundColor: t.ground, borderTopWidth: 1, borderTopColor: t.line }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: narrow ? 7 : 11, width: '100%', maxWidth: COLUMN, alignSelf: 'center' }}>
-        <RoundButton label="Back" icon="back" onPress={goPrev} disabled={index === 0} size={round} />
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={label}
-          accessibilityState={{ disabled: waiting }}
-          aria-disabled={waiting}
-          onPress={pressNext}
-          style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: round, borderRadius: 18, backgroundColor: t.accent, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12, paddingVertical: 5, opacity: waiting ? 0.6 : 1, transform: [{ scale: pressed && !waiting && !t.reduced ? 0.98 : 1 }] })}
-        >
-          <T w={700} lh={1.2} color={t.accentInk} align="center" fit={words}>
-            {label}
-          </T>
-        </Pressable>
-        <RoundButton label={voice === 'idle' ? 'Listen' : 'Stop listening'} icon={voice === 'idle' ? 'play' : 'stop'} pressed={voice !== 'idle'} onPress={listen} size={round} pulse={voice === 'preparing'} />
-      </View>
-    </View>
-  );
+  const bottom = <ReadingFoot label={label} waiting={waiting} onNext={pressNext} onBack={goPrev} first={index === 0} onListen={listen} />;
 
   return (
     <>

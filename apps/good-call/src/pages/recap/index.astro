@@ -1,0 +1,75 @@
+---
+// A recap: three questions from modules answered a while ago, back again to help them stick
+// (src/lib/recap.ts). It looks like a module's reader, one screen at a time, and
+// src/scripts/recap.ts brings each question in from its own module's page, so nothing is
+// written twice.
+import StageArt from '../../components/StageArt.astro';
+import Base from '../../layouts/Base.astro';
+import { href } from '../../lib/paths';
+import { recapWords } from '../../lib/recap';
+---
+
+<Base title={recapWords.name} description="Three questions from modules you have answered, back again to help them stick." path="/recap/" chrome="bare">
+  <div class="reader" data-recap-page>
+    <div class="deck js-deck">
+      <header class="reader-top">
+        <div class="reader-bar">
+          <a class="iconbtn round" href={href('/')} aria-label="Close, and go back to Home">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </a>
+          <div class="deck-bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-recap-bar><i></i></div>
+          <button type="button" class="iconbtn round" data-open-settings aria-haspopup="dialog" aria-label="Settings">Aa</button>
+        </div>
+        <h1 class="visually-hidden">{recapWords.name}</h1>
+      </header>
+
+      <div class="deck-stage" data-recap-stage>
+        <p class="meta" role="status" data-recap-wait>Getting them ready</p>
+
+        <section class="deck-card recap-note" data-recap-empty hidden>
+          <h2 class="display" tabindex="-1">{recapWords.empty.title}</h2>
+          <p>{recapWords.empty.text}</p>
+          <a class="btn block" href={href('/')}>Home</a>
+        </section>
+
+        <section class="deck-card recap-note" role="alert" data-recap-problem hidden>
+          <p class="notice">The questions didn't load. Check your connection, then try again.</p>
+          <button type="button" class="btn block">Load again</button>
+        </section>
+
+        <section class="deck-card recap-end" data-slide data-recap-end hidden>
+          <div class="stage hero" data-own>
+            <StageArt eager />
+            <div class="stage-words">
+              <h2 tabindex="-1" data-recap-title></h2>
+              <p data-recap-text></p>
+            </div>
+          </div>
+          <p class="notice">{recapWords.done}<span data-reward>{` ${recapWords.earned}`}</span></p>
+          <section class="group" aria-labelledby="recap-over" data-recap-over hidden>
+            <h3 id="recap-over">To go over</h3>
+            <div class="recap-links" data-recap-links></div>
+          </section>
+        </section>
+      </div>
+
+      <nav class="deck-nav" aria-label="Steps" data-recap-nav hidden>
+        <div class="deck-nav-inner">
+          <button type="button" class="go-btn" data-recap-next><span data-recap-label>Make the call</span></button>
+          <button type="button" class="round-btn listen" data-listen aria-pressed="false" aria-label="Listen" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="play" d="M8 5.5v13l10.5-6.5z"></path>
+              <path class="stop" d="M9 6v12M15 6v12"></path>
+            </svg>
+          </button>
+        </div>
+      </nav>
+      <noscript><p class="notice">A recap needs JavaScript, because it is made on your device from what you have answered.</p></noscript>
+    </div>
+    <div class="reader-foot" data-recap-help></div>
+  </div>
+
+  <script>
+    import '../../scripts/recap.ts';
+  </script>
+</Base>

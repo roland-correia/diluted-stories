@@ -447,7 +447,10 @@ html[data-size='lg'] .appbar .wm > span { position: absolute; width: 1px; height
 /* ==========================================================================
    READER: a module as short steps, one screen at a time (src/scripts/deck.ts)
    ========================================================================== */
-.reader { width: 100%; max-width: var(--column); margin: 0 auto; padding: 0 1.15rem; min-height: 100dvh; display: flex; flex-direction: column; }
+.reader { width: 100%; max-width: var(--column); margin: 0 auto; padding: 0 1.15rem; min-height: 100dvh; display: flex; flex-direction: column;
+  /* A step slides in from just off the side: cut off there, so the page never widens for it. */
+  overflow-x: clip;
+}
 .reader-top { position: sticky; top: 0; z-index: 15; margin: 0 -1.15rem; padding: 0.65rem 1.15rem; background: var(--ground); }
 .reader-bar { display: flex; align-items: center; gap: 0.6rem; }
 .reader-points { position: relative; flex: none; padding: 0 0.6rem; }

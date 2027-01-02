@@ -1,10 +1,16 @@
 // Which scenarios this visitor has answered, and what they chose.
 // Saved in this browser's localStorage only. Nothing is sent anywhere.
 
+import { dayKey } from '../lib/game';
+import { answeredFirst, cleanRecaps, forgotten, RECAP_KEY, type Recaps } from '../lib/recap';
+
 const KEY = 'gc-progress';
 
 // Sent on `document` whenever an answer is saved or cleared, so progress bars can redraw.
 export const PROGRESS_EVENT = 'gc:progress';
+
+/** Sent on `document` each time a different step is shown, so the Listen button can stop. */
+export const SLIDE_EVENT = 'gc:slide';
 
 /** Sent on a scenario's element when a call is made there, with { call } as its detail. */
 export const CALL_EVENT = 'gc:call';
@@ -71,6 +77,7 @@ function write(progress: Progress) {
 export function recordAnswer(id: string, answer: Answer) {
   const progress = readProgress();
   if (id in progress) return;
+  writeRecaps(answeredFirst(readRecaps(), id, answer.call, dayKey()));
   write({ ...progress, [id]: answer });
 }
 
@@ -78,5 +85,22 @@ export function recordAnswer(id: string, answer: Answer) {
 export function clearAnswers(ids: string[]) {
   const progress = readProgress();
   for (const id of ids) delete progress[id];
+  writeRecaps(forgotten(readRecaps(), ids));
   write(progress);
+}
+
+/** What comes back in a recap, and when (src/lib/recap.ts). */
+export function readRecaps(): Recaps {
+  try {
+    return cleanRecaps(JSON.parse(localStorage.getItem(RECAP_KEY) ?? 'null'));
+  } catch {
+    return cleanRecaps(null);
+  }
+}
+export function writeRecaps(recaps: Recaps) {
+  try {
+    localStorage.setItem(RECAP_KEY, JSON.stringify(recaps));
+  } catch {
+    // Storage blocked: nothing comes back.
+  }
 }

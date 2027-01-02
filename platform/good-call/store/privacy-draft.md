@@ -20,7 +20,8 @@ Everything stays on your phone, as it does on the website. The app keeps there:
   so what you see is written for your age. You give your date of birth for this. The
   app keeps the group and, if you are under 18, the day you move up to the next one,
   which is your birthday,
-- your first answer to each question,
+- your first answer to each question, when it should come back in a recap, and how it
+  went last time,
 - your points, streak, time spent learning, achievements and character,
 - the habits you plan, and how they went,
 - how the practice games are going: your level in each, what should come back and when,
@@ -79,7 +80,8 @@ When you join, we keep:
   written for your age. The app works it out from your date of birth, which is not
   kept or sent,
 - which class you are in,
-- your first answer to each scenario, how long you took to choose it, and when,
+- your first answer to each scenario, and any later ones when it comes back in a recap,
+  with how long you took to choose each, and when,
 - your settings in the app.
 
 If your school has withdrawn you from sex education, we keep that too, so those
