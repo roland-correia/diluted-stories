@@ -9,6 +9,7 @@ import { SvgXml } from 'react-native-svg';
 import { Bullets, Fine, Group, LinkRow, ModuleCard } from '../components/cards';
 import { GameRow } from '../components/GameCards';
 import { bannerOf, Hero } from '../components/banners';
+import { Film } from '../components/Film';
 import { Disclosure, RoundButton, Segmented, useOpenSettings } from '../components/shell';
 import { countAnswer, getRecord, saveGames, useRecord } from '../learner';
 import { useLibrary } from '../library';
@@ -52,6 +53,7 @@ import {
   type GameQuestion,
   type Level,
   type OrderQuestion,
+  type GamePicture,
   type Play,
   type RotaQuestion,
 } from '../website';
@@ -66,8 +68,11 @@ interface Draft {
   cells: Cell[][];
   steps: number;
   helped: boolean;
+  /** When the button was pressed while the road was moving, in seconds, and whether it is moving now. */
+  presses: number[];
+  rolling: boolean;
 }
-const blank = (q: GameQuestion): Draft => ({ choice: null, rows: [], order: [], cells: q.kind === 'rota' ? q.people.map(() => q.days.map(() => '' as Cell)) : [], steps: 0, helped: false });
+const blank = (q: GameQuestion): Draft => ({ choice: null, rows: [], order: [], cells: q.kind === 'rota' ? q.people.map(() => q.days.map(() => '' as Cell)) : [], steps: 0, helped: false, presses: [], rolling: false });
 const dayOf = (cells: Cell[][], person: number) => cells[person].indexOf('yes');
 
 /** One day each, and one person a day. */
@@ -79,6 +84,7 @@ function ready(q: GameQuestion, d: Draft): boolean {
   if (q.kind === 'choice') return d.choice !== null;
   if (q.kind === 'check') return d.rows.length > 0 || q.level === 3;
   if (q.kind === 'order') return d.order.length === q.items.length;
+  if (q.kind === 'hazard') return true;
   return q.people.every((_, p) => dayOf(d.cells, p) >= 0);
 }
 
@@ -102,6 +108,8 @@ export function GameScreen({ id }: { id: Play }) {
   const round = useRef<Round | null>(null);
   const scroll = useRef<ScrollViewInstance>(null);
   const inTime = useRef(0);
+  /** When the road started to move. */
+  const began = useRef(0);
   const [phase, setPhase] = useState<'intro' | 'play' | 'end'>('intro');
   const [q, setQ] = useState<GameQuestion | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -146,10 +154,10 @@ export function GameScreen({ id }: { id: Play }) {
     if (question) AccessibilityInfo.announceForAccessibility(`${gameOf(question.game).name}. ${question.ask}`);
   }
 
-  function check() {
+  function check(skipped = false) {
     if (!q || !draft || done || !ready(q, draft)) return;
     stopSpeaking();
-    const answer = q.kind === 'choice' ? { choice: draft.choice! } : q.kind === 'check' ? { rows: draft.rows } : q.kind === 'order' ? { order: draft.order } : { days: q.people.map((_, p) => dayOf(draft.cells, p)) };
+    const answer = q.kind === 'hazard' ? { presses: draft.presses, skipped } : q.kind === 'choice' ? { choice: draft.choice! } : q.kind === 'check' ? { rows: draft.rows } : q.kind === 'order' ? { order: draft.order } : { days: q.people.map((_, p) => dayOf(draft.cells, p)) };
     const feedback = explain(q, answer);
     const right = feedback.right && !draft.helped;
     if (record.clock && left > 0 && right) inTime.current += 1;
@@ -229,9 +237,16 @@ export function GameScreen({ id }: { id: Play }) {
     );
 
   const g = gameOf(q.game);
-  const main = done ? (done.last ? 'Finish' : 'Next') : q.kind === 'check' && q.level === 3 && !draft.rows.length ? 'It all matches' : 'Check';
+  const main = done ? (done.last ? 'Finish' : 'Next') : q.kind === 'hazard' ? (draft.rolling ? 'Danger' : 'Play') : q.kind === 'check' && q.level === 3 && !draft.rows.length ? 'It all matches' : 'Check';
   const how = howTo(q);
   const change = (part: Partial<Draft>) => setDraft((d) => (d ? { ...d, ...part } : d));
+  /** Play, and then Danger. */
+  const roll = () => {
+    if (draft.rolling) return change({ presses: [...draft.presses, (performance.now() - began.current) / 1000] });
+    stopSpeaking();
+    began.current = performance.now();
+    change({ rolling: true, presses: [] });
+  };
   const step = () => {
     if (q.kind !== 'rota') return;
     const s = q.steps[draft.steps];
@@ -247,7 +262,8 @@ export function GameScreen({ id }: { id: Play }) {
       footer={
         <>
           {q.kind === 'rota' && !done && draft.steps < q.steps.length ? <Button kind="secondary" label="Show me a step" onPress={step} /> : null}
-          <Button label={main} disabled={!done && !ready(q, draft)} onPress={done ? next : check} />
+          {q.kind === 'hazard' && !done && !draft.rolling ? <Button kind="secondary" label="Show me the answer" onPress={() => check(true)} /> : null}
+          <Button label={main} disabled={!done && !ready(q, draft)} onPress={done ? next : q.kind === 'hazard' ? roll : () => check()} />
         </>
       }
     >
@@ -276,6 +292,7 @@ export function GameScreen({ id }: { id: Play }) {
         {q.kind === 'choice' ? <Choices q={q} picked={draft.choice} locked={Boolean(done)} onPick={(choice) => change({ choice })} /> : null}
         {q.kind === 'check' ? <Rows q={q} marked={draft.rows} locked={Boolean(done)} onMark={(rows) => change({ rows })} /> : null}
         {q.kind === 'order' ? <Order q={q} order={draft.order} locked={Boolean(done)} onOrder={(order) => change({ order })} /> : null}
+        {q.kind === 'hazard' ? <Film key={q.id} q={q} rolling={draft.rolling && !done} presses={draft.presses} over={Boolean(done)} onPress={roll} onEnd={() => check()} onLeft={() => change({ rolling: false, presses: [] })} /> : null}
         {q.kind === 'rota' ? <Rota q={q} cells={draft.cells} locked={Boolean(done)} onCells={(cells) => change({ cells })} /> : null}
       </View>
       {q.kind === 'rota' && !done
@@ -307,6 +324,7 @@ export function GameScreen({ id }: { id: Play }) {
 
 function Intro({ id, onMock }: { id: Play; onMock: () => void }) {
   const t = useTheme();
+  const nav = useNav();
   const { byKey } = useLibrary();
   const record = useRecord().games;
   const game = oneGame(id);
@@ -316,6 +334,7 @@ function Intro({ id, onMock }: { id: Play; onMock: () => void }) {
   const { week, game: subject } = challengeOf();
   const done = id === 'challenge' ? record.challenges[week] : undefined;
   const { note } = spaceOf(space);
+  const { shows } = useSpaces();
   return (
     <>
       <Hero colours={bannerOf(space)} icon={game?.icon} art={game ? undefined : art[id as 'mix' | 'challenge']} title={look.name} text={look.blurb} />
@@ -354,6 +373,7 @@ function Intro({ id, onMock }: { id: Play; onMock: () => void }) {
       <Group title="Tips">
         <Bullets items={look.tips} />
       </Group>
+      {game?.garage && shows('garage') ? <Button kind="secondary" label="Open the garage" onPress={() => nav.push({ name: 'space', id: game.space, channel: 'garage' })} /> : null}
       {practise?.open ? (
         <Group title="Module">
           <ModuleCard module={practise} />
@@ -366,7 +386,7 @@ function Intro({ id, onMock }: { id: Play; onMock: () => void }) {
           ))}
         </Disclosure>
       ) : null}
-      {game && note && ['wellbeing', 'money', 'skills', 'business', 'media', 'parenting'].includes(space) ? <Fine>{note}</Fine> : null}
+      {game && note && ['wellbeing', 'money', 'driving', 'business', 'media', 'parenting'].includes(space) ? <Fine>{note}</Fine> : null}
     </>
   );
 }
@@ -428,9 +448,15 @@ function Explained({ done: { feedback: f, notes } }: { done: Done }) {
               <T reading>{f.answer.why}</T>
             </View>
           ) : null}
+          {f.reveal ? (
+            <View style={{ gap: 6 }}>
+              <T w={700}>{f.reveal.name}</T>
+              <Picture picture={f.reveal} />
+            </View>
+          ) : null}
           {f.method.length ? (
             <View style={{ gap: 6 }}>
-              <T w={700}>How to get there</T>
+              <T w={700}>{f.how}</T>
               <Bullets items={f.method} />
             </View>
           ) : null}
@@ -473,10 +499,10 @@ function Drawing({ figure, size, color }: { figure: Figure; size?: number; color
   );
 }
 
-/** A road sign or a line on the road, in its own colours on any background. */
-function Picture({ picture }: { picture: NonNullable<GameQuestion['picture']> }) {
+/** A road sign, a line on the road or a whole road, in its own colours on any background. */
+function Picture({ picture }: { picture: GamePicture }) {
   return (
-    <View accessible accessibilityRole="image" accessibilityLabel={picture.says} style={{ width: '60%', maxWidth: 176, aspectRatio: 1, alignSelf: 'center' }}>
+    <View accessible accessibilityRole="image" accessibilityLabel={picture.says} style={picture.wide ? { width: '100%', maxWidth: 416, aspectRatio: 4 / 3, alignSelf: 'center', borderRadius: 18, overflow: 'hidden' } : { width: '60%', maxWidth: 176, aspectRatio: 1, alignSelf: 'center' }}>
       <SvgXml xml={picture.svg} width="100%" height="100%" />
     </View>
   );

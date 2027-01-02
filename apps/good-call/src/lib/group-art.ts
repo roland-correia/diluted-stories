@@ -59,15 +59,72 @@ export const groupArt: Record<SetId, string> = {
     <path d="M122 104h60a6 6 0 0 1 6 6v66a6 6 0 0 1-6 6h-60a6 6 0 0 1-6-6v-66a6 6 0 0 1 6-6z" fill="#ff9a4d" ${line}/>
     <path d="m134 144 12 12 24-28" ${thin}/>`,
 
-  // A car from the front, with its L plate on.
-  driving: `
-    <path d="M36 150h26v28a8 8 0 0 1-8 8H44a8 8 0 0 1-8-8zM138 150h26v28a8 8 0 0 1-8 8h-10a8 8 0 0 1-8-8z" fill="#5a4c56" ${line}/>
-    <path d="M58 40h84a14 14 0 0 1 13 9l17 47H28l17-47a14 14 0 0 1 13-9z" fill="#7db7ff" ${line}/>
-    <path d="M34 92h132a16 16 0 0 1 16 16v44a8 8 0 0 1-8 8H26a8 8 0 0 1-8-8v-44a16 16 0 0 1 16-16z" fill="#ff7d92" ${line}/>
-    <circle cx="44" cy="124" r="12" fill="#ffd25e" ${line}/>
-    <circle cx="156" cy="124" r="12" fill="#ffd25e" ${line}/>
-    <path d="M78 104h44v44H78z" fill="#fff6ea" ${line}/>
-    <path d="M91 114v24h19" fill="none" stroke="#d3263f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`,
+  // A learner's plate, tied on.
+  learner: `
+    <path d="M40 34h120a12 12 0 0 1 12 12v112a12 12 0 0 1-12 12H40a12 12 0 0 1-12-12V46a12 12 0 0 1 12-12z" fill="#fff6ea" ${line}/>
+    <path d="M78 62v76h54" fill="none" stroke="#d3263f" stroke-width="22" stroke-linecap="square"/>
+    <path d="M58 34V16M142 34V16" ${thin}/>
+    <circle cx="160" cy="160" r="26" fill="#5fddb0" ${line}/>
+    <path d="m148 161 9 9 16-19" ${thin}/>`,
+
+  // A limit, on its post.
+  rules: `
+    <path d="M100 120v68" stroke="${INK}" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="100" cy="76" r="62" fill="#ff5b6e" ${line}/>
+    <circle cx="100" cy="76" r="43" fill="#fff6ea" ${line}/>
+    <path d="M74 62c2-10 22-10 22 3 0 8-7 10-13 10 7 0 15 3 15 12 0 14-24 14-26 3M108 75c0-12 4-21 13-21s13 9 13 21-4 21-13 21-13-9-13-21z" ${thin}/>
+    <path d="M64 188h72" ${thin}/>`,
+
+  // A warning, and a set of lights.
+  signs: `
+    <path d="M78 34a10 10 0 0 1 17 0l56 98a10 10 0 0 1-9 15H31a10 10 0 0 1-9-15z" fill="#ffd25e" ${line}/>
+    <path d="M86 70v36M86 124v1" fill="none" stroke="${INK}" stroke-width="12" stroke-linecap="round"/>
+    <path d="M86 147v40" ${thin}/>
+    <path d="M140 76h36a8 8 0 0 1 8 8v84a8 8 0 0 1-8 8h-36a8 8 0 0 1-8-8V84a8 8 0 0 1 8-8z" fill="#5a4c56" ${line}/>
+    <circle cx="158" cy="97" r="10" fill="#ff7d92"/><circle cx="158" cy="126" r="10" fill="#ffd25e"/><circle cx="158" cy="155" r="10" fill="#5fddb0"/>`,
+
+  // A zebra crossing, and its light.
+  people: `
+    <path d="M14 126h172l10 56H4z" fill="#5a4c56" ${line}/>
+    <path d="M36 134h18l-5 40H26zM76 134h18l-2 40H70zM116 134h18l6 40h-22zM154 134h16l10 40h-20z" fill="#fff6ea"/>
+    <path d="M150 54v72" stroke="${INK}" stroke-width="16"/><path d="M150 62v14M150 90v14" stroke="#fff6ea" stroke-width="8"/>
+    <circle cx="150" cy="38" r="22" fill="#ff9a4d" ${line}/>
+    <circle cx="66" cy="34" r="17" fill="#ffd25e" ${line}/>
+    <path d="M66 52v34M66 86l-18 40M66 86l20 38M66 60 44 78M66 60l24 14" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`,
+
+  // A ball, rolling out from behind a parked car.
+  hazards: `
+    <path d="M10 150h180" ${thin}/>
+    <path d="M20 134v-32l20-8 22-36h62a10 10 0 0 1 9 6l14 32v38z" fill="#7db7ff" ${line}/>
+    <path d="M66 70h22v24H52zM100 70h18l10 24h-28z" fill="#fff6ea" ${line}/>
+    <circle cx="50" cy="136" r="17" fill="#5a4c56" ${line}/><circle cx="118" cy="136" r="17" fill="#5a4c56" ${line}/>
+    <circle cx="164" cy="158" r="22" fill="#ff7d92" ${line}/>
+    <path d="M146 146c10 6 24 6 36 0M150 174c6-8 22-10 30-2" ${thin}/>
+    <path d="M176 40v34M176 92v1" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/>`,
+
+  // A wheel, and something to fix it with.
+  car: `
+    <circle cx="88" cy="106" r="74" fill="#5a4c56" ${line}/>
+    <circle cx="88" cy="106" r="46" fill="#d9e2e6" ${line}/>
+    <circle cx="88" cy="106" r="13" fill="#ffd25e" ${line}/>
+    <path d="M88 60v33M88 119v33M42 106h33M101 106h33" ${thin}/>
+    <path d="m122 150 44-44a22 22 0 0 1 20-34l-12 14 6 12 14 2 2-4a22 22 0 0 1-26 22l-36 46a9 9 0 0 1-12-14z" fill="#ff7d92" ${line}/>`,
+
+  // The triangle that goes out behind a car, and a cone.
+  trouble: `
+    <path d="M70 34a10 10 0 0 1 17 0l54 94a10 10 0 0 1-9 15H25a10 10 0 0 1-9-15z" fill="#ff5b6e" ${line}/>
+    <path d="M78 74 50 122h57z" fill="#fff6ea" ${line}/>
+    <path d="M40 143v22M118 143v22M26 166h108" ${thin}/>
+    <path d="M150 84h14l24 88h-62z" fill="#ff9a4d" ${line}/>
+    <path d="M143 110h28l6 24h-41z" fill="#fff6ea" ${line}/>
+    <path d="M114 176h82" ${thin}/>`,
+
+  // The steering wheel, with a star in the middle.
+  better: `
+    <circle cx="100" cy="102" r="84" fill="#5a4c56" ${line}/>
+    <circle cx="100" cy="102" r="60" fill="#cfeefb" ${line}/>
+    <path d="M42 92c36-16 80-16 116 0l-4 22c-14 0-26 6-30 20l-6 26H82l-6-26c-4-14-16-20-30-20z" fill="#5a4c56" ${line}/>
+    <path d="m100 82 7.5 15.2 16.8 2.4-12.1 11.9 2.8 16.7-15-7.9-15 7.9 2.8-16.7-12.1-11.9 16.8-2.4z" fill="#ffd25e" ${line}/>`,
 
   // A magnet for your attention.
   influence: `
@@ -332,6 +389,16 @@ export const sectionArt = {
     <circle cx="92" cy="118" r="6" fill="${INK}"/>
     <path d="M12 182h176" ${thin}/>
     <path d="M160 64h26M156 40l18-18M158 90l18 16" ${thin}/>`,
+
+  // The garage, with a car in it.
+  garage: `
+    <path d="M18 88 100 26l82 62v96H18z" fill="#fff6ea" ${line}/>
+    <path d="M44 104h112v80H44z" fill="#5a4c56" ${line}/>
+    <path d="M44 118h112" ${thin}/>
+    <path d="M70 136h60l12 24v24H58v-24z" fill="#ff7d92" ${line}/>
+    <path d="M76 144h48l6 14H70z" fill="#cfeefb" ${line}/>
+    <circle cx="70" cy="172" r="5" fill="#ffd25e"/><circle cx="130" cy="172" r="5" fill="#ffd25e"/>
+    <path d="M100 56v14" ${thin}/>`,
 
   // Looking things up.
   library: `

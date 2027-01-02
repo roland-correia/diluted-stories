@@ -1,0 +1,21 @@
+set: rules
+category: junctions
+order: 2
+minAge: 16
+title: "The yellow box"
+topic: "Box junctions"
+draft: false
+scene: road
+situation: "Your light is green. In front of you is a yellow criss-cross box, and the traffic on the other side isn't moving. You're going straight on."
+question: "What is the best call?"
+options:
+  - text: "Go, as it's green."
+    call: risky
+    why: "You'd be stuck in the middle when their light turns green. Many places send a fine for it."
+  - text: "Wait behind the line."
+    call: best
+    why: "You can't enter the box until your way out is clear, even on green. Otherwise you block everyone else when the lights change."
+  - text: "Creep up to the edge of the box."
+    call: okay
+    why: "Staying out of the box is right. Just don't cross the stop line to do it, as that causes its own trouble."
+principle: "Look for your space on the far side, then go. The exception is turning right, when only oncoming traffic is stopping you."

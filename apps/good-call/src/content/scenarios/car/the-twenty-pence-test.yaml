@@ -1,0 +1,21 @@
+set: car
+category: tyres
+order: 1
+minAge: 16
+title: "The 20p test"
+topic: "Tread"
+draft: false
+scene: road
+situation: "You put a 20p coin into the groove of your tyre. You can see the coin's outer edge."
+question: "What does that mean?"
+options:
+  - text: "The tyre is fine."
+    call: risky
+    why: "It's fine when the edge is hidden. Worn tyres can't push water away, so you slide in the rain."
+  - text: "The tyre may be worn past the law."
+    call: best
+    why: "If you can see the edge, there may be less than the 1.6 mm that the law asks for. Have it measured before you drive far."
+  - text: "It's getting low."
+    call: okay
+    why: "It may be lower than you think. Check in a few places, as tyres don't wear evenly."
+principle: "Hidden is good. If you can see the edge, get it checked. Each bad tyre can mean a big fine and 3 points."

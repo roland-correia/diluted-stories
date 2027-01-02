@@ -1,0 +1,21 @@
+set: signs
+category: markings
+order: 1
+minAge: 16
+title: "Two white lines"
+topic: "Lines down the middle"
+draft: false
+scene: road
+situation: "You're behind a slow car. There are two white lines down the middle of the road. The one nearest you is solid."
+question: "What is the best call?"
+options:
+  - text: "Pass it. The road looks clear."
+    call: risky
+    why: "Lines like these are painted where roads look clear and aren't. It's also against the law."
+  - text: "Stay behind it."
+    call: best
+    why: "A solid line on your side means you mustn't cross it to pass a moving car. There's usually a bend or a dip ahead that you can't see."
+  - text: "Wait for the lines to change."
+    call: okay
+    why: "That's right. When the line on your side is broken, you may pass if it's safe."
+principle: "Solid line on your side: stay. The people who painted it know what's round the corner."

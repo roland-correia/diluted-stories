@@ -1,0 +1,21 @@
+set: rules
+category: speed
+order: 2
+minAge: 16
+title: "Street lights, no signs"
+topic: "Working out the limit"
+draft: false
+scene: road
+situation: "You're visiting Cardiff. The street has lights along it, and you can't see a speed limit sign."
+question: "What's the limit?"
+options:
+  - text: "20 mph."
+    call: best
+    why: "In Wales, a street with lights is 20 unless signs say otherwise. In England and Scotland, it's 30."
+  - text: "40 mph, as there's no sign."
+    call: risky
+    why: "No sign doesn't mean no limit. The street lights are the sign."
+  - text: "30 mph, as it's a built-up area."
+    call: okay
+    why: "That's right in England and Scotland. Wales changed in 2023, and most people who get caught out are visiting."
+principle: "Lights and no signs: 30 in England and Scotland, 20 in Wales."

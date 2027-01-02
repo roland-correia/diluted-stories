@@ -1,0 +1,21 @@
+set: people
+category: riders
+order: 5
+minAge: 16
+title: "Between the queues"
+topic: "Motorcyclists in traffic"
+draft: false
+scene: road
+situation: "The traffic is hardly moving, in two lanes. The other lane is going a bit faster, and there's a space for you."
+question: "What is the best call?"
+options:
+  - text: "Stay where you are."
+    call: okay
+    why: "The other lane will slow down too. Changing lanes in a queue saves almost nothing."
+  - text: "Go quickly, before the space closes."
+    call: risky
+    why: "That space may be the one a motorbike is riding through."
+  - text: "Check your mirror, signal, then look over your shoulder."
+    call: best
+    why: "Motorbikes ride between slow queues, and it's legal. One can be beside you a second after your mirror was empty."
+principle: "In a queue, look for the bike before you look for the gap."

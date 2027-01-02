@@ -1,0 +1,21 @@
+set: signs
+category: lights
+order: 2
+minAge: 16
+title: "Red and amber together"
+topic: "What comes next"
+draft: false
+scene: road
+situation: "You're first in the queue. The light shows red and amber at the same time."
+question: "What is the best call?"
+options:
+  - text: "Get ready, and wait for green."
+    call: best
+    why: "It means stop, still. Green comes next, so find your gear and look both ways."
+  - text: "Wait, and do nothing until it's green."
+    call: okay
+    why: "That's legal and safe. Using the moment to look for people still crossing is even better."
+  - text: "Set off. It's about to change."
+    call: risky
+    why: "You'd be crossing a red light. Somebody may still be coming through the other way."
+principle: "After red and amber comes green. Use the second to look, not to go."

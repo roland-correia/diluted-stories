@@ -1,0 +1,21 @@
+set: car
+category: tyres
+order: 2
+minAge: 16
+title: "A bump on the side"
+topic: "Damaged tyres"
+draft: false
+scene: road
+situation: "You hit a pothole yesterday. Today there's a bump on the side of the tyre, about as big as a grape."
+question: "What is the best call?"
+options:
+  - text: "Let some air out, so it goes down."
+    call: risky
+    why: "That makes the tyre weaker and hotter. A bump can't be fixed."
+  - text: "Don't drive on it. Put on the spare, or call somebody."
+    call: best
+    why: "The inside of the tyre is broken, and only a thin layer is holding the air. It could burst at any time."
+  - text: "Drive slowly to the nearest garage, and let them see it."
+    call: okay
+    why: "It feels careful, but a burst doesn't care about your speed. Ask whether they can come to you."
+principle: "Cuts and bumps on the side of a tyre mean a new tyre."

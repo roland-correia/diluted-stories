@@ -1,0 +1,21 @@
+set: rules
+category: parking
+order: 2
+minAge: 16
+title: "Parking on a hill"
+topic: "Wheels and gears"
+draft: false
+scene: street
+situation: "You park facing down a steep hill, in a car with gears. There's a kerb beside you."
+question: "Handbrake on. What else?"
+options:
+  - text: "Leave it in first gear."
+    call: okay
+    why: "A gear helps, and reverse holds better when you face downhill. Turn the wheels as well."
+  - text: "Reverse gear, and wheels turned to the kerb."
+    call: best
+    why: "If the brake slips, the gear holds the car, and the kerb stops the wheels."
+  - text: "Nothing else. The handbrake is enough by itself."
+    call: risky
+    why: "Cables stretch and brakes cool down. Cars do roll away."
+principle: "Downhill: reverse gear, wheels to the kerb. Uphill: first gear, wheels away from it."

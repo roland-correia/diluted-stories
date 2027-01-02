@@ -1,0 +1,21 @@
+set: hazards
+category: temper
+order: 3
+minAge: 16
+title: "Your heart is racing"
+topic: "Panic at the wheel"
+draft: false
+scene: road
+situation: "You're on a dual carriageway. Your heart starts to race, your hands tingle, and you feel as if you can't breathe."
+question: "What is the best call?"
+options:
+  - text: "Slow down gently, take the next exit, and stop somewhere safe."
+    call: best
+    why: "A panic attack feels awful, and it passes, usually in 5 to 20 minutes. Long, slow breaths out will help on the way."
+  - text: "Breathe out slowly, keep going, and hope that it stops soon."
+    call: okay
+    why: "Breathing out helps. Get off the fast road as soon as you can, so you don't have to do both things."
+  - text: "Stop in the lane, right now."
+    call: risky
+    why: "It feels like the only way out. Being stopped in traffic is the real danger."
+principle: "It feels like danger, and it will pass. Get to a safe place, then let it."

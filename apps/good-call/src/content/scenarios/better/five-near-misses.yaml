@@ -1,0 +1,21 @@
+set: better
+category: aware
+order: 2
+minAge: 16
+title: "Everybody else is terrible"
+topic: "Looking at yourself"
+draft: false
+scene: road
+situation: "This month, five different drivers have pulled out on you, or braked suddenly. You're telling a friend how bad everybody is."
+question: "What is the best call?"
+options:
+  - text: "Say it was bad luck."
+    call: okay
+    why: "Some of it may be. If it keeps happening, look at your speed and your gap."
+  - text: "Ask what you could have seen sooner."
+    call: best
+    why: "They may have been wrong all five times. You're the only one you can change, and five is a pattern."
+  - text: "Use the horn more."
+    call: risky
+    why: "It tells them off, and it doesn't stop it happening again."
+principle: "After a near miss, ask one question: what was the first clue?"

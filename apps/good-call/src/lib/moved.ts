@@ -32,6 +32,13 @@ export const movedModules: Record<string, string> = {
   'scams/people': 'scams/impostors',
   'scams/after': 'scams/help',
   'work-tests/video': 'interview/video',
+  // Driving began as a group in Skills, and is a space now.
+  'driving/learning': 'learner/theory',
+  'driving/speed': 'rules/gaps',
+  'driving/others': 'people/feet',
+  'driving/focus': 'hazards/focus',
+  'driving/breakdowns': 'trouble/breakdowns',
+  'driving/solo': 'better/first',
 };
 
 /** The space each old course's own address now opens. */
@@ -40,6 +47,7 @@ export const movedCourses: Record<string, string> = {
   'respect-first': 'relationships',
   'online-teen': 'relationships',
   'adult-content': 'relationships',
+  driving: 'driving',
 };
 
 /** A module's key now, given the one it had. */
@@ -70,7 +78,19 @@ const onceAdultContent = [
 
 const movedToParents = Object.fromEntries(Object.entries(toParents).map(([slug, folder]) => [`consent/${slug}`, `${folder}/${slug}`]));
 
+// Driving was one group in Skills, and its questions are in eight now.
+const onceDriving: Record<string, string[]> = {
+  learner: ['a-guaranteed-pass', 'an-expensive-licence', 'forty-two-out-of-fifty', 'your-cousin-offers'],
+  people: ['behind-the-bike', 'home-in-the-dark', 'it-should-stop', 'round-the-bend', 'the-car-door'],
+  trouble: ['first-one-there', 'nobody-saw', 'stuck-on-the-crossing', 'the-hard-shoulder'],
+  hazards: ['five-in-the-car', 'he-seems-all-right', 'her-phone-lights-up', 'it-comes-down-fast', 'six-hours-later'],
+  car: ['in-mums-name'],
+  rules: ['on-your-bumper', 'only-ten-over', 'two-seconds'],
+  better: ['the-slip-road', 'two-hours-to-go', 'two-in-the-morning', 'your-first-two-years'],
+};
+
 export const movedQuestions: Record<string, string> = {
+  ...Object.fromEntries(Object.entries(onceDriving).flatMap(([folder, slugs]) => slugs.map((slug) => [`driving/${slug}`, `${folder}/${slug}`]))),
   ...movedToParents,
   ...Object.fromEntries(onceAdultContent.map((slug) => [`adult-content/${slug}`, movedToParents[`consent/${slug}`] ?? `consent/${slug}`])),
   'consent/gone-quiet': 'consent/a-reluctant-yes',

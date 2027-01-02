@@ -1,0 +1,21 @@
+set: learner
+category: licence
+order: 3
+minAge: 16
+title: "You moved in June"
+topic: "Keeping your licence right"
+draft: false
+scene: desk
+situation: "You moved house in June. It's now September, and your provisional licence still has the old address on it."
+question: "What is the best call?"
+options:
+  - text: "Change it on GOV.UK today."
+    call: best
+    why: "It's free, and the law says to tell DVLA when you move. Letters about your licence will also find you."
+  - text: "Change it when you pass."
+    call: okay
+    why: "You'll have to do it in the end. Until then you're breaking a rule that takes ten minutes to put right, and you could be fined up to £1,000."
+  - text: "Leave it. Nobody checks."
+    call: risky
+    why: "The police can, and so can an insurer after a crash. A wrong address can make an honest claim harder."
+principle: "Move house, tell DVLA. It's free on GOV.UK, so don't pay a site that offers to do it."

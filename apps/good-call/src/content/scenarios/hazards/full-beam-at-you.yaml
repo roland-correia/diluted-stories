@@ -1,0 +1,21 @@
+set: hazards
+category: night
+order: 1
+minAge: 16
+title: "Dazzled"
+topic: "Bright lights coming at you"
+draft: false
+scene: road
+situation: "You're on a dark road. A car comes towards you with its lights on full, and you can't see much."
+question: "What is the best call?"
+options:
+  - text: "Put yours on full, to show them."
+    call: risky
+    why: "Now neither of you can see, and you're driving towards each other."
+  - text: "Slow down, and look at the left edge of the road."
+    call: best
+    why: "The edge shows you where the road goes, without looking into the light. If you can't see, stop."
+  - text: "Look away, and slow down."
+    call: okay
+    why: "Slowing is right. Keep your eyes on the left edge, so you still know where you are."
+principle: "Dazzled? Look left, slow down."

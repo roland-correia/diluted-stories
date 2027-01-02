@@ -1,0 +1,21 @@
+set: people
+category: giants
+order: 1
+minAge: 16
+title: "The lorry goes the wrong way"
+topic: "Long vehicles"
+draft: false
+scene: road
+situation: "A long lorry in front of you is signalling left. But it's moving out to the right, and it's left a big space beside it."
+question: "What is the best call?"
+options:
+  - text: "Go up the left side."
+    call: risky
+    why: "It will turn across you. This kills people, and cyclists most of all."
+  - text: "Stay behind, and wait."
+    call: best
+    why: "Long vehicles swing out so that their back wheels clear the corner. That space is where the lorry is about to be."
+  - text: "Stop a little way back."
+    call: okay
+    why: "Good. Stop where you can see its mirrors, because if you can't see them, the driver can't see you."
+principle: "The space beside a turning lorry isn't for you. It's for the lorry."

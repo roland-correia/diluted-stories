@@ -1,0 +1,21 @@
+set: learner
+category: test
+order: 1
+minAge: 16
+title: "You clipped the kerb"
+topic: "Carrying on in the test"
+draft: false
+scene: road
+situation: "Five minutes into your driving test, your wheel touches the kerb as you turn left. The examiner writes something down."
+question: "What is the best call?"
+options:
+  - text: "Carry on, and drive the next bit well."
+    call: best
+    why: "You're allowed up to 15 small faults. You can't know what was written, so the next junction is all that matters."
+  - text: "Give up in your head. You've failed."
+    call: risky
+    why: "People who pass make mistakes as well. Giving up is what turns one into five."
+  - text: "Say sorry."
+    call: okay
+    why: "It's fine to, and it changes nothing. Put your attention back on the road straight away."
+principle: "The only part of the test that you can change is the part you haven't driven yet."

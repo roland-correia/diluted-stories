@@ -1,0 +1,21 @@
+set: hazards
+category: weather
+order: 3
+minAge: 16
+title: "Just enough to see"
+topic: "Frost on the windscreen"
+draft: false
+scene: road
+situation: "It's a frosty morning, and you're late. You've scraped a hole in the ice on the windscreen, about as big as a plate."
+question: "What is the best call?"
+options:
+  - text: "Drive slowly until it melts."
+    call: risky
+    why: "You can't see anyone who isn't straight in front of you. You can be fined for it as well."
+  - text: "Clear the front and the side windows, then drive off."
+    call: okay
+    why: "Much better than a hole. Do the back one and the lights too, so you can see, and be seen."
+  - text: "Clear all the glass, the lights and the roof."
+    call: best
+    why: "By law, you have to be able to see out of every window. Snow on the roof can also slide down over the glass when you brake."
+principle: "Ten minutes with a scraper belongs to the journey. Set your alarm for it."

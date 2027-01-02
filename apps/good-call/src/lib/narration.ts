@@ -66,6 +66,7 @@ export function learnPieces(section: LessonSection): string[] {
     for (const [first, ...rest] of table.rows) out.push([sentence(first), ...rest.map((cell, i) => `${table.head[i + 1]}: ${cell}`)].join(' '));
   }
   for (const point of section.points ?? []) out.push(`${point.term} ${point.text}`);
+  for (const picture of section.pictures ?? []) out.push(`${sentence(picture.term)} ${picture.text}`);
   const items = section.items ?? [];
   const quotes = items.length > 0 && !section.ordered && items.every((item) => /^["“]/.test(item));
   if (quotes) out.push(`Try saying: ${items.map((item) => item.replace(/^["“]|["”]$/g, '')).map((q) => `"${q}"`).join(' Or: ')}`);

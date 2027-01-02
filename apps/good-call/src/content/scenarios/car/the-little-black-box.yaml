@@ -1,0 +1,21 @@
+set: car
+category: costs
+order: 3
+minAge: 16
+title: "The black box"
+topic: "Cheaper insurance"
+draft: false
+scene: desk
+situation: "You've got two quotes. One is £1,900. The other is £1,350, with a black box that records how you drive."
+question: "What is the best call?"
+options:
+  - text: "Take the cheaper one."
+    call: okay
+    why: "It may well be right. Read the rules about night driving and miles first."
+  - text: "Read what the box counts, then choose."
+    call: best
+    why: "It can save a lot, and some put the price up, or cancel, if you drive badly or late at night. Check that it fits your life."
+  - text: "Take the cheap one, and let your brother drive it."
+    call: risky
+    why: "The box records it all as you. If he isn't on the policy, he isn't insured."
+principle: "Compare the rules as well as the price."

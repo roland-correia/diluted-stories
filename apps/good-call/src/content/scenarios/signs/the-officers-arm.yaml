@@ -1,0 +1,21 @@
+set: signs
+category: signals
+order: 1
+minAge: 16
+title: "A police officer in the road"
+topic: "Signals from people"
+draft: false
+scene: road
+situation: "Your light is green. A police officer is standing in the junction, with one arm up and their palm facing you."
+question: "What is the best call?"
+options:
+  - text: "Stop."
+    call: best
+    why: "Police officers' signals count for more than lights and signs. They can see something that the lights can't."
+  - text: "Slow down and check with them."
+    call: okay
+    why: "They've already told you. Stop first, and wait until they wave you on."
+  - text: "Go, as the light is green."
+    call: risky
+    why: "You could drive into whatever they're keeping you away from. It's also against the law."
+principle: "A person giving signals beats the lights."

@@ -1,0 +1,21 @@
+set: learner
+category: lessons
+order: 3
+minAge: 16
+title: "Stalled at the lights"
+topic: "A mistake with people watching"
+draft: false
+scene: road
+situation: "You stall at a green light. The car behind sounds its horn, and your face goes hot."
+question: "What is the best call?"
+options:
+  - text: "Start it quickly, and pull straight off."
+    call: risky
+    why: "Rushing is how people stall twice. The lights may also have changed while you were busy."
+  - text: "Handbrake on, clutch down, start again."
+    call: best
+    why: "The same three steps every time. Having an order to follow means you don't have to think while you're stressed."
+  - text: "Wave sorry, then sort it out."
+    call: okay
+    why: "It's kind, and it can wait. Get the car safe first, as it could be rolling."
+principle: "Everybody stalls. The horn is their problem, and your three steps are yours."

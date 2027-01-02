@@ -1,0 +1,21 @@
+set: signs
+category: lights
+order: 3
+minAge: 16
+title: "The lights are off"
+topic: "When signals fail"
+draft: false
+scene: road
+situation: "You come to a big junction. None of the traffic lights are working."
+question: "What is the best call?"
+options:
+  - text: "Follow the car in front."
+    call: okay
+    why: "They may have had a gap that you don't have. Look for yourself."
+  - text: "Slow right down, and be ready to stop."
+    call: best
+    why: "Nobody has priority when lights fail. Everybody has to look, and some people won't have noticed."
+  - text: "Keep going. There's no red light."
+    call: risky
+    why: "No light isn't a green light. The cars crossing your path may think the same."
+principle: "Lights off means nobody has priority, and that includes you."

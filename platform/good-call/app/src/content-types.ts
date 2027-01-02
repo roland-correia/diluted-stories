@@ -60,6 +60,8 @@ export interface LessonSection {
   text?: string;
   table?: { head: string[]; rows: string[][] };
   points?: { term: string; text: string }[];
+  /** Pictures by name (the website's src/lib/driving/pictures.ts). */
+  pictures?: { art: string; term: string; text: string }[];
   items?: string[];
   ordered?: boolean;
   after?: string;

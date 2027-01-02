@@ -1,0 +1,21 @@
+set: hazards
+category: weather
+order: 2
+minAge: 16
+title: "The steering goes light"
+topic: "Water on the road"
+draft: false
+scene: road
+situation: "It's pouring, and there's water lying on the main road. All of a sudden, the steering feels light, as if the wheels aren't touching anything."
+question: "What is the best call?"
+options:
+  - text: "Slow down."
+    call: okay
+    why: "Right idea, and it's how you do it that counts. Lift your foot off gently, and leave the brake alone."
+  - text: "Brake hard, or steer out of it."
+    call: risky
+    why: "The tyres can't grip, so nothing happens. Then they grip all at once, and you spin."
+  - text: "Ease off the accelerator, and hold the wheel straight."
+    call: best
+    why: "The tyres are riding on top of the water. As you slow down, they sink back through it and grip again."
+principle: "Light steering in the rain: feet off, hands still."

@@ -1,0 +1,21 @@
+set: learner
+category: lessons
+order: 2
+minAge: 16
+title: "The badge in the windscreen"
+topic: "Choosing an instructor"
+draft: false
+scene: road
+situation: "You've found a cheap instructor. In their windscreen, there's a pink badge."
+question: "What does that tell you?"
+options:
+  - text: "They're registered, so that's fine."
+    call: okay
+    why: "They are, and it's allowed. Ask about the price, though, and whether someone is helping them to train."
+  - text: "They teach only beginners."
+    call: risky
+    why: "It's about them, and not about you. Someone with no badge at all can't charge you for lessons."
+  - text: "They're still training."
+    call: best
+    why: "Green means fully qualified, and pink means a trainee. Both can teach you, as long as you know which you're paying for."
+principle: "Green for qualified, pink for training. No badge, no money."

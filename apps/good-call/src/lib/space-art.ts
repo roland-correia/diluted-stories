@@ -56,6 +56,16 @@ export const spaceArt: Record<SpaceId, string> = {
     <path d="M22 152h156" ${thin}/>
     <path d="M88 142h24v20H88z" fill="#fff6ea" ${line}/>`,
 
+  // A car from the front, with its L plate on.
+  driving: `
+    <path d="M36 150h26v28a8 8 0 0 1-8 8H44a8 8 0 0 1-8-8zM138 150h26v28a8 8 0 0 1-8 8h-10a8 8 0 0 1-8-8z" fill="#5a4c56" ${line}/>
+    <path d="M58 40h84a14 14 0 0 1 13 9l17 47H28l17-47a14 14 0 0 1 13-9z" fill="#7db7ff" ${line}/>
+    <path d="M34 92h132a16 16 0 0 1 16 16v44a8 8 0 0 1-8 8H26a8 8 0 0 1-8-8v-44a16 16 0 0 1 16-16z" fill="#ff7d92" ${line}/>
+    <circle cx="44" cy="124" r="12" fill="#ffd25e" ${line}/>
+    <circle cx="156" cy="124" r="12" fill="#ffd25e" ${line}/>
+    <path d="M78 104h44v44H78z" fill="#fff6ea" ${line}/>
+    <path d="M91 114v24h19" fill="none" stroke="#d3263f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`,
+
   // The news, and what is behind it.
   media: `
     <path d="M58 44h118v112a16 16 0 0 1-16 16H58z" fill="#fff6ea" ${line}/>

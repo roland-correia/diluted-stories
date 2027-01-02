@@ -1,0 +1,21 @@
+set: rules
+category: parking
+order: 3
+minAge: 16
+title: "Out of the drive"
+topic: "Reversing"
+draft: false
+scene: street
+situation: "Your car is parked nose-in on a drive. A busy road is behind you, and it's the school run."
+question: "What is the best call?"
+options:
+  - text: "Go quickly, in a gap in the traffic."
+    call: risky
+    why: "The gap in the traffic says nothing about who is on the pavement."
+  - text: "Use the camera, and go slowly."
+    call: okay
+    why: "It helps, but it doesn't show everything that is coming from the sides. Look round as well."
+  - text: "Ask somebody to watch the pavement, and go very slowly."
+    call: best
+    why: "You can't see children behind you, and they can't see your face. Next time, reverse in and drive out."
+principle: "Reverse in, drive out. You'll leave looking forwards."

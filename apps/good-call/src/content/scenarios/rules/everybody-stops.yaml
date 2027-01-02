@@ -1,0 +1,21 @@
+set: rules
+category: roundabouts
+order: 2
+minAge: 16
+title: "Everybody stops"
+topic: "Mini-roundabouts"
+draft: false
+scene: road
+situation: "At a mini-roundabout, three cars arrive at the same time. Each one has somebody on their right, so they all stop. Everybody looks at each other."
+question: "What is the best call?"
+options:
+  - text: "Let the others go first."
+    call: okay
+    why: "It's polite, and it works. If everybody does it, you could all be there for a while."
+  - text: "Wait a moment, then go slowly when somebody lets you."
+    call: best
+    why: "No rule solves this one. Eye contact does, and somebody going slowly."
+  - text: "Go quickly, before they do."
+    call: risky
+    why: "They may have had the same idea, and there's no room to dodge."
+principle: "Give way to the right. When nobody is first, go slowly and be ready to stop."

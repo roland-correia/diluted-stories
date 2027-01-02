@@ -1,0 +1,21 @@
+set: rules
+category: gaps
+order: 4
+minAge: 16
+title: "Stopping in a queue"
+topic: "Room to get out"
+draft: false
+scene: road
+situation: "The traffic stops ahead on a hill. You roll up behind a van."
+question: "How close should you stop?"
+options:
+  - text: "Where you can still see its back tyres and some road."
+    call: best
+    why: "It leaves room to steer around if it breaks down, and room in case it rolls back."
+  - text: "Right up to its bumper."
+    call: risky
+    why: "If it rolls back as it sets off, it will hit you. You'd also be stuck if it broke down."
+  - text: "A car's length back."
+    call: okay
+    why: "That's safe, and a bit more than you need. In a long queue, it can block a junction behind you."
+principle: "Stop where you can see tyres and tarmac."

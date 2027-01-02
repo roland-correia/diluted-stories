@@ -1,0 +1,21 @@
+set: trouble
+category: rails
+order: 3
+minAge: 16
+title: "The train has gone"
+topic: "Level crossings"
+draft: false
+scene: road
+situation: "You're waiting at a level crossing. The train goes past. The barriers stay down, and the red lights keep flashing."
+question: "What is the best call?"
+options:
+  - text: "Keep waiting."
+    call: best
+    why: "It means that another train is coming. It may be only seconds away, from the other direction."
+  - text: "Turn off the engine, and wait."
+    call: okay
+    why: "Good for the air, too. Keep watching the lights."
+  - text: "Drive round the barrier."
+    call: risky
+    why: "You'd be on the track, in front of a train that can't stop for you."
+principle: "Lights still flashing means there's still a train."

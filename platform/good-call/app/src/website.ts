@@ -24,6 +24,10 @@ export { AGE_BANDS, ageFrom, ageNow, ageOf, birthError, changeAge, lockedText, m
 export { bannerOf, GREEN, ownBanner, type BannerColours } from '../../../../apps/good-call/src/lib/banners';
 export { characters, DEFAULT_CHARACTER, isCharacter, PORTRAIT } from '../../../../apps/good-call/src/lib/characters';
 export { BUBBLE, MARK_BOX, MARK_STROKE, TICK } from '../../../../apps/good-call/src/lib/logo';
+export { bayArt, partArt } from '../../../../apps/good-call/src/lib/driving/garage-art';
+export { ASKED, bays, garageSources, partById, parts, PRICED_ON, SAID, type Bay, type Part } from '../../../../apps/good-call/src/lib/driving/garage';
+export { boxOf, HIGH, HOLD, placeAt, playsFor, track, WIDE, type Layer } from '../../../../apps/good-call/src/lib/driving/layers';
+export { lamps, pictureOf, URGENCY, type Lamp } from '../../../../apps/good-call/src/lib/driving/pictures';
 export { iconOf, moduleIcon } from '../../../../apps/good-call/src/lib/module-icons';
 export { keyNow } from '../../../../apps/good-call/src/lib/moved';
 export { shelves, type Shelf, type Tile as TopicTile } from '../../../../apps/good-call/src/lib/explore';
@@ -62,8 +66,10 @@ export {
   type Figure,
   type Game,
   type GameId,
+  type HazardQuestion,
   type Level,
   type OrderQuestion,
+  type Picture as GamePicture,
   type Question as GameQuestion,
   type RotaQuestion,
   type SpaceWord,

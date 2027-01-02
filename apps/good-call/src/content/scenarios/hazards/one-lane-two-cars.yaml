@@ -1,0 +1,21 @@
+set: hazards
+category: country
+order: 1
+minAge: 16
+title: "One lane, two cars"
+topic: "Narrow roads"
+draft: false
+scene: road
+situation: "You're driving down a hill on a road that is one car wide. Another car is coming up. There's a passing place just behind you, on your left."
+question: "What is the best call?"
+options:
+  - text: "Wait, and see if they reverse."
+    call: okay
+    why: "They may, but it's further for them, and it's uphill. You're the one with the easy way out."
+  - text: "Reverse into it."
+    call: best
+    why: "It's the nearest one, and the Code says to give way to the car coming uphill. Setting off on a hill is harder."
+  - text: "Drive up to them and flash your lights."
+    call: risky
+    why: "Now you've both lost your room, and somebody has to reverse with a car in their face."
+principle: "The one who's nearest to the gap goes back, and uphill comes first."

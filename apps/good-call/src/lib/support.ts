@@ -330,20 +330,19 @@ support.routes = {
     { name: 'UCAS', detail: 'How to apply to a UK university or college, and how Clearing works.', url: 'https://www.ucas.com/' },
   ],
 };
-support.driving = {
-  summary: 'Help',
-  lead: 'Book everything on GOV.UK yourself. In an emergency, call 999.',
-  services: [
-    { name: 'The Highway Code', detail: 'Every rule and every sign, free to read. For England, Scotland and Wales.', url: 'https://www.gov.uk/guidance/the-highway-code' },
-    { name: 'Free mock theory tests', detail: "GOV.UK's own, with three practice film clips.", url: 'https://www.gov.uk/take-practice-theory-test' },
-    { name: 'Learn to drive, step by step', detail: 'Your licence, both tests and what they cost, in order.', url: 'https://www.gov.uk/learn-to-drive-a-car' },
-    { name: 'Brake', detail: 'Free support after a crash, if you or someone you love was hurt. 0808 8000 401.', url: 'https://www.brake.org.uk/how-we-help/get-help-if-a-crash-victim' },
-    { name: 'FRANK', detail: 'What drugs and alcohol do, and how long they last. 0300 123 6600, day or night.', url: 'https://www.talktofrank.com/' },
-  ],
-};
-
 // Every module in these spaces shares one list.
 const spaceSupport: Partial<Record<SpaceId, Help>> = {
+  driving: {
+    summary: 'Help',
+    lead: 'Book everything on GOV.UK yourself. In an emergency, call 999.',
+    services: [
+      { name: 'The Highway Code', detail: 'Every rule and every sign, free to read. For England, Scotland and Wales.', url: 'https://www.gov.uk/guidance/the-highway-code' },
+      { name: 'Free mock theory tests', detail: "GOV.UK's own, with three practice film clips.", url: 'https://www.gov.uk/take-practice-theory-test' },
+      { name: 'Learn to drive, step by step', detail: 'Your licence, both tests and what they cost, in order.', url: 'https://www.gov.uk/learn-to-drive-a-car' },
+      { name: 'Brake', detail: 'Free support after a crash, if you or someone you love was hurt. 0808 8000 401.', url: 'https://www.brake.org.uk/how-we-help/get-help-if-a-crash-victim' },
+      { name: 'FRANK', detail: 'What drugs and alcohol do, and how long they last. 0300 123 6600, day or night.', url: 'https://www.talktofrank.com/' },
+    ],
+  },
   wellbeing: {
     summary: 'Help',
     lead: "You don't have to be in a crisis to use these. They are free and confidential. If someone's life is at risk, call 999, or your own country's emergency number.",

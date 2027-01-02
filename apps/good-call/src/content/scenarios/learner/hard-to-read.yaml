@@ -1,0 +1,21 @@
+set: learner
+category: theory
+order: 5
+minAge: 16
+title: "The words swim"
+topic: "Help with reading"
+draft: false
+scene: desk
+situation: "You know the rules when you talk about them. But in practice tests, long questions make your head hurt, and you run out of time. You have dyslexia."
+question: "What is the best call?"
+options:
+  - text: "Say nothing, so nobody makes a fuss."
+    call: risky
+    why: "Nobody does. You'd be making a hard test harder, and paying again if you ran out of time."
+  - text: "Ask for extra time and a voiceover when you book."
+    call: best
+    why: "Both are free, and they're there for this. For extra time, you need something that shows how you read, like a letter from a teacher."
+  - text: "Practise reading faster."
+    call: okay
+    why: "Practice helps, and so does hearing each question read out. But you shouldn't have to do it without the help you're allowed."
+principle: "It tests whether you know the road, not how fast you read."

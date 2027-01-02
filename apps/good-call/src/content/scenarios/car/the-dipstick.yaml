@@ -1,0 +1,21 @@
+set: car
+category: checks
+order: 1
+minAge: 16
+title: "How much oil?"
+topic: "Checking the oil"
+draft: false
+scene: road
+situation: "You've just driven home, and you want to check the oil. You're parked on your drive, which slopes."
+question: "What is the best call?"
+options:
+  - text: "Check it now, and then check it again tomorrow."
+    call: okay
+    why: "Tomorrow's is the one to trust, if the car is level. Mind your hands on a hot engine."
+  - text: "Wait until it's cool, and park somewhere flat."
+    call: best
+    why: "Hot oil is still dripping down, and a slope tips it to one side. Either one gives you the wrong answer."
+  - text: "Top it up to be safe."
+    call: risky
+    why: "Too much oil can harm an engine as well. Look first, and stay between the two marks."
+principle: "Flat ground, cool engine, wipe the stick, dip it, read it."

@@ -1,0 +1,21 @@
+set: rules
+category: motorways
+order: 1
+minAge: 16
+title: "That was your exit"
+topic: "Missing a junction"
+draft: false
+scene: road
+situation: "You're on a motorway, in the middle lane. You see your exit going past on the left."
+question: "What is the best call?"
+options:
+  - text: "Stop on the hard shoulder and reverse."
+    call: risky
+    why: "Reversing on a motorway is against the law, and people die there."
+  - text: "Check the map in your head."
+    call: okay
+    why: "Keep your mind on the road. The sat nav will work it out, or you can stop at the next services."
+  - text: "Carry on to the next one."
+    call: best
+    why: "It may cost you ten minutes. Nothing else you could do is safe, and most of it is illegal."
+principle: "You can't miss the last exit. There's always another."

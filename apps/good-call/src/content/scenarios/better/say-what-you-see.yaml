@@ -1,0 +1,21 @@
+set: better
+category: aware
+order: 1
+minAge: 16
+title: "Talk to yourself"
+topic: "Seeing more"
+draft: false
+scene: road
+situation: "Your driving feels automatic. Yesterday you got home, and couldn't remember the last two miles."
+question: "What is the best call?"
+options:
+  - text: "It's normal. You got home."
+    call: risky
+    why: "It is normal, and it's when people miss things. Nothing went wrong, and that was luck."
+  - text: "Turn the music off."
+    call: okay
+    why: "Less noise does help. Now give your mind a job, so it doesn't drift off again."
+  - text: "Say what you can see, out loud, for five minutes."
+    call: best
+    why: "\"Bus stopping, girl with a dog, lights have been green a while.\" Police drivers train like this, and it wakes up your eyes."
+principle: "Say it out loud: what can I see, what could it do, what will I do?"

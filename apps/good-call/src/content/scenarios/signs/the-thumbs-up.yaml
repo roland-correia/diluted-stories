@@ -1,0 +1,21 @@
+set: signs
+category: signals
+order: 2
+minAge: 16
+title: "The lorry flashes its lights"
+topic: "Mixed messages"
+draft: false
+scene: road
+situation: "You're waiting to come out of a side road. A lorry on the main road slows down and flashes its headlights at you."
+question: "What is the best call?"
+options:
+  - text: "Go. They're letting you out."
+    call: risky
+    why: "A motorbike passing the lorry would hit you, and you couldn't have seen it."
+  - text: "Look for yourself before you move."
+    call: best
+    why: "It may mean \"go\", or \"I'm here\", or be meant for somebody else. They also can't see what's coming past them."
+  - text: "Wait until it has gone."
+    call: okay
+    why: "Safe, and sometimes slow. If it has really stopped for you, go carefully once you've looked both ways."
+principle: "Headlights say \"I'm here\". Only your own eyes can say \"it's clear\"."

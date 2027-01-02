@@ -1,0 +1,21 @@
+set: trouble
+category: aid
+order: 2
+minAge: 16
+title: "He isn't breathing"
+topic: "When somebody's heart stops"
+draft: false
+scene: road
+situation: "A driver has collapsed beside his car. He doesn't answer you, and he isn't breathing."
+question: "What is the best call?"
+options:
+  - text: "Call 999 on speaker, and start pressing on his chest."
+    call: best
+    why: "Press hard and fast in the middle: 5 to 6 cm deep, about twice a second. Every minute without it makes it less likely that he'll live."
+  - text: "Put him on his side, and wait."
+    call: risky
+    why: "That's for someone who is breathing. He needs you to be his heart until help comes."
+  - text: "Call 999, and go to look for a defibrillator."
+    call: okay
+    why: "Somebody else should fetch it. If you're alone, stay and press, as that's what keeps his blood moving."
+principle: "Not breathing? 999, then press. Anybody can use a defibrillator, as it tells you what to do."

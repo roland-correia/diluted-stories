@@ -4,13 +4,14 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Animated, Easing, Pressable, View, type StyleProp, type ViewStyle } from 'react-native';
+import { SvgXml } from 'react-native-svg';
 import type { Call, LessonSection, ModuleFull, Scenario } from '../content-types';
 import { updateMe, useRecord } from '../learner';
 import { groupOf, type LibraryModule } from '../library';
 import { calls, mix, useTheme } from '../theme';
 import { Button, Kicker, T, TextButton } from '../ui';
 import { addToCalendar } from '../files';
-import { dayKey, spaceOf, tomorrowEvening } from '../website';
+import { dayKey, pictureOf, spaceOf, tomorrowEvening } from '../website';
 import { Icon } from './art';
 import { bannerOf, Hero } from './banners';
 import { Scene } from './Scene';
@@ -176,7 +177,7 @@ function FlipCard({ front, frontLabel, back, backLabel }: { front: string; front
 }
 
 /** A card that opens to show more. */
-function OpenCard({ title, children, label }: { title: string; children: ReactNode; label: string }) {
+export function OpenCard({ title, children, label }: { title: string; children: ReactNode; label: string }) {
   const t = useTheme();
   const [open, setOpen] = useState(false);
   return (
@@ -217,6 +218,24 @@ function SelfCheck({ text }: { text: string }) {
         {text}
       </T>
     </Pressable>
+  );
+}
+
+/** A picture beside its name and what it means. It has its own colours, so its ground is light in both modes. */
+export function PictureRow({ art, term, text }: { art: string; term: string; text: string }) {
+  const t = useTheme();
+  const picture = pictureOf(art);
+  const size = t.rem * 5.5;
+  return (
+    <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: t.rem * 19, maxWidth: '100%', flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: t.rem * 0.9, rowGap: 7, padding: 10, borderRadius: 18, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface }}>
+      <View accessible role="img" aria-label={`Picture: ${picture.looks}`} style={{ width: size, height: size, padding: 5, borderRadius: 14, backgroundColor: '#eef3f5' }}>
+        <SvgXml xml={picture.svg} width="100%" height="100%" />
+      </View>
+      <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: t.rem * 9, gap: 2 }}>
+        <T w={700}>{term}</T>
+        <T reading>{text}</T>
+      </View>
+    </View>
   );
 }
 
@@ -263,6 +282,13 @@ export function StepLearn({ section }: { section: LessonSection }) {
             <OpenCard key={point.term} title={point.term} label={`${point.term}. ${point.text}`}>
               <T reading>{point.text}</T>
             </OpenCard>
+          ))}
+        </View>
+      ) : null}
+      {section.pictures ? (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 9 }}>
+          {section.pictures.map(({ art, term, text }) => (
+            <PictureRow key={art + term} art={art} term={term} text={text} />
           ))}
         </View>
       ) : null}

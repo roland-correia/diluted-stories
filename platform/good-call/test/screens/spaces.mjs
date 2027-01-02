@@ -17,6 +17,8 @@ const Ages = await import(L + 'ages.ts');
 const site = await import(L + 'site.ts');
 const E = await import(L + 'explore.ts');
 const Week = await import(L + 'week.ts');
+const { bays } = await import(L + 'driving/garage.ts');
+const { partArt } = await import(L + 'driving/garage-art.ts');
 const cat = JSON.parse(readFileSync(W + 'platform/good-call/app/src/content/catalogue.json', 'utf8'));
 const { app, by, door } = await import('./app.mjs');
 const { SHOTS: out } = await import('./browser.mjs');
@@ -257,7 +259,7 @@ const jobs = {
     await end(p, 'settings');
   },
   async off() {
-    const p = await a.open({ ...opt, settings: { off: 'games community articles opportunities library' } });
+    const p = await a.open({ ...opt, settings: { off: S.SECTIONS.map(s => s.id).join(' ') } });
     for (const s of S.spaces) {
       await p.click('Home');
       await p.click(door(s.name), true);
@@ -276,6 +278,16 @@ const jobs = {
     await p.sleep(400);
     check('off: search hides scams', !(await p.has('Library')) && !(await p.has('Articles')));
     await end(p, 'off');
+    // The game that goes with the garage has no way in to it, and the other way round.
+    for (const [section, open, link] of [['garage', ['Driving', 'Games', 'Repairs'], 'Open the garage'], ['games', ['Driving', 'Garage'], 'Play Repairs']]) {
+      const q = await a.open({ ...opt, settings: { off: section } });
+      for (const name of open) {
+        await q.click(name, true);
+        await q.sleep(300);
+      }
+      check(`${section} off: no ${link}`, !(await q.there(link)));
+      await end(q, `${section} off`);
+    }
   },
   async search() {
     const p = await a.open(opt);
@@ -479,6 +491,59 @@ const jobs = {
     await p.sleep(300);
     check('where is remembered', !(await p.there('Where: Anywhere')), (await p.labels()).find(l => l.startsWith('Where')));
     await end(p, 'opps');
+  },
+  async garage() {
+    for (const reduced of [false, true]) {
+      const p = await a.open({ ...opt, reduced });
+      const n = reduced ? 'garage, still' : 'garage';
+      await p.click('Driving', true);
+      await p.click('Garage');
+      await has(p, n, 'Sources');
+      await look(p, n);
+      for (const bay of bays) {
+        await p.click(bay.name);
+        check(`${n}: ${bay.id} names its parts`, await p.wait(async () => (await Promise.all(bay.parts.map((part) => p.there(part.name)))).every(Boolean), 20));
+        for (const [i, part] of bay.parts.entries()) {
+          const at = `${n}: ${part.id}`;
+          // Every other one on the picture, and the rest by name.
+          await p.click(i % 2 ? part.name : { js: `document.querySelector('[data-testid="spot-${part.id}"]')` });
+          check(at + ' opens', await p.wait(() => p.js(`[...document.querySelectorAll('[role=heading],h1,h2,h3')].some(e=>(e.getAttribute('aria-label')||e.innerText)===${JSON.stringify(part.name)})&&[...document.querySelectorAll('[role=img]')].some(e=>e.getAttribute('aria-label')===${JSON.stringify(part.looks)})`), 30));
+          await p.sleep(reduced ? 50 : 750);
+          const moves = partArt[part.id].some((layer) => layer.move);
+          check(at + ' has a button only if it moves', (await p.there('Stop')) || (await p.there('Play')) === moves);
+          if (moves) {
+            check(at + ' starts by itself unless things are still', await p.there(reduced ? 'Play' : 'Stop'));
+            await p.click(reduced ? 'Play' : 'Stop');
+            check(at + ' changes when pressed', await p.wait(() => p.there(reduced ? 'Stop' : 'Play'), 20));
+          }
+          await look(p, at);
+          if (i === 0 && !reduced) await p.shot(`${out}garage-${width}-${part.id}.png`);
+          await p.click('Back to the whole car');
+          check(at + ' closes', await p.wait(async () => !(await p.there('Back to the whole car')), 30));
+          await p.sleep(reduced ? 30 : 700);
+        }
+      }
+      const order = bays.flatMap((bay) => bay.parts);
+      await p.click(bays[0].name);
+      await p.click(order[0].name);
+      for (let i = 1; i < order.length; i++) {
+        await p.click('Next: ' + order[i].name);
+        // It glides back up to the picture, so wait until that is where it is, and has stopped.
+        let was = NaN;
+        await p.wait(async () => {
+          const y = await p.js(`document.querySelector('[role=img][aria-label=${JSON.stringify(order[i].looks).replaceAll("'", "\\'")}]')?.getBoundingClientRect().y ?? NaN`);
+          const rests = y > 0 && y === was;
+          was = y;
+          return rests;
+        }, 60);
+      }
+      check(n + ' next goes round them all', await p.wait(() => p.there('Next: ' + order[0].name), 20));
+      await p.click('Play Repairs');
+      await has(p, n + ' leads to its game', G.gameOf('repairs').why);
+      await p.click('Open the garage');
+      check(n + ' and back again', await p.wait(() => p.there(bays[0].name), 30));
+      await end(p, n);
+    }
   },
   async scams() {
     const p = await a.open(opt);

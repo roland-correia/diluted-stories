@@ -1,0 +1,21 @@
+set: rules
+category: overtaking
+order: 3
+minAge: 16
+title: "The lane ends in 200 yards"
+topic: "Merging in turn"
+draft: false
+scene: road
+situation: "In slow traffic, a sign says your lane is closing for road works. Most people have already moved over, and the lane is almost empty."
+question: "What is the best call?"
+options:
+  - text: "Race to the front, and push in."
+    call: risky
+    why: "It's the speed and the pushing that cause crashes, and not the lane."
+  - text: "Use the lane to the end, then take turns."
+    call: best
+    why: "At low speed, the Code recommends merging in turn. It keeps the queue shorter."
+  - text: "Move over now, and join the back of the queue."
+    call: okay
+    why: "It's safe, and nobody will mind. It makes the queue longer than it needs to be."
+principle: "Slow traffic: one from each lane, like a zip. At high speed, move over early."

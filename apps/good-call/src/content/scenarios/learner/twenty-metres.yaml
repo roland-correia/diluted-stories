@@ -1,0 +1,21 @@
+set: learner
+category: licence
+order: 2
+minAge: 16
+title: "The blurry number plate"
+topic: "Seeing well enough to drive"
+draft: false
+scene: desk
+situation: "Your first lesson is on Saturday. Across the road, you can't quite read a number plate that your friend reads easily. It's about five cars away."
+question: "What is the best call?"
+options:
+  - text: "Drive anyway. You can see the road well enough."
+    call: risky
+    why: "You'd miss signs, and people further off. It's also against the law, and the police can test your eyes at the roadside."
+  - text: "Ask the instructor to check on the day."
+    call: okay
+    why: "They will check, and if you can't read it, you can't drive. You may pay for a lesson that doesn't happen."
+  - text: "Get your eyes tested this week."
+    call: best
+    why: "You have to be able to read one from 20 metres, by law. If you need glasses to do it, you wear them every time you drive."
+principle: "Twenty metres, in daylight, with your glasses on if you wear them."

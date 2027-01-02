@@ -10,6 +10,7 @@
 // mentioned, it is the law in England and Wales.
 
 import { AGE_BANDS, suits, type Ages } from './ages';
+import { drivingTakeaways } from './driving/takeaways';
 import type { SetId } from './site';
 
 export interface KeyWord {
@@ -34,6 +35,7 @@ export interface Takeaways {
 export const LEARNED_SHOWN = 3;
 
 export const takeaways: Record<string, Takeaways> = {
+  ...drivingTakeaways,
   'consent/touch': {
     words: [
       { term: 'Bodily autonomy', meaning: 'The right to decide what happens to your own body, including who touches it and how.' },
@@ -659,76 +661,6 @@ export const takeaways: Record<string, Takeaways> = {
       { from: 'a-good-day-and-a-bill', text: 'Set the limit before you share the link.' },
     ],
   },
-  'driving/learning': {
-    words: [
-      { term: 'Provisional licence', meaning: 'The licence that lets you learn. You can apply from 15 years and 9 months.' },
-      { term: 'Hazard perception', meaning: 'The part of the theory test with films. You press when a danger starts to develop.' },
-      { term: 'L plates', meaning: 'Red letters on the front and back that show a learner is driving.' },
-    ],
-    learned: [
-      { from: 'an-expensive-licence', text: 'Go to GOV.UK yourself. Other sites charge more.' },
-      { from: 'your-cousin-offers', text: 'Whoever sits with you must be 21 or over, with a licence for three years.' },
-      { from: 'a-guaranteed-pass', text: 'Nobody can sell you a pass.' },
-    ],
-  },
-  'driving/speed': {
-    words: [
-      { term: 'Stopping distance', meaning: 'How far you go from seeing a danger to standing still.' },
-      { term: 'Thinking distance', meaning: 'How far you go before your foot reaches the brake.' },
-      { term: 'Tailgating', meaning: 'Driving too close to the car in front to be able to stop.' },
-    ],
-    learned: [
-      { from: 'only-ten-over', text: 'At 40, it takes three cars longer to stop than at 30.' },
-      { from: 'two-seconds', text: 'Two seconds when it is dry. Four when it is wet.' },
-      { from: 'it-comes-down-fast', text: 'Only go as fast as you could stop in what you can see.' },
-    ],
-  },
-  'driving/others': {
-    words: [
-      { term: 'Right of way', meaning: 'Whose turn it is. It tells you who should go, and not who will.' },
-      { term: 'Far-hand reach', meaning: 'Opening a car door with the hand furthest from it, so that you turn and look.' },
-    ],
-    learned: [
-      { from: 'it-should-stop', text: "Know it's your turn, and still check they've seen you." },
-      { from: 'the-car-door', text: 'Far hand, turn, look, open.' },
-      { from: 'round-the-bend', text: 'Pass a horse at 10 mph or less, with two metres to spare.' },
-    ],
-  },
-  'driving/focus': {
-    words: [
-      { term: 'Hands-free', meaning: 'Using a phone without holding it. It is legal, and it still takes your mind off the road.' },
-      { term: 'Designated driver', meaning: 'The one who agrees not to drink, and takes everybody home.' },
-    ],
-    learned: [
-      { from: 'her-phone-lights-up', text: 'Take the phone job away from the driver.' },
-      { from: 'he-seems-all-right', text: 'You can always say no to a lift.' },
-      { from: 'five-in-the-car', text: 'Fill your car slowly.' },
-      { from: 'six-hours-later', text: 'You can still be over the limit the next morning.' },
-    ],
-  },
-  'driving/breakdowns': {
-    words: [
-      { term: 'Hazard lights', meaning: 'All four orange lights flashing together, to warn people that you have stopped.' },
-      { term: 'Hard shoulder', meaning: 'The strip at the left edge of a motorway, for emergencies only.' },
-    ],
-    learned: [
-      { from: 'the-hard-shoulder', text: 'Out on the left, behind the barrier, then ring.' },
-      { from: 'first-one-there', text: 'Ring 999, warn others, stay. Leave their helmet on.' },
-      { from: 'nobody-saw', text: 'Stop, leave your details, or tell the police within a day.' },
-    ],
-  },
-  'driving/solo': {
-    words: [
-      { term: 'Penalty points', meaning: 'Marks on your licence for breaking the rules. New drivers lose it at six.' },
-      { term: 'Fronting', meaning: "Saying that someone else is the main driver to get cheaper insurance. It's fraud." },
-      { term: 'Black box', meaning: 'A device that tells the insurer how you drive. It can make insurance cheaper.' },
-    ],
-    learned: [
-      { from: 'your-first-two-years', text: 'In the first two years, one phone in your hand can end it.' },
-      { from: 'two-in-the-morning', text: 'Leave the late-night drives until you have had more practice.' },
-      { from: 'in-mums-name', text: 'Tell the insurer the truth, or they may not pay.' },
-    ],
-  },
   'influence/ads': {
     words: [
       { term: 'Gifted', meaning: 'They were given it free. In the UK, that makes the post an advert.' },
@@ -981,7 +913,7 @@ export const takeaways: Record<string, Takeaways> = {
   },
   'routes/changing': {
     words: [
-      { term: 'Sunk cost', meaning: 'What you have already spent and can not get back. It should not decide what you do next.' },
+      { term: 'Sunk cost', meaning: 'What you have already spent and can\'t get back. It should not decide what you do next.' },
       { term: 'Transfer', meaning: 'Moving to another subject, or another place, without starting from nothing.' },
     ],
     learned: [

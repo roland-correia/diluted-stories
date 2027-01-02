@@ -18,6 +18,8 @@ const { takeaways } = await lib('takeaways.ts');
 const w = await lib('week.ts');
 const stopping = await lib('games/stopping.ts');
 const signs = await lib('games/signs.ts');
+const hazards = await lib('games/hazards.ts');
+const driving = await lib('driving/garage.ts');
 const { wagesOn } = await lib('wages.ts');
 
 // The word games are given their words before they start, as the pages and the app do.
@@ -351,6 +353,108 @@ test('stopping: the Highway Code\'s distances, and every sum right when worked o
   }
 });
 
+test('upkeep: right when worked out again from the words on screen', () => {
+  const money = (text: string) => [...text.matchAll(/£([\d,]+(?:\.\d+)?)/g)].map((m: any) => Number(m[1].replaceAll(',', '')));
+  const close = (a: number, b: number, id: string) => assert.ok(Math.abs(a - b) < 0.006, `${id}: ${a}, not ${b}`);
+  const seen = new Set<string>();
+  for (const q of made('upkeep')) {
+    seen.add(`${q.skill}${q.level}`);
+    const said = q.scene.join(' ');
+    const [text] = rightOf(q).map((o: any) => o.text);
+    assert.equal(rightOf(q).length, 1, q.id);
+    assert.ok(q.options.length >= 3 && new Set(q.options.map((o: any) => o.text)).size === q.options.length, q.id);
+    const right = text.endsWith('p') ? Number(text.slice(0, -1)) / 100 : money(text)[0];
+    const m = money(said);
+    const n = (pattern: RegExp) => Number(said.match(pattern)![1].replaceAll(',', ''));
+    if (q.skill === 'year') {
+      const total = q.table.rows.reduce((sum: number, row: string[]) => sum + money(row[1])[0], 0);
+      assert.ok(q.table.rows.every((row: string[]) => money(row[1])[0] >= 50), q.id);
+      close(right, /a month/.test(q.ask) ? total / 12 : total, q.id);
+    }
+    if (q.skill === 'fuel') close(right, (2 * n(/(\d+) miles/) * n(/(\d+)p a mile/)) / 100 / (/a friend drive/.test(said) ? 2 : /\d+ friends/.test(said) ? n(/(\d+) friends/) + 1 : 1), q.id);
+    if (q.skill === 'wait') close(right, m[1] - m[0], q.id);
+    if (q.skill === 'mile') {
+      const each = m[0] / n(/(?:does )([\d,]+) miles/);
+      close(right, /trip/.test(q.ask) ? 2 * n(/drive (\d+) miles/) * each : each, q.id);
+    }
+    if (q.skill === 'loan') close(right, m[1] + m[2] * n(/for (\d+) months/) + (m[3] ?? 0) - m[0], q.id);
+    if (q.skill === 'save') {
+      const months = n(/(\d+) months/);
+      close(right, q.level === 2 ? (4 * m[0]) / months : (m[0] + 4 * m[1] - m[2]) / months, q.id);
+    }
+    if (q.skill === 'swap') {
+      const [petrol, home] = q.table.rows.map((row: string[]) => parseInt(row[1]));
+      close(right, ((petrol - home) * n(/([\d,]+) miles/)) / 100, q.id);
+    }
+    if (q.skill === 'instead') close(right, 12 * (m[0] - m[1] - n(/take (\d+) taxis/) * m[2]), q.id);
+  }
+  assert.equal(seen.size, 13);
+});
+
+test('priority and repairs: every picture is ours and said in words, and the longest answer is no clue', () => {
+  const { partById } = driving;
+  for (const game of ['priority', 'repairs']) {
+    const all = g.written[game].map((w: any) => w.build('x'));
+    assert.ok(all.length >= 30, game);
+    let longest = 0;
+    for (const q of all) {
+      const shown = game === 'priority' ? q.picture : q.reveal;
+      assert.ok(/^<svg /.test(shown.svg) && !/<image|href|<script|undefined|NaN/.test(shown.svg) && shown.says.length > 20 && shown.wide, q.id);
+      const long = (o: any) => o.text.length;
+      const best = long(rightOf(q)[0]);
+      if (q.options.every((o: any) => o.call === 'best' || long(o) < best)) longest++;
+    }
+    assert.ok(longest <= all.length * 0.4, `${game}: ${longest} of ${all.length}`);
+  }
+  // The name over the picture is the part's own, so it can be found in the garage.
+  const names = new Set(driving.parts.map((part: any) => part.name));
+  for (const w of g.written.repairs) assert.ok(names.has(w.build('x').reveal.name), w.id);
+  assert.ok(partById('battery'));
+});
+
+test('hazards: the first sign comes inside the time that counts, and it is all on screen', () => {
+  const all = hazards.hazardsBank.map((w: any) => w.build());
+  const films = all.filter((q: any) => q.kind === 'hazard');
+  assert.ok(films.length >= 12);
+  assert.ok(all.length - films.length >= 8);
+  for (const q of films) {
+    assert.ok(q.from >= 1.5 && q.to - q.from >= 2 && q.to - q.from <= 3.5 && q.to < q.seconds, q.id);
+    assert.ok(q.seconds >= 8 && q.seconds <= 10, q.id);
+    const [, x, y] = q.reveal.svg.match(/<circle cx="([\d.]+)" cy="([\d.]+)" r="[\d.]+" fill="none" stroke="#ffd400"/)!.map(Number);
+    assert.ok(x > 5 && x < 315 && y > 5 && y < 235, `${q.id}: the ring is at ${x}, ${y}`);
+    for (const { art, box, move } of q.film) {
+      assert.ok(!/<image|href|<script|undefined|NaN/.test(art), q.id);
+      if (!move) continue;
+      assert.equal(move.seconds, q.seconds, q.id);
+      assert.ok(move.moments.every((m: any, i: number) => m.at >= 0 && m.at <= 1 && (i === 0 || m.at >= move.moments[i - 1].at)), q.id);
+      assert.ok(!box || box.every(Number.isFinite), q.id);
+    }
+  }
+});
+
+test('hazards: marked as the real test does, from 5 down to 0, and never for guessing', () => {
+  const q = hazards.hazardsBank[0].build();
+  const fifth = (q.to - q.from) / 5;
+  const points = (...presses: number[]) => hazards.hazardPoints(q, presses);
+  [5, 4, 3, 2, 1].forEach((score, i) => assert.equal(points(q.from + fifth * (i + 0.5)), score));
+  assert.equal(points(q.from), 5);
+  assert.equal(points(q.from - 0.01), 0);
+  assert.equal(points(q.to), 0);
+  assert.equal(points(), 0);
+  // A press too soon does no harm, and the first one that counts is the one that is marked.
+  assert.equal(points(q.from - 1, q.from + fifth * 1.5, q.to - 0.01), 4);
+  assert.equal(points(...Array.from({ length: 30 }, (_, i) => i * 0.3)), 0);
+  const marked = (presses: number[], skipped = false) => p.explain(q, { presses, skipped });
+  assert.ok(marked([q.from]).right && marked([q.from + fifth * 2.5]).right);
+  assert.ok(!marked([q.to - 0.01]).right && marked([q.to - 0.01]).call === 'okay');
+  assert.equal(marked([]).title, 'That one got past you');
+  assert.equal(marked([0.5]).title, 'Too early');
+  assert.equal(marked([q.to + 0.5]).title, 'Too late');
+  assert.equal(marked([0.5, q.to + 0.5]).title, 'Too late');
+  assert.equal(marked([], true).title, 'Here is what happens');
+  assert.ok(!marked([], true).right);
+});
+
 test('trades: right when worked out again, and nobody who trades comes out ahead by magic', () => {
   for (const q of made('trades')) {
     const said = `${q.scene.join(' ')} ${q.ask}`;
@@ -538,6 +642,8 @@ test('written questions: ids are unique, one best answer, and every option has a
         assert.equal(rightOf(q).length, 1, q.id);
         assert.ok(q.options.every((o: any) => o.text && o.why.length > 15), q.id);
         assert.equal(new Set(q.options.map((o: any) => o.text)).size, q.options.length, q.id);
+      } else if (q.kind === 'hazard') {
+        assert.ok(q.reveal.svg && q.what, q.id);
       } else {
         assert.equal(q.slots.length, q.items.length, q.id);
         assert.notDeepEqual(q.shown, q.items.map((_: any, i: number) => i), q.id);
@@ -546,8 +652,8 @@ test('written questions: ids are unique, one best answer, and every option has a
     }
   }
   // The best answer is not always in the same place.
-  for (const game of ['customers', 'emails', 'signals', 'safety', 'fairness', 'reframe', 'founder', 'labels', 'headlines', 'theory', 'signs', 'pitch']) {
-    const choices = g.written[game].flatMap((w: any) => ['a', 'b', 'c', 'd', 'e', 'f'].map((s) => w.build(s)));
+  for (const game of ['customers', 'emails', 'signals', 'safety', 'fairness', 'reframe', 'founder', 'labels', 'headlines', 'theory', 'signs', 'pitch', 'priority', 'repairs', 'hazards']) {
+    const choices = g.written[game].flatMap((w: any) => ['a', 'b', 'c', 'd', 'e', 'f'].map((s) => w.build(s))).filter((q: any) => q.kind === 'choice');
     const at = [0, 1, 2].map((i) => choices.filter((q: any) => q.options[i].call === 'best').length);
     assert.ok(Math.min(...at) > choices.length / 6, `${game}: best answers by place: ${at}`);
   }

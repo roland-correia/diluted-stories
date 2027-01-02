@@ -5,8 +5,8 @@
 // Anyone can switch off a section they are not interested in (under Aa, "Sections").
 // The choice is kept in gc-settings as `off`, a list of section ids.
 
-export type SpaceId = 'relationships' | 'wellbeing' | 'money' | 'work' | 'skills' | 'business' | 'media' | 'equality' | 'parenting';
-export type ChannelId = 'games' | 'articles' | 'opportunities' | 'library' | 'community';
+export type SpaceId = 'relationships' | 'wellbeing' | 'money' | 'work' | 'skills' | 'driving' | 'business' | 'media' | 'equality' | 'parenting';
+export type ChannelId = 'games' | 'garage' | 'articles' | 'opportunities' | 'library' | 'community';
 
 export interface Channel {
   /** One word, like every name a visitor sees. The blurb says what it is. */
@@ -25,6 +25,11 @@ export const channels: Record<ChannelId, Channel> = {
     name: 'Games',
     blurb: 'Short practice that brings back what you have learned.',
     icon: '<rect x="4" y="4" width="7" height="7" rx="1.6"/><circle cx="16.5" cy="7.5" r="3.5"/><path d="M7.5 13.6l3.6 6.2H3.9z"/><path d="M14 16.8l2 2 3.6-4.2"/>',
+  },
+  garage: {
+    name: 'Garage',
+    blurb: 'A car to take a look inside, one part at a time.',
+    icon: '<path d="M4 20V9.5L12 4l8 5.5V20"/><path d="M7.5 20v-7h9v7M7.5 15.3h9M7.5 17.6h9"/>',
   },
   articles: {
     name: 'Articles',
@@ -119,13 +124,24 @@ export const spaces: Space[] = [
   {
     id: 'skills',
     name: 'Skills',
-    blurb: 'AI, teaching yourself, building and driving',
+    blurb: 'AI, teaching yourself and building things',
     colour: { light: '#a8431a', dark: '#ffab8c' },
     banner: { back: '#ff9166', ink: '#331002', light: '#ffae8d', deep: '#f0764a' },
     icon: '<path d="M13.2 3.5L5.5 13.4h5.2l-1 7.1 8.3-10.4h-5.4z"/>',
     minAge: 13,
     channels: ['games', 'articles'],
-    note: 'AI tools change quickly, so check what yours does today. Driving follows the Highway Code, which is for England, Scotland and Wales.',
+    note: 'AI tools change quickly, so check what yours does today.',
+  },
+  {
+    id: 'driving',
+    name: 'Driving',
+    blurb: 'The theory test, the road and the car',
+    colour: { light: '#0b6788', dark: '#86d8f7' },
+    banner: { back: '#63cdf5', ink: '#04222e', light: '#97dffa', deep: '#3db4e2' },
+    icon: '<path d="M4 16.5v-3.2l1.8-1.1 1.7-4.3c.2-.6.8-.9 1.4-.9h6.2c.6 0 1.2.3 1.4.9l1.7 4.3 1.8 1.1v3.2z"/><path d="M6 12.2h12M7 16.5v1.8M17 16.5v1.8M7.6 14.4h.1M16.3 14.4h.1"/>',
+    minAge: 13,
+    channels: ['games', 'garage', 'articles'],
+    note: 'Made from the Highway Code, which is for England, Scotland and Wales. Northern Ireland has its own. None of our questions are from the official test.',
   },
   {
     id: 'business',
@@ -186,6 +202,7 @@ export const SECTIONS: { id: string; name: string }[] = [
   { id: 'articles', name: channels.articles.name },
   { id: 'opportunities', name: channels.opportunities.name },
   { id: 'library', name: channels.library.name },
+  { id: 'garage', name: channels.garage.name },
   { id: 'community', name: channels.community.name },
 ];
 export const isSection = (id: string): boolean => SECTIONS.some((section) => section.id === id);

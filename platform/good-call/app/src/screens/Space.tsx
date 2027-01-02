@@ -3,12 +3,13 @@
 // other spaces are down the side.
 
 import { useCallback, useRef, useState, type ReactNode } from 'react';
-import { Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import { Pressable, ScrollView, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ArticleCard, Chips, Fine, GroupCard, ModuleCard, SpaceTile } from '../components/cards';
 import { Community } from '../components/Community';
 import { GameList } from '../components/GameCards';
+import { Garage } from '../components/Garage';
 import { LibraryNotice } from '../components/LibraryNotice';
 import { Opportunities } from '../components/Opportunities';
 import { ScamLibrary } from '../components/ScamLibrary';
@@ -23,7 +24,8 @@ import { hue, useSettings, useTheme } from '../theme';
 import { Button, COLUMN, Notice, Screen, T, Title, useRoom } from '../ui';
 import { articlesIn, channels, isSection, type ChannelId, type Space, type SpaceId } from '../website';
 
-export function SpaceScreen({ id, channel, group, scam, opening }: { id: SpaceId; channel?: ChannelId; group?: string; scam?: string; opening?: string }) {
+export function SpaceScreen({ id, channel, group, scam, opening, part }: { id: SpaceId; channel?: ChannelId; group?: string; scam?: string; opening?: string; part?: string }) {
+  const scroll = useRef<ScrollViewInstance>(null);
   const t = useTheme();
   const nav = useNav();
   const openSettings = useOpenSettings();
@@ -76,6 +78,7 @@ export function SpaceScreen({ id, channel, group, scam, opening }: { id: SpaceId
   else if (current === 'articles') page = read(articlesIn(space.id)).map((article) => <ArticleCard key={article.id} article={article} space={space.id} />);
   else if (current === 'games') page = <GameList space={space.id} onResearch={research} />;
   else if (current === 'opportunities') page = <Opportunities opening={opening} />;
+  else if (current === 'garage') page = <Garage part={part} toTop={() => scroll.current?.scrollTo({ y: 0, animated: !t.reduced })} />;
   else if (current === 'library') page = <ScamLibrary scam={scam} />;
   else page = <Community space={space} />;
 
@@ -100,7 +103,7 @@ export function SpaceScreen({ id, channel, group, scam, opening }: { id: SpaceId
             </ScrollView>
             <View style={{ flex: 1 }}>
               <View style={{ width: '100%', maxWidth: COLUMN + t.rem * 2.3, alignSelf: 'center' }}>{channelTabs}</View>
-              <Screen key={`${space.id}/${current}`} edges={[]}>
+              <Screen key={`${space.id}/${current}`} edges={[]} scrollRef={scroll}>
                 {content}
               </Screen>
             </View>
@@ -114,6 +117,7 @@ export function SpaceScreen({ id, channel, group, scam, opening }: { id: SpaceId
     <Screen
       key={`${space.id}/${current}`}
       edges={['left', 'right']}
+      scrollRef={scroll}
       header={
         <>
           {head(space)}

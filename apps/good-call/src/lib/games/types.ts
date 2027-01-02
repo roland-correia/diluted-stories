@@ -1,14 +1,16 @@
 // What a game question is made of. The website (src/scripts/games.ts) and the app
 // (platform/good-call/app/src/screens/Games.tsx) draw these; nothing here draws anything.
 
+import type { Layer } from '../driving/layers';
+
 export type GameId =
   | 'patterns' | 'numbers' | 'checking' | 'reading' | 'rota' | 'inbox' | 'customers' | 'interview' | 'emails'
   | 'budget' | 'deals' | 'payslip' | 'detective' | 'odds'
   | 'profit' | 'founder' | 'reframe' | 'rescue'
   | 'signals' | 'safety' | 'fairness'
   | 'charts' | 'labels' | 'headlines'
-  | 'theory' | 'signs' | 'stopping' | 'handover' | 'code' | 'trades' | 'pitch'
-  | 'words-relationships' | 'words-wellbeing' | 'words-money' | 'words-work' | 'words-skills' | 'words-business' | 'words-media' | 'words-parenting' | 'words-equality';
+  | 'theory' | 'signs' | 'stopping' | 'hazards' | 'priority' | 'repairs' | 'upkeep' | 'handover' | 'code' | 'trades' | 'pitch'
+  | 'words-relationships' | 'words-wellbeing' | 'words-money' | 'words-work' | 'words-skills' | 'words-driving' | 'words-business' | 'words-media' | 'words-parenting' | 'words-equality';
 
 /** Easy, medium, hard. */
 export type Level = 1 | 2 | 3;
@@ -66,11 +68,21 @@ interface Base {
   chart?: Chart;
   chat?: { with: string; lines: Line[] };
   /** One picture to look at, and what is in it for anyone who can't see it. */
-  picture?: { svg: string; says: string };
+  picture?: Picture;
   /** Figures in order, with a gap at the end. `grid` is three across. */
   figures?: { items: Figure[]; grid: boolean };
   /** How to get there, step by step. Shown after every answer, right or wrong. */
   method: string[];
+  /** A picture to show with the answer, and its name. */
+  reveal?: Picture & { name: string };
+}
+
+export interface Picture {
+  svg: string;
+  /** What is in it, for anyone who can't see it. */
+  says: string;
+  /** As wide as the page, for one with a lot in it. */
+  wide?: boolean;
 }
 
 export interface Option {
@@ -126,4 +138,16 @@ export interface RotaQuestion extends Base {
   steps: { person: number; day: number; why: string }[];
 }
 
-export type Question = ChoiceQuestion | CheckQuestion | OrderQuestion | RotaQuestion;
+/** A road that moves. Press when something starts to go wrong. */
+export interface HazardQuestion extends Base {
+  kind: 'hazard';
+  film: Layer[];
+  seconds: number;
+  /** When the danger can first be seen, and when it is too late, in seconds. */
+  from: number;
+  to: number;
+  /** What it turned out to be. */
+  what: string;
+}
+
+export type Question = ChoiceQuestion | CheckQuestion | OrderQuestion | RotaQuestion | HazardQuestion;

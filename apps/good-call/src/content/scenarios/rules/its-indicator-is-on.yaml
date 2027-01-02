@@ -1,0 +1,21 @@
+set: rules
+category: junctions
+order: 1
+minAge: 16
+title: "Its left light is flashing"
+topic: "Waiting until you're sure"
+draft: false
+scene: road
+situation: "You're waiting to pull out of a side road. A car comes from the right with its left indicator on."
+question: "What is the best call?"
+options:
+  - text: "Wait until it starts to turn."
+    call: best
+    why: "It may have been left on from the last junction. Slowing down and turning its wheels tells you much more."
+  - text: "Go. It's turning in."
+    call: risky
+    why: "If it isn't, it will hit your door. The Highway Code says not to assume."
+  - text: "Edge forward a little, so that you're ready to go."
+    call: okay
+    why: "Being ready is fine, as long as no part of you is in its path. Let it move first."
+principle: "An indicator says what somebody may do. Their wheels tell you what they're doing."

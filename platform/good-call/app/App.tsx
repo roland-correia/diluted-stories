@@ -272,7 +272,7 @@ function Screens({ route, profile }: { route: Route; profile: Profile | null }) 
     case 'reader':
       return <Reader id={route.id} />;
     case 'space':
-      return <SpaceScreen key={`${route.id}/${route.scam ?? route.opening ?? ''}`} id={route.id} channel={route.channel} group={route.group} scam={route.scam} opening={route.opening} />;
+      return <SpaceScreen key={`${route.id}/${route.scam ?? route.opening ?? route.part ?? ''}`} id={route.id} channel={route.channel} group={route.group} scam={route.scam} opening={route.opening} part={route.part} />;
     case 'article':
       return <ArticleScreen id={route.id} />;
     case 'game':

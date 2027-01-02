@@ -1,0 +1,21 @@
+set: hazards
+category: temper
+order: 1
+minAge: 16
+title: "He's getting out of his car"
+topic: "Angry drivers"
+draft: false
+scene: road
+situation: "You pulled out in front of somebody by mistake. At the next lights, he gets out of his car, shouting, and walks towards you."
+question: "What is the best call?"
+options:
+  - text: "Get out and explain."
+    call: risky
+    why: "Outside the car, you have no protection, and he has already lost his temper."
+  - text: "Hold up a hand to say sorry, stay inside, and wait for him to calm down."
+    call: okay
+    why: "A small sorry can help. Keep the doors locked and the window up. If he tries to get in, call 999."
+  - text: "Lock the doors, don't look at him, and drive off when it's safe."
+    call: best
+    why: "You don't have to sort it out. Nothing you say through the window will make him calmer."
+principle: "Stay in, lock up, leave. Being right isn't worth getting hurt."

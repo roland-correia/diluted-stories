@@ -1,0 +1,21 @@
+set: trouble
+category: crashes
+order: 3
+minAge: 16
+title: "It wasn't your fault, was it?"
+topic: "After a bump"
+draft: false
+scene: road
+situation: "A car has hit yours at a junction. Nobody is hurt. The other driver says, \"Let's not tell the insurance. I'll give you £200.\""
+question: "What is the best call?"
+options:
+  - text: "Take a few photos, and say that you'll think about it."
+    call: okay
+    why: "The photos are a good move. Get their name, address, plate and insurer before they go."
+  - text: "Swap details, take photos, and tell your insurer."
+    call: best
+    why: "Damage that you can't see can cost thousands. Most policies also say you have to tell them about every crash."
+  - text: "Take the £200."
+    call: risky
+    why: "When the garage says £1,500, they'll be gone. You may also have broken the rules of your own policy."
+principle: "Names, plates, photos, insurer. Every time, however nice they are."

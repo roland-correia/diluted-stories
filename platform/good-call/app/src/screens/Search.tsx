@@ -1,5 +1,5 @@
 // The Search tab, as on the website (pages/search.astro and scripts/search.ts): every
-// module, article, scam and game, found by its words (lib/find.ts). A module is also found by
+// module, article, part of the garage, scam and game, found by its words (lib/find.ts). A module is also found by
 // its questions' titles, if they are written for this person's age, and by the words people
 // use for its subject (lib/also.ts). Nothing is sent anywhere, and past searches aren't kept or
 // shown: a phone can be shared. Until something is typed, every topic is there to open, under
@@ -18,9 +18,9 @@ import { useNav } from '../nav';
 import { useSpaces } from '../spaces';
 import { useTheme } from '../theme';
 import { Inset, T, Title, useRoom } from '../ui';
-import { also, articles, asks, channels, find, findable, HELP_NOW, IDEAS, needsHelp, OPENINGS, SCAM_GROUPS, scams, shelves, spaceOf, type Article, type Findable, type Game, type Scam } from '../website';
+import { also, articles, asks, channels, find, findable, HELP_NOW, IDEAS, needsHelp, OPENINGS, parts, SCAM_GROUPS, scams, shelves, spaceOf, type Article, type Findable, type Game, type Part, type Scam, bays } from '../website';
 
-type Entry = Findable & ({ kind: 'module'; item: LibraryModule } | { kind: 'article'; item: Article } | { kind: 'scam'; item: Scam } | { kind: 'game'; item: Game } | { kind: 'openings'; item: null });
+type Entry = Findable & ({ kind: 'module'; item: LibraryModule } | { kind: 'article'; item: Article } | { kind: 'part'; item: Part & { bay: string } } | { kind: 'scam'; item: Scam } | { kind: 'game'; item: Game } | { kind: 'openings'; item: null });
 
 /** What the search last held, so coming back from a result finds it as it was. */
 let lastQuery = '';
@@ -45,6 +45,7 @@ export function Search() {
           return { kind: 'module' as const, item: m, ...findable(`${m.name} ${group.name}`, m.full, m.blurb, group.full, spaceOf(m.space).name, also[m.key] ?? '', ...titles) };
         }),
       ...(shows('articles') ? read(articles).filter((a) => a.spaces.some(isOpen)) : []).map((a) => ({ kind: 'article' as const, item: a, ...findable(a.title, a.summary, ...a.parts.map((part) => part.heading), ...a.spaces.map((id) => spaceOf(id).name)) })),
+      ...(isOpen('driving') && shows('garage') ? parts : []).map((p) => ({ kind: 'part' as const, item: p, ...findable(p.name, p.also, 'car part') })),
       ...(isOpen('money') && shows('library') ? scams : []).map((s) => ({ kind: 'scam' as const, item: s, ...findable(s.name, s.also ?? '', SCAM_GROUPS[s.group], 'scam') })),
       ...open.flatMap((s) => gamesOf(s.id)).map((g) => ({ kind: 'game' as const, item: g, ...findable(g.name, g.blurb, g.why, spaceOf(g.space).name, ...Object.values(g.skills), 'game practice test') })),
     ];
@@ -58,6 +59,7 @@ export function Search() {
     openings: items.some((e) => e.kind === 'openings'),
     modules: items.flatMap((e) => (e.kind === 'module' ? [e.item] : [])),
     articles: items.flatMap((e) => (e.kind === 'article' ? [e.item] : [])),
+    parts: items.flatMap((e) => (e.kind === 'part' ? [e.item] : [])),
     scams: items.flatMap((e) => (e.kind === 'scam' ? [e.item] : [])),
     games: items.flatMap((e) => (e.kind === 'game' ? [e.item] : [])),
   };
@@ -111,18 +113,20 @@ export function Search() {
           ))}
         </Group>
       ) : null}
+      {results.parts.length ? (
+        <Group title={channels.garage.name}>
+          <View>
+            {results.parts.map((p) => (
+              <Line key={p.id} name={p.name} under={bays.find((bay) => bay.id === p.bay)!.name} onPress={() => nav.push({ name: 'space', id: 'driving', channel: 'garage', part: p.id })} />
+            ))}
+          </View>
+        </Group>
+      ) : null}
       {results.scams.length ? (
         <Group title="Scams">
           <View>
             {results.scams.map((s) => (
-              <Pressable key={s.id} accessibilityRole="button" accessibilityLabel={`${s.name}. ${SCAM_GROUPS[s.group]}`} onPress={() => nav.push({ name: 'space', id: 'money', channel: 'library', scam: s.id })} style={{ paddingVertical: 7, minHeight: 48 }}>
-                <T w={600} color={t.accent} lh={1.4} style={{ textDecorationLine: 'underline' }}>
-                  {s.name}
-                </T>
-                <T size="sm" color={t.muted}>
-                  {SCAM_GROUPS[s.group]}
-                </T>
-              </Pressable>
+              <Line key={s.id} name={s.name} under={SCAM_GROUPS[s.group]} onPress={() => nav.push({ name: 'space', id: 'money', channel: 'library', scam: s.id })} />
             ))}
           </View>
         </Group>
@@ -137,6 +141,21 @@ export function Search() {
       {count === 0 && !help ? <Explore /> : null}
       <Footer />
     </>
+  );
+}
+
+/** A result with no card of its own: its name, and where it is. */
+function Line({ name, under, onPress }: { name: string; under: string; onPress: () => void }) {
+  const t = useTheme();
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={`${name}. ${under}`} onPress={onPress} style={{ paddingVertical: 7, minHeight: 48 }}>
+      <T w={600} color={t.accent} lh={1.4} style={{ textDecorationLine: 'underline' }}>
+        {name}
+      </T>
+      <T size="sm" color={t.muted}>
+        {under}
+      </T>
+    </Pressable>
   );
 }
 

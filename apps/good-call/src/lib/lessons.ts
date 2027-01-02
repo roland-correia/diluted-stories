@@ -9,6 +9,8 @@
 // Keep every claim to what the evidence or the law supports, and describe nothing
 // in detail: these are read by people aged 13 and over.
 
+import { drivingLessons } from './driving/lessons';
+
 export interface LessonSection {
   heading: string;
   /** The ages this card is for, when the module teaches different ages differently. */
@@ -20,6 +22,8 @@ export interface LessonSection {
   /** Points with a bold lead-in: "Your brain is biased." then the rest. */
   points?: { term: string; text: string }[];
   items?: string[];
+  /** Pictures with a name and a few words each: signs, lights and crossings (src/lib/driving/pictures.ts). */
+  pictures?: { art: string; term: string; text: string }[];
   /** A self-check: the items get boxes to tick, kept on screen only. (With `points`, it changes nothing.) */
   ordered?: boolean;
   /** A line after the list. */
@@ -35,6 +39,7 @@ export interface Lesson {
 }
 
 export const lessons: Record<string, Lesson> = {
+  ...drivingLessons,
   // ---------------------------------------------------------------- scams (13+)
   'scams/tricks': {
     opener: [
@@ -1557,160 +1562,6 @@ export const lessons: Record<string, Lesson> = {
     habit: { name: 'Ask for less', text: "Every time I add a box for people to fill in, I'll ask if I really need it." },
   },
 
-  // ---------------------------------------------------------------- driving
-  'driving/learning': {
-    opener: ['You can apply for a provisional licence at 15 years and 9 months, and drive a car from 17.', 'The rules here are for England, Scotland and Wales. Northern Ireland has its own.'],
-    sections: [
-      {
-        heading: 'What it costs, and when',
-        table: {
-          head: ['Step', 'What to know'],
-          rows: [
-            ['Provisional licence', '£34 online at GOV.UK. From 15 years and 9 months.'],
-            ['Theory test', '£23. From your 17th birthday, or 16 if you get the higher rate of PIP for getting around.'],
-            ['Driving test', '£62 in the week. £75 in the evening or at the weekend.'],
-          ],
-        },
-        after: 'Book each one on GOV.UK yourself. Other sites can charge more for the same thing.',
-      },
-      {
-        heading: 'The theory test',
-        points: [
-          { term: 'Questions.', text: '50 of them, in 57 minutes. You need 43.' },
-          { term: 'Hazard clips.', text: '14 short films of a road. Press when something starts to become a danger. You need 44 out of 75.' },
-          { term: 'Both at once.', text: 'You have to pass the two together. Your pass lasts two years, so take your driving test before it runs out.' },
-          { term: 'Extra help.', text: 'You can ask for more time, or to have it read to you, when you book.' },
-        ],
-      },
-      {
-        heading: 'What the free one is for',
-        text: "GOV.UK has free mock tests, and three practice film clips. Our own games, Theory and Signs, are made from the Highway Code. We wrote the questions ourselves, so you won't meet the same ones in the test. That is the point: you have to know the rule, not the answer.",
-      },
-    ],
-    habit: { name: 'Ten a day', text: "I'll do ten theory questions on the days I have a spare five minutes, and read up on the ones I miss." },
-  },
-  'driving/speed': {
-    opener: ["You don't choose how long it takes to stop. You choose how fast you're going when you need to.", "It starts before you touch the brake. At 30 mph, you've gone two cars' lengths by the time you react."],
-    sections: [
-      {
-        heading: 'How far it takes to stop',
-        table: {
-          head: ['At', 'On a dry road'],
-          rows: [
-            ['20 mph', '12 metres. Three cars.'],
-            ['30 mph', '23 metres. Six cars.'],
-            ['40 mph', '36 metres. Nine cars.'],
-            ['60 mph', '73 metres. Eighteen cars.'],
-            ['70 mph', '96 metres. Twenty-four cars.'],
-          ],
-        },
-        after: "These are the Highway Code's typical distances. In the wet, at least double them. On ice, it can be ten times as far.",
-      },
-      {
-        heading: 'Keep your gap',
-        points: [
-          { term: 'Dry.', text: 'Two seconds. Count from when the car in front passes a sign.' },
-          { term: 'Wet.', text: 'Four seconds or more.' },
-          { term: 'Ice.', text: 'Up to ten times as much. Better still, go another day.' },
-        ],
-      },
-    ],
-    habit: { name: 'Count to two', text: "When I'm in a car, I'll pick a sign and count the gap to the one in front." },
-  },
-  'driving/others': {
-    opener: ['The person who can do the most harm has the most to look out for. It has been in the Highway Code since 2022.', 'A lorry looks out for a car, a car looks out for a bike, and a bike looks out for somebody walking.'],
-    sections: [
-      {
-        heading: 'How much room?',
-        table: {
-          head: ['You are passing', 'Leave'],
-          rows: [
-            ['Someone on a bike', 'At least 1.5 metres, at up to 30 mph. More if you are going faster.'],
-            ['A horse', 'At least 2 metres, at 10 mph or less. No horn.'],
-            ['Someone walking in the road', 'At least 2 metres, and go slowly.'],
-          ],
-        },
-      },
-      {
-        heading: 'If you are the one on foot or on a bike',
-        points: [
-          { term: 'Crossing a side road.', text: 'Drivers turning in should give way to you. Check that they have seen you.' },
-          { term: 'In the dark.', text: 'A white light at the front of your bike, and a red one at the back. It is the law.' },
-          { term: 'Near a lorry.', text: "If you can't see its mirrors, the driver can't see you. Don't go up the inside." },
-          { term: 'Getting out of a car.', text: 'Open the door with your far hand, so that you turn and look.' },
-        ],
-      },
-    ],
-    habit: { name: 'The far hand', text: "Every time I get out of a car, I'll open the door with the hand that's furthest from it." },
-  },
-  'driving/focus': {
-    opener: ["Most of driving is paying attention. Everything that takes it away counts, even if it's legal.", "You can help before you can drive. The person in the passenger seat changes how safe the car is."],
-    sections: [
-      {
-        heading: 'What takes it away',
-        points: [
-          { term: 'A phone in your hand.', text: "Against the law, even at the lights. It's six points and a £200 fine." },
-          { term: 'Hands-free.', text: 'Legal, and it still takes your mind off the road.' },
-          { term: 'Drink.', text: 'Any amount makes you slower. Scotland has a lower limit than England and Wales.' },
-          { term: 'Drugs, and some medicines.', text: 'Read the label, or ask a pharmacist.' },
-          { term: 'Being tired.', text: "If you're sleepy, stop somewhere safe. On long drives, take 15 minutes every two hours." },
-        ],
-      },
-      {
-        heading: 'What to say from the passenger seat',
-        items: ['"I\'ll read it to you."', '"Can we stop? I need the loo."', '"I feel sick. Could you slow down?"', '"I\'m going to get a lift with my dad."'],
-        after: 'You don\'t have to win an argument. You only have to get home.',
-      },
-    ],
-    habit: { name: 'Phone out of reach', text: "When I get in the front of a car, I'll offer to look after the driver's phone." },
-  },
-  'driving/breakdowns': {
-    opener: ['When a car stops somewhere it shouldn\'t, the people matter and the car doesn\'t.', 'Know what to do before you need it, because you won\'t be able to think.'],
-    sections: [
-      {
-        heading: 'If the car stops',
-        items: ['Get as far left as you can, and put the hazard lights on.', 'Everyone gets out by the side that is furthest from the traffic.', 'Stand well back, behind a barrier if there is one.', 'Ring for help. On a motorway, the orange phones tell them where you are.'],
-        ordered: true,
-        after: "On a fast road, if you can't get out safely, stay in with your seat belts on, and ring 999.",
-      },
-      {
-        heading: 'If someone is hurt',
-        points: [
-          { term: 'Keep it safe.', text: 'Hazard lights on. Ask people to turn off their engines, and not to smoke.' },
-          { term: 'Ring 999.', text: 'Say where you are, and how many people are hurt.' },
-          { term: 'Don\'t move them.', text: 'Only if they are in danger where they are. Leave a helmet on.' },
-          { term: 'Stay.', text: 'Talk to them until help comes.' },
-        ],
-      },
-    ],
-    habit: { name: 'Where would we stand?', text: "Next time I'm on a motorway, I'll look for where we'd wait if the car stopped." },
-  },
-  'driving/solo': {
-    opener: ['Passing means that you can drive safely. It doesn\'t mean that you\'re good at it yet.', 'As many as one new driver in five has some kind of crash in the first year. That gets better quickly, if you give it time.'],
-    sections: [
-      {
-        heading: 'Your first two years',
-        points: [
-          { term: 'Six points, and it\'s gone.', text: 'You lose your licence, and have to pass both tests again.' },
-          { term: 'A phone is six.', text: 'Once is enough.' },
-          { term: 'No insurance is six to eight.', text: "Check that you're covered before you borrow anyone's car." },
-        ],
-      },
-      {
-        heading: 'Give yourself a softer start',
-        table: {
-          head: ['For a while', 'Because'],
-          rows: [
-            ['One friend, not four', 'More people in the car means less of your mind on the road.'],
-            ['Home before midnight', 'The worst crashes with new drivers often happen between midnight and 6am.'],
-            ['Everyone wears a belt', 'Nearly three in ten of the young drivers who die in crashes are not wearing one.'],
-            ['One more lesson', 'Motorways, or the dark, with someone beside you who can teach.'],
-          ],
-        },
-      },
-    ],
-    habit: { name: 'Belts first', text: "I won't start the engine until I've seen that everyone has a belt on." },
-  },
   'influence/ads': {
     opener: ["Adverts used to have a jingle. Now they have your favourite creator's face.", "There's nothing wrong with being paid. You should be told, and told first."],
     sections: [

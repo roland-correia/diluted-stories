@@ -1,0 +1,21 @@
+set: learner
+category: licence
+order: 1
+minAge: 16
+title: "An expensive licence"
+topic: "Your provisional licence"
+draft: false
+scene: desk
+situation: "You want to learn to drive, and you need a provisional licence first. You search for one, and the site at the top asks for £49."
+question: "What is the best call?"
+options:
+  - text: "Pay the £49. It was at the top, so it must be the official one."
+    call: risky
+    why: "The ones at the top often paid to be there. Some only pass on a form that you could send yourself."
+  - text: "Leave it until you have booked a lesson."
+    call: okay
+    why: "It costs the same later, and you can't have a lesson until it has come in the post."
+  - text: "Apply on GOV.UK now, and read the Highway Code."
+    call: best
+    why: "It's £34 there, and you can apply from 15 years and 9 months. The Highway Code is free to read too, and the theory test is based on it."
+principle: "Go to GOV.UK yourself. Don't follow the first result."

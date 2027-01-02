@@ -35,10 +35,12 @@ test('both offer every choice', () => {
 });
 
 test('nothing on the website moves for ever, except while a voice gets ready', () => {
-  const css = ['global', 'spaces', 'games'].map((name) => read(`apps/good-call/src/styles/${name}.css`)).join('\n');
+  const css = readdirSync(new URL('../../../apps/good-call/src/styles', import.meta.url)).map((name) => read(`apps/good-call/src/styles/${name}`)).join('\n');
   const endless = css.split('\n').filter((line) => /animation[^;]*\binfinite\b/.test(line));
   assert.equal(endless.length, 1, endless.join('\n'));
   assert.match(endless[0], /\.listen\.preparing/);
+  const scripts = readdirSync(new URL('../../../apps/good-call/src/scripts', import.meta.url)).filter((name) => read(`apps/good-call/src/scripts/${name}`).match(/iterations:\s*Infinity/));
+  assert.deepEqual(scripts, []);
 });
 
 test('nothing in the app moves for ever either', () => {

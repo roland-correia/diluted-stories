@@ -1,0 +1,21 @@
+set: better
+category: trips
+order: 3
+minAge: 18
+title: "On the other side"
+topic: "Driving abroad"
+draft: false
+scene: road
+situation: "You're driving in Spain, where they drive on the right. You've been fine for two days. You pull out of a quiet petrol station early in the morning."
+question: "What is the best call?"
+options:
+  - text: "Just go. You're used to it now."
+    call: risky
+    why: "That's when old habits come back, and the first car you meet will be coming straight at you."
+  - text: "Say \"keep right\" before you move."
+    call: best
+    why: "Quiet roads catch people out, as there's nobody to copy. Most mistakes happen just after a stop."
+  - text: "Wait for another car, and follow it."
+    call: okay
+    why: "It helps, but early in the morning there may not be one. Have your own words ready."
+principle: "Every time you set off: which side?"

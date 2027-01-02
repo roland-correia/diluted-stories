@@ -1,0 +1,12 @@
+---
+// A picture made of layers, one over the other, some of which move (src/lib/driving/layers.ts).
+// src/scripts/layers.ts moves them.
+import { layerSvg, type Layer } from '../lib/driving/layers';
+
+interface Props {
+  layers: Layer[];
+}
+const { layers } = Astro.props;
+---
+
+<Fragment set:html={layers.map(layerSvg).join('')} />

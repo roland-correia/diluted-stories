@@ -1,0 +1,21 @@
+set: car
+category: costs
+order: 2
+minAge: 16
+title: "The car costs £1,200"
+topic: "What it really costs"
+draft: false
+scene: desk
+situation: "You've saved £1,300, and you've found a car for £1,200. You passed your test last week."
+question: "What is the best call?"
+options:
+  - text: "Keep the £100 for petrol."
+    call: okay
+    why: "Petrol is one of five bills. There's also insurance, tax, the MOT and repairs."
+  - text: "Get an insurance quote before you buy it."
+    call: best
+    why: "For a new driver, insurance can cost more than the car. A different model can be hundreds of pounds cheaper."
+  - text: "Buy it before it goes, and sort out the rest later."
+    call: risky
+    why: "You can't drive it home without insurance. You could be stuck with a car you can't use."
+principle: "Look up the insurance before you fall in love with the car."

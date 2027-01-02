@@ -1,0 +1,21 @@
+set: people
+category: giants
+order: 2
+minAge: 16
+title: "The bus wants to pull out"
+topic: "Buses"
+draft: false
+scene: road
+situation: "A bus is at a stop ahead. Its right light starts to flash. You could get past if you went a bit faster."
+question: "What is the best call?"
+options:
+  - text: "Speed up and get past."
+    call: risky
+    why: "You'd be going faster past the place where people step out without looking."
+  - text: "Carry on at the same speed."
+    call: okay
+    why: "If you're already beside it, yes. If you're behind it, you'd save a few seconds and hold up 40 people."
+  - text: "Slow down and let it out."
+    call: best
+    why: "It's carrying a lot of people, and it's what the Code asks for when it's safe. Look out for anyone crossing in front of it."
+principle: "Near a bus stop, expect feet."

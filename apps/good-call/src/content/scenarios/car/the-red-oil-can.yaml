@@ -1,0 +1,21 @@
+set: car
+category: warnings
+order: 1
+minAge: 16
+title: "A red oil can"
+topic: "Red lights"
+draft: false
+scene: road
+situation: "You're driving home. A red light comes on that looks like an oil can with a drip."
+question: "What is the best call?"
+options:
+  - text: "Carry on, and check it at home."
+    call: risky
+    why: "That could be the most expensive ten minutes of your year."
+  - text: "Stop as soon as it's safe, and turn off the engine."
+    call: best
+    why: "The engine may have no oil pressure. It can wreck itself in minutes, and a new one can cost more than the car is worth."
+  - text: "Drive straight to a garage, and take it slowly."
+    call: okay
+    why: "It's the right place, and it's too far. Get the car there on a truck."
+principle: "Red means stop. Amber means soon. Green or blue means it's on."

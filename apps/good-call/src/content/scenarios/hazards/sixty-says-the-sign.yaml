@@ -1,0 +1,21 @@
+set: hazards
+category: country
+order: 2
+minAge: 16
+title: "The sign says 60"
+topic: "Fast lanes, tight bends"
+draft: false
+scene: road
+situation: "A narrow, twisty country lane has a round white sign with a black stripe. That's 60 mph on this road. Your friend says you're going too slowly at 35."
+question: "What is the best call?"
+options:
+  - text: "Ask your friend to leave the driving to you."
+    call: okay
+    why: "Good. Say it once, kindly, and keep your eyes on the next bend."
+  - text: "Go up to 60. That's the limit."
+    call: risky
+    why: "There could be a tractor, a horse or a walker round any of those bends."
+  - text: "Stay at the speed that lets you stop in the road you can see."
+    call: best
+    why: "The sign is the most you're allowed, and not a target. More people die on country roads than on motorways."
+principle: "A limit tells you the most. The bend tells you how much."

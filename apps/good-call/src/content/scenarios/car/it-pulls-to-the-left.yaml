@@ -1,0 +1,21 @@
+set: car
+category: warnings
+order: 3
+minAge: 16
+title: "It pulls to the left"
+topic: "Brakes"
+draft: false
+scene: road
+situation: "Each time you brake, the car pulls to the left. It's been doing it since Monday."
+question: "What is the best call?"
+options:
+  - text: "Hold the wheel a bit to the right."
+    call: risky
+    why: "You've got used to a fault that gets worse. It won't be a bit when you brake hard."
+  - text: "Get it looked at before you drive it again."
+    call: best
+    why: "It's usually a brake fault, or a tyre with the wrong pressure. In an emergency stop, it could take you off the road."
+  - text: "Check the tyre pressures, and see if that helps."
+    call: okay
+    why: "That's the cheap answer, and it takes five minutes. If it still pulls, it's the brakes."
+principle: "Brakes should be firm, quiet and straight."

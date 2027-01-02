@@ -1,0 +1,21 @@
+set: learner
+category: theory
+order: 1
+minAge: 16
+title: "42 out of 50"
+topic: "The theory test"
+draft: false
+scene: desk
+situation: "You got 42 out of 50 in the theory test. The pass mark is 43. You did well on the hazard clips."
+question: "What is the best call?"
+options:
+  - text: "Work out which subjects let you down, practise those, then book."
+    call: best
+    why: "You only need one more, so don't spread yourself over everything. There's a free practice test on GOV.UK to check yourself with."
+  - text: "Book again for as soon as you can."
+    call: okay
+    why: "You can take it again after three working days. It's £23 each time, though, so spend the days on what caught you out."
+  - text: "Ask them to let you off. It's one mark, and you did well on the clips."
+    call: risky
+    why: "They can't. You have to pass both parts in the same test, so you'll take both of them again."
+principle: "Practise what you got wrong, not what you already know."

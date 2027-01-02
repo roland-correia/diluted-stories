@@ -1,0 +1,21 @@
+set: car
+category: loads
+order: 1
+minAge: 16
+title: "A box on the back seat"
+topic: "Loose things"
+draft: false
+scene: road
+situation: "You're helping a friend to move. There's a heavy box of books on the back seat, behind you."
+question: "What is the best call?"
+options:
+  - text: "Put a seat belt round it."
+    call: okay
+    why: "That helps if it won't fit in the boot. Heavy things are best low down, where they can't fly."
+  - text: "Leave it, as you're not going far."
+    call: risky
+    why: "A crash on a short trip hurts as much as one on a long trip."
+  - text: "Put it in the boot, low down, against the seats."
+    call: best
+    why: "In a crash, a loose box keeps going at the speed you were doing. It would hit you from behind."
+principle: "Anything loose in a car is something that can hit you."

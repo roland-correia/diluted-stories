@@ -1,0 +1,21 @@
+set: signs
+category: markings
+order: 2
+minAge: 16
+title: "The dashes get longer"
+topic: "Reading the road"
+draft: false
+scene: road
+situation: "The white dashes down the middle get longer, and the gaps between them get shorter."
+question: "What is the road telling you?"
+options:
+  - text: "It's just how they painted it."
+    call: risky
+    why: "It's done on purpose, and it's in the Highway Code."
+  - text: "You shouldn't overtake."
+    call: okay
+    why: "Often a good idea, but you're allowed to if you can see it's clear. The main message is to look for a hazard."
+  - text: "There's a hazard ahead."
+    call: best
+    why: "More paint means more care. It could be a bend, a junction or a hill."
+principle: "More paint, more danger."

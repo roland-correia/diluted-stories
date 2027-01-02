@@ -1,0 +1,21 @@
+set: hazards
+category: temper
+order: 2
+minAge: 16
+title: "You've just had a row"
+topic: "Driving while upset"
+draft: false
+scene: road
+situation: "You've had a big argument with your mum. You're shaking, and you've got the car keys in your hand."
+question: "What is the best call?"
+options:
+  - text: "Sit down for ten minutes before you go anywhere."
+    call: best
+    why: "Your body needs time to calm down, and it doesn't care that you're in a hurry. Until then, you'll see less and brake later."
+  - text: "Get in the car, and sit there until you feel like going."
+    call: okay
+    why: "Better than setting off. Leave the engine off, and only start it when your hands are still."
+  - text: "Drive around to calm down."
+    call: risky
+    why: "Lots of people do it. You'd be at your worst, doing the thing that needs you at your best."
+principle: "Calm first, then keys."
