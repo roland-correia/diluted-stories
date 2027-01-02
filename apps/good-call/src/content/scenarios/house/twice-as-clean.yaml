@@ -1,0 +1,21 @@
+set: house
+category: cleaning
+order: 1
+minAge: 13
+title: "Twice as clean"
+topic: "Mixing"
+draft: false
+scene: kitchen
+situation: "You've put bleach down the toilet, and it's still stained. Your friend says, \"Put some toilet cleaner in as well. It'll be twice as clean.\""
+question: "What is the best call?"
+options:
+  - text: "Open the window, and give the bleach a bit longer."
+    call: okay
+    why: "Fresh air's a good idea, and so is reading the label to see how long. The important thing is to add nothing to it."
+  - text: "Say no. Never add anything to bleach."
+    call: best
+    why: "Lots of toilet cleaners have acid in them, and bleach and acid make a poisonous gas called chlorine. Vinegar does it too."
+  - text: "Pour in a little, and hold your breath."
+    call: risky
+    why: "The gas doesn't need long, and you'll have to breathe before it's gone. It can hurt your lungs badly."
+principle: "One product at a time. Never mix."

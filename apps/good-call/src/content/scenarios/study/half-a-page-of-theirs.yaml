@@ -1,0 +1,21 @@
+set: study
+category: notes
+order: 3
+minAge: 13
+title: "Half a page of theirs"
+topic: "From a book"
+draft: false
+scene: desk
+situation: "You're taking notes from a book for a project. You look down, and you've copied out half a page, word for word."
+question: "What is the best call?"
+options:
+  - text: "Shut the book, and write down what it said."
+    call: best
+    why: "If you can say it without looking, you've understood it. Then open it again, and check what you missed."
+  - text: "Change a few of the words, and carry on."
+    call: risky
+    why: "It's still their sentence. If it ends up in your project it counts as copying, even by accident."
+  - text: "Put quotation marks around it, with the page number."
+    call: okay
+    why: "Now you'll know that the words aren't yours. You still haven't worked out what they mean, though."
+principle: "Book shut, pen out."

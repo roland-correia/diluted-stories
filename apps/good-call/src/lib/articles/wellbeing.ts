@@ -530,4 +530,180 @@ export const wellbeing: Article[] = [
     ],
     module: 'growing/skin',
   },
+  {
+    id: 'new-piercing',
+    icon: 'star',
+    title: 'A new piercing: what\'s normal, and what isn\'t',
+    summary: 'How to pick somebody safe, how to look after it, and the signs that mean you should ring 111.',
+    also: 'piercing pierced ear nose belly button infected infection earring jewellery',
+    spaces: ['wellbeing'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Before',
+        list: ['Go to somebody with a licence and plenty of experience. Never do it yourself, or let a friend.', 'Ask how long it takes to heal, and how to clean it.', 'Ask what could go wrong. Somebody good will tell you.'],
+      },
+      {
+        heading: 'The first few weeks',
+        text: ['It may be sore and itchy. The skin may look a bit red, or a little darker on dark skin. A pale liquid that dries into a crust is normal too.'],
+      },
+      {
+        heading: 'Every day',
+        list: ['Clean it twice a day. Soften any crust with warm, salty water.', 'Turn the jewellery gently while you clean it, and never when it\'s dry.', 'Dry it with a clean paper towel, not with a bath towel.', 'Don\'t pick at it, and don\'t go swimming for the first 24 hours.'],
+      },
+      {
+        heading: 'Get help today if',
+        list: ['It\'s swollen, hot, and getting more painful.', 'There\'s blood or pus.', 'You feel hot, cold or shivery.'],
+        after: 'Ring 111, or ask your GP for an urgent appointment. Leave the jewellery in, unless a doctor tells you to take it out.',
+      },
+    ],
+    sources: [
+      { name: 'NHS: Infected piercings', url: 'https://www.nhs.uk/conditions/infected-piercings/' },
+    ],
+    module: 'health/pharmacy',
+  },
+  {
+    id: 'your-back-hurts',
+    icon: 'person',
+    title: 'Your back hurts. Should you rest it?',
+    summary: 'Mostly, no. What helps, what to take, and the few signs that mean you need help straight away.',
+    also: 'back pain backache sore neck posture sitting desk slouching hunched stretches physio',
+    spaces: ['wellbeing'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Keep moving',
+        text: ['Back pain is very common, and it usually gets better within a few weeks. Staying in bed for a long time makes it worse. Carry on with your day as well as you can.'],
+      },
+      {
+        heading: 'What helps',
+        list: ['Walking, swimming, yoga or gentle stretches. Stop if it hurts more.', 'Something cold in a tea towel, for pain and swelling.', 'Something warm in a tea towel, for stiff muscles.', 'Get up and move if you\'ve been sitting for a long time.'],
+        after: 'Ibuprofen can help some people. Ask a pharmacist if it\'s right for you.',
+      },
+      {
+        heading: 'See a GP if',
+        list: ['It hasn\'t got better after a few weeks.', 'It stops you from doing everyday things.', 'It\'s worse at night, or it\'s high up, between your shoulders.'],
+        after: 'In many parts of England, you can ask to see a physio without going to your GP first.',
+      },
+      {
+        heading: 'Call 999 or go to A&E if',
+        list: ['Both legs hurt, tingle, or feel weak or numb.', 'You can\'t feel the skin around your bottom or between your legs.', 'You suddenly can\'t pee, or can\'t hold it in.', 'It started after a bad accident, or you have chest pain too.'],
+      },
+    ],
+    sources: [
+      { name: 'NHS: Back pain', url: 'https://www.nhs.uk/conditions/back-pain/' },
+    ],
+    module: 'body/moving',
+  },
+  {
+    id: 'eating-vegan',
+    icon: 'jar',
+    title: 'Going vegan: the five things to get right',
+    summary: 'You can get what your body needs without meat, milk or eggs. It takes a bit of planning, and one of them is hard to get from food.',
+    also: 'vegan veganism vegetarian plant based diet b12 iron protein calcium supplements meat free',
+    spaces: ['wellbeing', 'living'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'What to look out for',
+        list: ['B12: cereals and soya drinks with B12 added, yeast extract, or a supplement.', 'Iron: beans, lentils, wholemeal bread, dark green leaves and nuts.', 'Calcium: soya or oat drinks with calcium added, tofu, and bread.', 'Vitamin D: a daily supplement in autumn and winter. That one\'s for everybody, not only vegans.', 'Omega-3: walnuts, chia seeds, and rapeseed oil.'],
+        after: 'B12 is the hard one. There aren\'t many vegan foods with it, so you may need a supplement.',
+      },
+      {
+        heading: 'Two easy tricks',
+        text: ['Eat something with vitamin C at the same meal as your iron, such as peppers or an orange. And keep tea and coffee away from meals, because they make it harder to take the iron in.'],
+      },
+      {
+        heading: 'On a small budget',
+        text: ['Beans, lentils, rice, pasta and frozen vegetables are some of the cheapest things in the shop. The ready-made burgers aren\'t. Look for the word "fortified" on the packet: it means that vitamins have been added.'],
+      },
+      {
+        heading: 'If it stops being about food',
+        text: ['If you find that you\'re cutting out more and more, or eating has started to frighten you, tell somebody you trust or see a GP.'],
+      },
+    ],
+    sources: [
+      { name: 'NHS: The vegan diet', url: 'https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/the-vegan-diet/' },
+    ],
+    game: 'fridge',
+  },
+  {
+    id: 'bad-breath',
+    icon: 'tooth',
+    title: 'Worried about your breath? Most people can fix it at home',
+    summary: 'It\'s very common, and it\'s usually about your mouth, not your stomach. What to do every day, and when a dentist should look.',
+    also: 'bad breath smelly mouth halitosis mouthwash tongue',
+    spaces: ['wellbeing'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Every day',
+        list: ['Brush your teeth and gums twice, for two minutes, with fluoride toothpaste.', 'Clean between your teeth once, with floss or a tiny brush.', 'Clean your tongue, gently, with a tongue scraper.', 'Spit, and don\'t rinse with water straight after.'],
+      },
+      {
+        heading: 'What makes it worse',
+        list: ['Smoking.', 'Lots of alcohol, or lots of sugar.', 'Garlic, onion and spicy food. That wears off.', 'Going a long time without eating.'],
+        after: 'After a meal that smells, sugar-free gum or mints will help.',
+      },
+      {
+        heading: 'See a dentist if',
+        list: ['You\'ve done all this for a few weeks, and it hasn\'t gone away.', 'Your gums hurt, bleed or look swollen.', 'You have toothache, or an adult tooth is loose.'],
+      },
+      {
+        heading: 'If it\'s somebody else',
+        text: ['Tell them on their own, quietly and once: "I\'d want somebody to tell me, so..." Then change the subject. If you don\'t know them well, offer everybody some gum.'],
+      },
+    ],
+    sources: [
+      { name: 'NHS: Bad breath', url: 'https://www.nhs.uk/conditions/bad-breath/' },
+    ],
+    module: 'health/teeth',
+  },
+  {
+    id: 'hair-falling-out-or-flaking',
+    icon: 'spray',
+    title: 'Hair that falls out, or flakes: what\'s normal?',
+    summary: 'Losing up to 100 hairs a day is normal, and dandruff isn\'t from being dirty. What helps with both, and when to see a GP.',
+    also: 'hair loss balding bald thinning receding alopecia dandruff flakes itchy scalp shampoo',
+    spaces: ['wellbeing'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'How much is normal',
+        text: ['Between 50 and 100 hairs a day. You\'ll see them in the shower and on your pillow. You\'re always growing new ones.'],
+      },
+      {
+        heading: 'Why more might fall out',
+        list: ['Stress, or being ill.', 'Losing weight, or not getting enough iron.', 'It runs in the family. That kind usually stays.'],
+        after: 'After stress or an illness, it usually grows back.',
+      },
+      {
+        heading: 'Before you pay anybody',
+        text: ['See a GP first, before you go to a hair clinic or buy something online. Nothing works for everybody. The main treatments only work while you keep using them, and some aren\'t safe for women.'],
+      },
+      {
+        heading: 'White flakes',
+        text: ['That\'s dandruff. You can\'t catch it, and it isn\'t because you\'re dirty. Stress and cold weather can make it worse.', 'Look for a shampoo with ketoconazole, coal tar or salicylic acid in it, and use it for up to four weeks. A pharmacist can help you to choose.'],
+      },
+      {
+        heading: 'See a GP if',
+        list: ['You\'re worried about how much you\'re losing.', 'You\'ve used the shampoo for four weeks, and it hasn\'t worked.', 'Your scalp is red, swollen or very itchy.'],
+      },
+    ],
+    sources: [
+      { name: 'NHS: Hair loss', url: 'https://www.nhs.uk/conditions/hair-loss/' },
+      { name: 'NHS: Dandruff', url: 'https://www.nhs.uk/conditions/dandruff/' },
+    ],
+    module: 'growing/skin',
+  },
 ];

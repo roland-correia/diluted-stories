@@ -698,4 +698,97 @@ export const work: Article[] = [
     ],
     module: 'routes/choosing',
   },
+  {
+    id: 'ways-in-without-uni',
+    icon: 'steps',
+    title: 'Electrician, chef, soldier, police: ways in without uni',
+    summary: 'Six jobs that you can train for without going to university first, what you need to start, and what they pay.',
+    also: 'plumber electrician chef army soldier police officer paramedic trade trades no degree without uni college apprenticeship career',
+    spaces: ['work'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Plumber or electrician',
+        text: ['You can go to college first, or start with an apprenticeship and be paid while you learn. For an electrician\'s apprenticeship you usually need five GCSEs at grade 4 or above, with English and maths.', 'Pay: about £24,000 to £27,000 at the start, and up to £46,000 to £49,000 later.'],
+      },
+      {
+        heading: 'Chef',
+        text: ['You can go to college, do an apprenticeship, or start in a kitchen and work your way up. Expect evenings, weekends and bank holidays.', 'Pay: about £22,000 at the start, and up to £40,000.'],
+      },
+      {
+        heading: 'Soldier',
+        text: ['You can apply from 16, and you don\'t need any qualifications unless the role is a technical one. There\'s a two-day assessment, with a medical and a fitness test. Take your time over it: it\'s a big promise to make.', 'Pay: about £27,000 at the start, and up to £51,000.'],
+      },
+      {
+        heading: 'Police officer',
+        text: ['You can apply for a two-year programme without a degree. You usually need GCSEs in English and maths, and one or two A levels or the same level of something else. There are also cadets, from 13 to 18.', 'Pay: about £32,000 at the start, and up to £52,000.'],
+      },
+      {
+        heading: 'Paramedic',
+        text: ['This one does end in a degree. But you can do it as an apprenticeship, over three years, and be paid while you learn. You could also start as an ambulance care assistant, and train from there.', 'Pay: about £32,000 at the start, and up to £48,000.'],
+      },
+      {
+        heading: 'Check before you pay',
+        text: ['Before you sign up with a training firm, find out exactly what you\'d come out with. Then ring two employers, and ask if they\'d take it.'],
+        after: 'These are for England, and the pay is an average. It changes from place to place.',
+      },
+    ],
+    sources: [
+      { name: 'National Careers Service: Electrician', url: 'https://nationalcareers.service.gov.uk/job-profiles/electrician' },
+      { name: 'National Careers Service: Plumber', url: 'https://nationalcareers.service.gov.uk/job-profiles/plumber' },
+      { name: 'National Careers Service: Chef', url: 'https://nationalcareers.service.gov.uk/job-profiles/chef' },
+      { name: 'National Careers Service: Soldier', url: 'https://nationalcareers.service.gov.uk/job-profiles/soldier' },
+      { name: 'National Careers Service: Police officer', url: 'https://nationalcareers.service.gov.uk/job-profiles/police-officer' },
+      { name: 'National Careers Service: Paramedic', url: 'https://nationalcareers.service.gov.uk/job-profiles/paramedic' },
+    ],
+    module: 'routes/apprenticeships',
+  },
+  {
+    id: 'something-wrong-at-work',
+    icon: 'warning',
+    title: 'You\'ve seen something wrong at work. Who do you tell?',
+    summary: 'Fraud, danger, or a cover-up. The law can protect you if you report it in the right place, and there\'s free advice before you do.',
+    also: 'whistleblowing whistleblower report employer fraud unsafe cover up illegal nda',
+    spaces: ['work'],
+    minAge: 16,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'It has a name',
+        text: ['It\'s called whistleblowing: telling somebody that something at work is illegal or dangerous, when it affects other people too. In the UK, your employer isn\'t allowed to punish you for it.'],
+      },
+      {
+        heading: 'What counts',
+        list: ['A crime, such as fraud.', 'Somebody\'s health or safety is in danger.', 'Harm to the environment.', 'Sexual harassment.', 'Somebody\'s covering it up.'],
+        after: 'If it\'s about how you are treated yourself, that\'s usually a grievance, which is a different thing.',
+      },
+      {
+        heading: 'Who to tell',
+        list: ['Your employer. Ask if there\'s a whistleblowing policy.', 'Or the right official body. For a care home, for example, it\'s the Care Quality Commission.', 'Talk to a lawyer or a charity first, if you aren\'t sure.'],
+        after: 'Going to the media first can lose you the law\'s protection.',
+      },
+      {
+        heading: 'Write it down',
+        text: ['What you saw, when, and who was there. Keep to what you know. You can ask them to keep your name private, but say so at the start.'],
+      },
+      {
+        heading: 'Did they tell you to sign something?',
+        text: ['A contract that says "you can\'t talk about this" can\'t stop you from reporting wrongdoing to the right place.'],
+      },
+      {
+        heading: 'Free advice',
+        text: ['The charity Protect helps people to decide what to do, before they do it. Acas can help if you\'re treated badly afterwards.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Whistleblowing for employees', url: 'https://www.gov.uk/whistleblowing' },
+      { name: 'GOV.UK: Who to tell, and what to expect', url: 'https://www.gov.uk/whistleblowing/who-to-tell-what-to-expect' },
+      { name: 'Acas: Whistleblowing at work', url: 'https://www.acas.org.uk/whistleblowing-at-work' },
+      { name: 'Acas: Non-disclosure agreements', url: 'https://www.acas.org.uk/non-disclosure-agreements' },
+    ],
+    module: 'rights/contracts',
+  },
 ];

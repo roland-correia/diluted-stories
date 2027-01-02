@@ -237,4 +237,58 @@ export const careerLessons: Record<string, Lesson> = {
     ],
     habit: { name: 'Sleep on it', text: 'I won\'t quit on a bad day. If I still want to go in the morning, I\'ll go properly.' },
   },
+
+  // -------------------------------------------------------------- study
+  // From Cornell University's Learning Strategies Center and the writing centre at the University
+  // of North Carolina, read on 2 January 2027.
+  'study/notes': {
+    opener: ['Notes are for thinking, not for copying.', 'Good notes are the ones that you can use later.'],
+    sections: [
+      {
+        heading: 'Three parts to a page',
+        points: [
+          { term: 'On the right.', text: 'The main ideas, in your own words. Leave gaps.' },
+          { term: 'On the left.', text: 'Questions, added after the lesson. What might a test ask?' },
+          { term: 'At the bottom.', text: 'One line: what was it all about?' },
+        ],
+        after: 'It\'s called the Cornell method. To revise, cover the right side, and answer the questions on the left.',
+      },
+      {
+        heading: 'When it\'s going too fast',
+        items: ['Missed a word? Leave a gap and a question mark.', 'Use your own short forms, and always the same ones.', 'Ask if the slides will be online.'],
+      },
+      {
+        heading: 'If writing\'s hard',
+        text: 'Type, draw, or ask if you can record it. There\'s no right way for notes to look.',
+      },
+    ],
+    habit: { name: 'The same day', text: 'After a lesson, I\'ll spend five minutes on my notes that same day.' },
+  },
+  'study/essays': {
+    opener: ['When an essay won\'t start, it\'s often because you don\'t know what you want to say yet.', 'So sort that out first.'],
+    sections: [
+      {
+        heading: 'In this order',
+        ordered: true,
+        items: ['Read the question twice. What does it ask you to do?', 'Answer it in one sentence.', 'List three or four points that back up your answer.', 'Write a paragraph for each: the point, the proof, and why it matters.', 'Now write the start and the end.'],
+      },
+      {
+        heading: 'Is it copying?',
+        table: {
+          head: ['You', 'Is it OK?'],
+          rows: [
+            ['Use their exact words, in quotation marks, with their name', 'Yes, for a line or two.'],
+            ['Put their idea in your words, and say whose it is', 'Yes.'],
+            ['Change a few of their words', 'No. It\'s still their sentence.'],
+            ['Let AI write it', 'Only if your school or uni says so.'],
+          ],
+        },
+      },
+      {
+        heading: 'Say where it\'s from',
+        text: 'As you go, save who said it, when, and the link or the page. Your school or uni will tell you how to set it out.',
+      },
+    ],
+    habit: { name: 'Save the link', text: 'When I use a fact, I\'ll save where it came from before I write another word.' },
+  },
 };

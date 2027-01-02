@@ -1,0 +1,21 @@
+set: house
+category: pests
+order: 3
+minAge: 13
+title: "Free, please take"
+topic: "Second-hand"
+draft: false
+scene: street
+situation: "There's a sofa on the pavement with a note on it: \"Free, please take!\" You need one, and it looks fine."
+question: "What is the best call?"
+options:
+  - text: "Take it home, and give it a clean when you get there."
+    call: risky
+    why: "By then it's too late. Whatever's in it is in your home too, and a wipe won't shift it."
+  - text: "Ask the person who's giving it away why they don't want it."
+    call: okay
+    why: "It's a good question, and most people will tell you. They may not know what's living in it, though, so look as well."
+  - text: "Take a torch, and look in every seam before it goes indoors."
+    call: best
+    why: "Bedbugs hide in the folds, and they're very hard to get rid of. Look for brown spots, and for insects about 5 mm long."
+principle: "Look before it comes through the door."

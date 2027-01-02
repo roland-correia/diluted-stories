@@ -1,0 +1,21 @@
+set: brains
+category: answers
+order: 1
+minAge: 13
+title: "Everyone's a bit like that"
+topic: "Being believed"
+draft: false
+scene: kitchen
+situation: "You tell your mum that you think you're autistic. \"Everyone's a bit like that,\" she says, and carries on cooking."
+question: "What is the best call?"
+options:
+  - text: "Talk to the person at school who sorts out extra support, and leave Mum out of it."
+    call: okay
+    why: "They can help you at school, and get things started. It's easier with somebody at home on your side, so try her again too."
+  - text: "Show her three things that are hard for you, and ask her to come to the GP."
+    call: best
+    why: "Examples are harder to brush off than one word. And a specialist may want to hear from somebody who's known you since you were small."
+  - text: "Drop it. She'd have noticed by now."
+    call: risky
+    why: "Not always. Some people learn to hide the signs so well that they don't know they're doing it."
+principle: "You're the one who knows what it's like. Bring examples."

@@ -1,0 +1,21 @@
+set: study
+category: essays
+order: 3
+minAge: 13
+title: "Just swap some words"
+topic: "Copying"
+draft: false
+scene: school
+situation: "A friend shows you how they write essays. \"Copy a paragraph, and swap some of the words. Nobody can tell.\""
+question: "What is the best call?"
+options:
+  - text: "Try it, just for tonight."
+    call: risky
+    why: "It's still copying, even with the words changed. Schools and unis look for it, and you could lose all of your marks."
+  - text: "Use their exact words in quotation marks, and say who they're from."
+    call: okay
+    why: "That's allowed, for a line or two. But a whole essay of it doesn't show what you think."
+  - text: "Read it, put it away, and say it your own way. Then say who said it first."
+    call: best
+    why: "Now you're showing that you understand it, and that's what the marks are for. It's fair to whoever did the work, too."
+principle: "Your words. Their name."

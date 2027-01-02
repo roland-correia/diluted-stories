@@ -1,0 +1,21 @@
+set: brains
+category: support
+order: 1
+minAge: 13
+title: "Nobody's noticed"
+topic: "At school"
+draft: false
+scene: school
+situation: "When a teacher says three things at once, you lose the first two. You get by, so nobody at school has noticed."
+question: "What is the best call?"
+options:
+  - text: "Wait for somebody to spot it."
+    call: risky
+    why: "If you're quiet and you get by, they may never. That doesn't mean that nothing's hard."
+  - text: "Ask to see the SENCO, and say what would help."
+    call: best
+    why: "It's their job to sort out support, and nearly every school in England has one. You don't need a diagnosis. You need an example or two."
+  - text: "Tell the teacher you get on with best."
+    call: okay
+    why: "It's a great first step. Ask them to pass it on, so that it gets to the person who can set things up."
+principle: "Say what's hard, and one thing that would help."

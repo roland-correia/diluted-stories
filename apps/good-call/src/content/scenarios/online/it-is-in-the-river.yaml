@@ -1,0 +1,21 @@
+set: online
+category: accounts
+order: 3
+minAge: 13
+title: "It's in the river"
+topic: "Losing your phone"
+draft: false
+scene: park
+situation: "Your phone has just gone in the river. Your codes, your photos and your way into everything were on it."
+question: "What would have helped you most?"
+options:
+  - text: "Backup codes and a second email address, set up before."
+    call: best
+    why: "They let you back in without the old phone. It takes ten minutes, and you could do it tonight."
+  - text: "A photo of all your passwords, kept somewhere safe on your phone."
+    call: risky
+    why: "They'd be in the river too. And if somebody had stolen it, they'd have had the lot."
+  - text: "A copy of your photos online."
+    call: okay
+    why: "You'd still have your pictures, and that matters. But with no way to prove who you are, you could be locked out of the rest."
+principle: "Set up a spare way in while you've still got the first one."

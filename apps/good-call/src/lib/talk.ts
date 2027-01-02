@@ -22,6 +22,7 @@ export const talk: Record<string, string> = {
   'online/nudes': 'What do you think the law says about nudes under 18? Would you know where to get one taken down?',
   'online/feeds': 'Which accounts make you feel better after scrolling, and which make you feel worse?',
   'online/fakes': 'Could you tell if a video or voice note was fake? What would you look for?',
+  'online/accounts': 'If you lost your phone tonight, what would you be locked out of? How would you get back in?',
 
   'respect/harassment': 'When does a comment about how someone looks stop being a compliment?',
   'respect/bullying': 'If it happened to a friend, who here would you want them to tell, and why that person?',

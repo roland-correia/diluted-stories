@@ -16,6 +16,7 @@ import { livingLessons } from './living/lessons';
 import { moneyLessons } from './money/lessons';
 import { relationshipsLessons } from './relationships/lessons';
 import { skillsLessons } from './skills/lessons';
+import { brainsLessons } from './wellbeing/brains';
 import { wellbeingLessons } from './wellbeing/lessons';
 
 export interface LessonSection {
@@ -54,6 +55,7 @@ export const lessons: Record<string, Lesson> = {
   ...relationshipsLessons,
   ...skillsLessons,
   ...wellbeingLessons,
+  ...brainsLessons,
   // ---------------------------------------------------------------- scams (13+)
   'scams/tricks': {
     opener: [

@@ -1,0 +1,21 @@
+set: house
+category: cleaning
+order: 2
+minAge: 13
+title: "The lemonade bottle"
+topic: "Storing things"
+draft: false
+scene: kitchen
+situation: "You've got half a big tub of oven cleaner left, and it won't fit under the sink. There's an empty lemonade bottle next to it."
+question: "What is the best call?"
+options:
+  - text: "Keep it in its own tub, somewhere high up."
+    call: best
+    why: "The label says what it is, and what to do if something goes wrong. And nobody will think that it's a drink."
+  - text: "Offer what's left to a neighbour, in its own tub."
+    call: okay
+    why: "That's a good way to use it up, and the label goes with it. Keep it high up until then."
+  - text: "Pour it into the bottle, and write OVEN on the side."
+    call: risky
+    why: "Somebody who's thirsty, or too young to read, sees lemonade. People have been badly hurt like this."
+principle: "It stays in the tub that it came in."

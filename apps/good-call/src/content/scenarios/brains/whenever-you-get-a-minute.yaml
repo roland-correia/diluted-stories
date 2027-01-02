@@ -1,0 +1,21 @@
+set: brains
+category: autism
+order: 3
+minAge: 16
+title: "Whenever you get a minute"
+topic: "Saying what you mean"
+draft: false
+scene: office
+situation: "You're autistic. On Monday your manager said, \"Do this whenever you get a minute.\" It's Wednesday, and she's cross that it isn't done."
+question: "What is the best call?"
+options:
+  - text: "From now on, drop everything else the second that she asks you for something."
+    call: risky
+    why: "You'd leave more important things half done, and wear yourself out. The problem was her words, not your work."
+  - text: "Say sorry, and do it now."
+    call: okay
+    why: "That sorts out today. But the next time she says \"whenever\", you'll be guessing again."
+  - text: "Say that you weren't sure when she needed it, and ask for a day next time."
+    call: best
+    why: "You did what she told you to. \"By Tuesday at noon\" is clearer for everybody, and it's easy for her to say."
+principle: "Not clear? Ask for the day, the time, and what \"done\" looks like."

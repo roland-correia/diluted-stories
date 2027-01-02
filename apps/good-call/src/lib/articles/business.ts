@@ -387,4 +387,43 @@ export const business: Article[] = [
     module: 'lasting/setbacks',
     game: 'founder',
   },
+  {
+    id: 'your-first-client',
+    icon: 'hand',
+    title: 'Your first paid job for a client',
+    summary: 'Somebody wants to pay you for a logo, a video or a website. What to agree first, what goes on the bill, and what to do if they pay late.',
+    also: 'freelance freelancer freelancing client gig commission self employed invoice late payment youtuber streamer designer editor',
+    spaces: ['business', 'work'],
+    minAge: 16,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Before you start',
+        text: ['Write it down, even for a friend. An email is enough:'],
+        list: ['What you\'ll make, and when it\'ll be ready.', 'How many changes they can ask for.', 'The price, and the day that they\'ll pay.', 'What happens if they change their mind.'],
+        after: 'On a bigger job, ask for some of the money before you start.',
+      },
+      {
+        heading: 'The bill',
+        text: ['It\'s called an invoice. Put these on it:'],
+        list: ['The word "invoice", and a number of its own.', 'Your name and address, and theirs.', 'What you did, and when.', 'The date, and the total.'],
+        after: 'Add how to pay you, and by when. Keep a copy of every one.',
+      },
+      {
+        heading: 'If they pay late',
+        text: ['Send a friendly reminder first. Most late bills are just forgotten.', 'If the client is a business, and you didn\'t agree a date, the payment is late after 30 days. In the UK you can then add interest: 8%, plus the Bank of England\'s rate.'],
+      },
+      {
+        heading: 'Tell the tax office?',
+        text: ['You can start straight away. But if you earn more than £1,000 from your own work in a tax year, you have to register with HMRC. The year runs from 6 April to 5 April. That\'s what comes in, before you take off any costs.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Become a sole trader', url: 'https://www.gov.uk/become-sole-trader' },
+      { name: 'GOV.UK: What an invoice must include', url: 'https://www.gov.uk/invoicing-and-taking-payment-from-customers/invoices-what-they-must-include' },
+      { name: 'GOV.UK: Late payments between businesses', url: 'https://www.gov.uk/late-commercial-payments-interest-debt-recovery' },
+    ],
+    module: 'starting/pricing',
+  },
 ];

@@ -1,0 +1,21 @@
+set: house
+category: cleaning
+order: 3
+minAge: 13
+title: "A splash in his eye"
+topic: "Accidents"
+draft: false
+scene: kitchen
+situation: "You're cleaning with a friend, and some bleach splashes into his eye."
+question: "What is the best call?"
+options:
+  - text: "Rinse it with lukewarm water, and call 999."
+    call: best
+    why: "Keep rinsing it until help comes. If he wears contact lenses, take them out first."
+  - text: "Let him rub it, and look for some eye drops."
+    call: risky
+    why: "Rubbing can do more harm, and a few drops won't wash it out. It needs a lot of water, for a long time."
+  - text: "Rinse it well, and see how it feels in an hour."
+    call: okay
+    why: "Rinsing's right. But bleach can damage an eye, so he needs help now, even if it starts to feel better."
+principle: "Water first. Keep going. Call 999."

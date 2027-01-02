@@ -321,6 +321,7 @@ export const living: Article[] = [
     icon: 'tag',
     title: 'Laundry, without the disasters: how to read the label',
     summary: 'Five small pictures tell you everything. Learn them once, and nothing will shrink, or turn pink, again.',
+    also: 'washing machine clothes wash tumble dryer shrink',
     spaces: ['living'],
     minAge: 13,
     published: day,
@@ -614,5 +615,43 @@ export const living: Article[] = [
       { name: 'GOV.UK: Resolving neighbour disputes', url: 'https://www.gov.uk/how-to-resolve-neighbour-disputes' },
     ],
     module: 'renting/living',
+  },
+  {
+    id: 'three-small-jobs',
+    icon: 'mend',
+    title: 'Three small jobs that nobody showed you',
+    summary: 'A light bulb, a blocked sink and a shirt for an interview. Each takes about ten minutes, and you don\'t have to be handy.',
+    also: 'change light bulb lightbulb unblock blocked sink plunger drain iron ironing shirt creases diy',
+    spaces: ['living'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Change a light bulb',
+        list: ['Turn the power off. At the fuse box is safest. If it\'s a lamp, pull the plug out.', 'Wait until the old bulb is cold.', 'Stand on a steady stepladder, not on a chair.', 'Two little pins on the bulb? Push it in, turn it to the left, and it comes out. Like a screw? Just turn it to the left.', 'Put the new one in, turn it to the right, and put the power back on.'],
+        after: 'Take the old one to the shop with you, so that you buy the same kind.',
+      },
+      {
+        heading: 'Unblock a sink',
+        list: ['Scoop most of the water out.', 'Pour in hot water. Not boiling, because that can damage plastic pipes.', 'Still blocked? Put a plunger over the hole, and push it up and down five to ten times.', 'Pour in more hot water, and see if it drains.'],
+        after: 'If you use a drain cleaner, read the label, and never mix it with anything else. If you rent, and none of this works, tell your landlord.',
+      },
+      {
+        heading: 'Iron a shirt',
+        list: ['Look at the label. If you aren\'t sure, start with a cool iron.', 'Collar first, and the underside before the top.', 'Then the shoulders, the cuffs and the sleeves.', 'The front and the back last. Go around the buttons, not over them.', 'Hang it up straight away, and unplug the iron.'],
+        after: 'Is there a stain? Don\'t iron over it. The heat can make it stay.',
+      },
+      {
+        heading: 'When to stop',
+        text: ['Call somebody who knows what they\'re doing if a light sparks or smells of burning, if water is coming through a ceiling, or if anything to do with gas is wrong.'],
+      },
+    ],
+    sources: [
+      { name: 'Home Group: How to change a light bulb', url: 'https://www.homegroup.org.uk/manage-my-home/renters/maintenance-and-repairs/diy-and-how-to-guides/how-to-change-a-standard-lightbulb' },
+      { name: 'WaterSafe: How to unblock a sink', url: 'https://www.watersafe.org.uk/advice/common_plumbing_questions1/drainage/how-to-unblock-sink/' },
+      { name: 'Moss: How to iron your shirt', url: 'https://help.moss.co.uk/support/solutions/articles/77000577988-how-to-iron-your-shirt' },
+    ],
+    module: 'house/cleaning',
   },
 ];

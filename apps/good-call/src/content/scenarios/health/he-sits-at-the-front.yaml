@@ -1,0 +1,21 @@
+set: health
+category: senses
+order: 2
+minAge: 13
+title: "He sits at the front now"
+topic: "Eye tests"
+draft: false
+scene: living
+situation: "Your brother's 12. He sits at the front of the class now, he squints at the TV, and he keeps getting headaches."
+question: "What is the best call?"
+options:
+  - text: "Ask his teachers to print things bigger for him."
+    call: okay
+    why: "It'll help today. But nobody knows why it's blurry until somebody looks at his eyes."
+  - text: "Let him try your old glasses, and see if they make any difference."
+    call: risky
+    why: "They were made for your eyes, not his. He might see a little better, and then nobody would find out what he needs."
+  - text: "Help him to book an eye test. It won't cost him anything."
+    call: best
+    why: "In the UK, they're free for anyone under 16. In England, they're free at 16, 17 and 18 too, if you're in full-time education."
+principle: "Blurry? Get them tested."

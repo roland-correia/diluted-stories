@@ -1,0 +1,21 @@
+set: house
+category: pests
+order: 2
+minAge: 16
+title: "Scratching at night"
+topic: "Mice"
+draft: false
+scene: kitchen
+situation: "You rent a flat. There are droppings behind the cooker and a hole next to a pipe, and at night you can hear scratching."
+question: "What is the best call?"
+options:
+  - text: "Put your food in tubs, and buy some traps."
+    call: okay
+    why: "Both of them help. But as long as there's a hole, more mice will come in through it."
+  - text: "Stop paying the rent until they're gone."
+    call: risky
+    why: "You could lose your home that way. If your landlord does nothing, complain to the council instead."
+  - text: "Write to your landlord today, and send photos of the hole."
+    call: best
+    why: "If they're getting in through something broken, your landlord has to mend it, and deal with the mice. In England, you shouldn't have to pay."
+principle: "Find out how they get in, and who has to mend it."

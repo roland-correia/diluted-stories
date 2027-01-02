@@ -1,0 +1,21 @@
+set: study
+category: notes
+order: 2
+minAge: 13
+title: "But not if cold"
+topic: "After class"
+draft: false
+scene: desk
+situation: "You open your notes from three weeks ago. They say, \"IMPORTANT!! See p. 4, BUT not if cold.\" You've no idea what it means."
+question: "What is the best call?"
+options:
+  - text: "From now on, go over your notes the same day, and fill in the gaps."
+    call: best
+    why: "While it's fresh, five minutes will turn a scribble into a sentence. After three weeks, it's a guess."
+  - text: "Ask a friend what it was about."
+    call: okay
+    why: "That fixes this page. But next month you'll be asking about the next one."
+  - text: "Copy all of your notes out again, neatly."
+    call: risky
+    why: "They'll look lovely, and they'll say the same thing. Copying feels like work, but you don't have to think."
+principle: "Five minutes today beats an hour next month."

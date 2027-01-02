@@ -17,6 +17,7 @@ import { livingTakeaways } from './living/takeaways';
 import { moneyTakeaways } from './money/takeaways';
 import { relationshipsTakeaways } from './relationships/takeaways';
 import { skillsTakeaways } from './skills/takeaways';
+import { brainsTakeaways } from './wellbeing/brains';
 import { wellbeingTakeaways } from './wellbeing/takeaways';
 import type { SetId } from './site';
 
@@ -50,6 +51,7 @@ export const takeaways: Record<string, Takeaways> = {
   ...relationshipsTakeaways,
   ...skillsTakeaways,
   ...wellbeingTakeaways,
+  ...brainsTakeaways,
   'consent/touch': {
     words: [
       { term: 'Bodily autonomy', meaning: 'The right to decide what happens to your own body, including who touches it and how.' },

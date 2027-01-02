@@ -1,0 +1,21 @@
+set: brains
+category: support
+order: 3
+minAge: 16
+title: "Next to the printer"
+topic: "At work"
+draft: false
+scene: office
+situation: "You have ADHD. At your new job you sit between the door and the printer, and you can't finish a thing."
+question: "What is the best call?"
+options:
+  - text: "Take it home with you, and finish it in the evening when it's quiet."
+    call: risky
+    why: "That's working for nothing, and it hides the problem. By Friday you'll be too tired to do either well."
+  - text: "Wear headphones, if they let you."
+    call: okay
+    why: "They could help a lot. It's still the noisiest desk in the room, though, and somebody could just move you."
+  - text: "Ask for a quieter desk, and for your jobs in writing."
+    call: best
+    why: "Both are ordinary things to ask for. An employer has to make reasonable changes for disabled workers, and ADHD can count."
+principle: "Small changes are normal. Ask early."

@@ -1,0 +1,21 @@
+set: brains
+category: dyslexia
+order: 2
+minAge: 13
+title: "Forty pages by Friday"
+topic: "A lot to read"
+draft: false
+scene: desk
+situation: "You're dyslexic, and you've got 40 pages to read by Friday. You've read the first one three times, and it still hasn't gone in."
+question: "What is the best call?"
+options:
+  - text: "Get your phone or computer to read it to you while you follow."
+    call: best
+    why: "Most of them can, and it's free: look under \"accessibility\". You can slow it down, stop, and hear a line again."
+  - text: "Ask a friend to tell you what it says."
+    call: okay
+    why: "That's good for the main idea. You'd miss the details, though, and you'd need your friend every time."
+  - text: "Keep going until it sinks in."
+    call: risky
+    why: "Doing more of what isn't working will only tire you out. Reading a lot takes more out of you when you're dyslexic."
+principle: "Listening counts as reading."

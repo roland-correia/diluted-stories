@@ -760,4 +760,43 @@ export const money: Article[] = [
     module: 'arriving/bills',
     game: 'deals',
   },
+  {
+    id: 'scholarships-and-bursaries',
+    icon: 'grow',
+    title: 'Money for uni that you don\'t pay back',
+    summary: 'Scholarships, bursaries, grants and hardship funds: who they\'re for, where to look, and what to check before you apply.',
+    also: 'scholarship bursary grant hardship fund free money university college funding fees',
+    spaces: ['money', 'work'],
+    minAge: 16,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Four names for it',
+        list: ['Scholarship: often for good grades, sport or music.', 'Bursary: often for people whose family doesn\'t have much, or who\'ve had a harder start.', 'Grant: often from a charity, for something in particular.', 'Hardship fund: for when you\'re already at uni, and the money runs out.'],
+        after: 'People mix these words up, so read what each one is for. You don\'t usually pay any of them back. Check with a hardship fund, though: now and then it\'s a loan.',
+      },
+      {
+        heading: 'Where to look',
+        list: ['The uni\'s own website. Each one has its own money, and its own rules.', 'The search on the UCAS website.', 'The student support team. Ask them, "What could I apply for?"'],
+      },
+      {
+        heading: 'It isn\'t only for top grades',
+        text: ['There\'s money for students who\'ve been in care, who are disabled, who have children, or whose family doesn\'t have much. There\'s more for some subjects, such as nursing and social work. Many students never apply.'],
+      },
+      {
+        heading: 'Before you spend an evening on it',
+        list: ['Am I the kind of person it\'s for?', 'How much is it, and is it every year or only once?', 'When does it close?', 'What do they want: a form, an essay, an interview?', 'Would I have to do anything in return?'],
+      },
+      {
+        heading: 'If somebody asks you for money',
+        text: ['Be careful if you have to pay to apply. And if a message says that you\'ve won one that you never applied for, and asks for a fee or your bank details, it\'s a scam.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Extra money from your university or college', url: 'https://www.gov.uk/extra-money-pay-university' },
+      { name: 'UCAS: Scholarships, grants and bursaries', url: 'https://www.ucas.com/money-and-student-life/money/scholarships-grants-and-bursaries' },
+    ],
+    module: 'routes/university',
+  },
 ];

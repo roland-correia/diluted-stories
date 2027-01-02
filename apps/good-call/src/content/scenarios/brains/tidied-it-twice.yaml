@@ -1,0 +1,21 @@
+set: brains
+category: adhd
+order: 1
+minAge: 13
+title: "Tidied it twice"
+topic: "Getting started"
+draft: false
+scene: desk
+situation: "You have ADHD. You sat down an hour ago to write an essay. So far you've tidied your desk, twice, and written nothing."
+question: "What is the best call?"
+options:
+  - text: "Ask a friend to come and sit with you while you both work."
+    call: okay
+    why: "Lots of people with ADHD say that company helps. You'll still need a first step, so pick one before they arrive."
+  - text: "Write one bad sentence, with a timer on for 15 minutes."
+    call: best
+    why: "Starting's often the hard part, so make it tiny. Short slots with a break after each are easier to hold on to than a whole evening."
+  - text: "Wait for the panic. You always get it done at midnight."
+    call: risky
+    why: "Sometimes that works. It costs you sleep, though, and it's harder to focus when you're tired."
+principle: "Can't start? Make the first step smaller. Then smaller again."
