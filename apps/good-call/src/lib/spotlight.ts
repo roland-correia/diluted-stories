@@ -28,6 +28,8 @@ export interface Pick {
   added?: string;
   opens?: string;
   closes?: string;
+  /** A game whose card would say too much about whoever has it on their phone. */
+  quiet?: true;
 }
 export interface Picks {
   articles: Pick[];
@@ -44,7 +46,7 @@ export interface Card extends Pick {
 export const featured = (a: Article): boolean => !a.quiet && !(a.module && isPrivate(a.module));
 
 export const article = (a: Article, minutes: number, icon: string): Pick => ({ id: a.id, title: a.title, note: `${minutes} min read`, path: `/articles/${a.id}/`, hue: a.spaces[0], icon, minAge: a.minAge, added: a.published });
-export const game = (g: Game, space: Space): Pick => ({ id: g.id, title: g.name, note: g.blurb, path: `/games/${g.id}/`, hue: g.space, icon: g.icon, minAge: space.minAge, added: g.added });
+export const game = (g: Game, space: Space): Pick => ({ id: g.id, title: g.name, note: g.blurb, path: `/games/${g.id}/`, hue: g.space, icon: g.icon, minAge: space.minAge, added: g.added, quiet: g.quiet });
 export const opening = (o: Opportunity, hue: SpaceId, icon: string): Pick => ({ id: o.id, title: o.title, note: o.org, path: `/spaces/work/opportunities/#${o.id}`, hue, icon, minAge: o.minAge, opens: o.opens, closes: o.closes });
 
 /** One from each space in turn, so that a space with a lot that is new doesn't have Home for weeks. */
@@ -82,7 +84,7 @@ export function chosen(picks: Picks, age: number, now = new Date()): { challenge
   // Not the one the challenge is about, and not the words: those are for after some modules.
   // Always in the same order first: the app lists its games by space, and the website doesn't.
   const games = forAll(picks.games).sort((a, b) => GAME_IDS.indexOf(a.id as GameId) - GAME_IDS.indexOf(b.id as GameId));
-  const play = ofWeek(games.filter((g) => !g.id.startsWith('words-')), now, id);
+  const play = ofWeek(games.filter((g) => !g.quiet && !g.id.startsWith('words-')), now, id);
   const apply = openingsOfWeek(mine(picks.openings) as (Pick & { closes: string })[], now)[0];
   const kind = (name: string, added: string) => (isNew(added, now) ? `New ${name.toLowerCase()}` : name);
   return {

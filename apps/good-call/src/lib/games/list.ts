@@ -24,6 +24,8 @@ export interface Game {
   tips: string[];
   /** The module it goes with: its key in src/lib/site.ts. The word games go with a whole space. */
   module?: string;
+  /** Never the week's game on Home, where its card could make somebody wonder. */
+  quiet?: true;
   /** Whether it is about the parts of the car in the garage. */
   garage?: boolean;
   /** A 24 x 24 line icon. */
@@ -328,6 +330,7 @@ export const games: Game[] = [
     space: 'relationships',
     added: '2027-01-02',
     blurb: 'Is it fine, worth a talk, or control?',
+    quiet: true,
     why: 'Control often looks like love at first, and small rows can look worse than they are. Telling them apart gets easier with practice.',
     tips: ['Look at how often it happens, and not only at one day.', 'Ask what would happen if the person said no.', 'Is one of these about you? Childline, on 0800 1111, and the National Domestic Abuse Helpline, on 0808 2000 247, are free.'],
     module: 'dating/control',
