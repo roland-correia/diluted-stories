@@ -7,7 +7,7 @@ import type { Article } from './articles';
 import { isPrivate } from './private';
 import { spaceOf, type Space, type SpaceId } from './spaces';
 import { timeLeft } from './today';
-import { challengeGame, isNew, openingsOfWeek, pickOfWeek, turn, weekNumber } from './week';
+import { CHALLENGES, challengeGame, isNew, openingsOfWeek, pickOfWeek, turn, weekNumber } from './week';
 import type { Game } from './games/index';
 import { GAME_IDS } from './games/record';
 import type { GameId } from './games/types';
@@ -57,18 +57,28 @@ export function inTurn(list: readonly Pick[]): Pick[] {
 
 /**
  * This week's one: new things first. With nothing new, the spaces take a week each in turn, however
- * much each of them has, and a space brings a different one every time it comes round.
+ * much each of them has, and a space brings a different one every time it comes round. `not` says
+ * what a week can't have.
  */
-function ofWeek(list: readonly Pick[], now: Date, not?: string): Pick | undefined {
+function ofWeek(list: readonly Pick[], now: Date, not: (week: number) => string | undefined = () => undefined): Pick | undefined {
   const added = (pick: Pick) => pick.added!;
   const out = list.filter((pick) => new Date(added(pick)) <= now);
-  const mine = out.filter((pick) => pick.id !== not);
+  const n = weekNumber(now);
+  const mine = out.filter((pick) => pick.id !== not(n));
   if (mine.some((pick) => isNew(added(pick), now))) return pickOfWeek(inTurn(mine), added, now);
   const spaces = [...new Set(out.map((pick) => pick.hue))];
-  const n = weekNumber(now);
   for (let i = 0; i < spaces.length; i++) {
-    const here = mine.filter((pick) => pick.hue === turn(spaces, n + i));
-    if (here.length) return turn(here, Math.floor(n / spaces.length));
+    const hue = turn(spaces, n + i);
+    if (!mine.some((pick) => pick.hue === hue)) continue;
+    // Gone through from the start, so that one that is left out doesn't bring the last one back.
+    const here = out.filter((pick) => pick.hue === hue);
+    const round = Math.floor(n / spaces.length);
+    let at = 0;
+    for (let past = 0; past <= round; past++) {
+      if (past) at++;
+      if (turn(here, at).id === not(n - (round - past) * spaces.length)) at++;
+    }
+    return turn(here, at);
   }
   return undefined;
 }
@@ -84,7 +94,7 @@ export function chosen(picks: Picks, age: number, now = new Date()): { challenge
   // Not the one the challenge is about, and not the words: those are for after some modules.
   // Always in the same order first: the app lists its games by space, and the website doesn't.
   const games = forAll(picks.games).sort((a, b) => GAME_IDS.indexOf(a.id as GameId) - GAME_IDS.indexOf(b.id as GameId));
-  const play = ofWeek(games.filter((g) => !g.quiet && !g.id.startsWith('words-')), now, id);
+  const play = ofWeek(games.filter((g) => !g.quiet && !g.id.startsWith('words-')), now, (week) => turn(CHALLENGES, week));
   const apply = openingsOfWeek(mine(picks.openings) as (Pick & { closes: string })[], now)[0];
   const kind = (name: string, added: string) => (isNew(added, now) ? `New ${name.toLowerCase()}` : name);
   return {

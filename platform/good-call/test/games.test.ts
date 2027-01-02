@@ -808,6 +808,8 @@ test('written questions: ids are unique, one best answer, and every option has a
   assert.ok([0, 1, 2].every((i) => handed.filter((v: number) => v === i).length >= handed.length / 5), `${handed}`);
   const flagged = g.written.flags.map((w: any) => w.build('x').options.findIndex((o: any) => o.call === 'best'));
   assert.ok([0, 1, 2].every((i) => flagged.filter((v: number) => v === i).length >= flagged.length / 5), `${flagged}`);
+  const places = g.written.clinic.map((w: any) => w.build('x').options.findIndex((o: any) => o.call === 'best'));
+  assert.ok([0, 1, 2, 3].every((i) => places.filter((v: number) => v === i).length >= places.length / 6), `${places}`);
 });
 
 test('every game is in a real space, with a module from it, and every space has a tab for its games', () => {

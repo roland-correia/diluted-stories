@@ -9,7 +9,7 @@ import type { Call, LessonSection, ModuleFull, Scenario } from '../content-types
 import { updateMe, useRecord } from '../learner';
 import { groupOf, type LibraryModule } from '../library';
 import { calls, mix, useTheme } from '../theme';
-import { Button, Kicker, T, TextButton } from '../ui';
+import { Button, Inset, Kicker, T, TextButton, useRoom } from '../ui';
 import { addToCalendar } from '../files';
 import { dayKey, pictureOf, spaceOf, tomorrowEvening } from '../website';
 import { Icon } from './art';
@@ -143,7 +143,7 @@ function FlipCard({ front, frontLabel, back, backLabel }: { front: string; front
       accessibilityLabel={open ? `${backLabel}: ${back}` : `${frontLabel}: ${front}`}
       accessibilityHint={open ? 'Turns it back' : 'Flips the card'}
       onPress={toggle}
-      style={({ pressed }) => ({ flexGrow: 1, flexBasis: t.rem * 8.5, transform: [{ scale: pressed && !t.reduced ? 0.97 : 1 }] })}
+      style={({ pressed }) => ({ flexGrow: 1, flexShrink: 1, flexBasis: t.rem * 8.5 * Math.max(1, t.scale), transform: [{ scale: pressed && !t.reduced ? 0.97 : 1 }] })}
     >
       <Animated.View
         style={{
@@ -160,17 +160,19 @@ function FlipCard({ front, frontLabel, back, backLabel }: { front: string; front
           transform: [{ perspective: 800 }, { rotateY: turn.interpolate({ inputRange: [0, 1], outputRange: ['-90deg', '0deg'] }) }],
         }}
       >
-        <T size="xs" w={700} color={t.muted}>
-          {open ? backLabel : frontLabel}
-        </T>
-        <T w={open ? 500 : 700} lh={1.35}>
-          {open ? back : front}
-        </T>
-        {open ? null : (
-          <T size="xs" w={600} color={t.accent} style={{ marginTop: 'auto' }}>
-            Tap to flip
+        <Inset less={t.rem * 1.7 + 2}>
+          <T size="xs" w={700} color={t.muted}>
+            {open ? backLabel : frontLabel}
           </T>
-        )}
+          <T w={open ? 500 : 700} lh={1.35}>
+            {open ? back : front}
+          </T>
+          {open ? null : (
+            <T size="xs" w={600} color={t.accent} style={{ marginTop: 'auto' }}>
+              Tap to flip
+            </T>
+          )}
+        </Inset>
       </Animated.View>
     </Pressable>
   );
@@ -190,12 +192,19 @@ export function OpenCard({ title, children, label }: { title: string; children: 
         onPress={() => setOpen(!open)}
         style={{ minHeight: t.rem * 3.3, paddingVertical: 11, paddingHorizontal: t.rem * 0.9, flexDirection: 'row', alignItems: 'center', gap: 12 }}
       >
-        <T w={700} lh={1.3} style={{ flex: 1 }}>
-          {title}
-        </T>
+        {/* What is left beside the arrow. */}
+        <Inset less={t.rem * 1.8 + 31}>
+          <T w={700} lh={1.3} style={{ flex: 1 }}>
+            {title}
+          </T>
+        </Inset>
         <Chevron open={open} />
       </Pressable>
-      {open ? <View style={{ paddingHorizontal: t.rem * 0.9, paddingBottom: t.rem * 0.9, gap: 10 }}>{children}</View> : null}
+      {open ? (
+        <View style={{ paddingHorizontal: t.rem * 0.9, paddingBottom: t.rem * 0.9, gap: 10 }}>
+          <Inset less={t.rem * 1.8 + 2}>{children}</Inset>
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -214,9 +223,11 @@ function SelfCheck({ text }: { text: string }) {
       <View style={{ width: 23, height: 23, marginTop: 2, borderRadius: 5, borderWidth: 2, borderColor: on ? t.accent : t.muted, backgroundColor: on ? t.accent : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
         {on ? <Icon name="check" size={16} color={t.accentInk} width={3} /> : null}
       </View>
-      <T lh={1.4} style={{ flex: 1 }}>
-        {text}
-      </T>
+      <Inset less={t.rem * 1.8 + 38}>
+        <T lh={1.4} style={{ flex: 1 }}>
+          {text}
+        </T>
+      </Inset>
     </Pressable>
   );
 }
@@ -227,13 +238,16 @@ export function PictureRow({ art, term, text }: { art: string; term: string; tex
   const picture = pictureOf(art);
   const size = t.rem * 5.5;
   return (
-    <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: t.rem * 19, maxWidth: '100%', flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: t.rem * 0.9, rowGap: 7, padding: 10, borderRadius: 18, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface }}>
+    <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: t.rem * 19 * Math.max(1, t.scale), maxWidth: '100%', flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: t.rem * 0.9, rowGap: 7, padding: 10, borderRadius: 18, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface }}>
       <View accessible role="img" aria-label={`Picture: ${picture.looks}`} style={{ width: size, height: size, padding: 5, borderRadius: 14, backgroundColor: '#eef3f5' }}>
         <SvgXml xml={picture.svg} width="100%" height="100%" />
       </View>
-      <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: t.rem * 9, gap: 2 }}>
-        <T w={700}>{term}</T>
-        <T reading>{text}</T>
+      <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: t.rem * 9 * Math.max(1, t.scale), gap: 2 }}>
+        {/* On a short line, the words are under the picture. */}
+        <Inset less={22}>
+          <T w={700}>{term}</T>
+          <T reading>{text}</T>
+        </Inset>
       </View>
     </View>
   );
@@ -241,6 +255,7 @@ export function PictureRow({ art, term, text }: { art: string; term: string; tex
 
 export function StepLearn({ section }: { section: LessonSection }) {
   const t = useTheme();
+  const room = useRoom();
   const table = section.table;
   const twoColumn = table && table.head.length === 2;
   const quotes = section.items && !section.ordered && section.items.every((item) => /^["“]/.test(item));
@@ -310,9 +325,11 @@ export function StepLearn({ section }: { section: LessonSection }) {
                     backgroundColor: even ? t.surface2 : t.accent,
                   }}
                 >
-                  <T w={600} lh={1.4} color={even ? t.ink : t.accentInk}>
-                    {item.replace(/^["“]|["”]$/g, '')}
-                  </T>
+                  <Inset less={room * 0.12 + 34}>
+                    <T w={600} lh={1.4} color={even ? t.ink : t.accentInk}>
+                      {item.replace(/^["“]|["”]$/g, '')}
+                    </T>
+                  </Inset>
                 </View>
               </Pop>
             );
@@ -331,9 +348,11 @@ export function StepLearn({ section }: { section: LessonSection }) {
       ) : null}
       {section.after ? (
         <View style={{ paddingVertical: 13, paddingHorizontal: t.rem * 0.9, borderRadius: 18, backgroundColor: t.surface2 }}>
-          <T w={500} reading>
-            {section.after}
-          </T>
+          <Inset less={t.rem * 1.8}>
+            <T w={500} reading>
+              {section.after}
+            </T>
+          </Inset>
         </View>
       ) : null}
     </View>
@@ -407,12 +426,14 @@ export function StepFinish({
       ) : null}
       {fact ? (
         <View style={{ gap: 6, paddingVertical: t.rem, paddingHorizontal: t.rem * 1.1, borderRadius: 18, backgroundColor: t.surface2 }}>
-          <T reading>{fact.text}</T>
-          <Pressable accessibilityRole="link" accessibilityLabel={`${fact.source.name}, opens in your browser`} onPress={() => openLink(fact.source.url)} hitSlop={8} style={{ minHeight: 28, justifyContent: 'center' }}>
-            <T size="xs" color={t.muted} style={{ textDecorationLine: 'underline' }}>
-              {fact.source.name}
-            </T>
-          </Pressable>
+          <Inset less={t.rem * 2.2}>
+            <T reading>{fact.text}</T>
+            <Pressable accessibilityRole="link" accessibilityLabel={`${fact.source.name}, opens in your browser`} onPress={() => openLink(fact.source.url)} hitSlop={8} style={{ minHeight: 28, justifyContent: 'center' }}>
+              <T size="xs" color={t.muted} style={{ textDecorationLine: 'underline' }}>
+                {fact.source.name}
+              </T>
+            </Pressable>
+          </Inset>
         </View>
       ) : null}
       <HabitCard moduleKey={module.key} full={full} />
@@ -451,37 +472,41 @@ function HabitCard({ moduleKey, full }: { moduleKey: string; full: ModuleFull })
 
   return (
     <View style={{ gap: t.rem * 0.6, padding: t.rem * 1.1, borderRadius: 24, backgroundColor: t.accentSoft }}>
-      <Kicker>Try this</Kicker>
-      <T size="lg" w={700} lh={1.25} header>
-        {habit.name}
-      </T>
-      <T reading>{habit.text}</T>
-      {plan && !replanning ? (
-        <View style={{ gap: t.rem * 0.6, marginTop: 6 }}>
-          <View style={{ flexDirection: 'row', gap: 11, alignItems: 'flex-start' }}>
-            <View style={{ width: 27, height: 27, borderRadius: 14, backgroundColor: t.accent, alignItems: 'center', justifyContent: 'center' }}>
-              <Icon name="check" size={17} color={t.accentInk} width={3} />
+      <Inset less={t.rem * 2.2}>
+        <Kicker>Try this</Kicker>
+        <T size="lg" w={700} lh={1.25} header>
+          {habit.name}
+        </T>
+        <T reading>{habit.text}</T>
+        {plan && !replanning ? (
+          <View style={{ gap: t.rem * 0.6, marginTop: 6 }}>
+            <View style={{ flexDirection: 'row', gap: 11, alignItems: 'flex-start' }}>
+              <View style={{ width: 27, height: 27, borderRadius: 14, backgroundColor: t.accent, alignItems: 'center', justifyContent: 'center' }}>
+                <Icon name="check" size={17} color={t.accentInk} width={3} />
+              </View>
+              <Inset less={38}>
+                <T w={600} style={{ flex: 1 }}>
+                  {capital(plan.cue)}
+                </T>
+              </Inset>
             </View>
-            <T w={600} style={{ flex: 1 }}>
-              {capital(plan.cue)}
-            </T>
+            <Button kind="secondary" label="Add to calendar" onPress={remind} />
+            <TextButton label="Change" onPress={() => setReplanning(true)} align="center" />
           </View>
-          <Button kind="secondary" label="Add to calendar" onPress={remind} />
-          <TextButton label="Change" onPress={() => setReplanning(true)} align="center" />
-        </View>
-      ) : (
-        <View style={{ gap: t.rem * 0.8, marginTop: 6 }}>
-          <View style={{ gap: 9 }} accessibilityRole="radiogroup" accessibilityLabel="When will you try it?">
-            <T w={600}>When will you try it?</T>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-              {cues.map((c) => (
-                <CueChip key={c} label={c} on={cue === c} onPress={() => setCue(c)} />
-              ))}
+        ) : (
+          <View style={{ gap: t.rem * 0.8, marginTop: 6 }}>
+            <View style={{ gap: 9 }} accessibilityRole="radiogroup" accessibilityLabel="When will you try it?">
+              <T w={600}>When will you try it?</T>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                {cues.map((c) => (
+                  <CueChip key={c} label={c} on={cue === c} onPress={() => setCue(c)} />
+                ))}
+              </View>
             </View>
+            <Button kind="secondary" label="I'll try it" onPress={commit} />
           </View>
-          <Button kind="secondary" label="I'll try it" onPress={commit} />
-        </View>
-      )}
+        )}
+      </Inset>
     </View>
   );
 }
@@ -495,11 +520,13 @@ function CueChip({ label, on, onPress }: { label: string; on: boolean; onPress: 
       accessibilityState={{ checked: on }}
       aria-checked={on}
       onPress={onPress}
-      style={{ minHeight: 48, justifyContent: 'center', paddingVertical: 6, paddingHorizontal: 16, borderRadius: 24, borderWidth: 1, borderColor: on ? t.ink : t.line, backgroundColor: on ? t.ink : t.surface }}
+      style={{ maxWidth: '100%', minHeight: 48, justifyContent: 'center', paddingVertical: 6, paddingHorizontal: 16, borderRadius: 24, borderWidth: 1, borderColor: on ? t.ink : t.line, backgroundColor: on ? t.ink : t.surface }}
     >
-      <T size="sm" w={600} lh={1.3} color={on ? t.ground : t.ink}>
-        {label}
-      </T>
+      <Inset less={34}>
+        <T size="sm" w={600} lh={1.3} color={on ? t.ground : t.ink}>
+          {label}
+        </T>
+      </Inset>
     </Pressable>
   );
 }

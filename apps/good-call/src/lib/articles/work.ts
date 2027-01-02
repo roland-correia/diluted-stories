@@ -755,4 +755,174 @@ export const work: Article[] = [
     ],
     module: 'rights/contracts',
   },
+  {
+    id: 'how-to-become-anything',
+    icon: 'badge',
+    title: 'Nurse, vet or firefighter? Look up any job in five minutes',
+    summary: 'There are often two or three ways in, and many of them pay you while you learn. How to look one up, with nine jobs to start with.',
+    also: 'how to become a nurse teacher firefighter vet accountant hairdresser barber cabin crew youth worker electrician paramedic career careers job profile qualifications what job',
+    spaces: ['work'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Where to look',
+        text: ['The National Careers Service has a page for nearly every job. It tells you the ways in, what grades you need, what you would do all day, and what it pays. Look for "How to become", and read all of it, not only the first line.'],
+      },
+      {
+        heading: 'Nine jobs, and the ways in',
+        list: [
+          'Nurse: a degree, which usually takes three years, or an apprenticeship.',
+          'Paramedic: a degree, or an apprenticeship that ends in the same degree.',
+          'Teacher: a degree that includes teaching, a year of training after any degree, or an apprenticeship.',
+          'Vet: a university degree. It\'s the only way in, and it\'s hard to get a place.',
+          'Firefighter: apply to your local service, or do an apprenticeship. You need to be 18, and to have a driving licence.',
+          'Electrician: an apprenticeship, or college first.',
+          'Accountant: an apprenticeship after school, or training with a firm after a degree.',
+          'Hairdresser: college, or an apprenticeship of one to two years.',
+          'Cabin crew: apply to an airline once you\'re 18.',
+        ],
+      },
+      {
+        heading: 'Before you decide',
+        list: ['Look at what you need to have now. Some jobs ask for a science at GCSE or A level.', 'Talk to somebody who does it. Ask what they do on a bad day.', 'Try a small piece of it: a day at work with them, volunteering, or cadets.'],
+      },
+      {
+        heading: 'Not in England?',
+        text: ['My World of Work covers Scotland, Careers Wales covers Wales, and nidirect covers Northern Ireland. The ways in can be different. In another country, look for the group that gives out the licence for that job.'],
+      },
+    ],
+    sources: [
+      { name: 'National Careers Service: Explore careers', url: 'https://nationalcareers.service.gov.uk/explore-careers' },
+      { name: 'National Careers Service: Nurse', url: 'https://nationalcareers.service.gov.uk/job-profiles/nurse' },
+      { name: 'National Careers Service: Firefighter', url: 'https://nationalcareers.service.gov.uk/job-profiles/firefighter' },
+      { name: 'National Careers Service: Vet', url: 'https://nationalcareers.service.gov.uk/job-profiles/vet' },
+    ],
+    module: 'routes/choosing',
+  },
+  {
+    id: 'erasmus-is-back',
+    icon: 'globe',
+    title: 'Erasmus+ is back: study or work in Europe, with help to pay',
+    summary: 'The UK has joined again. The first places are for the school year that starts in September 2027, and you don\'t have to be at university.',
+    also: 'erasmus turing scheme study abroad exchange placement europe year abroad gap year travel work abroad',
+    spaces: ['work'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'What it is',
+        text: ['It\'s a European programme that helps people to study, train or work in another country for a while. It can be two days or many months. The money goes towards travel, a place to stay and food.'],
+      },
+      {
+        heading: 'Who can go',
+        list: ['School pupils, on an exchange with another school.', 'Apprentices and college students, to work or train.', 'University students, for part of a degree.', 'Youth groups, and people who work with them.'],
+      },
+      {
+        heading: 'How you get a place',
+        text: ['You don\'t apply on your own. Your school, college, university, employer or youth group asks for the money, and then offers the places. So the most useful thing you can do now is to ask one question: "Are we applying for Erasmus+ for 2027 to 2028?"'],
+      },
+      {
+        heading: 'What it won\'t do',
+        list: ['It won\'t pay for everything. Ask what\'s left for you to pay, and if there\'s extra help.', 'It doesn\'t give you a visa. Check what the country asks for.', 'It may not stretch to everybody who wants to go.'],
+      },
+      {
+        heading: 'What about the Turing Scheme?',
+        text: ['It pays for places all over the world, and it\'s still running for the 2026 to 2027 school year. After that, it stops. Is your trip before September 2027? Ask about Turing.'],
+      },
+    ],
+    sources: [
+      { name: 'Education Hub: What you need to know', url: 'https://educationhub.blog.gov.uk/2026/05/erasmus-what-you-need-to-know/' },
+      { name: 'GOV.UK: The UK joins Erasmus+', url: 'https://www.gov.uk/government/news/uk-and-eu-finalise-agreement-to-bring-uk-into-erasmus-in-2027' },
+      { name: 'GOV.UK: Turing Scheme', url: 'https://www.gov.uk/guidance/turing-scheme-apply-for-funding-for-international-placements' },
+      { name: 'University of Manchester: Erasmus+', url: 'https://www.goabroad.manchester.ac.uk/finance-and-funding/erasmus-/' },
+    ],
+    module: 'routes/choosing',
+  },
+  {
+    id: 'a-year-out',
+    icon: 'passport',
+    title: 'A year out before uni: how to keep your place',
+    summary: 'It\'s called deferring. When to ask, what the university can say, and the part that people find out too late.',
+    also: 'defer deferring deferred deferral entry gap year year out ucas university place delay',
+    spaces: ['work'],
+    minAge: 16,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'What it means',
+        text: ['You apply at the same time as everybody else, and start a year later. Most places let you put it off for one year only.'],
+      },
+      {
+        heading: 'If you haven\'t applied yet',
+        list: ['Call the university first. Some say no, and some say no for certain subjects.', 'Choose the later start date for that choice on UCAS.', 'Say in your personal statement why you want the year, and what you\'ll do with it.'],
+      },
+      {
+        heading: 'If you have applied already',
+        text: ['Ask the university. It\'s their choice, and not your right. If you already have an offer, they may ask you to apply again.'],
+      },
+      {
+        heading: 'What people find out too late',
+        list: ['You still need the same grades, in the same summer.', 'While you hold that place, you can\'t apply anywhere else.', 'If you change your mind, it isn\'t always easy to undo.'],
+      },
+      {
+        heading: 'The other way',
+        text: ['You can apply during your year out, with your grades already in your hand. You\'ll know what you got, and you can change your mind about the subject. Before you leave, ask your school if they\'ll still write your reference.'],
+      },
+      {
+        heading: 'What to do with the year',
+        text: ['Work for some of it, if you can. Money in the bank is useful, and so is a manager who can say that you turn up. Write down what you did each month, because you\'ll be asked.'],
+      },
+    ],
+    sources: [
+      { name: 'UCAS: Deferred entry', url: 'https://www.ucas.com/undergraduate/applying-university/when-apply/deferred-entry' },
+      { name: 'UCAS: How to make a deferred application', url: 'https://www.ucas.com/faqs/how-do-i-make-deferred-application-2025-or-later' },
+      { name: 'University of Reading: Questions about deferring', url: 'https://www.reading.ac.uk/ready-to-study/study/how-to-apply/how-to-apply-ug/undergraduate-deferral-faqs' },
+    ],
+    module: 'routes/university',
+  },
+  {
+    id: 'something-to-join',
+    icon: 'play',
+    title: 'Nothing to put on your CV? Three things you can join',
+    summary: 'The Duke of Edinburgh\'s Award, cadets and volunteering. What you do, what each one costs, and how to ask for help with it.',
+    also: 'dofe duke of edinburgh award bronze silver gold cadets st john ambulance scouts guides ncs volunteering clubs youth group things to do bored boredom make friends',
+    spaces: ['work', 'relationships'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'The Duke of Edinburgh\'s Award',
+        text: ['Most people call it DofE. You do something active, learn a skill, help somebody, and go on an expedition. It isn\'t a competition, and you choose what to do. It\'s for ages 14 to 24.'],
+        list: ['Bronze: from the school year when you turn 14.', 'Silver: from the school year when you turn 15.', 'Gold: from 16.'],
+        after: 'Joining costs £33, or £40 for Gold. Schools may add more for kit and travel, and they have to tell you what it\'s for.',
+      },
+      {
+        heading: 'Cadets',
+        text: ['There are cadets for first aid, the police, the fire service, and the army, navy and air force. You meet most weeks, and you don\'t have to want the job. St John Ambulance cadets are 11 to 17. They cost £12.50 a month, and you can ask for help to pay.'],
+      },
+      {
+        heading: 'Volunteering',
+        text: ['A food bank, an animal shelter, a charity shop, or a team that needs a scorer. Ask about ages first, because insurance can stop some places from taking people under 16. Many of them pay you back for travel and food, so ask about that too.'],
+      },
+      {
+        heading: 'If money is the problem',
+        text: ['Say so, to one adult who runs it: "I\'d like to do this, and we can\'t pay for all of it. Is there any help?" They\'re asked all the time, and there\'s often a fund or some kit to borrow.'],
+      },
+      {
+        heading: 'How to put it on a CV',
+        text: ['Say what you did, and not only that you were there. "I ran the till on Saturdays for six months" is better than "volunteer".'],
+      },
+    ],
+    sources: [
+      { name: 'DofE: The basics', url: 'https://www.dofe.org/do/basics/' },
+      { name: 'St John Ambulance: Cadets', url: 'https://www.sja.org.uk/get-involved/young-people/cadets/' },
+      { name: 'GOV.UK: When you can volunteer', url: 'https://www.gov.uk/volunteering/when-you-can-volunteer' },
+    ],
+    module: 'applying/cvs',
+  },
 ];

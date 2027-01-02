@@ -1,0 +1,21 @@
+set: aid
+category: bites
+order: 2
+minAge: 13
+title: "He's never done that before"
+topic: "A dog bite"
+draft: false
+scene: street
+situation: "Your neighbour's dog has bitten your hand. It isn't deep, and it's hardly bleeding. \"He's had all his jabs,\" they say."
+question: "What is the best call?"
+options:
+  - text: "Wash it well with soap and warm water, and put a plaster on."
+    call: okay
+    why: "Washing it is the most useful thing you can do. A bite on a hand still needs somebody to look at it."
+  - text: "Leave it, because it's only a scratch."
+    call: risky
+    why: "A dog's mouth is full of germs, and hands get infected easily. It could be much worse by tomorrow."
+  - text: "Wash it well with soap and warm water, then call 111."
+    call: best
+    why: "The NHS says to get help for any bite on a hand, foot, face or head. You may need antibiotics, or a tetanus jab."
+principle: "Bitten on the hand or face? Wash it, then 111."

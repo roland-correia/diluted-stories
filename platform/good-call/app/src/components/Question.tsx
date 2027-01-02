@@ -19,7 +19,7 @@ import type { Call, ChatSpec, Scenario } from '../content-types';
 import { recordAnswer, useRecord, type Answer } from '../learner';
 import { useSession } from '../session';
 import { calls, useTheme } from '../theme';
-import { Button, Inset, T, TextButton } from '../ui';
+import { Button, Inset, T, TextButton, useRoom } from '../ui';
 import { POINTS, recapWords } from '../website';
 import { Scene } from './Scene';
 import { Pop, Rise } from './steps';
@@ -221,9 +221,11 @@ export const Question = forwardRef<
                         </View>
                       ) : null}
                     </View>
-                    <T color={c.ink} reading>
-                      {option.why}
-                    </T>
+                    <Inset less={t.rem * 2 + 4}>
+                      <T color={c.ink} reading>
+                        {option.why}
+                      </T>
+                    </Inset>
                   </View>
                 </Rise>
               ) : null}
@@ -247,12 +249,14 @@ export const Question = forwardRef<
       {locked ? (
         <Rise delay={100}>
           <View style={{ gap: 7, paddingVertical: t.rem, paddingHorizontal: t.rem * 1.1, borderRadius: 18, backgroundColor: t.surface2 }}>
-            <T size="sm" w={700} color={t.muted} header>
-              Key takeaway
-            </T>
-            <T size="md" w={500} lh={1.55} reading>
-              {scenario.principle}
-            </T>
+            <Inset less={t.rem * 2.2}>
+              <T size="sm" w={700} color={t.muted} header>
+                Key takeaway
+              </T>
+              <T size="md" w={500} lh={1.55} reading>
+                {scenario.principle}
+              </T>
+            </Inset>
           </View>
         </Rise>
       ) : null}
@@ -273,6 +277,7 @@ const apps = {
 
 export function Chat({ chat }: { chat: ChatSpec }) {
   const t = useTheme();
+  const room = useRoom();
   const app = apps[chat.app];
   const dark = t.scheme === 'dark';
   const theirs = dark ? '#2a3331' : app.theirs;
@@ -297,12 +302,14 @@ export function Chat({ chat }: { chat: ChatSpec }) {
           </T>
         </View>
         <View style={{ flex: 1 }}>
-          <T w={700} lh={1.2} color={headInk}>
-            {chat.with}
-          </T>
-          <T size="xs" w={600} color={headInk} style={{ opacity: 0.75 }}>
-            {chat.status ?? app.name}
-          </T>
+          <Inset less={t.rem * 2.3 + 59}>
+            <T w={700} lh={1.2} color={headInk}>
+              {chat.with}
+            </T>
+            <T size="xs" w={600} color={headInk} style={{ opacity: 0.75 }}>
+              {chat.status ?? app.name}
+            </T>
+          </Inset>
         </View>
       </View>
       <View style={{ gap: 7, paddingHorizontal: 3 }}>
@@ -313,9 +320,11 @@ export function Chat({ chat }: { chat: ChatSpec }) {
           return (
             <Pop key={i} delay={i * 180} from={0.92}>
               {system ? (
-                <T size="xs" w={700} color={t.muted} align="center" style={{ alignSelf: 'center', maxWidth: '92%', paddingVertical: 3 }}>
-                  {m.text}
-                </T>
+                <Inset less={(room - 32) * 0.08 + 32}>
+                  <T size="xs" w={700} color={t.muted} align="center" style={{ alignSelf: 'center', maxWidth: '92%', paddingVertical: 3 }}>
+                    {m.text}
+                  </T>
+                </Inset>
               ) : (
                 <View
                   accessible
@@ -331,19 +340,21 @@ export function Chat({ chat }: { chat: ChatSpec }) {
                     backgroundColor: mine ? app.mine : theirs,
                   }}
                 >
-                  {!mine && m.from !== 'them' ? (
-                    <T size="xs" w={800} color={theirsInk} style={{ opacity: 0.8 }}>
-                      {m.from}
+                  <Inset less={(room - 32) * 0.18 + 60}>
+                    {!mine && m.from !== 'them' ? (
+                      <T size="xs" w={800} color={theirsInk} style={{ opacity: 0.8 }}>
+                        {m.from}
+                      </T>
+                    ) : null}
+                    <T lh={1.4} color={mine ? app.mineInk : theirsInk}>
+                      {m.text}
                     </T>
-                  ) : null}
-                  <T lh={1.4} color={mine ? app.mineInk : theirsInk}>
-                    {m.text}
-                  </T>
-                  {m.time ? (
-                    <T size="xs" color={mine ? app.mineInk : theirsInk} align="right" style={{ opacity: 0.7 }}>
-                      {m.time}
-                    </T>
-                  ) : null}
+                    {m.time ? (
+                      <T size="xs" color={mine ? app.mineInk : theirsInk} align="right" style={{ opacity: 0.7 }}>
+                        {m.time}
+                      </T>
+                    ) : null}
+                  </Inset>
                 </View>
               )}
             </Pop>

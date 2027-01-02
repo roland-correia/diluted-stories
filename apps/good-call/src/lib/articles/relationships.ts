@@ -10,6 +10,7 @@ export const relationships: Article[] = [
     icon: 'cup',
     title: 'Feeling lonely? Friendship takes more hours than you think',
     summary: 'If a new place still feels lonely after a few weeks, that is normal. One study put it at about 50 hours together to become casual friends.',
+    also: 'christmas alone on my own',
     spaces: ['relationships'],
     minAge: 13,
     published: day,
@@ -370,5 +371,50 @@ export const relationships: Article[] = [
       { name: 'NHS: Feeling lonely, and when to get help', url: 'https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/feeling-lonely/' },
     ],
     module: 'dating/endings',
+  },
+  {
+    id: 'family-in-prison',
+    icon: 'mail',
+    title: 'When somebody in your family is in prison',
+    summary: 'It isn\'t your fault, and you don\'t have to explain it to anybody. How to stay in touch, what a visit is like, and who you can talk to.',
+    also: 'dad mum parent brother sister jail prisoner inmate sentence visiting visit inside',
+    spaces: ['relationships', 'wellbeing'],
+    minAge: 13,
+    quiet: true,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'What you feel is fine',
+        text: ['You didn\'t do it. You can be angry with somebody and miss them on the same day. You might be embarrassed, or relieved. None of that makes you a bad person.'],
+      },
+      {
+        heading: 'What to tell people',
+        text: ['It\'s your news. You can say nothing, or, "He isn\'t living with us at the moment." Tell one adult at school whom you trust, so that somebody understands when you have a bad day, or miss a lesson for a visit.'],
+      },
+      {
+        heading: 'Staying in touch',
+        list: ['Letters: usually as many as you like. Put their prisoner number on the envelope. Staff check most letters.', 'Phone calls: they have to call you, and your number has to be on their list first.', 'Video calls: ask if the prison has them. An adult has to set it up, and up to three more people can join.'],
+      },
+      {
+        heading: 'Going to see them',
+        text: ['They put you on their list first, which can take two weeks. Then an adult books it on GOV.UK, and needs your date of birth. Ask the prison about family days, which are made for children and families. If money is tight, there may be help with the cost of getting there.'],
+      },
+      {
+        heading: 'You can say no',
+        text: ['You don\'t have to visit, or pick up. You can change your mind later. If somebody in prison contacts you and you don\'t want them to, the Unwanted Prisoner Contact Service can stop it.'],
+      },
+      {
+        heading: 'Somebody to talk to',
+        list: ['England and Wales: Prisoners\' Families Helpline, free, on 0808 808 2003.', 'Scotland: Families Outside, on 0800 254 0088.', 'Under 19, anywhere in the UK: Childline, free at any hour, on 0800 1111.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Support for families of prisoners', url: 'https://www.gov.uk/support-for-families-friends-of-prisoners' },
+      { name: 'GOV.UK: Staying in touch', url: 'https://www.gov.uk/staying-in-touch-with-someone-in-prison' },
+      { name: 'GOV.UK: Visiting', url: 'https://www.gov.uk/prison-visits' },
+      { name: 'Prisoners\' Families Helpline', url: 'https://www.prisonersfamilies.org/' },
+    ],
+    module: 'talking/separation',
   },
 ];

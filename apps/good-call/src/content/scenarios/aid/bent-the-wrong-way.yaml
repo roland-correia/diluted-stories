@@ -1,0 +1,21 @@
+set: aid
+category: sprains
+order: 2
+minAge: 13
+title: "Bent the wrong way"
+topic: "A broken arm"
+draft: false
+scene: gym
+situation: "She falls off the climbing wall and lands on her arm. It's bent where it shouldn't be, and she says her fingers are tingling."
+question: "What is the best call?"
+options:
+  - text: "Try to straighten it, while she looks the other way."
+    call: risky
+    why: "You could do a lot more damage. Only a doctor should put a bone back."
+  - text: "Call 111, and ask them what to do."
+    call: okay
+    why: "It's a good number for an injury you aren't sure about. An odd shape or tingling fingers can't wait for that."
+  - text: "Keep it still with something soft, and get her to A&E or call 999."
+    call: best
+    why: "A limb that's the wrong shape, numb or tingling needs a hospital now. Nobody with a broken arm should drive."
+principle: "Wrong shape, numb or tingling? Hospital."

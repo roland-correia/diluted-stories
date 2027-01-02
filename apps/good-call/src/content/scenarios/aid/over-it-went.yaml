@@ -1,0 +1,21 @@
+set: aid
+category: sprains
+order: 1
+minAge: 13
+title: "Over it went"
+topic: "A twisted ankle"
+draft: false
+scene: park
+situation: "You land badly, and your ankle rolls. It's swelling, but you can stand on it and walk to the bench. It's sore, and that's all."
+question: "What is the best call?"
+options:
+  - text: "Put ice straight on the skin, and keep it there until it's numb."
+    call: okay
+    why: "Cold is the right idea. Ice on bare skin can hurt it, though, so wrap it in a tea towel and stop after 20 minutes."
+  - text: "Rest it, put something cold in a cloth on it for 20 minutes, and prop it up."
+    call: best
+    why: "That brings the swelling down. Do it again every two to three hours, for the first two or three days."
+  - text: "Have a hot bath, and get somebody to rub it hard."
+    call: risky
+    why: "Heat and rubbing can make the swelling worse. Leave both for the first couple of days."
+principle: "Rest, cold, wrap, raise."

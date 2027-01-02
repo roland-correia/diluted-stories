@@ -1,0 +1,21 @@
+set: aid
+category: sprains
+order: 3
+minAge: 13
+title: "A snack while you wait"
+topic: "Waiting for an X-ray"
+draft: false
+scene: living
+situation: "Your brother's wrist is swollen and looks wrong. You've made a sling from a towel. It'll be an hour until your lift, and he's hungry."
+question: "What is the best call?"
+options:
+  - text: "Nothing to eat or drink yet. Take off his watch and ring."
+    call: best
+    why: "He might need an operation, and that's safer on an empty stomach. Hands swell, so rings have to come off early."
+  - text: "Let him have a few sips of water, but no food."
+    call: okay
+    why: "It's kind, but the NHS says nothing at all until a doctor has seen him. Ask when you get there."
+  - text: "Make him a sandwich, so that he has some energy."
+    call: risky
+    why: "If he needs an operation, food can make it wait, or make it less safe. He can eat afterwards."
+principle: "It might need surgery, so don't eat yet."

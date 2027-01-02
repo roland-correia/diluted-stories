@@ -10,7 +10,7 @@ export const GAME_IDS: GameId[] = [
   'signals', 'flags', 'safety', 'fairness',
   'charts', 'labels', 'headlines',
   'theory', 'signs', 'stopping', 'hazards', 'priority', 'repairs', 'upkeep', 'handover', 'code', 'flaws', 'trades', 'pitch',
-  'stories', 'fridge', 'watts', 'steps',
+  'stories', 'fridge', 'watts', 'steps', 'clinic',
   'words-relationships', 'words-wellbeing', 'words-living', 'words-money', 'words-work', 'words-skills', 'words-driving', 'words-business', 'words-media', 'words-parenting', 'words-equality',
 ];
 export const isGame = (id: unknown): id is GameId => (GAME_IDS as unknown[]).includes(id);

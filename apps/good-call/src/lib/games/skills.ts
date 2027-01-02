@@ -157,6 +157,13 @@ export const rescueSkills: Record<string, string> = {
   spot: 'Knowing the signs',
 };
 
+export const clinicSkills: Record<string, string> = {
+  skin: 'Skin, bites and allergies',
+  head: 'Heads, chests and throats',
+  tummy: 'Tummies, mouths and lumps',
+  bones: 'Falls and sprains',
+};
+
 export const stepsSkills: Record<string, string> = {
   size: 'Small enough to start',
   when: 'When and where',
