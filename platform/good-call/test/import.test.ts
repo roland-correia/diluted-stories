@@ -2,11 +2,13 @@
 // Skipped when the website's packages are not installed (npm ci in apps/good-call provides
 // the YAML parser).
 
+import '../server/scripts/website-hooks.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { lib } from '../server/scripts/website-content.ts';
 import { loadContent, suits, visibleCourses, type Content } from '../server/src/content.ts';
 
 const root = resolve(import.meta.dirname, '..');
@@ -83,4 +85,21 @@ test('sex education stays out of what under-16s see', options, () => {
   for (const course of seen) for (const m of course.modules) assert.equal(m.sexEducation, false, `${course.id}/${m.id}`);
   assert.ok(!seen.some((course) => course.id === 'porn'));
   assert.ok(!seen.some((course) => course.space === 'parenting'));
+});
+
+test('the private modules all exist, and the server is told which they are', options, async () => {
+  const marked = new Map(modules(imported()).map(({ key, module }) => [key, Boolean(module.private)]));
+  for (const key of ['lgbt/you', 'lgbt/telling', 'consent/health', 'online/nudes', 'porn/habits', 'mind/mood', 'body/drugs', 'talking/asking', 'earning/betting']) assert.equal(marked.get(key), true, key);
+  for (const key of ['consent/touch', 'body/sleep', 'applying/cvs', 'racism/online']) assert.equal(marked.get(key), false, key);
+  // A name that is no longer a module would quietly protect nothing. Some are still drafts,
+  // so they are looked up in the website's own list.
+  const { categories } = await lib('site.ts');
+  const { quiet, isPrivate } = await lib('private.ts');
+  for (const [group, which] of Object.entries<true | string[]>(quiet)) {
+    assert.ok(categories[group], group);
+    for (const module of which === true ? Object.keys(categories[group]) : which) {
+      assert.ok(categories[group][module], `${group}/${module}`);
+      assert.ok(isPrivate(`${group}/${module}`), `${group}/${module}`);
+    }
+  }
 });

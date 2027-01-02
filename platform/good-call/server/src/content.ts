@@ -53,6 +53,8 @@ export interface Module {
   blurb: string;
   /** Sex education, as the RSE guidance defines it, so a school can switch it off for a withdrawn pupil. */
   sexEducation: boolean;
+  /** Something a pupil might not want known, so a teacher is never told how one pupil did in it. */
+  private?: boolean;
   /** The youngest age with something in this module. */
   minAge: number;
   scenarios: string[];
@@ -152,6 +154,12 @@ function forAge(content: Content, module: Module, age: number): Module {
 /** Whether a question is in someone's catalogue. */
 export function canSeeScenario(courses: Course[], scenarioId: string): boolean {
   return courses.some((course) => course.modules.some((m) => m.scenarios.includes(scenarioId)));
+}
+
+/** Whether a question is in a module that is private to the pupil. */
+export function isPrivate(content: Content, scenarioId: string): boolean {
+  const s = content.scenarios[scenarioId];
+  return Boolean(s && moduleOf(content, s.course, s.module)?.private);
 }
 
 export function moduleOf(content: Content, courseId: string, moduleId: string): Module | undefined {

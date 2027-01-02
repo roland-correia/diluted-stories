@@ -40,7 +40,7 @@ export { groupSlug, SITE_NAME, TAGLINE, type SetId } from '../../../../apps/good
 export { channels, isSection, mainSpaces, SECTIONS, spaceOf, spaces, type Channel, type ChannelId, type Space, type SpaceId } from '../../../../apps/good-call/src/lib/spaces';
 export { articles, articlesIn, minutesToRead, type Article } from '../../../../apps/good-call/src/lib/articles';
 export { pieces } from '../../../../apps/good-call/src/lib/phones';
-export { asks, find, findable, HELP_NOW, needsHelp, type Findable } from '../../../../apps/good-call/src/lib/find';
+export { asks, find, findable, helpCards, helpFor, type Findable, type Help } from '../../../../apps/good-call/src/lib/find';
 export { IDEAS, round, saying, typing } from '../../../../apps/good-call/src/lib/ideas';
 export { also, OPENINGS } from '../../../../apps/good-call/src/lib/also';
 export { AREAS, factsOf, finders, isOnGovUk, KINDS, opportunities, servicesIn, WORKS, type Area, type Kind, type Opportunity, type Work } from '../../../../apps/good-call/src/lib/opportunities';
@@ -86,3 +86,4 @@ import drawings from '../../../../apps/good-call/src/data/character-art.json';
 
 /** A character's drawing: SVG parts in a 200 by 200 box. */
 export const characterArt = drawings as Record<string, string>;
+export { isPrivate } from '../../../../apps/good-call/src/lib/private';

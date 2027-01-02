@@ -6,7 +6,7 @@
 
 import { HttpError, type Request, type Router } from './http.ts';
 import type { Class, Membership, MemoryStore, User } from './store.ts';
-import { type Content, type OrgAgeBand, moduleOf, orgAgeOf, visibleCourses } from './content.ts';
+import { type Content, type OrgAgeBand, isPrivate, moduleOf, orgAgeOf, visibleCourses } from './content.ts';
 import { hashPassword, passwordProblem, verifyNothing, verifyPassword } from './passwords.ts';
 
 export interface SchoolContext {
@@ -396,6 +396,10 @@ export function addSchoolRoutes(router: Router, ctx: SchoolContext) {
     const memberIds = new Set(store.memberships.filter((m) => m.orgId === orgId).map((m) => m.userId));
     const classes = [...store.classes.values()].filter((c) => c.orgId === orgId);
     store.log(user.id, orgId, 'school-exported', orgId);
+    // Each pupil can download all of their own answers. The school's copy leaves out the
+    // private ones, and says how many.
+    const attempts = [...memberIds].flatMap((id) => store.attemptsOf(id));
+    const shared = attempts.filter((a) => !isPrivate(content, a.scenarioId));
     return {
       body: {
         exportedAt: store.stamp(),
@@ -404,7 +408,8 @@ export function addSchoolRoutes(router: Router, ctx: SchoolContext) {
         staff: staffOf(orgId).map(staffView),
         classes: classes.map((c) => ({ ...c, students: store.studentsOf(c.id), releases: store.releases.filter((r) => r.classId === c.id) })),
         people: [...memberIds].map((id) => store.users.get(id)).filter(Boolean),
-        attempts: [...memberIds].flatMap((id) => store.attemptsOf(id)),
+        attempts: shared,
+        privateAttemptsLeftOut: attempts.length - shared.length,
         flags: [...store.flags.values()].filter((f) => f.orgId === orgId),
         audit: [...store.auditOf(orgId)],
       },

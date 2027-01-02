@@ -117,7 +117,7 @@ export function Settings({ profile, onBack, onSignedOut }: { profile: Profile; o
         <>
           <Body>Signed in as {profile.name}.</Body>
           <Heading>Data</Heading>
-          <Body muted>Your teacher can see whether you've started, and how many in your class have finished each module. Your own answers are only shown to them as part of the whole class, unless your school has chosen otherwise.</Body>
+          <Body muted>Your teacher can see whether you've started, and how many in your class have finished each module. Your own answers are only shown to them as part of the whole class, unless your school has chosen otherwise. Answers about private things, like mental health or being LGBT+, are never shown to them by name.</Body>
           <Button label="Download my data" kind="secondary" onPress={exportData} />
           {/* A pupil has no password: only a code from their teacher lets them back in. */}
           {confirmLeave ? (
