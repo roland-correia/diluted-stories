@@ -125,12 +125,20 @@ await Promise.all([
     await p.click('Touch.', true);
     await look(p, 'module');
     await p.click("Let's go");
-    await look(p, 'step');
-    // A message never covers the button.
+    // Each of the lesson's cards, and then again with everything on it turned over or opened.
     for (let i = 0; i < 12 && !(await p.js(`Boolean(document.querySelector('[role=radio]'))`)); i++) {
-      await p.click('Continue');
+      await look(p, 'step-' + i);
+      const shut = `[...document.querySelectorAll('[role=button][aria-expanded=false]')].filter(e=>e.getBoundingClientRect().width>0)`;
+      for (let n = 0; n < 12 && (await p.js(shut + '.length')); n++) {
+        await p.click({ js: shut + '[0]' });
+        await p.sleep(80);
+      }
+      await look(p, 'step-' + i + '-open');
+      await p.click((await p.there('Next')) ? 'Next' : 'Try it');
       await p.sleep(200);
     }
+    await look(p, 'question');
+    // A message never covers the button.
     await p.wait(() => p.js(`!document.body.innerText.includes('Achievement unlocked')`), 80);
     await p.tap('[role=radio]');
     await p.wait(() => p.there('Make the call'), 60);

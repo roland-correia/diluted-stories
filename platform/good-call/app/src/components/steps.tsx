@@ -143,7 +143,7 @@ function FlipCard({ front, frontLabel, back, backLabel }: { front: string; front
       accessibilityLabel={open ? `${backLabel}: ${back}` : `${frontLabel}: ${front}`}
       accessibilityHint={open ? 'Turns it back' : 'Flips the card'}
       onPress={toggle}
-      style={({ pressed }) => ({ flexGrow: 1, flexBasis: t.rem * 8.5, transform: [{ scale: pressed && !t.reduced ? 0.97 : 1 }] })}
+      style={({ pressed }) => ({ flexGrow: 1, flexShrink: 1, flexBasis: t.rem * 8.5 * Math.max(1, t.scale), transform: [{ scale: pressed && !t.reduced ? 0.97 : 1 }] })}
     >
       <Animated.View
         style={{
@@ -227,11 +227,11 @@ export function PictureRow({ art, term, text }: { art: string; term: string; tex
   const picture = pictureOf(art);
   const size = t.rem * 5.5;
   return (
-    <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: t.rem * 19, maxWidth: '100%', flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: t.rem * 0.9, rowGap: 7, padding: 10, borderRadius: 18, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface }}>
+    <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: t.rem * 19 * Math.max(1, t.scale), maxWidth: '100%', flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: t.rem * 0.9, rowGap: 7, padding: 10, borderRadius: 18, borderWidth: 1, borderColor: t.line, backgroundColor: t.surface }}>
       <View accessible role="img" aria-label={`Picture: ${picture.looks}`} style={{ width: size, height: size, padding: 5, borderRadius: 14, backgroundColor: '#eef3f5' }}>
         <SvgXml xml={picture.svg} width="100%" height="100%" />
       </View>
-      <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: t.rem * 9, gap: 2 }}>
+      <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: t.rem * 9 * Math.max(1, t.scale), gap: 2 }}>
         <T w={700}>{term}</T>
         <T reading>{text}</T>
       </View>
