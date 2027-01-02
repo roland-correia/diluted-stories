@@ -293,4 +293,54 @@ export const skills: Article[] = [
     ],
     module: 'thinking/goals',
   },
+  {
+    id: 'maths-makes-you-panic',
+    icon: 'sliders',
+    title: 'Maths makes you panic? It doesn\'t mean that you\'re bad at it',
+    summary: 'In a study of schoolchildren, most of the ones who were scared of maths did fine in the tests. What goes wrong, and what to try.',
+    also: 'maths anxiety math anxiety numbers scared of maths hate maths cannot do maths exam gcse maths dyscalculia',
+    spaces: ['skills'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'It has a name',
+        text: ['Maths anxiety is a tight, sick or blank feeling when you have to do something with numbers. It can come in a lesson, in a test, or when it\'s your turn to split the bill.'],
+      },
+      {
+        heading: 'It isn\'t the same as being bad at maths',
+        text: ['Researchers at Cambridge tested children who had a lot of it. More than three out of four of them had normal or high marks. Teachers often miss it, because the marks look fine.'],
+      },
+      {
+        heading: 'Why it matters',
+        text: ['It goes round in a circle. You panic, so you do worse than you could. Then you have a bad mark to panic about. Many people start to keep away from maths, and get less practice than everybody else.'],
+      },
+      {
+        heading: 'Things to try',
+        list: [
+          'Go back to something that you can do, and start there. Ten easy ones warm you up.',
+          'Do a little, often. Ten minutes a day is easier to begin than an hour on Sunday.',
+          'Look at one that\'s worked out already, and say why each step is there.',
+          'In a test, do the ones you know first.',
+          'Gone blank? Put the pen down, breathe out slowly three times, and write down what the question gives you.',
+        ],
+      },
+      {
+        heading: 'Tell somebody',
+        text: ['Say it to your teacher like this: "I panic in maths, even when I know it. Can I see an example before I have a go?" If numbers have always been much harder for you than everything else, ask about dyscalculia too.'],
+      },
+      {
+        heading: 'Out of school',
+        text: ['The National Numeracy Challenge is free, and nobody sees how you do. It uses prices, recipes and pay, and it starts at your level.'],
+      },
+    ],
+    sources: [
+      { name: 'University of Cambridge: Where maths anxiety comes from', url: 'https://www.cam.ac.uk/research/news/report-examines-origins-and-nature-of-maths-anxiety' },
+      { name: 'University of Cambridge: Understanding more about maths anxiety', url: 'https://www.cne.psychol.cam.ac.uk/understanding-more-about-maths-anxiety' },
+      { name: 'National Numeracy', url: 'https://www.nationalnumeracy.org.uk/' },
+    ],
+    module: 'study/revision',
+    game: 'numbers',
+  },
 ];

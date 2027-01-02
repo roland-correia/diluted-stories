@@ -51,6 +51,7 @@ export const shapes = {
   fairness: (m: typeof import('./fairness')): Bank => ({ written: choices(m.fairnessBank) }),
   flaws: (m: typeof import('./flaws')): Bank => ({ written: choices(m.flawsBank) }),
   flags: (m: typeof import('./flags')): Bank => ({ written: fixed(m.flagsBank) }),
+  clinic: (m: typeof import('./clinic')): Bank => ({ written: fixed(m.clinicBank) }),
   reframe: (m: typeof import('./reframe')): Bank => ({ written: choices(m.reframeBank) }),
   founder: (m: typeof import('./founder')): Bank => ({ written: choices(m.founderBank) }),
   labels: (m: typeof import('./labels')): Bank => ({ written: choices(m.labelsBank) }),

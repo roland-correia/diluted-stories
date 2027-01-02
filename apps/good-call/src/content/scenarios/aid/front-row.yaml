@@ -1,0 +1,21 @@
+set: aid
+category: weather
+order: 1
+minAge: 13
+title: "The front row"
+topic: "Too hot"
+draft: false
+scene: party
+situation: "It's the hottest day of the year, and you're at a festival. Your friend feels sick and dizzy. He's pale and covered in sweat, but he's talking normally."
+question: "What is the best call?"
+options:
+  - text: "Give him a big bottle of water, and stay where you are."
+    call: okay
+    why: "Water helps a lot. He also needs to get out of the heat, or he'll keep getting hotter."
+  - text: "Tell him to sit down for a minute, and then watch the band."
+    call: risky
+    why: "He's still in the sun, and still heating up. This can turn into heatstroke, which is an emergency."
+  - text: "Get him into the shade, give him water, and cool his skin."
+    call: best
+    why: "Shade, drinks, wet skin and a fan. Most people feel better within half an hour."
+principle: "Shade, water, and cool the skin."

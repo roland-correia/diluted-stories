@@ -799,4 +799,44 @@ export const money: Article[] = [
     ],
     module: 'routes/university',
   },
+  {
+    id: 'you-have-lost-your-wallet',
+    icon: 'lock',
+    title: 'You\'ve lost your wallet: what to do, in order',
+    summary: 'Freeze first, and look for it second. Who to tell about your cards, licence and passport, and what each one costs.',
+    also: 'lost wallet purse stolen bank card debit card licence passport id driving freeze cancel pickpocket bag',
+    spaces: ['money', 'living'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'First: your bank cards',
+        list: ['Freeze the card in your bank\'s app. You can undo it if it turns up in your coat.', 'No app? Call 159 and say the name of your bank. Most banks are on it.', 'If you think that it was stolen, tell them to cancel it, and look for payments that you didn\'t make.'],
+      },
+      {
+        heading: 'Then: look for it',
+        text: ['Go back over the last hour. Call the last place you paid, and the bus or train company\'s lost property.'],
+      },
+      {
+        heading: 'If it isn\'t coming back',
+        list: ['Driving licence or provisional: get a new one on GOV.UK. It costs £20, and it\'s usually there within a week. If it was stolen, tell the police first.', 'Passport: cancel it on GOV.UK as soon as you can, so that nobody else can use it.', 'Travel card, student card and work pass: tell whoever gave it to you.'],
+        after: 'In Northern Ireland, licences come from nidirect.',
+      },
+      {
+        heading: 'For the next few months',
+        text: ['Somebody could use your name and address to borrow money. Open your post, read your bank statement, and look at your credit file if you\'re 18 or over. A bill for something you didn\'t buy is a sign. Tell the company, and then tell Report Fraud.'],
+      },
+      {
+        heading: 'Five minutes now',
+        text: ['Take out anything that you don\'t need to carry. Passports are safer at home. Write down which cards are in there, so that you know what to cancel.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Replace a driving licence', url: 'https://www.gov.uk/apply-online-to-replace-a-driving-licence' },
+      { name: 'GOV.UK: Cancel a lost or stolen passport', url: 'https://www.gov.uk/report-a-lost-or-stolen-passport' },
+      { name: 'ICO: Identity theft', url: 'https://ico.org.uk/for-the-public/identity-theft/' },
+    ],
+    module: 'scams/help',
+  },
 ];

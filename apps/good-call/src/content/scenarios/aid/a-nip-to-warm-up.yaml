@@ -1,0 +1,21 @@
+set: aid
+category: weather
+order: 4
+minAge: 13
+title: "Something to warm you up"
+topic: "Cold, and alcohol"
+draft: false
+scene: street
+situation: "You're waiting for a night bus in the snow. A friend is shaking with cold. Somebody holds out a bottle of whisky: \"That'll warm you up.\""
+question: "What is the best call?"
+options:
+  - text: "Say no to the whisky, and stamp your feet until the bus comes."
+    call: okay
+    why: "No whisky is right. If she's shaking hard, a warm place is better than a cold pavement."
+  - text: "Say no, and take her somewhere warm until the bus comes."
+    call: best
+    why: "Alcohol makes you feel warmer while your body gets colder. A shop, a station or a friend's hall will do."
+  - text: "Share it round, because it's only a sip."
+    call: risky
+    why: "You feel warm because blood rushes to your skin, and that's how your body loses heat."
+principle: "Alcohol makes a cold body colder."

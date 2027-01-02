@@ -1,0 +1,21 @@
+set: aid
+category: bites
+order: 4
+minAge: 13
+title: "Something in your leg"
+topic: "A tick"
+draft: false
+scene: living
+situation: "After a walk in long grass, there's a tiny dark lump on your leg. It has legs. It's holding on."
+question: "What is the best call?"
+options:
+  - text: "Put cream on it, and wait for it to let go."
+    call: okay
+    why: "It might drop off, but the longer it's in there, the more likely it is to pass something on."
+  - text: "Pull it straight up, slowly, with fine tweezers held close to the skin."
+    call: best
+    why: "Don't squeeze or twist it. Wash the bite. If you get a rash like a target, or feel as if you have flu, see a GP."
+  - text: "Burn it off with a match."
+    call: risky
+    why: "You'd burn yourself before you burnt the tick. Use fine tweezers, or a tick tool from a pharmacy."
+principle: "Close to the skin, slow, and straight up."

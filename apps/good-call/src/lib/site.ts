@@ -37,7 +37,7 @@ export const sets = {
   body: { name: 'Body', full: 'Sleep, being active, muscle, and drugs', blurb: 'Sleep, moving, and drugs', space: 'wellbeing' },
   growing: { name: 'Growing', full: 'Puberty, periods, skin and checking yourself', blurb: 'Puberty, periods and skin', space: 'wellbeing' },
   talking: { name: 'Talking', full: 'Asking for help, being there for a friend, loss, and parents splitting up', blurb: 'Asking for help, and giving it', space: 'wellbeing' },
-  aid: { name: 'Emergencies', full: 'First aid: collapse, choking, bleeding, burns, fits, allergies and fainting', blurb: 'First aid until help comes', space: 'wellbeing' },
+  aid: { name: 'Emergencies', full: 'First aid: collapse, choking, bleeding, burns, fits, allergies, fainting, sprains, heat, cold and bites', blurb: 'First aid until help comes', space: 'wellbeing' },
   // Living
   health: { name: 'Health', full: 'Seeing a doctor, pharmacist or dentist, eyes and ears, and where to go when it can\'t wait', blurb: 'Doctors, dentists and 111', space: 'living' },
   kitchen: { name: 'Kitchen', full: 'Food: keeping it, dates on packets, and cooking it safely', blurb: 'Keep it, date it, cook it', space: 'living' },
@@ -207,6 +207,9 @@ export const categories: Record<SetId, Record<string, Category>> = {
     fits: { name: 'Fits', full: 'Seizures: what to do, and what not to', blurb: 'Seizures, and what not to do' },
     allergy: { name: 'Allergy', full: 'A bad allergic reaction, and how to use an adrenaline pen', blurb: 'A bad reaction, and the pen' },
     faints: { name: 'Faints', full: 'Fainting, low blood sugar and nosebleeds', blurb: 'Faints, low sugar and nosebleeds' },
+    sprains: { name: 'Sprains', full: 'Twisted ankles, pulled muscles and broken bones', blurb: 'Twisted, pulled or broken?' },
+    weather: { name: 'Weather', full: 'Heatstroke, and getting dangerously cold', blurb: 'Far too hot, and far too cold' },
+    bites: { name: 'Bites', full: 'Stings, ticks, dog bites and snakes', blurb: 'Stings, ticks, dogs and snakes' },
   },
   arriving: {
     papers: { name: 'Papers', full: 'Your eVisa, a National Insurance number, work on a student visa and signing up with a doctor', blurb: 'Visas, work and a doctor' },

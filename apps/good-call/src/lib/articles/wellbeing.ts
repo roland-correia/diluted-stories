@@ -13,6 +13,7 @@ export const wellbeing: Article[] = [
     icon: 'moon',
     title: 'Why you\'re wide awake at midnight',
     summary: 'In your teens, your body clock runs late. It isn\'t laziness. Here is what helps, from two NHS sleep clinics.',
+    also: 'diary journal journaling journalling write it down body clock late night insomnia',
     spaces: ['wellbeing', 'parenting'],
     minAge: 13,
     published: day,
@@ -257,7 +258,7 @@ export const wellbeing: Article[] = [
     icon: 'shoe',
     title: 'For people who hate PE',
     summary: 'Moving is good for your body and your mood, and it doesn\'t have to be a sport. Walking counts. So does dancing in the kitchen.',
-    also: 'exercise running walking gym pe fitness',
+    also: 'exercise running walking gym pe fitness couch to 5k running jogging',
     spaces: ['wellbeing'],
     minAge: 13,
     published: day,
@@ -278,7 +279,7 @@ export const wellbeing: Article[] = [
       },
       {
         heading: 'Making it stick',
-        dos: ['Join it to something you already do, such as the way home.', 'Do it with someone. You are less likely to skip it.', 'Pick something you would do even if it weren\'t good for you.'],
+        dos: ['Join it to something you already do, such as the way home.', 'Do it with someone. You are less likely to skip it.', 'Pick something you would do even if it weren\'t good for you.', 'Want to run? The NHS Couch to 5K app is free, and it starts with one minute at a time.'],
         donts: ['Don\'t start with an hour a day.', 'Don\'t compare yourself with people online.', 'Don\'t carry on through real pain.'],
       },
       {
@@ -287,6 +288,7 @@ export const wellbeing: Article[] = [
       },
     ],
     sources: [
+      { name: 'NHS: Couch to 5K', url: 'https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/' },
       { name: 'World Health Organization: Physical activity', url: 'https://www.who.int/news-room/fact-sheets/detail/physical-activity' },
     ],
     module: 'body/moving',
@@ -341,7 +343,7 @@ export const wellbeing: Article[] = [
     icon: 'drop',
     title: 'Fallen into cold water? Float first',
     summary: 'Cold water makes you gasp, however well you swim. It passes in about a minute. Until then, lie back and float.',
-    also: 'drowning drown swimming sea river lake beach float lifeguard',
+    also: 'drowning drown swimming sea river lake beach float lifeguard hypothermia',
     spaces: ['wellbeing'],
     minAge: 13,
     published: day,
@@ -756,5 +758,509 @@ export const wellbeing: Article[] = [
       { name: 'nidirect: Abortion services in Northern Ireland', url: 'https://www.nidirect.gov.uk/articles/abortion-services' },
     ],
     module: 'consent/health',
+  },
+  {
+    id: 'stopping-vaping',
+    icon: 'cloud',
+    title: 'Stopping vaping: what makes it easier',
+    summary: 'Nicotine makes it hard to stop, and that isn\'t weakness. Two ways to do it, what the first weeks feel like, and who can help for free.',
+    also: 'quit quitting vape smoking smoke cigarettes snus nicotine pouches pouch addicted addiction cravings withdrawal patches gum give up',
+    spaces: ['wellbeing'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Find your own reason',
+        text: ['The NHS says to do it because you want to, and not because somebody told you to. It might be the money. It might be getting through a film without needing it. Write it down where you\'ll see it.'],
+      },
+      {
+        heading: 'Two ways to stop',
+        list: ['Bit by bit: choose a weaker liquid, wait longer between goes, and keep some places vape-free.', 'All at once: pick a day, and tell a friend. Ask a pharmacist if nicotine gum or patches would suit you.'],
+        after: 'Are you vaping more than before? You\'ve cut down too fast. Go back a step, and go slower.',
+      },
+      {
+        heading: 'What the first weeks feel like',
+        text: ['You may want one badly. You may be cross, low, hungry, or bad at sleeping and thinking. That\'s your body getting used to life without nicotine.', 'With smoking, the NHS says that the first 28 days are the hardest. After that, it often gets easier.'],
+      },
+      {
+        heading: 'When you want one',
+        list: ['Go for a walk, or keep your hands busy.', 'Message the friend who knows.', 'Stay away from the places where people do it, for now.', 'Spend the money you\'ve saved on something you like.'],
+      },
+      {
+        heading: 'If you slip',
+        text: ['It often takes a few tries, so start again. Don\'t swap to cigarettes, though, because they do far more harm. If you used to smoke, wait until you\'re sure that you won\'t go back to it.'],
+      },
+      {
+        heading: 'What about pouches?',
+        text: ['They go under your lip, so there\'s no smoke. There\'s still nicotine in them, and that\'s the part that makes things hard to stop. Since October 2026, it\'s been illegal to sell them to anybody under 18.'],
+      },
+      {
+        heading: 'Free help',
+        text: ['Ask any pharmacist, or look up "stop smoking service" and your town. You can talk to FRANK on 0300 123 6600, at any hour. It\'s confidential, and they won\'t tell you off.'],
+      },
+    ],
+    sources: [
+      { name: 'NHS: How to quit vaping', url: 'https://www.nhs.uk/better-health/quit-smoking/ready-to-quit-smoking/vaping-to-quit-smoking/how-to-quit-vaping/' },
+      { name: 'NHS: Triggers and cravings', url: 'https://www.nhs.uk/better-health/quit-smoking/staying-smoke-free/understand-your-smoking-triggers-and-cravings/' },
+      { name: 'FRANK: Nicotine', url: 'https://www.talktofrank.com/drug/nicotine' },
+    ],
+    module: 'body/drugs',
+  },
+  {
+    id: 'the-new-tobacco-law',
+    icon: 'flame',
+    title: 'Born in 2009 or later? No shop can ever sell you cigarettes',
+    summary: 'The law changed across the UK on 1 January 2027. What it covers, what it doesn\'t, and what it means for vapes.',
+    also: 'smoking ban tobacco smoke generation legal age law vapes shisha cigarette rolling papers id',
+    spaces: ['wellbeing', 'living'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'What changed',
+        text: ['It used to be about your age: at 18, you could buy tobacco. Now it\'s about your date of birth. If you were born on or after 1 January 2009, no shop in the UK can sell it to you. Not now, and not when you\'re 40.', 'An adult who buys it for you is breaking the law too. Councils can fine the shops.'],
+      },
+      {
+        heading: 'What it covers',
+        list: ['Cigarettes, rolling tobacco and cigars.', 'Shisha, and herbal versions of anything you smoke.', 'Snuff, chewing tobacco and heated tobacco.', 'Cigarette papers.'],
+      },
+      {
+        heading: 'What about vapes?',
+        text: ['They have their own rules. Shops can sell refillable vapes to people who are 18 or over, whenever they were born. Throwaway vapes are banned for everybody.', 'Since 29 October 2026, nicotine pouches have been for over-18s too. Gum and patches from a pharmacy are different, because they\'re medicines.'],
+      },
+      {
+        heading: 'If you were born before 2009',
+        text: ['Shops can still sell you tobacco once you\'re 18. They may ask you for proof of your age.'],
+      },
+      {
+        heading: 'Why they did it',
+        text: ['About 83% of smokers started in their teens, and it\'s much harder to stop later. In the UK, about 75,000 people die each year from illnesses caused by smoking. The idea is that it\'s easier never to start.'],
+      },
+      {
+        heading: 'Do you smoke already?',
+        text: ['You won\'t be in trouble for asking for help. Talk to a pharmacist, a GP or a stop smoking service, whatever your age.'],
+      },
+    ],
+    sources: [
+      { name: 'NHS: The new law on tobacco', url: 'https://www.nhs.uk/better-health/quit-smoking/tobacco-vapes-act/' },
+      { name: 'NHS: Young people and vaping', url: 'https://www.nhs.uk/better-health/quit-smoking/help-others-quit/young-people-and-vaping/' },
+    ],
+    module: 'body/drugs',
+  },
+  {
+    id: 'ill-at-home',
+    icon: 'cup',
+    title: 'Ill at home: what helps, and when you can go back',
+    summary: 'A cold, flu, Covid or a stomach bug. How to tell them apart, how long to stay off, and the signs that mean you need help now.',
+    also: 'flu covid cold sick being vomiting bug norovirus diarrhoea throwing up fever high temperature cough sore throat dehydrated dehydration sepsis meningitis sick day',
+    spaces: ['wellbeing', 'living'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Is it a cold, or flu?',
+        list: ['A cold comes on over a day or two. It\'s mostly your nose and throat, and you can still do things.', 'Flu comes on in a few hours. Everything aches, and you\'re too tired to carry on.'],
+        after: 'Covid can look like either one. Most people don\'t need to do a test.',
+      },
+      {
+        heading: 'What helps',
+        list: ['Rest, and lots to drink.', 'Paracetamol or ibuprofen, if they\'re safe for you. Read the packet.', 'Be careful with cold and flu remedies. Many already have paracetamol in them, so don\'t take both.'],
+        after: 'Under 16? Don\'t take aspirin. Antibiotics don\'t work on colds or flu.',
+      },
+      {
+        heading: 'If you\'re being sick',
+        text: ['Take small sips of water or squash, often. Leave out fizzy drinks and fruit juice, and eat when you feel like it. Is your pee dark, or are you hardly peeing? A pharmacist can give you a powder to mix with water.'],
+      },
+      {
+        heading: 'When you can go back',
+        list: ['Being sick, or diarrhoea: two full days after it stops. Don\'t swim or cook for other people until then.', 'A high temperature: when it\'s gone, and you feel well enough.', 'A positive Covid test: stay in for three days after it if you\'re under 18, or five if you\'re older.'],
+      },
+      {
+        heading: 'Call 111 if',
+        list: ['You can\'t keep any drink down.', 'You\'ve been sick for more than two days, or had diarrhoea for more than seven.', 'There\'s blood in your poo.', 'You have flu, and you\'re short of breath, very ill, or no better after a week.'],
+      },
+      {
+        heading: 'Call 999 if',
+        list: ['You\'re fighting to breathe.', 'Your skin, lips or tongue look blue, grey, pale or blotchy. On darker skin, look at the palms of your hands.', 'You\'re confused, or your words are slurred.', 'Your neck is stiff and light hurts your eyes, or you have a rash that doesn\'t fade when you press a glass on it.'],
+        after: 'These can be signs of sepsis or meningitis. You don\'t need to have all of them. If something feels very wrong, say so.',
+      },
+    ],
+    sources: [
+      { name: 'NHS: Flu', url: 'https://www.nhs.uk/conditions/flu/' },
+      { name: 'NHS: Diarrhoea and vomiting', url: 'https://www.nhs.uk/conditions/diarrhoea-and-vomiting/' },
+      { name: 'NHS: Covid-19', url: 'https://www.nhs.uk/conditions/covid-19/' },
+      { name: 'NHS: Sepsis', url: 'https://www.nhs.uk/conditions/sepsis/' },
+      { name: 'NHS: Meningitis', url: 'https://www.nhs.uk/conditions/meningitis/' },
+    ],
+    module: 'health/pharmacy',
+    game: 'clinic',
+  },
+  {
+    id: 'headache-or-migraine',
+    icon: 'bulb',
+    title: 'A headache, or a migraine? How to tell, and what helps',
+    summary: 'Most headaches go away on their own. A migraine is more than a bad one. What helps with each, and the few signs that mean 999.',
+    also: 'headaches migraines aura head hurts aching throbbing painkillers light sensitive',
+    spaces: ['wellbeing'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'What a migraine is like',
+        text: ['It\'s often a throbbing pain on one side of your head, and it gets worse when you move. You may feel sick. Light and noise may hurt. It can last from four hours to three days.', 'Some people see zigzags or flashing lights first. That\'s called aura, and it shouldn\'t last for more than an hour.'],
+      },
+      {
+        heading: 'What helps a headache',
+        list: ['Water, and something to eat. Don\'t skip meals.', 'A break from your screen.', 'Something that relaxes you. Stress makes it worse.', 'Paracetamol or ibuprofen, if they\'re safe for you.'],
+      },
+      {
+        heading: 'What helps a migraine',
+        list: ['Take a painkiller as soon as it starts.', 'Lie down in a dark, quiet room.'],
+        after: 'Try not to take painkillers on more than two days a week. Too many can give you more headaches.',
+      },
+      {
+        heading: 'Look for your pattern',
+        text: ['Write down when it came, how you\'d slept and what you\'d eaten. Common causes are stress, being tired, missing meals, too much caffeine, and periods. Show it to your GP. There are medicines that can stop migraines from coming.'],
+      },
+      {
+        heading: 'See a GP if',
+        list: ['You often get headaches, or they\'re getting worse.', 'You get a migraine more than once a week, or around your period.'],
+      },
+      {
+        heading: 'Call 999, or go to A&E, if',
+        list: ['It started suddenly, and it hurts more than anything.', 'You can\'t speak, see, walk or remember properly, or part of your face or body is weak or numb.', 'You\'re very sleepy or confused, or you\'ve had a fit.', 'Your neck is stiff, light hurts your eyes, and you\'re very hot.', 'You\'ve had a bang on the head in the last three months.'],
+      },
+    ],
+    sources: [
+      { name: 'NHS: Migraine', url: 'https://www.nhs.uk/conditions/migraine/' },
+      { name: 'NHS: Headaches', url: 'https://www.nhs.uk/conditions/headaches/' },
+    ],
+    module: 'health/doctor',
+  },
+  {
+    id: 'always-tired',
+    icon: 'clock',
+    title: 'Tired all the time? Where to start',
+    summary: 'Often it\'s sleep, stress or growing up. What to change first, and when it\'s worth a blood test.',
+    also: 'tiredness fatigue exhausted exhaustion no energy sleepy iron anaemia diabetes glandular fever run down',
+    spaces: ['wellbeing'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'The usual reasons',
+        list: ['Not enough sleep, or sleep at a different time each night.', 'Stress, worry or feeling low.', 'Hormones. They change a lot in your teens.', 'Not moving much, or not eating well.', 'An illness, such as glandular fever. It can leave you tired for a while.'],
+      },
+      {
+        heading: 'Change these first',
+        list: ['Go to bed and get up at the same times.', 'Put your phone down an hour before bed.', 'No food, caffeine or exercise in the last couple of hours.', 'Move every day, even if it\'s only a walk.'],
+      },
+      {
+        heading: 'See a GP if',
+        list: ['It\'s been a few weeks, and you don\'t know why.', 'It gets in the way of school, work or seeing people.', 'You\'re pale and out of breath, or you can feel your heart thumping. You may be low on iron, which is common if your periods are heavy.', 'Somebody has heard you gasp or choke in your sleep.'],
+      },
+      {
+        heading: 'Don\'t wait for this one',
+        text: ['Are you very thirsty, peeing a lot, tired and getting thinner? Those are the four signs of type 1 diabetes. Ask for a GP today, or call 111. If you\'re also being sick, very sleepy or breathing fast, call 999.'],
+      },
+      {
+        heading: 'What to say',
+        text: ['"I\'ve been tired every day for six weeks. I\'ve stopped going to football because of it." How long it\'s been, and what you\'ve stopped doing, tell a GP more than "I\'m a bit tired". They may take some blood, to look for the common causes.'],
+      },
+    ],
+    sources: [
+      { name: 'NHS: Tiredness and fatigue', url: 'https://www.nhs.uk/conditions/tiredness-and-fatigue/' },
+      { name: 'NHS: Type 1 diabetes', url: 'https://www.nhs.uk/conditions/type-1-diabetes/symptoms/' },
+      { name: 'NHS: Low iron', url: 'https://www.nhs.uk/conditions/iron-deficiency-anaemia/' },
+    ],
+    module: 'body/sleep',
+  },
+  {
+    id: 'it-stings-when-you-pee',
+    icon: 'glass',
+    title: 'It stings when you pee: what it is, and who can help',
+    summary: 'It\'s probably a water infection, and they\'re very common. Who to see, what helps, and when it can\'t wait.',
+    also: 'uti urinary tract infection cystitis pee peeing wee burning burns hurts kidney water infection bladder',
+    spaces: ['wellbeing'],
+    minAge: 13,
+    quiet: true,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'What it feels like',
+        list: ['It burns or stings when you pee.', 'You need to go a lot, and in a hurry.', 'Your pee is cloudy, or there\'s blood in it.', 'Your lower tummy hurts.'],
+        after: 'It\'s called a urinary tract infection, or UTI. If it\'s in your bladder, people call it cystitis. Anybody can get one.',
+      },
+      {
+        heading: 'Who to see',
+        list: ['Under 16: a GP, as soon as you can. If you can\'t see one, call 111.', 'A woman or girl of 16 or over, who isn\'t pregnant: a pharmacist. In England, they can give you the same medicine as a GP, and you don\'t need an appointment.', 'A man or boy, or anybody who\'s pregnant, has diabetes or keeps getting them: a GP.'],
+      },
+      {
+        heading: 'What helps',
+        list: ['Drink enough for your pee to be pale.', 'Rest, and take paracetamol if it hurts.', 'If you\'re given antibiotics, take them all, even when you feel better.'],
+      },
+      {
+        heading: 'When it can\'t wait',
+        list: ['You\'re very hot, cold or shivery, or your back hurts just under your ribs. Call 111 today, because it may have reached your kidneys.', 'You\'re confused, very sleepy or struggling to speak. Call 999.'],
+      },
+      {
+        heading: 'How to say it',
+        text: ['"It hurts when I pee. Is there somewhere private?" Pharmacists and doctors hear it every day, and many pharmacies have a small room for it.'],
+      },
+    ],
+    sources: [
+      { name: 'NHS: Urinary tract infections', url: 'https://www.nhs.uk/conditions/urinary-tract-infections-utis/' },
+    ],
+    module: 'health/pharmacy',
+  },
+  {
+    id: 'periods-that-keep-changing',
+    icon: 'again',
+    title: 'Periods that come late, hardly ever, or all over the place',
+    summary: 'In the first years, that\'s normal. What can change them, when to see a GP, and why PCOS has a new name.',
+    also: 'irregular periods pcos pmos polycystic ovary ovaries missed skipped late hormones facial hair thyroid',
+    spaces: ['wellbeing'],
+    minAge: 13,
+    quiet: true,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'How often is normal?',
+        text: ['Count from the first day of one period to the first day of the next. It\'s about 28 days for many people, and anything from 21 to 35 is regular. When your periods have only just started, they can take a while to settle.'],
+      },
+      {
+        heading: 'What can change them',
+        list: ['Stress.', 'Losing or gaining a lot of weight.', 'Doing too much exercise.', 'Some kinds of contraception.', 'Being pregnant. If you might be, do a test.'],
+      },
+      {
+        heading: 'PCOS, now called PMOS',
+        text: ['It\'s a hormone condition, and it often starts in your teens. You may have long gaps between periods, more hair on your face or body, oily skin and spots, or feel very tired. Some people have no signs at all.', 'The NHS now calls it PMOS, which is short for polyendocrine metabolic ovarian syndrome. You\'ll still see both names. There isn\'t a cure, but there\'s a lot that helps.'],
+      },
+      {
+        heading: 'See a GP if',
+        list: ['You\'ve missed three in a row.', 'You\'re 15, and you haven\'t started.', 'They used to be regular, and now they aren\'t.', 'They last longer than seven days, or you bleed in between.'],
+      },
+      {
+        heading: 'What happens there',
+        text: ['They\'ll ask about your periods, so bring the dates on your phone. They may take some blood. You can ask for a female doctor, and you can bring somebody with you.'],
+      },
+    ],
+    sources: [
+      { name: 'NHS: Irregular periods', url: 'https://www.nhs.uk/conditions/irregular-periods/' },
+      { name: 'NHS: Missed or late periods', url: 'https://www.nhs.uk/conditions/stopped-or-missed-periods/' },
+      { name: 'NHS: PMOS', url: 'https://www.nhs.uk/conditions/polycystic-ovary-syndrome-pcos/' },
+    ],
+    module: 'growing/periods',
+  },
+  {
+    id: 'ocd-bipolar-psychosis',
+    icon: 'grow',
+    title: 'OCD, bipolar and psychosis: what the words really mean',
+    summary: 'People use them as jokes. They\'re real illnesses, there are treatments that work, and it helps to ask early.',
+    also: 'obsessive compulsive disorder intrusive thoughts schizophrenia hearing voices mania manic antidepressants antidepressant sertraline medication tablets mental illness diagnosis',
+    spaces: ['wellbeing'],
+    minAge: 13,
+    quiet: true,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'OCD',
+        text: ['It isn\'t liking things tidy. It\'s a thought that upsets you and keeps coming back, and then something that you feel you have to do to make it stop. You might check, count, wash or ask, again and again.', 'Having a horrible thought isn\'t the same as wanting it, or doing it.'],
+      },
+      {
+        heading: 'Bipolar',
+        text: ['It isn\'t being moody. It\'s very high and very low moods that last for days or weeks. On a high, somebody might hardly sleep, talk very fast, and spend money that they don\'t have.'],
+      },
+      {
+        heading: 'Psychosis',
+        text: ['It\'s when somebody loses touch with what\'s real. They might hear voices, or be sure of something that isn\'t true. To them, it feels completely real. Stress, a shock, drugs or another illness can set it off.'],
+      },
+      {
+        heading: 'If it might be you',
+        text: ['You haven\'t done anything wrong, and a doctor will have heard it before. See a GP, and take somebody with you if that\'s easier. If you\'re hearing or seeing things that other people don\'t, go straight away. The sooner it\'s treated, the better that works.'],
+      },
+      {
+        heading: 'What treatment is',
+        text: ['It\'s often talking, medicine, or both. Antidepressants are used for more than low mood. They take a week or two to start working, and up to eight weeks to work fully. If you feel worse after you start, tell your doctor straight away, and don\'t stop suddenly on your own.'],
+      },
+      {
+        heading: 'If it\'s a friend',
+        text: ['Listen, and don\'t judge. Ask what would help. Offer to go with them. If you think that they\'re in danger, call 999, or call 111 and choose the mental health option.', 'You can help by not using the words as jokes, too. "I like it tidy" says what you mean.'],
+      },
+    ],
+    sources: [
+      { name: 'NHS: OCD', url: 'https://www.nhs.uk/mental-health/conditions/obsessive-compulsive-disorder-ocd/overview/' },
+      { name: 'NHS: Bipolar disorder', url: 'https://www.nhs.uk/mental-health/conditions/bipolar-disorder/overview/' },
+      { name: 'NHS: Psychosis', url: 'https://www.nhs.uk/mental-health/conditions/psychosis/overview/' },
+      { name: 'NHS: Antidepressants', url: 'https://www.nhs.uk/mental-health/talking-therapies-medicine-treatments/medicines-and-psychiatry/antidepressants/overview/' },
+      { name: 'YoungMinds: Psychosis', url: 'https://www.youngminds.org.uk/young-person/mental-health-conditions/psychosis/' },
+    ],
+    module: 'talking/asking',
+  },
+  {
+    id: 'eating-well-without-counting',
+    icon: 'fridge',
+    title: 'Eating well, without counting anything',
+    summary: 'No numbers, and no banned foods. What a good week of eating looks like, and who to talk to if food has become hard.',
+    also: 'healthy eating diet nutrition food balanced fruit vegetables veg five day meals fibre protein lose losing gain gaining weight',
+    spaces: ['wellbeing', 'living'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Think about the week, not the plate',
+        text: ['You don\'t have to get every meal right. If it\'s about right over a day, or even a week, that\'s fine.'],
+      },
+      {
+        heading: 'What goes in',
+        list: ['About a third is fruit and vegetables. Frozen, tinned and dried all count.', 'About a third is bread, rice, pasta or potatoes. Brown or wholegrain keeps you full for longer.', 'Some beans, lentils, eggs, fish or meat.', 'Some milk, cheese or yoghurt, or a plant version.', 'A little oil or spread.'],
+        after: 'Crisps, cake and fizzy drinks aren\'t banned. Have them less often, and have less of them.',
+      },
+      {
+        heading: 'Five a day is easier than it sounds',
+        text: ['One apple is a portion. So is one banana. Vegetables in a stew or a pasta sauce count too. A small glass of juice counts once, and so do beans. Potatoes don\'t, but sweet potatoes do.'],
+      },
+      {
+        heading: 'Drinks',
+        text: ['Have six to eight glasses a day, and more when it\'s hot. Water, milk, tea and squash without sugar all count. If your pee is pale, you\'re drinking enough.'],
+      },
+      {
+        heading: 'If food has become hard',
+        text: ['Do you think about food or your body for most of the day? Are you scared to eat, or hiding what you eat? You don\'t have to look ill to get help. Talk to a GP, or somebody you trust. The charity Beat listens in confidence, on 0808 801 0677.'],
+      },
+    ],
+    sources: [
+      { name: 'NHS: The Eatwell Guide', url: 'https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/' },
+      { name: 'NHS: What counts as five a day', url: 'https://www.nhs.uk/live-well/eat-well/5-a-day/5-a-day-what-counts/' },
+    ],
+    module: 'kitchen/cooking',
+  },
+  {
+    id: 'free-eye-test',
+    icon: 'target',
+    title: 'Can\'t see the board? Eye tests are free while you\'re at school',
+    summary: 'Who gets a free test, who gets money towards glasses, and what to say at the shop so that you don\'t pay more than you need to.',
+    also: 'glasses cheap glasses contact lenses optician eye test sight test voucher free nhs blurry headaches board',
+    spaces: ['wellbeing', 'money'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Signs that you need one',
+        list: ['You screw up your eyes to read the board, or a bus number.', 'You get headaches after reading or screens.', 'You hold your phone closer than your friends do.'],
+      },
+      {
+        heading: 'Who gets a free test in England',
+        list: ['Everybody under 16.', 'Everybody who is 16, 17 or 18 and in full-time education.', 'People who have diabetes.', 'People who get some benefits, or whose parents do, up to the age of 20.'],
+        after: 'Wales has almost the same list. In Scotland, NHS eye tests are free for everybody who lives in the UK.',
+      },
+      {
+        heading: 'Money towards the glasses',
+        text: ['If you\'re under 16, or under 19 and in full-time education, you get an NHS voucher too. It takes an amount off the price, and the optician works out how much.'],
+      },
+      {
+        heading: 'What to say at the shop',
+        list: ['"Can I have an NHS test, please? I\'m at school."', '"Which glasses can I have for the voucher, with nothing to pay?"', '"Can I have a copy of my prescription?" It\'s yours, and you can take it to another shop.'],
+      },
+      {
+        heading: 'If you\'re older, and money is tight',
+        text: ['Look up the NHS Low Income Scheme. It can help with eye tests, glasses, teeth and prescriptions, and you can apply even if you don\'t get any benefits.'],
+      },
+    ],
+    sources: [
+      { name: 'NHS: Free eye tests and optical vouchers', url: 'https://www.nhs.uk/nhs-services/opticians/free-nhs-eye-tests-and-optical-vouchers/' },
+      { name: 'NHS: Low Income Scheme', url: 'https://www.nhs.uk/nhs-services/help-with-health-costs/nhs-low-income-scheme-lis/' },
+      { name: 'NHS: Visiting an optician', url: 'https://www.nhs.uk/nhs-services/opticians/visiting-an-optician/' },
+      { name: 'mygov.scot: Free eye tests', url: 'https://www.mygov.scot/free-eye-tests' },
+      { name: 'GOV.WALES: Help with eye care costs', url: 'https://gov.wales/get-help-nhs-eye-care-costs' },
+    ],
+    module: 'health/pharmacy',
+  },
+  {
+    id: 'itchy-skin-and-sore-toes',
+    icon: 'shield',
+    title: 'Itchy skin, bitten nails and a sore toe: what helps',
+    summary: 'Three small things that can spoil your day. What you can do at home, and when to show somebody.',
+    also: 'eczema dry skin itching rash nail biting bite nails ingrown toenail toe foot feet cream moisturiser',
+    spaces: ['wellbeing'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Dry, itchy skin: it could be eczema',
+        text: ['It\'s common on elbows, knees and hands. It can look red, purple, grey, or lighter or darker than the rest of your skin. You can\'t catch it from anybody, and it comes and goes.'],
+        list: ['Use a moisturiser called an emollient, at least twice a day, even when your skin looks better.', 'Wash with it too, and not with soap.', 'Rub the itch gently with a finger. Scratching makes it worse.', 'Keep it away from flames. Cloth with the cream on it can catch fire.'],
+        after: 'A pharmacist can help with a small, dry patch. See a GP if it doesn\'t get better. Is it weeping, crusty, hot or sore? Ask for an urgent appointment, or call 111.',
+      },
+      {
+        heading: 'Nails that you bite',
+        list: ['Keep them short, so that there\'s less to bite.', 'Put hand cream on them often.', 'Notice when you do it. Is it in lessons, or when you\'re worried? Give your hands something else to do then.'],
+        after: 'Is the skin around a nail red, swollen and warm? Show a GP.',
+      },
+      {
+        heading: 'A nail that grows into your toe',
+        list: ['Soak your foot in warm, salty water, and keep it dry for the rest of the day.', 'Wear wide shoes, or sandals.', 'Don\'t cut the nail or pick at it. Let it grow out.'],
+        after: 'Is there pus, or do you feel hot and shivery? See a GP. If you have diabetes, see one straight away. After that, cut your toenails straight across, and not too short.',
+      },
+    ],
+    sources: [
+      { name: 'NHS: Atopic eczema', url: 'https://www.nhs.uk/conditions/atopic-eczema/' },
+      { name: 'NHS: Nail problems', url: 'https://www.nhs.uk/conditions/nail-problems/' },
+      { name: 'NHS: Ingrown toenail', url: 'https://www.nhs.uk/conditions/ingrown-toenail/' },
+    ],
+    module: 'health/pharmacy',
+    game: 'clinic',
+  },
+  {
+    id: 'when-you-dislike-how-you-look',
+    icon: 'photo',
+    title: 'You don\'t like how you look? What helps, and when it\'s more',
+    summary: 'In one UK survey, more than a third of teenagers said that their body upset them. What makes it worse, what makes it better, and who to tell.',
+    also: 'body image ugly appearance mirror face skin nose hair height selfies filters comparing confidence bdd body dysmorphia dysmorphic',
+    spaces: ['wellbeing'],
+    minAge: 13,
+    quiet: true,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'It\'s common, and it isn\'t vain',
+        text: ['Nearly everybody has a part that they look at too much. It often starts when your body is changing, and you\'re next to friends who have changed sooner, or later.'],
+      },
+      {
+        heading: 'What makes it louder',
+        list: ['Photos that have been posed, lit and edited, all day long. Four in ten teenagers said that pictures on social media made them worry about their body.', 'Friends or family who talk about how people look, even as a joke.', 'Looking for it in every mirror and window that you pass.'],
+      },
+      {
+        heading: 'What you can do this week',
+        list: ['Unfollow three accounts that leave you feeling worse. Follow three that are about something you like doing.', 'Leave your own photos alone for a few days: no zooming in, and no filters.', 'Say one thing that your body did for you today. It carried the shopping, or it got you through PE.', 'Would you say it to a friend? If not, don\'t say it to yourself.', 'Ask the people at home to talk about something else. "Can we not talk about how people look?" is enough.'],
+      },
+      {
+        heading: 'If somebody else is saying it',
+        text: ['Then it\'s bullying, and the problem is what they\'re doing. Keep what they send, and tell an adult.'],
+      },
+      {
+        heading: 'When to tell somebody',
+        text: ['Do you think about it for hours, or hide from mirrors, photos or your friends? Do you spend a long time trying to cover up something that nobody else can see? There\'s a name for that: body dysmorphic disorder, or BDD. It can be treated, and it doesn\'t often go away on its own.', 'Tell a GP, or an adult you trust. You can show them this page. If it has changed how you eat, the charity Beat listens in confidence, on 0808 801 0677.'],
+      },
+    ],
+    sources: [
+      { name: 'YoungMinds: Body image', url: 'https://www.youngminds.org.uk/young-person/coping-with-life/body-image/' },
+      { name: 'Mental Health Foundation: Body image report', url: 'https://www.mentalhealth.org.uk/explore-mental-health/articles/body-image-report-executive-summary' },
+      { name: 'NHS: Body dysmorphic disorder', url: 'https://www.nhs.uk/mental-health/conditions/body-dysmorphia/' },
+    ],
+    module: 'mind/thoughts',
+    game: 'reframe',
   },
 ];

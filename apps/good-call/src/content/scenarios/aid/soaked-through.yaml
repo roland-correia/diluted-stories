@@ -1,0 +1,21 @@
+set: aid
+category: weather
+order: 3
+minAge: 13
+title: "Soaked through"
+topic: "Too cold"
+draft: false
+scene: park
+situation: "You're out on the hills, and it's been raining for hours. Your friend has gone quiet. He's shivering, and his words are slurred."
+question: "What is the best call?"
+options:
+  - text: "Give him a hot water bottle, and rub his arms and legs."
+    call: risky
+    why: "It feels right, but heat and rubbing can both make it worse. Dry layers and a blanket are safer."
+  - text: "Get him moving, because walking will warm him up."
+    call: okay
+    why: "That helps when you're only chilly. Slurred words are a sign of something much worse."
+  - text: "Get him out of the wind and the wet clothes, wrap him up, and call 999."
+    call: best
+    why: "Cover his head too. If he's wide awake, something warm to drink and some chocolate will help."
+principle: "Shelter, dry clothes, wrap up, 999."

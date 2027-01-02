@@ -412,6 +412,7 @@ const spaceSupport: Partial<Record<SpaceId, Help>> = {
       },
       { name: 'YoungMinds', detail: 'What helps with how you feel, written with young people.', url: 'https://www.youngminds.org.uk/young-person/' },
       { name: 'FRANK', detail: 'The facts about vapes, alcohol and drugs, without the lecture. 0300 123 6600, day or night.', url: 'https://www.talktofrank.com/' },
+      { name: 'NHS: Quit smoking', detail: 'Free help to stop smoking or vaping, and where to find it near you.', url: 'https://www.nhs.uk/better-health/quit-smoking/' },
       { name: 'Cruse', detail: 'Support when someone has died, at any age. 0808 808 1677.', url: 'https://www.cruse.org.uk/' },
       { name: 'Student Minds', detail: 'Advice for students at university, and for friends who are worried about one.', url: 'https://www.studentminds.org.uk/get-support/' },
     ],

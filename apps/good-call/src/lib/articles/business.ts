@@ -139,6 +139,7 @@ export const business: Article[] = [
     icon: 'ledger',
     title: 'Selling online: when do you have to pay tax?',
     summary: 'Clearing out your wardrobe isn\'t a business. Buying things to sell on is. In the UK, £1,000 a year is the number to remember.',
+    also: 'vat value added tax',
     spaces: ['business', 'money'],
     minAge: 13,
     published: day,
@@ -158,7 +159,7 @@ export const business: Article[] = [
       },
       {
         heading: 'Telling them isn\'t the same as paying',
-        text: ['You only pay tax on your profit, and most people can earn £12,570 in a year before Income Tax starts. That is everything added together, so a job counts too.'],
+        text: ['You only pay tax on your profit, and most people can earn £12,570 in a year before Income Tax starts. That is everything added together, so a job counts too.', 'VAT is a different tax. You don\'t have to think about it until you have sold more than £90,000 in 12 months.'],
       },
       {
         heading: 'What the websites report',
@@ -176,6 +177,7 @@ export const business: Article[] = [
       { name: 'GOV.UK: Selling on a digital platform', url: 'https://www.gov.uk/guidance/selling-goods-or-services-on-a-digital-platform' },
       { name: 'GOV.UK: Income Tax rates', url: 'https://www.gov.uk/income-tax-rates' },
       { name: 'GOV.UK: Register as a sole trader', url: 'https://www.gov.uk/become-sole-trader/register-sole-trader' },
+      { name: 'GOV.UK: When to register for VAT', url: 'https://www.gov.uk/register-for-vat' },
       { name: 'GOV.UK: Increasing the trading allowance', url: 'https://www.gov.uk/government/publications/income-tax-increasing-the-trading-allowance/increasing-the-trading-allowance' },
     ],
     module: 'running/records',
@@ -310,6 +312,7 @@ export const business: Article[] = [
     icon: 'shield',
     title: 'Your name, your logo, your idea: what is protected?',
     summary: 'In the UK, what you draw, write or record is yours the moment you make it. A name needs more care, and a bare idea can\'t be owned.',
+    also: 'trademark trademarks',
     spaces: ['business'],
     minAge: 13,
     published: day,

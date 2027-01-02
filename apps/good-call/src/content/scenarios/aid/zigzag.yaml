@@ -1,0 +1,21 @@
+set: aid
+category: bites
+order: 3
+minAge: 13
+title: "The zigzag"
+topic: "A snake bite"
+draft: false
+scene: park
+situation: "You're sitting on a warm rock on the heath. Something bites your ankle. A snake with a zigzag down its back is sliding away."
+question: "What is the best call?"
+options:
+  - text: "Call 999, and keep that leg still."
+    call: best
+    why: "It sounds like an adder, and every snake bite needs a hospital. Most in the UK aren't serious, and can be treated."
+  - text: "Tie a belt round your leg, and suck the poison out."
+    call: risky
+    why: "That's for films. The NHS says not to tie, cut or suck a bite, because it does more harm than good."
+  - text: "Take a photo of it, then walk back to the car park."
+    call: okay
+    why: "A photo helps the doctors, if you don't have to go near it. Let the help come to you, though."
+principle: "Keep still, and call 999."

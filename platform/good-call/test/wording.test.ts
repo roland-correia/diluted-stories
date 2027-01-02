@@ -23,6 +23,7 @@ const checked: Record<string, string> = {
   '116123': 'Samaritans', '08001111': 'Childline', '116000': 'Missing People', '08088081677': 'Cruse', '08088010677': 'Beat',
   '08082000247': 'National Domestic Abuse Helpline', '08000271234': 'Scotland, domestic abuse', '08088010100': 'Live Fear Free, Wales', '08088021414': 'Northern Ireland, domestic and sexual abuse', '08088010327': "Men's Advice Line", '08009995428': 'Galop', '08088024040': 'Respect Phoneline', '08088020300': 'National Stalking Helpline', '08085002222': 'Rape Crisis', '03456000459': 'Revenge Porn Helpline', '08000119100': 'Switchboard',
   '08081000900': 'Stop It Now', '08088005000': 'NSPCC', '08088002222': 'Family Lives', '08088000661': 'Centrepoint', '08088004444': 'Shelter', '08088000401': 'Brake',
+  '105': 'Power cuts, Great Britain', '03459881188': 'Floodline', '03457643643': 'Power cuts, Northern Ireland', '08088082003': "Prisoners' Families Helpline", '08002540088': 'Families Outside, Scotland', '08009172222': 'PIP new claims',
   '03001236600': 'FRANK', '08088020133': 'National Gambling Helpline', '0800555111': 'Crimestoppers', '0800111999': 'National Gas Emergency Service',
   '03001231100': 'Acas', '03001231053': 'Carers Direct', '0800100900': 'National Careers Service', '08001381111': 'StepChange', '08001448848': 'Citizens Advice, England', '08007022020': 'Advicelink Cymru', '08081968660': 'Energyadvice.scot', '08082231133': 'Citizens Advice consumer helpline',
   '03001232040': 'Report Fraud', '08001116768': 'Financial Conduct Authority', '08000113466': 'Royal Mail, scam post', '03005552222': 'Stop Loan Sharks, England', '03001233311': 'Stop Loan Sharks, Wales', '08000740878': 'Stop Loan Sharks, Scotland', '03001236262': 'Northern Ireland, loan sharks', '03003307010': 'Healthy Start',
@@ -68,6 +69,12 @@ test('an article that became part of another leads to one that is there', () => 
     assert.ok(!articles.some((a: any) => a.id === old), `${old} is still there`);
     assert.ok(articles.some((a: any) => a.id === now), `${old} leads to ${now}, which isn't there`);
   }
+});
+
+test('the website\'s folders hold only its own files, and no saved copies of other pages', () => {
+  const known = /\.(ts|astro|css|json|yaml|svg|png|jpg|webp|mjs|js|md|mdx)$/;
+  const found = readdirSync(site, { recursive: true, withFileTypes: true }).filter((f) => f.isFile() && f.name !== '.DS_Store' && !known.test(f.name)).map((f) => f.name);
+  assert.deepEqual(found, []);
 });
 
 test('every module teaches before it asks: a lesson of two cards or more', () => {

@@ -1,0 +1,21 @@
+set: aid
+category: weather
+order: 2
+minAge: 13
+title: "Half an hour later"
+topic: "Heatstroke"
+draft: false
+scene: park
+situation: "You've had her in the shade for half an hour, with water and a wet T-shirt. Now her skin's hot and dry, and she doesn't know what day it is."
+question: "What is the best call?"
+options:
+  - text: "Call 999, and keep cooling her while you wait."
+    call: best
+    why: "Still ill after 30 minutes of cooling is a sign of heatstroke, and so is being confused. Don't stop the cooling."
+  - text: "Let her sleep it off in the tent."
+    call: risky
+    why: "Tents get very hot, and nobody would see her getting worse. Being confused is a danger sign, not tiredness."
+  - text: "Walk her to the first aid tent."
+    call: okay
+    why: "They're the right people. Let them come to her: walking makes her hotter, and she might collapse."
+principle: "No better in 30 minutes? Call 999."

@@ -1894,7 +1894,7 @@ export const lessons: Record<string, Lesson> = {
       {
         heading: 'The law in the UK',
         mark: 'dot',
-        items: ['It is illegal to sell vapes or alcohol to anyone under 18.', 'Having illegal drugs on you is a crime.', 'Giving or sharing them is a more serious one, even if no money changes hands.'],
+        items: ['It is illegal to sell vapes or alcohol to anyone under 18.', 'Born in 2009 or later? No shop can ever sell you cigarettes or tobacco.', 'Having illegal drugs on you is a crime.', 'Giving or sharing them is a more serious one, even if no money changes hands.'],
       },
       {
         heading: 'If someone is in trouble',

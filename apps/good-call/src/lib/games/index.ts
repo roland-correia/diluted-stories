@@ -8,7 +8,7 @@
 //   patterns, numbers, checking, rota, budget, deals, payslip,
 //   odds, profit, charts, stopping, upkeep, trades, code, fridge, watts made fresh each time, from a seed
 //   reading, inbox, customers, interview, emails, detective,
-//   signals, flags, fairness, flaws, safety, reframe, rescue, steps,
+//   signals, flags, fairness, flaws, safety, reframe, rescue, steps, clinic,
 //   founder, labels, headlines, theory, signs, pitch, handover,
 //   priority, repairs, hazards                                   written, with a reason for every answer
 //   stories                                                      written, and each choice changes what comes next
@@ -27,6 +27,7 @@
 import * as budget from './budget';
 import * as charts from './charts';
 import * as checking from './checking';
+import * as clinic from './clinic';
 import * as code from './code';
 import * as customers from './customers';
 import * as deals from './deals';
@@ -108,6 +109,7 @@ addBank('stories', shapes.stories(stories));
 addBank('handover', shapes.handover(handover));
 addBank('rescue', shapes.rescue(rescue));
 addBank('steps', shapes.steps(steps));
+addBank('clinic', shapes.clinic(clinic));
 addBank('detective', shapes.detective(detective));
 addBank('interview', shapes.interview(interview));
 

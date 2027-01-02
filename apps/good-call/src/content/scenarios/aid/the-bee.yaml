@@ -1,0 +1,21 @@
+set: aid
+category: bites
+order: 1
+minAge: 13
+title: "The bee"
+topic: "A sting"
+draft: false
+scene: park
+situation: "A bee has stung your hand. The sting is still in there, and it hurts. You can breathe fine."
+question: "What is the best call?"
+options:
+  - text: "Pull it out with tweezers."
+    call: risky
+    why: "Squeezing it can push more poison in. A sideways scrape gets it out without that."
+  - text: "Scrape it out sideways with the edge of a bank card."
+    call: best
+    why: "A fingernail works too. Then wash it, and put something cold in a cloth on it."
+  - text: "Leave it, and put some ice on it."
+    call: okay
+    why: "Cold helps with the swelling. The sting should come out first, because it can still be letting poison in."
+principle: "Scrape it, wash it, cool it."

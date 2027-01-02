@@ -433,4 +433,50 @@ export const equality: Article[] = [
     ],
     module: 'sexism/work',
   },
+  {
+    id: 'pip-and-carers-allowance',
+    icon: 'heart',
+    title: 'PIP and Carer\'s Allowance: who can get them, and how to ask',
+    summary: 'Money towards the extra costs of being disabled or ill for a long time, and money for somebody who looks after you. You can ask from 16.',
+    also: 'pip personal independence payment disability benefit benefits dla carer carers allowance disabled money adp mobility',
+    spaces: ['equality', 'money'],
+    minAge: 16,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'What PIP is',
+        text: ['It stands for Personal Independence Payment. It\'s for people whose body or mind makes everyday things hard. It doesn\'t matter if you work or have savings, and you can get it as well as most other benefits.'],
+      },
+      {
+        heading: 'Could it be you?',
+        list: ['You\'re 16 or over.', 'Everyday things are hard: cooking, washing, dressing, reading, money, being with people, or getting around.', 'They\'re hard on more than half of your days.', 'It will last for at least 12 months.'],
+        after: 'They don\'t only ask what your condition is called. They ask if you can do things safely, how long they take, and if you need help.',
+      },
+      {
+        heading: 'How to ask',
+        list: ['Call 0800 917 2222. Somebody can be on the call with you.', 'Fill in the form about how it affects you. You have one month.', 'Send copies of anything that helps: a care plan, a list of medicine, a letter from your doctor.', 'They may want to talk to you as well.'],
+        after: 'Citizens Advice can help you with the form, for free. If they say no and you don\'t agree, you can ask them to look again, usually within a month.',
+      },
+      {
+        heading: 'If you had DLA as a child',
+        text: ['A letter about PIP comes soon after you turn 16. Reply by the date in it, or your DLA will stop. If you reply in time, your money carries on until they decide.'],
+      },
+      {
+        heading: 'Carer\'s Allowance',
+        text: ['Do you look after somebody for 35 hours a week or more? You may get £86.45 a week. You have to be 16 or over, earn £204 a week or less, and not be in full-time education, or studying for 21 hours a week or more. The person you look after has to be getting PIP for daily living, or something like it.', 'Talk to them first, because it can change what they get.'],
+      },
+      {
+        heading: 'Scotland and Northern Ireland',
+        text: ['In Scotland, ask for Adult Disability Payment and Carer Support Payment. Northern Ireland has its own way to claim both, on nidirect.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: PIP', url: 'https://www.gov.uk/pip' },
+      { name: 'GOV.UK: Carer\'s Allowance', url: 'https://www.gov.uk/carers-allowance' },
+      { name: 'GOV.UK: When a child on DLA turns 16', url: 'https://www.gov.uk/disability-living-allowance-children/when-your-child-turns-16' },
+      { name: 'GOV.UK: If you disagree with a decision', url: 'https://www.gov.uk/mandatory-reconsideration' },
+    ],
+    module: 'disability/access',
+  },
 ];

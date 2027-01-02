@@ -231,6 +231,94 @@ export const wellbeingLessons: Record<string, Lesson> = {
     ],
     habit: { name: 'Eat, drink, sit', text: 'On a hot day, I\'ll eat something, take water, and sit down if I feel dizzy.' },
   },
+  // From the NHS and the British Red Cross, read on 2 January 2027.
+  'aid/sprains': {
+    opener: ['Most twisted ankles get better at home.', 'You can\'t always tell a sprain from a break, so know which signs need a hospital.'],
+    sections: [
+      {
+        heading: 'The first few days',
+        points: [
+          { term: 'Rest.', text: 'Stop playing. Keep your weight off it if you can.' },
+          { term: 'Cold.', text: 'Frozen peas in a tea towel, for up to 20 minutes. Again every two to three hours.' },
+          { term: 'Wrap.', text: 'A bandage in the day. Snug, but not tight.' },
+          { term: 'Raise.', text: 'Put it up on a pillow.' },
+        ],
+        after: 'Leave out heat, alcohol and massage for the first couple of days. When it stops hurting to move it, keep it moving.',
+      },
+      {
+        heading: 'Who should look at it?',
+        table: {
+          head: ['What you see', 'Where to go'],
+          rows: [
+            ['It hurts, but you can use it', 'Look after it at home. A pharmacist can help.'],
+            ['You can\'t stand on it, or it\'s getting worse', 'Call 111, or go to an urgent treatment centre.'],
+            ['It\'s the wrong shape or colour, or it\'s numb or tingling', 'A&E, or call 999.'],
+            ['A bone is showing, or it\'s bleeding a lot', 'Call 999.'],
+          ],
+        },
+      },
+      {
+        heading: 'If it might be broken',
+        mark: 'no',
+        items: ['Don\'t try to straighten it.', 'Don\'t eat or drink, in case they have to operate.', 'Don\'t drive yourself.'],
+        after: 'Hold it still with a cushion or a rolled-up jumper, and take off any rings or a watch.',
+      },
+    ],
+    habit: { name: 'Peas in the freezer', text: 'I\'ll check that there\'s something frozen at home that I could wrap in a tea towel.' },
+  },
+  // From the NHS, read on 2 January 2027.
+  'aid/weather': {
+    opener: ['Your body likes to be at about 37 degrees.', 'Too far either way is an emergency, and it starts with small signs.'],
+    sections: [
+      {
+        heading: 'Too hot',
+        text: 'Tired, dizzy, sick, sweaty, very thirsty, and a headache. That\'s heat exhaustion, and you can treat it.',
+        items: ['Move them somewhere cool.', 'Take off a jacket, a hat or socks.', 'Give them plenty of water, or a sports drink.', 'Wet their skin, and fan them.'],
+        ordered: true,
+        after: 'Stay with them. They should feel better within 30 minutes.',
+      },
+      {
+        heading: 'Heatstroke: call 999',
+        mark: 'dot',
+        items: ['No better after 30 minutes of cooling.', 'Hot skin that isn\'t sweating.', 'Confused, clumsy or very restless.', 'Breathing fast, having a fit, or passing out.'],
+        after: 'Keep cooling them until help comes.',
+      },
+      {
+        heading: 'Too cold: call 999',
+        text: 'Shivering, pale and cold, slow breathing, slurred words, tired or confused. While you wait:',
+        items: ['Get them indoors, or out of the wind.', 'Take off wet clothes. Wrap them up, and cover their head.', 'Wide awake? Give them a warm drink and some chocolate.', 'Keep them talking.'],
+        ordered: true,
+        after: 'No hot bath, no hot water bottle, no rubbing and no alcohol. All four can make it worse.',
+      },
+    ],
+    habit: { name: 'Look at the forecast', text: 'Before a long day outside, I\'ll look at the weather and pack for it: water and a hat, or something dry to put on.' },
+  },
+  'aid/bites': {
+    opener: ['Most bites and stings only need soap, something cold and a few days.', 'A few need help quickly. Here\'s how to tell.'],
+    sections: [
+      {
+        heading: 'Get it out, and get it clean',
+        points: [
+          { term: 'A bee or wasp sting.', text: 'Scrape it out sideways with a bank card or a fingernail. No tweezers, because they squeeze the poison in.' },
+          { term: 'A tick.', text: 'Fine tweezers, close to the skin. Pull slowly, straight up.' },
+          { term: 'A dog, a cat or a person.', text: 'Wash it with soap and warm water. Pat it dry, and cover it.' },
+        ],
+        after: 'Then something cold in a cloth, for up to 20 minutes. Try not to scratch.',
+      },
+      {
+        heading: 'Call 111',
+        mark: 'dot',
+        items: ['You were bitten on the hand, foot, face or head, or by a person.', 'You were stung in the mouth or throat, near an eye, or more than once.', 'It\'s hot, leaking, swelling or getting worse.', 'You haven\'t had a tetanus jab in the last ten years, and an animal or a person bit you.'],
+      },
+      {
+        heading: 'Call 999',
+        items: ['Their lips, tongue or throat swell up, or they can\'t breathe well.', 'They\'re suddenly very dizzy or confused, or they pass out.', 'A snake bit them. Keep that part still, and don\'t tie, cut or suck it.'],
+        mark: 'dot',
+        after: 'The adder is the only wild snake in the UK with poison. It has a dark zigzag down its back.',
+      },
+    ],
+    habit: { name: 'The long grass check', text: 'After a walk in long grass, I\'ll look for ticks behind my knees, under my arms and round my waist.' },
+  },
 
   // -------------------------------------------------------------- when parents split up
   // From Cafcass, Cafcass Cymru and YoungMinds, read on 2 January 2027.

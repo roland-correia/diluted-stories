@@ -38,6 +38,18 @@ export const wellbeingTakeaways: Record<string, Takeaways> = {
     words: [word('Faint', 'To pass out for a short time. Most people wake up within 30 seconds.'), word('Hypo', 'Low blood sugar. Mostly in people who take insulin for diabetes.')],
     learned: [from('the-hot-train', 'Feel faint? Get low before you fall.'), from('she-came-round', 'Keep them flat, with their legs up.'), from('shaky-and-snappy', 'Shaky, sweaty and cross? Think sugar.'), from('blood-on-the-shirt', 'Lean forward, and pinch.')],
   },
+  'aid/sprains': {
+    words: [word('Sprain', 'When you stretch or tear one of the bands that hold a joint together.'), word('Strain', 'When you stretch or tear a muscle. People call it a pulled muscle.'), word('Fracture', 'Another word for a broken bone. They mean the same thing.')],
+    learned: [from('over-it-went', 'Rest, cold, wrap, raise.'), from('bent-the-wrong-way', 'Wrong shape, numb or tingling? Hospital.'), from('just-in-case', 'No food or drink until a doctor has looked.')],
+  },
+  'aid/weather': {
+    words: [word('Heat exhaustion', 'When your body is struggling to cool down. You can treat it with shade and water.'), word('Heatstroke', 'When your body can\'t cool down any more. It\'s an emergency.'), word('Hypothermia', 'When your body gets colder than 35 degrees. It\'s an emergency too.')],
+    learned: [from('front-row', 'Shade, water, and cool the skin.'), from('half-an-hour-later', 'No better in 30 minutes? Call 999.'), from('soaked-through', 'Dry, wrapped up, and no rubbing.'), from('a-nip-to-warm-up', 'Alcohol makes a cold body colder.')],
+  },
+  'aid/bites': {
+    words: [word('Tick', 'A tiny creature that lives in long grass and holds on to your skin.'), word('Lyme disease', 'An illness from some ticks. Look for a rash like a target.'), word('Tetanus', 'A serious illness from germs in a dirty cut or bite. A jab protects you.')],
+    learned: [from('the-bee', 'Scrape it out. Don\'t squeeze.'), from('he-has-never-done-that', 'Bitten on the hand or face? Wash it, then 111.'), from('zigzag', 'A snake bite: keep still, and call 999.'), from('a-tick', 'Ticks come out slow and straight.')],
+  },
   'talking/separation': {
     words: [word('Family court', 'Where a judge helps a family to decide things, like where the children will live. It isn\'t for crimes.'), word('Cafcass', 'The people in England who ask children what they want, and tell the family court.'), word('Mediation', 'When somebody who doesn\'t take sides helps two people to agree.')],
     learned: [from('whose-side-are-you-on', 'You can love both of them.'), from('they-argued-about-you', 'It\'s never a child\'s fault.'), from('somebody-from-the-court', 'Say what you think. The judge decides.')],

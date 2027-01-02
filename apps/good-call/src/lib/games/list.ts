@@ -4,7 +4,7 @@
 import { sets } from '../site';
 import type { SpaceId } from '../spaces';
 import {
-  budgetSkills, chartsSkills, checkSkills, codeSkills, customerSkills, dealSkills, detectiveSkills, emailSkills, fairnessSkills, flagsSkills, flawsSkills, founderSkills, fridgeSkills, handoverSkills, hazardsSkills, headlinesSkills, inboxSkills, interviewSkills, labelsSkills, numberSkills, oddsSkills, patternSkills, payslipSkills, pitchSkills, prioritySkills, profitSkills, readingSkills, reframeSkills, repairsSkills, rescueSkills, rotaSkills, safetySkills, signalSkills, signsSkills, stepsSkills, stoppingSkills, storySkills, theorySkills, tradesSkills, upkeepSkills, wattSkills,
+  budgetSkills, chartsSkills, checkSkills, clinicSkills, codeSkills, customerSkills, dealSkills, detectiveSkills, emailSkills, fairnessSkills, flagsSkills, flawsSkills, founderSkills, fridgeSkills, handoverSkills, hazardsSkills, headlinesSkills, inboxSkills, interviewSkills, labelsSkills, numberSkills, oddsSkills, patternSkills, payslipSkills, pitchSkills, prioritySkills, profitSkills, readingSkills, reframeSkills, repairsSkills, rescueSkills, rotaSkills, safetySkills, signalSkills, signsSkills, stepsSkills, stoppingSkills, storySkills, theorySkills, tradesSkills, upkeepSkills, wattSkills,
 } from './skills';
 import type { GameId, Level } from './types';
 import { isWords } from './words';
@@ -465,6 +465,32 @@ export const games: Game[] = [
     sources: [
       { name: 'Ofgem, Energy price cap and standing charges explained', url: 'https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-and-standing-charges-explained' },
       { name: 'Ofgem, Energy price cap unit rates and standing charges', url: 'https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges' },
+    ],
+  },
+  {
+    id: 'clinic',
+    name: 'Clinic',
+    space: 'living',
+    added: '2027-01-02',
+    blurb: 'Pharmacist, GP, 111 or 999? You choose.',
+    why: 'The right place first gets you seen sooner, and you\'ll know when not to wait.',
+    tips: ['Somebody could die? Call 999.', 'Not sure, and it can\'t wait? 111 will tell you. In Northern Ireland, use your GP or the GP out of hours service.', 'For teeth, go to a dentist. If you can\'t get one, ask 111.'],
+    module: 'health/urgent',
+    icon: '<path d="M12 3.5v17M8.5 20.5h7"/><path d="M12 5.5h5.7l2.3 2.2-2.3 2.3H12zM12 11.5H6.3L4 13.7 6.3 16H12z"/>',
+    skills: clinicSkills,
+    round: 6,
+    seconds: 45,
+    sources: [
+      { name: 'NHS, When to use 111', url: 'https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-use-111/' },
+      { name: 'NHS, When to call 999', url: 'https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-call-999/' },
+      { name: 'NHS, Head injury and concussion', url: 'https://www.nhs.uk/conditions/head-injury-and-concussion/' },
+      { name: 'NHS, Sprains and strains', url: 'https://www.nhs.uk/conditions/sprains-and-strains/' },
+      { name: 'NHS, Insect bites and stings', url: 'https://www.nhs.uk/conditions/insect-bites-and-stings/' },
+      { name: 'NHS, Diarrhoea and vomiting', url: 'https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/' },
+      { name: 'NHS, Appendicitis', url: 'https://www.nhs.uk/conditions/appendicitis/' },
+      { name: 'NHS, Testicle pain', url: 'https://www.nhs.uk/conditions/testicle-pain/' },
+      { name: 'NHS, Meningitis', url: 'https://www.nhs.uk/conditions/meningitis/' },
+      { name: 'nidirect, GP out of hours service', url: 'https://www.nidirect.gov.uk/articles/gp-out-hours-service' },
     ],
   },
   words('living', WORDS_ICON),

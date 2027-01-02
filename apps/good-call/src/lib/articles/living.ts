@@ -142,6 +142,7 @@ export const living: Article[] = [
     icon: 'passport',
     title: 'Before you book a trip: the boring ten minutes',
     summary: 'Most ruined holidays are ruined at a desk in the airport. Five things to look at before you pay for anything.',
+    also: 'visa visas spain france italy europe eu etias ees holiday abroad interrailing interrail passport flight flying jet lag jetlag time zone',
     spaces: ['living'],
     minAge: 13,
     published: day,
@@ -172,6 +173,10 @@ export const living: Article[] = [
         heading: 'Medicine',
         text: ['Keep it in the box, with your name on it, in your hand luggage. Some medicines that are normal here are banned in other countries, so look it up first.'],
       },
+      {
+        heading: 'If you\'re flying a long way',
+        text: ['You may have jet lag for a few days, because your body clock is still at home. Drink plenty of water on the way. When you land, get outside in the daylight, and stay up until it\'s night there.'],
+      },
     ],
     sources: [
       { name: 'GOV.UK: Travel advice by country', url: 'https://www.gov.uk/foreign-travel-advice' },
@@ -179,6 +184,7 @@ export const living: Article[] = [
       { name: 'GOV.UK: Travel insurance', url: 'https://www.gov.uk/guidance/foreign-travel-insurance' },
       { name: 'GOV.UK: Taking a child abroad', url: 'https://www.gov.uk/permission-take-child-abroad' },
       { name: 'GOV.UK: Travelling with medicine', url: 'https://www.gov.uk/take-medicine-in-or-out-uk' },
+      { name: 'NHS: Jet lag', url: 'https://www.nhs.uk/conditions/jet-lag/' },
     ],
     module: 'travel/passport',
   },
@@ -277,7 +283,7 @@ export const living: Article[] = [
     icon: 'pan',
     title: 'Five dinners from one small shop, if you can hardly cook',
     summary: 'One bag of food, one pan, and five dinners that share the same things. Nothing is left over to go off.',
-    also: 'recipes meals cheap healthy eating',
+    also: 'recipes meals cheap healthy eating how to boil an egg boiled eggs',
     spaces: ['living', 'money'],
     minAge: 13,
     published: day,
@@ -294,6 +300,7 @@ export const living: Article[] = [
       {
         heading: 'The five',
         list: ['Pasta: a tin of tomatoes on the onion for 15 minutes, with cheese on top.', 'Curry: curry powder, chickpeas and the other tin of tomatoes, with a big handful of spinach at the end. Have it with rice.', 'Omelette: three eggs, cheese, and whatever is left of the spinach.', 'Wraps: the beans, squashed in the pan with a little curry powder, with cheese and grated carrot.', 'Soup: carrots, an onion and a stock cube, boiled until they are soft, and mashed.'],
+        after: 'Too tired for any of them? Boil two eggs. Cover them with cold water, and heat it until it bubbles. Then it\'s four minutes for a soft yolk, or eight for a hard one.',
       },
       {
         heading: 'Make more, once',
@@ -312,6 +319,7 @@ export const living: Article[] = [
       { name: 'Food Standards Agency: Cooking and leftovers', url: 'https://www.gov.uk/government/publications/cooking-your-food/cooking-your-food' },
       { name: 'Food Standards Agency: Rice, dates and the sniff test', url: 'https://www.gov.uk/government/publications/home-food-fact-checker/home-food-fact-checker' },
       { name: 'NHS: Cheap and healthy recipes', url: 'https://www.nhs.uk/healthier-families/recipes/' },
+      { name: 'British Egg Information Service: How to boil an egg', url: 'https://www.egginfo.co.uk/how-to-boil-an-egg' },
     ],
     module: 'kitchen/cooking',
     game: 'fridge',
@@ -404,6 +412,7 @@ export const living: Article[] = [
     icon: 'grow',
     title: 'Which choices make the most difference to the climate?',
     summary: 'Some small things take a lot of effort and change very little. A few big ones do most of the work.',
+    also: 'fast fashion clothes second hand charity shop vinted carbon footprint',
     spaces: ['living'],
     minAge: 13,
     published: day,
@@ -429,7 +438,7 @@ export const living: Article[] = [
       },
       {
         heading: 'What you buy',
-        text: ['Nearly everything takes energy to make. Keeping your phone for another year, or buying a second-hand coat, means that one fewer has to be made. It\'s also cheaper.'],
+        text: ['Nearly everything takes energy to make. Keeping your phone for another year, or buying a second-hand coat, means that one fewer has to be made. It\'s also cheaper.', 'So before you buy a new top, look at what you already have, and then in a charity shop.'],
       },
       {
         heading: 'What only works together',
@@ -621,7 +630,7 @@ export const living: Article[] = [
     icon: 'mend',
     title: 'Three small jobs that nobody showed you',
     summary: 'A light bulb, a blocked sink and a shirt for an interview. Each takes about ten minutes, and you don\'t have to be handy.',
-    also: 'change light bulb lightbulb unblock blocked sink plunger drain iron ironing shirt creases diy',
+    also: 'change light bulb lightbulb unblock unblocking blocked sink plunger drain iron ironing shirt creases diy unblock a toilet blocked toilet plunger',
     spaces: ['living'],
     minAge: 13,
     published: '2027-01-02',
@@ -633,9 +642,9 @@ export const living: Article[] = [
         after: 'Take the old one to the shop with you, so that you buy the same kind.',
       },
       {
-        heading: 'Unblock a sink',
+        heading: 'Unblock a sink or a toilet',
         list: ['Scoop most of the water out.', 'Pour in hot water. Not boiling, because that can damage plastic pipes.', 'Still blocked? Put a plunger over the hole, and push it up and down five to ten times.', 'Pour in more hot water, and see if it drains.'],
-        after: 'If you use a drain cleaner, read the label, and never mix it with anything else. If you rent, and none of this works, tell your landlord.',
+        after: 'For a toilet, don\'t keep flushing, or it can overflow. Use a toilet plunger, which has an extra rim, and keep it under the water. Never mix drain cleaner with anything else. If you rent, and none of this works, tell your landlord.',
       },
       {
         heading: 'Iron a shirt',
@@ -650,6 +659,7 @@ export const living: Article[] = [
     sources: [
       { name: 'Home Group: How to change a light bulb', url: 'https://www.homegroup.org.uk/manage-my-home/renters/maintenance-and-repairs/diy-and-how-to-guides/how-to-change-a-standard-lightbulb' },
       { name: 'WaterSafe: How to unblock a sink', url: 'https://www.watersafe.org.uk/advice/common_plumbing_questions1/drainage/how-to-unblock-sink/' },
+      { name: 'Toolstation: How to unblock a toilet', url: 'https://www.toolstation.com/help-and-advice/how-to-guides/how-to-unblock-a-toilet' },
       { name: 'Moss: How to iron your shirt', url: 'https://help.moss.co.uk/support/solutions/articles/77000577988-how-to-iron-your-shirt' },
     ],
     module: 'house/cleaning',
@@ -818,5 +828,160 @@ export const living: Article[] = [
       { name: 'Railcard: 16-25 Railcard', url: 'https://www.railcard.co.uk/16-25-railcard/' },
       { name: 'National Rail: Advance tickets', url: 'https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/advance-tickets/' },
     ],
+  },
+  {
+    id: 'the-lights-have-gone-out',
+    icon: 'bulb',
+    title: 'The lights have gone out: what to do, in order',
+    summary: 'First find out if it\'s only your home. Then it\'s either a switch to push up, or a free number to call.',
+    also: 'power cut electricity off blackout outage tripped trip switch fuse box fusebox reset circuit breaker consumer unit no lights 105 torch',
+    spaces: ['living'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Look out of the window',
+        text: ['Are the street lights on? Are the neighbours\' lights on? Then it\'s only your home. If everything is dark, it\'s a power cut.'],
+      },
+      {
+        heading: 'If it\'s only you',
+        list: ['Find the fuse box. It\'s usually near the electricity meter.', 'Look for a switch that isn\'t in line with the others.', 'Unplug what was on, then push that switch back up.', 'Plug things in again, one at a time. If it goes off again, the last one is faulty. Leave it unplugged.'],
+        after: 'It\'s often a light bulb that\'s blown, a kettle, or too much on at once.',
+      },
+      {
+        heading: 'Stop, and get somebody',
+        list: ['The switch won\'t stay up.', 'There\'s a burning smell, or a scorch mark.', 'There\'s water near it. Never touch a switch if you\'re standing in water.', 'It\'s an old box with no switches.'],
+        after: 'If you rent, call your landlord. If not, call a registered electrician. If there\'s smoke or fire, get out and call 999.',
+      },
+      {
+        heading: 'If it\'s everybody',
+        list: ['Call 105. It\'s free in England, Scotland and Wales. In Northern Ireland, it\'s 03457 643643.', 'Turn off the oven, the iron and any heater.', 'Use a torch, not candles.', 'Keep the fridge and the freezer shut. They\'ll stay cold for a few hours.', 'Put on layers, and check on your neighbours.'],
+        after: 'Off for more than four hours? Throw away what was in the fridge. For the freezer, it\'s 24 hours. Stay well away from any power line that has come down, because electricity can jump.',
+      },
+      {
+        heading: 'Ten minutes now',
+        text: ['Find your fuse box while the lights are on. Put a torch where you could find it in the dark, and charge a power bank.', 'Is somebody at home ill, disabled, pregnant or very young? Ask your energy supplier to put them on the Priority Services Register. It\'s free, and it means help sooner.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK Prepare: Power cuts', url: 'https://prepare.campaign.gov.uk/be-informed-about-hazards/power-cuts/' },
+      { name: 'GOV.UK: Food after a power cut', url: 'https://www.gov.uk/after-flood' },
+      { name: 'City of York Council: Trip switches', url: 'https://york.gov.uk/ResetTripSwitch' },
+      { name: 'Notting Hill Genesis: Resetting a trip switch', url: 'https://www.nhg.org.uk/help-and-advice/resetting-a-trip-switch' },
+      { name: 'Ofgem: Priority Services Register', url: 'https://www.ofgem.gov.uk/information-consumers/energy-advice-households/join-your-suppliers-priority-services-register' },
+    ],
+    module: 'house/fire',
+  },
+  {
+    id: 'a-witness-in-court',
+    icon: 'ask',
+    title: 'Asked to be a witness in court? What happens, and who helps',
+    summary: 'You aren\'t in trouble. Somebody can show you round first, sit with you on the day, and ask for a screen if you\'re frightened.',
+    also: 'witness trial evidence testify statement victim judge court video link give going to',
+    spaces: ['living'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Who tells you what to do',
+        text: ['If the prosecution has asked you, it\'s a witness care officer. If the person on trial has asked you, it\'s their lawyer. Keep that person\'s number.', 'You\'ll get a date, or two to four weeks to keep free. In that case, they tell you one working day before. If you can\'t make it, say so straight away.'],
+      },
+      {
+        heading: 'Go and look first',
+        text: ['You can visit the court before the trial, to see where everybody sits. In London, ask Victim Support. In the rest of England and Wales, ask the Citizens Advice Witness Service. They can also come to your home to answer questions, and somebody will be there on the day.'],
+      },
+      {
+        heading: 'What you can ask for',
+        list: ['A video link, if the court is far away or hard for you to get to.', 'Somebody to translate, or a sign language interpreter.', 'A ramp, a hearing loop, or papers in large print.', 'Help with getting there.'],
+        after: 'Ask the person from the first part, and ask early.',
+      },
+      {
+        heading: 'If you\'re under 18, or scared',
+        text: ['There are extra things a court can do. You may be able to sit behind a screen, so that you and the person on trial can\'t see each other. Under 18, you\'ll usually be filmed first, and then answer questions by video on the day. The judge decides, so tell the police or your witness care officer what worries you.'],
+      },
+      {
+        heading: 'Outside England and Wales',
+        text: ['Scotland and Northern Ireland have their own courts, and their own people to help you. GOV.UK has links to both.'],
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: Going to court as a victim or witness', url: 'https://www.gov.uk/going-to-court-victim-witness' },
+      { name: 'CPS: Special measures', url: 'https://www.cps.gov.uk/legal-guidance/special-measures' },
+      { name: 'GOV.UK: Young witness booklet', url: 'https://www.gov.uk/government/publications/young-witness-booklet-for-12-to-17-year-olds' },
+    ],
+    module: 'law/voice',
+  },
+  {
+    id: 'button-tie-and-stain',
+    icon: 'spray',
+    title: 'A button, a tie and a stain: three more small jobs',
+    summary: 'For the morning when something goes wrong with what you\'re wearing. Ten minutes each, and no sewing machine.',
+    also: 'sew sewing needle thread mend clothes necktie knot tie a how to tie stains removal remove wine blood grass shirt interview',
+    spaces: ['living'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'Sew on a button',
+        list: ['Thread the needle, pull the two ends level, and tie them in a knot.', 'Hold the button in place. Push the needle up from the back, through one hole.', 'Go down through the other hole, and up again, about eight times. Four holes? Do each pair.', 'Bring the needle out between the button and the cloth, and wrap the thread around a few times.', 'Push it through to the back, tie a knot, and cut.'],
+        after: 'Leave it a little loose. The button needs room for the cloth that goes under it.',
+      },
+      {
+        heading: 'Tie a tie',
+        list: ['Hang it round your neck, with the wide end about 30 centimetres lower.', 'Wide end over the narrow end, round the back, and over the front again.', 'Push the wide end up through the gap at your neck.', 'Bring it down through the loop at the front.', 'Hold the narrow end, and slide the knot up.'],
+        after: 'The tip should reach your belt. Too short or too long? Start again with the wide end higher or lower. Everybody does.',
+      },
+      {
+        heading: 'Get a stain out',
+        list: ['Look at the label first, and try it on a part that nobody sees.', 'Blood: soak it in cold water and salt. Hot water sets it.', 'Red wine or tomato sauce: rub in some washing-up liquid, and rinse.', 'Grass: washing-up liquid and bicarbonate of soda, mixed to a paste. Rinse it off.', 'Then wash it on a cool cycle.'],
+        after: 'Is it still there? Do it again before you dry it or iron it, because heat can make it stay.',
+      },
+    ],
+    sources: [
+      { name: 'LoveCrafts: How to sew on a button', url: 'https://www.lovecrafts.com/en-gb/c/article/how-to-sew-on-button' },
+      { name: 'Charles Tyrwhitt: How to tie a tie', url: 'https://www.charlestyrwhitt.com/uk/editorial-style-tips/how-to-tie-a-four-in-hand-knot.html' },
+      { name: 'Which?: How to get rid of stains', url: 'https://www.which.co.uk/news/article/how-to-get-rid-of-common-stains-tried-and-tested-reader-tips-a8OiT2r3jgV9' },
+    ],
+    module: 'house/cleaning',
+  },
+  {
+    id: 'flood-warning',
+    icon: 'shield',
+    title: 'A flood warning: what each one means, and what to do',
+    summary: 'There are three kinds, and the last one means that lives are at risk. What to do before, during and after.',
+    also: 'flood flooding flooded storm heavy rain river burst water in house floodline sandbags weather',
+    spaces: ['living'],
+    minAge: 13,
+    published: '2027-01-02',
+    checked: '2027-01-02',
+    parts: [
+      {
+        heading: 'The three warnings in England',
+        list: ['Flood alert: it could happen. Get ready.', 'Flood warning: it\'s expected. Act now.', 'Severe flood warning: lives are at risk. Do what the emergency services say.'],
+        after: 'You can get them by text, phone or email. Look up "check for flooding" on GOV.UK. Scotland, Wales and Northern Ireland have their own.',
+      },
+      {
+        heading: 'If it\'s coming',
+        list: ['Move people, pets and medicine upstairs, or to higher ground.', 'Turn off the gas, electricity and water, if it\'s safe. Never touch a switch if you\'re standing in water.', 'Charge your phone, and take a charger.', 'Is somebody in danger? Call 999.'],
+      },
+      {
+        heading: 'Stay out of the water',
+        text: ['Don\'t walk, cycle or drive through it. It can hide open drains, and it may have sewage in it. Floodline is open day and night, on 0345 988 1188.'],
+      },
+      {
+        heading: 'Afterwards',
+        list: ['Don\'t go back in until the emergency services say that it\'s safe.', 'Leave the gas, electricity and water off until somebody has checked them.', 'Take photos of the damage, and of how high the water came.', 'Throw away any food that the water touched.', 'If you rent, tell your landlord. Repairs are their job.'],
+        after: 'Nowhere to stay? Call your council. They can help you to find somewhere.',
+      },
+    ],
+    sources: [
+      { name: 'GOV.UK: What to do in a flood', url: 'https://www.gov.uk/help-during-flood' },
+      { name: 'GOV.UK: Flood alerts and warnings', url: 'https://check-for-flooding.service.gov.uk/what-to-do-in-a-flood' },
+      { name: 'GOV.UK: What to do after a flood', url: 'https://www.gov.uk/after-flood' },
+    ],
+    module: 'house/fire',
   },
 ];
