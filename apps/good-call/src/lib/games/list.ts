@@ -423,7 +423,7 @@ export const games: Game[] = [
       { name: 'GOV.UK, Entry rules for Spain', url: 'https://www.gov.uk/foreign-travel-advice/spain/entry-requirements' },
       { name: 'GOV.UK, Get a passport urgently', url: 'https://www.gov.uk/get-a-passport-urgently' },
       { name: 'GOV.UK, Tenancy deposits', url: 'https://www.gov.uk/tenancy-deposit-protection' },
-      { name: 'Cifas, Money mules', url: 'https://www.cifas.org.uk/dont-be-fooled' },
+      { name: 'National Crime Agency, Money muling', url: 'https://www.nationalcrimeagency.gov.uk/moneymuling' },
       { name: 'The Highway Code, rule 286', url: 'https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287' },
     ],
   },

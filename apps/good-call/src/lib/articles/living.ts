@@ -667,7 +667,7 @@ export const living: Article[] = [
     parts: [
       {
         heading: 'Are you one?',
-        text: ['You should get the full help if you were in care for 13 weeks or more between the ages of 14 and 16, and that includes at least one day after you turned 16. Foster care and children\'s homes both count.', 'In care for less than that? The council still has to look at what you need.'],
+        text: ['You should get the full help if you were in care for 13 weeks or more between the ages of 14 and 16, and that includes at least one day after you turned 16. Foster care and children\'s homes both count.', 'Were you in care for less than that, when you were 16 or 17? The council still has to find out what help you need.'],
       },
       {
         heading: 'What they have to give you',
@@ -697,7 +697,7 @@ export const living: Article[] = [
     id: 'somebody-has-a-knife',
     icon: 'warning',
     title: 'Somebody you know is carrying a knife',
-    summary: 'Most people who carry one say that they\'re scared. What the law says, what to do if you see one, and who you can tell without giving your name.',
+    summary: 'What to do if you see one, what the law says, how to talk to a friend, and who you can tell without giving your name.',
     also: 'knife crime knives stabbing stabbed blade weapon gang gangs carrying fearless crimestoppers',
     spaces: ['living'],
     minAge: 13,
@@ -710,7 +710,7 @@ export const living: Article[] = [
       },
       {
         heading: 'What the law says',
-        list: ['You can\'t carry most knives in public without a good reason, like your job.', 'Being scared isn\'t a good reason in law.', 'An adult can go to prison for up to four years, just for having it on them.', 'Looking after it for a friend is carrying it.'],
+        list: ['You can\'t carry most knives in public without a good reason, like your job.', 'Being scared isn\'t a good reason in law.', 'An adult can go to prison for up to four years, just for having it on them.', 'It doesn\'t matter whose it is. Carrying it for a friend is against the law too.'],
       },
       {
         heading: 'Does it keep you safer?',
@@ -718,17 +718,18 @@ export const living: Article[] = [
       },
       {
         heading: 'What you can say to a friend',
-        list: ['"I don\'t want to lose you."', '"What are you scared of?"', '"Who could we tell about that, together?"'],
+        list: ['"I don\'t want to lose you."', '"Has something happened? Are you scared?"', '"Who could we tell about that, together?"'],
         after: 'Pick a calm time, when it\'s only the two of you, and when they don\'t have it with them. If it doesn\'t feel safe, don\'t.',
       },
       {
         heading: 'Who to tell',
         text: ['Any adult that you trust: a parent, a teacher, a youth worker. You can also tell Fearless, online. They don\'t ask for your name. If it\'s happening now, it\'s 999.'],
-        after: 'Telling somebody isn\'t getting your friend into trouble. It may be what keeps them alive.',
+        after: 'You may be afraid of getting your friend into trouble. Telling somebody may be what keeps them alive.',
       },
     ],
     sources: [
       { name: 'GOV.UK: Selling, buying and carrying knives', url: 'https://www.gov.uk/buying-carrying-knives' },
+      { name: 'Lancashire Police: Knives and the law', url: 'https://lancashire.police.uk/help-advice/safer-communities/knife-crime/knives-and-the-law' },
       { name: 'No Knives Better Lives: Young people', url: 'https://noknivesbetterlives.com/young-people/' },
       { name: 'Fearless: Tell them what you know', url: 'https://crimestoppers-uk.org/fearless' },
     ],
@@ -747,12 +748,12 @@ export const living: Article[] = [
     parts: [
       {
         heading: 'If you think that somebody\'s following you',
-        list: ['Cross the road. Turn and look at who\'s there.', 'Still behind you? Keep moving, and don\'t go home.', 'Go where there are people: a shop, a garage, a bus with a driver.', 'Tell somebody there, "I\'m being followed."', 'If you\'re in danger, or they\'re in a car, ring 999.'],
+        list: ['Cross the road. Turn and look at who\'s there.', 'Still behind you? Keep moving, and don\'t go home.', 'Go where there are people: a shop, a garage, a bus with a driver.', 'Tell somebody there, "I\'m being followed."', 'If a car pulls up next to you, turn round and go the other way.', 'If you\'re in danger, ring 999.'],
         after: 'Trust the feeling. You don\'t have to be sure, and nobody will mind if you were wrong.',
       },
       {
         heading: 'If you can\'t speak',
-        text: ['Ring 999 from your mobile. When they ask, cough or tap the screen. If you still can\'t talk, press 55, and you\'ll be put through to the police.'],
+        text: ['Ring 999 from your mobile. If you can, whisper, cough or tap the screen. When a voice asks you to press 55, press it, and you\'ll be put through to the police.', 'Pressing 55 doesn\'t tell them where you are. Stay on the line, and answer them any way you can.'],
       },
       {
         heading: 'Before you go out',
@@ -760,17 +761,18 @@ export const living: Article[] = [
       },
       {
         heading: 'On the way',
-        text: ['Take out at least one earphone, so that you can hear. Keep your phone in a pocket. Don\'t take a lift from somebody that you don\'t know well. Get into a taxi only if it\'s licensed, or if it\'s the one that you booked.'],
+        text: ['Take out at least one earphone, so that you can hear. Keep your phone in a pocket. Don\'t take a lift from somebody that you don\'t know well. Use a licensed taxi, or a minicab that you booked.'],
       },
       {
         heading: 'If it keeps happening',
-        text: ['When the same person keeps turning up, following you or messaging you, it can be stalking, and it\'s a crime. Write down each time. Tell an adult or the police on 101, or ring the National Stalking Helpline on 0808 802 0300.'],
+        text: ['When the same person keeps turning up, following you or messaging you, it can be stalking, and it\'s a crime. Write down each time. Tell an adult or the police on 101, or ring the National Stalking Helpline on 0808 802 0300, on weekdays.'],
         after: 'If somebody follows you, it\'s their fault. It\'s never about what you wore, or how late it was.',
       },
     ],
     sources: [
       { name: 'ProtectUK: Security away from home', url: 'https://www.protectuk.police.uk/security-away-home' },
       { name: 'University of Kent: If you think that you are being followed', url: 'https://www.kent.ac.uk/commercial-services-estates/security/situational-awareness' },
+      { name: 'Norwich City Council: The Silent Solution', url: 'https://www.norwich.gov.uk/housing-and-community-safety/apply-housing-housing-advice-and-homelessness/domestic-abuse-and/silent-solution' },
       { name: 'Suzy Lamplugh Trust: Stalking help and advice', url: 'https://www.suzylamplugh.org/stalking-help-and-advice' },
     ],
     module: 'respect/harassment',
