@@ -12,7 +12,7 @@ options:
   - text: "Describe it to a chatbot, and go by what it says."
     call: risky
     why: "It can't see you, and it can sound sure and be wrong. 111 is free, awake, and made for this."
-  - text: "Answer the questions on 111 online, or ring 111."
+  - text: "Answer the questions on 111 online, or call 111."
     call: best
     why: "They're open all night. They'll tell you to wait, to see someone, or to get help now. A stiff neck, a rash that doesn't fade when you press it, or confusion means 999."
   - text: "Set an alarm for eight, and ring the surgery as soon as it opens."

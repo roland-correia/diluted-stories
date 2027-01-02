@@ -17,28 +17,29 @@ options:
   - text: Start strict training this week, with no nappies at all, to get it done.
     call: risky
     why: >-
-      Pushing a child who is not ready usually leads to more accidents, more upset and a longer process.
-      Some children even start holding in their poo, which can cause constipation. Readiness matters more than age.
+      Starting is a good idea. A battle isn't. Pressure can make a child hold it in, which can lead to
+      constipation. The NHS says to begin with the daytime, and to keep nappies for naps and nights for now.
 
-  - text: Watch for signs he is ready, then start, working with nursery.
+  - text: Start gently now. Sit him on it after meals, praise him for trying, and plan it with nursery.
     call: best
     why: >-
-      Signs include telling you when his nappy is wet or dirty, or staying dry for a couple of hours. Most
-      children are ready between two and three, and some later. Starting then, the same way as nursery, tends
-      to be quicker and calmer for everyone.
+      The advice has changed. The NHS now says that almost all children can learn between 18 months and two and
+      a half, and that you don't have to wait for signs. Read a book about it, keep it short, and do it the
+      same way at home and at nursery.
 
   - text: Leave it completely until he asks to use the toilet himself, however long that takes.
     call: okay
     why: >-
-      Waiting for readiness is right, but some children need a gentle nudge once they are ready. Keep a potty
-      around, talk about it, let him see others use the toilet, and offer, without pushing.
+      It keeps the peace, but some children never ask, and waiting for the perfect time can put it off for too
+      long. You can start small: a potty in the bathroom, a story about it, and a short time each day
+      without a nappy.
 
   - text: Offer him sweets every time he sits on the potty.
     call: okay
     why: >-
-      Rewards can help, and stickers work for many children. But if he is not ready, a reward will not make
-      him ready, and sweets can turn the toilet into a bargaining game. Save rewards for when he is trying.
+      Rewards can help, and the NHS suggests praise, a sticker or a chart. Sweets several times a day are hard
+      on his teeth, and they can turn each visit into a deal.
 
 principle: >-
-  Children are ready for the potty when they are ready, not by a date on the calendar. Look for the signs,
-  start calmly, and expect accidents. They are part of learning.
+  You don't have to wait for signs. Start the potty gently, between 18 months and two and a half if you can, and
+  expect accidents. If it's hard, or he needs more help, ask your health visitor.

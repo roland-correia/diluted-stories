@@ -194,7 +194,7 @@ export const living: Article[] = [
     parts: [
       {
         heading: 'If somebody is hurt',
-        text: ['Ring 112 anywhere in the EU. It is free, and often somebody speaks English. Everywhere else, look up the number before you go.', 'Ask for a public hospital, and show your free health card, the GHIC. Ring your insurance as soon as you can, and before you agree to anything big.'],
+        text: ['Call 112 anywhere in the EU. It is free, and often somebody speaks English. Everywhere else, look up the number before you go.', 'Ask for a public hospital, and show your free health card, the GHIC. Ring your insurance as soon as you can, and before you agree to anything big.'],
       },
       {
         heading: 'If you have been robbed',
@@ -707,7 +707,7 @@ export const living: Article[] = [
     parts: [
       {
         heading: 'If you see one now',
-        text: ['Get away from it, and take your friends with you. Then ring 999. Don\'t try to take it off anybody.'],
+        text: ['Get away from it, and take your friends with you. Then call 999. Don\'t try to take it off anybody.'],
       },
       {
         heading: 'What the law says',
@@ -749,12 +749,12 @@ export const living: Article[] = [
     parts: [
       {
         heading: 'If you think that somebody\'s following you',
-        list: ['Cross the road. Turn and look at who\'s there.', 'Still behind you? Keep moving, and don\'t go home.', 'Go where there are people: a shop, a garage, a bus with a driver.', 'Tell somebody there, "I\'m being followed."', 'If a car pulls up next to you, turn round and go the other way.', 'If you\'re in danger, ring 999.'],
+        list: ['Cross the road. Turn and look at who\'s there.', 'Still behind you? Keep moving, and don\'t go home.', 'Go where there are people: a shop, a garage, a bus with a driver.', 'Tell somebody there, "I\'m being followed."', 'If a car pulls up next to you, turn round and go the other way.', 'If you\'re in danger, call 999.'],
         after: 'Trust the feeling. You don\'t have to be sure, and nobody will mind if you were wrong.',
       },
       {
         heading: 'If you can\'t speak',
-        text: ['Ring 999 from your mobile. If you can, whisper, cough or tap the screen. When a voice asks you to press 55, press it, and you\'ll be put through to the police.', 'Pressing 55 doesn\'t tell them where you are. Stay on the line, and answer them any way you can.'],
+        text: ['Call 999 from your mobile. If you can, whisper, cough or tap the screen. When a voice asks you to press 55, press it, and you\'ll be put through to the police.', 'Pressing 55 doesn\'t tell them where you are. Stay on the line, and answer them any way you can.'],
       },
       {
         heading: 'Before you go out',

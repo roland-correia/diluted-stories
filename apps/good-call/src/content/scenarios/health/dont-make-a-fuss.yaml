@@ -12,9 +12,9 @@ options:
   - text: "Call 999 now, whatever he says, and stay with him until they come."
     call: best
     why: "Chest pain with sweating can be a heart attack, and every minute counts. If it turns out to be something else, nobody will be cross with you."
-  - text: "Ring 111, and ask them what you should do."
+  - text: "Call 111, and ask them what you should do."
     call: okay
-    why: "They would tell you to ring 999, and you would have lost minutes that matter. 111 is for when you aren't sure it's an emergency. This is one."
+    why: "They would tell you to call 999, and you would have lost minutes that matter. 111 is for when you aren't sure it's an emergency. This is one."
   - text: "Let him lie down, and look in on him in an hour."
     call: risky
     why: "Lots of people don't want to be a bother, and that is why they wait too long. You can be the one who makes the fuss."

@@ -14,7 +14,7 @@ options:
     why: "It avoids a row. But he may not know that it bothered you, or that there's a rule."
   - text: "Change the locks before he comes back."
     call: risky
-    why: "It's understandable, but it could go against your agreement, and he needs a way in for emergencies. If he won't stop, or you don't feel safe, Shelter can help. In danger, ring 999."
+    why: "It's understandable, but it could go against your agreement, and he needs a way in for emergencies. If he won't stop, or you don't feel safe, Shelter can help. In danger, call 999."
   - text: "Ask in writing for 24 hours' notice next time."
     call: best
     why: "He should give you at least that, and come at a reasonable time, unless it's an emergency. In writing, it's clear, and you have a record if he does it again."

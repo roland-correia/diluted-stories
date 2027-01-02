@@ -402,7 +402,7 @@ export const wellbeing: Article[] = [
       },
       {
         heading: 'Pads, pants, tampons or a cup?',
-        text: ['All of them are safe to start with. Pads and period pants are the easiest. A tampon or a cup goes inside, and can\'t get lost there. It may take a few tries, and it shouldn\'t hurt.', 'Follow the leaflet on how many hours you can leave a tampon or a cup in. Toxic shock syndrome is rare, and it is an emergency. If you suddenly feel ill with one in, take it out and ring 111 or 999.'],
+        text: ['All of them are safe to start with. Pads and period pants are the easiest. A tampon or a cup goes inside, and can\'t get lost there. It may take a few tries, and it shouldn\'t hurt.', 'Follow the leaflet on how many hours you can leave a tampon or a cup in. Toxic shock syndrome is rare, and it is an emergency. If you suddenly feel ill with one in, take it out and call 111 or 999.'],
       },
       {
         heading: 'When it hurts',
@@ -536,7 +536,7 @@ export const wellbeing: Article[] = [
     id: 'new-piercing',
     icon: 'star',
     title: 'A new piercing: what\'s normal, and what isn\'t',
-    summary: 'How to pick somebody safe, how to look after it, and the signs that mean you should ring 111.',
+    summary: 'How to pick somebody safe, how to look after it, and the signs that mean you should call 111.',
     also: 'piercing pierced ear nose belly button infected infection earring jewellery',
     spaces: ['wellbeing'],
     minAge: 13,
@@ -558,7 +558,7 @@ export const wellbeing: Article[] = [
       {
         heading: 'Get help today if',
         list: ['It\'s swollen, hot, and getting more painful.', 'There\'s blood or pus.', 'You feel hot, cold or shivery.'],
-        after: 'Ring 111, or ask your GP for an urgent appointment. Leave the jewellery in, unless a doctor tells you to take it out.',
+        after: 'Call 111, or ask your GP for an urgent appointment. Leave the jewellery in, unless a doctor tells you to take it out.',
       },
     ],
     sources: [
@@ -743,7 +743,7 @@ export const wellbeing: Article[] = [
       },
       {
         heading: 'Get help now',
-        text: ['If you\'re pregnant and bleeding, ring 111 or your maternity unit. Ring 999 if you\'re soaking through a pad quickly, if the pain is very bad or in your shoulder, or if you feel faint.', 'Bleeding can be a miscarriage, but it isn\'t always. Either way, it isn\'t your fault.'],
+        text: ['If you\'re pregnant and bleeding, call 111 or your maternity unit. Call 999 if you\'re soaking through a pad quickly, if the pain is very bad or in your shoulder, or if you feel faint.', 'Bleeding can be a miscarriage, but it isn\'t always. Either way, it isn\'t your fault.'],
         after: 'If you didn\'t agree to the sex, that wasn\'t your fault either. A sexual assault referral centre can help, even if you don\'t want the police.',
       },
     ],

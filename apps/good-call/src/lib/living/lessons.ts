@@ -79,7 +79,7 @@ export const livingLessons: Record<string, Lesson> = {
           head: ['You have', 'Go to'],
           rows: [
             ['A tooth that hurts', 'A dentist. A GP can\'t treat teeth'],
-            ['Bad pain, and no dentist', '111 online, or ring 111'],
+            ['Bad pain, and no dentist', '111 online, or call 111'],
             ['Swelling near your eye or neck, or trouble breathing or swallowing', 'A&E'],
             ['Teeth that don\'t fit together', 'A dentist, who can send you to have braces'],
           ],
@@ -101,7 +101,7 @@ export const livingLessons: Record<string, Lesson> = {
           head: ['When', 'Where'],
           rows: [
             ['Somebody could die', '999'],
-            ['You aren\'t sure, and it can\'t wait', '111 online, or ring 111'],
+            ['You aren\'t sure, and it can\'t wait', '111 online, or call 111'],
             ['A sprain, a cut, or maybe a broken bone', 'An urgent treatment centre'],
             ['A sore throat, a bite, an everyday illness', 'A pharmacy'],
             ['Something that won\'t go away', 'Your doctor'],
@@ -115,7 +115,7 @@ export const livingLessons: Record<string, Lesson> = {
       },
       {
         heading: 'If it\'s your mind',
-        text: 'You can ring 111 and choose the mental health option. If you might hurt yourself now, ring 999. You won\'t be wasting anybody\'s time.',
+        text: 'You can call 111 and choose the mental health option. If you might hurt yourself now, call 999. You won\'t be wasting anybody\'s time.',
       },
     ],
     habit: { name: 'Look it up once', text: 'I\'ll find my nearest urgent treatment centre tonight, and save when it\'s open.' },
@@ -198,7 +198,7 @@ export const livingLessons: Record<string, Lesson> = {
       },
       {
         heading: 'If a pan catches fire',
-        items: ['No water.', 'Turn off the heat, if you can reach it.', 'Get everyone out, and shut the door.', 'Ring 999.'],
+        items: ['No water.', 'Turn off the heat, if you can reach it.', 'Get everyone out, and shut the door.', 'Call 999.'],
         ordered: true,
         after: 'Most fires at home start in the kitchen. If you walk away, turn it off.',
       },
@@ -273,7 +273,7 @@ export const livingLessons: Record<string, Lesson> = {
       },
       {
         heading: 'If there\'s a fire',
-        items: ['Shout, and get everybody out.', 'Stay low, where there\'s less smoke.', 'Shut doors behind you.', 'Ring 999 when you\'re outside.', 'Don\'t go back in for anything.'],
+        items: ['Shout, and get everybody out.', 'Stay low, where there\'s less smoke.', 'Shut doors behind you.', 'Call 999 when you\'re outside.', 'Don\'t go back in for anything.'],
         ordered: true,
         after: 'In a big block of flats, the plan may be different. It should be on a sign near the door.',
       },

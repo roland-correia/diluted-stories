@@ -307,7 +307,7 @@ export const relationships: Article[] = [
       },
       {
         heading: 'If it is you',
-        dos: ['Tell one person who isn\'t part of it.', 'Ring a helpline. You don\'t have to be sure, and you don\'t have to leave first.', 'Use a phone that they don\'t check. They may be able to see what you have looked at on yours.', 'Ring 999 if you are in danger. If you can\'t speak, press 55 on a mobile when you are asked.'],
+        dos: ['Tell one person who isn\'t part of it.', 'Ring a helpline. You don\'t have to be sure, and you don\'t have to leave first.', 'Use a phone that they don\'t check. They may be able to see what you have looked at on yours.', 'Call 999 if you are in danger. If you can\'t speak, press 55 on a mobile when you are asked.'],
         donts: ['Think that it is your fault. It isn\'t.', 'Tell them that you are going, if you are afraid of what they will do. Talk to a helpline first.'],
       },
       {
@@ -361,7 +361,7 @@ export const relationships: Article[] = [
       },
       {
         heading: 'When to ask for help',
-        text: ['If you have felt low most of the time for more than two weeks, see a doctor. If you can\'t cope tonight, Samaritans are on 116 123, day and night. Under 19? Childline is on 0800 1111. Both are free.', 'If your ex won\'t leave you alone, or frightens you, that isn\'t heartbreak. Tell somebody, and ring 999 if you are in danger.'],
+        text: ['If you have felt low most of the time for more than two weeks, see a doctor. If you can\'t cope tonight, Samaritans are on 116 123, day and night. Under 19? Childline is on 0800 1111. Both are free.', 'If your ex won\'t leave you alone, or frightens you, that isn\'t heartbreak. Tell somebody, and call 999 if you are in danger.'],
       },
     ],
     sources: [

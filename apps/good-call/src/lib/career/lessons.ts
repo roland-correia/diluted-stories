@@ -291,4 +291,380 @@ export const careerLessons: Record<string, Lesson> = {
     ],
     habit: { name: 'Save the link', text: 'When I use a fact, I\'ll save where it came from before I write another word.' },
   },
+  // --------------------------------------------------------------- interview
+  // STAR is as the National Careers Service explains it. What the law says is from Acas and GOV.UK. Read on 2 January 2027.
+  'interview/opening': {
+    opener: ['Opening questions are really asking one thing: why you, for this job, with these people.'],
+    sections: [
+      {
+        heading: 'What they really want to know',
+        table: {
+          head: ['They ask', 'They mean'],
+          rows: [
+            ['"Tell me about yourself"', 'Why would you be good at this job?'],
+            ['"Why do you want to work here?"', 'Will you care about it, and will you stay?'],
+            ['"What do you know about us?"', 'Did you look?'],
+            ['"What\'s your weakness?"', 'Do you notice things, and do something about them?'],
+          ],
+        },
+      },
+      {
+        heading: 'One minute about you',
+        points: [
+          { term: 'Now.', text: '"I\'m in my last year at school, and I help at a youth club."' },
+          { term: 'Good at.', text: '"I\'m the one who remembers everybody\'s name."' },
+          { term: 'Why here.', text: '"I\'d like to do that for your customers."' },
+        ],
+      },
+      {
+        heading: 'The night before',
+        items: ['Look at their website, and find two things that you like.', 'Read the advert again. Pick out three words that they use.', 'Say your first answer out loud, twice.', 'Check your clothes, and how you\'ll get there.'],
+      },
+    ],
+    habit: { name: 'Your three sentences', text: "Write what you do now, what you're good at, and why this job. Say it out loud twice." },
+  },
+  'interview/examples': {
+    opener: ['"Tell me about a time" wants one real example: the situation, what you did, and how it turned out.'],
+    sections: [
+      {
+        heading: 'Tell it in four parts',
+        points: [
+          { term: 'Situation.', text: '"It was a Saturday, and two people were off sick."' },
+          { term: 'Task.', text: '"I had the till, and there was a queue to the door."' },
+          { term: 'Action.', text: '"I asked for help, and told the queue how long it would be."' },
+          { term: 'Result.', text: '"Hardly anybody left. Now we have a plan for it."' },
+        ],
+        after: 'It\'s called STAR. Spend most of your time on the action, and say "I", not "we".',
+      },
+      {
+        heading: 'You have more stories than you think',
+        table: {
+          head: ['They ask about', 'It could come from'],
+          rows: [
+            ['Working in a team', 'Sport, a group project, or cooking for your family.'],
+            ['A difficult person', 'A customer, a neighbour, or a cousin that you look after.'],
+            ['Too much to do', 'Exams and a job in the same month.'],
+            ['A mistake', 'Something small and real, that you put right.'],
+          ],
+        },
+      },
+    ],
+    habit: { name: 'Bank three stories', text: 'Write down three real examples from work, study or life, each with what you did and how it turned out.' },
+  },
+  'interview/tricky': {
+    opener: ['Pausing, asking for the question again and asking for adjustments all show good judgement.'],
+    sections: [
+      {
+        heading: 'Lines to have ready',
+        table: {
+          head: ['What happens', 'You could say'],
+          rows: [
+            ['Your mind goes blank', '"Could I have a second to think about that?"'],
+            ['You don\'t understand the question', '"Do you mean at work, or in general?"'],
+            ['It came out wrong', '"Let me say that again."'],
+            ['They ask about a gap', '"I was looking after family. I\'m ready to start now."'],
+            ['"Any questions for us?"', '"What would my first week be like?"'],
+          ],
+        },
+      },
+      {
+        heading: 'Asking for what you need',
+        text: 'If you\'re disabled, they have to make reasonable changes. That can include autism, ADHD, dyslexia or a mental health condition. Ask before the day. "Could I see the questions in writing?" "Is there somewhere quiet to wait?"',
+      },
+    ],
+    habit: { name: 'Practise the pause', text: 'Answer one hard question out loud, starting with a breath: "Let me think about that for a second."' },
+  },
+  'interview/video': {
+    opener: ['A video interview is still a conversation. Check your setup, keep short notes, and speak to the camera.'],
+    sections: [
+      {
+        heading: 'Ten minutes before',
+        ordered: true,
+        items: ['The light\'s in front of me, not behind me.', 'The camera\'s as high as my eyes. A pile of books will do.', 'My phone\'s on silent, and everybody at home knows.', 'I\'ve opened the link, and the charger\'s in.'],
+      },
+      {
+        heading: 'While you\'re on',
+        points: [
+          { term: 'Look at the camera.', text: 'When you\'re talking, it\'s the same as looking at them.' },
+          { term: 'Use notes, not a script.', text: 'Three words for each story.' },
+          { term: 'If it freezes.', text: '"Sorry, I lost you after the word team. Could you say it again?"' },
+          { term: 'If nobody\'s there.', text: 'Some interviews are recorded. Use the practice question to get used to it.' },
+        ],
+      },
+    ],
+    habit: { name: 'Record a practice answer', text: 'Record yourself answering one interview question on your phone, then watch it back once.' },
+  },
+  // --------------------------------------------------------------- work-tests
+  'work-tests/style': {
+    opener: ['Work style questionnaires have no right answers, only honest ones. Think of real examples, and answer as you are.'],
+    sections: [
+      {
+        heading: 'How they work',
+        points: [
+          { term: 'You choose.', text: '"Which is more like you?" Often, both are good.' },
+          { term: 'It asks again.', text: 'The same idea comes back in other words.' },
+          { term: 'It looks at the fit.', text: 'How you like to work, next to what the job is like.' },
+        ],
+      },
+      {
+        heading: 'Answering as you are',
+        table: {
+          head: ['Instead of', 'Try'],
+          rows: [
+            ['Picking what sounds best', 'Picking what you did last time.'],
+            ['"Strongly agree" to everything', 'Keeping it for the ones that really are you.'],
+            ['Starting at midnight', 'Doing it rested, and in one go.'],
+            ['Asking a friend to do it', 'Doing it yourself. You\'re the one who\'ll have the job.'],
+          ],
+        },
+      },
+    ],
+    habit: { name: 'Three real examples', text: 'Write down three real times you planned ahead, adapted to a change and helped someone. Use them to answer honestly.' },
+  },
+  'work-tests/warehouse': {
+    opener: ['In warehouse and logistics tests, safety comes first, then accuracy, then speed.'],
+    sections: [
+      {
+        heading: 'In this order',
+        points: [
+          { term: 'Safe.', text: 'Stop anything that could hurt somebody, and say so.' },
+          { term: 'Right.', text: 'Scan it, count it, and check the label.' },
+          { term: 'Quick.', text: 'Only when the first two are done.' },
+        ],
+      },
+      {
+        heading: 'What a good answer looks like',
+        table: {
+          head: ['What you see', 'What to do'],
+          rows: [
+            ['A box in front of the fire exit', 'Move it if it\'s safe to, and tell somebody now.'],
+            ['Somebody lifting a heavy box alone', '"Hang on, I\'ll take the other end."'],
+            ['A target that you can\'t reach safely', 'Tell your supervisor before the shift ends.'],
+            ['Something that you broke', 'Own up. The ones that people hide cause the trouble.'],
+          ],
+        },
+      },
+    ],
+    habit: { name: 'Safe, right, quick', text: 'When you answer a judgement question, check your choice in that order: is it safe, is it right, is it quick?' },
+  },
+  'work-tests/public': {
+    opener: ["Public service tests look for fairness, accuracy and respect for people's privacy."],
+    sections: [
+      {
+        heading: 'What they\'re looking for',
+        table: {
+          head: ['They care about', 'It looks like'],
+          rows: [
+            ['Being fair', 'The same rule for your neighbour and for a stranger.'],
+            ['Privacy', '"I can\'t share that. I can pass on a message."'],
+            ['Honesty', '"I think there\'s a mistake in these figures."'],
+            ['Respect', 'Explaining it again, without a sigh.'],
+          ],
+        },
+      },
+      {
+        heading: 'If you don\'t like the rule',
+        points: [
+          { term: 'Apply it.', text: 'In the same way, to everybody.' },
+          { term: 'Look for the help in it.', text: 'There\'s often some: more time, an appeal, or another service.' },
+          { term: 'Say so later.', text: 'To your manager, and not across the counter.' },
+        ],
+      },
+    ],
+    habit: { name: 'Fair to everyone', text: 'Before you choose an answer, ask: would this be fair to every member of the public, and could I explain it openly?' },
+  },
+  'work-tests/in-tray': {
+    opener: ['An in-tray tests how you prioritise: read everything, sort it by deadline and impact, and hand on what others should do.'],
+    sections: [
+      {
+        heading: 'Which one first?',
+        table: {
+          head: ['It is', 'So'],
+          rows: [
+            ['Important, and due today', 'Do it first.'],
+            ['Important, and due next week', 'Choose a time for it, and write it down.'],
+            ['Urgent, and somebody else\'s job', 'Hand it on, with everything that they need.'],
+            ['Not important, and not urgent', 'Leave it until last.'],
+          ],
+        },
+      },
+      {
+        heading: 'Ten emails, one clock',
+        points: [
+          { term: 'Read them all.', text: 'The last one may change the first one.' },
+          { term: 'Look for dates.', text: 'Then for anybody who\'s stuck until you answer.' },
+          { term: 'Write down why.', text: 'They often ask you to explain your order.' },
+          { term: 'Something missing?', text: 'Ask one short question, and get on with the next thing.' },
+        ],
+      },
+    ],
+    habit: { name: 'Skim, sort, start', text: 'Next time your inbox is busy, skim everything first, sort it by deadline and impact, then start.' },
+  },
+  // --------------------------------------------------------------- administrator
+  'administrator/trust': {
+    opener: ['Confidentiality and honesty are the heart of office work. When in doubt, check before you share.'],
+    sections: [
+      {
+        heading: 'Before you share, pay or send',
+        table: {
+          head: ['They want', 'What to do'],
+          rows: [
+            ['Somebody\'s phone number', 'Take a message, and pass it on.'],
+            ['Your login, for a minute', '"I can\'t lend it. I can do it for you now."'],
+            ['Money sent to a new account, today', 'Ring the number that you already had for them.'],
+            ['The petty cash to match', 'Say what\'s missing. Never change the list.'],
+          ],
+        },
+      },
+      {
+        heading: 'If you send it to the wrong person',
+        points: [
+          { term: 'Tell your manager.', text: 'Now, not after lunch. Some mistakes have to be reported within 72 hours.' },
+          { term: 'Say what was in it.', text: 'Names, addresses and bank details matter most.' },
+          { term: 'Don\'t hide it.', text: 'If you delete your copy, they still have theirs.' },
+        ],
+      },
+    ],
+    habit: { name: 'Verify first', text: 'Before you share personal information, check who is asking and whether they are allowed to know.' },
+  },
+  'administrator/priorities': {
+    opener: ['When everything is urgent: ask, plan, and tell people early.'],
+    sections: [
+      {
+        heading: 'Three questions that save an afternoon',
+        text: '"When do you need it?" "What would a good one look like?" "What should I put down to do this?"',
+      },
+      {
+        heading: 'When it won\'t all fit',
+        points: [
+          { term: 'Say so early.', text: 'At 11 in the morning, not at 4.' },
+          { term: 'Say how long.', text: '"This takes two hours, and so does that."' },
+          { term: 'Let them choose.', text: '"Which would you like first?"' },
+        ],
+      },
+      {
+        heading: 'Back after a week off',
+        points: [
+          { term: 'Ask.', text: '"What changed while I was away?"' },
+          { term: 'Sort.', text: 'Your manager\'s messages first. Then anything with a date in it.' },
+          { term: 'Let go.', text: 'A lot of it has sorted itself out.' },
+        ],
+      },
+    ],
+    habit: { name: 'Flag it early', text: 'If something will be late, tell the person as soon as you know, not at the deadline.' },
+  },
+  'administrator/people': {
+    opener: ['Professional relationships rest on discretion, calm and taking feedback well.'],
+    sections: [
+      {
+        heading: 'When somebody\'s upset',
+        points: [
+          { term: 'Listen.', text: 'All the way to the end.' },
+          { term: 'Say it back.', text: '"You came all this way, and nobody had told you."' },
+          { term: 'Say what you can do.', text: '"I can book you in for three o\'clock."' },
+        ],
+        after: 'You can be sorry that it happened without saying that it was your fault.',
+      },
+      {
+        heading: 'Words to borrow',
+        table: {
+          head: ['What happens', 'You could say'],
+          rows: [
+            ['They want the gossip', '"I can\'t talk about it. You could ask her how she is."'],
+            ['Somebody takes the credit', '"I\'m glad that it helped. I\'ll send everybody the file I made."'],
+            ['"You were a bit short with people"', '"Thanks for telling me. Could you give me an example?"'],
+          ],
+        },
+      },
+    ],
+    habit: { name: 'Listen, sum up, reply', text: 'When someone is upset or critical, let them finish, sum up what you heard, then reply.' },
+  },
+  'administrator/asking': {
+    opener: ['Asking for training, time or adjustments is part of doing a job well.'],
+    sections: [
+      {
+        heading: 'A good ask has three parts',
+        points: [
+          { term: 'What\'s hard.', text: '"I lose track when people give me jobs in the corridor."' },
+          { term: 'What would help.', text: '"Could you send them in a message?"' },
+          { term: 'What they get.', text: '"Then nothing gets missed."' },
+        ],
+      },
+      {
+        heading: 'What you can ask for',
+        table: {
+          head: ['You need', 'Good to know'],
+          rows: [
+            ['Somebody to show you how', 'It\'s normal. Nobody can know a system before they\'ve seen it.'],
+            ['Different hours', 'You can ask from your first day. They have to answer within two months.'],
+            ['A change because you\'re disabled', 'They have to make it, if it\'s reasonable.'],
+            ['Less to do', 'Show them the list, and ask what comes first.'],
+          ],
+        },
+        after: 'The law here is for England, Scotland and Wales.',
+      },
+    ],
+    habit: { name: 'One clear ask', text: 'Write down one thing that would help you work better, and ask for it.' },
+  },
+  // --------------------------------------------------------------- customer-service
+  'customer-service/complaints': {
+    opener: ['Listen first, never guess, and say what you can do.'],
+    sections: [
+      {
+        heading: 'Small changes, calmer people',
+        table: {
+          head: ['Instead of', 'Try'],
+          rows: [
+            ['"That\'s our policy"', '"I can\'t refund it myself. I can ask my manager."'],
+            ['"I think so"', '"I don\'t know. I\'ll find out, and ring you by four."'],
+            ['"You should have read it"', '"I can see how that happened."'],
+            ['"Calm down"', '"That sounds really annoying. Let\'s sort it out."'],
+          ],
+        },
+      },
+      {
+        heading: 'If the mistake was yours',
+        points: [
+          { term: 'Tell them first.', text: 'Before they pay, travel or sign.' },
+          { term: 'Say sorry once.', text: '"I\'m sorry, I gave you the wrong price."' },
+          { term: 'Then help.', text: '"Here\'s what I can do."' },
+        ],
+      },
+      {
+        heading: 'A bad review',
+        text: 'Write two calm lines where everybody can see them. Then move it somewhere private. "I\'m sorry about your wait. Please message us, and we\'ll put it right."',
+      },
+    ],
+    habit: { name: 'Heard, then helped', text: "With your next complaint, repeat back what the customer needs before you offer a fix." },
+  },
+  'customer-service/pressure': {
+    opener: ['Staying calm under pressure is a skill, and so is knowing when to hand over or end a conversation.'],
+    sections: [
+      {
+        heading: 'Angry, or abusive?',
+        table: {
+          head: ['They', 'What to do'],
+          rows: [
+            ['Shout that they\'ve waited for an hour', 'They\'re angry about the wait. Listen, and help.'],
+            ['Call you names', '"I want to help. I can\'t if you speak to me like that."'],
+            ['Do it again', 'End it, in the way your employer has shown you. Write down what happened.'],
+            ['Threaten you', 'Get away, and get help. Call 999 if you\'re in danger.'],
+          ],
+        },
+      },
+      {
+        heading: 'When the queue\'s out of the door',
+        points: [
+          { term: 'Look up.', text: '"I\'ll be with you in five minutes." People mostly want to know that you\'ve seen them.' },
+          { term: 'Ask for help early.', text: 'When you first notice, not when you can\'t cope.' },
+          { term: 'One at a time.', text: 'The person in front of you gets all of you.' },
+        ],
+      },
+      {
+        heading: 'After a bad one',
+        items: ['Take two minutes away from the counter.', 'Tell somebody what happened.', 'If they\'re still outside, don\'t leave on your own.'],
+      },
+    ],
+    habit: { name: 'Your exit line', text: 'Prepare one calm line for abuse: "I want to help, but I can\'t carry on if you speak to me like that."' },
+  },
 };

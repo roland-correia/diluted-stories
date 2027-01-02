@@ -13,11 +13,14 @@ const site = join(import.meta.dirname, '../../../apps/good-call/src');
 const files = (readdirSync(site, { recursive: true }) as string[]).filter((name) => /\.(ts|astro|yaml)$/.test(name)).map((name) => ({ name, text: readFileSync(join(site, name), 'utf8') }));
 const { articles, draftArticles } = await lib('articles.ts');
 const { movedArticles } = await lib('moved.ts');
+const { categories } = await lib('site.ts');
+const { teachingOf } = await lib('modules.ts');
 
 /** Every phone number, as its own service gives it. Each was read on that service's page, or on GOV.UK or the NHS, on 2 January 2027. */
 const checked: Record<string, string> = {
   '02070080151': 'Forced Marriage Unit', '02070085000': 'Foreign Office, from abroad', '08000283550': 'NSPCC, female genital mutilation', '08005999247': 'Karma Nirvana',
-  '116123': 'Samaritans', '08001111': 'Childline', '08000684141': 'Papyrus', '116000': 'Missing People', '08088081677': 'Cruse', '08088010677': 'Beat',
+  '08004480737': 'Cry-sis', '03001000212': 'National Breastfeeding Helpline', '03006660006': 'Adoption UK',
+  '116123': 'Samaritans', '08001111': 'Childline', '116000': 'Missing People', '08088081677': 'Cruse', '08088010677': 'Beat',
   '08082000247': 'National Domestic Abuse Helpline', '08000271234': 'Scotland, domestic abuse', '08088010100': 'Live Fear Free, Wales', '08088021414': 'Northern Ireland, domestic and sexual abuse', '08088010327': "Men's Advice Line", '08009995428': 'Galop', '08088024040': 'Respect Phoneline', '08088020300': 'National Stalking Helpline', '08085002222': 'Rape Crisis', '03456000459': 'Revenge Porn Helpline', '08000119100': 'Switchboard',
   '08081000900': 'Stop It Now', '08088005000': 'NSPCC', '08088002222': 'Family Lives', '08088000661': 'Centrepoint', '08088004444': 'Shelter', '08088000401': 'Brake',
   '03001236600': 'FRANK', '08088020133': 'National Gambling Helpline', '0800555111': 'Crimestoppers', '0800111999': 'National Gas Emergency Service',
@@ -37,6 +40,7 @@ test('every phone number is one that was checked', () => {
 
 test('a word is spelled one way', () => {
   const slips: [RegExp, string][] = [
+    [/\b[Rr]ing(ing)? (?=999|111|101)/, 'call, for these numbers'],
     [/\bzig-zags?\b/i, 'zigzag'], [/\bhome-made\b/i, 'homemade'], [/\bSENCo\b/, 'SENCO'], [/\bback-ups?\b/i, 'backup'],
     [/\d year olds\b/, 'year-olds'], [/\bpay raise|\ba raise\b/i, 'pay rise'], [/\balot\b/i, 'a lot'], [/\b(organiz|[Rr]ealiz|[Rr]ecogniz|[Aa]pologiz)/, '-ise'], [/\b(behavior|favorite|neighbor|colors?\s(of|and)\b)/i, '-our'],
   ];
@@ -64,4 +68,10 @@ test('an article that became part of another leads to one that is there', () => 
     assert.ok(!articles.some((a: any) => a.id === old), `${old} is still there`);
     assert.ok(articles.some((a: any) => a.id === now), `${old} leads to ${now}, which isn't there`);
   }
+});
+
+test('every module teaches before it asks: a lesson of two cards or more', () => {
+  const all = Object.entries(categories as Record<string, object>).flatMap(([set, modules]) => Object.keys(modules).map((module) => [set, module]));
+  const thin = all.filter(([set, module]) => teachingOf(set, module).sections.length < 2).map((m) => m.join('/'));
+  assert.deepEqual(thin, []);
 });

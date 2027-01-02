@@ -9,10 +9,10 @@ scene: party
 situation: "Your friend's allergic to nuts. He's had one bite of cake. His lips are swelling, and he's started to wheeze. He's got his adrenaline pen."
 question: "What is the best call?"
 options:
-  - text: "Ring 999, and do exactly what they tell you."
+  - text: "Call 999, and do exactly what they tell you."
     call: okay
     why: "They'll tell you to use the pen. Every minute counts, so use it first if it's in his bag."
-  - text: "Use the pen now. Then ring 999."
+  - text: "Use the pen now. Then call 999."
     call: best
     why: "The pen comes first, because this gets worse fast. The steps are on its side. Tell 999 that it's \"anaphylaxis\" (an-a-fil-ax-is)."
   - text: "Sit him down with some water, and see if it passes."

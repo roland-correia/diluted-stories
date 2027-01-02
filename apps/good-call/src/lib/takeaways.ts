@@ -1461,13 +1461,13 @@ export const takeaways: Record<string, Takeaways> = {
   },
   'parent-toddler/growing': {
     words: [
-      { term: 'Readiness', meaning: 'Signs a child is able to learn a skill, such as staying dry for a couple of hours before potty training.' },
+      { term: 'Potty training', meaning: 'Almost all children can learn between 18 months and two and a half. You don\'t have to wait for a sign.' },
       { term: 'Speech and language therapy', meaning: 'Specialist help with talking and understanding. Your health visitor can refer you.' },
       { term: 'Fussy eating', meaning: 'Refusing new or particular foods. It is normal in toddlers, and pressure makes it worse.' },
       { term: 'Fluoride toothpaste', meaning: 'Toothpaste that protects teeth from decay. Under 3s need a smear, twice a day.' },
     ],
     learned: [
-      { from: 'potty-pressure', text: 'Children are ready for the potty when they are ready, not by a date. Look for the signs.' },
+      { from: 'potty-pressure', text: 'You don\'t have to wait for signs. Start the potty gently, and expect accidents.' },
       { from: 'not-talking-yet', text: 'If you are worried about talking, ask your health visitor early. Help starts sooner when someone asks.' },
       { from: 'fussy-eater', text: 'Keep offering, eat it yourself, and take the pressure off. A new food can take 10 to 15 tries.' },
     ],

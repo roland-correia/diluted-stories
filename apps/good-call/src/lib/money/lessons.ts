@@ -77,4 +77,37 @@ export const moneyLessons: Record<string, Lesson> = {
     ],
     habit: { name: 'The day before', text: 'When I start a trial, I\'ll put a reminder in my phone for the day before it ends.' },
   },
+  // --------------------------------------------------------------- earning
+  // From the National Crime Agency and the Home Office on county lines, read on 2 January 2027.
+  'earning/exploitation': {
+    opener: ['Easy money, gifts and favours can be traps. If someone is pulling you into crime, you are the victim, and help is there.'],
+    sections: [
+      {
+        heading: 'How it often goes',
+        points: [
+          { term: 'A present.', text: 'Trainers, food, a vape, or somebody who listens to you.' },
+          { term: 'A favour.', text: '"Drop this off for me." "Can I use your bank account?"' },
+          { term: 'A debt.', text: '"You lost it, so you owe us." Sometimes they set that up themselves.' },
+          { term: 'A threat.', text: 'Now it\'s about your family, or about telling the police.' },
+        ],
+      },
+      {
+        heading: 'What they say, and what\'s true',
+        table: {
+          head: ['They say', 'What\'s true'],
+          rows: [
+            ['"You\'ll be the one who gets arrested"', 'If they pushed you into it, you may be a victim of a crime. Say so, and get help.'],
+            ['"It\'s only a bag"', 'You don\'t know what\'s in it. They won\'t be there if you\'re stopped.'],
+            ['"Nobody will believe you"', 'Childline hears this a lot. They\'ll listen, and they won\'t judge you.'],
+            ['"You owe us"', 'It\'s how they keep you. You don\'t have to pay it off.'],
+          ],
+        },
+      },
+      {
+        heading: 'Getting out',
+        items: ['Tell an adult you trust, or ring Childline on 0800 1111.', 'Keep the messages.', 'Don\'t go and meet them on your own, even to give something back.', 'If you\'re in danger now, call 999.'],
+      },
+    ],
+    habit: { name: 'Name your adult', text: 'Think of one adult you could tell if someone offered you easy money or asked you to carry something.' },
+  },
 };

@@ -1,5 +1,5 @@
 // Phone numbers in a sentence, so the website and the app can show each one whole and call
-// it with a tap. Emergency numbers of three digits stay as text: nobody should ring 999 by
+// it with a tap. Emergency numbers of three digits stay as text: nobody should call 999 by
 // brushing the screen. The one web address said in a sentence, the list of helplines for
 // people outside the UK, opens with a tap too.
 

@@ -179,9 +179,9 @@ export const cases: Case[] = [
   {
     id: 'door', level: 3, skill: 'calls',
     scene: 'She holds up an ID card and doesn\'t try to come in.',
-    from: 'Someone at your door', says: 'I\'m a police officer. I\'d like to ask about a break-in next door. Please ring 101 to check who I am. I\'ll wait out here.',
+    from: 'Someone at your door', says: 'I\'m a police officer. I\'d like to ask about a break-in next door. Please call 101 to check who I am. I\'ll wait out here.',
     is: 'real', why: 'She wants you to check, tells you how, and waits outside. Someone pretending would hurry you, or tell you not to ring.',
-    not: { scam: 'A scammer would never ask you to ring 101.', unsure: 'You can be sure in two minutes: ring 101, as she says.' },
+    not: { scam: 'A scammer would never ask you to call 101.', unsure: 'You can be sure in two minutes: call 101, as she says.' },
     tip: 'Genuine people are glad to be checked. Police will never ask for your card, your PIN or your cash.',
   },
 ];

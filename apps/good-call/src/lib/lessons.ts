@@ -14,6 +14,7 @@ import { drivingLessons } from './driving/lessons';
 import { equalityLessons } from './equality/lessons';
 import { livingLessons } from './living/lessons';
 import { moneyLessons } from './money/lessons';
+import { parentingLessons } from './parenting/lessons';
 import { relationshipsLessons } from './relationships/lessons';
 import { skillsLessons } from './skills/lessons';
 import { brainsLessons } from './wellbeing/brains';
@@ -58,6 +59,7 @@ export const lessons: Record<string, Lesson> = {
   ...careerLessons,
   ...equalityLessons,
   ...relationshipsLessons,
+  ...parentingLessons,
   ...skillsLessons,
   ...wellbeingLessons,
   ...brainsLessons,
@@ -264,6 +266,18 @@ export const lessons: Record<string, Lesson> = {
           { term: 'The pay does not match the work.', text: '£200 a day for liking videos is not a job.' },
           { term: 'It came from a random number.', text: 'Look the company up on Companies House, then contact it yourself.' },
         ],
+      },
+      {
+        heading: 'If you\'ve already sent something',
+        table: {
+          head: ['You sent', 'What to do'],
+          rows: [
+            ['Money', 'Call your bank now, on 159 or the number on your card.'],
+            ['Your bank details', 'Tell your bank. They can watch for anything odd.'],
+            ['Your ID', 'Keep the messages, and look out for letters about accounts that you didn\'t open.'],
+          ],
+        },
+        after: 'Then report it to Report Fraud, and block them. It happens to careful people.',
       },
     ],
     habit: { name: 'Ring the employer', text: 'Before you send ID or bank details for a job, ring the company on the number from its own website and ask if the job is real.' },
@@ -704,6 +718,11 @@ export const lessons: Record<string, Lesson> = {
           ],
         },
       },
+      {
+        heading: 'Before people come',
+        items: ['Ring the place. "Is there a step? Is there an accessible toilet?"', 'Say what it\'ll be like: how loud, how long, and where it\'s quiet.', 'Turn the captions on.', 'When you share a photo, add a line that says what\'s in it.'],
+        after: 'You don\'t need to know who it\'s for. It usually helps more people than you think.',
+      },
     ],
     habit: { name: 'Ask before you book', text: 'When you plan something for a group, ask everyone, "Is there anything you need for this to work for you?"' },
   },
@@ -1078,6 +1097,19 @@ export const lessons: Record<string, Lesson> = {
           { term: 'Delegate.', text: 'Get help from staff, security or a friend.' },
           { term: 'Delay.', text: 'Check in with the person affected afterwards.' },
         ],
+      },
+      {
+        heading: 'Lines to borrow',
+        table: {
+          head: ['They say', 'You could say'],
+          rows: [
+            ['"Show us her photo, then"', '"No. She sent it to one person."'],
+            ['"It\'s just banter"', '"She isn\'t laughing."'],
+            ['"What would you give her out of ten?"', '"I don\'t do that. Who\'s hungry?"'],
+            ['"You\'ve gone soft"', '"Maybe. Leave it anyway."'],
+          ],
+        },
+        after: 'You don\'t have to win the argument. One line tells everybody else that they aren\'t alone.',
       },
     ],
     habit: { name: 'One short line', text: 'Choose the line you would actually say, such as "Mate, leave it", and use it the next time a joke goes too far.' },

@@ -3,7 +3,7 @@ category: fits
 order: 2
 minAge: 13
 title: "A stranger on the pavement"
-topic: "When to ring 999"
+topic: "When to call 999"
 draft: false
 scene: street
 situation: "A man you don't know has fallen down, and he's shaking. Nobody knows who he is. It's been going for about a minute."
@@ -15,7 +15,7 @@ options:
   - text: "Hold him still until it stops."
     call: risky
     why: "Only move somebody who's in danger, like in a road. Keep things out of his way instead, and let it finish."
-  - text: "Ring 999, and keep his head safe while you wait."
+  - text: "Call 999, and keep his head safe while you wait."
     call: best
     why: "You don't know if this is his first one. Ring for a first fit, for one that lasts over five minutes, or if he's hurt or can't breathe well."
-principle: "First fit, or over five minutes? Ring 999."
+principle: "First fit, or over five minutes? Call 999."
